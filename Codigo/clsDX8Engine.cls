@@ -1279,7 +1279,7 @@ Sub RenderScreen(ByVal TileX As Integer, _
                                     aux = Val(FrmMain.cGrh.Text) + (y - 1) * frmConfigSup.mAncho.Text + X - 1
                                     mGrh.grhindex = aux
                                     InitGrh mGrh, aux
-                                    Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13 + y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, Xx, Yy)
+                                    Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13 + y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
             
                                 Next Yy
                             Next Xx

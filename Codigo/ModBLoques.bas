@@ -90,6 +90,7 @@ Public Sub PonerGrh()
         End Select
     End If
 
+
     For i = UltimoClickY To UltimoClickY + RenderY - 1
         For j = UltimoClickX To UltimoClickX + RenderX - 1
             MapData(j, i).Marcado = False

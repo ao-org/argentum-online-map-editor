@@ -123,7 +123,7 @@ Private Sub Command1_Click()
         tYY = tYY + 1
     Next i
 
-    tYY = y
+    tYY = Y
     MapInfo.Changed = 1
 
 End Sub
@@ -174,7 +174,7 @@ Private Sub List1_Click()
 
     RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
     RenderY = Val(TILESY(TIPOOK(List1.ListIndex + 1)))
-    Dim X    As Integer, y As Integer, j As Integer, i As Integer
+    Dim X    As Integer, Y As Integer, j As Integer, i As Integer
     Dim Cont As Integer
         
     For i = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
@@ -200,7 +200,7 @@ End Sub
 Private Sub Picture1_MouseUp(Button As Integer, _
                              Shift As Integer, _
                              X As Single, _
-                             y As Single)
+                             Y As Single)
     
     On Error GoTo Picture1_MouseUp_Err
 

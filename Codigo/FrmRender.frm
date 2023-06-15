@@ -905,7 +905,7 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
           
 End Sub
 
-Public Sub cmdArbolesFix_Click()
+Private Sub cmdArbolesFix_Click()
 
     If MapInfo.Changed = 1 Then
         If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
@@ -938,11 +938,16 @@ Public Sub cmdArbolesFix_Click()
     
     SaveallMapaFix.Enabled = True
     
+    handle = FreeFile
 
-    
+    If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
+        Kill (App.Path & "\errores.txt")
+    End If
+
+    Open App.Path & "\errores.txt" For Append As #handle
 End Sub
 
-Public Sub cmdBuscarErrores_Click()
+Private Sub cmdBuscarErrores_Click()
 
     If MapInfo.Changed = 1 Then
         If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
@@ -981,7 +986,7 @@ Public Sub cmdBuscarErrores_Click()
     End If
 
     Open App.Path & "\errores.txt" For Append As #handle
-'
+    
 End Sub
 
 Private Sub cmdListadoDe_Click()
@@ -1013,7 +1018,7 @@ Private Sub cmdListadoDe_Click()
 
 End Sub
 
-Public Sub cmdVerErrores_Click()
+Private Sub cmdVerErrores_Click()
 Shell "C:\WINDOWS\System32\notepad.exe " & App.Path & "\errores.txt", vbNormalFocus
 End Sub
 

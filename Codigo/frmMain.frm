@@ -6893,6 +6893,7 @@ Public Sub cSeleccionarSuperficie_Click()
         cQuitarEnTodasLasCapas.Enabled = True
         cQuitarEnEstaCapa.Enabled = True
         Call modPaneles.EstSelectPanel(0, False)
+        'Clipboard.Clear 'ReyarB copy paste
 
     End If
 
@@ -6950,7 +6951,7 @@ Form_Load_Err:
 End Sub
 
 Private Sub Form_Activate()
-    ' Código a ejecutar al terminar de cargar el formulario
+'    ' Código a ejecutar al terminar de cargar el formulario
 '    Dim Leer As New clsIniManager
 '
 '
@@ -6966,8 +6967,9 @@ Private Sub Form_Activate()
 '    DoEvents
 '    mnuReAbrirMapa.Enabled = True
 '    EngineRun = True
-    
-
+'
+'
+'    'mnuAbrirMapa_Click
 End Sub
 
 Private Sub Form_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
@@ -7178,7 +7180,7 @@ Public Sub NextMap()
     Call MapPest_Click(5)
 End Sub
 
-Public Sub MapPest_Click(Index As Integer)
+Private Sub MapPest_Click(Index As Integer)
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
@@ -9277,10 +9279,7 @@ renderer_MouseDown_Err:
     
 End Sub
 
-Private Sub renderer_MouseMove(Button As Integer, _
-                               Shift As Integer, _
-                               X As Single, _
-                               y As Single)
+Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single, y As Single)
     
     On Error GoTo renderer_MouseMove_Err
     Dim papelera As String
@@ -9334,6 +9333,7 @@ Private Sub renderer_MouseMove(Button As Integer, _
         LastY = tY
 
     End If
+
     
     Exit Sub
 
