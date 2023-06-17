@@ -252,12 +252,12 @@ Private Sub cmdOK_Click()
     On Error GoTo cmdOK_Click_Err
     
     Unload Me
-
     
     Exit Sub
 
 cmdOK_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmAbout.cmdOK_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -273,12 +273,12 @@ Private Sub Form_Load()
     Me.Caption = "Acerca de " & App.Title
     lblVersion.Caption = "Versión " & App.Major & "." & App.Minor & "." & App.Revision
     lblTitle.Caption = App.Title
-
     
     Exit Sub
 
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmAbout.Form_Load", Erl)
+
     Resume Next
     
 End Sub

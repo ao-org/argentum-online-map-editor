@@ -1,5 +1,6 @@
 Attribute VB_Name = "ModAmbientaciones"
 Option Explicit
+
 Public AmbientacionesTotal As Integer
 
 Public Type Ambientacion
@@ -46,11 +47,11 @@ Sub LeerAmbientaciones()
         Kill FilePath
     #End If
     
-    
     Exit Sub
 
 LeerAmbientaciones_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModAmbientaciones.LeerAmbientaciones", Erl)
+
     Resume Next
     
 End Sub

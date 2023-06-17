@@ -59,8 +59,8 @@ Option Base 0
 
 Private Type ChildNode
 
-    Key As String
-    value As String
+    key As String
+    Value As String
 
 End Type
 
@@ -76,7 +76,7 @@ End Type
 
 Private Type MainNode
 
-    name As String
+    Name As String
     values() As ChildNode
     numValues As Integer
 
@@ -130,12 +130,12 @@ Private Sub Class_Terminate()
         Erase fileData
 
     End If
-
     
     Exit Sub
 
 Class_Terminate_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsIniReader.Class_Terminate", Erl)
+
     Resume Next
     
 End Sub
@@ -157,7 +157,9 @@ Public Sub Initialize(ByVal File As String)
     'Opens the requested file and loads it's data into memory
     '**************************************************************
     Dim handle As Integer
+
     Dim Text   As String
+
     Dim Pos    As Long
     
     'Get a free handle and start reading line by line until the end
@@ -180,7 +182,7 @@ Public Sub Initialize(ByVal File As String)
                     'Add a main node
                     ReDim Preserve fileData(MainNodes) As MainNode
                     
-                    fileData(MainNodes).name = UCase$(Trim$(mid$(Text, 2, Pos - 2)))
+                    fileData(MainNodes).Name = UCase$(Trim$(mid$(Text, 2, Pos - 2)))
                     
                     MainNodes = MainNodes + 1
 
@@ -199,8 +201,8 @@ Public Sub Initialize(ByVal File As String)
                             'Add it to the main node's value
                             ReDim Preserve .values(.numValues) As ChildNode
                             
-                            .values(.numValues).value = Right$(Text, Len(Text) - Pos)
-                            .values(.numValues).Key = UCase$(Left$(Text, Pos - 1))
+                            .values(.numValues).Value = Right$(Text, Len(Text) - Pos)
+                            .values(.numValues).key = UCase$(Left$(Text, Pos - 1))
                             
                             .numValues = .numValues + 1
 
@@ -242,7 +244,9 @@ End Sub
 ' @param    last The last index to be considered when sorting.
 '
 
-Private Sub SortChildNodes(ByRef Node As MainNode, ByVal first As Integer, ByVal last As Integer)
+Private Sub SortChildNodes(ByRef Node As MainNode, _
+                           ByVal First As Integer, _
+                           ByVal Last As Integer)
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/01/2006
@@ -253,22 +257,25 @@ Private Sub SortChildNodes(ByRef Node As MainNode, ByVal first As Integer, ByVal
     On Error GoTo SortChildNodes_Err
     
     Dim min  As Integer      'First item in the list
+
     Dim max  As Integer      'Last item in the list
+
     Dim comp As String      'Item used to compare
+
     Dim temp As ChildNode
     
-    min = first
-    max = last
+    min = First
+    max = Last
     
     With Node
-        comp = .values((min + max) \ 2).Key
+        comp = .values((min + max) \ 2).key
     
         Do While min <= max
-            Do While .values(min).Key < comp And min < last
+            Do While .values(min).key < comp And min < Last
                 min = min + 1
             Loop
 
-            Do While .values(max).Key > comp And max > first
+            Do While .values(max).key > comp And max > First
                 max = max - 1
             Loop
 
@@ -285,14 +292,14 @@ Private Sub SortChildNodes(ByRef Node As MainNode, ByVal first As Integer, ByVal
 
     End With
     
-    If first < max Then SortChildNodes Node, first, max
-    If min < last Then SortChildNodes Node, min, last
-
+    If First < max Then SortChildNodes Node, First, max
+    If min < Last Then SortChildNodes Node, min, Last
     
     Exit Sub
 
 SortChildNodes_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsIniReader.SortChildNodes", Erl)
+
     Resume Next
     
 End Sub
@@ -304,7 +311,7 @@ End Sub
 ' @param    last The last index to be considered when sorting.
 '
 
-Private Sub SortMainNodes(ByVal first As Integer, ByVal last As Integer)
+Private Sub SortMainNodes(ByVal First As Integer, ByVal Last As Integer)
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/01/2006
@@ -315,21 +322,24 @@ Private Sub SortMainNodes(ByVal first As Integer, ByVal last As Integer)
     On Error GoTo SortMainNodes_Err
     
     Dim min  As Integer      'First item in the list
+
     Dim max  As Integer      'Last item in the list
+
     Dim comp As String      'Item used to compare
+
     Dim temp As MainNode
     
-    min = first
-    max = last
+    min = First
+    max = Last
     
-    comp = fileData((min + max) \ 2).name
+    comp = fileData((min + max) \ 2).Name
     
     Do While min <= max
-        Do While fileData(min).name < comp And min < last
+        Do While fileData(min).Name < comp And min < Last
             min = min + 1
         Loop
 
-        Do While fileData(max).name > comp And max > first
+        Do While fileData(max).Name > comp And max > First
             max = max - 1
         Loop
 
@@ -344,14 +354,14 @@ Private Sub SortMainNodes(ByVal first As Integer, ByVal last As Integer)
 
     Loop
     
-    If first < max Then SortMainNodes first, max
-    If min < last Then SortMainNodes min, last
-
+    If First < max Then SortMainNodes First, max
+    If min < Last Then SortMainNodes min, Last
     
     Exit Sub
 
 SortMainNodes_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsIniReader.SortMainNodes", Erl)
+
     Resume Next
     
 End Sub
@@ -364,7 +374,7 @@ End Sub
 ' @returns  The value asociated with the given key under the requeted main section of the INI file or a null string if it's not found.
 '
 
-Public Function GetValue(ByVal Main As String, ByVal Key As String) As String
+Public Function GetValue(ByVal Main As String, ByVal key As String) As String
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/01/2006
@@ -374,6 +384,7 @@ Public Function GetValue(ByVal Main As String, ByVal Key As String) As String
     On Error GoTo GetValue_Err
     
     Dim i As Long
+
     Dim j As Long
     
     'Search for the main node
@@ -381,18 +392,18 @@ Public Function GetValue(ByVal Main As String, ByVal Key As String) As String
     
     If i >= 0 Then
         'If valid, binary search among keys
-        j = FindKey(fileData(i), UCase$(Key))
+        j = FindKey(fileData(i), UCase$(key))
         
         'If we found it we return it
-        If j >= 0 Then GetValue = fileData(i).values(j).value
+        If j >= 0 Then GetValue = fileData(i).values(j).Value
 
     End If
-
     
     Exit Function
 
 GetValue_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsIniReader.GetValue", Erl)
+
     Resume Next
     
 End Function
@@ -405,7 +416,7 @@ End Function
 ' @returns  The index in which the value with the key we are looking for is stored or the negation of the index in which it should be if not found.
 '
 
-Private Function FindKey(ByRef Node As MainNode, ByVal Key As String) As Long
+Private Function FindKey(ByRef Node As MainNode, ByVal key As String) As Long
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/01/2006
@@ -416,7 +427,9 @@ Private Function FindKey(ByRef Node As MainNode, ByVal Key As String) As Long
     On Error GoTo FindKey_Err
     
     Dim min As Long
+
     Dim max As Long
+
     Dim mid As Long
     
     min = 0
@@ -425,9 +438,9 @@ Private Function FindKey(ByRef Node As MainNode, ByVal Key As String) As Long
     Do While min <= max
         mid = (min + max) \ 2
         
-        If Node.values(mid).Key < Key Then
+        If Node.values(mid).key < key Then
             min = mid + 1
-        ElseIf Node.values(mid).Key > Key Then
+        ElseIf Node.values(mid).key > key Then
             max = mid - 1
         Else
             'We found it
@@ -441,12 +454,12 @@ Private Function FindKey(ByRef Node As MainNode, ByVal Key As String) As Long
     'Not found, return the negation of the position where it should be
     '(all higher values are to the right of the list and lower values are to the left)
     FindKey = Not mid
-
     
     Exit Function
 
 FindKey_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsIniReader.FindKey", Erl)
+
     Resume Next
     
 End Function
@@ -458,7 +471,7 @@ End Function
 ' @returns  The index in which the main section we are looking for is stored or the negation of the index in which it should be if not found.
 '
 
-Private Function FindMain(ByVal name As String) As Long
+Private Function FindMain(ByVal Name As String) As Long
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/01/2006
@@ -469,7 +482,9 @@ Private Function FindMain(ByVal name As String) As Long
     On Error GoTo FindMain_Err
     
     Dim min As Long
+
     Dim max As Long
+
     Dim mid As Long
     
     min = 0
@@ -478,9 +493,9 @@ Private Function FindMain(ByVal name As String) As Long
     Do While min <= max
         mid = (min + max) \ 2
         
-        If fileData(mid).name < name Then
+        If fileData(mid).Name < Name Then
             min = mid + 1
-        ElseIf fileData(mid).name > name Then
+        ElseIf fileData(mid).Name > Name Then
             max = mid - 1
         Else
             'We found it
@@ -494,12 +509,12 @@ Private Function FindMain(ByVal name As String) As Long
     'Not found, return the negation of the position where it should be
     '(all higher values are to the right of the list and lower values are to the left)
     FindMain = Not mid
-
     
     Exit Function
 
 FindMain_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsIniReader.FindMain", Erl)
+
     Resume Next
     
 End Function

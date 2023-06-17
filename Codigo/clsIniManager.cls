@@ -117,7 +117,6 @@ End Sub
 Private Sub Class_Terminate()
     
     On Error GoTo Class_Terminate_Err
-    
 
     '**************************************************************
     'Author: Juan Martin Sotuyo Dodero
@@ -138,12 +137,12 @@ Private Sub Class_Terminate()
     End If
     
     MainNodes = 0
-
     
     Exit Sub
 
 Class_Terminate_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.Class_Terminate", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.Class_Terminate", Erl)
+
     Resume Next
     
 End Sub
@@ -157,7 +156,6 @@ End Sub
 Public Sub Initialize(ByVal File As String)
     
     On Error GoTo Initialize_Err
-    
 
     '**************************************************************
     'Author: Juan Martin Sotuyo Dodero
@@ -244,12 +242,12 @@ Public Sub Initialize(ByVal File As String)
         Next i
 
     End If
-
     
     Exit Sub
 
 Initialize_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.Initialize", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.Initialize", Erl)
+
     Resume Next
     
 End Sub
@@ -266,7 +264,6 @@ Private Sub SortChildNodes(ByRef Node As MainNode, _
                            ByVal Last As Integer)
     
     On Error GoTo SortChildNodes_Err
-    
 
     '**************************************************************
     'Author: Juan Martin Sotuyo Dodero
@@ -312,12 +309,12 @@ Private Sub SortChildNodes(ByRef Node As MainNode, _
     
     If First < max Then SortChildNodes Node, First, max
     If min < Last Then SortChildNodes Node, min, Last
-
     
     Exit Sub
 
 SortChildNodes_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.SortChildNodes", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.SortChildNodes", Erl)
+
     Resume Next
     
 End Sub
@@ -331,7 +328,6 @@ End Sub
 Private Sub SortMainNodes(ByVal First As Integer, ByVal Last As Integer)
     
     On Error GoTo SortMainNodes_Err
-    
 
     '**************************************************************
     'Author: Juan Martin Sotuyo Dodero
@@ -374,12 +370,12 @@ Private Sub SortMainNodes(ByVal First As Integer, ByVal Last As Integer)
     
     If First < max Then SortMainNodes First, max
     If min < Last Then SortMainNodes min, Last
-
     
     Exit Sub
 
 SortMainNodes_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.SortMainNodes", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.SortMainNodes", Erl)
+
     Resume Next
     
 End Sub
@@ -394,15 +390,16 @@ End Sub
 Public Function GetValue(ByVal Main As String, ByVal key As String)
     
     On Error GoTo GetValue_Err
-    
 
     '**************************************************************
     'Author: Juan Martin Sotuyo Dodero
     'Last Modify Date: 5/01/2006
     'Returns a value if the key and main node exist, or a nullstring otherwise
     '**************************************************************
-    Dim i As Long
-    Dim j As Long
+    Dim i      As Long
+
+    Dim j      As Long
+
     Dim retval As String
     
     'Search for the main node
@@ -420,8 +417,7 @@ Public Function GetValue(ByVal Main As String, ByVal key As String)
         If IsNumeric(retval) Then
             GetValue = Val(retval)
         
-        ElseIf InStr(1, retval, "True", vbTextCompare) Or _
-               InStr(1, retval, "False", vbTextCompare) Then
+        ElseIf InStr(1, retval, "True", vbTextCompare) Or InStr(1, retval, "False", vbTextCompare) Then
             
             GetValue = CBool(retval)
         
@@ -432,12 +428,12 @@ Public Function GetValue(ByVal Main As String, ByVal key As String)
         End If
     
     End If
-
     
     Exit Function
 
 GetValue_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.GetValue", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.GetValue", Erl)
+
     Resume Next
     
 End Function
@@ -452,7 +448,6 @@ End Function
 Public Sub ChangeValue(ByVal Main As String, ByVal key As String, ByVal Value As String)
     
     On Error GoTo ChangeValue_Err
-    
 
     '**************************************************************
     'Author: ZaMa
@@ -478,12 +473,12 @@ Public Sub ChangeValue(ByVal Main As String, ByVal key As String, ByVal Value As
         fileData(i).values(j).Value = Value
 
     End If
-
     
     Exit Sub
 
 ChangeValue_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.ChangeValue", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.ChangeValue", Erl)
+
     Resume Next
     
 End Sub
@@ -498,7 +493,6 @@ End Sub
 Private Function FindKey(ByRef Node As MainNode, ByVal key As String) As Long
     
     On Error GoTo FindKey_Err
-    
 
     '**************************************************************
     'Author: Juan Martin Sotuyo Dodero
@@ -534,12 +528,12 @@ Private Function FindKey(ByRef Node As MainNode, ByVal key As String) As Long
     'Not found, return the negation of the position where it should be
     '(all higher values are to the right of the list and lower values are to the left)
     FindKey = Not min
-
     
     Exit Function
 
 FindKey_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.FindKey", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.FindKey", Erl)
+
     Resume Next
     
 End Function
@@ -553,7 +547,6 @@ End Function
 Private Function FindMain(ByVal Name As String) As Long
     
     On Error GoTo FindMain_Err
-    
 
     '**************************************************************
     'Author: Juan Martin Sotuyo Dodero
@@ -589,12 +582,12 @@ Private Function FindMain(ByVal Name As String) As Long
     'Not found, return the negation of the position where it should be
     '(all higher values are to the right of the list and lower values are to the left)
     FindMain = Not min
-
     
     Exit Function
 
 FindMain_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.FindMain", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.FindMain", Erl)
+
     Resume Next
     
 End Function
@@ -615,12 +608,12 @@ Public Function KeyExists(ByVal Name As String) As Boolean
     On Error GoTo KeyExists_Err
     
     KeyExists = FindMain(UCase$(Name)) >= 0
-
     
     Exit Function
 
 KeyExists_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.KeyExists", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.KeyExists", Erl)
+
     Resume Next
     
 End Function
@@ -628,7 +621,6 @@ End Function
 Private Function AddNode(ByRef Name As String) As Long
     
     On Error GoTo AddNode_Err
-    
 
     '**************************************************************
     'Author: Torres Patricio (Pato)
@@ -663,12 +655,12 @@ Private Function AddNode(ByRef Name As String) As Long
     MainNodes = MainNodes + 1
 
     AddNode = MainPos
-
     
     Exit Function
 
 AddNode_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.AddNode", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.AddNode", Erl)
+
     Resume Next
     
 End Function
@@ -678,7 +670,6 @@ Private Function AddKey(ByRef Main As String, _
                         Optional ByRef Value As String = vbNullString) As Long
     
     On Error GoTo AddKey_Err
-    
 
     '**************************************************************
     'Author: Torres Patricio (Pato)
@@ -721,12 +712,12 @@ Private Function AddKey(ByRef Main As String, _
     End With
 
     AddKey = KeyPos
-
     
     Exit Function
 
 AddKey_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.AddKey", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.AddKey", Erl)
+
     Resume Next
     
 End Function
@@ -734,7 +725,6 @@ End Function
 Public Sub DumpFile(ByRef File As String)
     
     On Error GoTo DumpFile_Err
-    
 
     '**************************************************************
     'Author: Torres Patricio (Pato)
@@ -767,12 +757,12 @@ Public Sub DumpFile(ByRef File As String)
     Next i
     
     Close hFile
-
     
     Exit Sub
 
 DumpFile_Err:
-    Call RegistrarError(Err.number, Err.Description, "clsIniManager.DumpFile", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.DumpFile", Erl)
+
     Resume Next
     
 End Sub

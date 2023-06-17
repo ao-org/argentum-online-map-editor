@@ -3,10 +3,18 @@ Option Explicit
 
 'MOTOR DX8 POR LADDER
 Public AlphaTecho As Boolean
-Public TriggerBox As Byte
-Public Declare Function SetPixel Lib "gdi32" (ByVal hdc As Long, ByVal X As Long, ByVal y As Long, ByVal crColor As Long) As Long
 
-Public Function General_Field_Read(ByVal field_pos As Long, ByVal Text As String, ByVal delimiter As String) As String
+Public TriggerBox As Byte
+
+Public Declare Function SetPixel _
+               Lib "gdi32" (ByVal hdc As Long, _
+                            ByVal X As Long, _
+                            ByVal y As Long, _
+                            ByVal crColor As Long) As Long
+
+Public Function General_Field_Read(ByVal field_pos As Long, _
+                                   ByVal Text As String, _
+                                   ByVal delimiter As String) As String
     '*****************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 11/15/2004
@@ -16,7 +24,9 @@ Public Function General_Field_Read(ByVal field_pos As Long, ByVal Text As String
     On Error GoTo General_Field_Read_Err
     
     Dim i          As Long
+
     Dim LastPos    As Long
+
     Dim CurrentPos As Long
     
     LastPos = 0
@@ -33,12 +43,12 @@ Public Function General_Field_Read(ByVal field_pos As Long, ByVal Text As String
         General_Field_Read = mid$(Text, LastPos + 1, CurrentPos - LastPos - 1)
 
     End If
-
     
     Exit Function
 
 General_Field_Read_Err:
     Call RegistrarError(Err.Number, Err.Description, "Module1.General_Field_Read", Erl)
+
     Resume Next
     
 End Function
@@ -46,11 +56,14 @@ End Function
 Public Sub DibujarMiniMapa()
    
     If Working Then Exit Sub
+
     Dim map_x   As Long, map_y As Long
+
     Dim termine As Boolean
-    Dim mimapa As String
+
+    Dim mimapa  As String
+
     On Error Resume Next
-    
     
     Debug.Print FrmMain.MapPest(4).Caption
     mimapa = FrmMain.MapPest(4).Caption & ".bmp"
@@ -58,43 +71,43 @@ Public Sub DibujarMiniMapa()
     Debug.Print FrmMain.MiniMap.Picture
     Debug.Print mimapa
     FrmMain.MiniMap.Picture = LoadPicture(App.Path & "\Recursos\minimapas\" & mimapa)
-
  
     For map_y = 1 To 100
         For map_x = 1 To 100
-'
-'            If MMiniMap_capa1 Then
-'                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
-'                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(1).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_capa2 Then
-'                If MapData(map_x, map_y).Graphic(2).grhindex > 0 Then
-'                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(2).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_capa3 Then
-'                If MapData(map_x, map_y).Graphic(3).grhindex > 0 Then
-'                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(3).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_capa4 Then
-'                If MapData(map_x, map_y).Graphic(4).grhindex > 0 Then
-'                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(4).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
+
+            '
+            '            If MMiniMap_capa1 Then
+            '                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
+            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(1).grhindex).MiniMap_color
+            '
+            '                End If
+            '
+            '            End If
+            '
+            '            If MMiniMap_capa2 Then
+            '                If MapData(map_x, map_y).Graphic(2).grhindex > 0 Then
+            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(2).grhindex).MiniMap_color
+            '
+            '                End If
+            '
+            '            End If
+            '
+            '            If MMiniMap_capa3 Then
+            '                If MapData(map_x, map_y).Graphic(3).grhindex > 0 Then
+            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(3).grhindex).MiniMap_color
+            '
+            '                End If
+            '
+            '            End If
+            '
+            '            If MMiniMap_capa4 Then
+            '                If MapData(map_x, map_y).Graphic(4).grhindex > 0 Then
+            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(4).grhindex).MiniMap_color
+            '
+            '                End If
+            '
+            '            End If
+            '
             If MMiniMap_Npcs Then
                 If MapData(map_x, map_y).NPCIndex > 0 Then
                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbYellow
@@ -126,14 +139,15 @@ Public Sub DibujarMiniMapa()
                 End If
 
             End If
-'
-'            If MMiniMap_Nombre Then
-'                FrmMain.MiniMap.CurrentX = 30
-'                FrmMain.MiniMap.CurrentY = 26
-'                FrmMain.MiniMap.Print FrmMain.MapPest(4).Caption
-'
-'            End If
-'
+
+            '
+            '            If MMiniMap_Nombre Then
+            '                FrmMain.MiniMap.CurrentX = 30
+            '                FrmMain.MiniMap.CurrentY = 26
+            '                FrmMain.MiniMap.Print FrmMain.MapPest(4).Caption
+            '
+            '            End If
+            '
         Next map_x
     Next map_y
      
@@ -145,7 +159,6 @@ End Sub
 Public Function General_Field_Count(ByVal Text As String, ByVal delimiter As Byte) As Long
     
     On Error GoTo General_Field_Count_Err
-    
 
     '*****************************************************************
     'Author: Aaron Perkins
@@ -159,7 +172,9 @@ Public Function General_Field_Count(ByVal Text As String, ByVal delimiter As Byt
     End If
 
     Dim i        As Long
+
     Dim FieldNum As Long
+
     FieldNum = 0
 
     For i = 1 To Len(Text)
@@ -172,23 +187,27 @@ Public Function General_Field_Count(ByVal Text As String, ByVal delimiter As Byt
     Next i
 
     General_Field_Count = FieldNum + 1
-
     
     Exit Function
 
 General_Field_Count_Err:
     Call RegistrarError(Err.Number, Err.Description, "Module1.General_Field_Count", Erl)
+
     Resume Next
     
 End Function
 
-Public Function General_Particle_Create(ByVal ParticulaInd As Long, ByVal X As Integer, ByVal y As Integer, Optional ByVal particle_life As Long = 0) As Long
+Public Function General_Particle_Create(ByVal ParticulaInd As Long, _
+                                        ByVal X As Integer, _
+                                        ByVal y As Integer, _
+                                        Optional ByVal particle_life As Long = 0) As Long
     
     On Error GoTo General_Particle_Create_Err
-    
 
     If ParticulaInd <= 0 Then Exit Function
+
     Dim rgb_list(0 To 3) As Long
+
     rgb_list(0) = RGB(StreamData(ParticulaInd).colortint(0).r, StreamData(ParticulaInd).colortint(0).g, StreamData(ParticulaInd).colortint(0).b)
     rgb_list(1) = RGB(StreamData(ParticulaInd).colortint(1).r, StreamData(ParticulaInd).colortint(1).g, StreamData(ParticulaInd).colortint(1).b)
     rgb_list(2) = RGB(StreamData(ParticulaInd).colortint(2).r, StreamData(ParticulaInd).colortint(2).g, StreamData(ParticulaInd).colortint(2).b)
@@ -201,12 +220,12 @@ Public Function General_Particle_Create(ByVal ParticulaInd As Long, ByVal X As I
        StreamData(ParticulaInd).gravity, StreamData(ParticulaInd).grav_strength, StreamData(ParticulaInd).bounce_strength, StreamData(ParticulaInd).X2, _
        StreamData(ParticulaInd).Y2, StreamData(ParticulaInd).XMove, StreamData(ParticulaInd).move_x1, StreamData(ParticulaInd).move_x2, StreamData(ParticulaInd).move_y1, _
        StreamData(ParticulaInd).move_y2, StreamData(ParticulaInd).YMove, StreamData(ParticulaInd).spin_speedH, StreamData(ParticulaInd).spin, StreamData(ParticulaInd).grh_resize, StreamData(ParticulaInd).grh_resizex, StreamData(ParticulaInd).grh_resizey)
-
     
     Exit Function
 
 General_Particle_Create_Err:
     Call RegistrarError(Err.Number, Err.Description, "Module1.General_Particle_Create", Erl)
+
     Resume Next
     
 End Function
@@ -222,10 +241,15 @@ Public Sub CargarParticulasBinary()
     On Error GoTo CargarParticulasBinary_Err
     
     Dim loopc      As Long
+
     Dim i          As Long
+
     Dim GrhListing As String
+
     Dim TempSet    As String
+
     Dim ColorSet   As Long
+
     Dim temp       As Integer
     
     Dim handle     As Integer
@@ -302,12 +326,12 @@ Public Sub CargarParticulasBinary()
     #If Compresion = 1 Then
         Delete_File Windows_Temp_Dir & "particles.ini"
     #End If
-
     
     Exit Sub
 
 CargarParticulasBinary_Err:
     Call RegistrarError(Err.Number, Err.Description, "Module1.CargarParticulasBinary", Erl)
+
     Resume Next
     
 End Sub
@@ -323,10 +347,15 @@ Public Sub CargarParticulas()
     On Error GoTo CargarParticulas_Err
     
     Dim loopc      As Long
+
     Dim i          As Long
+
     Dim GrhListing As String
+
     Dim TempSet    As String
+
     Dim ColorSet   As Long
+
     Dim temp       As Integer
     
     Dim StreamFile As String
@@ -408,111 +437,111 @@ Public Sub CargarParticulas()
     #If Compresion = 1 Then
         Delete_File Windows_Temp_Dir & "particles.ini"
     #End If
-
     
     Exit Sub
 
 CargarParticulas_Err:
     Call RegistrarError(Err.Number, Err.Description, "Module1.CargarParticulas", Erl)
+
     Resume Next
     
 End Sub
 
 Public Sub DibujarMiniMapaParaMAPA()
    
-'    Dim map_x   As Long, map_y As Long
-'    Dim termine As Boolean
-'
-'    On Error Resume Next
-'
-'    Dim offx As Byte
-'    Dim offy As Byte
-'
-'    offx = 13
-'    FrmMain.MiniMapas2.AutoSize = True
-'
-'    FrmMain.MiniMapas2.BackColor = vbBlack
+    '    Dim map_x   As Long, map_y As Long
+    '    Dim termine As Boolean
+    '
+    '    On Error Resume Next
+    '
+    '    Dim offx As Byte
+    '    Dim offy As Byte
+    '
+    '    offx = 13
+    '    FrmMain.MiniMapas2.AutoSize = True
+    '
+    '    FrmMain.MiniMapas2.BackColor = vbBlack
  
-'    For map_y = 7 To 94
-'        For map_x = 13 To 89
-'
-'            If MMiniMap_capa1 Then
-'                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
-'                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(1).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_capa2 Then
-'                If MapData(map_x, map_y).Graphic(2).grhindex > 0 Then
-'                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(2).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_capa3 Then
-'                If MapData(map_x, map_y).Graphic(3).grhindex > 0 Then
-'                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(3).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_capa4 Then
-'                If MapData(map_x, map_y).Graphic(4).grhindex > 0 Then
-'                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(4).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_Npcs Then
-'                If MapData(map_x, map_y).NPCIndex > 0 Then
-'                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbYellow
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_objetos Then
-'                If MapData(map_x, map_y).OBJInfo.objindex > 0 Then
-'                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(ObjData(MapData(map_x, map_y).OBJInfo.objindex).grhindex).MiniMap_color
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_Bloqueos Then
-'                If MapData(map_x, map_y).Blocked > 0 Then
-'                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbRed
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_particulas Then
-'                If MapData(map_x, map_y).particle_Index > 0 Then
-'                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbWhite
-'
-'                End If
-'
-'            End If
-'
-'            If MMiniMap_Nombre Then
-'                FrmMain.MiniMapas2.CurrentX = 20
-'                FrmMain.MiniMapas2.CurrentY = 36
-'                FrmMain.MiniMapas2.Print FrmMain.MapPest(4).Caption
-'
-'            End If
-'
-'        Next map_x
-'    Next map_y
+    '    For map_y = 7 To 94
+    '        For map_x = 13 To 89
+    '
+    '            If MMiniMap_capa1 Then
+    '                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
+    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(1).grhindex).MiniMap_color
+    '
+    '                End If
+    '
+    '            End If
+    '
+    '            If MMiniMap_capa2 Then
+    '                If MapData(map_x, map_y).Graphic(2).grhindex > 0 Then
+    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(2).grhindex).MiniMap_color
+    '
+    '                End If
+    '
+    '            End If
+    '
+    '            If MMiniMap_capa3 Then
+    '                If MapData(map_x, map_y).Graphic(3).grhindex > 0 Then
+    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(3).grhindex).MiniMap_color
+    '
+    '                End If
+    '
+    '            End If
+    '
+    '            If MMiniMap_capa4 Then
+    '                If MapData(map_x, map_y).Graphic(4).grhindex > 0 Then
+    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(4).grhindex).MiniMap_color
+    '
+    '                End If
+    '
+    '            End If
+    '
+    '            If MMiniMap_Npcs Then
+    '                If MapData(map_x, map_y).NPCIndex > 0 Then
+    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbYellow
+    '
+    '                End If
+    '
+    '            End If
+    '
+    '            If MMiniMap_objetos Then
+    '                If MapData(map_x, map_y).OBJInfo.objindex > 0 Then
+    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(ObjData(MapData(map_x, map_y).OBJInfo.objindex).grhindex).MiniMap_color
+    '
+    '                End If
+    '
+    '            End If
+    '
+    '            If MMiniMap_Bloqueos Then
+    '                If MapData(map_x, map_y).Blocked > 0 Then
+    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbRed
+    '
+    '                End If
+    '
+    '            End If
+    '
+    '            If MMiniMap_particulas Then
+    '                If MapData(map_x, map_y).particle_Index > 0 Then
+    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbWhite
+    '
+    '                End If
+    '
+    '            End If
+    '
+    '            If MMiniMap_Nombre Then
+    '                FrmMain.MiniMapas2.CurrentX = 20
+    '                FrmMain.MiniMapas2.CurrentY = 36
+    '                FrmMain.MiniMapas2.Print FrmMain.MapPest(4).Caption
+    '
+    '            End If
+    '
+    '        Next map_x
+    '    Next map_y
 
-'    FrmMain.MiniMapas2.AutoSize = True
-'
-'    FrmMain.MiniMapas2.Refresh
+    '    FrmMain.MiniMapas2.AutoSize = True
+    '
+    '    FrmMain.MiniMapas2.Refresh
  
 End Sub
 

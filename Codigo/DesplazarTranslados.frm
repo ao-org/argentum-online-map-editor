@@ -205,6 +205,7 @@ Public Sub Command1_Click()
     On Error GoTo Command1_Click_Err
     
     Dim X As Byte
+
     Dim y As Byte
 
     For X = 13 To 87
@@ -270,12 +271,12 @@ Public Sub Command1_Click()
 
         Next y
     Next X
-        
     
     Exit Sub
 
 Command1_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "DesplazarTranslados.Command1_Click", Erl)
+
     Resume Next
     
 End Sub

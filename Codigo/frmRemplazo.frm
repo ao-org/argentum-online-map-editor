@@ -481,24 +481,32 @@ Dim Replacing As Integer
 
 Private Sub DesdeCapa_Change()
     DesdeCapa.Text = Val(DesdeCapa.Text)
+
 End Sub
+
 Private Sub txtGrh_Change()
     txtGrh.Text = Val(txtGrh.Text)
+
 End Sub
+
 Private Sub GrhReplaceFrom_Change()
     GrhReplaceFrom.Text = Val(GrhReplaceFrom.Text)
     
     If SameGrh.Value = vbChecked Then
         GrhReplaceTo.Text = GrhReplaceFrom.Text
+
     End If
+
 End Sub
 
 Private Sub GrhReplaceTo_Change()
     GrhReplaceTo.Text = Val(GrhReplaceTo.Text)
+
 End Sub
 
 Private Sub HastaCapa_Change()
     HastaCapa.Text = Val(HastaCapa.Text)
+
 End Sub
 
 Private Sub IterateMaps_Timer()
@@ -509,38 +517,47 @@ Private Sub IterateMaps_Timer()
     If Not FrmMain.MapPest(5).Visible Then
         IterateMaps.Enabled = False
         Exit Sub
+
     End If
 
     Call FrmMain.NextMap
+
 End Sub
 
 Private Sub NpcReplaceFrom_Change()
     NpcReplaceFrom.Text = Val(NpcReplaceFrom.Text)
+
 End Sub
 
 Private Sub NpcReplaceTo_Change()
     NpcReplaceTo.Text = Val(NpcReplaceTo.Text)
+
 End Sub
 
 Private Sub ObjReplaceFrom_Change()
     ObjReplaceFrom.Text = Val(ObjReplaceFrom.Text)
+
 End Sub
 
 Private Sub ObjReplaceTo_Change()
     ObjReplaceTo.Text = Val(ObjReplaceTo.Text)
+
 End Sub
 
 Private Sub Reemplazar_Click(Index As Integer)
 
     If AllMaps.Value = vbChecked Then
         If MsgBox("¿Está seguro que desea remplazar en todos los mapas?", vbYesNo, "Reemplazar") = vbYes Then
+
             Dim FileName As String
+
             FileName = PATH_Save & NameMap_Save & "1.csm"
         
             If FileExist(FileName, vbArchive) = False Then
                 Unload Me
                 MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
                 Exit Sub
+
             End If
             
             Call AbrirMapa(FileName)
@@ -548,33 +565,43 @@ Private Sub Reemplazar_Click(Index As Integer)
             Replacing = Index
 
             IterateMaps.Enabled = True
+
         End If
+
     Else
         Call ReplaceOnMap(Index)
+
     End If
 
 End Sub
 
 Private Sub SameGrh_Click()
+
     If SameGrh.Value = vbChecked Then
         GrhReplaceTo.Text = GrhReplaceFrom.Text
         GrhReplaceTo.Enabled = False
     Else
         GrhReplaceTo.Enabled = True
+
     End If
+
 End Sub
 
 Private Sub TriggerReplaceFrom_Change()
     TriggerReplaceFrom.Text = Val(TriggerReplaceFrom.Text)
+
 End Sub
 
 Private Sub TriggerReplaceTo_Change()
     TriggerReplaceTo.Text = Val(TriggerReplaceTo.Text)
+
 End Sub
 
 Private Sub ReplaceOnMap(ByVal Index As Integer)
+
     Dim ValueFrom As Long, ValueTo As Long
-    Dim X As Integer, y As Integer
+
+    Dim X         As Integer, y As Integer
 
     Select Case Index
 
@@ -583,6 +610,7 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
             ValueTo = Val(GrhReplaceTo.Text)
             
             Dim LayerFrom As Integer, LayerTo As Integer
+
             LayerFrom = Val(DesdeCapa.Text)
             LayerTo = Val(HastaCapa.Text)
 
@@ -590,13 +618,18 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
                 For X = XMinMapSize To XMaxMapSize
 
                     With MapData(X, y)
+
                         If .Graphic(LayerFrom).grhindex = ValueFrom Then
                             .Graphic(LayerFrom).grhindex = 0
                             Call InitGrh(.Graphic(LayerTo), ValueTo)
+
                             If ValueTo = 0 Then
-                            .Blocked = 16
+                                .Blocked = 16
+
                             End If
+
                         End If
+
                     End With
 
                 Next X
@@ -610,15 +643,20 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
                 For X = XMinMapSize To XMaxMapSize
 
                     With MapData(X, y)
+
                         If .OBJInfo.objindex = ValueFrom Then
                             If ValueTo <> 0 Then
                                 Call InitGrh(.ObjGrh, ObjData(ValueTo).grhindex)
                             Else
                                 .ObjGrh.grhindex = 0
                                 .Blocked = 16
+
                             End If
+
                             .OBJInfo.objindex = ValueTo
+
                         End If
+
                     End With
 
                 Next X
@@ -632,14 +670,19 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
                 For X = XMinMapSize To XMaxMapSize
 
                     With MapData(X, y)
+
                         If .NPCIndex = ValueFrom Then
                             If ValueTo <> 0 Then
                                 Call MakeChar(NextOpenChar(), NpcData(ValueTo).Body, NpcData(ValueTo).Head, NpcData(ValueTo).Heading, X, y)
                             Else
                                 Call EraseChar(.CharIndex)
+
                             End If
+
                             .NPCIndex = ValueTo
+
                         End If
+
                     End With
 
                 Next X
@@ -653,9 +696,12 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
                 For X = XMinMapSize To XMaxMapSize
 
                     With MapData(X, y)
+
                         If .Trigger = ValueFrom Then
                             .Trigger = ValueTo
+
                         End If
+
                     End With
 
                 Next X
@@ -671,9 +717,12 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
                 For X = XMinMapSize To XMaxMapSize
 
                     With MapData(X, y)
+
                         If .Graphic(LayerFrom).grhindex = ValueFrom Then
                             .Trigger = ValueTo
+
                         End If
+
                     End With
 
                 Next X
@@ -682,7 +731,6 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
     End Select
 
     MapInfo.Changed = 1
+
 End Sub
-
-
 

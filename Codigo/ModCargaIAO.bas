@@ -1,4 +1,5 @@
 Attribute VB_Name = "ModCargaIAO"
+
 Public FormatoIAO As Boolean
 
 '***************************
@@ -178,13 +179,14 @@ End Type
 
 Public LoadingMap As Boolean
 
-Private MapSize As tMapSize
-Public MapDat   As tMapDat
+Private MapSize   As tMapSize
 
-Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Client_Mode As Boolean = False) As Boolean
+Public MapDat     As tMapDat
+
+Public Function Load_Map_Data_CSM(ByVal MapRoute As String, _
+                                  Optional ByVal Client_Mode As Boolean = False) As Boolean
     
     On Error GoTo Load_Map_Data_CSM_Err
-    
 
     'On Error GoTo ErrorHandler
     ColorAmb = 0 'Luz Base por defecto
@@ -197,25 +199,41 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
     ' Call Borrar_Mapa
 
     Dim ERRORDESC    As String
+
     Dim fh           As Integer
+
     Dim MH           As tMapHeader
+
     Dim Blqs()       As tDatosBloqueados
+
     Dim L1()         As tDatosGrh
+
     Dim L2()         As tDatosGrh
+
     Dim L3()         As tDatosGrh
+
     Dim L4()         As tDatosGrh
+
     Dim Triggers()   As tDatosTrigger
+
     Dim Luces()      As tDatosLuces
+
     Dim Particulas() As tDatosParticulas
+
     Dim Objetos()    As tDatosObjs
+
     Dim NPCs()       As tDatosNPC
+
     Dim TEs()        As tDatosTE
 
     Dim Body         As Integer
+
     Dim Head         As Integer
+
     Dim Heading      As Byte
     
     Dim i            As Long
+
     Dim j            As Long
 
     fh = FreeFile
@@ -350,7 +368,9 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
                         engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
                     Else
+
                         Dim r, g, b As Byte
+
                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
@@ -458,20 +478,20 @@ ErrorHandler:
     MsgBox "Error al cargar el mapa: " & ERRORDESC
 
     If fh <> 0 Then Close fh
-
     
     Exit Function
 
 Load_Map_Data_CSM_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.Load_Map_Data_CSM", Erl)
+
     Resume Next
     
 End Function
 
-Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal Client_Mode As Boolean = False) As Boolean
+Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, _
+                                       Optional ByVal Client_Mode As Boolean = False) As Boolean
     
     On Error GoTo Load_Map_Data_CSM_Err
-    
 
     'On Error GoTo ErrorHandler
     ColorAmb = 0 'Luz Base por defecto
@@ -484,25 +504,41 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
     ' Call Borrar_Mapa
 
     Dim ERRORDESC    As String
+
     Dim fh           As Integer
+
     Dim MH           As tMapHeader
+
     Dim Blqs()       As tDatosBloqueados
+
     Dim L1()         As tDatosGrh
+
     Dim L2()         As tDatosGrh
+
     Dim L3()         As tDatosGrh
+
     Dim L4()         As tDatosGrh
+
     Dim Triggers()   As tDatosTrigger
+
     Dim Luces()      As tDatosLuces
+
     Dim Particulas() As tDatosParticulas
+
     Dim Objetos()    As tDatosObjs
+
     Dim NPCs()       As tDatosNPC
+
     Dim TEs()        As tDatosTE
 
     Dim Body         As Integer
+
     Dim Head         As Integer
+
     Dim Heading      As Byte
     
     Dim i            As Long
+
     Dim j            As Long
 
     fh = FreeFile
@@ -637,7 +673,9 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
                         'engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
                     Else
+
                         Dim r, g, b As Byte
+
                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
@@ -745,12 +783,12 @@ ErrorHandler:
     MsgBox "Error al cargar el mapa: " & ERRORDESC
 
     If fh <> 0 Then Close fh
-
     
     Exit Function
 
 Load_Map_Data_CSM_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.Load_Map_Data_CSM", Erl)
+
     Resume Next
     
 End Function
@@ -760,6 +798,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
     On Error GoTo ErrorHandler
 
     Dim cur$
+
     cur$ = General_Field_Read(i, MapRoute, ".")
     MapRoute = General_Field_Read(1, cur$, ".")
     
@@ -768,22 +807,35 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
     'Debug.Print MapRoute
 
     Dim fh           As Integer
+
     Dim MH           As tMapHeader
+
     Dim Blqs()       As tDatosBloqueados
+
     Dim L1()         As tDatosGrh
+
     Dim L2()         As tDatosGrh
+
     Dim L3()         As tDatosGrh
+
     Dim L4()         As tDatosGrh
+
     Dim Triggers()   As tDatosTrigger
+
     Dim Luces()      As tDatosLuces
+
     Dim Particulas() As tDatosParticulas
+
     Dim Objetos()    As tDatosObjs
+
     Dim NPCs()       As tDatosNPC
+
     Dim TEs()        As tDatosTE
 
     Call establecerVariables
 
     Dim j      As Integer
+
     Dim tmpLng As Long
 
     For j = 1 To 100
@@ -939,12 +991,15 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
     Close fh
 
     Dim Obj     As Integer
+
     Dim NPC     As Integer
+
     Dim hechizo As Integer
 
     If FileExist(App.Path & "\..\Recursos\init\NameMapa.dat", vbNormal) Then
     
         Dim arch As String
+
         arch = App.Path & "\..\Recursos\init\" & "NameMapa.dat"
         Call WriteVar(arch, "NameMapa", FrmMain.MapPest(4).Caption, MapDat.map_name)
 
@@ -978,12 +1033,12 @@ Sub establecerVariables()
     MapDat.zone = MapDat.zone
     MapDat.terrain = MapDat.terrain
     MapDat.base_light = ColorAmb
-
     
     Exit Sub
 
 establecerVariables_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.establecerVariables", Erl)
+
     Resume Next
     
 End Sub
@@ -1006,12 +1061,12 @@ Sub CargarVariables()
     ColorAmb = MapDat.base_light
 
     Call CompletarForms
-
     
     Exit Sub
 
 CargarVariables_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.CargarVariables", Erl)
+
     Resume Next
     
 End Sub
@@ -1037,27 +1092,34 @@ Sub CompletarForms()
     ' Si es un string, es porque usa el sistema viejo.
     ' Lo pasamos al nuevo.
     If Not IsNumeric(MapDat.restrict_mode) Then
+
         ' El único que se usaba era "NEWBIE"
         If UCase$(MapDat.restrict_mode) = "NEWBIE" Then
             MapDat.restrict_mode = "1"
         Else
             MapDat.restrict_mode = "0"
+
         End If
+
     End If
     
     ' Usamos los flags
     Dim FLAGS As Byte
+
     FLAGS = Val(MapDat.restrict_mode)
     
     Dim i As Byte
+
     For i = FrmMain.MapFlags.LBound To FrmMain.MapFlags.UBound
+
         If (FLAGS And 2 ^ i) <> 0 Then
             FrmMain.MapFlags(i).Value = vbChecked
         Else
             FrmMain.MapFlags(i).Value = vbUnchecked
+
         End If
+
     Next
-    
     
     FrmMain.txtMapTerreno = MapDat.terrain
     FrmMain.txtMapZona = MapDat.zone
@@ -1073,9 +1135,11 @@ Sub CompletarForms()
   
     'Colocamos el color de fondo pasandole a la función de vb RGB los valores
     If Val(ColorAmb) <> 0 Then
+
         Dim BackC As Long
     
         Dim r, g, b As Byte
+
         r = (ColorAmb And 16711680) / 65536
         g = (ColorAmb And 65280) / 256
         b = ColorAmb And 255
@@ -1092,13 +1156,16 @@ Sub CompletarForms()
         FrmMain.Picture3.BackColor = ColorAmb
         engine.Map_Base_Light_Set ColorAmb
         FrmMain.Check3.Value = 1
+
     End If
     
     FrmMain.lvlMin.Text = MapDat.level And &HFF
     FrmMain.lvlMax.Text = (MapDat.level And &HFF00) / &H100
     
     If LenB(MapDat.salida) <> 0 Then
+
         Dim Fields() As String
+
         Fields = Split(MapDat.salida, "-")
         FrmMain.OutMap.Text = Val(Fields(0))
         FrmMain.OutX.Text = Val(Fields(1))
@@ -1107,6 +1174,7 @@ Sub CompletarForms()
         FrmMain.OutMap.Text = "0"
         FrmMain.OutX.Text = "0"
         FrmMain.OutY.Text = "0"
+
     End If
 
     LoadingMap = False
@@ -1116,28 +1184,43 @@ End Sub
 Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As String) As Boolean
     
     On Error GoTo Load_Map_Data_CSM_Fast_ConBloqueosViejos_Err
-    
 
     Dim ERRORDESC    As String
+
     Dim fh           As Integer
+
     Dim MH           As tMapHeader
+
     Dim Blqs()       As tDatosBloqueadosOld
+
     Dim L1()         As tDatosGrh
+
     Dim L2()         As tDatosGrh
+
     Dim L3()         As tDatosGrh
+
     Dim L4()         As tDatosGrh
+
     Dim Triggers()   As tDatosTrigger
+
     Dim Luces()      As tDatosLuces
+
     Dim Particulas() As tDatosParticulas
+
     Dim Objetos()    As tDatosObjs
+
     Dim NPCs()       As tDatosNPC
+
     Dim TEs()        As tDatosTE
 
     Dim Body         As Integer
+
     Dim Head         As Integer
+
     Dim Heading      As Byte
     
     Dim i            As Long
+
     Dim j            As Long
     
     fh = FreeFile
@@ -1272,7 +1355,9 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
                         'engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
                     Else
+
                         Dim r, g, b As Byte
+
                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
@@ -1374,12 +1459,12 @@ ErrorHandler:
     MsgBox "Error al cargar el mapa: " & ERRORDESC
 
     If fh <> 0 Then Close fh
-
     
     Exit Function
 
 Load_Map_Data_CSM_Fast_ConBloqueosViejos_Err:
     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.Load_Map_Data_CSM_Fast_ConBloqueosViejos", Erl)
+
     Resume Next
     
 End Function

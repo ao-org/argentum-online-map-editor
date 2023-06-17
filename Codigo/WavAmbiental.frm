@@ -44,12 +44,12 @@ Private Sub List1_Click()
     
     FrmMain.TxtWav.Text = List1.ListIndex + 500
     Unload Me
-
     
     Exit Sub
 
 List1_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "WavAmbiental.List1_Click", Erl)
+
     Resume Next
     
 End Sub

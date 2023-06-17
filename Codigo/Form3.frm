@@ -140,12 +140,12 @@ Public Sub Command1_Click()
     Label5.Caption = MapaActual
     Call HacerTranslados
     Label5.Caption = 0
-
     
     Exit Sub
 
 Command1_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form3.Command1_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -155,6 +155,7 @@ Public Sub LogError(Desc As String)
     On Error GoTo ErrHandler
 
     Dim nfile As Integer
+
     nfile = FreeFile ' obtenemos un canal
     Open App.Path & "\logs\errores.log" For Append Shared As #nfile
     Print #nfile, Date & " " & Time & " " & Desc
@@ -173,15 +174,16 @@ Public Sub HacerTranslados()
     Label5.Caption = MapaActual
 
     Dim X As Integer
-    Dim Y As Integer
+
+    Dim y As Integer
 
     'Izquierda
     X = 13
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -189,12 +191,12 @@ Public Sub HacerTranslados()
     Next
     
     'arriba
-    Y = 10
+    y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -204,10 +206,10 @@ Public Sub HacerTranslados()
     'Derecha
     X = 88
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -215,12 +217,12 @@ Public Sub HacerTranslados()
     Next
     
     'Abajo
-    Y = 91
+    y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -289,10 +291,10 @@ Public Sub HacerTranslados()
     'Izquierda
     X = 13
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -300,12 +302,12 @@ Public Sub HacerTranslados()
     Next
     
     'arriba
-    Y = 10
+    y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -315,10 +317,10 @@ Public Sub HacerTranslados()
     'Derecha
     X = 88
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -326,12 +328,12 @@ Public Sub HacerTranslados()
     Next
     
     'Abajo
-    Y = 91
+    y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -390,10 +392,10 @@ Public Sub HacerTranslados()
     'Izquierda
     X = 13
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -401,12 +403,12 @@ Public Sub HacerTranslados()
     Next
     
     'arriba
-    Y = 10
+    y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -416,10 +418,10 @@ Public Sub HacerTranslados()
     'Derecha
     X = 88
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -427,12 +429,12 @@ Public Sub HacerTranslados()
     Next
     
     'Abajo
-    Y = 91
+    y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -488,10 +490,10 @@ Public Sub HacerTranslados()
     'Izquierda
     X = 13
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -499,12 +501,12 @@ Public Sub HacerTranslados()
     Next
     
     'arriba
-    Y = 10
+    y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -514,10 +516,10 @@ Public Sub HacerTranslados()
     'Derecha
     X = 88
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -525,12 +527,12 @@ Public Sub HacerTranslados()
     Next
     
     'Abajo
-    Y = 91
+    y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
@@ -585,12 +587,12 @@ Public Sub HacerTranslados()
             
     Debug.Print "TERMINADO"
     Unload Me
-
     
     Exit Sub
 
 HacerTranslados_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form3.HacerTranslados", Erl)
+
     Resume Next
     
 End Sub
@@ -598,74 +600,70 @@ End Sub
 Private Sub Form_Load()
     
     On Error GoTo Form_Load_Err
-    
 
     Dim X           As Integer
-    Dim Y           As Integer
+
+    Dim y           As Integer
     
     Dim ObtenerMapa As String
     
     ObtenerMapa = FrmMain.MapPest(4).Caption
     
     Label5.Caption = ReadField(3, ObtenerMapa, Asc("a"))
-    
 
     X = 13
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
 
     Next
-    
 
-    Y = 10
+    y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
 
     Next
-    
 
     X = 88
 
-    For Y = (MinYBorder + 1) To (MaxYBorder - 1)
+    For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
 
     Next
-    
 
-    Y = 91
+    y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, Y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, Y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
 
         End If
 
     Next
-
     
     Exit Sub
 
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form3.Form_Load", Erl)
+
     Resume Next
     
 End Sub

@@ -198,12 +198,12 @@ Private Sub cmdCerrar_Click()
     On Error GoTo cmdCerrar_Click_Err
     
     Me.Hide
-
     
     Exit Sub
 
 cmdCerrar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdCerrar_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -219,17 +219,16 @@ Private Sub cmdDetener_Click()
     '*************************************************
     
     On Error GoTo cmdDetener_Click_Err
-    
 
     cmdEscuchar.Enabled = True
     cmdDetener.Enabled = False
     Play = False
-
     
     Exit Sub
 
 cmdDetener_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdDetener_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -245,17 +244,16 @@ Private Sub cmdEscuchar_Click()
     '*************************************************
     
     On Error GoTo cmdEscuchar_Click_Err
-    
 
     cmdDetener.Enabled = True
     cmdEscuchar.Enabled = False
     Play = True
-
     
     Exit Sub
 
 cmdEscuchar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdEscuchar_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -277,12 +275,12 @@ Private Sub fleMusicas_Click()
     cmdAplicarYCerrar.Enabled = True
 
     If Play = False Then cmdEscuchar.Enabled = True
-
     
     Exit Sub
 
 fleMusicas_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmMusica.fleMusicas_Click", Erl)
+
     Resume Next
     
 End Sub

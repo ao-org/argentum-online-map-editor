@@ -33,62 +33,106 @@ Option Explicit
 Public LightA           As New clsLight
 
 Public Windows_Temp_Dir As String
+
 Public NombreMapa       As String
+
 Public UltimoClickX     As Byte
+
 Public UltimoClickY     As Byte
 
 Public map_base_light   As Long
-Public Declare Function SetPixel Lib "gdi32" (ByVal hdc As Long, ByVal X As Long, ByVal y As Long, ByVal crColor As Long)
+
+Public Declare Function SetPixel _
+               Lib "gdi32" (ByVal hdc As Long, _
+                            ByVal X As Long, _
+                            ByVal y As Long, _
+                            ByVal crColor As Long)
 
 Public formatoAo             As Boolean
 
 Public Llueve                As Byte
+
 Public Nieba                 As Byte
+
 Public nieblaV               As Byte
 
 Public Mp3Music              As Integer
+
 Public MidiMusic             As Integer
+
 Public Ambiente              As String
+
 Public AmbienteNoche         As Integer
+
 Public ColorAmb              As Long
 
 Public Const MSGMod          As String = " há sido modificado." & vbCrLf & "Si no lo guardas perderas todos los cambios ¿Deseas guardarlo?"
+
 Public Const MSGDang         As String = "CUIDADO! Este comando puede arruinar el mapa." & vbCrLf & "¿Estas seguro que desea continuar?"
 
 Public Const ENDL            As String * 2 = vbCrLf
+
 '[Loopzer]
 Public SeleccionIX           As Integer
+
 Public SeleccionFX           As Integer
+
 Public SeleccionIY           As Integer
+
 Public SeleccionFY           As Integer
+
 Public SeleccionAncho        As Integer
+
 Public SeleccionAlto         As Integer
+
 Public Seleccionando         As Boolean
+
 Public SeleccionMap()        As MapBlock
 
 Public DeSeleccionOX         As Integer
+
 Public DeSeleccionOY         As Integer
+
 Public DeSeleccionIX         As Integer
+
 Public DeSeleccionFX         As Integer
+
 Public DeSeleccionIY         As Integer
+
 Public DeSeleccionFY         As Integer
+
 Public DeSeleccionAncho      As Integer
+
 Public DeSeleccionAlto       As Integer
+
 Public DeSeleccionando       As Boolean
+
 Public DeSeleccionMap()      As MapBlock
 
 Public VerBlockeados         As Boolean
+
 Public VerTriggers           As Boolean
+
 Public VerMarco              As Boolean ' Marco
+
 Public VerGrilla             As Boolean ' grilla
+
 Public VerCapa1              As Boolean
+
 Public VerCapa2              As Boolean
+
 Public VerCapa3              As Boolean
+
 Public VerCapa4              As Boolean
+
 Public VerTranslados         As Boolean
+
 Public VerObjetos            As Boolean
+
 Public VerNpcs               As Boolean
+
 Public VerParticulas         As Boolean
+
 Public VerLuces              As Boolean
 '[/Loopzer]
 
@@ -97,29 +141,42 @@ Public Cfg_TrOBJ             As Integer
 
 'Path
 Public IniPath               As String
+
 Public DirGraficos           As String
+
 Public DirMidi               As String
+
 Public DirIndex              As String
+
 Public DirDats               As String
 
 Public IsPlaying             As Boolean
 
 Public bAutoGuardarMapa      As Byte
+
 Public bAutoGuardarMapaCount As Byte
+
 Public HotKeysAllow          As Boolean  ' Control Automatico de HotKeys
+
 Public vMostrando            As Byte
+
 Public WORK                  As Boolean
+
 Public PATH_Save             As String
+
 Public NumMap_Save           As Integer
+
 Public NameMap_Save          As String
 
 ' DX Config
 Public PantallaX             As Integer
+
 Public PantallaY             As Integer
 
 ' [GS] 02/10/06
 ' Client Config
 Public ClienteHeight         As Integer
+
 Public ClienteWidth          As Integer
 
 Public Type tSetupMods
@@ -135,11 +192,14 @@ End Type
 Public ClientSetup   As tSetupMods
 
 Public SobreX        As Byte   ' Posicion X bajo el Cursor
+
 Public SobreY        As Byte   ' Posicion Y bajo el Cursor
 
 ' Radar
 Public MiRadarX      As Integer
+
 Public MiRadarY      As Integer
+
 Public bRefreshRadar As Boolean
 
 Public Type GrhData
@@ -197,7 +257,9 @@ End Enum
 Public GrhData()        As GrhData 'Guarda todos los grh
 
 Public WeaponAnimData() As WeaponAnimData
+
 Public ShieldAnimData() As ShieldAnimData
+
 Public CascoAnimData()  As HeadData
 
 Public Type BodyData
@@ -240,6 +302,7 @@ Type SupData
 End Type
 
 Public MaxSup    As Integer
+
 Public SupData() As SupData
 
 Public Type NpcData
@@ -252,6 +315,7 @@ Public Type NpcData
 End Type
 
 Public NumNPCs   As Long
+
 'Public NumNPCsHOST As Integer
 Public NpcData() As NpcData
 
@@ -272,16 +336,25 @@ Public Type ObjData
 End Type
 
 Public NumOBJs     As Long
+
 Public ObjData()   As ObjData
+
 Public UltimoMapax As String
 
 Public Conexion    As New Connection
+
 Public prgRun      As Boolean
+
 Public CurrentGrh  As Grh
+
 Public Play        As Boolean
+
 Public MapaCargado As Boolean
+
 Public cFPS        As Long
+
 Public dTiempoGT   As Double
+
 Public dLastWalk   As Double
 
 'Hold info about each map
@@ -301,11 +374,11 @@ Public Type MapInfo
     BackUp As Byte
     Changed As Byte ' flag for WorldEditor
     Light As String
-    
 
 End Type
 
 Private Type tZona
+
     Nombre As String
     Mapa As Integer
     X1 As Integer
@@ -329,12 +402,18 @@ Private Type tZona
     NivelMinimo As Integer
     Restringir As String
     ResuSinEfecto As Byte
+
 End Type
+
 Private Type tNpcs
+
     NPCIndex As Integer
     cantidad As Integer
+
 End Type
+
 Private Type tArea
+
     Mapa As Byte
     X1 As Integer
     Y1 As Integer
@@ -342,23 +421,30 @@ Private Type tArea
     Y2 As Integer
     NPCs As Byte
     NPC() As tNpcs
+
 End Type
 
-Public UserMap As Integer
+Public UserMap           As Integer
 
-Public Zonas()  As tZona
-Public Areas()  As tArea
-Public NumZonas As Integer
-Public NumAreas As Integer
+Public Zonas()           As tZona
 
-Public SelZona As Integer
+Public Areas()           As tArea
+
+Public NumZonas          As Integer
+
+Public NumAreas          As Integer
+
+Public SelZona           As Integer
 '********** CONSTANTS ***********
 'Heading Constants
 
 'Map sizes in tiles
 Public Const XMaxMapSize As Byte = 100
+
 Public Const XMinMapSize As Byte = 1
+
 Public Const YMaxMapSize As Byte = 100
+
 Public Const YMinMapSize As Byte = 1
 
 '********** TYPES ***********
@@ -380,6 +466,7 @@ End Type
 
 Rem Particle Groups
 Public ParticulasTotales As Integer
+
 Public StreamData()      As Stream
 
 'Lista de cabezas
@@ -483,8 +570,11 @@ End Type
 '********** Public VARS ***********
 'Where the map borders are.. Set during load
 Public MinXBorder                                                                                 As Byte
+
 Public MaxXBorder                                                                                 As Byte
+
 Public MinYBorder                                                                                 As Byte
+
 Public MaxYBorder                                                                                 As Byte
 
 'Object Constants
@@ -492,6 +582,7 @@ Public Const MAX_INVENORY_OBJS                                                  
 
 ' Deshacer
 Public Const maxDeshacer                                                                          As Integer = 30
+
 Public MapData_Deshacer(1 To maxDeshacer, XMinMapSize To XMaxMapSize, YMinMapSize To YMaxMapSize) As MapBlock
 
 Type tDeshacerInfo
@@ -506,7 +597,9 @@ Public MapData_Deshacer_Info(1 To maxDeshacer) As tDeshacerInfo
 '********** Public ARRAYS ***********
 
 Public MapData()                               As MapBlock 'Holds map data for current map
+
 Public MapInfo                                 As MapInfo 'Holds map info for current map
+
 Public CharList(1 To 10000)                    As char 'Holds info about all characters on map
 
 'Encabezado bmp
@@ -540,27 +633,38 @@ End Type
 Public LastSoundBufferUsed As Integer
 
 Public gDespX              As Integer
+
 Public gDespY              As Integer
 
 'User status vars
 Public CurMap              As Integer 'Current map loaded
+
 Public UserIndex           As Integer
+
 Global UserBody            As Integer
+
 Global UserHead            As Integer
+
 Public UserPos             As Position 'Holds current user pos
+
 Public AddtoUserPos        As Position 'For moving user
+
 Public UserCharIndex       As Integer
 
 Public EngineRun           As Boolean
+
 Public FramesPerSec        As Integer
+
 Public FramesPerSecCounter As Long
 
 'Main view size size in tiles
 Public WindowTileWidth     As Integer
+
 Public WindowTileHeight    As Integer
 
 'Pixel offset of main view screen from 0,0
 Public MainViewTop         As Integer
+
 Public MainViewLeft        As Integer
 
 'How many tiles the engine "looks ahead" when
@@ -572,6 +676,7 @@ Public DisplayFormhWnd     As Long
 
 'Tile size in pixels
 Public TilePixelHeight     As Integer
+
 Public TilePixelWidth      As Integer
 
 'Map editor variables
@@ -579,30 +684,70 @@ Public WalkMode            As Boolean
 
 'Totals
 Public NumMaps             As Integer 'Number of maps
+
 Public Numheads            As Integer
+
 Public NumGrhFiles         As Long 'Number of bmps
+
 Public MaxGrhs             As Long 'Number of Grhs
+
 Public NumChars            As Integer
+
 Public LastChar            As Integer
 
 '********** Direct X ***********
 Public MainViewRect        As RECT
+
 Public MainDestRect        As RECT
+
 Public MainViewWidth       As Integer
+
 Public MainViewHeight      As Integer
+
 Public BackBufferRect      As RECT
 
 '********** OUTSIDE FUNCTIONS ***********
 'Good old BitBlt
-Public Declare Function BitBlt Lib "gdi32" (ByVal hDestDC As Long, ByVal X As Long, ByVal y As Long, ByVal nWidth As Long, ByVal nHeight As Long, ByVal hSrcDC As Long, ByVal xSrc As Long, ByVal ySrc As Long, ByVal dwRop As Long) As Long
+Public Declare Function BitBlt _
+               Lib "gdi32" (ByVal hDestDC As Long, _
+                            ByVal X As Long, _
+                            ByVal y As Long, _
+                            ByVal nWidth As Long, _
+                            ByVal nHeight As Long, _
+                            ByVal hSrcDC As Long, _
+                            ByVal xSrc As Long, _
+                            ByVal ySrc As Long, _
+                            ByVal dwRop As Long) As Long
 
 'Sound stuff
-Public Declare Function mciSendString Lib "winmm.dll" Alias "mciSendStringA" (ByVal lpstrCommand As String, ByVal lpstrReturnString As String, ByVal uRetrunLength As Long, ByVal hwndCallback As Long) As Long
-Public Declare Function sndPlaySound Lib "winmm.dll" Alias "sndPlaySoundA" (ByVal lpszSoundName As String, ByVal uFlags As Long) As Long
+Public Declare Function mciSendString _
+               Lib "winmm.dll" _
+               Alias "mciSendStringA" (ByVal lpstrCommand As String, _
+                                       ByVal lpstrReturnString As String, _
+                                       ByVal uRetrunLength As Long, _
+                                       ByVal hwndCallback As Long) As Long
+
+Public Declare Function sndPlaySound _
+               Lib "winmm.dll" _
+               Alias "sndPlaySoundA" (ByVal lpszSoundName As String, _
+                                      ByVal uFlags As Long) As Long
 
 'For Get and Write Var
-Public Declare Function writeprivateprofilestring Lib "kernel32" Alias "WritePrivateProfileStringA" (ByVal lpApplicationname As String, ByVal lpKeyname As Any, ByVal lpString As String, ByVal lpfilename As String) As Long
-Public Declare Function GetPrivateProfileString Lib "kernel32" Alias "GetPrivateProfileStringA" (ByVal lpApplicationname As String, ByVal lpKeyname As Any, ByVal lpdefault As String, ByVal lpreturnedstring As String, ByVal nSize As Long, ByVal lpfilename As String) As Long
+Public Declare Function writeprivateprofilestring _
+               Lib "kernel32" _
+               Alias "WritePrivateProfileStringA" (ByVal lpApplicationname As String, _
+                                                   ByVal lpKeyname As Any, _
+                                                   ByVal lpString As String, _
+                                                   ByVal lpfilename As String) As Long
+
+Public Declare Function GetPrivateProfileString _
+               Lib "kernel32" _
+               Alias "GetPrivateProfileStringA" (ByVal lpApplicationname As String, _
+                                                 ByVal lpKeyname As Any, _
+                                                 ByVal lpdefault As String, _
+                                                 ByVal lpreturnedstring As String, _
+                                                 ByVal nSize As Long, _
+                                                 ByVal lpfilename As String) As Long
 
 'For KeyInput
 Public Declare Function GetKeyState Lib "user32" (ByVal nVirtKey As Long) As Integer

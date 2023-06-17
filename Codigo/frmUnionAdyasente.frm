@@ -1036,18 +1036,19 @@ Private Sub Aplicar_Click(Index As Integer)
     On Error GoTo Aplicar_Click_Err
     
     Dim i As Byte
+
     cmdAplicar.Enabled = False
 
     For i = 0 To 3
 
         If Aplicar(i).Value = 1 Then cmdAplicar.Enabled = True
     Next
-
     
     Exit Sub
 
 Aplicar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Aplicar_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -1061,6 +1062,7 @@ Private Sub cmdAplicar_Click()
     On Error Resume Next
 
     Dim y As Integer
+
     Dim X As Integer
 
     If Not MapaCargado Then
@@ -1086,6 +1088,7 @@ Private Sub cmdAplicar_Click()
                     MapData(X, y).TileExit.X = X
                     MapData(X, y).TileExit.y = PosLim(4).Text
                     MapInfo.Changed = 1
+
                 End If
 
             End If
@@ -1135,6 +1138,7 @@ Private Sub cmdAplicar_Click()
                     MapData(X, y).TileExit.X = X
                     MapData(X, y).TileExit.y = PosLim(5).Text
                     MapInfo.Changed = 1
+
                 End If
 
             End If
@@ -1159,6 +1163,7 @@ Private Sub cmdAplicar_Click()
                     MapData(X, y).TileExit.X = PosLim(7).Text
                     MapData(X, y).TileExit.y = y
                     MapInfo.Changed = 1
+
                 End If
 
             End If
@@ -1190,6 +1195,7 @@ Private Sub cmdCancelar_Click()
 
 cmdCancelar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.cmdCancelar_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -1203,12 +1209,12 @@ Private Sub cmdDefault_Click()
     On Error GoTo cmdDefault_Click_Err
     
     Me.PopupMenu mnuDefault
-
     
     Exit Sub
 
 cmdDefault_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.cmdDefault_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -1226,6 +1232,7 @@ Private Sub LeerMapaExit()
     On Error Resume Next
 
     Dim X As Integer
+
     Dim y As Integer
 
     ' ARRIBA
@@ -1290,8 +1297,6 @@ Private Sub LeerMapaExit()
 
 End Sub
 
-
-
 Private Sub Form_Load()
     '*************************************************
     'Author: ^[GS]^
@@ -1302,12 +1307,12 @@ Private Sub Form_Load()
     
     Call mnuBasica_Click
     frmUnionAdyacente.lblMapaAct.Caption = FrmMain.Label16.Caption
-
     
     Exit Sub
 
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Form_Load", Erl)
+
     Resume Next
     
 End Sub
@@ -1321,12 +1326,12 @@ Private Sub Mapa_Change(Index As Integer)
     On Error GoTo Mapa_Change_Err
     
     Aplicar(Index).Value = 1
-
     
     Exit Sub
 
 Mapa_Change_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_Change", Erl)
+
     Resume Next
     
 End Sub
@@ -1334,7 +1339,6 @@ End Sub
 Private Sub Mapa_KeyPress(Index As Integer, KeyAscii As Integer)
     
     On Error GoTo Mapa_KeyPress_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
@@ -1345,12 +1349,12 @@ Private Sub Mapa_KeyPress(Index As Integer, KeyAscii As Integer)
         Exit Sub
 
     End If
-
     
     Exit Sub
 
 Mapa_KeyPress_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_KeyPress", Erl)
+
     Resume Next
     
 End Sub
@@ -1358,7 +1362,6 @@ End Sub
 Private Sub Mapa_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
     
     On Error GoTo Mapa_KeyUp_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
@@ -1366,12 +1369,12 @@ Private Sub Mapa_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
     '*************************************************
     If LenB(Mapa(Index).Text) = 0 Then Mapa(Index).Text = 0
     If Mapa(Index).Text > 1024 Then Mapa(Index).Text = 1024
-
     
     Exit Sub
 
 Mapa_KeyUp_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_KeyUp", Erl)
+
     Resume Next
     
 End Sub
@@ -1383,15 +1386,14 @@ Private Sub mnuBasica_Click()
     '*************************************************
     
     On Error GoTo mnuBasica_Click_Err
-    
 
     Call LeerMapaExit
-
     
     Exit Sub
 
 mnuBasica_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuBasica_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -1413,12 +1415,12 @@ Private Sub mnuLegal_Click()
     PosLim(6).Text = MinXBorder + 1
     PosLim(7).Text = MaxXBorder - 1
     Call LeerMapaExit
-
     
     Exit Sub
 
 mnuLegal_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuLegal_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -1440,12 +1442,12 @@ Private Sub mnuUlla_Click()
     PosLim(6).Text = 10
     PosLim(7).Text = 91
     Call LeerMapaExit
-
     
     Exit Sub
 
 mnuUlla_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuUlla_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -1457,19 +1459,18 @@ Private Sub PosLim_KeyPress(Index As Integer, KeyAscii As Integer)
     '*************************************************
     
     On Error GoTo PosLim_KeyPress_Err
-    
 
     If IsNumeric(Chr(KeyAscii)) = False And KeyAscii <> 8 Then
         KeyAscii = 0
         Exit Sub
 
     End If
-
     
     Exit Sub
 
 PosLim_KeyPress_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.PosLim_KeyPress", Erl)
+
     Resume Next
     
 End Sub
@@ -1487,6 +1488,7 @@ Private Sub PosLim_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
     If PosLim(Index).Text < 1 Then PosLim(Index) = 1
 
     Dim y As Integer
+
     Dim X As Integer
 
     ' ARRIBA

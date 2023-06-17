@@ -286,12 +286,12 @@ Private Sub cmdCerrar_Click()
     On Error GoTo cmdCerrar_Click_Err
     
     Unload Me
-
     
     Exit Sub
 
 cmdCerrar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdCerrar_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -309,6 +309,7 @@ Private Sub ActalizarObjetos()
     On Error Resume Next
 
     Dim y As Integer
+
     Dim X As Integer
 
     If Not MapaCargado Then
@@ -344,6 +345,7 @@ Private Sub ActalizarNPCs()
     On Error Resume Next
 
     Dim y As Integer
+
     Dim X As Integer
 
     If Not MapaCargado Then
@@ -380,6 +382,7 @@ Private Sub ActalizarCapa2()
     On Error Resume Next
 
     Dim y As Integer
+
     Dim X As Integer
 
     If Not MapaCargado Then
@@ -411,6 +414,7 @@ Private Sub ActalizarCapa1()
     On Error Resume Next
 
     Dim y As Integer
+
     Dim X As Integer
 
     If Not MapaCargado Then
@@ -442,6 +446,7 @@ Private Sub ActalizarCapa3()
     On Error Resume Next
 
     Dim y As Integer
+
     Dim X As Integer
 
     If Not MapaCargado Then
@@ -473,6 +478,7 @@ Private Sub ActalizarCapa4()
     On Error Resume Next
 
     Dim y As Integer
+
     Dim X As Integer
 
     If Not MapaCargado Then
@@ -508,6 +514,7 @@ Private Sub ActalizarTranslados()
     On Error Resume Next
 
     Dim y As Integer
+
     Dim X As Integer
 
     If Not MapaCargado Then
@@ -549,12 +556,12 @@ Private Sub cmdNPCs_Click()
     On Error GoTo cmdNPCs_Click_Err
     
     Call ActalizarNPCs
-
     
     Exit Sub
 
 cmdNPCs_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdNPCs_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -568,12 +575,12 @@ Private Sub cmdObjetos_Click()
     On Error GoTo cmdObjetos_Click_Err
     
     Call ActalizarObjetos
-
     
     Exit Sub
 
 cmdObjetos_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdObjetos_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -587,12 +594,12 @@ Private Sub cmdTranslados_Click()
     On Error GoTo cmdTranslados_Click_Err
     
     Call ActalizarTranslados
-
     
     Exit Sub
 
 cmdTranslados_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdTranslados_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -602,12 +609,12 @@ Private Sub lvButtons_H1_Click()
     On Error GoTo lvButtons_H1_Click_Err
     
     Call ActalizarCapa2
-
     
     Exit Sub
 
 lvButtons_H1_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H1_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -617,12 +624,12 @@ Private Sub lvButtons_H2_Click()
     On Error GoTo lvButtons_H2_Click_Err
     
     Call ActalizarCapa1
-
     
     Exit Sub
 
 lvButtons_H2_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H2_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -632,12 +639,12 @@ Private Sub lvButtons_H3_Click()
     On Error GoTo lvButtons_H3_Click_Err
     
     Call ActalizarCapa3
-
     
     Exit Sub
 
 lvButtons_H3_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H3_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -647,12 +654,12 @@ Private Sub lvButtons_H4_Click()
     On Error GoTo lvButtons_H4_Click_Err
     
     Call ActalizarCapa4
-
     
     Exit Sub
 
 lvButtons_H4_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H4_Click", Erl)
+
     Resume Next
     
 End Sub

@@ -133,12 +133,12 @@ Private Sub cmdCerrar_Click()
     On Error GoTo cmdCerrar_Click_Err
     
     Unload Me
-
     
     Exit Sub
 
 cmdCerrar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.cmdCerrar_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -152,37 +152,36 @@ Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     
     Me.Icon = FrmMain.Icon
-
     
     Exit Sub
 
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.Form_Load", Erl)
+
     Resume Next
     
 End Sub
 
-Private Sub txtGRH_Change()
+Private Sub txtGrh_Change()
     
     On Error GoTo txtGRH_Change_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 01/11/08
     '*************************************************
-    If txtGRH.Text <> "" And IsNumeric(txtGRH.Text) = True Then
-        If txtGRH.Text > MaxGrhs Then Exit Sub
-        If txtGRH.Text < 1 Then Exit Sub
-        lblBMP.Caption = GrhData(txtGRH.Text).FileNum
+    If txtGrh.Text <> "" And IsNumeric(txtGrh.Text) = True Then
+        If txtGrh.Text > MaxGrhs Then Exit Sub
+        If txtGrh.Text < 1 Then Exit Sub
+        lblBMP.Caption = GrhData(txtGrh.Text).FileNum
 
     End If
-
     
     Exit Sub
 
 txtGRH_Change_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.txtGRH_Change", Erl)
+
     Resume Next
     
 End Sub
@@ -190,7 +189,6 @@ End Sub
 Private Sub txtGRH_KeyPress(KeyAscii As Integer)
     
     On Error GoTo txtGRH_KeyPress_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
@@ -200,12 +198,12 @@ Private Sub txtGRH_KeyPress(KeyAscii As Integer)
         KeyAscii = 0
 
     End If
-
     
     Exit Sub
 
 txtGRH_KeyPress_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.txtGRH_KeyPress", Erl)
+
     Resume Next
     
 End Sub

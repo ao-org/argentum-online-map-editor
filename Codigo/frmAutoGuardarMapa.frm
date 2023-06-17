@@ -189,7 +189,6 @@ Option Explicit
 Private Sub cmdAceptar_Click()
     
     On Error GoTo cmdAceptar_Click_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
@@ -209,12 +208,12 @@ Private Sub cmdAceptar_Click()
     FrmMain.TimAutoGuardarMapa.Enabled = True
     FrmMain.mnuAutoGuardarMapas.Checked = True
     Unload Me
-
     
     Exit Sub
 
 cmdAceptar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdAceptar_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -228,12 +227,12 @@ Private Sub cmdCerrar_Click()
     On Error GoTo cmdCerrar_Click_Err
     
     Unload Me
-
     
     Exit Sub
 
 cmdCerrar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdCerrar_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -249,12 +248,12 @@ Private Sub cmdDetener_Click()
     FrmMain.TimAutoGuardarMapa.Enabled = False
     FrmMain.mnuAutoGuardarMapas.Checked = False
     Unload Me
-
     
     Exit Sub
 
 cmdDetener_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdDetener_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -268,12 +267,12 @@ Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     
     cmbMinutos.Text = bAutoGuardarMapa
-
     
     Exit Sub
 
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.Form_Load", Erl)
+
     Resume Next
     
 End Sub

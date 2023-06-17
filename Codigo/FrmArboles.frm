@@ -139,13 +139,14 @@ Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     
     Dim lR As Long
-    lR = SetTopMostWindow(FrmArboles.hWnd, True)
 
+    lR = SetTopMostWindow(FrmArboles.hWnd, True)
     
     Exit Sub
 
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmArboles.Form_Load", Erl)
+
     Resume Next
     
 End Sub
@@ -155,14 +156,21 @@ Private Sub Insertar_Click()
     On Error GoTo Insertar_Click_Err
     
     Dim cantidad As Long
+
     Dim bloquear As Byte
+
     Dim objeto   As Long
+
     Dim X        As Byte
+
     Dim y        As Byte
+
     Dim i        As Long
 
     Dim BuscarX  As Byte
+
     Dim BuscarY  As Byte
+
     Dim poner    As Boolean
 
     cantidad = Text1.Text
@@ -171,9 +179,13 @@ Private Sub Insertar_Click()
     bloquear = check1
 
     Dim minx As Byte
+
     Dim maxx As Byte
+
     Dim miny As Byte
+
     Dim maxy As Byte
+
     maxy = 8
     miny = 8
     minx = 8
@@ -356,12 +368,12 @@ Private Sub Insertar_Click()
     Call DibujarMiniMapa
     DibujarMiniMapaParaMAPA
     MapInfo.Changed = 1
-
     
     Exit Sub
 
 Insertar_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmArboles.Insertar_Click", Erl)
+
     Resume Next
     
 End Sub

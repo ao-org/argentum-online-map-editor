@@ -174,15 +174,16 @@ Public Sub Command1_Click()
     Call CopiarSeleccion
     MapInfo.Changed = 1
     FrmMain.mnuGuardarMapa_Click
-
     
     Exit Sub
 
 Command1_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Command1_Click", Erl)
+
     Resume Next
     
 End Sub
+
 Public Sub Command2_Click()
     'copiar izquierdo
     
@@ -195,12 +196,12 @@ Public Sub Command2_Click()
     Call CopiarSeleccion
     MapInfo.Changed = 1
     FrmMain.mnuGuardarMapa_Click
-
     
     Exit Sub
 
 Command2_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Command2_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -217,12 +218,12 @@ Public Sub Command3_Click()
     Call CopiarSeleccion
     MapInfo.Changed = 1
     FrmMain.mnuGuardarMapa_Click
-
     
     Exit Sub
 
 Command3_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Command3_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -239,12 +240,12 @@ Public Sub Command4_Click()
     Call CopiarSeleccion
     MapInfo.Changed = 1
     FrmMain.mnuGuardarMapa_Click
-
     
     Exit Sub
 
 Command4_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Command4_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -252,7 +253,6 @@ End Sub
 Public Sub Command5_Click()
     
     On Error GoTo Command5_Click_Err
-    
 
     'Pegar Inferior OK!
     If lblMapaNorte.Caption <> "Norte" Then
@@ -274,12 +274,12 @@ Public Sub Command5_Click()
         Unload Me
 
     End If
-
     
     Exit Sub
 
 Command5_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Command5_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -288,7 +288,6 @@ Public Sub Command6_Click()
     'pegar superior
     
     On Error GoTo Command6_Click_Err
-    
 
     If lblMapaSur.Caption <> "Sur" Then
         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaSur.Caption) & ".csm", vbArchive) = True Then
@@ -309,12 +308,12 @@ Public Sub Command6_Click()
         Unload Me
 
     End If
-
     
     Exit Sub
 
 Command6_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Command6_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -322,7 +321,6 @@ End Sub
 Public Sub Command7_Click()
     
     On Error GoTo Command7_Click_Err
-    
 
     'pegar derecho OK!
     If lblMapaOeste.Caption <> "Oeste" Then
@@ -340,16 +338,16 @@ Public Sub Command7_Click()
         Call PegarSeleccion
         Call modEdicion.Bloquear_Bordes
         MapInfo.Changed = 1
-        UserPos.x = 83
+        UserPos.X = 83
         Unload Me
 
     End If
-
     
     Exit Sub
 
 Command7_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Command7_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -357,7 +355,6 @@ End Sub
 Public Sub Command8_Click()
     
     On Error GoTo Command8_Click_Err
-    
 
     'pegar izquierdo OK!
     If lblMapaEste.Caption <> "Este" Then
@@ -375,16 +372,16 @@ Public Sub Command8_Click()
         Call PegarSeleccion
         Call modEdicion.Bloquear_Bordes
         MapInfo.Changed = 1
-        UserPos.x = 19
+        UserPos.X = 19
         Unload Me
 
     End If
-
     
     Exit Sub
 
 Command8_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Command8_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -393,19 +390,21 @@ Public Sub VerMapaTraslado()
     
     On Error GoTo VerMapaTraslado_Err
     
-    Dim x As Integer
+    Dim X As Integer
+
     Dim y As Integer
     
     'Izquierda
-    x = 13
+    X = 13
 
     For y = (11) To (90)
 
-        If MapData(x, y).TileExit.Map <> 0 Then
-            lblMapaOeste.Caption = MapData(x, y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            lblMapaOeste.Caption = MapData(X, y).TileExit.Map
             Exit For
         Else
-        'Debug.Print "NO hay traslados"
+
+            'Debug.Print "NO hay traslados"
         End If
 
     Next
@@ -413,27 +412,29 @@ Public Sub VerMapaTraslado()
     'arriba
     y = 10
 
-    For x = (14) To (87)
+    For X = (14) To (87)
 
-        If MapData(x, y).TileExit.Map <> 0 Then
-            lblMapaNorte.Caption = MapData(x, y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            lblMapaNorte.Caption = MapData(X, y).TileExit.Map
             Exit For
         Else
-        'Debug.Print "NO hay traslados"
+
+            'Debug.Print "NO hay traslados"
         End If
 
     Next
     
     'Derecha
-    x = 88
+    X = 88
 
     For y = (11) To (90)
 
-        If MapData(x, y).TileExit.Map <> 0 Then
-            lblMapaEste.Caption = MapData(x, y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            lblMapaEste.Caption = MapData(X, y).TileExit.Map
             Exit For
         Else
-        'Debug.Print "NO hay traslados"
+
+            'Debug.Print "NO hay traslados"
         End If
 
     Next
@@ -441,22 +442,23 @@ Public Sub VerMapaTraslado()
     'Abajo
     y = 91
 
-    For x = (14) To (87)
+    For X = (14) To (87)
 
-        If MapData(x, y).TileExit.Map <> 0 Then
-            lblMapaSur.Caption = MapData(x, y).TileExit.Map
+        If MapData(X, y).TileExit.Map <> 0 Then
+            lblMapaSur.Caption = MapData(X, y).TileExit.Map
             Exit For
         Else
-        'Debug.Print "NO hay traslados"
+
+            'Debug.Print "NO hay traslados"
         End If
 
     Next
-
     
     Exit Sub
 
 VerMapaTraslado_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.VerMapaTraslado", Erl)
+
     Resume Next
     
 End Sub
@@ -471,12 +473,12 @@ Private Sub Form_Load()
     If lblMapaEste.Caption = "Este" Then Form2.Command3.Visible = False
     If lblMapaOeste.Caption = "Oeste" Then Form2.Command2.Visible = False
     If lblMapaOeste.Caption = "Norte" Then Form2.Command1.Visible = False
-
     
     Exit Sub
 
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form2.Form_Load", Erl)
+
     Resume Next
     
 End Sub

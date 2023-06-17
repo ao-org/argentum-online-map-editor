@@ -14,8 +14,11 @@ Public Type D3D8Textures
 End Type
 
 Public dX        As DirectX8
+
 Public D3D       As Direct3D8
+
 Public D3DDevice As Direct3DDevice8
+
 Public D3DX      As D3DX8
 
 Public Type TLVERTEX
@@ -47,9 +50,13 @@ Public Type TLVERTEX2
 End Type
 
 Public Const PI   As Single = 3.14159265358979
+
 Public base_light As Long
+
 Public day_r_old  As Byte
+
 Public day_g_old  As Byte
+
 Public day_b_old  As Byte
 
 Type luzxhora
@@ -67,7 +74,12 @@ Public engine           As New clsDX8Engine
 'JOJOJO
 
 'To get free bytes in drive
-Private Declare Function GetDiskFreeSpace Lib "kernel32" Alias "GetDiskFreeSpaceExA" (ByVal lpRootPathName As String, FreeBytesToCaller As Currency, BytesTotal As Currency, FreeBytesTotal As Currency) As Long
+Private Declare Function GetDiskFreeSpace _
+                Lib "kernel32" _
+                Alias "GetDiskFreeSpaceExA" (ByVal lpRootPathName As String, _
+                                             FreeBytesToCaller As Currency, _
+                                             BytesTotal As Currency, _
+                                             FreeBytesTotal As Currency) As Long
 
 'To get free bytes in RAM
 
@@ -93,14 +105,15 @@ Public Function General_Bytes_To_Megabytes(Bytes As Double) As Double
     On Error GoTo General_Bytes_To_Megabytes_Err
     
     Dim dblAns As Double
+
     dblAns = (Bytes / 1024) / 1024
     General_Bytes_To_Megabytes = Format(dblAns, "###,###,##0.00")
-
     
     Exit Function
 
 General_Bytes_To_Megabytes_Err:
     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Bytes_To_Megabytes", Erl)
+
     Resume Next
     
 End Function
@@ -111,15 +124,16 @@ Public Function General_Get_Free_Ram() As Double
     On Error GoTo General_Get_Free_Ram_Err
     
     Dim dblAns As Double
+
     GlobalMemoryStatus pUdtMemStatus
     dblAns = pUdtMemStatus.dwAvailPhys
     General_Get_Free_Ram = General_Bytes_To_Megabytes(dblAns)
-
     
     Exit Function
 
 General_Get_Free_Ram_Err:
     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Get_Free_Ram", Erl)
+
     Resume Next
     
 End Function
@@ -130,20 +144,22 @@ Public Function General_Get_Free_Ram_Bytes() As Long
     
     GlobalMemoryStatus pUdtMemStatus
     General_Get_Free_Ram_Bytes = pUdtMemStatus.dwAvailPhys
-
     
     Exit Function
 
 General_Get_Free_Ram_Bytes_Err:
     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Get_Free_Ram_Bytes", Erl)
+
     Resume Next
     
 End Function
 
-Public Function ARGB(ByVal r As Long, ByVal g As Long, ByVal b As Long, ByVal A As Long) As Long
+Public Function ARGB(ByVal r As Long, _
+                     ByVal g As Long, _
+                     ByVal b As Long, _
+                     ByVal A As Long) As Long
     
     On Error GoTo ARGB_Err
-    
         
     Dim c As Long
         
@@ -162,12 +178,12 @@ Public Function ARGB(ByVal r As Long, ByVal g As Long, ByVal b As Long, ByVal A 
     End If
     
     ARGB = c
-
     
     Exit Function
 
 ARGB_Err:
     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.ARGB", Erl)
+
     Resume Next
     
 End Function

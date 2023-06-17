@@ -60,18 +60,35 @@ Public Type typDevMODE
 
 End Type
 
-Public Declare Function EnumDisplaySettings Lib "user32" Alias "EnumDisplaySettingsA" (ByVal lpszDeviceName As Long, ByVal iModeNum As Long, lptypDevMode As Any) As Boolean
-Public Declare Function ChangeDisplaySettings Lib "user32" Alias "ChangeDisplaySettingsA" (lptypDevMode As Any, ByVal dwFlags As Long) As Long
+Public Declare Function EnumDisplaySettings _
+               Lib "user32" _
+               Alias "EnumDisplaySettingsA" (ByVal lpszDeviceName As Long, _
+                                             ByVal iModeNum As Long, _
+                                             lptypDevMode As Any) As Boolean
+
+Public Declare Function ChangeDisplaySettings _
+               Lib "user32" _
+               Alias "ChangeDisplaySettingsA" (lptypDevMode As Any, _
+                                               ByVal dwFlags As Long) As Long
 
 Public Const CCDEVICENAME = 32
+
 Public Const CCFORMNAME = 32
+
 Public Const DM_BITSPERPEL = &H40000
+
 Public Const DM_PELSWIDTH = &H80000
+
 Public Const DM_DISPLAYFREQUENCY = &H400000
+
 Public Const DM_PELSHEIGHT = &H100000
+
 Public Const CDS_UPDATEREGISTRY = &H1
+
 Public Const CDS_TEST = &H4
+
 Public Const DISP_CHANGE_SUCCESSFUL = 0
+
 Public Const DISP_CHANGE_RESTART = 1
 
 Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
@@ -87,20 +104,21 @@ Public Sub CheckKeys()
     '*************************************************
     
     On Error GoTo CheckKeys_Err
-    
 
     If HotKeysAllow = False Then Exit Sub
 
     If GetKeyState(vbKeyUp) < 0 Then
         If UserPos.y < 1 Then Exit Sub ' 15
-            If LegalPos(UserPos.X, UserPos.y - 1) And WalkMode = True Then
-                If dLastWalk + 100 > GetTickCount Then Exit Sub
-                UserPos.y = UserPos.y - 1
-                MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
-                dLastWalk = GetTickCount
-            ElseIf WalkMode = False Then
-                UserPos.y = UserPos.y - 1
-            End If
+        If LegalPos(UserPos.X, UserPos.y - 1) And WalkMode = True Then
+            If dLastWalk + 100 > GetTickCount Then Exit Sub
+            UserPos.y = UserPos.y - 1
+            MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
+            dLastWalk = GetTickCount
+        ElseIf WalkMode = False Then
+            UserPos.y = UserPos.y - 1
+
+        End If
+
         bRefreshRadar = True ' Radar
         FrmMain.SetFocus
         Exit Sub
@@ -109,14 +127,16 @@ Public Sub CheckKeys()
 
     If GetKeyState(vbKeyRight) < 0 Then
         If UserPos.X > XMaxMapSize Then Exit Sub ' 82
-            If LegalPos(UserPos.X + 1, UserPos.y) And WalkMode = True Then
-                If dLastWalk + 100 > GetTickCount Then Exit Sub
-                UserPos.X = UserPos.X + 1
-                MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
-                dLastWalk = GetTickCount
-            ElseIf WalkMode = False Then
-                UserPos.X = UserPos.X + 1
-            End If
+        If LegalPos(UserPos.X + 1, UserPos.y) And WalkMode = True Then
+            If dLastWalk + 100 > GetTickCount Then Exit Sub
+            UserPos.X = UserPos.X + 1
+            MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
+            dLastWalk = GetTickCount
+        ElseIf WalkMode = False Then
+            UserPos.X = UserPos.X + 1
+
+        End If
+
         bRefreshRadar = True ' Radar
         FrmMain.SetFocus
         Exit Sub
@@ -125,14 +145,15 @@ Public Sub CheckKeys()
 
     If GetKeyState(vbKeyDown) < 0 Then
         If UserPos.y > XMaxMapSize Then Exit Sub ' 86
-            If LegalPos(UserPos.X, UserPos.y + 1) And WalkMode = True Then
-                If dLastWalk + 100 > GetTickCount Then Exit Sub
-                UserPos.y = UserPos.y + 1
-                MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
-                dLastWalk = GetTickCount
-            ElseIf WalkMode = False Then
-                UserPos.y = UserPos.y + 1
-            End If
+        If LegalPos(UserPos.X, UserPos.y + 1) And WalkMode = True Then
+            If dLastWalk + 100 > GetTickCount Then Exit Sub
+            UserPos.y = UserPos.y + 1
+            MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
+            dLastWalk = GetTickCount
+        ElseIf WalkMode = False Then
+            UserPos.y = UserPos.y + 1
+
+        End If
         
         bRefreshRadar = True ' Radar
         FrmMain.SetFocus
@@ -142,14 +163,15 @@ Public Sub CheckKeys()
 
     If GetKeyState(vbKeyLeft) < 0 Then
         If UserPos.X < 1 Then Exit Sub ' 20
-            If LegalPos(UserPos.X - 1, UserPos.y) And WalkMode = True Then
-                If dLastWalk + 100 > GetTickCount Then Exit Sub
-                UserPos.X = UserPos.X - 1
-                MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
-                dLastWalk = GetTickCount
-            ElseIf WalkMode = False Then
-                UserPos.X = UserPos.X - 1
-            End If
+        If LegalPos(UserPos.X - 1, UserPos.y) And WalkMode = True Then
+            If dLastWalk + 100 > GetTickCount Then Exit Sub
+            UserPos.X = UserPos.X - 1
+            MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
+            dLastWalk = GetTickCount
+        ElseIf WalkMode = False Then
+            UserPos.X = UserPos.X - 1
+
+        End If
 
         bRefreshRadar = True ' Radar
         FrmMain.SetFocus
@@ -157,11 +179,11 @@ Public Sub CheckKeys()
 
     End If
     
-    
     Exit Sub
 
 CheckKeys_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.CheckKeys", Erl)
+
     Resume Next
     
 End Sub
@@ -175,9 +197,13 @@ Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) A
     On Error GoTo ReadField_Err
     
     Dim i         As Integer
+
     Dim LastPos   As Integer
+
     Dim CurChar   As String * 1
+
     Dim FieldNum  As Integer
+
     Dim Seperator As String
 
     Seperator = Chr(SepASCII)
@@ -208,12 +234,12 @@ Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) A
         ReadField = mid(Text, LastPos + 1)
 
     End If
-
     
     Exit Function
 
 ReadField_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.ReadField", Erl)
+
     Resume Next
     
 End Function
@@ -247,12 +273,12 @@ Private Function autoCompletaPath(ByVal Path As String) As String
     End If
 
     autoCompletaPath = Path
-
     
     Exit Function
 
 autoCompletaPath_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.autoCompletaPath", Erl)
+
     Resume Next
     
 End Function
@@ -270,6 +296,7 @@ Private Sub CargarMapIni()
     On Error GoTo Fallo
 
     Dim tStr As String
+
     Dim Leer As New clsIniReader
 
     IniPath = App.Path & "\"
@@ -335,8 +362,6 @@ Private Sub CargarMapIni()
     FrmMain.cVerTriggers.Value = FrmMain.mnuVerTriggers.Checked
     FrmMain.cVerBloqueos.Value = FrmMain.mnuVerBloqueos.Checked
 
-
-
     ' Tamaño de visualizacion
     PantallaX = Val(Leer.GetValue("MOSTRAR", "PantallaX"))
     PantallaY = Val(Leer.GetValue("MOSTRAR", "PantallaY"))
@@ -352,53 +377,61 @@ Private Sub CargarMapIni()
     If ClienteHeight <= 0 Then ClienteHeight = 13
     If ClienteWidth <= 0 Then ClienteWidth = 17
 
-        If FrmMain.cVerBloqueos.Value = False Then
-            FrmMain.LvBOpcion(0).BackColor = &H80000000
-        Else
-            FrmMain.LvBOpcion(0).BackColor = &H80FF80
-        End If
+    If FrmMain.cVerBloqueos.Value = False Then
+        FrmMain.LvBOpcion(0).BackColor = &H80000000
+    Else
+        FrmMain.LvBOpcion(0).BackColor = &H80FF80
+
+    End If
     
-        If FrmMain.cVerTriggers.Value = False Then
-            FrmMain.LvBOpcion(1).BackColor = &H80000000
-        Else
-            FrmMain.LvBOpcion(1).BackColor = &H80FF80
-        End If
+    If FrmMain.cVerTriggers.Value = False Then
+        FrmMain.LvBOpcion(1).BackColor = &H80000000
+    Else
+        FrmMain.LvBOpcion(1).BackColor = &H80FF80
+
+    End If
         
-        If FrmMain.mnuVerCapa1.Checked = False Then
-            FrmMain.LvBOpcion(4).BackColor = &H80000000
-        Else
-            FrmMain.LvBOpcion(4).BackColor = &H80FF80
-        End If
+    If FrmMain.mnuVerCapa1.Checked = False Then
+        FrmMain.LvBOpcion(4).BackColor = &H80000000
+    Else
+        FrmMain.LvBOpcion(4).BackColor = &H80FF80
+
+    End If
         
-        If FrmMain.mnuVerCapa2.Checked = False Then
-            FrmMain.LvBOpcion(5).BackColor = &H80000000
-        Else
-            FrmMain.LvBOpcion(5).BackColor = &H80FF80
-        End If
+    If FrmMain.mnuVerCapa2.Checked = False Then
+        FrmMain.LvBOpcion(5).BackColor = &H80000000
+    Else
+        FrmMain.LvBOpcion(5).BackColor = &H80FF80
+
+    End If
     
-        If FrmMain.mnuVerCapa3.Checked = False Then
-            FrmMain.LvBOpcion(6).BackColor = &H80000000
-        Else
-            FrmMain.LvBOpcion(6).BackColor = &H80FF80
-        End If
+    If FrmMain.mnuVerCapa3.Checked = False Then
+        FrmMain.LvBOpcion(6).BackColor = &H80000000
+    Else
+        FrmMain.LvBOpcion(6).BackColor = &H80FF80
+
+    End If
         
-        If FrmMain.mnuVerCapa4.Checked = False Then
-            FrmMain.LvBOpcion(7).BackColor = &H80000000
-        Else
-            FrmMain.LvBOpcion(7).BackColor = &H80FF80
-        End If
+    If FrmMain.mnuVerCapa4.Checked = False Then
+        FrmMain.LvBOpcion(7).BackColor = &H80000000
+    Else
+        FrmMain.LvBOpcion(7).BackColor = &H80FF80
+
+    End If
     
-        If FrmMain.mnuVerObjetos.Checked = False Then
-            FrmMain.LvBOpcion(2).BackColor = &H80000000
-        Else
-            FrmMain.LvBOpcion(2).BackColor = &H80FF80
-        End If
+    If FrmMain.mnuVerObjetos.Checked = False Then
+        FrmMain.LvBOpcion(2).BackColor = &H80000000
+    Else
+        FrmMain.LvBOpcion(2).BackColor = &H80FF80
+
+    End If
         
-        If FrmMain.mnuVerTriggers.Checked = False Then
-            FrmMain.LvBOpcion(3).BackColor = &H80000000
-        Else
-            FrmMain.LvBOpcion(3).BackColor = &H80FF80
-        End If
+    If FrmMain.mnuVerTriggers.Checked = False Then
+        FrmMain.LvBOpcion(3).BackColor = &H80000000
+    Else
+        FrmMain.LvBOpcion(3).BackColor = &H80FF80
+
+    End If
     
     Exit Sub
 Fallo:
@@ -413,14 +446,15 @@ Public Function TomarBPP() As Integer
     On Error GoTo TomarBPP_Err
     
     Dim ModoDeVideo As typDevMODE
+
     Call EnumDisplaySettings(0, -1, ModoDeVideo)
     TomarBPP = CInt(ModoDeVideo.dmBitsPerPel)
-
     
     Exit Function
 
 TomarBPP_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.TomarBPP", Erl)
+
     Resume Next
     
 End Function
@@ -433,8 +467,11 @@ Public Sub CambioDeVideo()
     On Error GoTo CambioDeVideo_Err
     
     Exit Sub
+
     Dim ModoDeVideo As typDevMODE
+
     Dim r           As Long
+
     Call EnumDisplaySettings(0, -1, ModoDeVideo)
 
     If ModoDeVideo.dmPelsWidth < 1024 Or ModoDeVideo.dmPelsHeight < 768 Then
@@ -459,12 +496,12 @@ Public Sub CambioDeVideo()
         End Select
 
     End If
-
     
     Exit Sub
 
 CambioDeVideo_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.CambioDeVideo", Erl)
+
     Resume Next
     
 End Sub
@@ -478,9 +515,13 @@ Public Sub Main()
     On Error Resume Next
 
     CambioDeVideo
+
     Dim OffsetCounterX As Integer
+
     Dim OffsetCounterY As Integer
+
     Dim Chkflag        As Integer
+
     Windows_Temp_Dir = General_Get_Temp_Dir
     Call CargarMapIni
     Call IniciarCabecera(MiCabecera)
@@ -590,6 +631,7 @@ Public Sub Main()
     End If
 
     LiberarDirectSound
+
     Dim F
 
     For Each F In Forms
@@ -609,20 +651,24 @@ Public Function GetVar(File As String, Main As String, var As String) As String
     On Error GoTo GetVar_Err
     
     Dim L        As Integer
+
     Dim char     As String
+
     Dim sSpaces  As String ' This will hold the input that the program will retrieve
+
     Dim szReturn As String ' This will be the defaul value if the string is not found
+
     szReturn = vbNullString
     sSpaces = Space(5000) ' This tells the computer how long the longest string can be. If you want, you can change the number 75 to any number you wish
     GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), File
     GetVar = RTrim(sSpaces)
     GetVar = Left(GetVar, Len(GetVar) - 1)
-
     
     Exit Function
 
 GetVar_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.GetVar", Erl)
+
     Resume Next
     
 End Function
@@ -636,12 +682,12 @@ Public Sub WriteVar(File As String, Main As String, var As String, Value As Stri
     On Error GoTo WriteVar_Err
     
     writeprivateprofilestring Main, var, Value, File
-
     
     Exit Sub
 
 WriteVar_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.WriteVar", Erl)
+
     Resume Next
     
 End Sub
@@ -692,20 +738,20 @@ Public Sub FixCoasts(ByVal grhindex As Long, ByVal X As Integer, ByVal y As Inte
     '*************************************************
     
     On Error GoTo FixCoasts_Err
-    
 
     If grhindex = 7284 Or grhindex = 7290 Or grhindex = 7291 Or grhindex = 7297 Or grhindex = 7300 Or grhindex = 7301 Or grhindex = 7302 Or grhindex = 7303 Or grhindex = 7304 Or grhindex = 7306 Or grhindex = 7308 Or grhindex = 7310 Or grhindex = 7311 Or grhindex = 7313 Or grhindex = 7314 Or grhindex = 7315 Or grhindex = 7316 Or grhindex = 7317 Or grhindex = 7319 Or grhindex = 7321 Or grhindex = 7325 Or grhindex = 7326 Or grhindex = 7327 Or grhindex = 7328 Or grhindex = 7332 Or grhindex = 7338 Or grhindex = 7339 Or grhindex = 7345 Or grhindex = 7348 Or grhindex = 7349 Or grhindex = 7350 Or grhindex = 7351 Or grhindex = 7352 Or grhindex = 7349 Or grhindex = 7350 Or grhindex = 7351 Or grhindex = 7354 Or grhindex = 7357 Or grhindex = 7358 Or grhindex = 7360 Or grhindex = 7362 Or grhindex = 7363 Or grhindex = 7365 Or grhindex = 7366 Or grhindex = 7367 Or grhindex = 7368 Or grhindex = 7369 Or grhindex = 7371 Or grhindex = 7373 Or grhindex = 7375 Or grhindex = 7376 Then MapData(X, y).Graphic(2).grhindex = 0
-
     
     Exit Sub
 
 FixCoasts_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.FixCoasts", Erl)
+
     Resume Next
     
 End Sub
 
-Public Function RandomNumber(ByVal LowerBound As Variant, ByVal UpperBound As Variant) As Single
+Public Function RandomNumber(ByVal LowerBound As Variant, _
+                             ByVal UpperBound As Variant) As Single
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
@@ -715,17 +761,18 @@ Public Function RandomNumber(ByVal LowerBound As Variant, ByVal UpperBound As Va
     
     Randomize Timer
     RandomNumber = (UpperBound - LowerBound + 1) * Rnd + LowerBound
-
     
     Exit Function
 
 RandomNumber_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.RandomNumber", Erl)
+
     Resume Next
     
 End Function
 
-Public Function RandomNumber2(ByVal LowerBound As Variant, ByVal UpperBound As Variant) As Long
+Public Function RandomNumber2(ByVal LowerBound As Variant, _
+                              ByVal UpperBound As Variant) As Long
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
@@ -735,12 +782,12 @@ Public Function RandomNumber2(ByVal LowerBound As Variant, ByVal UpperBound As V
     
     Randomize Timer
     RandomNumber2 = (UpperBound - LowerBound + 1) * Rnd + LowerBound
-
     
     Exit Function
 
 RandomNumber2_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.RandomNumber2", Erl)
+
     Resume Next
     
 End Function
@@ -758,6 +805,7 @@ Public Sub RefreshAllChars()
     On Error Resume Next
 
     Dim loopc As Integer
+
     FrmMain.ApuntadorRadar.Move UserPos.X - 12, UserPos.y - 10
 
     bRefreshRadar = False
@@ -773,7 +821,6 @@ End Sub
 Public Sub CaptionWorldEditor(ByVal Trabajando As String, ByVal Editado As Boolean)
     
     On Error GoTo CaptionWorldEditor_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
@@ -790,12 +837,12 @@ Public Sub CaptionWorldEditor(ByVal Trabajando As String, ByVal Editado As Boole
         FrmMain.Caption = FrmMain.Caption & " (modificado)"
 
     End If
-
     
     Exit Sub
 
 CaptionWorldEditor_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.CaptionWorldEditor", Erl)
+
     Resume Next
     
 End Sub
@@ -815,17 +862,20 @@ Private Sub LoadClientSetup()
     Open DirIndex & "ao.dat" For Binary Access Read Lock Write As fHandle
     Get fHandle, , ClientSetup
     Close fHandle
-
     
     Exit Sub
 
 LoadClientSetup_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.LoadClientSetup", Erl)
+
     Resume Next
     
 End Sub
+
 Sub CargarZonas()
+
     On Error Resume Next
+
     Dim archivoC As String
     
     archivoC = App.Path & "\..\Recursos\Dat\zonas.dat"
@@ -834,10 +884,13 @@ Sub CargarZonas()
         'TODO : Si hay que reinstalar, porque no cierra???
         Call MsgBox("ERROR: no se ha podido cargar las zonas. Falta el archivo zonas.dat, reinstale el juego", vbCritical + vbOKOnly)
         Exit Sub
+
     End If
     
     Dim i As Integer
+
     Dim e As Integer
+
     NumZonas = GetVar(archivoC, "Config", "Cantidad")
     
     ReDim Zonas(1 To NumZonas)
@@ -876,5 +929,6 @@ Sub CargarZonas()
     Next i
     
     Call FrmMain.DibujarZonas 'Ver Reyarb
+
 End Sub
 

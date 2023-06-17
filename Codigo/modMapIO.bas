@@ -28,6 +28,7 @@ Attribute VB_Name = "modMapIO"
 ' @date 20060602
 
 Option Explicit
+
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
 ''
@@ -45,6 +46,7 @@ Public Function FileSize(ByVal FileName As String) As Long
     On Error GoTo FalloFile
 
     Dim nFileNum  As Integer
+
     Dim lFileSize As Long
     
     nFileNum = FreeFile
@@ -66,10 +68,10 @@ End Function
 ' @param FileType Especifica el tipo de archivo/directorio
 ' @return   Nos devuelve verdadero o falso
 
-Public Function FileExist(ByVal File As String, ByVal FileType As VbFileAttribute) As Boolean
+Public Function FileExist(ByVal File As String, _
+                          ByVal FileType As VbFileAttribute) As Boolean
     
     On Error GoTo FileExist_Err
-    
 
     '*************************************************
     'Author: Unkwown
@@ -81,12 +83,12 @@ Public Function FileExist(ByVal File As String, ByVal FileType As VbFileAttribut
         FileExist = True
 
     End If
-
     
     Exit Function
 
 FileExist_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMapIO.FileExist", Erl)
+
     Resume Next
     
 End Function
@@ -99,7 +101,6 @@ End Function
 Public Sub AbrirMapa(ByVal Path As String)
     
     On Error GoTo AbrirMapa_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
@@ -112,11 +113,11 @@ Public Sub AbrirMapa(ByVal Path As String)
 
     End If
     
-    
     Exit Sub
 
 AbrirMapa_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMapIO.AbrirMapa", Erl)
+
     Resume Next
     
 End Sub
@@ -162,7 +163,6 @@ Public Sub DeseaGuardarMapa(Optional Path As String)
     '*************************************************
     
     On Error GoTo DeseaGuardarMapa_Err
-    
 
     If MapInfo.Changed = 1 Then
         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
@@ -172,12 +172,12 @@ Public Sub DeseaGuardarMapa(Optional Path As String)
         End If
 
     End If
-
     
     Exit Sub
 
 DeseaGuardarMapa_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMapIO.DeseaGuardarMapa", Erl)
+
     Resume Next
     
 End Sub
@@ -195,7 +195,9 @@ Public Sub NuevoMapa()
     On Error Resume Next
 
     Dim loopc As Integer
+
     Dim y     As Integer
+
     Dim X     As Integer
 
     bAutoGuardarMapaCount = 0
@@ -290,11 +292,17 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
     On Error GoTo ErrorSave
 
     Dim FreeFileMap As Long
+
     Dim FreeFileInf As Long
+
     Dim loopc       As Long
+
     Dim TempInt     As Integer
+
     Dim y           As Long
+
     Dim X           As Long
+
     Dim ByFlags     As Byte
 
     If FormatoIAO Then
@@ -461,18 +469,27 @@ End Sub
 Public Sub MapaV3_Cargar(ByVal Map As String)
     
     On Error GoTo MapaV3_Cargar_Err
-    
 
     Dim loopc       As Integer
+
     Dim TempInt     As Integer
+
     Dim Body        As Integer
+
     Dim Head        As Integer
+
     Dim Heading     As Byte
+
     Dim y           As Integer
+
     Dim X           As Integer
+
     Dim i           As Byte
+
     Dim ByFlags     As Byte
+
     Dim FreeFileMap As Long
+
     Dim FreeFileInf As Long
 
     DoEvents
@@ -652,12 +669,12 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
     End With
     
     MapaCargado = True
-
     
     Exit Sub
 
 MapaV3_Cargar_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapaV3_Cargar", Erl)
+
     Resume Next
     
 End Sub
@@ -669,7 +686,6 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
     '
     
     On Error GoTo MapaV2_Cargar_Err
-    
 
     If FormatoIAO Then
         Load_Map_Data_CSM (Map)
@@ -684,15 +700,25 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
     End If
 
     Dim loopc       As Integer
+
     Dim TempInt     As Integer
+
     Dim Body        As Integer
+
     Dim Head        As Integer
+
     Dim Heading     As Byte
+
     Dim y           As Integer
+
     Dim X           As Integer
+
     Dim ByFlags     As Byte
+
     Dim FreeFileMap As Long
+
     Dim FreeFileInf As Long
+
     DoEvents
 
     'Change mouse icon
@@ -920,11 +946,11 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
     FrmMain.MousePointer = 0
     MapaCargado = True
     
-    
     Exit Sub
 
 MapaV2_Cargar_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapaV2_Cargar", Erl)
+
     Resume Next
     
 End Sub
@@ -945,7 +971,6 @@ Public Sub MapInfo_Guardar(ByVal Archivo As String)
     '*************************************************
     
     On Error GoTo MapInfo_Guardar_Err
-    
 
     If LenB(MapTitulo) = 0 Then
         MapTitulo = NameMap_Save
@@ -972,12 +997,12 @@ Public Sub MapInfo_Guardar(ByVal Archivo As String)
         Call WriteVar(Archivo, MapTitulo, "Pk", "1")
 
     End If
-
     
     Exit Sub
 
 MapInfo_Guardar_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapInfo_Guardar", Erl)
+
     Resume Next
     
 End Sub
@@ -996,8 +1021,11 @@ Public Sub MapInfo_Cargar(ByVal Archivo As String)
     On Error Resume Next
 
     Dim Leer  As New clsIniReader
+
     Dim loopc As Integer
+
     Dim Path  As String
+
     MapTitulo = Empty
     Leer.Initialize Archivo
 
@@ -1073,7 +1101,6 @@ Public Sub MapInfo_Actualizar()
     frmMapInfo.chkMapPK.Value = MapInfo.PK
     frmMapInfo.txtMapVersion = MapInfo.MapVersion
 
-
 End Sub
 
 ''
@@ -1088,7 +1115,6 @@ Public Sub Pestañas(ByVal Map As String)
     '*************************************************
     
     On Error GoTo Pestañas_Err
-    
 
     Dim loopc As Integer
 
@@ -1167,12 +1193,12 @@ Public Sub Pestañas(ByVal Map As String)
         Next
 
     End If
-
     
     Exit Sub
 
 Pestañas_Err:
     Call RegistrarError(Err.Number, Err.Description, "modMapIO.Pestañas", Erl)
+
     Resume Next
     
 End Sub

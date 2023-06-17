@@ -24,9 +24,15 @@ Private Type tLight
 End Type
  
 Private light_list() As tLight
+
 Private NumLights    As Integer
 
-Public Function Create_Light_To_Map(ByVal map_x As Byte, ByVal map_y As Byte, Optional range As Byte = 3, Optional ByVal red As Byte = 255, Optional ByVal green = 255, Optional ByVal blue As Byte = 255)
+Public Function Create_Light_To_Map(ByVal map_x As Byte, _
+                                    ByVal map_y As Byte, _
+                                    Optional range As Byte = 3, _
+                                    Optional ByVal red As Byte = 255, _
+                                    Optional ByVal green = 255, _
+                                    Optional ByVal blue As Byte = 255)
     
     On Error GoTo Create_Light_To_Map_Err
     
@@ -53,12 +59,12 @@ Public Function Create_Light_To_Map(ByVal map_x As Byte, ByVal map_y As Byte, Op
     light_list(NumLights).map_y = map_y
    
     LightA.LightRenderAll
-
     
     Exit Function
 
 Create_Light_To_Map_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsLight.Create_Light_To_Map", Erl)
+
     Resume Next
     
 End Function
@@ -66,7 +72,6 @@ End Function
 Public Function Delete_Light_To_Map(ByVal X As Byte, ByVal y As Byte)
     
     On Error GoTo Delete_Light_To_Map_Err
-    
    
     Dim i As Long
    
@@ -79,12 +84,12 @@ Public Function Delete_Light_To_Map(ByVal X As Byte, ByVal y As Byte)
         End If
 
     Next i
- 
     
     Exit Function
 
 Delete_Light_To_Map_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsLight.Delete_Light_To_Map", Erl)
+
     Resume Next
     
 End Function
@@ -94,10 +99,15 @@ Public Function Delete_Light_To_Index(ByVal light_index As Byte)
     On Error Resume Next
 
     Dim min_x As Long
+
     Dim min_y As Long
+
     Dim max_x As Long
+
     Dim max_y As Long
+
     Dim Ya    As Integer
+
     Dim Xa    As Integer
  
     light_list(light_index).active = False
@@ -133,13 +143,23 @@ Public Function Delete_Light_To_Index(ByVal light_index As Byte)
    
 End Function
 
-Private Function LightCalculate(ByVal cRadio As Integer, ByVal LightX As Integer, ByVal LightY As Integer, ByVal XCoord As Integer, ByVal YCoord As Integer, TileLight As Long, LightColor As D3DCOLORVALUE, AmbientColor As D3DCOLORVALUE) As Long
+Private Function LightCalculate(ByVal cRadio As Integer, _
+                                ByVal LightX As Integer, _
+                                ByVal LightY As Integer, _
+                                ByVal XCoord As Integer, _
+                                ByVal YCoord As Integer, _
+                                TileLight As Long, _
+                                LightColor As D3DCOLORVALUE, _
+                                AmbientColor As D3DCOLORVALUE) As Long
     
     On Error GoTo LightCalculate_Err
     
     Dim XDist        As Single
+
     Dim YDist        As Single
+
     Dim VertexDist   As Single
+
     Dim pRadio       As Integer
    
     Dim CurrentColor As D3DCOLORVALUE
@@ -159,12 +179,12 @@ Private Function LightCalculate(ByVal cRadio As Integer, ByVal LightX As Integer
         LightCalculate = TileLight
 
     End If
-
     
     Exit Function
 
 LightCalculate_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsLight.LightCalculate", Erl)
+
     Resume Next
     
 End Function
@@ -177,25 +197,37 @@ Private Sub LightRender(ByVal light_index As Integer)
     If light_list(light_index).active = False Then Exit Sub
    
     Dim min_x        As Integer
+
     Dim min_y        As Integer
+
     Dim max_x        As Integer
+
     Dim max_y        As Integer
+
     Dim color        As Long
+
     Dim Ya           As Integer
+
     Dim Xa           As Integer
    
     Dim TileLight    As D3DCOLORVALUE
+
     Dim AmbientColor As D3DCOLORVALUE
+
     Dim LightColor   As D3DCOLORVALUE
    
     Dim XCoord       As Integer
+
     Dim YCoord       As Integer
     
-    Dim Ambiental As Long
+    Dim Ambiental    As Long
+
     Ambiental = ColorAmb
+
     If Ambiental = 0 Then Ambiental = -1
                              
     Dim r, g, b As Byte
+
     b = (Ambiental And 16711680) / 65536
     g = (Ambiental And 65280) / 256
     r = Ambiental And 255
@@ -256,12 +288,12 @@ Public Sub LightRenderAll()
         LightRender i
             
     Next i
-
     
     Exit Sub
 
 LightRenderAll_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsLight.LightRenderAll", Erl)
+
     Resume Next
     
 End Sub
@@ -276,12 +308,12 @@ Public Function Delete_All_LigthRound()
         Delete_Light_To_Index i
             
     Next i
-
     
     Exit Function
 
 Delete_All_LigthRound_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsLight.Delete_All_LigthRound", Erl)
+
     Resume Next
     
 End Function

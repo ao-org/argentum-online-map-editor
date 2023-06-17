@@ -38,7 +38,6 @@ Option Explicit
 Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
     
     On Error GoTo EstSelectPanel_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
@@ -118,12 +117,12 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
         End If
 
     End If
-
     
     Exit Sub
 
 EstSelectPanel_Err:
     Call RegistrarError(Err.Number, Err.Description, "modPaneles.EstSelectPanel", Erl)
+
     Resume Next
     
 End Sub
@@ -135,10 +134,11 @@ End Sub
 ' @param Ver Especifica si se va a ver o no
 ' @param Normal Inidica que ahi que volver todo No visible
 
-Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Normal As Boolean)
+Public Sub VerFuncion(ByVal Numero As Byte, _
+                      ByVal Ver As Boolean, _
+                      Optional Normal As Boolean)
     
     On Error GoTo VerFuncion_Err
-    
 
     '*************************************************
     'Author: ^[GS]^
@@ -190,6 +190,7 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
             FrmMain.cQuitarBloqueo.Visible = Ver
             FrmMain.cInsertarBloqueo.Visible = Ver
             FrmMain.cVerBloqueos.Visible = Ver
+
             Dim i As Integer
 
             For i = 0 To 3
@@ -275,12 +276,12 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
         End If
 
     End If
-
     
     Exit Sub
 
 VerFuncion_Err:
     Call RegistrarError(Err.Number, Err.Description, "modPaneles.VerFuncion", Erl)
+
     Resume Next
     
 End Sub
@@ -297,12 +298,15 @@ Public Sub Filtrar(ByVal Numero As Byte)
     '*************************************************
     
     On Error GoTo Filtrar_Err
-    
 
     Dim vMaximo As Integer
+
     Dim vDatos  As String
+
     Dim NumI    As Integer
+
     Dim i       As Integer
+
     Dim j       As Integer
     
     If FrmMain.cFiltro(Numero).ListCount > 5 Then
@@ -362,14 +366,16 @@ Public Sub Filtrar(ByVal Numero As Byte)
                 End If
     
             Next
-        End If
-    Next
 
+        End If
+
+    Next
     
     Exit Sub
 
 Filtrar_Err:
     Call RegistrarError(Err.Number, Err.Description, "modPaneles.Filtrar", Erl)
+
     Resume Next
     
 End Sub
@@ -381,7 +387,6 @@ Public Function DameGrhIndex(ByVal GrhIn As Long) As Long
     '*************************************************
     
     On Error GoTo DameGrhIndex_Err
-    
 
     DameGrhIndex = SupData(GrhIn).Grh
 
@@ -395,12 +400,12 @@ Public Function DameGrhIndex(ByVal GrhIn As Long) As Long
         frmConfigSup.mLargo.Text = "0"
 
     End If
-
     
     Exit Function
 
 DameGrhIndex_Err:
     Call RegistrarError(Err.Number, Err.Description, "modPaneles.DameGrhIndex", Erl)
+
     Resume Next
     
 End Function
@@ -412,7 +417,6 @@ Public Sub fPreviewGrh(ByVal GrhIn As Long)
     '*************************************************
     
     On Error GoTo fPreviewGrh_Err
-    
 
     If Val(GrhIn) < 1 Then
         FrmMain.cGrh.Text = MaxGrhs
@@ -430,12 +434,12 @@ Public Sub fPreviewGrh(ByVal GrhIn As Long)
     CurrentGrh.grhindex = GrhIn
     CurrentGrh.Started = 1
     CurrentGrh.FrameCounter = 1
-
     
     Exit Sub
 
 fPreviewGrh_Err:
     Call RegistrarError(Err.Number, Err.Description, "modPaneles.fPreviewGrh", Erl)
+
     Resume Next
     
 End Sub
@@ -453,12 +457,15 @@ Public Sub VistaPreviaDeSup()
     On Error Resume Next
 
     Dim SR  As RECT, DR As RECT
+
     Dim aux As Long
+
     Dim Tem As Long
-    Dim w As Long, h As Long
+
+    Dim w   As Long, h As Long
 
     If CurrentGrh.grhindex = 0 Then Exit Sub
-    frmGrafico.ShowPic = frmGrafico.Picture1
+    frmGrafico.ShowPic = frmGrafico.picture1
 
     If frmConfigSup.MOSAICO = vbUnchecked Then
     
@@ -472,16 +479,20 @@ Public Sub VistaPreviaDeSup()
         SR.Right = SR.Left + (GrhData(CurrentGrh.grhindex).pixelWidth)
         
         h = frmConfigSup.mLargo.Text
+
         If h <= 0 Then h = 1
         w = frmConfigSup.mAncho.Text
+
         If w <= 0 Then w = 1
         
         aux = Val(FrmMain.cGrh.Text) + (((1 + 1) Mod h) * w) + ((1 + 1) Mod w)
         Call Grh_Render_To_Hdc(FrmMain.PreviewGrh, (aux), 0, 0, False)
     Else
     
-        Dim X As Integer, Y As Integer, j As Integer, i As Integer
-        Dim ww As Integer, hh As Integer
+        Dim X    As Integer, y As Integer, j As Integer, i As Integer
+
+        Dim ww   As Integer, hh As Integer
+
         Dim Cont As Integer
         
         hh = Val(frmConfigSup.mLargo)

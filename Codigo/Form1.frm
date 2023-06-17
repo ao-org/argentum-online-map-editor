@@ -53,6 +53,7 @@ Private Sub Form_Load()
     On Error GoTo Form_Load_Err
     
     Dim lR As Long
+
     lR = SetTopMostWindow(Form1.hWnd, True)
          
     Dim i As Long
@@ -62,12 +63,12 @@ Private Sub Form_Load()
         Form1.ListGraficosind.AddItem i
         Rem   End If
     Next i
-
     
     Exit Sub
 
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form1.Form_Load", Erl)
+
     Resume Next
     
 End Sub
@@ -82,12 +83,12 @@ Private Sub ListGraficosind_Click()
     frmConfigSup.mAncho.Text = "0"
     frmConfigSup.mLargo.Text = "0"
     HotKeysAllow = False
-
     
     Exit Sub
 
 ListGraficosind_Click_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form1.ListGraficosind_Click", Erl)
+
     Resume Next
     
 End Sub
@@ -97,12 +98,12 @@ Private Sub ListGraficosind_DblClick()
     On Error GoTo ListGraficosind_DblClick_Err
     
     FrmMain.cGrh.Text = str$(ListGraficosind.ListIndex And &HFFFF&) + 1
-
     
     Exit Sub
 
 ListGraficosind_DblClick_Err:
     Call RegistrarError(Err.Number, Err.Description, "Form1.ListGraficosind_DblClick", Erl)
+
     Resume Next
     
 End Sub

@@ -36,10 +36,13 @@ End Type
 Private TexList(HASH_TABLE_SIZE - 1) As HashNode
 
 Private mD3D                         As D3DX8
+
 Private device                       As Direct3DDevice8
 
 Private mMaxEntries                  As Integer
+
 Private mCantidadGraficos            As Integer
+
 Private mFreeMemoryBytes             As Long
 
 Private Declare Function GetTickCount Lib "kernel32" () As Long
@@ -54,6 +57,7 @@ Private Sub Class_Terminate()
     On Error GoTo Class_Terminate_Err
     
     Dim i As Long
+
     Dim j As Long
     
     'Destroy every surface in memory
@@ -71,20 +75,21 @@ Private Sub Class_Terminate()
         End With
 
     Next i
-
     
     Exit Sub
 
 Class_Terminate_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.Class_Terminate", Erl)
+
     Resume Next
     
 End Sub
 
-Public Function GetTexture(ByVal FileName As Integer, ByRef textwidth As Long, ByRef textheight As Long) As Direct3DTexture8
+Public Function GetTexture(ByVal FileName As Integer, _
+                           ByRef textwidth As Long, _
+                           ByRef textheight As Long) As Direct3DTexture8
     
     On Error GoTo GetTexture_Err
-    
 
     If FileName = 0 Then
         Debug.Print "0 GRH ATMPT TO BE LOADED"
@@ -114,17 +119,19 @@ Public Function GetTexture(ByVal FileName As Integer, ByRef textwidth As Long, B
 
     'Not in memory, load it!
     Set GetTexture = CrearGrafico(FileName, textwidth, textheight)
-
     
     Exit Function
 
 GetTexture_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.GetTexture", Erl)
+
     Resume Next
     
 End Function
 
-Public Function Init(ByRef D3D8 As D3DX8, ByRef d3d_device As Direct3DDevice8, ByVal MaxMemory As Long) As Boolean
+Public Function Init(ByRef D3D8 As D3DX8, _
+                     ByRef d3d_device As Direct3DDevice8, _
+                     ByVal MaxMemory As Long) As Boolean
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/04/2005
@@ -141,17 +148,19 @@ Public Function Init(ByRef D3D8 As D3DX8, ByRef d3d_device As Direct3DDevice8, B
     mFreeMemoryBytes = MaxMemory
     
     Init = True
-
     
     Exit Function
 
 Init_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.Init", Erl)
+
     Resume Next
     
 End Function
 
-Private Function CrearGrafico(ByVal Archivo As Integer, ByRef texwidth As Long, ByRef textheight As Long) As Direct3DTexture8
+Private Function CrearGrafico(ByVal Archivo As Integer, _
+                              ByRef texwidth As Long, _
+                              ByRef textheight As Long) As Direct3DTexture8
 
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
@@ -161,9 +170,13 @@ Private Function CrearGrafico(ByVal Archivo As Integer, ByRef texwidth As Long, 
     On Error GoTo ErrHandler
 
     Dim surface_desc As D3DSURFACE_DESC
+
     Dim texture_info As D3DXIMAGE_INFO
+
     Dim Index        As Integer
+
     Dim DirArchico   As String
+
     Dim bytArr()     As Byte
     
     Index = Archivo Mod HASH_TABLE_SIZE
@@ -199,7 +212,9 @@ Private Function CrearGrafico(ByVal Archivo As Integer, ByRef texwidth As Long, 
         
                 Set .texture = mD3D.CreateTextureFromFileInMemoryEx(device, bytArr(0), UBound(bytArr) + 1, D3DX_DEFAULT, D3DX_DEFAULT, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_FILTER_NONE, D3DX_FILTER_NONE, &HFF000000, texture_info, ByVal 0)
             #Else
+
                 Dim PathToFile As String
+
                 PathToFile = App.Path & "\..\Recursos\Graficos\" & LTrim(str(Archivo)) & ".png"
         
                 If Not FileExist(PathToFile, vbArchive) Then
@@ -252,10 +267,15 @@ Private Function RemoveLRU() As Boolean
     On Error GoTo RemoveLRU_Err
     
     Dim LRUi         As Long
+
     Dim LRUj         As Long
+
     Dim LRUtime      As Long
+
     Dim i            As Long
+
     Dim j            As Long
+
     Dim surface_desc As D3DSURFACE_DESC
     
     LRUtime = GetTickCount
@@ -312,12 +332,12 @@ Private Function RemoveLRU() As Boolean
     
     'Update the used bytes
     mFreeMemoryBytes = mFreeMemoryBytes + surface_desc.Size
-
     
     Exit Function
 
 RemoveLRU_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.RemoveLRU", Erl)
+
     Resume Next
     
 End Function

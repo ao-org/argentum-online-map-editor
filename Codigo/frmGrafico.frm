@@ -82,12 +82,12 @@ Private Sub Form_Deactivate()
     On Error GoTo Form_Deactivate_Err
     
     Me.Visible = False
-
     
     Exit Sub
 
 Form_Deactivate_Err:
     Call RegistrarError(Err.Number, Err.Description, "frmGrafico.Form_Deactivate", Erl)
+
     Resume Next
     
 End Sub

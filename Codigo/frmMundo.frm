@@ -243,114 +243,128 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+
 Private Const TILE_SIZE = 27
 
 Public Sub cmdCommand1_Click()
 
-Dim precarga As Picture
-Dim Pos_x As Integer
-Dim Pos_y As Integer
+    Dim precarga As Picture
 
-'de donde saco los mapas?
+    Dim Pos_x    As Integer
 
-Dim i As Integer
+    Dim Pos_y    As Integer
 
+    'de donde saco los mapas?
 
-For i = 1 To Mundo(MundoSeleccionado).Alto * Mundo(MundoSeleccionado).Ancho
+    Dim i        As Integer
 
-    Set precarga = LoadPicture(App.Path & "\render\mapa" & Mundo(MundoSeleccionado).MapIndice(i) & ".bmp")
+    For i = 1 To Mundo(MundoSeleccionado).Alto * Mundo(MundoSeleccionado).Ancho
+
+        Set precarga = LoadPicture(App.Path & "\render\mapa" & Mundo(MundoSeleccionado).MapIndice(i) & ".bmp")
     
-    picture1.PaintPicture precarga, Pos_x, Pos_y
-    Pos_x = Pos_x + TILE_SIZE
-    
+        picture1.PaintPicture precarga, Pos_x, Pos_y
+        Pos_x = Pos_x + TILE_SIZE
 
-    If i Mod Mundo(MundoSeleccionado).Ancho = 0 Then
-        Pos_y = Pos_y + TILE_SIZE
-        Pos_x = 0
-    End If
-Next i
+        If i Mod Mundo(MundoSeleccionado).Ancho = 0 Then
+            Pos_y = Pos_y + TILE_SIZE
+            Pos_x = 0
+
+        End If
+
+    Next i
 
 End Sub
 
 Private Sub cmdExportarPlano_Click()
 
-Dim Imagen As IPictureDisp
-Set Imagen = picture1.image
+    Dim Imagen As IPictureDisp
 
-SavePicture Imagen, App.Path & "\recursos\exportacion\mapa" & MundoSeleccionado & ".bmp"
-SavePicture Imagen, App.Path & "\..\Recursos\interface\mapa" & MundoSeleccionado & ".bmp"
+    Set Imagen = picture1.image
 
-MsgBox ("Se han guardado los cambios.")
+    SavePicture Imagen, App.Path & "\recursos\exportacion\mapa" & MundoSeleccionado & ".bmp"
+    SavePicture Imagen, App.Path & "\..\Recursos\interface\mapa" & MundoSeleccionado & ".bmp"
 
-Set Imagen = Nothing
+    MsgBox ("Se han guardado los cambios.")
+
+    Set Imagen = Nothing
+
 End Sub
 
 Private Sub cmdGrabarWorldData_Click()
-Dim i As Integer
-Dim j As Byte
-Dim Manager  As clsIniManager
-Set Manager = New clsIniManager
-Call Manager.Initialize(MapFile)
 
-Call Manager.ChangeValue("INIT", "TotalWorlds", TotalWorlds)
+    Dim i       As Integer
 
-For j = 1 To TotalWorlds
+    Dim j       As Byte
 
-    Call Manager.ChangeValue("WORLDMAP" & j, "Ancho", Mundo(j).Ancho)
-    Call Manager.ChangeValue("WORLDMAP" & j, "Alto", Mundo(j).Alto)
+    Dim Manager As clsIniManager
+
+    Set Manager = New clsIniManager
+    Call Manager.Initialize(MapFile)
+
+    Call Manager.ChangeValue("INIT", "TotalWorlds", TotalWorlds)
+
+    For j = 1 To TotalWorlds
+
+        Call Manager.ChangeValue("WORLDMAP" & j, "Ancho", Mundo(j).Ancho)
+        Call Manager.ChangeValue("WORLDMAP" & j, "Alto", Mundo(j).Alto)
     
-    For i = 1 To Mundo(j).Ancho * Mundo(j).Alto
+        For i = 1 To Mundo(j).Ancho * Mundo(j).Alto
     
-        Call Manager.ChangeValue("WORLDMAP" & j, i, Mundo(j).MapIndice(i))
+            Call Manager.ChangeValue("WORLDMAP" & j, i, Mundo(j).MapIndice(i))
     
-    Next i
-Next j
+        Next i
+    Next j
 
-MsgBox "¡Archivo guardado!"
-Call Manager.DumpFile(MapFile)
+    MsgBox "¡Archivo guardado!"
+    Call Manager.DumpFile(MapFile)
 
-
-HuboCambios = False
+    HuboCambios = False
     
-Set Manager = Nothing
+    Set Manager = Nothing
+
 End Sub
 
 Private Sub Combo1_Click()
-MundoSeleccionado = FrmMundo.Combo1.ListIndex + 1
-FrmMundo.txtancho = Mundo(MundoSeleccionado).Ancho
-FrmMundo.txtalto = Mundo(MundoSeleccionado).Alto
+    MundoSeleccionado = FrmMundo.Combo1.ListIndex + 1
+    FrmMundo.txtancho = Mundo(MundoSeleccionado).Ancho
+    FrmMundo.txtalto = Mundo(MundoSeleccionado).Alto
 
-picture1.BackColor = vbBlack
-'picture1.Refresh
-picture1.ScaleMode = 3
-picture1.Height = Mundo(MundoSeleccionado).Alto * TILE_SIZE
-picture1.Width = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
-FrmMundo.cmdCommand1_Click
+    picture1.BackColor = vbBlack
+    'picture1.Refresh
+    picture1.ScaleMode = 3
+    picture1.Height = Mundo(MundoSeleccionado).Alto * TILE_SIZE
+    picture1.Width = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
+    FrmMundo.cmdCommand1_Click
+
 End Sub
 
 Private Sub Form_Load()
-Call CargarWorldData
-picture1.ScaleMode = 3
-picture1.Height = Mundo(MundoSeleccionado).Alto * TILE_SIZE
-picture1.Width = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
+    Call CargarWorldData
+    picture1.ScaleMode = 3
+    picture1.Height = Mundo(MundoSeleccionado).Alto * TILE_SIZE
+    picture1.Width = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
 
-picture1.ScaleHeight = Mundo(MundoSeleccionado).Alto * TILE_SIZE
-picture1.ScaleWidth = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
+    picture1.ScaleHeight = Mundo(MundoSeleccionado).Alto * TILE_SIZE
+    picture1.ScaleWidth = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
+
 End Sub
+
 Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, y As Single)
     MouseBoton = Button
     MouseShift = Shift
-
-    
-
     
 End Sub
+
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+
     If HuboCambios Then
         If MsgBox("¡No se han guardado los cambios!" & vbNewLine & "¿Seguro desea salir?", vbYesNo, "¡NO SE GUARDO!") = vbNo Then
-             Cancel = True
+            Cancel = True
+
         End If
+
     End If
+
 End Sub
 
 Private Sub Picture1_MouseDown(Button As Integer, _
@@ -358,8 +372,11 @@ Private Sub Picture1_MouseDown(Button As Integer, _
                                X As Single, _
                                y As Single)
     lblAllies.Visible = True
+
     Dim POSX As Integer
+
     Dim PosY As Integer
+
     Dim Mapa As Integer
     
     MouseBoton = Button
@@ -404,6 +421,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
         modMapIO.AbrirMapa FileName
         EngineRun = True
         Exit Sub
+
     End If
     
     If chkTransladar And Not Translando Then
@@ -413,6 +431,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
         lblmapa.Caption = "Seleccione destino..."
         lblAllies.BorderColor = vbYellow
         Exit Sub
+
     End If
     
     If Translando Then
@@ -423,6 +442,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
         HuboCambios = True
         Translando = False
         lblAllies.BorderColor = vbRed
+
     End If
     
     If vacio Then
@@ -431,6 +451,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
         Call cmdCommand1_Click
         HuboCambios = True
         Exit Sub
+
     End If
         
     If chkAgua Then
@@ -439,6 +460,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
         Call cmdCommand1_Click
         HuboCambios = True
         Exit Sub
+
     End If
     
     If Button = 2 And MouseShift = 1 Then
@@ -448,6 +470,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
         HuboCambios = True
     
         Exit Sub
+
     End If
     
     If Button = 2 Then
@@ -459,17 +482,21 @@ Private Sub Picture1_MouseDown(Button As Integer, _
             HuboCambios = True
         Else
             MsgBox "No valido"
+
         End If
+
     End If
 
 End Sub
 
-Private Sub picture1_MouseMove(Button As Integer, Shift As Integer, X As Single, y As Single)
-   ' picture1.ScaleWidth = 432
-   ' picture1.ScaleHeight = 594
+Private Sub picture1_MouseMove(Button As Integer, _
+                               Shift As Integer, _
+                               X As Single, _
+                               y As Single)
+    ' picture1.ScaleWidth = 432
+    ' picture1.ScaleHeight = 594
     
-   ' picture1.Width = 432
-   ' picture1.Height = 594
+    ' picture1.Width = 432
+    ' picture1.Height = 594
 End Sub
-
 

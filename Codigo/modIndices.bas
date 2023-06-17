@@ -30,26 +30,36 @@ Attribute VB_Name = "modIndices"
 Option Explicit
 
 Private Type tMoldeCuerpo
+
     X As Long
     y As Long
     Width As Long
     Height As Long
     DirCount(1 To 4) As Byte
     TotalGrhs As Long
+
 End Type
 
-Private MoldesBodies() As tMoldeCuerpo
+Private MoldesBodies()        As tMoldeCuerpo
+
 Private BodiesHeading(1 To 4) As E_Heading
 
 Public Sub CargarIndicesDeGraficos()
+
     On Error GoTo hErr
 
     Dim FileHandle     As Integer
+
     Dim Grh            As Long
+
     Dim Frame          As Long
+
     Dim SeparadorClave As String
+
     Dim SeparadorGrh   As String
+
     Dim CurrentLine    As String
+
     Dim Fields()       As String
     
     ' Guardo el separador en una variable asi no lo busco en cada bucle.
@@ -65,6 +75,7 @@ Public Sub CargarIndicesDeGraficos()
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "Graficos.ini", Windows_Temp_Dir, ResourcesPassword, False) Then
             Err.Description = "¡No se puede cargar el archivo de recurso!"
             GoTo ErrorHandler
+
         End If
     
         Open Windows_Temp_Dir & "Graficos.ini" For Input As #FileHandle
@@ -87,7 +98,9 @@ Public Sub CargarIndicesDeGraficos()
             ReDim GrhData(1 To MaxGrhs) As GrhData
                 
             Exit Do
+
         End If
+
     Loop
         
     ' Chequeamos si pudimos leer la cantidad de Grhs
@@ -102,7 +115,9 @@ Public Sub CargarIndicesDeGraficos()
         If UCase$(CurrentLine) = "[GRAPHICS]" Then
             ' Ya lo tenemos, salimos
             Exit Do
+
         End If
+
     Loop
         
     ' Recorremos todos los Grhs
@@ -140,6 +155,7 @@ Public Sub CargarIndicesDeGraficos()
 
                     ' Tercer lugar: leemos la velocidad de la animacion
                     .speed = Val(Fields(Frame))
+
                     If .speed <= 0 Then GoTo hErr
                         
                     ' Por ultimo, copiamos las dimensiones del primer frame
@@ -155,22 +171,27 @@ Public Sub CargarIndicesDeGraficos()
                         
                     ' Segundo lugar: NumeroDelGrafico.bmp, pero sin el ".bmp"
                     .FileNum = Val(Fields(1))
+
                     If .FileNum <= 0 Then GoTo hErr
                             
                     ' Tercer Lugar: La coordenada X del grafico
                     .sX = Val(Fields(2))
+
                     If .sX < 0 Then GoTo hErr
                             
                     ' Cuarto Lugar: La coordenada Y del grafico
                     .sY = Val(Fields(3))
+
                     If .sY < 0 Then GoTo hErr
                             
                     ' Quinto lugar: El ancho del grafico
                     .pixelWidth = Val(Fields(4))
+
                     If .pixelWidth <= 0 Then GoTo hErr
                             
                     ' Sexto lugar: La altura del grafico
                     .pixelHeight = Val(Fields(5))
+
                     If .pixelHeight <= 0 Then GoTo hErr
                         
                     ' Calculamos el ancho y alto en tiles
@@ -178,12 +199,15 @@ Public Sub CargarIndicesDeGraficos()
                     .TileHeight = .pixelHeight / TilePixelWidth
                         
                 Else
+
                     ' 0 frames o negativo? Error
                     'GoTo hErr
                 End If
         
             End With
+
         End If
+
     Loop
     
 hErr:
@@ -199,6 +223,7 @@ hErr:
         
         Else
             Call MsgBox("Hay un error en Graficos.ini. Por favor, reinstale el juego.", , "Argentum 20")
+
         End If
         
         End
@@ -252,9 +277,13 @@ Public Sub CargarIndicesDeGraficosIND()
     On Error GoTo ErrorHandler
 
     Dim Grh         As Long
+
     Dim Frame       As Long
+
     Dim grhCount    As Long
+
     Dim handle      As Integer
+
     Dim fileVersion As Long
     
     'Open files
@@ -283,7 +312,9 @@ Public Sub CargarIndicesDeGraficosIND()
     ReDim GrhData(1 To grhCount) As GrhData
     
     MaxGrhs = grhCount
+
     Dim fin As Boolean
+
     fin = False
 
     While Not EOF(handle) And fin = False
@@ -419,6 +450,7 @@ Sub CargarMoldes()
     BodiesHeading(4) = E_Heading.EAST
     
     Dim Loader As clsIniManager
+
     Set Loader = New clsIniManager
     
     #If Compresion = 1 Then
@@ -435,6 +467,7 @@ Sub CargarMoldes()
     #End If
     
     Dim NumMoldes As Integer
+
     NumMoldes = Val(Loader.GetValue("INIT", "Moldes"))
 
     ReDim MoldesBodies(1 To NumMoldes)
@@ -454,7 +487,9 @@ Sub CargarMoldes()
             .DirCount(3) = Val(Loader.GetValue(MoldeKey, "Dir3"))
             .DirCount(4) = Val(Loader.GetValue(MoldeKey, "Dir4"))
             .TotalGrhs = .DirCount(1) + .DirCount(2) + .DirCount(3) + .DirCount(4) + 4
+
         End With
+
     Next
     
     Set Loader = Nothing
@@ -493,7 +528,9 @@ Public Sub CargarIndicesSuperficie()
     #End If
     
     Dim Leer As New clsIniReader
+
     Dim i    As Long
+
     Leer.Initialize FileDir
     MaxSup = Leer.GetValue("INIT", "Referencias")
     ReDim SupData(MaxSup) As SupData
@@ -509,7 +546,9 @@ Public Sub CargarIndicesSuperficie()
             SupData(i).Block = IIf(Val(Leer.GetValue("REFERENCIA" & i, "Bloquear")) = 1, True, False)
             SupData(i).Capa = Val(Leer.GetValue("REFERENCIA" & i, "Capa"))
             FrmMain.lListado(0).AddItem SupData(i).Name & " - #" & i
+
         End If
+
     Next
     
     #If Compresion = 1 Then
@@ -542,7 +581,9 @@ Public Sub CargarIndicesOBJ()
     End If
 
     Dim Obj  As Integer
+
     Dim Leer As New clsIniReader
+
     Call Leer.Initialize(App.Path & "\..\Recursos\dat\OBJ.dat")
     FrmMain.lListado(3).Clear
     NumOBJs = Val(Leer.GetValue("INIT", "NumOBJs"))
@@ -564,7 +605,9 @@ Public Sub CargarIndicesOBJ()
             ObjData(Obj).Cerrada = Val(Leer.GetValue("OBJ" & Obj, "Cerrada"))
             ObjData(Obj).Subtipo = Val(Leer.GetValue("OBJ" & Obj, "Subtipo"))
             FrmMain.lListado(3).AddItem ObjData(Obj).Name & " - #" & Obj
+
         End If
+
     Next Obj
 
     Exit Sub
@@ -601,8 +644,11 @@ Public Sub CargarIndicesTriggers()
     #End If
     
     Dim NumT As Integer
+
     Dim T    As Integer
+
     Dim Leer As New clsIniReader
+
     Call Leer.Initialize(FileDir)
     FrmMain.lListado(4).Clear
     NumT = Val(Leer.GetValue("INIT", "NumTriggers"))
@@ -629,31 +675,31 @@ Public Sub CargarIndicesDeCuerpos()
     
     On Error GoTo CargarIndicesDeCuerpos_Err
     
-    Dim Loader       As clsIniManager
+    Dim Loader     As clsIniManager
 
-    Dim i            As Long
+    Dim i          As Long
     
-    Dim j            As Byte
+    Dim j          As Byte
     
-    Dim k            As Integer
+    Dim k          As Integer
     
-    Dim Heading      As Byte
+    Dim Heading    As Byte
     
-    Dim BodyKey      As String
+    Dim BodyKey    As String
     
-    Dim Std          As Byte
+    Dim Std        As Byte
 
-    Dim NumCuerpos   As Integer
+    Dim NumCuerpos As Integer
     
-    Dim LastGrh      As Long
+    Dim LastGrh    As Long
     
-    Dim AnimStart    As Long
+    Dim AnimStart  As Long
     
-    Dim X            As Long
+    Dim X          As Long
     
-    Dim y            As Long
+    Dim y          As Long
     
-    Dim FileNum      As Long
+    Dim FileNum    As Long
     
     Set Loader = New clsIniManager
     
@@ -706,6 +752,7 @@ Public Sub CargarIndicesDeCuerpos()
                 AnimStart = LastGrh
             
                 For k = 1 To MoldesBodies(Std).DirCount(j)
+
                     With GrhData(LastGrh)
                         .FileNum = FileNum
                         .NumFrames = 1
@@ -719,6 +766,7 @@ Public Sub CargarIndicesDeCuerpos()
         
                         ReDim .Frames(1)
                         .Frames(1) = LastGrh
+
                     End With
                     
                     LastGrh = LastGrh + 1
@@ -744,6 +792,7 @@ Public Sub CargarIndicesDeCuerpos()
                     .pixelHeight = GrhData(.Frames(1)).pixelHeight
                     .TileWidth = GrhData(.Frames(1)).TileWidth
                     .TileHeight = GrhData(.Frames(1)).TileHeight
+
                 End With
                 
                 InitGrh BodyData(i).Walk(Heading), LastGrh, 0
@@ -760,12 +809,12 @@ Public Sub CargarIndicesDeCuerpos()
     #End If
 
     Set Loader = Nothing
-
     
     Exit Sub
 
 CargarIndicesDeCuerpos_Err:
     Call RegistrarError(Err.Number, Err.Description, "modIndices.CargarIndicesDeCuerpos", Erl)
+
     Resume Next
     
 End Sub
@@ -779,8 +828,11 @@ Public Sub CargarIndicesDeCabezas()
     On Error GoTo CargarIndicesDeCabezas_Err
     
     Dim n            As Integer
+
     Dim i            As Long
+
     Dim Numheads     As Integer
+
     Dim Miscabezas() As tIndiceCabeza
     
     n = FreeFile()
@@ -827,11 +879,11 @@ Public Sub CargarIndicesDeCabezas()
         Delete_File Windows_Temp_Dir & "cabezas.ind"
     #End If
     
-    
     Exit Sub
 
 CargarIndicesDeCabezas_Err:
     Call RegistrarError(Err.Number, Err.Description, "modIndices.CargarIndicesDeCabezas", Erl)
+
     Resume Next
     
 End Sub
@@ -860,8 +912,11 @@ Public Sub CargarIndicesNPC()
     '    End
     'End If
     Dim Trabajando As String
+
     Dim NPC        As Integer
+
     Dim Leer       As New clsIniReader
+
     FrmMain.lListado(1).Clear
     FrmMain.lListado(2).Clear
     Call Leer.Initialize(App.Path & "\..\Recursos\dat\" & "\NPCs.dat")
@@ -876,7 +931,6 @@ Public Sub CargarIndicesNPC()
         NpcData(NPC).Body = Val(Leer.GetValue("NPC" & NPC, "Body"))
         NpcData(NPC).Head = Val(Leer.GetValue("NPC" & NPC, "Head"))
         NpcData(NPC).Heading = Val(Leer.GetValue("NPC" & NPC, "Heading"))
-        
 
         If LenB(NpcData(NPC).Name) <> 0 Then FrmMain.lListado(1).AddItem NpcData(NPC).Name & " - #" & NPC
     Next
