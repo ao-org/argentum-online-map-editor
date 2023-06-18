@@ -40,6 +40,7 @@ Public Enum FontAlignment
 
 End Enum
 
+
 Dim texture      As Direct3DTexture8
 
 Dim TransTexture As Direct3DTexture8
@@ -952,7 +953,7 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
 
             If Grh.FrameCounter > GrhData(Grh.grhindex).NumFrames Then
                 Grh.FrameCounter = (Grh.FrameCounter Mod GrhData(Grh.grhindex).NumFrames) + 1
-                
+
                 If Grh.Loops <> -1 Then
                     If Grh.Loops > 0 Then
                         Grh.Loops = Grh.Loops - 1
@@ -1326,120 +1327,6 @@ Sub RenderScreen(ByVal TileX As Integer, _
     
         For X = screenminX To screenmaxX
 
-            If SobreX = X And SobreY = y Then
-                                        
-                If DesdeBloq Then
-
-                    Dim j    As Integer, grafico As Integer
-            
-                    Dim Cont As Integer
-        
-                    Dim grha As Long
-
-                    grha = RenderGrh
-                    i = 0
-                    j = 0
-       
-                    For i = 1 To y
-                        For j = 1 To X
-                            ' MapData(j, i).Marcado = True
-                            MapData(j, i).Graphic(RenderLayer + 4).grhindex = 1
-                            InitGrh MapData(j, i).Graphic(RenderLayer + 4), 1
-
-                        Next
-                    Next
-        
-                    i = 0
-                    j = 0
-        
-                    For i = RenderY To 100
-                        For j = RenderX To 100
-                            ' MapData(j, i).Marcado = True
-                            MapData(j, i).Graphic(RenderLayer + 4).grhindex = 1
-                            InitGrh MapData(j, i).Graphic(RenderLayer + 4), 1
-
-                        Next
-                    Next
-       
-                    i = 0
-                    j = 0
-
-                    For i = y To y + RenderY - 1
-                        For j = X To X + RenderX - 1
-                            ' MapData(j, i).Marcado = True
-                            MapData(j, i).Graphic(RenderLayer + 4).grhindex = grha
-                            InitGrh MapData(j, i).Graphic(RenderLayer + 4), grha
-
-                            If Cont < RenderY * RenderX Then
-                                Cont = Cont + 1
-                                grha = grha + 1
-
-                            End If
-
-                        Next
-                    Next
-                           
-                Else
-                    ' Pone Grh !
-                    Sobre = -1
-
-                    If FrmMain.cSeleccionarSuperficie.Value = True Then
-
-                        Dim mGrh As Grh
-
-                        Dim aux  As Long
-
-                        Dim dy   As Integer
-
-                        Dim dX   As Integer
-
-                        Dim Xx   As Integer
-
-                        Dim Yy   As Integer
-        
-                        If frmConfigSup.DespMosaic.Value = vbChecked Then
-                            dy = Val(frmConfigSup.DMLargo.Text)
-                            dX = Val(frmConfigSup.DMAncho.Text)
-                        Else
-                            dy = 0
-                            dX = 0
-
-                        End If
-        
-                        If frmConfigSup.mAncho.Text = "0" Then frmConfigSup.mAncho.Text = "1"
-                        If frmConfigSup.mLargo.Text = "0" Then frmConfigSup.mLargo.Text = "1"
-
-                        If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
-                            aux = Val(FrmMain.cGrh.Text) + (((SobreY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((SobreX + dX) Mod frmConfigSup.mAncho.Text)
-                            mGrh.grhindex = aux
-                            InitGrh mGrh, aux
-                            Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
-            
-                        Else
-
-                            For Xx = 1 To frmConfigSup.mAncho.Text
-                                For Yy = 1 To frmConfigSup.mLargo.Text
-                                    aux = Val(FrmMain.cGrh.Text) + (y - 1) * frmConfigSup.mAncho.Text + X - 1
-                                    mGrh.grhindex = aux
-                                    InitGrh mGrh, aux
-                                    Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13 + y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
-            
-                                Next Yy
-                            Next Xx
-
-                        End If
-
-                        'Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18) * 32 + PixelOffsetX, (SobreY - UserPos.Y + 13) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, Y)
-            
-                    End If
-
-                End If
-
-            Else
-            
-                Sobre = -1
-            
-            End If
 
             'Layer 1 **********************************
             
@@ -1449,24 +1336,11 @@ Sub RenderScreen(ByVal TileX As Integer, _
 
             End If
             
-            If MapData(X, y).Graphic(5).grhindex <> 1 Then
-                            
-                Call Draw_Grh(MapData(X, y).Graphic(5), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
-                        
-            End If
                         
             'Layer 2  **********************************
 
             '******************************************
-            
-            If Sobre >= 0 Then
-                If MapData(X, y).Graphic(bCapa).grhindex <> Sobre Then
-                    MapData(X, y).Graphic(bCapa).grhindex = Sobre
-                    InitGrh MapData(X, y).Graphic(bCapa), Sobre
 
-                End If
-
-            End If
 
             ScreenX = ScreenX + 1
 
@@ -1487,6 +1361,8 @@ Sub RenderScreen(ByVal TileX As Integer, _
         ScreenX = minXOffset - TileBufferSize
 
         For X = minx To maxx
+        
+        
             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
@@ -1498,39 +1374,15 @@ Sub RenderScreen(ByVal TileX As Integer, _
 
                 End If
                 
-                If MapData(X, y).Graphic(6).grhindex <> 1 Then
+                'If MapData(X, y).Graphic(6).grhindex <> 1 Then
                             
-                    Call Draw_Grh(MapData(X, y).Graphic(6), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
+                '    Call Draw_Grh(MapData(X, y).Graphic(6), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
                         
-                End If
-           
-            End With
-
-            ScreenX = ScreenX + 1
-        Next X
-
-        ScreenY = ScreenY + 1
-    Next y
-
-    ScreenY = minYOffset - TileBufferSize
-
-    For y = miny To maxy
-        ScreenX = minXOffset - TileBufferSize
-
-        For X = minx To maxx
-            PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-            PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
-
-            With MapData(X, y)
+                'End If
 
                 'Object Layer **********************************
                 If .OBJInfo.objindex <> 0 And VerObjetos Then
                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
-
-                    If .OBJInfo.objindex = 1 Then
-                        Debug.Print "soy una manzana"
-
-                    End If
 
                 End If
 
@@ -1543,8 +1395,19 @@ Sub RenderScreen(ByVal TileX As Integer, _
                     Call Char_Render(.CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
           
                 End If
-           
+                
+                'If MapData(X, Y).Graphic(7).grhindex <> 1 Then
+                            
+                'Call Draw_Grh(MapData(X, Y).Graphic(7), _
+                 (ScreenX - 1) * 32 + PixelOffsetX, _
+                 (ScreenY - 1) * 32 + PixelOffsetY, _
+                 0, 1, MapData(X, Y).light_value, False, X, Y)
+                        
+                ' End If
+      
+                '************************************************
             End With
+
 
             ScreenX = ScreenX + 1
         Next X
@@ -1560,6 +1423,8 @@ Sub RenderScreen(ByVal TileX As Integer, _
         ScreenX = minXOffset - TileBufferSize
 
         For X = minx To maxx
+        
+        
             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
     
@@ -1568,7 +1433,8 @@ Sub RenderScreen(ByVal TileX As Integer, _
                 Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
 
             End If
-    
+
+
             ScreenX = ScreenX + 1
         Next X
 
@@ -1583,6 +1449,8 @@ Sub RenderScreen(ByVal TileX As Integer, _
         ScreenX = minXOffset - TileBufferSize
 
         For X = minx To maxx
+        
+            
             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
@@ -1590,6 +1458,7 @@ Sub RenderScreen(ByVal TileX As Integer, _
                 Call Particle_Group_Render(MapData(X, y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
 
             End If
+
 
             ScreenX = ScreenX + 1
         Next X
@@ -1614,6 +1483,7 @@ Sub RenderScreen(ByVal TileX As Integer, _
         ScreenX = minXOffset - TileBufferSize
 
         For X = minx To maxx
+                    
             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
                     
@@ -1688,24 +1558,9 @@ Sub RenderScreen(ByVal TileX As Integer, _
           
                 If X >= SeleccionIX And y >= SeleccionIY Then
                     If X <= SeleccionFX And y <= SeleccionFY Then
-                        
-                        '       Grh.grhindex = 4
-                        '   Grh.FrameCounter = 1
-                        '   Grh.Started = 0
-                
-                        '   TmpRGB(0) = D3DColorARGB(254, 255, 255, 0)
-                        '   TmpRGB(1) = D3DColorARGB(254, 255, 255, 0)
-                        '   TmpRGB(2) = D3DColorARGB(254, 255, 255, 0)
-                        '  TmpRGB(3) = D3DColorARGB(254, 255, 255, 0)
-                   
+                                         
                         Engine_Draw_Box PixelOffsetXTemp, PixelOffsetYTemp, 30, 30, D3DColorARGB(75, 0, 200, 100)
-    
-                        '   Call Draw_Grh(Grh, _
-                            PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), False, X, Y)
-                        
-                        '  BackBufferSurface.SetForeColor vbGreen
-                        '  BackBufferSurface.SetFillStyle 1
-                        '  BackBufferSurface.DrawBox iPPx, iPPy, iPPx + 32, iPPy + 32
+
                     End If
 
                 End If
@@ -1713,7 +1568,6 @@ Sub RenderScreen(ByVal TileX As Integer, _
             End If
             
             For i = 1 To NumZonas
-
                 If Zonas(i).Mapa = MapaActual Then
                     If (Zonas(i).X1 <= X And Zonas(i).X2 >= X) And (Zonas(i).Y1 <= y And Zonas(i).Y2 >= y) Then
                         Call Draw_GrhIndex(15798, ScreenX * 32, ScreenY * 32)
@@ -1723,12 +1577,59 @@ Sub RenderScreen(ByVal TileX As Integer, _
                 End If
 
             Next i
-            
+
+
             ScreenX = ScreenX + 1
         Next X
 
         ScreenY = ScreenY + 1
     Next y
+    
+    If FrmMain.cSeleccionarSuperficie.Value = True Then
+
+        Dim mGrh As Grh
+
+        Dim aux  As Long
+
+        Dim dy   As Integer
+
+        Dim dX   As Integer
+
+        If frmConfigSup.DespMosaic.Value = vbChecked Then
+            dy = Val(frmConfigSup.DMLargo.Text)
+            dX = Val(frmConfigSup.DMAncho.Text)
+        Else
+            dy = 0
+            dX = 0
+
+        End If
+        
+        If frmConfigSup.mAncho.Text = "0" Then frmConfigSup.mAncho.Text = "1"
+        If frmConfigSup.mLargo.Text = "0" Then frmConfigSup.mLargo.Text = "1"
+
+        If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
+            aux = Val(FrmMain.cGrh.Text) + (((SobreY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((SobreX + dX) Mod frmConfigSup.mAncho.Text)
+            mGrh.grhindex = aux
+            InitGrh mGrh, aux
+            Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
+            
+        Else
+
+            For X = 1 To frmConfigSup.mAncho.Text
+                For y = 1 To frmConfigSup.mLargo.Text
+                    aux = Val(FrmMain.cGrh.Text) + (y - 1) * frmConfigSup.mAncho.Text + X - 1
+                    mGrh.grhindex = aux
+                    InitGrh mGrh, aux
+                    Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13 + y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
+            
+                Next y
+            Next X
+
+        End If
+
+            
+    End If
+    
 
     ScreenY = minYOffset - 5
               
@@ -1758,6 +1659,7 @@ Sub RenderScreen(ByVal TileX As Integer, _
         Call Draw_GrhIndex(2476, 212, 128)
 
     End If
+
     
     Exit Sub
 
@@ -1766,6 +1668,36 @@ RenderScreen_Err:
 
     Resume Next
     
+End Sub
+
+Private Sub DrawBox(ByVal X As Long, _
+                    ByVal y As Long, _
+                    ByVal X2 As Long, _
+                    ByVal Y2 As Long, _
+                    ByVal color As Long)
+
+    Dim Lines(7) As TLVERTEX
+    
+    If X < 0 Then X = -1
+    If y < 0 Then y = -1
+    
+    If X > 2000 Or y > 2000 Then Exit Sub
+    If X2 > 2000 Then X2 = 2000
+    If Y2 > 2000 Then Y2 = 2000
+    
+    Lines(0) = Geometry_Create_TLVertex(X, y, 0, 1, color, 0, 0, 0)
+    Lines(1) = Geometry_Create_TLVertex(X2, y, 0, 1, color, 0, 0, 0)
+    Lines(2) = Geometry_Create_TLVertex(X2, y, 0, 1, color, 0, 0, 0)
+    Lines(3) = Geometry_Create_TLVertex(X2, Y2, 0, 1, color, 0, 0, 0)
+    Lines(4) = Geometry_Create_TLVertex(X2, Y2, 0, 1, color, 0, 0, 0)
+    Lines(5) = Geometry_Create_TLVertex(X, Y2, 0, 1, color, 0, 0, 0)
+    Lines(6) = Geometry_Create_TLVertex(X, Y2, 0, 1, color, 0, 0, 0)
+    Lines(7) = Geometry_Create_TLVertex(X, y, 0, 1, color, 0, 0, 0)
+    
+    D3DDevice.SetTexture 0, Nothing
+    
+    D3DDevice.DrawPrimitiveUP D3DPT_LINELIST, 4, Lines(0), Len(Lines(0))
+
 End Sub
 
 Private Function Convert_Tile_To_View_X(ByVal X As Integer) As Integer
@@ -2053,7 +1985,6 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
 
     If grhindex = 0 Then Exit Sub
     Set d3dTextures.texture = SurfaceDB.GetTexture(GrhData(grhindex).FileNum, d3dTextures.texwidth, d3dTextures.texheight)
-    
     light_value(0) = rgb_list(0)
     light_value(1) = rgb_list(1)
     light_value(2) = rgb_list(2)
@@ -2386,7 +2317,15 @@ Public Sub Start()
     vertList(2).tv = 1
     vertList(3).tu = 1
     vertList(3).tv = 1
-
+    
+'    ColorBlanco = D3DColorRGBA(255, 255, 255, 255)
+'    ColorRojo = D3DColorRGBA(255, 0, 0, 255)
+'    ColorVerde = D3DColorRGBA(0, 255, 0, 255)
+'    ColorAmarillo = D3DColorRGBA(255, 255, 0, 255)
+'    ColorNaranja = D3DColorRGBA(255, 165, 0, 255)
+'    ColorCian = D3DColorRGBA(0, 255, 255, 255)
+'    ColorAzul = D3DColorRGBA(0, 0, 255, 255)
+   
     Do While prgRun
 
         If FrmMain.WindowState <> vbMinimized And FrmMain.Visible = True Then
@@ -3881,7 +3820,7 @@ Private Sub Particle_Group_Make(ByVal particle_group_index As Long, _
     particle_group_list(particle_group_index).alpha_blend = alpha_blend
     
     'stream type
-    particle_group_list(particle_group_index).stream_type = stream_type
+    If stream_type < 255 Then particle_group_list(particle_group_index).stream_type = stream_type
     
     'speed
     particle_group_list(particle_group_index).frame_speed = frame_speed
@@ -4201,7 +4140,6 @@ End Function
 
 Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
     
-    On Error GoTo MapCapture_Err
 
     '*************************************************
     'Author: Torres Patricio(Pato)
@@ -4231,10 +4169,11 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
     viewport.MinZ = 1
     viewport.MaxZ = -1
     D3DDevice.SetViewport viewport
-
     Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 0#, 0)
     
     Call D3DDevice.BeginScene
+    
+    DoEvents
 
     For y = 1 To 100
         For X = 1 To 100
@@ -4350,7 +4289,7 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
     Next y
 
     ToWorldMap2 = True
-    
+    DoEvents
     Call D3DDevice.EndScene
     
     With srcRect
@@ -4464,10 +4403,6 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
     
     Exit Sub
 
-MapCapture_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.MapCapture", Erl)
-
-    Resume Next
     
 End Sub
 
