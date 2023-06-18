@@ -969,7 +969,6 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":9F8A
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -4811,8 +4810,6 @@ bloqqq_Click_Err:
 End Sub
 
 Private Sub abrirmapn_Click()
-    
-    On Error GoTo abrirmapn_Click_Err
 
     Dim Mapa As Integer
 
@@ -4821,9 +4818,7 @@ Private Sub abrirmapn_Click()
     If Mapa <> 0 Then
         If MapInfo.Changed = 1 Then
             If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-                'modMapIO.GuardarMapa Dialog.FileName
                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
             End If
 
         End If
@@ -4840,11 +4835,6 @@ Private Sub abrirmapn_Click()
     End If
     
     Exit Sub
-
-abrirmapn_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "FrmMain.abrirmapn_Click", Erl)
-
-    Resume Next
     
 End Sub
 
@@ -7276,9 +7266,7 @@ Private Sub MapPest_Click(Index As Integer)
         If MapPest(5).Visible = False Then
             Timer4.Enabled = False
             Call AddtoRichTextBox(FrmMain.RichTextBox1, "Generacion de minimapas finalizada.", 255, 255, 255, False, True, False)
-
             Exit Sub
-
         End If
 
     End If
@@ -7293,11 +7281,8 @@ Private Sub MapPest_Click(Index As Integer)
 
     If MapInfo.Changed = 1 Then
         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-            'modMapIO.GuardarMapa Dialog.FileName
             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
         End If
-
     End If
 
     Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
