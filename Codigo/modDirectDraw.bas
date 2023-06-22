@@ -794,7 +794,7 @@ Public Sub PegarSeleccion() '(mx As Integer, my As Integer)
     Next
     Seleccionando = False
     Call DibujarMiniMapa
-    
+    MapInfo.Changed = 1
     Exit Sub
 
 PegarSeleccion_Err:
@@ -1181,6 +1181,7 @@ Public Sub PegarSeleccionCasa() '(mx As Integer, my As Integer)
     Next
     Seleccionando = False
     Call DibujarMiniMapa
+    MapInfo.Changed = 1
     
     Exit Sub
 
