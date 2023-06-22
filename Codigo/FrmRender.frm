@@ -176,13 +176,13 @@ Begin VB.Form FrmRender
    End
    Begin VB.CheckBox chkPuertas 
       BackColor       =   &H80000016&
-      Caption         =   "Puertas"
+      Caption         =   "Puertas type 4 y 0"
       Height          =   255
       Left            =   240
       TabIndex        =   9
       Top             =   1800
       Visible         =   0   'False
-      Width           =   1095
+      Width           =   2775
    End
    Begin VB.CheckBox chkBloqueosSin 
       BackColor       =   &H80000016&
@@ -1255,7 +1255,8 @@ Public Function IsBlock(ByVal X As Integer, ByVal y As Integer) As Boolean
 
     End If
     
-    IsBlock = (MapData(X, y).Blocked And &HF) = &HF
+    IsBlock = (MapData(X, y).Blocked And &HF) >= 1
+    'IsBlock = (MapData(X, y).Blocked And &HF) = &HF
     
 End Function
 
@@ -1326,533 +1327,10 @@ Private Sub SaveAllErrores_Timer()
         For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
 
             Call FixLuces(X, y, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
+            
+            ModCasas.FixCasas X, y, handle, Norte, Sur, Este, Oeste
 
             'Call cabañas(X, y, MapData(X, y).Graphic(3).grhindex)
-            If (MapData(X, y).Graphic(3).grhindex >= 12747 And MapData(X, y).Graphic(3).grhindex <= 12750) Or (MapData(X, y).Graphic(3).grhindex = 49546 Or MapData(X, y).Graphic(3).grhindex = 28223 Or MapData(X, y).Graphic(3).grhindex = 2093 Or MapData(X, y).Graphic(3).grhindex = 2460 Or MapData(X, y).Graphic(3).grhindex = 2407 Or MapData(X, y).Graphic(3).grhindex = 2408 Or MapData(X, y).Graphic(3).grhindex = 12213 Or MapData(X, y).Graphic(3).grhindex = 12137) Or _
-               MapData(X, y).Graphic(3).grhindex = 9217 Or MapData(X, y).Graphic(3).grhindex = 9218 Or MapData(X, y).Graphic(3).grhindex = 49550 Or MapData(X, y).Graphic(3).grhindex = 49549 Or MapData(X, y).Graphic(3).grhindex = 12198 Or MapData(X, y).Graphic(3).grhindex = 12199 Or MapData(X, y).Graphic(3).grhindex = 12122 Or MapData(X, y).Graphic(3).grhindex = 12123 Or MapData(X, y).Graphic(3).grhindex = 49547 Or MapData(X, y).Graphic(3).grhindex = 9206 Or MapData(X, y).Graphic(3).grhindex = 12120 Or MapData(X, y).Graphic(3).grhindex = 12196 Or (MapData(X, y).Graphic(3).grhindex >= 5624 And MapData(X, y).Graphic(3).grhindex <= 5627) Or MapData(X, y).Graphic(3).grhindex = 9205 Or MapData(X, y).Graphic(3).grhindex = 49546 Or MapData(X, y).Graphic(3).grhindex = 12213 Or MapData(X, y).Graphic(3).grhindex = 12137 Or (MapData(X, y).Graphic(3).grhindex >= 50815 And MapData(X, y).Graphic(3).grhindex <= 50876) Or (MapData(X, y).Graphic(3).grhindex >= 47629 And MapData(X, y).Graphic(3).grhindex <= 47692) Then
-
-                If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
-
-                    Call Faroles(X, y)
-
-                End If
-
-                '***************************************************************************************
-                'Bloqeos casas Paredes DER by ReyarB
-                '***************************************************************************************
-
-                If MapData(X, y).Graphic(3).grhindex = 9218 Or MapData(X, y).Graphic(3).grhindex = 49550 Or MapData(X, y).Graphic(3).grhindex = 12199 Or MapData(X, y).Graphic(3).grhindex = 12123 Then
-
-                    Dim Costado As Integer
-
-                    Dim i       As Integer
-
-                    If FrmRender.chkCasas.Value = 1 Then
-                        iz = 0
-
-                        For i = 1 To 6
-
-                            If FrmRender.IsNorte(X, y + 3 - i) Then iz = iz + Norte
-                            If FrmRender.IsSur(X, y + 5 - i) Then iz = iz + Sur
-                            If FrmRender.IsEste(X + 1, y + 4 - i) Then iz = iz + Este
-                            If iz = 16 Then iz = 0
-
-                            If MapData(X, y + 4 - i).Blocked <> (2 + iz) And Not MapData(X, y + 4 - i).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y + 4 - i & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-                                MapData(X, y + 4 - i).Blocked = (2 + iz)
-                                MapInfo.Changed = 1
-
-                            End If
-
-                            iz = 0
-                        Next
-                        iz = 0
-
-                        For i = 1 To 4
-
-                            If FrmRender.IsNorte(X - 1, y + 2 - i) Then iz = iz + Norte
-                            If FrmRender.IsSur(X - 1, y + 4 - i) Then iz = iz + Sur
-                            If FrmRender.IsOeste(X - 2, y + 3 - i) Then iz = iz + Oeste
-                            If iz = 16 Then iz = 0
-
-                            If MapData(X - 1, y + 3 - i).Blocked <> (8 + iz) And Not MapData(X - 1, y + 3 - i).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y + 3 - i & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-                                MapData(X - 1, y + 3 - i).Blocked = 8 + iz
-                                MapInfo.Changed = 1
-
-                            End If
-
-                            iz = 0
-                        Next
-
-                    Else
-                        iz = 0
-
-                        For i = 1 To 6
-
-                            If FrmRender.IsNorte(X, y + 3 - i) Then iz = iz + Norte
-                            If FrmRender.IsSur(X, y + 5 - i) Then iz = iz + Sur
-                            If FrmRender.IsEste(X + 1, y + 4 - i) Then iz = iz + Este
-                            If iz = 16 Then iz = 0
-
-                            If MapData(X, y + 4 - i).Blocked <> (2 + iz) Then
-                                If MapData(X, y + 4 - i).Blocked <> 15 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y + 4 - i & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-                                End If
-
-                            End If
-
-                            iz = 0
-                        Next
-                        iz = 0
-
-                        For i = 1 To 4
-
-                            If FrmRender.IsNorte(X - 1, y + 2 - i) Then iz = iz + Norte
-                            If FrmRender.IsSur(X - 1, y + 4 - i) Then iz = iz + Sur
-                            If FrmRender.IsOeste(X - 2, y + 3 - i) Then iz = iz + Oeste
-                            If iz = 16 Then iz = 0
-
-                            If MapData(X - 1, y + 3 - i).Blocked <> (8 + iz) Then
-                                If MapData(X - 1, y + 3 - i).Blocked <> 15 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y + 3 - i & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-                                End If
-
-                            End If
-
-                            iz = 0
-                        Next
-
-                    End If
-
-                End If
-
-                '***************************************************************************************
-                'Bloqeos casas Paredes IZQ by ReyarB
-                '***************************************************************************************
-
-                If MapData(X, y).Graphic(3).grhindex = 9217 Or MapData(X, y).Graphic(3).grhindex = 49549 Or MapData(X, y).Graphic(3).grhindex = 12198 Or MapData(X, y).Graphic(3).grhindex = 12122 Then
-                    If FrmRender.chkCasas.Value = 1 Then
-                        iz = 0
-
-                        For i = 1 To 6
-
-                            If FrmRender.IsNorte(X, y + 3 - i) Then iz = iz + Norte
-                            If FrmRender.IsSur(X, y + 5 - i) Then iz = iz + Sur
-                            If FrmRender.IsOeste(X - 1, y + 4 - i) Then iz = iz + Oeste
-                            If iz = 16 Then iz = 0
-                            If MapData(X, y + 4 - i).Blocked <> (8 + iz) And Not MapData(X, y + 4 - i).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y + 4 - i & " ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa."
-                                MapData(X, y + 4 - i).Blocked = 8 + iz
-                                MapInfo.Changed = 1
-
-                            End If
-
-                            iz = 0
-                        Next
-                        iz = 0
-
-                        For i = 1 To 4
-
-                            If FrmRender.IsNorte(X + 1, y + 2 - i) Then iz = iz + Norte
-                            If FrmRender.IsSur(X + 1, y + 4 - i) Then iz = iz + Sur
-                            If FrmRender.IsEste(X + 2, y + 3 - i) Then iz = iz + Este
-
-                            If MapData(X + 1, y + 3 - i).Blocked <> (2 + iz) And Not MapData(X + 1, y + 3 - i).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y + 3 - i & " ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa."
-                                MapData(X + 1, y + 3 - i).Blocked = 2 + iz
-                                MapInfo.Changed = 1
-
-                            End If
-
-                            iz = 0
-                        Next
-
-                    Else
-
-                        iz = 0
-
-                        For i = 1 To 6
-
-                            If FrmRender.IsNorte(X, y + 3 - i) Then iz = iz + Norte
-                            If FrmRender.IsSur(X, y + 5 - i) Then iz = iz + Sur
-                            If FrmRender.IsOeste(X - 1, y + 4 - i) Then iz = iz + Oeste
-                            If iz = 16 Then iz = 0
-                            If MapData(X, y + 4 - i).Blocked <> (8 + iz) And Not MapData(X, y + 4 - i).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y + 4 - i & " ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa."
-
-                            End If
-
-                            iz = 0
-                        Next
-                        iz = 0
-
-                        For i = 1 To 4
-
-                            If FrmRender.IsNorte(X + 1, y + 2 - i) Then iz = iz + Norte
-                            If FrmRender.IsSur(X + 1, y + 4 - i) Then iz = iz + Sur
-                            If FrmRender.IsEste(X + 2, y + 3 - i) Then iz = iz + Este
-
-                            If MapData(X + 1, y + 3 - i).Blocked <> (2 + iz) And Not MapData(X + 1, y + 3 - i).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y + 3 - i & " ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa."
-
-                            End If
-
-                            iz = 0
-                        Next
-
-                    End If
-
-                End If
-
-                '***************************************************************************************
-                'Bloqeos casas atras
-                '***************************************************************************************
-
-                If MapData(X, y).Graphic(3).grhindex = 9205 Or MapData(X, y).Graphic(3).grhindex = 49546 Or MapData(X, y).Graphic(3).grhindex = 12213 Or MapData(X, y).Graphic(3).grhindex = 12137 And MapData(X, y + 1).Trigger < 50 Then
-
-                    If FrmRender.chkCasas.Value = 1 Then
-
-                        For i = 1 To 8
-                            iz = 0
-
-                            If FrmRender.IsNorte(X + 4 - i, y - 1) Then iz = iz + Norte
-                            If FrmRender.IsEste(X + 5 - i, y) Then iz = iz + Este
-                            If FrmRender.IsOeste(X + 3 - i, y) Then iz = iz + Oeste
-
-                            If MapData(X + 4 - i, y).Blocked <> (1 + iz) And Not MapData(X + 4 - i, y).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y & " ::::  SE PUEDE SALIR POR ATRAS. Falta bloqueo atras de la casa."
-                                MapData(X + 4 - i, y).Blocked = (1 + iz)
-                                MapInfo.Changed = 1
-
-                            End If
-
-                            iz = 0
-
-                            If FrmRender.IsSur(X + 4 - i, y + 2) Then iz = iz + Sur
-                            If FrmRender.IsEste(X + 5 - i, y + 1) Then iz = iz + Este
-                            If FrmRender.IsOeste(X + 3 - i, y + 1) Then iz = iz + Oeste
-
-                            If MapData(X + 4 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 4 - i, y + 1).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y + 1 & " ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa."
-                                MapData(X + 4 - i, y + 1).Blocked = 4 + iz
-                                MapInfo.Changed = 1
-
-                            End If
-
-                            iz = 0
-                        Next i
-
-                    Else
-
-                        For i = 1 To 8
-                            iz = 0
-
-                            If FrmRender.IsNorte(X + 4 - i, y - 1) Then iz = iz + Norte
-                            If FrmRender.IsEste(X + 5 - i, y) Then iz = iz + Este
-                            If FrmRender.IsOeste(X + 3 - i, y) Then iz = iz + Oeste
-
-                            If MapData(X + 4 - i, y).Blocked <> (1 + iz) And Not MapData(X + 4 - i, y).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y & " ::::  SE PUEDE SALIR POR ATRAS. Falta bloqueo atras de la casa."
-
-                            End If
-
-                            iz = 0
-
-                            If FrmRender.IsSur(X + 4 - i, y + 2) Then iz = iz + Sur
-                            If FrmRender.IsEste(X + 5 - i, y + 1) Then iz = iz + Este
-                            If FrmRender.IsOeste(X + 3 - i, y + 1) Then iz = iz + Oeste
-
-                            If MapData(X + 4 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 4 - i, y + 1).Blocked = 15 Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y + 1 & " ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa."
-
-                            End If
-
-                            iz = 0
-                        Next i
-
-                    End If
-
-                End If
-
-                '********************************************************************************************
-                'Bloqeos casas Frente   49547 9206 12120 12196
-                '*******************************************************************************************
-
-                If MapData(X, y).Graphic(3).grhindex = 49547 Or MapData(X, y).Graphic(3).grhindex = 9206 Or MapData(X, y).Graphic(3).grhindex = 12120 Or MapData(X, y).Graphic(3).grhindex = 12196 Then
-
-                    Dim BloqAbajo As Integer
-
-                    i = 0
-
-                    If FrmRender.chkCasas.Value = 1 Then
-
-                        For i = 1 To 8
-
-                            If i = 1 Then BloqAbajo = 15
-                            If i = 2 Then BloqAbajo = 12
-                            If i = 3 Then BloqAbajo = 6
-                            If i = 4 Then BloqAbajo = 12
-                            If i = 5 Then BloqAbajo = 4
-                            If i = 6 Then BloqAbajo = 4
-                            If i = 7 Then BloqAbajo = 4
-                            If i = 8 Then BloqAbajo = 4
-
-                            If MapData(X + 4 - i, y + 1).Blocked <> BloqAbajo Then
-                                If MapData(X + 4 - i, y + 1).Blocked >= 15 Then
-                                    iz = 15 - BloqAbajo
-                                Else
-                                    iz = MapData(X + 4 - i, y + 1).Blocked
-
-                                End If
-
-                                If (MapData(X + 4 - i, y + 1).Blocked = 4 Or MapData(X + 4 - i, y + 1).Blocked = 5 Or MapData(X + 4 - i, y + 1).Blocked = 6 Or MapData(X + 4 - i, y + 1).Blocked = 7 Or MapData(X + 4 - i, y + 1).Blocked = 12 Or MapData(X + 4 - i, y + 1).Blocked = 13 Or MapData(X + 4 - i, y + 1).Blocked = 14 Or MapData(X + 4 - i, y + 1).Blocked = 15) Then
-                                    iz = MapData(X + 4 - i, y + 1).Blocked - BloqAbajo
-
-                                End If
-
-                                If Not (MapData(X + 4 - i, y + 1).Blocked = 4 Or MapData(X + 4 - i, y + 1).Blocked = 5 Or MapData(X + 4 - i, y + 1).Blocked = 6 Or MapData(X + 4 - i, y + 1).Blocked = 7 Or MapData(X + 4 - i, y + 1).Blocked = 12 Or MapData(X + 4 - i, y + 1).Blocked = 13 Or MapData(X + 4 - i, y + 1).Blocked = 14 Or MapData(X + 4 - i, y + 1).Blocked = 15) Then
-
-                                    If (ObjData(MapData(X + 2, y).OBJInfo.objindex).Cerrada = 1 And (i <> 2 Or i <> 3)) Then
-                                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y + 1 & " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
-                                        MapData(X + 4 - i, y + 1).Blocked = (BloqAbajo + iz)
-                                        MapInfo.Changed = 1
-                                    Else
-
-                                        If Not (i = 2 Or i = 3) Then Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y + 1 & " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
-                                        If Not (i = 2 Or i = 3) Then
-                                            MapData(X + 4 - i, y + 1).Blocked = (BloqAbajo + iz)
-                                            MapInfo.Changed = 1
-
-                                        End If
-
-                                    End If
-
-                                End If
-
-                            End If
-
-                            If i = 1 Then BloqAbajo = 9
-                            If i = 8 Then BloqAbajo = 3
-                            If i >= 2 And i <= 7 Then BloqAbajo = 1
-                            If MapData(X + 4 - i, y).Blocked <> BloqAbajo Then
-                                If MapData(X + 4 - i, y).Blocked >= 15 Then
-                                    iz = 15 - BloqAbajo
-                                Else
-                                    iz = MapData(X + 4 - i, y).Blocked
-
-                                End If
-
-                                If Not ((ObjData(MapData(X + 2, y).OBJInfo.objindex).Cerrada = 0 And (i = 2 Or i = 3)) Or MapData(X + 4 - i, y).Blocked = 4 Or MapData(X + 4 - i, y + 1).Blocked = 5 Or MapData(X + 4 - i, y).Blocked = 6 Or MapData(X + 4 - i, y + 1).Blocked = 7 Or MapData(X + 4 - i, y + 1).Blocked = 12 Or MapData(X + 4 - i, y + 1).Blocked = 13 Or MapData(X + 4 - i, y + 1).Blocked = 14 Or MapData(X + 4 - i, y + 1).Blocked = 15) Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y & " ::::  SE PUEDE ENTRAR POR ADELANTE. Falta bloqueo dentro de la casa."
-
-                                End If
-
-                                If (ObjData(MapData(X + 2, y).OBJInfo.objindex).Cerrada = 1 And (i <> 2 Or i <> 3)) Then
-                                    MapData(X + 4 - i, y).Blocked = (BloqAbajo + iz)
-                                    MapInfo.Changed = 1
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y & " ::::  SE PUEDE ENTRAR POR ADELANTE. Falta bloqueo dentro de la casa."
-                                Else
-
-                                    If Not (i = 2 Or i = 3) Then
-                                        MapData(X + 4 - i, y).Blocked = (BloqAbajo + iz)
-                                        MapInfo.Changed = 1
-
-                                    End If
-
-                                    If Not (i = 2 Or i = 3) Then Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y & " ::::  SE PUEDE ENTRAR POR ADELANTE. Falta bloqueo dentro de la casa."
-
-                                End If
-
-                            End If
-
-                        Next i
-
-                    Else
-
-                        For i = 1 To 8
-
-                            If i = 1 Then BloqAbajo = 15
-                            If i = 2 Then BloqAbajo = 12
-                            If i = 3 Then BloqAbajo = 6
-                            If i = 4 Then BloqAbajo = 12
-                            If i = 5 Then BloqAbajo = 4
-                            If i = 6 Then BloqAbajo = 4
-                            If i = 7 Then BloqAbajo = 4
-                            If i = 8 Then BloqAbajo = 4
-
-                            If MapData(X + 4 - i, y + 1).Blocked <> BloqAbajo Then
-                                If MapData(X + 4 - i, y + 1).Blocked >= 15 Then
-                                    iz = 15 - BloqAbajo
-                                Else
-                                    iz = MapData(X + 4 - i, y + 1).Blocked
-
-                                End If
-
-                                If (MapData(X + 4 - i, y + 1).Blocked = 4 Or MapData(X + 4 - i, y + 1).Blocked = 5 Or MapData(X + 4 - i, y + 1).Blocked = 6 Or MapData(X + 4 - i, y + 1).Blocked = 7 Or MapData(X + 4 - i, y + 1).Blocked = 12 Or MapData(X + 4 - i, y + 1).Blocked = 13 Or MapData(X + 4 - i, y + 1).Blocked = 14 Or MapData(X + 4 - i, y + 1).Blocked = 15) Then
-                                    iz = MapData(X + 4 - i, y + 1).Blocked - BloqAbajo
-
-                                End If
-
-                                If Not (MapData(X + 4 - i, y + 1).Blocked = 4 Or MapData(X + 4 - i, y + 1).Blocked = 5 Or MapData(X + 4 - i, y + 1).Blocked = 6 Or MapData(X + 4 - i, y + 1).Blocked = 7 Or MapData(X + 4 - i, y + 1).Blocked = 12 Or MapData(X + 4 - i, y + 1).Blocked = 13 Or MapData(X + 4 - i, y + 1).Blocked = 14 Or MapData(X + 4 - i, y + 1).Blocked = 15) Then
-
-                                    If (ObjData(MapData(X + 2, y).OBJInfo.objindex).Cerrada = 1 And (i <> 2 Or i <> 3)) Then
-                                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y + 1 & " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
-                                    Else
-
-                                        If Not (i = 2 Or i = 3) Then Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y + 1 & " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
-
-                                    End If
-
-                                End If
-
-                            End If
-
-                            If i = 1 Then BloqAbajo = 9
-                            If i = 8 Then BloqAbajo = 3
-                            If i >= 2 And i <= 7 Then BloqAbajo = 1
-                            If MapData(X + 4 - i, y).Blocked <> BloqAbajo Then
-                                If MapData(X + 4 - i, y).Blocked >= 15 Then
-                                    iz = 15 - BloqAbajo
-                                Else
-                                    iz = MapData(X + 4 - i, y).Blocked
-
-                                End If
-
-                                If Not ((ObjData(MapData(X + 2, y).OBJInfo.objindex).Cerrada = 0 And (i = 2 Or i = 3)) Or MapData(X + 4 - i, y).Blocked = 4 Or MapData(X + 4 - i, y).Blocked = 3 Or MapData(X + 4 - i, y + 1).Blocked = 5 Or MapData(X + 4 - i, y).Blocked = 6 Or MapData(X + 4 - i, y + 1).Blocked = 4 Or MapData(X + 4 - i, y + 1).Blocked = 7 Or MapData(X + 4 - i, y + 1).Blocked = 12 Or MapData(X + 4 - i, y + 1).Blocked = 13 Or MapData(X + 4 - i, y + 1).Blocked = 14 Or MapData(X + 4 - i, y + 1).Blocked = 15) Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & y & " ::::  SE PUEDE ENTRAR POR ADELANTE. Falta bloqueo dentro de la casa."
-
-                                End If
-
-                            End If
-
-                        Next i
-
-                    End If
-
-                End If
-
-                '*********************************************************************
-                'Hogar a leña de casas grh 49546,12213 by ReyarB
-                '*********************************************************************
-                If ((MapData(X, y).Graphic(3).grhindex = 49546 Or MapData(X, y).Graphic(3).grhindex = 9205 Or MapData(X, y).Graphic(3).grhindex = 12213 Or MapData(X, y).Graphic(3).grhindex = 12137) And MapData(X, y + 1).Trigger < 50) Then
-                    If FrmRender.chkCasas.Value = 1 Then
-                        If MapData(X - 3, y).particle_Index <> 250 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & y & " :::: Se puso la Particula = 250"
-                            MapData(X - 3, y).particle_Index = 250
-                            MapInfo.Changed = 1
-
-                        End If
-
-                        If MapData(X - 3, y - 2).particle_Index <> 180 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & y - 2 & " :::: Se puso la Particula = 180"
-                            MapData(X - 3, y - 2).particle_Index = 180
-                            MapInfo.Changed = 1
-
-                        End If
-
-                    Else
-
-                        If MapData(X - 3, y).particle_Index <> 250 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & y & " :::: FALTA la Particula = 250"
-
-                        End If
-
-                        If MapData(X - 3, y - 2).particle_Index <> 180 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & y - 2 & " :::: FALTA la Particula = 180"
-
-                        End If
-
-                    End If
-
-                End If
-
-                If MapData(X, y).Graphic(3).grhindex = 2460 Then
-                    Call FarolBander(X, y, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
-
-                End If
-
-                If MapData(X, y).Graphic(3).grhindex = 2093 Or MapData(X, y).Graphic(3).grhindex = 28223 Then
-                    Call MagiaGas(X, y, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
-
-                End If
-
-                If ((MapData(X, y).Graphic(3).grhindex = 2407 Or MapData(X, y).Graphic(3).grhindex = 2408) And MapData(X, y).Trigger < 50) Then
-                    Call HogarLeña(X, y, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
-
-                End If
-
-                '***************************************************************************************
-                'Carteles de casas by ReyarB bloq parcial en X,Y X,Y-1
-                '***************************************************************************************
-
-                If (MapData(X, y).Graphic(3).grhindex >= 50815 And MapData(X, y).Graphic(3).grhindex <= 50876) Or (MapData(X, y).Graphic(3).grhindex >= 47629 And MapData(X, y).Graphic(3).grhindex <= 47692) Then
-
-                    If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
-
-                        If FrmRender.chkCarteles.Value = 1 Then
-
-                            iz = 0
-
-                            If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
-                            If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
-                            If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
-
-                            If (MapData(X, y).Blocked <> 1 + iz) Then
-                                MapData(X, y).Blocked = 1 + iz
-                                MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
-
-                            End If
-
-                            iz = 0
-
-                            If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
-                            If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
-                            If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
-
-                            If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
-                                MapData(X, y + 1).Blocked = 4 + iz
-                                MapInfo.Changed = 1
-
-                            End If
-
-                        Else
-                            iz = 0
-
-                            If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
-                            If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
-                            If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
-                            If (MapData(X, y).Blocked <> 1 + iz) Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
-
-                            End If
-
-                            iz = 0
-
-                            If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
-                            If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
-                            If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
-                            If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
-
-                            End If
-
-                        End If
-
-                    End If
-
-                End If
-
-                iz = 0
-                de = 0
-                ar = 0
-                ab = 0
-
-            End If
 
             '**********************************************************************************************************************
             'Puertas Comunes
@@ -2156,72 +1634,11 @@ Private Sub SaveAllErrores_Timer()
 
                 End If
 
-                '***********************************************************************************************************************
-                'Puerta de una hoja
-                '***********************************************************************************************************************
-                If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 6 And ObjData(MapData(X, y).OBJInfo.objindex).Subtipo = 4 Then
-                    If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
+'                '***********************************************************************************************************************
+'                'Puerta de una hoja
+'                '***********************************************************************************************************************
+                FixMapas.FixPuertas X, y, handle
 
-                        If Not FrmRender.IsBlock(X + 1, y) And Not ((MapData(X + 1, y).Blocked And 1) <> 0 And (MapData(X + 1, y).Blocked And 4) <> 0) Then
-                            If FrmRender.chkPuertas.Value = 1 Then
-                                MapData(X + 1, y).Blocked = 15
-                                MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: SE COLOCA BLOQUEO TOTAL EN LA PARED DE LA PUERTA"
-                            Else
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO TOTAL EN LA PARED DE LA PUERTA"
-
-                            End If
-
-                        End If
-
-                        If Not FrmRender.IsBlock(X - 1, y) And Not ((MapData(X - 1, y).Blocked And 1) <> 0 And (MapData(X - 1, y).Blocked And 4) <> 0) Then
-                            If FrmRender.chkPuertas.Value = 1 Then
-                                MapData(X - 1, y).Blocked = 15
-                                MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y & " :::: SE COLOCA BLOQUEO TOTAL EN LA PARED DE LA PUERTA"
-                            Else
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO TOTAL EN LA PARED DE LA PUERTA"
-
-                            End If
-
-                        End If
-
-                        If ObjData(MapData(X, y).OBJInfo.objindex).Cerrada = 1 Then
-
-                            If FrmRender.chkPuertas.Value = 1 Then
-                                If (MapData(X, y).Blocked And 1) = 0 Then
-                                    MapData(X, y).Blocked = 1
-                                    MapInfo.Changed = 1
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: SE COLOCA BLOQUEO EN LA PUERTA"
-
-                                End If
-
-                                If (MapData(X, y + 1).Blocked And 4) = 0 Then
-                                    MapData(X, y + 1).Blocked = 4
-                                    MapInfo.Changed = 1
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y + 1 & " :::: SE COLOCA BLOQUEO EN LA PUERTA"
-
-                                End If
-
-                            Else
-
-                                If (MapData(X, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: FALTA COLOCAR BLOQUEO NORTE EN LA PUERTA"
-
-                                End If
-
-                                If (MapData(X, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y + 1 & " :::: FALTA COLOCAR BLOQUEO SUR EN LA PUERTA"
-
-                                End If
-
-                            End If
-
-                        End If
-
-                    End If
-
-                End If
 
             End If
 
@@ -2690,26 +2107,6 @@ Private Sub SaveAllErrores_Timer()
 
             End If
 
-            'Arboles x,y y x-1,y
-
-            '            'Arboles x,y
-            '            If MapData(X, y).Graphic(3).grhindex = 55635 Then
-            '                If Not FrmRender.IsBlock(X, y) Then
-            '                    If  frmrender.chkArboles.Value = 1 Then
-            '                        MapData(X, y).Blocked = 15
-            '                        MapInfo.Changed = 1
-            '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
-            '
-            '                    Else
-            '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
-            '
-            '                    End If
-            '
-            '                End If
-            '            End If
-            '            'Arboles x,y
-
-            'Arbol en su lugar
             '*******************************************************************************************************
             ' Objetos para bloquear en el X,Y lugar
             '*******************************************************************************************************
@@ -4029,15 +3426,15 @@ End Sub
 
 Public Sub VerMapaArriba()
 
-    Dim xmap As Integer
+    Dim XMap As Integer
 
-    Dim ymap As Integer
+    Dim yMap As Integer
 
-    ymap = 10
+    yMap = 10
 
-    For xmap = (14) To (87)
+    For XMap = (14) To (87)
 
-        If MapData(xmap, ymap).TileExit.Map > 0 Then
+        If MapData(XMap, yMap).TileExit.Map > 0 Then
             MapSup = 1
             Exit For
         Else
@@ -4198,7 +3595,7 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 
 End Sub
 
-Private Sub Faroles(ByVal X As Integer, ByVal y As Integer)
+Public Sub Faroles(ByVal X As Integer, ByVal y As Integer)
 
     If FrmRender.chkFaroles.Value = 1 Then
 
