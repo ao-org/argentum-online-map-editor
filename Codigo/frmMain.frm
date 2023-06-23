@@ -1,6 +1,6 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "ComDlg32.OCX"
-Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "RICHTX32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "Richtx32.ocx"
 Begin VB.Form FrmMain 
    Appearance      =   0  'Flat
    BackColor       =   &H80000000&
@@ -17,6 +17,31 @@ Begin VB.Form FrmMain
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   1622
    Visible         =   0   'False
+   Begin VB.TextBox StatTxt 
+      Alignment       =   2  'Center
+      Appearance      =   0  'Flat
+      BackColor       =   &H80000000&
+      BeginProperty Font 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00000000&
+      Height          =   3435
+      Left            =   120
+      Locked          =   -1  'True
+      MultiLine       =   -1  'True
+      ScrollBars      =   2  'Vertical
+      TabIndex        =   5
+      TabStop         =   0   'False
+      Text            =   "frmMain.frx":628A
+      Top             =   6360
+      Width           =   4395
+   End
    Begin VB.PictureBox Picture2 
       Appearance      =   0  'Flat
       AutoRedraw      =   -1  'True
@@ -348,7 +373,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   3
          Left            =   600
-         Picture         =   "frmMain.frx":628A
+         Picture         =   "frmMain.frx":62CA
          Style           =   1  'Graphical
          TabIndex        =   147
          Top             =   720
@@ -367,7 +392,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   2
          Left            =   840
-         Picture         =   "frmMain.frx":6571
+         Picture         =   "frmMain.frx":65B1
          Style           =   1  'Graphical
          TabIndex        =   146
          Top             =   480
@@ -386,7 +411,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   1
          Left            =   360
-         Picture         =   "frmMain.frx":6860
+         Picture         =   "frmMain.frx":68A0
          Style           =   1  'Graphical
          TabIndex        =   145
          Top             =   480
@@ -405,7 +430,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   0
          Left            =   600
-         Picture         =   "frmMain.frx":6B50
+         Picture         =   "frmMain.frx":6B90
          Style           =   1  'Graphical
          TabIndex        =   144
          Top             =   240
@@ -434,7 +459,7 @@ Begin VB.Form FrmMain
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         Image           =   "frmMain.frx":6E42
+         Image           =   "frmMain.frx":6E82
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -460,7 +485,7 @@ Begin VB.Form FrmMain
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         Image           =   "frmMain.frx":7A94
+         Image           =   "frmMain.frx":7AD4
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -486,7 +511,7 @@ Begin VB.Form FrmMain
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         Image           =   "frmMain.frx":86E6
+         Image           =   "frmMain.frx":8726
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -512,7 +537,7 @@ Begin VB.Form FrmMain
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         Image           =   "frmMain.frx":9338
+         Image           =   "frmMain.frx":9378
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -969,7 +994,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      TextRTF         =   $"frmMain.frx":9F8A
+      TextRTF         =   $"frmMain.frx":9FCA
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   8.25
@@ -1239,9 +1264,9 @@ Begin VB.Form FrmMain
             Strikethrough   =   0   'False
          EndProperty
          Height          =   330
-         ItemData        =   "frmMain.frx":A001
+         ItemData        =   "frmMain.frx":A041
          Left            =   840
-         List            =   "frmMain.frx":A00E
+         List            =   "frmMain.frx":A04E
          TabIndex        =   129
          Top             =   3960
          Width           =   1095
@@ -1257,9 +1282,9 @@ Begin VB.Form FrmMain
             Strikethrough   =   0   'False
          EndProperty
          Height          =   330
-         ItemData        =   "frmMain.frx":A02A
+         ItemData        =   "frmMain.frx":A06A
          Left            =   840
-         List            =   "frmMain.frx":A037
+         List            =   "frmMain.frx":A077
          TabIndex        =   128
          Top             =   4320
          Width           =   1095
@@ -1735,7 +1760,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":A054
+      Image           =   "frmMain.frx":A094
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1766,7 +1791,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":A61A
+      Image           =   "frmMain.frx":A65A
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1797,7 +1822,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":AB1B
+      Image           =   "frmMain.frx":AB5B
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1828,7 +1853,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":AECF
+      Image           =   "frmMain.frx":AF0F
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1858,7 +1883,7 @@ Begin VB.Form FrmMain
       Mode            =   1
       Value           =   0   'False
       ImgAlign        =   5
-      Image           =   "frmMain.frx":B250
+      Image           =   "frmMain.frx":B290
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1889,7 +1914,7 @@ Begin VB.Form FrmMain
       Mode            =   1
       Value           =   0   'False
       ImgAlign        =   5
-      Image           =   "frmMain.frx":E8B0
+      Image           =   "frmMain.frx":E8F0
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1924,31 +1949,6 @@ Begin VB.Form FrmMain
       Interval        =   40000
       Left            =   1440
       Top             =   2400
-   End
-   Begin VB.TextBox StatTxt 
-      Alignment       =   2  'Center
-      Appearance      =   0  'Flat
-      BackColor       =   &H80000000&
-      BeginProperty Font 
-         Name            =   "Arial"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   3435
-      Left            =   120
-      Locked          =   -1  'True
-      MultiLine       =   -1  'True
-      ScrollBars      =   2  'Vertical
-      TabIndex        =   5
-      TabStop         =   0   'False
-      Text            =   "frmMain.frx":11DF6
-      Top             =   6360
-      Width           =   4395
    End
    Begin VB.PictureBox pPaneles 
       Appearance      =   0  'Flat
@@ -4461,9 +4461,6 @@ Begin VB.Form FrmMain
       Begin VB.Menu mnuModoCaminata 
          Caption         =   "Modalidad &Caminata"
       End
-      Begin VB.Menu mnuGRHaBMP 
-         Caption         =   "&GRH => BMP"
-      End
       Begin VB.Menu mnuOptimizar 
          Caption         =   "Optimi&zar Mapa"
          Shortcut        =   ^O
@@ -4556,18 +4553,9 @@ Begin VB.Form FrmMain
       End
    End
    Begin VB.Menu mapppear 
-      Caption         =   "Mapear"
-      Begin VB.Menu agua 
-         Caption         =   "Agua"
-      End
-      Begin VB.Menu pasto 
-         Caption         =   "Pasto"
-      End
-      Begin VB.Menu arena 
-         Caption         =   "Arena"
-      End
-      Begin VB.Menu hielo 
-         Caption         =   "Hielo"
+      Caption         =   "Heramientas VisoWE"
+      Begin VB.Menu Autoreparar 
+         Caption         =   "Herramientas para Autoreparar"
       End
       Begin VB.Menu ins_ladder 
          Caption         =   "Insertar"
@@ -4900,6 +4888,12 @@ arena_Click_Err:
 
     Resume Next
     
+End Sub
+
+Private Sub Autoreparar_Click()
+AutoReparacion.TxtNroGRH.Text = FrmMain.cGrh.Text
+AutoReparacion.TxtAgregar.Text = FrmMain.cGrh.Text
+AutoReparacion.Show
 End Sub
 
 Private Sub BloqAll_Click()
