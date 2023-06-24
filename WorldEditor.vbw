@@ -1,4 +1,4 @@
-FrmMain = 0, 0, 576, 901, , 359, -663, 1557, 0, C
+FrmMain = 0, 0, 576, 901, Z, 359, -663, 1557, 0, C
 modGeneral = 52, -541, 1312, 0, 
 modDeclaraciones = 78, 78, 1338, 619, C
 modDirectDraw = 200, -477, 1540, 0, 
@@ -57,5 +57,5 @@ ModCodigo = 75, 75, 1472, 498,
 ModUtilidades = 175, 175, 1512, 572, C
 FixMapas = 139, 229, 1426, 730, C
 AutoReparacion = 26, 121, 670, 433, C, 101, 0, 614, 343, C
-ModCasas = 13, 204, 1493, 825, Z
+ModCasas = 0, 203, 764, 880, 
 ModParticulas = 0, 0, 0, 0, C
