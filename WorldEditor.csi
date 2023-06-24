@@ -2,7 +2,7 @@
 1=#P0#=mb	#P1#=Combo1_Click	#P2#=WorldEditor/FrmMundo/Combo1_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20230623102821	#P7#=0	#P8#=6	.
 2=#P0#=mb	#P1#=ListGraficosind_Click	#P2#=WorldEditor/Form1/ListGraficosind_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20230623102655	#P7#=0	#P8#=4	.
 3=#P0#=mb	#P1#=VerFuncion	#P2#=WorldEditor/modPaneles/VerFuncion	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230623102556	#P7#=0	#P8#=98	.
-4=#P0#=mb	#P1#=FixCasas	#P2#=WorldEditor/ModCasas/FixCasas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230623143329	#P7#=0	#P8#=543	.
+4=#P0#=mb	#P1#=FixCasas	#P2#=WorldEditor/ModCasas/FixCasas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230622114328	#P7#=0	#P8#=543	.
 5=#P0#=mb	#P1#=SaveAllErrores_Timer	#P2#=WorldEditor/FrmRender/SaveAllErrores_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20230622092922	#P7#=0	#P8#=49	.
 6=#P0#=mb	#P1#=SaveallMapaFix_Timer	#P2#=WorldEditor/FrmRender/SaveallMapaFix_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20230622090604	#P7#=0	#P8#=4	.
 7=#P0#=mb	#P1#=HogarLeña	#P2#=WorldEditor/FrmRender/HogarLeña	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230622090343	#P7#=0	#P8#=12	.
