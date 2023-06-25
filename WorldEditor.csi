@@ -1,5 +1,5 @@
 [History]
-1=#P0#=mb	#P1#=FixCasas	#P2#=WorldEditor/ModCasas/FixCasas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230624235600	#P7#=0	#P8#=-1	.
+1=#P0#=mb	#P1#=FixCasas	#P2#=WorldEditor/ModCasas/FixCasas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230625125206	#P7#=0	#P8#=13	.
 2=#P0#=mb	#P1#=SaveAllErrores_Timer	#P2#=WorldEditor/FrmRender/SaveAllErrores_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20230624235024	#P7#=0	#P8#=1194	.
 3=#P0#=mb	#P1#=IndexOf	#P2#=WorldEditor/FrmRender/IndexOf	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230624234837	#P7#=0	#P8#=-1	.
 4=#P0#=mb	#P1#=ReadIniFile	#P2#=WorldEditor/FrmRender/ReadIniFile	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230624234823	#P7#=0	#P8#=11	.

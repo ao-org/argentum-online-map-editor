@@ -155,67 +155,69 @@ End Sub
 
 Public Sub Initialize(ByVal File As String)
     
-    On Error GoTo Initialize_Err
+        On Error GoTo Initialize_Err
 
-    '**************************************************************
-    'Author: Juan Martin Sotuyo Dodero
-    'Last Modify Date: 27/07/2006
-    'Opens the requested file and loads it's data into memory
-    '**************************************************************
-    Dim handle As Integer
+        '**************************************************************
+        'Author: Juan Martin Sotuyo Dodero
+        'Last Modify Date: 27/07/2006
+        'Opens the requested file and loads it's data into memory
+        '**************************************************************
+        Dim handle As Integer
 
-    Dim Text   As String
+        Dim Text   As String
 
-    Dim Pos    As Long
+        Dim Pos    As Long
     
-    'Prevent memory losses if we are attempting to reload a file....
-    Call Class_Terminate
+        'Prevent memory losses if we are attempting to reload a file....
+100     Call Class_Terminate
     
-    'Get a free handle and start reading line by line until the end
-    handle = FreeFile
+        'Get a free handle and start reading line by line until the end
+102     handle = FreeFile
     
-    Open File For Input As handle
+104     Open File For Input As handle
     
-    Do Until EOF(handle)
-        Line Input #handle, Text
+106     Do Until EOF(handle)
+108         Line Input #handle, Text
         
-        'Is it null??
-        If Len(Text) Then
+            'Is it null??
+110         If Len(Text) Then
 
-            'If it starts with '[' it is a main node or nothing (GetPrivateProfileStringA works this way), otherwise it's a value
-            If Left$(Text, 1) = "[" Then
-                'If it has an ending ']' it's a main node, otherwise it's nothing
-                Pos = InStr(2, Text, "]")
+                'If it starts with '[' it is a main node or nothing (GetPrivateProfileStringA works this way), otherwise it's a value
+112             If Left$(Text, 1) = "[" Then
+                    'If it has an ending ']' it's a main node, otherwise it's nothing
+114                 Pos = InStr(2, Text, "]")
 
-                If Pos Then
-                    'Add a main node
-                    ReDim Preserve fileData(MainNodes) As MainNode
+116                 If Pos Then
+                        'Add a main node
+118                     ReDim Preserve fileData(MainNodes) As MainNode
                     
-                    fileData(MainNodes).Name = UCase$(Trim$(mid$(Text, 2, Pos - 2)))
+120                     fileData(MainNodes).Name = UCase$(Trim$(mid$(Text, 2, Pos - 2)))
                     
-                    MainNodes = MainNodes + 1
+122                     MainNodes = MainNodes + 1
 
-                End If
+                    End If
 
-            Else
-                'So it's a value. Check if it has a '=', otherwise it's nothing
-                Pos = InStr(2, Text, "=")
+                Else
+                    'So it's a value. Check if it has a '=', otherwise it's nothing
+124                 Pos = InStr(2, Text, "=")
 
-                If Pos Then
+126                 If Pos Then
 
-                    'Is it under any main node??
-                    If MainNodes Then
+                        'Is it under any main node??
+128                     If MainNodes Then
 
-                        With fileData(MainNodes - 1)
-                            'Add it to the main node's value
-                            ReDim Preserve .values(.numValues) As ChildNode
+130                         With fileData(MainNodes - 1)
+                                'Add it to the main node's value
+132                             ReDim Preserve .values(.numValues) As ChildNode
                             
-                            .values(.numValues).Value = Right$(Text, Len(Text) - Pos)
-                            .values(.numValues).key = UCase$(Left$(Text, Pos - 1))
+134                             .values(.numValues).Value = Right$(Text, Len(Text) - Pos)
+136                             .values(.numValues).key = UCase$(Left$(Text, Pos - 1))
                             
-                            .numValues = .numValues + 1
+138                             .numValues = .numValues + 1
 
-                        End With
+                            End With
+
+                        End If
 
                     End If
 
@@ -223,32 +225,30 @@ Public Sub Initialize(ByVal File As String)
 
             End If
 
-        End If
-
-    Loop
+        Loop
     
-    Close handle
+140     Close handle
     
-    Dim i As Long
+        Dim i As Long
     
-    If MainNodes Then
-        'Sort main nodes to allow binary search
-        Call SortMainNodes(0, MainNodes - 1)
+142     If MainNodes Then
+            'Sort main nodes to allow binary search
+144         Call SortMainNodes(0, MainNodes - 1)
         
-        'Sort values of each node to allow binary search
-        For i = 0 To MainNodes - 1
+            'Sort values of each node to allow binary search
+146         For i = 0 To MainNodes - 1
 
-            If fileData(i).numValues Then Call SortChildNodes(fileData(i), 0, fileData(i).numValues - 1)
-        Next i
+148             If fileData(i).numValues Then Call SortChildNodes(fileData(i), 0, fileData(i).numValues - 1)
+150         Next i
 
-    End If
+        End If
     
-    Exit Sub
+        Exit Sub
 
 Initialize_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.Initialize", Erl)
+152     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.Initialize", Erl)
 
-    Resume Next
+154     Resume Next
     
 End Sub
 
@@ -263,59 +263,59 @@ Private Sub SortChildNodes(ByRef Node As MainNode, _
                            ByVal First As Integer, _
                            ByVal Last As Integer)
     
-    On Error GoTo SortChildNodes_Err
+        On Error GoTo SortChildNodes_Err
 
-    '**************************************************************
-    'Author: Juan Martin Sotuyo Dodero
-    'Last Modify Date: 5/01/2006
-    'Sorts the list of values in a given MainNode using quicksort,
-    'this allows the use of Binary Search for faster searches
-    '**************************************************************
-    Dim min  As Integer      'First item in the list
+        '**************************************************************
+        'Author: Juan Martin Sotuyo Dodero
+        'Last Modify Date: 5/01/2006
+        'Sorts the list of values in a given MainNode using quicksort,
+        'this allows the use of Binary Search for faster searches
+        '**************************************************************
+        Dim min  As Integer      'First item in the list
 
-    Dim max  As Integer      'Last item in the list
+        Dim max  As Integer      'Last item in the list
 
-    Dim comp As String      'Item used to compare
+        Dim comp As String      'Item used to compare
 
-    Dim temp As ChildNode
+        Dim temp As ChildNode
     
-    min = First
-    max = Last
+100     min = First
+102     max = Last
     
-    With Node
-        comp = .values((min + max) \ 2).key
+104     With Node
+106         comp = .values((min + max) \ 2).key
     
-        Do While min <= max
-            Do While .values(min).key < comp And min < Last
-                min = min + 1
+108         Do While min <= max
+110             Do While .values(min).key < comp And min < Last
+112                 min = min + 1
+                Loop
+
+114             Do While .values(max).key > comp And max > First
+116                 max = max - 1
+                Loop
+
+118             If min <= max Then
+120                 temp = .values(min)
+122                 .values(min) = .values(max)
+124                 .values(max) = temp
+126                 min = min + 1
+128                 max = max - 1
+
+                End If
+
             Loop
 
-            Do While .values(max).key > comp And max > First
-                max = max - 1
-            Loop
-
-            If min <= max Then
-                temp = .values(min)
-                .values(min) = .values(max)
-                .values(max) = temp
-                min = min + 1
-                max = max - 1
-
-            End If
-
-        Loop
-
-    End With
+        End With
     
-    If First < max Then SortChildNodes Node, First, max
-    If min < Last Then SortChildNodes Node, min, Last
+130     If First < max Then SortChildNodes Node, First, max
+132     If min < Last Then SortChildNodes Node, min, Last
     
-    Exit Sub
+        Exit Sub
 
 SortChildNodes_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.SortChildNodes", Erl)
+134     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.SortChildNodes", Erl)
 
-    Resume Next
+136     Resume Next
     
 End Sub
 
@@ -327,56 +327,56 @@ End Sub
 
 Private Sub SortMainNodes(ByVal First As Integer, ByVal Last As Integer)
     
-    On Error GoTo SortMainNodes_Err
+        On Error GoTo SortMainNodes_Err
 
-    '**************************************************************
-    'Author: Juan Martin Sotuyo Dodero
-    'Last Modify Date: 5/01/2006
-    'Sorts the MainNodes list using quicksort,
-    'this allows the use of Binary Search for faster searches
-    '**************************************************************
-    Dim min  As Integer      'First item in the list
+        '**************************************************************
+        'Author: Juan Martin Sotuyo Dodero
+        'Last Modify Date: 5/01/2006
+        'Sorts the MainNodes list using quicksort,
+        'this allows the use of Binary Search for faster searches
+        '**************************************************************
+        Dim min  As Integer      'First item in the list
 
-    Dim max  As Integer      'Last item in the list
+        Dim max  As Integer      'Last item in the list
 
-    Dim comp As String      'Item used to compare
+        Dim comp As String      'Item used to compare
 
-    Dim temp As MainNode
+        Dim temp As MainNode
     
-    min = First
-    max = Last
+100     min = First
+102     max = Last
     
-    comp = fileData((min + max) \ 2).Name
+104     comp = fileData((min + max) \ 2).Name
     
-    Do While min <= max
-        Do While fileData(min).Name < comp And min < Last
-            min = min + 1
+106     Do While min <= max
+108         Do While fileData(min).Name < comp And min < Last
+110             min = min + 1
+            Loop
+
+112         Do While fileData(max).Name > comp And max > First
+114             max = max - 1
+            Loop
+
+116         If min <= max Then
+118             temp = fileData(min)
+120             fileData(min) = fileData(max)
+122             fileData(max) = temp
+124             min = min + 1
+126             max = max - 1
+
+            End If
+
         Loop
-
-        Do While fileData(max).Name > comp And max > First
-            max = max - 1
-        Loop
-
-        If min <= max Then
-            temp = fileData(min)
-            fileData(min) = fileData(max)
-            fileData(max) = temp
-            min = min + 1
-            max = max - 1
-
-        End If
-
-    Loop
     
-    If First < max Then SortMainNodes First, max
-    If min < Last Then SortMainNodes min, Last
+128     If First < max Then SortMainNodes First, max
+130     If min < Last Then SortMainNodes min, Last
     
-    Exit Sub
+        Exit Sub
 
 SortMainNodes_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.SortMainNodes", Erl)
+132     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.SortMainNodes", Erl)
 
-    Resume Next
+134     Resume Next
     
 End Sub
 
@@ -389,52 +389,52 @@ End Sub
 
 Public Function GetValue(ByVal Main As String, ByVal key As String)
     
-    On Error GoTo GetValue_Err
+        On Error GoTo GetValue_Err
 
-    '**************************************************************
-    'Author: Juan Martin Sotuyo Dodero
-    'Last Modify Date: 5/01/2006
-    'Returns a value if the key and main node exist, or a nullstring otherwise
-    '**************************************************************
-    Dim i      As Long
+        '**************************************************************
+        'Author: Juan Martin Sotuyo Dodero
+        'Last Modify Date: 5/01/2006
+        'Returns a value if the key and main node exist, or a nullstring otherwise
+        '**************************************************************
+        Dim i      As Long
 
-    Dim j      As Long
+        Dim j      As Long
 
-    Dim retval As String
+        Dim retval As String
     
-    'Search for the main node
-    i = FindMain(UCase$(Main))
+        'Search for the main node
+100     i = FindMain(UCase$(Main))
     
-    If i >= 0 Then
+102     If i >= 0 Then
     
-        'If valid, binary search among keys
-        j = FindKey(fileData(i), UCase$(key))
+            'If valid, binary search among keys
+104         j = FindKey(fileData(i), UCase$(key))
         
-        'If we found it we return it
-        If j >= 0 Then retval = fileData(i).values(j).Value
+            'If we found it we return it
+106         If j >= 0 Then retval = fileData(i).values(j).Value
         
-        'Smart-cast de el valor encontrado
-        If IsNumeric(retval) Then
-            GetValue = Val(retval)
+            'Smart-cast de el valor encontrado
+108         If IsNumeric(retval) Then
+110             GetValue = Val(retval)
         
-        ElseIf InStr(1, retval, "True", vbTextCompare) Or InStr(1, retval, "False", vbTextCompare) Then
+112         ElseIf InStr(1, retval, "True", vbTextCompare) Or InStr(1, retval, "False", vbTextCompare) Then
             
-            GetValue = CBool(retval)
+114             GetValue = CBool(retval)
         
-        Else
+            Else
             
-            GetValue = retval
+116             GetValue = retval
             
+            End If
+    
         End If
     
-    End If
-    
-    Exit Function
+        Exit Function
 
 GetValue_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.GetValue", Erl)
+118     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.GetValue", Erl)
 
-    Resume Next
+120     Resume Next
     
 End Function
 
@@ -447,39 +447,39 @@ End Function
 
 Public Sub ChangeValue(ByVal Main As String, ByVal key As String, ByVal Value As String)
     
-    On Error GoTo ChangeValue_Err
+        On Error GoTo ChangeValue_Err
 
-    '**************************************************************
-    'Author: ZaMa
-    'Last Modify Date: 27/05/2009
-    'If the key and main node exist, changes the value
-    '**************************************************************
-    Dim i As Long
+        '**************************************************************
+        'Author: ZaMa
+        'Last Modify Date: 27/05/2009
+        'If the key and main node exist, changes the value
+        '**************************************************************
+        Dim i As Long
 
-    Dim j As Long
+        Dim j As Long
     
-    'Search for the main node
-    i = FindMain(UCase$(Main))
+        'Search for the main node
+100     i = FindMain(UCase$(Main))
     
-    If i < 0 Then i = AddNode(Main)
+102     If i < 0 Then i = AddNode(Main)
     
-    'If valid, binary search among keys
-    j = FindKey(fileData(i), UCase$(key))
+        'If valid, binary search among keys
+104     j = FindKey(fileData(i), UCase$(key))
     
-    If j < 0 Then
-        Call AddKey(Main, key, Value)
-    Else
-        'If we found it we change it
-        fileData(i).values(j).Value = Value
+106     If j < 0 Then
+108         Call AddKey(Main, key, Value)
+        Else
+            'If we found it we change it
+110         fileData(i).values(j).Value = Value
 
-    End If
+        End If
     
-    Exit Sub
+        Exit Sub
 
 ChangeValue_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.ChangeValue", Erl)
+112     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.ChangeValue", Erl)
 
-    Resume Next
+114     Resume Next
     
 End Sub
 
@@ -492,49 +492,49 @@ End Sub
 
 Private Function FindKey(ByRef Node As MainNode, ByVal key As String) As Long
     
-    On Error GoTo FindKey_Err
+        On Error GoTo FindKey_Err
 
-    '**************************************************************
-    'Author: Juan Martin Sotuyo Dodero
-    'Last Modify Date: 5/01/2006
-    'Returns the index of the value which key matches the requested one,
-    'or the negation of the position were it should be if not found
-    '**************************************************************
-    Dim min As Long
+        '**************************************************************
+        'Author: Juan Martin Sotuyo Dodero
+        'Last Modify Date: 5/01/2006
+        'Returns the index of the value which key matches the requested one,
+        'or the negation of the position were it should be if not found
+        '**************************************************************
+        Dim min As Long
 
-    Dim max As Long
+        Dim max As Long
 
-    Dim mid As Long
+        Dim mid As Long
     
-    min = 0
-    max = Node.numValues - 1
+100     min = 0
+102     max = Node.numValues - 1
     
-    Do While min <= max
-        mid = (min + max) \ 2
+104     Do While min <= max
+106         mid = (min + max) \ 2
         
-        If Node.values(mid).key < key Then
-            min = mid + 1
-        ElseIf Node.values(mid).key > key Then
-            max = mid - 1
-        Else
-            'We found it
-            FindKey = mid
-            Exit Function
+108         If Node.values(mid).key < key Then
+110             min = mid + 1
+112         ElseIf Node.values(mid).key > key Then
+114             max = mid - 1
+            Else
+                'We found it
+116             FindKey = mid
+                Exit Function
 
-        End If
+            End If
 
-    Loop
+        Loop
     
-    'Not found, return the negation of the position where it should be
-    '(all higher values are to the right of the list and lower values are to the left)
-    FindKey = Not min
+        'Not found, return the negation of the position where it should be
+        '(all higher values are to the right of the list and lower values are to the left)
+118     FindKey = Not min
     
-    Exit Function
+        Exit Function
 
 FindKey_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.FindKey", Erl)
+120     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.FindKey", Erl)
 
-    Resume Next
+122     Resume Next
     
 End Function
 
@@ -546,49 +546,49 @@ End Function
 
 Private Function FindMain(ByVal Name As String) As Long
     
-    On Error GoTo FindMain_Err
+        On Error GoTo FindMain_Err
 
-    '**************************************************************
-    'Author: Juan Martin Sotuyo Dodero
-    'Last Modify Date: 5/01/2006
-    'Returns the index of the MainNode which name matches the requested one,
-    'or the negation of the position were it should be if not found
-    '**************************************************************
-    Dim min As Long
+        '**************************************************************
+        'Author: Juan Martin Sotuyo Dodero
+        'Last Modify Date: 5/01/2006
+        'Returns the index of the MainNode which name matches the requested one,
+        'or the negation of the position were it should be if not found
+        '**************************************************************
+        Dim min As Long
 
-    Dim max As Long
+        Dim max As Long
 
-    Dim mid As Long
+        Dim mid As Long
     
-    min = 0
-    max = MainNodes - 1
+100     min = 0
+102     max = MainNodes - 1
     
-    Do While min <= max
-        mid = (min + max) \ 2
+104     Do While min <= max
+106         mid = (min + max) \ 2
         
-        If fileData(mid).Name < Name Then
-            min = mid + 1
-        ElseIf fileData(mid).Name > Name Then
-            max = mid - 1
-        Else
-            'We found it
-            FindMain = mid
-            Exit Function
+108         If fileData(mid).Name < Name Then
+110             min = mid + 1
+112         ElseIf fileData(mid).Name > Name Then
+114             max = mid - 1
+            Else
+                'We found it
+116             FindMain = mid
+                Exit Function
 
-        End If
+            End If
 
-    Loop
+        Loop
     
-    'Not found, return the negation of the position where it should be
-    '(all higher values are to the right of the list and lower values are to the left)
-    FindMain = Not min
+        'Not found, return the negation of the position where it should be
+        '(all higher values are to the right of the list and lower values are to the left)
+118     FindMain = Not min
     
-    Exit Function
+        Exit Function
 
 FindMain_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.FindMain", Erl)
+120     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.FindMain", Erl)
 
-    Resume Next
+122     Resume Next
     
 End Function
 
@@ -599,69 +599,69 @@ End Function
 ' @returns  True if the key exists, false otherwise.
 
 Public Function KeyExists(ByVal Name As String) As Boolean
-    '**************************************************************
-    'Author: Juan Martin Sotuyo Dodero
-    'Last Modify Date: 04/01/2008
-    'Returns true of the key exists, false otherwise.
-    '**************************************************************
+        '**************************************************************
+        'Author: Juan Martin Sotuyo Dodero
+        'Last Modify Date: 04/01/2008
+        'Returns true of the key exists, false otherwise.
+        '**************************************************************
     
-    On Error GoTo KeyExists_Err
+        On Error GoTo KeyExists_Err
     
-    KeyExists = FindMain(UCase$(Name)) >= 0
+100     KeyExists = FindMain(UCase$(Name)) >= 0
     
-    Exit Function
+        Exit Function
 
 KeyExists_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.KeyExists", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.KeyExists", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Function
 
 Private Function AddNode(ByRef Name As String) As Long
     
-    On Error GoTo AddNode_Err
+        On Error GoTo AddNode_Err
 
-    '**************************************************************
-    'Author: Torres Patricio (Pato)
-    'Last Modify Date: 10/10/2010
-    '
-    '**************************************************************
-    Dim i       As Long
+        '**************************************************************
+        'Author: Torres Patricio (Pato)
+        'Last Modify Date: 10/10/2010
+        '
+        '**************************************************************
+        Dim i       As Long
 
-    Dim MainPos As Long
+        Dim MainPos As Long
 
-    Name = UCase$(Name)
+100     Name = UCase$(Name)
 
-    'Add a main node
-    ReDim Preserve fileData(MainNodes) As MainNode
+        'Add a main node
+102     ReDim Preserve fileData(MainNodes) As MainNode
 
-    If MainNodes Then
-        i = MainNodes - 1
-        MainPos = Not FindMain(Name)
+104     If MainNodes Then
+106         i = MainNodes - 1
+108         MainPos = Not FindMain(Name)
     
-        Do While i >= MainPos
-            fileData(i + 1) = fileData(i)
-            i = i - 1
-        Loop
+110         Do While i >= MainPos
+112             fileData(i + 1) = fileData(i)
+114             i = i - 1
+            Loop
     
-        fileData(MainPos).numValues = 0
-        Erase fileData(MainPos).values
+116         fileData(MainPos).numValues = 0
+118         Erase fileData(MainPos).values
 
-    End If
+        End If
 
-    fileData(MainPos).Name = Name
+120     fileData(MainPos).Name = Name
 
-    MainNodes = MainNodes + 1
+122     MainNodes = MainNodes + 1
 
-    AddNode = MainPos
+124     AddNode = MainPos
     
-    Exit Function
+        Exit Function
 
 AddNode_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.AddNode", Erl)
+126     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.AddNode", Erl)
 
-    Resume Next
+128     Resume Next
     
 End Function
 
@@ -669,100 +669,100 @@ Private Function AddKey(ByRef Main As String, _
                         ByRef key As String, _
                         Optional ByRef Value As String = vbNullString) As Long
     
-    On Error GoTo AddKey_Err
+        On Error GoTo AddKey_Err
 
-    '**************************************************************
-    'Author: Torres Patricio (Pato)
-    'Last Modify Date: 10/10/2010
-    '
-    '**************************************************************
-    Dim MainPos As Long
+        '**************************************************************
+        'Author: Torres Patricio (Pato)
+        'Last Modify Date: 10/10/2010
+        '
+        '**************************************************************
+        Dim MainPos As Long
 
-    Dim KeyPos  As Long
+        Dim KeyPos  As Long
 
-    Dim i       As Long
+        Dim i       As Long
 
-    Main = UCase$(Main)
-    key = UCase$(key)
+100     Main = UCase$(Main)
+102     key = UCase$(key)
 
-    MainPos = FindMain(Main)
+104     MainPos = FindMain(Main)
 
-    If MainPos < 0 Then MainPos = AddNode(Main)
+106     If MainPos < 0 Then MainPos = AddNode(Main)
 
-    With fileData(MainPos)
-        'Add it to the main node's value
-        ReDim Preserve .values(.numValues) As ChildNode
+108     With fileData(MainPos)
+            'Add it to the main node's value
+110         ReDim Preserve .values(.numValues) As ChildNode
     
-        If .numValues > 0 Then
-            i = .numValues - 1
-            KeyPos = Not FindKey(fileData(MainPos), key)
+112         If .numValues > 0 Then
+114             i = .numValues - 1
+116             KeyPos = Not FindKey(fileData(MainPos), key)
         
-            Do While i >= KeyPos
-                .values(i + 1) = .values(i)
-                i = i - 1
-            Loop
+118             Do While i >= KeyPos
+120                 .values(i + 1) = .values(i)
+122                 i = i - 1
+                Loop
 
-        End If
+            End If
     
-        .values(KeyPos).key = key
-        .values(KeyPos).Value = Value
+124         .values(KeyPos).key = key
+126         .values(KeyPos).Value = Value
     
-        .numValues = .numValues + 1
+128         .numValues = .numValues + 1
 
-    End With
+        End With
 
-    AddKey = KeyPos
+130     AddKey = KeyPos
     
-    Exit Function
+        Exit Function
 
 AddKey_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.AddKey", Erl)
+132     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.AddKey", Erl)
 
-    Resume Next
+134     Resume Next
     
 End Function
 
 Public Sub DumpFile(ByRef File As String)
     
-    On Error GoTo DumpFile_Err
+        On Error GoTo DumpFile_Err
 
-    '**************************************************************
-    'Author: Torres Patricio (Pato)
-    'Last Modify Date: 10/10/2010
-    '
-    '**************************************************************
-    Dim hFile As Integer
+        '**************************************************************
+        'Author: Torres Patricio (Pato)
+        'Last Modify Date: 10/10/2010
+        '
+        '**************************************************************
+        Dim hFile As Integer
 
-    Dim i     As Long
+        Dim i     As Long
 
-    Dim j     As Long
+        Dim j     As Long
 
-    hFile = FreeFile()
+100     hFile = FreeFile()
 
-    Open File For Output As hFile
+102     Open File For Output As hFile
 
-    For i = 0 To MainNodes - 1
+104     For i = 0 To MainNodes - 1
 
-        With fileData(i)
-            Print #hFile, "[" & .Name & "]"
+106         With fileData(i)
+108             Print #hFile, "[" & .Name & "]"
             
-            For j = 0 To .numValues - 1
-                Print #hFile, .values(j).key & "=" & .values(j).Value
-            Next j
+110             For j = 0 To .numValues - 1
+112                 Print #hFile, .values(j).key & "=" & .values(j).Value
+114             Next j
             
-            Print #hFile, ""
+116             Print #hFile, ""
 
-        End With
+            End With
 
-    Next i
+118     Next i
     
-    Close hFile
+120     Close hFile
     
-    Exit Sub
+        Exit Sub
 
 DumpFile_Err:
-    Call RegistrarError(Err.Number, Err.Description, "clsIniManager.DumpFile", Erl)
+122     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.DumpFile", Erl)
 
-    Resume Next
+124     Resume Next
     
 End Sub

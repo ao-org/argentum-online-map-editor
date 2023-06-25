@@ -161,324 +161,324 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Command1_Click()
-    'Superior
+        'Superior
     
-    On Error GoTo Command1_Click_Err
+        On Error GoTo Command1_Click_Err
     
-    'Call VerMapaTraslado
+        'Call VerMapaTraslado
 
-    SeleccionIX = 1
-    SeleccionFX = 100
-    SeleccionIY = 11
-    SeleccionFY = 22
-    Call CopiarSeleccion
-    MapInfo.Changed = 1
-    FrmMain.mnuGuardarMapa_Click
+100     SeleccionIX = 1
+102     SeleccionFX = 100
+104     SeleccionIY = 11
+106     SeleccionFY = 22
+108     Call CopiarSeleccion
+110     MapInfo.Changed = 1
+112     FrmMain.mnuGuardarMapa_Click
     
-    Exit Sub
+        Exit Sub
 
 Command1_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Command1_Click", Erl)
+114     Call RegistrarError(Err.Number, Err.Description, "Form2.Command1_Click", Erl)
 
-    Resume Next
+116     Resume Next
     
 End Sub
 
 Public Sub Command2_Click()
-    'copiar izquierdo
+        'copiar izquierdo
     
-    On Error GoTo Command2_Click_Err
+        On Error GoTo Command2_Click_Err
     
-    SeleccionIX = 14
-    SeleccionFX = 27
-    SeleccionIY = 1
-    SeleccionFY = 100
-    Call CopiarSeleccion
-    MapInfo.Changed = 1
-    FrmMain.mnuGuardarMapa_Click
+100     SeleccionIX = 14
+102     SeleccionFX = 27
+104     SeleccionIY = 1
+106     SeleccionFY = 100
+108     Call CopiarSeleccion
+110     MapInfo.Changed = 1
+112     FrmMain.mnuGuardarMapa_Click
     
-    Exit Sub
+        Exit Sub
 
 Command2_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Command2_Click", Erl)
+114     Call RegistrarError(Err.Number, Err.Description, "Form2.Command2_Click", Erl)
 
-    Resume Next
+116     Resume Next
     
 End Sub
 
 Public Sub Command3_Click()
-    'copiar derecho
+        'copiar derecho
     
-    On Error GoTo Command3_Click_Err
+        On Error GoTo Command3_Click_Err
     
-    SeleccionIX = 75
-    SeleccionFX = 87
-    SeleccionIY = 1
-    SeleccionFY = 100
-    Call CopiarSeleccion
-    MapInfo.Changed = 1
-    FrmMain.mnuGuardarMapa_Click
+100     SeleccionIX = 75
+102     SeleccionFX = 87
+104     SeleccionIY = 1
+106     SeleccionFY = 100
+108     Call CopiarSeleccion
+110     MapInfo.Changed = 1
+112     FrmMain.mnuGuardarMapa_Click
     
-    Exit Sub
+        Exit Sub
 
 Command3_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Command3_Click", Erl)
+114     Call RegistrarError(Err.Number, Err.Description, "Form2.Command3_Click", Erl)
 
-    Resume Next
+116     Resume Next
     
 End Sub
 
 Public Sub Command4_Click()
-    'Copiar inferior ok!
+        'Copiar inferior ok!
     
-    On Error GoTo Command4_Click_Err
+        On Error GoTo Command4_Click_Err
     
-    SeleccionIX = 1
-    SeleccionFX = 100
-    SeleccionIY = 81
-    SeleccionFY = 90
-    Call CopiarSeleccion
-    MapInfo.Changed = 1
-    FrmMain.mnuGuardarMapa_Click
+100     SeleccionIX = 1
+102     SeleccionFX = 100
+104     SeleccionIY = 81
+106     SeleccionFY = 90
+108     Call CopiarSeleccion
+110     MapInfo.Changed = 1
+112     FrmMain.mnuGuardarMapa_Click
     
-    Exit Sub
+        Exit Sub
 
 Command4_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Command4_Click", Erl)
+114     Call RegistrarError(Err.Number, Err.Description, "Form2.Command4_Click", Erl)
 
-    Resume Next
+116     Resume Next
     
 End Sub
 
 Public Sub Command5_Click()
     
-    On Error GoTo Command5_Click_Err
+        On Error GoTo Command5_Click_Err
 
-    'Pegar Inferior OK!
-    If lblMapaNorte.Caption <> "Norte" Then
-        If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaNorte.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaNorte.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
+        'Pegar Inferior OK!
+100     If lblMapaNorte.Caption <> "Norte" Then
+102         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaNorte.Caption) & ".csm", vbArchive) = True Then
+104             Call modMapIO.NuevoMapa
+106             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaNorte.Caption) & ".csm"
+108             modMapIO.AbrirMapa FrmMain.Dialog.FileName
     
-            FrmMain.mnuReAbrirMapa.Enabled = True
+110             FrmMain.mnuReAbrirMapa.Enabled = True
+
+            End If
+
+112         SobreX = 1
+114         SobreY = 91
+116         Call PegarSeleccion
+118         Call modEdicion.Bloquear_Bordes
+120         MapInfo.Changed = 1
+122         UserPos.y = 87
+124         Unload Me
 
         End If
-
-        SobreX = 1
-        SobreY = 91
-        Call PegarSeleccion
-        Call modEdicion.Bloquear_Bordes
-        MapInfo.Changed = 1
-        UserPos.y = 87
-        Unload Me
-
-    End If
     
-    Exit Sub
+        Exit Sub
 
 Command5_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Command5_Click", Erl)
+126     Call RegistrarError(Err.Number, Err.Description, "Form2.Command5_Click", Erl)
 
-    Resume Next
+128     Resume Next
     
 End Sub
 
 Public Sub Command6_Click()
-    'pegar superior
+        'pegar superior
     
-    On Error GoTo Command6_Click_Err
+        On Error GoTo Command6_Click_Err
 
-    If lblMapaSur.Caption <> "Sur" Then
-        If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaSur.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaSur.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
+100     If lblMapaSur.Caption <> "Sur" Then
+102         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaSur.Caption) & ".csm", vbArchive) = True Then
+104             Call modMapIO.NuevoMapa
+106             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaSur.Caption) & ".csm"
+108             modMapIO.AbrirMapa FrmMain.Dialog.FileName
     
-            FrmMain.mnuReAbrirMapa.Enabled = True
+110             FrmMain.mnuReAbrirMapa.Enabled = True
+
+            End If
+
+112         SobreX = 1
+114         SobreY = 1
+116         Call PegarSeleccion
+118         Call modEdicion.Bloquear_Bordes
+120         MapInfo.Changed = 1
+122         UserPos.y = 14
+124         Unload Me
 
         End If
-
-        SobreX = 1
-        SobreY = 1
-        Call PegarSeleccion
-        Call modEdicion.Bloquear_Bordes
-        MapInfo.Changed = 1
-        UserPos.y = 14
-        Unload Me
-
-    End If
     
-    Exit Sub
+        Exit Sub
 
 Command6_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Command6_Click", Erl)
+126     Call RegistrarError(Err.Number, Err.Description, "Form2.Command6_Click", Erl)
 
-    Resume Next
+128     Resume Next
     
 End Sub
 
 Public Sub Command7_Click()
     
-    On Error GoTo Command7_Click_Err
+        On Error GoTo Command7_Click_Err
 
-    'pegar derecho OK!
-    If lblMapaOeste.Caption <> "Oeste" Then
-        If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaOeste.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaOeste.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
+        'pegar derecho OK!
+100     If lblMapaOeste.Caption <> "Oeste" Then
+102         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaOeste.Caption) & ".csm", vbArchive) = True Then
+104             Call modMapIO.NuevoMapa
+106             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaOeste.Caption) & ".csm"
+108             modMapIO.AbrirMapa FrmMain.Dialog.FileName
     
-            FrmMain.mnuReAbrirMapa.Enabled = True
+110             FrmMain.mnuReAbrirMapa.Enabled = True
+
+            End If
+
+112         SobreX = 88
+114         SobreY = 1
+116         Call PegarSeleccion
+118         Call modEdicion.Bloquear_Bordes
+120         MapInfo.Changed = 1
+122         UserPos.X = 83
+124         Unload Me
 
         End If
-
-        SobreX = 88
-        SobreY = 1
-        Call PegarSeleccion
-        Call modEdicion.Bloquear_Bordes
-        MapInfo.Changed = 1
-        UserPos.X = 83
-        Unload Me
-
-    End If
     
-    Exit Sub
+        Exit Sub
 
 Command7_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Command7_Click", Erl)
+126     Call RegistrarError(Err.Number, Err.Description, "Form2.Command7_Click", Erl)
 
-    Resume Next
+128     Resume Next
     
 End Sub
 
 Public Sub Command8_Click()
     
-    On Error GoTo Command8_Click_Err
+        On Error GoTo Command8_Click_Err
 
-    'pegar izquierdo OK!
-    If lblMapaEste.Caption <> "Este" Then
-        If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaEste.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaEste.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
+        'pegar izquierdo OK!
+100     If lblMapaEste.Caption <> "Este" Then
+102         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaEste.Caption) & ".csm", vbArchive) = True Then
+104             Call modMapIO.NuevoMapa
+106             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaEste.Caption) & ".csm"
+108             modMapIO.AbrirMapa FrmMain.Dialog.FileName
     
-            FrmMain.mnuReAbrirMapa.Enabled = True
+110             FrmMain.mnuReAbrirMapa.Enabled = True
+
+            End If
+
+112         SobreX = 1
+114         SobreY = 1
+116         Call PegarSeleccion
+118         Call modEdicion.Bloquear_Bordes
+120         MapInfo.Changed = 1
+122         UserPos.X = 19
+124         Unload Me
 
         End If
-
-        SobreX = 1
-        SobreY = 1
-        Call PegarSeleccion
-        Call modEdicion.Bloquear_Bordes
-        MapInfo.Changed = 1
-        UserPos.X = 19
-        Unload Me
-
-    End If
     
-    Exit Sub
+        Exit Sub
 
 Command8_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Command8_Click", Erl)
+126     Call RegistrarError(Err.Number, Err.Description, "Form2.Command8_Click", Erl)
 
-    Resume Next
+128     Resume Next
     
 End Sub
 
 Public Sub VerMapaTraslado()
     
-    On Error GoTo VerMapaTraslado_Err
+        On Error GoTo VerMapaTraslado_Err
     
-    Dim X As Integer
+        Dim X As Integer
 
-    Dim y As Integer
+        Dim y As Integer
     
-    'Izquierda
-    X = 13
+        'Izquierda
+100     X = 13
 
-    For y = (11) To (90)
+102     For y = (11) To (90)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            lblMapaOeste.Caption = MapData(X, y).TileExit.Map
-            Exit For
-        Else
+104         If MapData(X, y).TileExit.Map <> 0 Then
+106             lblMapaOeste.Caption = MapData(X, y).TileExit.Map
+                Exit For
+            Else
 
-            'Debug.Print "NO hay traslados"
-        End If
+                'Debug.Print "NO hay traslados"
+            End If
 
-    Next
+        Next
     
-    'arriba
-    y = 10
+        'arriba
+108     y = 10
 
-    For X = (14) To (87)
+110     For X = (14) To (87)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            lblMapaNorte.Caption = MapData(X, y).TileExit.Map
-            Exit For
-        Else
+112         If MapData(X, y).TileExit.Map <> 0 Then
+114             lblMapaNorte.Caption = MapData(X, y).TileExit.Map
+                Exit For
+            Else
 
-            'Debug.Print "NO hay traslados"
-        End If
+                'Debug.Print "NO hay traslados"
+            End If
 
-    Next
+        Next
     
-    'Derecha
-    X = 88
+        'Derecha
+116     X = 88
 
-    For y = (11) To (90)
+118     For y = (11) To (90)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            lblMapaEste.Caption = MapData(X, y).TileExit.Map
-            Exit For
-        Else
+120         If MapData(X, y).TileExit.Map <> 0 Then
+122             lblMapaEste.Caption = MapData(X, y).TileExit.Map
+                Exit For
+            Else
 
-            'Debug.Print "NO hay traslados"
-        End If
+                'Debug.Print "NO hay traslados"
+            End If
 
-    Next
+        Next
     
-    'Abajo
-    y = 91
+        'Abajo
+124     y = 91
 
-    For X = (14) To (87)
+126     For X = (14) To (87)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            lblMapaSur.Caption = MapData(X, y).TileExit.Map
-            Exit For
-        Else
+128         If MapData(X, y).TileExit.Map <> 0 Then
+130             lblMapaSur.Caption = MapData(X, y).TileExit.Map
+                Exit For
+            Else
 
-            'Debug.Print "NO hay traslados"
-        End If
+                'Debug.Print "NO hay traslados"
+            End If
 
-    Next
+        Next
     
-    Exit Sub
+        Exit Sub
 
 VerMapaTraslado_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.VerMapaTraslado", Erl)
+132     Call RegistrarError(Err.Number, Err.Description, "Form2.VerMapaTraslado", Erl)
 
-    Resume Next
+134     Resume Next
     
 End Sub
 
 Private Sub Form_Load()
     
-    On Error GoTo Form_Load_Err
+        On Error GoTo Form_Load_Err
     
-    Call VerMapaTraslado
+100     Call VerMapaTraslado
 
-    If lblMapaSur.Caption = "Sur" Then Form2.Command4.Visible = False
-    If lblMapaEste.Caption = "Este" Then Form2.Command3.Visible = False
-    If lblMapaOeste.Caption = "Oeste" Then Form2.Command2.Visible = False
-    If lblMapaOeste.Caption = "Norte" Then Form2.Command1.Visible = False
+102     If lblMapaSur.Caption = "Sur" Then Form2.Command4.Visible = False
+104     If lblMapaEste.Caption = "Este" Then Form2.Command3.Visible = False
+106     If lblMapaOeste.Caption = "Oeste" Then Form2.Command2.Visible = False
+108     If lblMapaOeste.Caption = "Norte" Then Form2.Command1.Visible = False
     
-    Exit Sub
+        Exit Sub
 
 Form_Load_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form2.Form_Load", Erl)
+110     Call RegistrarError(Err.Number, Err.Description, "Form2.Form_Load", Erl)
 
-    Resume Next
+112     Resume Next
     
 End Sub

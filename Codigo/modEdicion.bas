@@ -69,59 +69,59 @@ Public Sub General_Var_Write(ByVal File As String, _
                              ByVal Main As String, _
                              ByVal var As String, _
                              ByVal Value As String)
-    '*****************************************************************
-    'Author: Aaron Perkins
-    'Last Modify Date: 10/07/2002
-    'Writes a var to a text file
-    '*****************************************************************
+        '*****************************************************************
+        'Author: Aaron Perkins
+        'Last Modify Date: 10/07/2002
+        'Writes a var to a text file
+        '*****************************************************************
     
-    On Error GoTo General_Var_Write_Err
+        On Error GoTo General_Var_Write_Err
     
-    writeprivateprofilestring Main, var, Value, File
+100     writeprivateprofilestring Main, var, Value, File
     
-    Exit Sub
+        Exit Sub
 
 General_Var_Write_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.General_Var_Write", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "modEdicion.General_Var_Write", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Sub
 
 Public Function General_Var_Get(ByVal File As String, _
                                 ByVal Main As String, _
                                 ByVal var As String) As String
-    '*****************************************************************
-    'Author: Aaron Perkins
-    'Last Modify Date: 10/07/2002
-    'Get a var to from a text file
-    '*****************************************************************
+        '*****************************************************************
+        'Author: Aaron Perkins
+        'Last Modify Date: 10/07/2002
+        'Get a var to from a text file
+        '*****************************************************************
     
-    On Error GoTo General_Var_Get_Err
+        On Error GoTo General_Var_Get_Err
     
-    Dim L        As Long
+        Dim L        As Long
 
-    Dim char     As String
+        Dim char     As String
 
-    Dim sSpaces  As String 'Input that the program will retrieve
+        Dim sSpaces  As String 'Input that the program will retrieve
 
-    Dim szReturn As String 'Default value if the string is not found
+        Dim szReturn As String 'Default value if the string is not found
     
-    szReturn = ""
+100     szReturn = ""
     
-    sSpaces = Space$(5000)
+102     sSpaces = Space$(5000)
     
-    GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), File
+104     GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), File
     
-    General_Var_Get = RTrim$(sSpaces)
-    General_Var_Get = Left$(General_Var_Get, Len(General_Var_Get) - 1)
+106     General_Var_Get = RTrim$(sSpaces)
+108     General_Var_Get = Left$(General_Var_Get, Len(General_Var_Get) - 1)
     
-    Exit Function
+        Exit Function
 
 General_Var_Get_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.General_Var_Get", Erl)
+110     Call RegistrarError(Err.Number, Err.Description, "modEdicion.General_Var_Get", Erl)
 
-    Resume Next
+112     Resume Next
     
 End Function
 
@@ -129,28 +129,28 @@ End Function
 ' Vacia el Deshacer
 '
 Public Sub Deshacer_Clear()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 15/10/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 15/10/06
+        '*************************************************
     
-    On Error GoTo Deshacer_Clear_Err
+        On Error GoTo Deshacer_Clear_Err
     
-    Dim i As Integer
+        Dim i As Integer
 
-    ' Vacio todos los campos afectados
-    For i = 1 To maxDeshacer
-        MapData_Deshacer_Info(i).Libre = True
-    Next
-    ' no ahi que deshacer
-    FrmMain.mnuDeshacer.Enabled = False
+        ' Vacio todos los campos afectados
+100     For i = 1 To maxDeshacer
+102         MapData_Deshacer_Info(i).Libre = True
+        Next
+        ' no ahi que deshacer
+104     FrmMain.mnuDeshacer.Enabled = False
     
-    Exit Sub
+        Exit Sub
 
 Deshacer_Clear_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Deshacer_Clear", Erl)
+106     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Deshacer_Clear", Erl)
 
-    Resume Next
+108     Resume Next
     
 End Sub
 
@@ -159,47 +159,47 @@ End Sub
 '
 Public Sub Deshacer_Add(ByVal Desc As String)
     
-    On Error GoTo Deshacer_Add_Err
+        On Error GoTo Deshacer_Add_Err
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 16/10/06
-    '*************************************************
-    If FrmMain.mnuUtilizarDeshacer.Checked = False Then Exit Sub
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 16/10/06
+        '*************************************************
+100     If FrmMain.mnuUtilizarDeshacer.Checked = False Then Exit Sub
 
-    Dim i As Integer
+        Dim i As Integer
 
-    Dim F As Integer
+        Dim F As Integer
 
-    Dim j As Integer
+        Dim j As Integer
 
-    ' Desplazo todos los deshacer uno hacia atras
-    For i = maxDeshacer To 2 Step -1
-        For F = XMinMapSize To XMaxMapSize
-            For j = YMinMapSize To YMaxMapSize
-                MapData_Deshacer(i, F, j) = MapData_Deshacer(i - 1, F, j)
+        ' Desplazo todos los deshacer uno hacia atras
+102     For i = maxDeshacer To 2 Step -1
+104         For F = XMinMapSize To XMaxMapSize
+106             For j = YMinMapSize To YMaxMapSize
+108                 MapData_Deshacer(i, F, j) = MapData_Deshacer(i - 1, F, j)
+                Next
+            Next
+110         MapData_Deshacer_Info(i) = MapData_Deshacer_Info(i - 1)
+        Next
+
+        ' Guardo los valores
+112     For F = XMinMapSize To XMaxMapSize
+114         For j = YMinMapSize To YMaxMapSize
+116             MapData_Deshacer(1, F, j) = MapData(F, j)
             Next
         Next
-        MapData_Deshacer_Info(i) = MapData_Deshacer_Info(i - 1)
-    Next
-
-    ' Guardo los valores
-    For F = XMinMapSize To XMaxMapSize
-        For j = YMinMapSize To YMaxMapSize
-            MapData_Deshacer(1, F, j) = MapData(F, j)
-        Next
-    Next
-    MapData_Deshacer_Info(1).Desc = Desc
-    MapData_Deshacer_Info(1).Libre = False
-    FrmMain.mnuDeshacer.Caption = "&Deshacer (Ultimo: " & MapData_Deshacer_Info(1).Desc & ")"
-    FrmMain.mnuDeshacer.Enabled = True
+118     MapData_Deshacer_Info(1).Desc = Desc
+120     MapData_Deshacer_Info(1).Libre = False
+122     FrmMain.mnuDeshacer.Caption = "&Deshacer (Ultimo: " & MapData_Deshacer_Info(1).Desc & ")"
+124     FrmMain.mnuDeshacer.Enabled = True
     
-    Exit Sub
+        Exit Sub
 
 Deshacer_Add_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Deshacer_Add", Erl)
+126     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Deshacer_Add", Erl)
 
-    Resume Next
+128     Resume Next
     
 End Sub
 
@@ -207,89 +207,89 @@ End Sub
 ' Deshacer un paso del Deshacer
 '
 Public Sub Deshacer_Recover()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 15/10/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 15/10/06
+        '*************************************************
     
-    On Error GoTo Deshacer_Recover_Err
+        On Error GoTo Deshacer_Recover_Err
     
-    Dim i       As Integer
+        Dim i       As Integer
 
-    Dim F       As Integer
+        Dim F       As Integer
 
-    Dim j       As Integer
+        Dim j       As Integer
 
-    Dim Body    As Integer
+        Dim Body    As Integer
 
-    Dim Head    As Integer
+        Dim Head    As Integer
 
-    Dim Heading As Byte
+        Dim Heading As Byte
 
-    If MapData_Deshacer_Info(1).Libre = False Then
+100     If MapData_Deshacer_Info(1).Libre = False Then
 
-        ' Aplico deshacer
-        For F = XMinMapSize To XMaxMapSize
-            For j = YMinMapSize To YMaxMapSize
+            ' Aplico deshacer
+102         For F = XMinMapSize To XMaxMapSize
+104             For j = YMinMapSize To YMaxMapSize
 
-                If (MapData(F, j).NPCIndex <> 0 And MapData(F, j).NPCIndex <> MapData_Deshacer(1, F, j).NPCIndex) Or (MapData(F, j).NPCIndex <> 0 And MapData_Deshacer(1, F, j).NPCIndex = 0) Then
-                    ' Si ahi un NPC, y en el deshacer es otro lo borramos
-                    ' (o) Si aun no NPC y en el deshacer no esta
-                    MapData(F, j).NPCIndex = 0
-                    Call EraseChar(MapData(F, j).CharIndex)
+106                 If (MapData(F, j).NPCIndex <> 0 And MapData(F, j).NPCIndex <> MapData_Deshacer(1, F, j).NPCIndex) Or (MapData(F, j).NPCIndex <> 0 And MapData_Deshacer(1, F, j).NPCIndex = 0) Then
+                        ' Si ahi un NPC, y en el deshacer es otro lo borramos
+                        ' (o) Si aun no NPC y en el deshacer no esta
+108                     MapData(F, j).NPCIndex = 0
+110                     Call EraseChar(MapData(F, j).CharIndex)
 
-                End If
+                    End If
 
-                If MapData_Deshacer(1, F, j).NPCIndex <> 0 And MapData(F, j).NPCIndex = 0 Then
-                    ' Si ahi un NPC en el deshacer y en el no esta lo hacemos
-                    Body = NpcData(MapData_Deshacer(1, F, j).NPCIndex).Body
-                    Head = NpcData(MapData_Deshacer(1, F, j).NPCIndex).Head
-                    Heading = NpcData(MapData_Deshacer(1, F, j).NPCIndex).Heading
-                    Call MakeChar(NextOpenChar(), Body, Head, Heading, F, j)
-                Else
-                    MapData(F, j) = MapData_Deshacer(1, F, j)
+112                 If MapData_Deshacer(1, F, j).NPCIndex <> 0 And MapData(F, j).NPCIndex = 0 Then
+                        ' Si ahi un NPC en el deshacer y en el no esta lo hacemos
+114                     Body = NpcData(MapData_Deshacer(1, F, j).NPCIndex).Body
+116                     Head = NpcData(MapData_Deshacer(1, F, j).NPCIndex).Head
+118                     Heading = NpcData(MapData_Deshacer(1, F, j).NPCIndex).Heading
+120                     Call MakeChar(NextOpenChar(), Body, Head, Heading, F, j)
+                    Else
+122                     MapData(F, j) = MapData_Deshacer(1, F, j)
 
-                End If
+                    End If
 
-            Next
-        Next
-        MapData_Deshacer_Info(1).Libre = True
-
-        ' Desplazo todos los deshacer uno hacia adelante
-        For i = 1 To maxDeshacer - 1
-            For F = XMinMapSize To XMaxMapSize
-                For j = YMinMapSize To YMaxMapSize
-                    MapData_Deshacer(i, F, j) = MapData_Deshacer(i + 1, F, j)
                 Next
             Next
-            MapData_Deshacer_Info(i) = MapData_Deshacer_Info(i + 1)
-        Next
-        ' borro el ultimo
-        MapData_Deshacer_Info(maxDeshacer).Libre = True
+124         MapData_Deshacer_Info(1).Libre = True
 
-        ' ahi para deshacer?
-        If MapData_Deshacer_Info(1).Libre = True Then
-            FrmMain.mnuDeshacer.Caption = "&Deshacer (no ahi nada que deshacer)"
-            FrmMain.mnuDeshacer.Enabled = False
+            ' Desplazo todos los deshacer uno hacia adelante
+126         For i = 1 To maxDeshacer - 1
+128             For F = XMinMapSize To XMaxMapSize
+130                 For j = YMinMapSize To YMaxMapSize
+132                     MapData_Deshacer(i, F, j) = MapData_Deshacer(i + 1, F, j)
+                    Next
+                Next
+134             MapData_Deshacer_Info(i) = MapData_Deshacer_Info(i + 1)
+            Next
+            ' borro el ultimo
+136         MapData_Deshacer_Info(maxDeshacer).Libre = True
+
+            ' ahi para deshacer?
+138         If MapData_Deshacer_Info(1).Libre = True Then
+140             FrmMain.mnuDeshacer.Caption = "&Deshacer (no ahi nada que deshacer)"
+142             FrmMain.mnuDeshacer.Enabled = False
+            Else
+144             FrmMain.mnuDeshacer.Caption = "&Deshacer (Ultimo: " & MapData_Deshacer_Info(1).Desc & ")"
+146             FrmMain.mnuDeshacer.Enabled = True
+
+            End If
+
         Else
-            FrmMain.mnuDeshacer.Caption = "&Deshacer (Ultimo: " & MapData_Deshacer_Info(1).Desc & ")"
-            FrmMain.mnuDeshacer.Enabled = True
+148         MsgBox "No ahi acciones para deshacer", vbInformation
 
         End If
 
-    Else
-        MsgBox "No ahi acciones para deshacer", vbInformation
-
-    End If
-
-    Call DibujarMiniMapa
+150     Call DibujarMiniMapa
     
-    Exit Sub
+        Exit Sub
 
 Deshacer_Recover_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Deshacer_Recover", Erl)
+152     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Deshacer_Recover", Erl)
 
-    Resume Next
+154     Resume Next
     
 End Sub
 
@@ -300,25 +300,25 @@ End Sub
 
 Private Function EditWarning() As Boolean
     
-    On Error GoTo EditWarning_Err
+        On Error GoTo EditWarning_Err
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
-    If MsgBox(MSGDang, vbExclamation + vbYesNo) = vbNo Then
-        EditWarning = True
-    Else
-        EditWarning = False
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
+100     If MsgBox(MSGDang, vbExclamation + vbYesNo) = vbNo Then
+102         EditWarning = True
+        Else
+104         EditWarning = False
 
-    End If
+        End If
     
-    Exit Function
+        Exit Function
 
 EditWarning_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.EditWarning", Erl)
+106     Call RegistrarError(Err.Number, Err.Description, "modEdicion.EditWarning", Erl)
 
-    Resume Next
+108     Resume Next
     
 End Function
 
@@ -327,88 +327,88 @@ End Function
 '
 
 Public Sub Bloquear_Bordes()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Bloquear_Bordes_Err
+        On Error GoTo Bloquear_Bordes_Err
     
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
+100     If Not MapaCargado Then
+            Exit Sub
+
+        End If
+
+102     modEdicion.Deshacer_Add "Bloquear los bordes" ' Hago deshacer
+
+104     For y = 1 To 100
+106         For X = 1 To 100
+
+108             If X < 13 Or X > 88 Or y < 10 Or y > 91 Then
+110                 MapData(X, y).Blocked = &HF
+112                 MapData(X, y).Trigger = 0
+114                 MapInfo.Changed = 1
+
+                End If
+
+116         Next X
+118     Next y
+
+        ' Bloqueo las 4 esquinitas ReyarB
+120     If MapData(13, 10).TileExit.Map = 0 Then
+122         MapData(13, 10).Blocked = &HF
+124         MapInfo.Changed = 1
+
+        End If
+    
+126     If MapData(13, 91).TileExit.Map = 0 Then
+128         MapData(13, 91).Blocked = &HF
+130         MapInfo.Changed = 1
+
+        End If
+    
+132     If MapData(88, 10).TileExit.Map = 0 Then
+134         MapData(88, 10).Blocked = &HF
+136         MapInfo.Changed = 1
+
+        End If
+    
+138     If MapData(88, 91).TileExit.Map = 0 Then
+140         MapData(88, 91).Blocked = &HF
+142         MapInfo.Changed = 1
+
+        End If
+    
+        '    MapData(13, 10).TileExit.Map = 0
+        '    MapData(13, 10).TileExit.X = 0
+        '    MapData(13, 10).TileExit.y = 0
+        '
+        '    MapData(13, 91).TileExit.Map = 0
+        '    MapData(13, 91).TileExit.X = 0
+        '    MapData(13, 91).TileExit.y = 0
+        '
+        '    MapData(88, 10).TileExit.Map = 0
+        '    MapData(88, 10).TileExit.X = 0
+        '    MapData(8, 10).TileExit.y = 0
+        '
+        '    MapData(88, 91).TileExit.Map = 0
+        '    MapData(88, 91).TileExit.X = 0
+        '    MapData(88, 91).TileExit.y = 0
+
+144     Call DibujarMiniMapa
+
+        'Set changed flag
+    
         Exit Sub
 
-    End If
-
-    modEdicion.Deshacer_Add "Bloquear los bordes" ' Hago deshacer
-
-    For y = 1 To 100
-        For X = 1 To 100
-
-            If X < 13 Or X > 88 Or y < 10 Or y > 91 Then
-                MapData(X, y).Blocked = &HF
-                MapData(X, y).Trigger = 0
-                MapInfo.Changed = 1
-
-            End If
-
-        Next X
-    Next y
-
-    ' Bloqueo las 4 esquinitas ReyarB
-    If MapData(13, 10).TileExit.Map = 0 Then
-        MapData(13, 10).Blocked = &HF
-        MapInfo.Changed = 1
-
-    End If
-    
-    If MapData(13, 91).TileExit.Map = 0 Then
-        MapData(13, 91).Blocked = &HF
-        MapInfo.Changed = 1
-
-    End If
-    
-    If MapData(88, 10).TileExit.Map = 0 Then
-        MapData(88, 10).Blocked = &HF
-        MapInfo.Changed = 1
-
-    End If
-    
-    If MapData(88, 91).TileExit.Map = 0 Then
-        MapData(88, 91).Blocked = &HF
-        MapInfo.Changed = 1
-
-    End If
-    
-    '    MapData(13, 10).TileExit.Map = 0
-    '    MapData(13, 10).TileExit.X = 0
-    '    MapData(13, 10).TileExit.y = 0
-    '
-    '    MapData(13, 91).TileExit.Map = 0
-    '    MapData(13, 91).TileExit.X = 0
-    '    MapData(13, 91).TileExit.y = 0
-    '
-    '    MapData(88, 10).TileExit.Map = 0
-    '    MapData(88, 10).TileExit.X = 0
-    '    MapData(8, 10).TileExit.y = 0
-    '
-    '    MapData(88, 91).TileExit.Map = 0
-    '    MapData(88, 91).TileExit.X = 0
-    '    MapData(88, 91).TileExit.y = 0
-
-    Call DibujarMiniMapa
-
-    'Set changed flag
-    
-    Exit Sub
-
 Bloquear_Bordes_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Bloquear_Bordes", Erl)
+146     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Bloquear_Bordes", Erl)
 
-    Resume Next
+148     Resume Next
     
 End Sub
 
@@ -417,104 +417,104 @@ End Sub
 '
 
 Public Sub Superficie_Azar()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
 
-    On Error Resume Next
+        On Error Resume Next
 
-    Dim y       As Integer
+        Dim y       As Integer
 
-    Dim X       As Integer
+        Dim X       As Integer
 
-    Dim Cuantos As Integer
+        Dim Cuantos As Integer
 
-    Dim k       As Integer
+        Dim k       As Integer
 
-    If Not MapaCargado Then
-        Exit Sub
+100     If Not MapaCargado Then
+            Exit Sub
 
-    End If
+        End If
 
-    Cuantos = InputBox("Cuantos Grh se deben poner en este mapa?", "Poner Grh Al Azar", 0)
+102     Cuantos = InputBox("Cuantos Grh se deben poner en este mapa?", "Poner Grh Al Azar", 0)
 
-    If Cuantos > 0 Then
-        modEdicion.Deshacer_Add "Insertar Superficie al Azar" ' Hago deshacer
+104     If Cuantos > 0 Then
+106         modEdicion.Deshacer_Add "Insertar Superficie al Azar" ' Hago deshacer
 
-        For k = 1 To Cuantos
-            X = RandomNumber(10, 90)
-            y = RandomNumber(10, 90)
+108         For k = 1 To Cuantos
+110             X = RandomNumber(10, 90)
+112             y = RandomNumber(10, 90)
 
-            If frmConfigSup.MOSAICO.Value = vbChecked Then
+114             If frmConfigSup.MOSAICO.Value = vbChecked Then
 
-                Dim aux As Long
+                    Dim aux As Long
 
-                Dim dy  As Integer
+                    Dim dy  As Integer
 
-                Dim dX  As Integer
+                    Dim dX  As Integer
 
-                If frmConfigSup.DespMosaic.Value = vbChecked Then
-                    dy = Val(frmConfigSup.DMLargo)
-                    dX = Val(frmConfigSup.DMAncho.Text)
-                Else
-                    dy = 0
-                    dX = 0
-
-                End If
-                
-                If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
-                    aux = Val(FrmMain.cGrh.Text) + (((y + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((X + dX) Mod frmConfigSup.mAncho.Text)
-
-                    If FrmMain.cInsertarBloqueo.Value = True Then
-                        MapData(X, y).Blocked = &HF
+116                 If frmConfigSup.DespMosaic.Value = vbChecked Then
+118                     dy = Val(frmConfigSup.DMLargo)
+120                     dX = Val(frmConfigSup.DMAncho.Text)
                     Else
-                        MapData(X, y).Blocked = 0
+122                     dy = 0
+124                     dX = 0
+
+                    End If
+                
+126                 If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
+128                     aux = Val(FrmMain.cGrh.Text) + (((y + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((X + dX) Mod frmConfigSup.mAncho.Text)
+
+130                     If FrmMain.cInsertarBloqueo.Value = True Then
+132                         MapData(X, y).Blocked = &HF
+                        Else
+134                         MapData(X, y).Blocked = 0
+
+                        End If
+
+136                     MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
+138                     InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), aux
+                    Else
+
+                        Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
+
+140                     tXX = X
+142                     tYY = y
+144                     desptile = 0
+
+146                     For i = 1 To frmConfigSup.mLargo.Text
+148                         For j = 1 To frmConfigSup.mAncho.Text
+150                             aux = Val(FrmMain.cGrh.Text) + desptile
+                         
+152                             If FrmMain.cInsertarBloqueo.Value = True Then
+154                                 MapData(tXX, tYY).Blocked = &HF
+                                Else
+156                                 MapData(tXX, tYY).Blocked = 0
+
+                                End If
+
+158                             MapData(tXX, tYY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
+                         
+160                             InitGrh MapData(tXX, tYY).Graphic(Val(FrmMain.cCapas.Text)), aux
+162                             tXX = tXX + 1
+164                             desptile = desptile + 1
+                            Next
+166                         tXX = X
+168                         tYY = tYY + 1
+                        Next
+170                     tYY = y
 
                     End If
 
-                    MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
-                    InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), aux
-                Else
-
-                    Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
-
-                    tXX = X
-                    tYY = y
-                    desptile = 0
-
-                    For i = 1 To frmConfigSup.mLargo.Text
-                        For j = 1 To frmConfigSup.mAncho.Text
-                            aux = Val(FrmMain.cGrh.Text) + desptile
-                         
-                            If FrmMain.cInsertarBloqueo.Value = True Then
-                                MapData(tXX, tYY).Blocked = &HF
-                            Else
-                                MapData(tXX, tYY).Blocked = 0
-
-                            End If
-
-                            MapData(tXX, tYY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
-                         
-                            InitGrh MapData(tXX, tYY).Graphic(Val(FrmMain.cCapas.Text)), aux
-                            tXX = tXX + 1
-                            desptile = desptile + 1
-                        Next
-                        tXX = X
-                        tYY = tYY + 1
-                    Next
-                    tYY = y
-
                 End If
 
-            End If
+            Next
 
-        Next
+        End If
 
-    End If
-
-    'Set changed flag
-    MapInfo.Changed = 1
+        'Set changed flag
+172     MapInfo.Changed = 1
 
 End Sub
 
@@ -523,94 +523,94 @@ End Sub
 '
 
 Public Sub Superficie_Bordes()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Superficie_Bordes_Err
+        On Error GoTo Superficie_Bordes_Err
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
+100     If Not MapaCargado Then
+            Exit Sub
+
+        End If
+
+102     modEdicion.Deshacer_Add "Insertar Superficie en todos los bordes" ' Hago deshacer
+
+104     For y = YMinMapSize To YMaxMapSize
+106         For X = XMinMapSize To XMaxMapSize
+
+108             If X < MinXBorder Or X > MaxXBorder Or y < MinYBorder Or y > MaxYBorder Then
+
+110                 If frmConfigSup.MOSAICO.Value = vbChecked Then
+
+                        Dim aux As Long
+
+112                     aux = Val(FrmMain.cGrh.Text) + ((y Mod frmConfigSup.mLargo) * frmConfigSup.mAncho) + (X Mod frmConfigSup.mAncho)
+
+114                     If FrmMain.cInsertarBloqueo.Value = True Then
+116                         MapData(X, y).Blocked = &HF
+                        Else
+118                         MapData(X, y).Blocked = 0
+
+                        End If
+
+120                     MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
+                        'Setup GRH
+122                     InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), aux
+                    Else
+
+                        'Else Place graphic
+124                     If FrmMain.cInsertarBloqueo.Value = True Then
+126                         MapData(X, y).Blocked = &HF
+                        Else
+128                         MapData(X, y).Blocked = 0
+
+                        End If
+            
+130                     MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = Val(FrmMain.cGrh.Text)
+            
+                        'Setup GRH
+    
+132                     InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), Val(FrmMain.cGrh.Text)
+
+                    End If
+
+                    'Erase NPCs
+134                 If MapData(X, y).NPCIndex > 0 Then
+136                     EraseChar MapData(X, y).CharIndex
+138                     MapData(X, y).NPCIndex = 0
+
+                    End If
+
+                    'Erase Objs
+140                 MapData(X, y).OBJInfo.objindex = 0
+142                 MapData(X, y).OBJInfo.Amount = 0
+144                 MapData(X, y).ObjGrh.grhindex = 0
+
+                    'Clear exits
+146                 MapData(X, y).TileExit.Map = 0
+148                 MapData(X, y).TileExit.X = 0
+150                 MapData(X, y).TileExit.y = 0
+
+                End If
+
+152         Next X
+154     Next y
+
+        'Set changed flag
+156     MapInfo.Changed = 1
+    
         Exit Sub
 
-    End If
-
-    modEdicion.Deshacer_Add "Insertar Superficie en todos los bordes" ' Hago deshacer
-
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
-
-            If X < MinXBorder Or X > MaxXBorder Or y < MinYBorder Or y > MaxYBorder Then
-
-                If frmConfigSup.MOSAICO.Value = vbChecked Then
-
-                    Dim aux As Long
-
-                    aux = Val(FrmMain.cGrh.Text) + ((y Mod frmConfigSup.mLargo) * frmConfigSup.mAncho) + (X Mod frmConfigSup.mAncho)
-
-                    If FrmMain.cInsertarBloqueo.Value = True Then
-                        MapData(X, y).Blocked = &HF
-                    Else
-                        MapData(X, y).Blocked = 0
-
-                    End If
-
-                    MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
-                    'Setup GRH
-                    InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), aux
-                Else
-
-                    'Else Place graphic
-                    If FrmMain.cInsertarBloqueo.Value = True Then
-                        MapData(X, y).Blocked = &HF
-                    Else
-                        MapData(X, y).Blocked = 0
-
-                    End If
-            
-                    MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = Val(FrmMain.cGrh.Text)
-            
-                    'Setup GRH
-    
-                    InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), Val(FrmMain.cGrh.Text)
-
-                End If
-
-                'Erase NPCs
-                If MapData(X, y).NPCIndex > 0 Then
-                    EraseChar MapData(X, y).CharIndex
-                    MapData(X, y).NPCIndex = 0
-
-                End If
-
-                'Erase Objs
-                MapData(X, y).OBJInfo.objindex = 0
-                MapData(X, y).OBJInfo.Amount = 0
-                MapData(X, y).ObjGrh.grhindex = 0
-
-                'Clear exits
-                MapData(X, y).TileExit.Map = 0
-                MapData(X, y).TileExit.X = 0
-                MapData(X, y).TileExit.y = 0
-
-            End If
-
-        Next X
-    Next y
-
-    'Set changed flag
-    MapInfo.Changed = 1
-    
-    Exit Sub
-
 Superficie_Bordes_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Superficie_Bordes", Erl)
+158     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Superficie_Bordes", Erl)
 
-    Resume Next
+160     Resume Next
     
 End Sub
 
@@ -619,55 +619,55 @@ End Sub
 '
 
 Public Sub Superficie_Todo()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Superficie_Todo_Err
+        On Error GoTo Superficie_Todo_Err
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
+100     If Not MapaCargado Then
+            Exit Sub
+
+        End If
+
+102     modEdicion.Deshacer_Add "Insertar Superficie en todo el mapa" ' Hago deshacer
+
+104     For y = YMinMapSize To YMaxMapSize
+106         For X = XMinMapSize To XMaxMapSize
+
+108             If frmConfigSup.MOSAICO.Value = vbChecked Then
+
+                    Dim aux As Long
+
+110                 aux = Val(FrmMain.cGrh.Text) + ((y Mod frmConfigSup.mLargo) * frmConfigSup.mAncho) + (X Mod frmConfigSup.mAncho)
+112                 MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
+                    'Setup GRH
+114                 InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), aux
+                Else
+                    'Else Place graphic
+116                 MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = Val(FrmMain.cGrh.Text)
+                    'Setup GRH
+118                 InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), Val(FrmMain.cGrh.Text)
+
+                End If
+
+120         Next X
+122     Next y
+
+        'Set changed flag
+124     MapInfo.Changed = 1
+    
         Exit Sub
 
-    End If
-
-    modEdicion.Deshacer_Add "Insertar Superficie en todo el mapa" ' Hago deshacer
-
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
-
-            If frmConfigSup.MOSAICO.Value = vbChecked Then
-
-                Dim aux As Long
-
-                aux = Val(FrmMain.cGrh.Text) + ((y Mod frmConfigSup.mLargo) * frmConfigSup.mAncho) + (X Mod frmConfigSup.mAncho)
-                MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
-                'Setup GRH
-                InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), aux
-            Else
-                'Else Place graphic
-                MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = Val(FrmMain.cGrh.Text)
-                'Setup GRH
-                InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), Val(FrmMain.cGrh.Text)
-
-            End If
-
-        Next X
-    Next y
-
-    'Set changed flag
-    MapInfo.Changed = 1
-    
-    Exit Sub
-
 Superficie_Todo_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Superficie_Todo", Erl)
+126     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Superficie_Todo", Erl)
 
-    Resume Next
+128     Resume Next
     
 End Sub
 
@@ -677,39 +677,39 @@ End Sub
 ' @param Valor Especifica el estado de Bloqueo que se asignara
 
 Public Sub Bloqueo_Todo(ByVal Valor As Byte)
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Bloqueo_Todo_Err
+        On Error GoTo Bloqueo_Todo_Err
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
+100     If Not MapaCargado Then
+            Exit Sub
+
+        End If
+
+102     modEdicion.Deshacer_Add "Bloquear todo el mapa" ' Hago deshacer
+
+104     For y = YMinMapSize To YMaxMapSize
+106         For X = XMinMapSize To XMaxMapSize
+108             MapData(X, y).Blocked = Valor
+110         Next X
+112     Next y
+
+        'Set changed flag
+114     MapInfo.Changed = 1
+    
         Exit Sub
 
-    End If
-
-    modEdicion.Deshacer_Add "Bloquear todo el mapa" ' Hago deshacer
-
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
-            MapData(X, y).Blocked = Valor
-        Next X
-    Next y
-
-    'Set changed flag
-    MapInfo.Changed = 1
-    
-    Exit Sub
-
 Bloqueo_Todo_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Bloqueo_Todo", Erl)
+116     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Bloqueo_Todo", Erl)
 
-    Resume Next
+118     Resume Next
     
 End Sub
 
@@ -718,79 +718,79 @@ End Sub
 '
 
 Public Sub Borrar_Mapa()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Borrar_Mapa_Err
+        On Error GoTo Borrar_Mapa_Err
 
-    If EditWarning Then Exit Sub
+100     If EditWarning Then Exit Sub
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
+102     If Not MapaCargado Then
+            Exit Sub
+
+        End If
+
+104     modEdicion.Deshacer_Add "Borrar todo el mapa" ' Hago deshacer
+    
+106     Call engine.Light_Remove_All
+108     LightA.Delete_All_LigthRound
+    
+110     engine.Particle_Group_Remove_All
+
+112     For y = YMinMapSize To YMaxMapSize
+114         For X = XMinMapSize To XMaxMapSize
+116             MapData(X, y).Graphic(1).grhindex = 1
+                'Change blockes status
+118             MapData(X, y).Blocked = 0
+
+                'Erase layer 2 and 3
+120             MapData(X, y).Graphic(2).grhindex = 0
+122             MapData(X, y).Graphic(3).grhindex = 0
+124             MapData(X, y).Graphic(4).grhindex = 0
+
+                'Erase NPCs
+126             If MapData(X, y).NPCIndex > 0 Then
+128                 EraseChar MapData(X, y).CharIndex
+130                 MapData(X, y).NPCIndex = 0
+
+                End If
+
+                'Erase Objs
+132             MapData(X, y).OBJInfo.objindex = 0
+134             MapData(X, y).OBJInfo.Amount = 0
+136             MapData(X, y).ObjGrh.grhindex = 0
+
+                'Clear exits
+138             MapData(X, y).TileExit.Map = 0
+140             MapData(X, y).TileExit.X = 0
+142             MapData(X, y).TileExit.y = 0
+        
+144             InitGrh MapData(X, y).Graphic(1), 1
+            
+146             MapData(X, y).luz.Rango = 0
+148             MapData(X, y).particle_Index = 0
+150             MapData(X, y).particle_group = 0
+            
+152             MapData(X, y).Trigger = 0
+
+154         Next X
+156     Next y
+
+        'Set changed flag
+158     MapInfo.Changed = 1
+    
         Exit Sub
 
-    End If
-
-    modEdicion.Deshacer_Add "Borrar todo el mapa" ' Hago deshacer
-    
-    Call engine.Light_Remove_All
-    LightA.Delete_All_LigthRound
-    
-    engine.Particle_Group_Remove_All
-
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
-            MapData(X, y).Graphic(1).grhindex = 1
-            'Change blockes status
-            MapData(X, y).Blocked = 0
-
-            'Erase layer 2 and 3
-            MapData(X, y).Graphic(2).grhindex = 0
-            MapData(X, y).Graphic(3).grhindex = 0
-            MapData(X, y).Graphic(4).grhindex = 0
-
-            'Erase NPCs
-            If MapData(X, y).NPCIndex > 0 Then
-                EraseChar MapData(X, y).CharIndex
-                MapData(X, y).NPCIndex = 0
-
-            End If
-
-            'Erase Objs
-            MapData(X, y).OBJInfo.objindex = 0
-            MapData(X, y).OBJInfo.Amount = 0
-            MapData(X, y).ObjGrh.grhindex = 0
-
-            'Clear exits
-            MapData(X, y).TileExit.Map = 0
-            MapData(X, y).TileExit.X = 0
-            MapData(X, y).TileExit.y = 0
-        
-            InitGrh MapData(X, y).Graphic(1), 1
-            
-            MapData(X, y).luz.Rango = 0
-            MapData(X, y).particle_Index = 0
-            MapData(X, y).particle_group = 0
-            
-            MapData(X, y).Trigger = 0
-
-        Next X
-    Next y
-
-    'Set changed flag
-    MapInfo.Changed = 1
-    
-    Exit Sub
-
 Borrar_Mapa_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Borrar_Mapa", Erl)
+160     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Borrar_Mapa", Erl)
 
-    Resume Next
+162     Resume Next
     
 End Sub
 
@@ -800,42 +800,42 @@ End Sub
 ' @param Hostiles Indica si elimita solo hostiles o solo npcs no hostiles
 
 Public Sub Quitar_NPCs(ByVal Hostiles As Boolean)
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Quitar_NPCs_Err
+        On Error GoTo Quitar_NPCs_Err
 
-    modEdicion.Deshacer_Add "Quitar todos los NPCs" & IIf(Hostiles = True, " Hostiles", "") ' Hago deshacer
+100     modEdicion.Deshacer_Add "Quitar todos los NPCs" & IIf(Hostiles = True, " Hostiles", "") ' Hago deshacer
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
+102     For y = YMinMapSize To YMaxMapSize
+104         For X = XMinMapSize To XMaxMapSize
 
-            If MapData(X, y).NPCIndex > 0 Then
-                Call EraseChar(MapData(X, y).CharIndex)
-                MapData(X, y).NPCIndex = 0
+106             If MapData(X, y).NPCIndex > 0 Then
+108                 Call EraseChar(MapData(X, y).CharIndex)
+110                 MapData(X, y).NPCIndex = 0
 
-            End If
+                End If
         
-        Next X
-    Next y
+112         Next X
+114     Next y
 
-    bRefreshRadar = True ' Radar
+116     bRefreshRadar = True ' Radar
 
-    'Set changed flag
-    MapInfo.Changed = 1
+        'Set changed flag
+118     MapInfo.Changed = 1
     
-    Exit Sub
+        Exit Sub
 
 Quitar_NPCs_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_NPCs", Erl)
+120     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_NPCs", Erl)
 
-    Resume Next
+122     Resume Next
     
 End Sub
 
@@ -844,43 +844,43 @@ End Sub
 '
 
 Public Sub Quitar_Objetos()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Quitar_Objetos_Err
+        On Error GoTo Quitar_Objetos_Err
 
-    If EditWarning Then Exit Sub
+100     If EditWarning Then Exit Sub
 
-    modEdicion.Deshacer_Add "Quitar todos los Objetos" ' Hago deshacer
+102     modEdicion.Deshacer_Add "Quitar todos los Objetos" ' Hago deshacer
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
+104     For y = YMinMapSize To YMaxMapSize
+106         For X = XMinMapSize To XMaxMapSize
 
-            If MapData(X, y).OBJInfo.objindex > 0 Then
-                If MapData(X, y).Graphic(3).grhindex = MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3).grhindex = 0
-                MapData(X, y).OBJInfo.objindex = 0
-                MapData(X, y).OBJInfo.Amount = 0
+108             If MapData(X, y).OBJInfo.objindex > 0 Then
+110                 If MapData(X, y).Graphic(3).grhindex = MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3).grhindex = 0
+112                 MapData(X, y).OBJInfo.objindex = 0
+114                 MapData(X, y).OBJInfo.Amount = 0
 
-            End If
+                End If
 
-        Next X
-    Next y
+116         Next X
+118     Next y
 
-    'Set changed flag
-    MapInfo.Changed = 1
+        'Set changed flag
+120     MapInfo.Changed = 1
     
-    Exit Sub
+        Exit Sub
 
 Quitar_Objetos_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Objetos", Erl)
+122     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Objetos", Erl)
 
-    Resume Next
+124     Resume Next
     
 End Sub
 
@@ -889,41 +889,41 @@ End Sub
 '
 
 Public Sub Quitar_Triggers()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Quitar_Triggers_Err
+        On Error GoTo Quitar_Triggers_Err
 
-    If EditWarning Then Exit Sub
+100     If EditWarning Then Exit Sub
 
-    modEdicion.Deshacer_Add "Quitar todos los Triggers" ' Hago deshacer
+102     modEdicion.Deshacer_Add "Quitar todos los Triggers" ' Hago deshacer
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
+104     For y = YMinMapSize To YMaxMapSize
+106         For X = XMinMapSize To XMaxMapSize
 
-            If MapData(X, y).Trigger > 0 Then
-                MapData(X, y).Trigger = 0
+108             If MapData(X, y).Trigger > 0 Then
+110                 MapData(X, y).Trigger = 0
 
-            End If
+                End If
 
-        Next X
-    Next y
+112         Next X
+114     Next y
 
-    'Set changed flag
-    MapInfo.Changed = 1
+        'Set changed flag
+116     MapInfo.Changed = 1
     
-    Exit Sub
+        Exit Sub
 
 Quitar_Triggers_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Triggers", Erl)
+118     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Triggers", Erl)
 
-    Resume Next
+120     Resume Next
     
 End Sub
 
@@ -932,43 +932,43 @@ End Sub
 '
 
 Public Sub Quitar_Translados()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 16/10/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 16/10/06
+        '*************************************************
     
-    On Error GoTo Quitar_Translados_Err
+        On Error GoTo Quitar_Translados_Err
 
-    If EditWarning Then Exit Sub
+100     If EditWarning Then Exit Sub
 
-    modEdicion.Deshacer_Add "Quitar todos los Translados" ' Hago deshacer
+102     modEdicion.Deshacer_Add "Quitar todos los Translados" ' Hago deshacer
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
+104     For y = YMinMapSize To YMaxMapSize
+106         For X = XMinMapSize To XMaxMapSize
 
-            If MapData(X, y).TileExit.Map <> 0 Then
-                MapData(X, y).TileExit.Map = 0
-                MapData(X, y).TileExit.X = 0
-                MapData(X, y).TileExit.y = 0
+108             If MapData(X, y).TileExit.Map <> 0 Then
+110                 MapData(X, y).TileExit.Map = 0
+112                 MapData(X, y).TileExit.X = 0
+114                 MapData(X, y).TileExit.y = 0
 
-            End If
+                End If
 
-        Next X
-    Next y
+116         Next X
+118     Next y
 
-    'Set changed flag
-    MapInfo.Changed = 1
+        'Set changed flag
+120     MapInfo.Changed = 1
     
-    Exit Sub
+        Exit Sub
 
 Quitar_Translados_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Translados", Erl)
+122     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Translados", Erl)
 
-    Resume Next
+124     Resume Next
     
 End Sub
 
@@ -977,73 +977,73 @@ End Sub
 '
 
 Public Sub Quitar_Bordes()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Quitar_Bordes_Err
+        On Error GoTo Quitar_Bordes_Err
 
-    If EditWarning Then Exit Sub
+100     If EditWarning Then Exit Sub
 
-    '*****************************************************************
-    'Clears a border in a room with current GRH
-    '*****************************************************************
+        '*****************************************************************
+        'Clears a border in a room with current GRH
+        '*****************************************************************
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
-        Exit Sub
+102     If Not MapaCargado Then
+            Exit Sub
 
-    End If
+        End If
 
-    modEdicion.Deshacer_Add "Quitar todos los Bordes" ' Hago deshacer
+104     modEdicion.Deshacer_Add "Quitar todos los Bordes" ' Hago deshacer
 
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
+106     For y = YMinMapSize To YMaxMapSize
+108         For X = XMinMapSize To XMaxMapSize
 
-            If X < MinXBorder Or X > MaxXBorder Or y < MinYBorder Or y > MaxYBorder Then
+110             If X < MinXBorder Or X > MaxXBorder Or y < MinYBorder Or y > MaxYBorder Then
         
-                MapData(X, y).Graphic(1).grhindex = 1
-                InitGrh MapData(X, y).Graphic(1), 1
-                MapData(X, y).Blocked = 0
+112                 MapData(X, y).Graphic(1).grhindex = 1
+114                 InitGrh MapData(X, y).Graphic(1), 1
+116                 MapData(X, y).Blocked = 0
             
-                'Erase NPCs
-                If MapData(X, y).NPCIndex > 0 Then
-                    EraseChar MapData(X, y).CharIndex
-                    MapData(X, y).NPCIndex = 0
+                    'Erase NPCs
+118                 If MapData(X, y).NPCIndex > 0 Then
+120                     EraseChar MapData(X, y).CharIndex
+122                     MapData(X, y).NPCIndex = 0
+
+                    End If
+
+                    'Erase Objs
+124                 MapData(X, y).OBJInfo.objindex = 0
+126                 MapData(X, y).OBJInfo.Amount = 0
+128                 MapData(X, y).ObjGrh.grhindex = 0
+
+                    'Clear exits
+130                 MapData(X, y).TileExit.Map = 0
+132                 MapData(X, y).TileExit.X = 0
+134                 MapData(X, y).TileExit.y = 0
+            
+                    ' Triggers
+136                 MapData(X, y).Trigger = 0
 
                 End If
 
-                'Erase Objs
-                MapData(X, y).OBJInfo.objindex = 0
-                MapData(X, y).OBJInfo.Amount = 0
-                MapData(X, y).ObjGrh.grhindex = 0
+138         Next X
+140     Next y
 
-                'Clear exits
-                MapData(X, y).TileExit.Map = 0
-                MapData(X, y).TileExit.X = 0
-                MapData(X, y).TileExit.y = 0
-            
-                ' Triggers
-                MapData(X, y).Trigger = 0
-
-            End If
-
-        Next X
-    Next y
-
-    'Set changed flag
-    MapInfo.Changed = 1
+        'Set changed flag
+142     MapInfo.Changed = 1
     
-    Exit Sub
+        Exit Sub
 
 Quitar_Bordes_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Bordes", Erl)
+144     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Bordes", Erl)
 
-    Resume Next
+146     Resume Next
     
 End Sub
 
@@ -1053,52 +1053,52 @@ End Sub
 ' @param Capa Especifica la capa
 
 Public Sub Quitar_Capa(ByVal Capa As Byte)
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Quitar_Capa_Err
+        On Error GoTo Quitar_Capa_Err
 
-    If EditWarning Then Exit Sub
+100     If EditWarning Then Exit Sub
 
-    '*****************************************************************
-    'Clears one layer
-    '*****************************************************************
+        '*****************************************************************
+        'Clears one layer
+        '*****************************************************************
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
+102     If Not MapaCargado Then
+            Exit Sub
+
+        End If
+
+104     modEdicion.Deshacer_Add "Quitar Capa " & Capa ' Hago deshacer
+
+106     For y = YMinMapSize To YMaxMapSize
+108         For X = XMinMapSize To XMaxMapSize
+
+110             If Capa = 1 Then
+112                 MapData(X, y).Graphic(Capa).grhindex = 1
+                Else
+114                 MapData(X, y).Graphic(Capa).grhindex = 0
+
+                End If
+
+116         Next X
+118     Next y
+
+        'Set changed flag
+120     MapInfo.Changed = 1
+    
         Exit Sub
 
-    End If
-
-    modEdicion.Deshacer_Add "Quitar Capa " & Capa ' Hago deshacer
-
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
-
-            If Capa = 1 Then
-                MapData(X, y).Graphic(Capa).grhindex = 1
-            Else
-                MapData(X, y).Graphic(Capa).grhindex = 0
-
-            End If
-
-        Next X
-    Next y
-
-    'Set changed flag
-    MapInfo.Changed = 1
-    
-    Exit Sub
-
 Quitar_Capa_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Capa", Erl)
+122     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Quitar_Capa", Erl)
 
-    Resume Next
+124     Resume Next
     
 End Sub
 
@@ -1109,95 +1109,95 @@ End Sub
 ' @param tY Espeficica la posicion Y en el mapa
 
 Sub DobleClick(tX As Integer, tY As Integer)
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 01/11/08
-    '*************************************************
-    ' Selecciones
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 01/11/08
+        '*************************************************
+        ' Selecciones
     
-    On Error GoTo DobleClick_Err
+        On Error GoTo DobleClick_Err
     
-    Seleccionando = False ' GS
-    SeleccionIX = 0
-    SeleccionIY = 0
-    SeleccionFX = 0
-    SeleccionFY = 0
+100     Seleccionando = False ' GS
+102     SeleccionIX = 0
+104     SeleccionIY = 0
+106     SeleccionFX = 0
+108     SeleccionFY = 0
 
-    ' Translados
-    Dim tTrans As WorldPos
+        ' Translados
+        Dim tTrans As WorldPos
 
-    tTrans = MapData(tX, tY).TileExit
+110     tTrans = MapData(tX, tY).TileExit
 
-    If tTrans.Map > 0 Then
+112     If tTrans.Map > 0 Then
 
-        If MapInfo.Changed = 1 Then
-            If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-                'modMapIO.GuardarMapa FrmMain.Dialog.FileName
-                Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-            End If
-
-        End If
-    
-        If LenB(FrmMain.Dialog.FileName) <> 0 Then
-            If FileExist(PATH_Save & NameMap_Save & tTrans.Map & ".csm", vbArchive) = True Then
-                Call modMapIO.NuevoMapa
-                FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & tTrans.Map & ".csm"
-                modMapIO.AbrirMapa FrmMain.Dialog.FileName
-                UserPos.X = tTrans.X
-                UserPos.y = tTrans.y
-
-                If WalkMode = True Then
-                    MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y - 7
-                    CharList(UserCharIndex).Heading = SOUTH
+114         If MapInfo.Changed = 1 Then
+116             If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
+                    'modMapIO.GuardarMapa FrmMain.Dialog.FileName
+118                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
                 End If
 
-                FrmMain.mnuReAbrirMapa.Enabled = True
+            End If
+    
+120         If LenB(FrmMain.Dialog.FileName) <> 0 Then
+122             If FileExist(PATH_Save & NameMap_Save & tTrans.Map & ".csm", vbArchive) = True Then
+124                 Call modMapIO.NuevoMapa
+126                 FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & tTrans.Map & ".csm"
+128                 modMapIO.AbrirMapa FrmMain.Dialog.FileName
+130                 UserPos.X = tTrans.X
+132                 UserPos.y = tTrans.y
+
+134                 If WalkMode = True Then
+136                     MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y - 7
+138                     CharList(UserCharIndex).Heading = SOUTH
+
+                    End If
+
+140                 FrmMain.mnuReAbrirMapa.Enabled = True
+
+                End If
 
             End If
 
-        End If
+        Else
 
-    Else
-
-        'Para Harthaos
-        Dim i As Integer
+            'Para Harthaos
+            Dim i As Integer
     
-        For i = 1 To NumZonas
+142         For i = 1 To NumZonas
 
-            If Zonas(i).Mapa = MapaActual Then
-                If (Zonas(i).X1 <= tX And Zonas(i).X2 >= tX) And (Zonas(i).Y1 <= tY And Zonas(i).Y2 >= tY) Then
-                    frmMapInfo.Show
-                    frmMapInfo.txtIrZona = i
+144             If Zonas(i).Mapa = MapaActual Then
+146                 If (Zonas(i).X1 <= tX And Zonas(i).X2 >= tX) And (Zonas(i).Y1 <= tY And Zonas(i).Y2 >= tY) Then
+148                     frmMapInfo.Show
+150                     frmMapInfo.txtIrZona = i
                     
-                    frmMapInfo.tZX1.Text = Zonas(i).X1
-                    frmMapInfo.tZY1.Text = Zonas(i).Y1
-                    frmMapInfo.tZX2.Text = Zonas(i).X2
-                    frmMapInfo.tZY2.Text = Zonas(i).Y2
+152                     frmMapInfo.tZX1.Text = Zonas(i).X1
+154                     frmMapInfo.tZY1.Text = Zonas(i).Y1
+156                     frmMapInfo.tZX2.Text = Zonas(i).X2
+158                     frmMapInfo.tZY2.Text = Zonas(i).Y2
 
-                    frmMapInfo.txtMapNombre.Text = Zonas(i).Nombre
-                    frmMapInfo.txtMapMusica.Text = Zonas(i).Musica
-                    frmMapInfo.txtMapTerreno.Text = Zonas(i).Terreno
+160                     frmMapInfo.txtMapNombre.Text = Zonas(i).Nombre
+162                     frmMapInfo.txtMapMusica.Text = Zonas(i).Musica
+164                     frmMapInfo.txtMapTerreno.Text = Zonas(i).Terreno
 
-                    frmMapInfo.chkMapMagiaSinEfecto.Value = Zonas(i).MagiaSinEfecto
-                    frmMapInfo.chkMapInviSinEfecto.Value = Zonas(i).InviSinEfecto
-                    frmMapInfo.chkMapResuSinEfecto.Value = Zonas(i).ResuSinEfecto
+166                     frmMapInfo.chkMapMagiaSinEfecto.Value = Zonas(i).MagiaSinEfecto
+168                     frmMapInfo.chkMapInviSinEfecto.Value = Zonas(i).InviSinEfecto
+170                     frmMapInfo.chkMapResuSinEfecto.Value = Zonas(i).ResuSinEfecto
+
+                    End If
 
                 End If
 
-            End If
-
-        Next i
+172         Next i
     
-    End If
+        End If
     
-    Exit Sub
+        Exit Sub
 
 DobleClick_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.DobleClick", Erl)
+174     Call RegistrarError(Err.Number, Err.Description, "modEdicion.DobleClick", Erl)
 
-    Resume Next
+176     Resume Next
     
 End Sub
 
@@ -1212,578 +1212,578 @@ Sub ClickEdit(Button As Integer, _
               tX As Byte, _
               tY As Byte, _
               Optional ByVal Deshacer As Boolean = True)
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo ClickEdit_Err
+        On Error GoTo ClickEdit_Err
 
-    Dim loopc    As Integer
+        Dim loopc    As Integer
 
-    Dim NPCIndex As Integer
+        Dim NPCIndex As Integer
 
-    Dim objindex As Integer
+        Dim objindex As Integer
 
-    Dim Head     As Integer
+        Dim Head     As Integer
 
-    Dim Body     As Integer
+        Dim Body     As Integer
 
-    Dim Heading  As Byte
+        Dim Heading  As Byte
 
-    Dim GHRVisor As Long
+        Dim GHRVisor As Long
     
-    If tY < 1 Or tY > 100 Then Exit Sub
-    If tX < 1 Or tX > 100 Then Exit Sub
+100     If tY < 1 Or tY > 100 Then Exit Sub
+102     If tX < 1 Or tX > 100 Then Exit Sub
     
-    If Button = 0 Then
-        ' Pasando sobre :P
-        SobreY = tY
-        SobreX = tX
+104     If Button = 0 Then
+            ' Pasando sobre :P
+106         SobreY = tY
+108         SobreX = tX
         
-        Exit Sub
-
-    End If
-    
-    'Right
-    
-    If Button = vbRightButton Then
-        ' Posicion
-        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & ENDL & "Posición " & tX & "," & tY
-        
-        ' Bloqueos
-        If MapData(tX, tY).Blocked > 0 Then FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (BLOQ)"
-        
-        ' Translados
-        If MapData(tX, tY).TileExit.Map <> 0 Then
-            If FrmMain.mnuAutoCapturarTranslados.Checked = True Then
-                FrmMain.tTMapa.Text = MapData(tX, tY).TileExit.Map
-                FrmMain.tTX.Text = MapData(tX, tY).TileExit.X
-                FrmMain.tTY = MapData(tX, tY).TileExit.y
-
-            End If
-
-            FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (Trans.: " & MapData(tX, tY).TileExit.Map & "," & MapData(tX, tY).TileExit.X & "," & MapData(tX, tY).TileExit.y & ")"
-
-        End If
-        
-        ' NPCs
-        If MapData(tX, tY).NPCIndex > 0 Then
-            If MapData(tX, tY).NPCIndex > 499 Then
-                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (NPC-Hostil: " & MapData(tX, tY).NPCIndex & " - " & NpcData(MapData(tX, tY).NPCIndex).Name & ")"
-            Else
-                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (NPC: " & MapData(tX, tY).NPCIndex & " - " & NpcData(MapData(tX, tY).NPCIndex).Name & ")"
-
-            End If
-
-        End If
-        
-        ' OBJs
-        If MapData(tX, tY).OBJInfo.objindex > 0 Then
-            FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (Obj: " & MapData(tX, tY).OBJInfo.objindex & " - " & ObjData(MapData(tX, tY).OBJInfo.objindex).Name & " - Cant.:" & MapData(tX, tY).OBJInfo.Amount & ")"
-
-        End If
-        
-        ' Capas
-        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Capa1: " & MapData(tX, tY).Graphic(1).grhindex & " - Capa2: " & MapData(tX, tY).Graphic(2).grhindex & " - Capa3: " & MapData(tX, tY).Graphic(3).grhindex & " - Capa4: " & MapData(tX, tY).Graphic(4).grhindex
-
-        If FrmMain.mnuAutoCapturarSuperficie.Checked = True And FrmMain.cSeleccionarSuperficie.Value = False Then
-            If MapData(tX, tY).Graphic(4).grhindex <> 0 Then
-                FrmMain.cCapas.Text = 4
-                FrmMain.cGrh.Text = MapData(tX, tY).Graphic(4).grhindex
-            ElseIf MapData(tX, tY).Graphic(3).grhindex <> 0 Then
-                FrmMain.cCapas.Text = 3
-                FrmMain.cGrh.Text = MapData(tX, tY).Graphic(3).grhindex
-            ElseIf MapData(tX, tY).Graphic(2).grhindex <> 0 Then
-                FrmMain.cCapas.Text = 2
-                FrmMain.cGrh.Text = MapData(tX, tY).Graphic(2).grhindex
-            ElseIf MapData(tX, tY).Graphic(1).grhindex <> 0 Then
-                FrmMain.cCapas.Text = 1
-                FrmMain.cGrh.Text = MapData(tX, tY).Graphic(1).grhindex
-
-            End If
-
-            frmRemplazo.GrhReplaceFrom.Text = FrmMain.cGrh.Text
-            frmRemplazo.txtGrh.Text = FrmMain.cGrh.Text
-
-        End If
-        
-        ' Limpieza
-        If Len(FrmMain.StatTxt.Text) > 4000 Then
-            FrmMain.StatTxt.Text = Right(FrmMain.StatTxt.Text, 3000)
-
-        End If
-
-        FrmMain.StatTxt.SelStart = Len(FrmMain.StatTxt.Text)
-        
-        Exit Sub
-
-    End If
-    
-    If Button = 4 Then ' ReyarB copy paste
-        Debug.Print "click en la ruedita"
-
-        FrmMain.cCapas.Text = "2"
-        frmConfigSup.MOSAICO.Value = vbUnchecked
-        frmConfigSup.mAncho.Text = "0"
-        frmConfigSup.mLargo.Text = "0"
-        FrmMain.cGrh.Text = Clipboard.GetText()
-        Call fPreviewGrh(FrmMain.cGrh.Text)
-        Call VistaPreviaDeSup
-
-    End If
-
-    'Left click
-    If Button = vbLeftButton Then
-            
-        'Erase 2-3
-        If FrmMain.cQuitarEnTodasLasCapas.Value = True Then
-            If Deshacer Then modEdicion.Deshacer_Add "Quitar Todas las Capas (2/3)" ' Hago deshacer
-            MapInfo.Changed = 1 'Set changed flag
-
-            For loopc = 2 To 3
-                MapData(tX, tY).Graphic(loopc).grhindex = 0
-            Next loopc
-
-            Call DibujarMiniMapa
             Exit Sub
 
         End If
     
-        'Borrar "esta" Capa
-        If FrmMain.cQuitarEnEstaCapa.Value = True Then
-            If Val(FrmMain.cCapas.Text) = 1 Then
-                If MapData(tX, tY).Graphic(1).grhindex <> 1 Then
-                    If Deshacer Then modEdicion.Deshacer_Add "Quitar Capa 1" ' Hago deshacer
-                    MapInfo.Changed = 1 'Set changed flag
-                    MapData(tX, tY).Graphic(1).grhindex = 1
+        'Right
+    
+110     If Button = vbRightButton Then
+            ' Posicion
+112         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & ENDL & "Posición " & tX & "," & tY
+        
+            ' Bloqueos
+114         If MapData(tX, tY).Blocked > 0 Then FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (BLOQ)"
+        
+            ' Translados
+116         If MapData(tX, tY).TileExit.Map <> 0 Then
+118             If FrmMain.mnuAutoCapturarTranslados.Checked = True Then
+120                 FrmMain.tTMapa.Text = MapData(tX, tY).TileExit.Map
+122                 FrmMain.tTX.Text = MapData(tX, tY).TileExit.X
+124                 FrmMain.tTY = MapData(tX, tY).TileExit.y
+
+                End If
+
+126             FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (Trans.: " & MapData(tX, tY).TileExit.Map & "," & MapData(tX, tY).TileExit.X & "," & MapData(tX, tY).TileExit.y & ")"
+
+            End If
+        
+            ' NPCs
+128         If MapData(tX, tY).NPCIndex > 0 Then
+130             If MapData(tX, tY).NPCIndex > 499 Then
+132                 FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (NPC-Hostil: " & MapData(tX, tY).NPCIndex & " - " & NpcData(MapData(tX, tY).NPCIndex).Name & ")"
+                Else
+134                 FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (NPC: " & MapData(tX, tY).NPCIndex & " - " & NpcData(MapData(tX, tY).NPCIndex).Name & ")"
+
+                End If
+
+            End If
+        
+            ' OBJs
+136         If MapData(tX, tY).OBJInfo.objindex > 0 Then
+138             FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (Obj: " & MapData(tX, tY).OBJInfo.objindex & " - " & ObjData(MapData(tX, tY).OBJInfo.objindex).Name & " - Cant.:" & MapData(tX, tY).OBJInfo.Amount & ")"
+
+            End If
+        
+            ' Capas
+140         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Capa1: " & MapData(tX, tY).Graphic(1).grhindex & " - Capa2: " & MapData(tX, tY).Graphic(2).grhindex & " - Capa3: " & MapData(tX, tY).Graphic(3).grhindex & " - Capa4: " & MapData(tX, tY).Graphic(4).grhindex
+
+142         If FrmMain.mnuAutoCapturarSuperficie.Checked = True And FrmMain.cSeleccionarSuperficie.Value = False Then
+144             If MapData(tX, tY).Graphic(4).grhindex <> 0 Then
+146                 FrmMain.cCapas.Text = 4
+148                 FrmMain.cGrh.Text = MapData(tX, tY).Graphic(4).grhindex
+150             ElseIf MapData(tX, tY).Graphic(3).grhindex <> 0 Then
+152                 FrmMain.cCapas.Text = 3
+154                 FrmMain.cGrh.Text = MapData(tX, tY).Graphic(3).grhindex
+156             ElseIf MapData(tX, tY).Graphic(2).grhindex <> 0 Then
+158                 FrmMain.cCapas.Text = 2
+160                 FrmMain.cGrh.Text = MapData(tX, tY).Graphic(2).grhindex
+162             ElseIf MapData(tX, tY).Graphic(1).grhindex <> 0 Then
+164                 FrmMain.cCapas.Text = 1
+166                 FrmMain.cGrh.Text = MapData(tX, tY).Graphic(1).grhindex
+
+                End If
+
+168             frmRemplazo.GrhReplaceFrom.Text = FrmMain.cGrh.Text
+170             frmRemplazo.txtGrh.Text = FrmMain.cGrh.Text
+
+            End If
+        
+            ' Limpieza
+172         If Len(FrmMain.StatTxt.Text) > 4000 Then
+174             FrmMain.StatTxt.Text = Right(FrmMain.StatTxt.Text, 3000)
+
+            End If
+
+176         FrmMain.StatTxt.SelStart = Len(FrmMain.StatTxt.Text)
+        
+            Exit Sub
+
+        End If
+    
+178     If Button = 4 Then ' ReyarB copy paste
+180         Debug.Print "click en la ruedita"
+
+182         FrmMain.cCapas.Text = "2"
+184         frmConfigSup.MOSAICO.Value = vbUnchecked
+186         frmConfigSup.mAncho.Text = "0"
+188         frmConfigSup.mLargo.Text = "0"
+190         FrmMain.cGrh.Text = Clipboard.GetText()
+192         Call fPreviewGrh(FrmMain.cGrh.Text)
+194         Call VistaPreviaDeSup
+
+        End If
+
+        'Left click
+196     If Button = vbLeftButton Then
+            
+            'Erase 2-3
+198         If FrmMain.cQuitarEnTodasLasCapas.Value = True Then
+200             If Deshacer Then modEdicion.Deshacer_Add "Quitar Todas las Capas (2/3)" ' Hago deshacer
+202             MapInfo.Changed = 1 'Set changed flag
+
+204             For loopc = 2 To 3
+206                 MapData(tX, tY).Graphic(loopc).grhindex = 0
+208             Next loopc
+
+210             Call DibujarMiniMapa
+                Exit Sub
+
+            End If
+    
+            'Borrar "esta" Capa
+212         If FrmMain.cQuitarEnEstaCapa.Value = True Then
+214             If Val(FrmMain.cCapas.Text) = 1 Then
+216                 If MapData(tX, tY).Graphic(1).grhindex <> 1 Then
+218                     If Deshacer Then modEdicion.Deshacer_Add "Quitar Capa 1" ' Hago deshacer
+220                     MapInfo.Changed = 1 'Set changed flag
+222                     MapData(tX, tY).Graphic(1).grhindex = 1
+                        Exit Sub
+
+                    End If
+
+224             ElseIf MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex <> 0 Then
+
+226                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Capa " & FrmMain.cCapas.Text  ' Hago deshacer
+228                 MapInfo.Changed = 1 'Set changed flag
+230                 MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = 0
+232                 Call DibujarMiniMapa
                     Exit Sub
 
                 End If
 
-            ElseIf MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex <> 0 Then
-
-                If Deshacer Then modEdicion.Deshacer_Add "Quitar Capa " & FrmMain.cCapas.Text  ' Hago deshacer
-                MapInfo.Changed = 1 'Set changed flag
-                MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = 0
-                Call DibujarMiniMapa
-                Exit Sub
-
             End If
-
-        End If
     
-        '************** Place grh
-        If FrmMain.cSeleccionarSuperficie.Value = True Then
+            '************** Place grh
+234         If FrmMain.cSeleccionarSuperficie.Value = True Then
             
-            If frmConfigSup.MOSAICO.Value = vbChecked Then
+236             If frmConfigSup.MOSAICO.Value = vbChecked Then
 
-                Dim aux As Long
+                    Dim aux As Long
 
-                Dim dy  As Integer
+                    Dim dy  As Integer
 
-                Dim dX  As Integer
+                    Dim dX  As Integer
 
-                If frmConfigSup.DespMosaic.Value = vbChecked Then
-                    dy = Val(frmConfigSup.DMLargo)
-                    dX = Val(frmConfigSup.DMAncho.Text)
+238                 If frmConfigSup.DespMosaic.Value = vbChecked Then
+240                     dy = Val(frmConfigSup.DMLargo)
+242                     dX = Val(frmConfigSup.DMAncho.Text)
+                    Else
+244                     dy = 0
+246                     dX = 0
+
+                    End If
+                    
+248                 If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
+250                     If Deshacer Then modEdicion.Deshacer_Add "Insertar Superficie' Hago deshacer"
+252                     MapInfo.Changed = 1 'Set changed flag
+254                     aux = Val(FrmMain.cGrh.Text) + (((tY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((tX + dX) Mod frmConfigSup.mAncho.Text)
+
+256                     If MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex <> aux Or MapData(tX, tY).Blocked <> FrmMain.SelectPanel(2).Value Then
+258                         MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
+260                         InitGrh MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)), aux
+
+                        End If
+
+                    Else
+
+262                     If Deshacer Then modEdicion.Deshacer_Add "Insertar Auto-Completar Superficie' Hago deshacer"
+264                     MapInfo.Changed = 1 'Set changed flag
+
+                        Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
+
+266                     tXX = tX
+268                     tYY = tY
+270                     desptile = 0
+
+272                     For i = 1 To frmConfigSup.mLargo.Text
+274                         For j = 1 To frmConfigSup.mAncho.Text
+276                             aux = Val(FrmMain.cGrh.Text) + desptile
+
+278                             If tYY > 100 Then Exit Sub
+280                             If tXX > 100 Then Exit Sub
+282                             MapData(tXX, tYY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
+284                             InitGrh MapData(tXX, tYY).Graphic(Val(FrmMain.cCapas.Text)), aux
+286                             tXX = tXX + 1
+288                             desptile = desptile + 1
+                            Next
+290                         tXX = tX
+292                         tYY = tYY + 1
+                        Next
+294                     tYY = tY
+                    
+                    End If
+              
                 Else
-                    dy = 0
-                    dX = 0
+
+                    'Else Place graphic
+296                 If MapData(tX, tY).Blocked <> FrmMain.SelectPanel(2).Value Or MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex <> Val(FrmMain.cGrh.Text) Then
+298                     If Deshacer Then modEdicion.Deshacer_Add "Quitar Superficie en Capa " & FrmMain.cCapas.Text ' Hago deshacer
+300                     MapInfo.Changed = 1 'Set changed flag
+302                     MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = Val(FrmMain.cGrh.Text)
+                        'Setup GRH
+304                     InitGrh MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)), Val(FrmMain.cGrh.Text)
+                    
+                    End If
 
                 End If
-                    
-                If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
-                    If Deshacer Then modEdicion.Deshacer_Add "Insertar Superficie' Hago deshacer"
-                    MapInfo.Changed = 1 'Set changed flag
-                    aux = Val(FrmMain.cGrh.Text) + (((tY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((tX + dX) Mod frmConfigSup.mAncho.Text)
 
-                    If MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex <> aux Or MapData(tX, tY).Blocked <> FrmMain.SelectPanel(2).Value Then
-                        MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
-                        InitGrh MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)), aux
+306             Call DibujarMiniMapa
+            
+            End If
+
+            '************** Place blocked tile
+308         If FrmMain.cInsertarBloqueo.Value = True Then
+310             If MapData(tX, tY).Blocked <> maskBloqueo Then
+312                 If Deshacer Then modEdicion.Deshacer_Add "Insertar Bloqueo" ' Hago deshacer
+314                 MapInfo.Changed = 1 'Set changed flag
+316                 MapData(tX, tY).Blocked = maskBloqueo
+                
+                End If
+
+318         ElseIf FrmMain.cQuitarBloqueo.Value = True Then
+
+320             If MapData(tX, tY).Blocked <> 0 Then
+322                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Bloqueo" ' Hago deshacer
+324                 MapInfo.Changed = 1 'Set changed flag
+326                 MapData(tX, tY).Blocked = 0
+
+                End If
+
+            End If
+    
+            '************** Place exit
+328         If FrmMain.cInsertarTrans.Value = True Then
+330             If Cfg_TrOBJ > 0 And Cfg_TrOBJ <= NumOBJs And FrmMain.cInsertarTransOBJ.Value = True Then
+332                 If ObjData(Cfg_TrOBJ).ObjType = 19 Then
+334                     If Deshacer Then modEdicion.Deshacer_Add "Insertar Objeto de Translado" ' Hago deshacer
+336                     MapInfo.Changed = 1 'Set changed flag
+338                     InitGrh MapData(tX, tY).ObjGrh, ObjData(Cfg_TrOBJ).grhindex
+340                     MapData(tX, tY).OBJInfo.objindex = Cfg_TrOBJ
+342                     MapData(tX, tY).OBJInfo.Amount = 1
+
+                    End If
+
+                End If
+
+344             If Val(FrmMain.tTMapa.Text) < -1 Or Val(FrmMain.tTMapa.Text) > 9000 Then
+346                 MsgBox "Valor de Mapa invalido", vbCritical + vbOKOnly
+                    Exit Sub
+348             ElseIf Val(FrmMain.tTX.Text) < 0 Or Val(FrmMain.tTX.Text) > 100 Then
+350                 MsgBox "Valor de X invalido", vbCritical + vbOKOnly
+                    Exit Sub
+352             ElseIf Val(FrmMain.tTY.Text) < 0 Or Val(FrmMain.tTY.Text) > 100 Then
+354                 MsgBox "Valor de Y invalido", vbCritical + vbOKOnly
+                    Exit Sub
+
+                End If
+
+356             If FrmMain.cUnionManual.Value = True Then
+358                 If Deshacer Then modEdicion.Deshacer_Add "Insertar Translado de Union Manual' Hago deshacer"
+360                 MapInfo.Changed = 1 'Set changed flag
+362                 MapData(tX, tY).TileExit.Map = Val(FrmMain.tTMapa.Text)
+
+364                 If tX >= 90 Then ' 21 ' derecha
+366                     MapData(tX, tY).TileExit.X = 12
+368                     MapData(tX, tY).TileExit.y = tY
+370                 ElseIf tX <= 11 Then ' 9 ' izquierda
+372                     MapData(tX, tY).TileExit.X = 91
+374                     MapData(tX, tY).TileExit.y = tY
+
+                    End If
+
+376                 If tY >= 91 Then ' 94 '''' hacia abajo
+378                     MapData(tX, tY).TileExit.y = 11
+380                     MapData(tX, tY).TileExit.X = tX
+382                 ElseIf tY <= 10 Then ''' hacia arriba
+384                     MapData(tX, tY).TileExit.y = 90
+386                     MapData(tX, tY).TileExit.X = tX
 
                     End If
 
                 Else
 
-                    If Deshacer Then modEdicion.Deshacer_Add "Insertar Auto-Completar Superficie' Hago deshacer"
-                    MapInfo.Changed = 1 'Set changed flag
+388                 If Deshacer Then modEdicion.Deshacer_Add "Insertar Translado" ' Hago deshacer
+390                 MapInfo.Changed = 1 'Set changed flag
+392                 MapData(tX, tY).TileExit.Map = Val(FrmMain.tTMapa.Text)
+394                 MapData(tX, tY).TileExit.X = Val(FrmMain.tTX.Text)
+396                 MapData(tX, tY).TileExit.y = Val(FrmMain.tTY.Text)
 
-                    Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
-
-                    tXX = tX
-                    tYY = tY
-                    desptile = 0
-
-                    For i = 1 To frmConfigSup.mLargo.Text
-                        For j = 1 To frmConfigSup.mAncho.Text
-                            aux = Val(FrmMain.cGrh.Text) + desptile
-
-                            If tYY > 100 Then Exit Sub
-                            If tXX > 100 Then Exit Sub
-                            MapData(tXX, tYY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
-                            InitGrh MapData(tXX, tYY).Graphic(Val(FrmMain.cCapas.Text)), aux
-                            tXX = tXX + 1
-                            desptile = desptile + 1
-                        Next
-                        tXX = tX
-                        tYY = tYY + 1
-                    Next
-                    tYY = tY
-                    
                 End If
-              
-            Else
 
-                'Else Place graphic
-                If MapData(tX, tY).Blocked <> FrmMain.SelectPanel(2).Value Or MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex <> Val(FrmMain.cGrh.Text) Then
-                    If Deshacer Then modEdicion.Deshacer_Add "Quitar Superficie en Capa " & FrmMain.cCapas.Text ' Hago deshacer
-                    MapInfo.Changed = 1 'Set changed flag
-                    MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)).grhindex = Val(FrmMain.cGrh.Text)
-                    'Setup GRH
-                    InitGrh MapData(tX, tY).Graphic(Val(FrmMain.cCapas.Text)), Val(FrmMain.cGrh.Text)
-                    
-                End If
+398         ElseIf FrmMain.cQuitarTrans.Value = True Then
+
+400             If Deshacer Then modEdicion.Deshacer_Add "Quitar Translado" ' Hago deshacer
+402             MapInfo.Changed = 1 'Set changed flag
+404             MapData(tX, tY).TileExit.Map = 0
+406             MapData(tX, tY).TileExit.X = 0
+408             MapData(tX, tY).TileExit.y = 0
 
             End If
+    
+            '************** Place NPC
+410         If FrmMain.cInsertarFunc(0).Value = True Then
+412             If FrmMain.cNumFunc(0).Text > 0 Then
+414                 NPCIndex = FrmMain.cNumFunc(0).Text
 
-            Call DibujarMiniMapa
-            
-        End If
+416                 If NPCIndex <> MapData(tX, tY).NPCIndex Then
+418                     If Deshacer Then modEdicion.Deshacer_Add "Insertar NPC" ' Hago deshacer
+420                     MapInfo.Changed = 1 'Set changed flag
+422                     Body = NpcData(NPCIndex).Body
+424                     Head = NpcData(NPCIndex).Head
+426                     Heading = NpcData(NPCIndex).Heading
+428                     Call MakeChar(NextOpenChar(), Body, Head, Heading, tX, tY)
+430                     MapData(tX, tY).NPCIndex = NPCIndex
 
-        '************** Place blocked tile
-        If FrmMain.cInsertarBloqueo.Value = True Then
-            If MapData(tX, tY).Blocked <> maskBloqueo Then
-                If Deshacer Then modEdicion.Deshacer_Add "Insertar Bloqueo" ' Hago deshacer
-                MapInfo.Changed = 1 'Set changed flag
-                MapData(tX, tY).Blocked = maskBloqueo
+                    End If
+
+                End If
+
+432         ElseIf FrmMain.cInsertarFunc(1).Value = True Then
+
+434             If FrmMain.cNumFunc(1).Text > 0 Then
+436                 NPCIndex = FrmMain.cNumFunc(1).Text
+
+438                 If NPCIndex <> (MapData(tX, tY).NPCIndex) Then
+440                     If Deshacer Then modEdicion.Deshacer_Add "Insertar NPC Hostil' Hago deshacer"
+442                     MapInfo.Changed = 1 'Set changed flag
+444                     Body = NpcData(NPCIndex).Body
+446                     Head = NpcData(NPCIndex).Head
+448                     Heading = NpcData(NPCIndex).Heading
+450                     Call MakeChar(NextOpenChar(), Body, Head, Heading, tX, tY)
+452                     MapData(tX, tY).NPCIndex = NPCIndex
+
+                    End If
+
+                End If
+
+454         ElseIf FrmMain.cQuitarFunc(0).Value = True Or FrmMain.cQuitarFunc(1).Value = True Then
+
+456             If MapData(tX, tY).NPCIndex > 0 Then
+458                 If Deshacer Then modEdicion.Deshacer_Add "Quitar NPC" ' Hago deshacer
+460                 MapInfo.Changed = 1 'Set changed flag
+462                 MapData(tX, tY).NPCIndex = 0
+464                 Call EraseChar(MapData(tX, tY).CharIndex)
                 
-            End If
-
-        ElseIf FrmMain.cQuitarBloqueo.Value = True Then
-
-            If MapData(tX, tY).Blocked <> 0 Then
-                If Deshacer Then modEdicion.Deshacer_Add "Quitar Bloqueo" ' Hago deshacer
-                MapInfo.Changed = 1 'Set changed flag
-                MapData(tX, tY).Blocked = 0
-
-            End If
-
-        End If
-    
-        '************** Place exit
-        If FrmMain.cInsertarTrans.Value = True Then
-            If Cfg_TrOBJ > 0 And Cfg_TrOBJ <= NumOBJs And FrmMain.cInsertarTransOBJ.Value = True Then
-                If ObjData(Cfg_TrOBJ).ObjType = 19 Then
-                    If Deshacer Then modEdicion.Deshacer_Add "Insertar Objeto de Translado" ' Hago deshacer
-                    MapInfo.Changed = 1 'Set changed flag
-                    InitGrh MapData(tX, tY).ObjGrh, ObjData(Cfg_TrOBJ).grhindex
-                    MapData(tX, tY).OBJInfo.objindex = Cfg_TrOBJ
-                    MapData(tX, tY).OBJInfo.Amount = 1
-
-                End If
-
-            End If
-
-            If Val(FrmMain.tTMapa.Text) < -1 Or Val(FrmMain.tTMapa.Text) > 9000 Then
-                MsgBox "Valor de Mapa invalido", vbCritical + vbOKOnly
-                Exit Sub
-            ElseIf Val(FrmMain.tTX.Text) < 0 Or Val(FrmMain.tTX.Text) > 100 Then
-                MsgBox "Valor de X invalido", vbCritical + vbOKOnly
-                Exit Sub
-            ElseIf Val(FrmMain.tTY.Text) < 0 Or Val(FrmMain.tTY.Text) > 100 Then
-                MsgBox "Valor de Y invalido", vbCritical + vbOKOnly
-                Exit Sub
-
-            End If
-
-            If FrmMain.cUnionManual.Value = True Then
-                If Deshacer Then modEdicion.Deshacer_Add "Insertar Translado de Union Manual' Hago deshacer"
-                MapInfo.Changed = 1 'Set changed flag
-                MapData(tX, tY).TileExit.Map = Val(FrmMain.tTMapa.Text)
-
-                If tX >= 90 Then ' 21 ' derecha
-                    MapData(tX, tY).TileExit.X = 12
-                    MapData(tX, tY).TileExit.y = tY
-                ElseIf tX <= 11 Then ' 9 ' izquierda
-                    MapData(tX, tY).TileExit.X = 91
-                    MapData(tX, tY).TileExit.y = tY
-
-                End If
-
-                If tY >= 91 Then ' 94 '''' hacia abajo
-                    MapData(tX, tY).TileExit.y = 11
-                    MapData(tX, tY).TileExit.X = tX
-                ElseIf tY <= 10 Then ''' hacia arriba
-                    MapData(tX, tY).TileExit.y = 90
-                    MapData(tX, tY).TileExit.X = tX
-
-                End If
-
-            Else
-
-                If Deshacer Then modEdicion.Deshacer_Add "Insertar Translado" ' Hago deshacer
-                MapInfo.Changed = 1 'Set changed flag
-                MapData(tX, tY).TileExit.Map = Val(FrmMain.tTMapa.Text)
-                MapData(tX, tY).TileExit.X = Val(FrmMain.tTX.Text)
-                MapData(tX, tY).TileExit.y = Val(FrmMain.tTY.Text)
-
-            End If
-
-        ElseIf FrmMain.cQuitarTrans.Value = True Then
-
-            If Deshacer Then modEdicion.Deshacer_Add "Quitar Translado" ' Hago deshacer
-            MapInfo.Changed = 1 'Set changed flag
-            MapData(tX, tY).TileExit.Map = 0
-            MapData(tX, tY).TileExit.X = 0
-            MapData(tX, tY).TileExit.y = 0
-
-        End If
-    
-        '************** Place NPC
-        If FrmMain.cInsertarFunc(0).Value = True Then
-            If FrmMain.cNumFunc(0).Text > 0 Then
-                NPCIndex = FrmMain.cNumFunc(0).Text
-
-                If NPCIndex <> MapData(tX, tY).NPCIndex Then
-                    If Deshacer Then modEdicion.Deshacer_Add "Insertar NPC" ' Hago deshacer
-                    MapInfo.Changed = 1 'Set changed flag
-                    Body = NpcData(NPCIndex).Body
-                    Head = NpcData(NPCIndex).Head
-                    Heading = NpcData(NPCIndex).Heading
-                    Call MakeChar(NextOpenChar(), Body, Head, Heading, tX, tY)
-                    MapData(tX, tY).NPCIndex = NPCIndex
-
-                End If
-
-            End If
-
-        ElseIf FrmMain.cInsertarFunc(1).Value = True Then
-
-            If FrmMain.cNumFunc(1).Text > 0 Then
-                NPCIndex = FrmMain.cNumFunc(1).Text
-
-                If NPCIndex <> (MapData(tX, tY).NPCIndex) Then
-                    If Deshacer Then modEdicion.Deshacer_Add "Insertar NPC Hostil' Hago deshacer"
-                    MapInfo.Changed = 1 'Set changed flag
-                    Body = NpcData(NPCIndex).Body
-                    Head = NpcData(NPCIndex).Head
-                    Heading = NpcData(NPCIndex).Heading
-                    Call MakeChar(NextOpenChar(), Body, Head, Heading, tX, tY)
-                    MapData(tX, tY).NPCIndex = NPCIndex
-
-                End If
-
-            End If
-
-        ElseIf FrmMain.cQuitarFunc(0).Value = True Or FrmMain.cQuitarFunc(1).Value = True Then
-
-            If MapData(tX, tY).NPCIndex > 0 Then
-                If Deshacer Then modEdicion.Deshacer_Add "Quitar NPC" ' Hago deshacer
-                MapInfo.Changed = 1 'Set changed flag
-                MapData(tX, tY).NPCIndex = 0
-                Call EraseChar(MapData(tX, tY).CharIndex)
+466                 Debug.Print "QUITAR NPC"
+                    ' Call EraseChar(MapData(X, Y).CharIndex)
+                    '  MapData(X, Y).NPCIndex = 0
                 
-                Debug.Print "QUITAR NPC"
-                ' Call EraseChar(MapData(X, Y).CharIndex)
-                '  MapData(X, Y).NPCIndex = 0
-                
+                End If
+
             End If
-
-        End If
     
-        ' ***************** Control de Funcion de Objetos *****************
-        If FrmMain.cInsertarFunc(2).Value = True Then ' Insertar Objeto
-            If FrmMain.cNumFunc(2).Text > 0 Then
-                objindex = FrmMain.cNumFunc(2).Text
+            ' ***************** Control de Funcion de Objetos *****************
+468         If FrmMain.cInsertarFunc(2).Value = True Then ' Insertar Objeto
+470             If FrmMain.cNumFunc(2).Text > 0 Then
+472                 objindex = FrmMain.cNumFunc(2).Text
 
-                If MapData(tX, tY).OBJInfo.objindex <> objindex Or MapData(tX, tY).OBJInfo.Amount <> Val(FrmMain.cCantFunc(2).Text) Then
-                    If Deshacer Then modEdicion.Deshacer_Add "Insertar Objeto" ' Hago deshacer
-                    MapInfo.Changed = 1 'Set changed flag
-                    InitGrh MapData(tX, tY).ObjGrh, ObjData(objindex).grhindex
-                    MapData(tX, tY).OBJInfo.objindex = objindex
-                    MapData(tX, tY).OBJInfo.Amount = Val(FrmMain.cCantFunc(2).Text)
+474                 If MapData(tX, tY).OBJInfo.objindex <> objindex Or MapData(tX, tY).OBJInfo.Amount <> Val(FrmMain.cCantFunc(2).Text) Then
+476                     If Deshacer Then modEdicion.Deshacer_Add "Insertar Objeto" ' Hago deshacer
+478                     MapInfo.Changed = 1 'Set changed flag
+480                     InitGrh MapData(tX, tY).ObjGrh, ObjData(objindex).grhindex
+482                     MapData(tX, tY).OBJInfo.objindex = objindex
+484                     MapData(tX, tY).OBJInfo.Amount = Val(FrmMain.cCantFunc(2).Text)
 
-                    Select Case ObjData(objindex).ObjType
+486                     Select Case ObjData(objindex).ObjType
 
-                        Case 4, 8, 10, 22 ' Arboles, Carteles, Foros, Yacimientos
-                            MapData(tX, tY).Graphic(3) = MapData(tX, tY).ObjGrh
-                            MapData(tX, tY).Blocked = &HF
+                            Case 4, 8, 10, 22 ' Arboles, Carteles, Foros, Yacimientos
+488                             MapData(tX, tY).Graphic(3) = MapData(tX, tY).ObjGrh
+490                             MapData(tX, tY).Blocked = &HF
 
-                    End Select
+                        End Select
+
+                    End If
+
+                End If
+
+492         ElseIf FrmMain.cQuitarFunc(2).Value = True Then ' Quitar Objeto
+
+494             If MapData(tX, tY).OBJInfo.objindex <> 0 Or MapData(tX, tY).OBJInfo.Amount <> 0 Then
+496                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Objeto" ' Hago deshacer
+498                 MapInfo.Changed = 1 'Set changed flag
+
+500                 If MapData(tX, tY).Graphic(3).grhindex = MapData(tX, tY).ObjGrh.grhindex Then MapData(tX, tY).Graphic(3).grhindex = 0
+502                 MapData(tX, tY).ObjGrh.grhindex = 0
+504                 MapData(tX, tY).OBJInfo.objindex = 0
+506                 MapData(tX, tY).OBJInfo.Amount = 0
+508                 MapData(tX, tY).Blocked = 0
 
                 End If
 
             End If
-
-        ElseIf FrmMain.cQuitarFunc(2).Value = True Then ' Quitar Objeto
-
-            If MapData(tX, tY).OBJInfo.objindex <> 0 Or MapData(tX, tY).OBJInfo.Amount <> 0 Then
-                If Deshacer Then modEdicion.Deshacer_Add "Quitar Objeto" ' Hago deshacer
-                MapInfo.Changed = 1 'Set changed flag
-
-                If MapData(tX, tY).Graphic(3).grhindex = MapData(tX, tY).ObjGrh.grhindex Then MapData(tX, tY).Graphic(3).grhindex = 0
-                MapData(tX, tY).ObjGrh.grhindex = 0
-                MapData(tX, tY).OBJInfo.objindex = 0
-                MapData(tX, tY).OBJInfo.Amount = 0
-                MapData(tX, tY).Blocked = 0
-
-            End If
-
-        End If
         
-        ' ***************** Control de Funcion de Triggers *****************
-        If FrmMain.cInsertarTrigger.Value = True Then ' Insertar Trigger
-            If TriggerBox < 10 Then
-                TriggerBox = FrmMain.lListado(4).ListIndex
+            ' ***************** Control de Funcion de Triggers *****************
+510         If FrmMain.cInsertarTrigger.Value = True Then ' Insertar Trigger
+512             If TriggerBox < 10 Then
+514                 TriggerBox = FrmMain.lListado(4).ListIndex
 
-            End If
+                End If
 
-            If MapData(tX, tY).Trigger <> TriggerBox Then
-                If Deshacer Then modEdicion.Deshacer_Add "Insertar Trigger" ' Hago deshacer
-                MapInfo.Changed = 1 'Set changed flag
-                MapData(tX, tY).Trigger = TriggerBox
+516             If MapData(tX, tY).Trigger <> TriggerBox Then
+518                 If Deshacer Then modEdicion.Deshacer_Add "Insertar Trigger" ' Hago deshacer
+520                 MapInfo.Changed = 1 'Set changed flag
+522                 MapData(tX, tY).Trigger = TriggerBox
 
-            End If
+                End If
 
-        ElseIf FrmMain.cQuitarTrigger.Value = True Then ' Quitar Trigger
+524         ElseIf FrmMain.cQuitarTrigger.Value = True Then ' Quitar Trigger
 
-            If MapData(tX, tY).Trigger <> 0 Then
-                If Deshacer Then modEdicion.Deshacer_Add "Quitar Trigger" ' Hago deshacer
-                MapInfo.Changed = 1 'Set changed flag
-                MapData(tX, tY).Trigger = 0
+526             If MapData(tX, tY).Trigger <> 0 Then
+528                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Trigger" ' Hago deshacer
+530                 MapInfo.Changed = 1 'Set changed flag
+532                 MapData(tX, tY).Trigger = 0
 
-            End If
+                End If
             
-        End If
+            End If
         
-        If FrmMain.insertarParticula.Value = True Then
+534         If FrmMain.insertarParticula.Value = True Then
 
-            Dim particulaindex As Integer
+                Dim particulaindex As Integer
         
-            particulaindex = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
-            FrmMain.numerodeparticula.Text = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
+536             particulaindex = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
+538             FrmMain.numerodeparticula.Text = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
         
-            General_Particle_Create CLng(particulaindex), tX, tY
+540             General_Particle_Create CLng(particulaindex), tX, tY
             
-            MapData(tX, tY).particle_Index = CLng(particulaindex)
-            MapInfo.Changed = 1
+542             MapData(tX, tY).particle_Index = CLng(particulaindex)
+544             MapInfo.Changed = 1
 
-        End If
+            End If
         
-        If FrmMain.quitarparticula.Value = True Then
-            MapData(tX, tY).particle_group = 0
-            MapData(tX, tY).particle_Index = 0
-            MapInfo.Changed = 1
+546         If FrmMain.quitarparticula.Value = True Then
+548             MapData(tX, tY).particle_group = 0
+550             MapData(tX, tY).particle_Index = 0
+552             MapInfo.Changed = 1
 
-        End If
+            End If
         
-        If FrmMain.insertarLuz.Value = True Then
-            MapData(tX, tY).luz.Rango = FrmMain.RangoLuz
-            MapData(tX, tY).luz.color = CLng(FrmMain.ColorLuz)
+554         If FrmMain.insertarLuz.Value = True Then
+556             MapData(tX, tY).luz.Rango = FrmMain.RangoLuz
+558             MapData(tX, tY).luz.color = CLng(FrmMain.ColorLuz)
             
-            If MapData(tX, tY).luz.Rango < 100 Then
-                engine.Light_Create tX, tY, CLng(FrmMain.ColorLuz), FrmMain.RangoLuz, tX & tY
-                engine.Light_Render_All
-            Else
+560             If MapData(tX, tY).luz.Rango < 100 Then
+562                 engine.Light_Create tX, tY, CLng(FrmMain.ColorLuz), FrmMain.RangoLuz, tX & tY
+564                 engine.Light_Render_All
+                Else
 
-                Dim r, g, b As Byte
+                    Dim r, g, b As Byte
 
-                b = (CLng(FrmMain.ColorLuz) And 16711680) / 65536
-                g = (CLng(FrmMain.ColorLuz) And 65280) / 256
-                r = CLng(FrmMain.ColorLuz) And 255
-                LightA.Create_Light_To_Map tX, tY, FrmMain.RangoLuz - 99, b, g, r
-                LightA.LightRenderAll
+566                 b = (CLng(FrmMain.ColorLuz) And 16711680) / 65536
+568                 g = (CLng(FrmMain.ColorLuz) And 65280) / 256
+570                 r = CLng(FrmMain.ColorLuz) And 255
+572                 LightA.Create_Light_To_Map tX, tY, FrmMain.RangoLuz - 99, b, g, r
+574                 LightA.LightRenderAll
+
+                End If
+
+576             MapInfo.Changed = 1
+
+            End If
+        
+578         If FrmMain.QuitarLuz.Value = True Then
+        
+                Dim rangoS As Byte
+        
+580             rangoS = MapData(tX, tY).luz.Rango = 0
+        
+582             MapData(tX, tY).luz.Rango = 0
+584             MapData(tX, tY).luz.color = 0
+586             MapInfo.Changed = 1
+
+                Dim id As Integer
+
+588             If rangoS < 100 Then
+590                 id = engine.Light_Find(tX & tY)
+592                 engine.Light_Remove id
+594                 engine.Light_Render_All
+                Else
+596                 LightA.Delete_Light_To_Map tX, tY
+
+                End If
+
+598             MapInfo.Changed = 1
 
             End If
 
-            MapInfo.Changed = 1
-
-        End If
-        
-        If FrmMain.QuitarLuz.Value = True Then
-        
-            Dim rangoS As Byte
-        
-            rangoS = MapData(tX, tY).luz.Rango = 0
-        
-            MapData(tX, tY).luz.Rango = 0
-            MapData(tX, tY).luz.color = 0
-            MapInfo.Changed = 1
-
-            Dim id As Integer
-
-            If rangoS < 100 Then
-                id = engine.Light_Find(tX & tY)
-                engine.Light_Remove id
-                engine.Light_Render_All
-            Else
-                LightA.Delete_Light_To_Map tX, tY
-
-            End If
-
-            MapInfo.Changed = 1
-
         End If
 
-    End If
-
-    Rem 'Call DibujarMiniMapa
+        Rem 'Call DibujarMiniMapa
     
-    Exit Sub
+        Exit Sub
 
 ClickEdit_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.ClickEdit", Erl)
+600     Call RegistrarError(Err.Number, Err.Description, "modEdicion.ClickEdit", Erl)
 
-    Resume Next
+602     Resume Next
     
 End Sub
 
 Public Function Selected_Color()
     
-    On Error GoTo Selected_Color_Err
+        On Error GoTo Selected_Color_Err
 
-    Dim c   As Long
+        Dim c   As Long
   
-    Dim r   As Integer ' Red component value   (0 to 255)
+        Dim r   As Integer ' Red component value   (0 to 255)
 
-    Dim g   As Integer ' Green component value (0 to 255)
+        Dim g   As Integer ' Green component value (0 to 255)
 
-    Dim b   As Integer ' Blue component value  (0 to 255)
+        Dim b   As Integer ' Blue component value  (0 to 255)
   
-    Dim Out As String  ' Function output string
+        Dim Out As String  ' Function output string
     
-    ' Setup the color selection palette dialog.
-    With FrmMain.CommonDialog1
+        ' Setup the color selection palette dialog.
+100     With FrmMain.CommonDialog1
   
-        ' Set initial flags to open the full palette and allow an
-        ' initial default color selection.
-        .FLAGS = cdlCCFullOpen + cdlCCRGBInit
+            ' Set initial flags to open the full palette and allow an
+            ' initial default color selection.
+102         .FLAGS = cdlCCFullOpen + cdlCCRGBInit
       
-        .color = RGB(255, 255, 255)
+104         .color = RGB(255, 255, 255)
       
-        ' Display the full color palette
-        .ShowColor
-        c = .color
+            ' Display the full color palette
+106         .ShowColor
+108         c = .color
                       
-    End With
+        End With
 
-    r = c And 255              ' Get lowest 8 bits  - Red
-    g = Int(c / 256) And 255   ' Get middle 8 bits  - Green
-    b = Int(c / 65536) And 255 ' Get highest 8 bits - Blue
+110     r = c And 255              ' Get lowest 8 bits  - Red
+112     g = Int(c / 256) And 255   ' Get middle 8 bits  - Green
+114     b = Int(c / 65536) And 255 ' Get highest 8 bits - Blue
   
-    ' If H mode is selected, replace default with hex RGB values.
-    Out = "&H" & Format(Hex(r), "0#") & Format(Hex(g), "0#") & Format(Hex(b), "0#")
-    FrmMain.LuzColor.BackColor = RGB(r, g, b)
+        ' If H mode is selected, replace default with hex RGB values.
+116     Out = "&H" & Format(Hex(r), "0#") & Format(Hex(g), "0#") & Format(Hex(b), "0#")
+118     FrmMain.LuzColor.BackColor = RGB(r, g, b)
 
-    Selected_Color = Out
+120     Selected_Color = Out
     
-    Exit Function
+        Exit Function
 
 Selected_Color_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modEdicion.Selected_Color", Erl)
+122     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Selected_Color", Erl)
 
-    Resume Next
+124     Resume Next
     
 End Function
 

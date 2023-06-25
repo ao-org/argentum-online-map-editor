@@ -97,139 +97,139 @@ Public Function ConvertFileImage(ByVal SrcPath As String, _
                                  ByVal DestPath As String, _
                                  Optional ByVal JPG_Quality As Long = 85) As Boolean
                                  
-    On Error Resume Next
+        On Error Resume Next
 
-    Dim GDIsi    As GdiplusStartupInput, gToken As Long, hBitmap As Long
+        Dim GDIsi    As GdiplusStartupInput, gToken As Long, hBitmap As Long
 
-    Dim tEncoder As GUID
+        Dim tEncoder As GUID
 
-    Dim tParams  As EncoderParameters
+        Dim tParams  As EncoderParameters
 
-    Dim sExt     As String
+        Dim sExt     As String
 
-    Dim lPos     As Long
+        Dim lPos     As Long
 
-    DestPath = Trim(DestPath)
+100     DestPath = Trim(DestPath)
         
-    lPos = InStrRev(DestPath, ".")
+102     lPos = InStrRev(DestPath, ".")
 
-    If lPos Then
-        sExt = UCase(Right(DestPath, Len(DestPath) - lPos))
+104     If lPos Then
+106         sExt = UCase(Right(DestPath, Len(DestPath) - lPos))
 
-    End If
-
-    Select Case sExt
-
-        Case "PNG"
-            CLSIDFromString StrPtr(ImageCodecPNG), tEncoder
-
-        Case "TIF", "TIFF"
-            CLSIDFromString StrPtr(ImageCodecTIF), tEncoder
-            
-            With tParams
-                .Count = 1
-                .Parameter(0).NumberOfValues = 1
-                .Parameter(0).type = EncoderParameterValueTypeLong
-                .Parameter(0).Value = VarPtr(TiffCompressionNone)
-                CLSIDFromString StrPtr(EncoderCompression), .Parameter(0).GUID
-
-            End With
-            
-        Case "BMP", "DIB"
-            CLSIDFromString StrPtr(ImageCodecBMP), tEncoder
-        
-        Case "GIF"
-            CLSIDFromString StrPtr(ImageCodecGIF), tEncoder
-        
-        Case "JPG", "JPEG", "JPE", "JFIF"
-            
-            If JPG_Quality > 100 Then JPG_Quality = 100
-            If JPG_Quality < 0 Then JPG_Quality = 0
-            
-            CLSIDFromString StrPtr(ImageCodecJPG), tEncoder
-            
-            With tParams
-                .Count = 1
-                .Parameter(0).NumberOfValues = 1
-                .Parameter(0).type = EncoderParameterValueTypeLong
-                .Parameter(0).Value = VarPtr(JPG_Quality)
-                CLSIDFromString StrPtr(EncoderQuality), .Parameter(0).GUID
-
-            End With
-
-        Case Else
-            Exit Function
-            
-    End Select
-
-    GDIsi.GdiplusVersion = 1&
-    
-    GdiplusStartup gToken, GDIsi
-
-    If gToken Then
-  
-        If GdipLoadImageFromFile(StrPtr(SrcPath), hBitmap) = 0 Then
-    
-            If GdipSaveImageToFile(hBitmap, StrPtr(DestPath), tEncoder, ByVal tParams) = 0 Then
-                ConvertFileImage = True
-
-            End If
-            
-            GdipDisposeImage hBitmap
-    
         End If
-    
-        GdiplusShutdown gToken
 
-    End If
+108     Select Case sExt
+
+            Case "PNG"
+110             CLSIDFromString StrPtr(ImageCodecPNG), tEncoder
+
+112         Case "TIF", "TIFF"
+114             CLSIDFromString StrPtr(ImageCodecTIF), tEncoder
+            
+116             With tParams
+118                 .Count = 1
+120                 .Parameter(0).NumberOfValues = 1
+122                 .Parameter(0).type = EncoderParameterValueTypeLong
+124                 .Parameter(0).Value = VarPtr(TiffCompressionNone)
+126                 CLSIDFromString StrPtr(EncoderCompression), .Parameter(0).GUID
+
+                End With
+            
+128         Case "BMP", "DIB"
+130             CLSIDFromString StrPtr(ImageCodecBMP), tEncoder
+        
+132         Case "GIF"
+134             CLSIDFromString StrPtr(ImageCodecGIF), tEncoder
+        
+136         Case "JPG", "JPEG", "JPE", "JFIF"
+            
+138             If JPG_Quality > 100 Then JPG_Quality = 100
+140             If JPG_Quality < 0 Then JPG_Quality = 0
+            
+142             CLSIDFromString StrPtr(ImageCodecJPG), tEncoder
+            
+144             With tParams
+146                 .Count = 1
+148                 .Parameter(0).NumberOfValues = 1
+150                 .Parameter(0).type = EncoderParameterValueTypeLong
+152                 .Parameter(0).Value = VarPtr(JPG_Quality)
+154                 CLSIDFromString StrPtr(EncoderQuality), .Parameter(0).GUID
+
+                End With
+
+156         Case Else
+                Exit Function
+            
+        End Select
+
+158     GDIsi.GdiplusVersion = 1&
+    
+160     GdiplusStartup gToken, GDIsi
+
+162     If gToken Then
+  
+164         If GdipLoadImageFromFile(StrPtr(SrcPath), hBitmap) = 0 Then
+    
+166             If GdipSaveImageToFile(hBitmap, StrPtr(DestPath), tEncoder, ByVal tParams) = 0 Then
+168                 ConvertFileImage = True
+
+                End If
+            
+170             GdipDisposeImage hBitmap
+    
+            End If
+    
+172         GdiplusShutdown gToken
+
+        End If
     
 End Function
 
 Public Function IsGdiPlusInstaled() As Boolean
     
-    On Error GoTo IsGdiPlusInstaled_Err
+        On Error GoTo IsGdiPlusInstaled_Err
     
-    Dim hLib As Long
+        Dim hLib As Long
     
-    hLib = LoadLibrary("gdiplus.dll")
+100     hLib = LoadLibrary("gdiplus.dll")
 
-    If hLib Then
-        If GetProcAddress(hLib, "GdiplusStartup") Then
-            IsGdiPlusInstaled = True
+102     If hLib Then
+104         If GetProcAddress(hLib, "GdiplusStartup") Then
+106             IsGdiPlusInstaled = True
+
+            End If
+
+108         FreeLibrary hLib
 
         End If
-
-        FreeLibrary hLib
-
-    End If
     
-    Exit Function
+        Exit Function
 
 IsGdiPlusInstaled_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Module2.IsGdiPlusInstaled", Erl)
+110     Call RegistrarError(Err.Number, Err.Description, "Module2.IsGdiPlusInstaled", Erl)
 
-    Resume Next
+112     Resume Next
     
 End Function
 
 Public Sub Engine_Convert_List(rgb_list() As Long, Long_Color As Long)
     
-    On Error GoTo Engine_Convert_List_Err
+        On Error GoTo Engine_Convert_List_Err
 
-    ' / Author: Dunkansdk
-    ' / Note: Convierte en array's los D3DColorArgb
+        ' / Author: Dunkansdk
+        ' / Note: Convierte en array's los D3DColorArgb
 
-    rgb_list(0) = Long_Color
-    rgb_list(1) = rgb_list(0)
-    rgb_list(2) = rgb_list(0)
-    rgb_list(3) = rgb_list(0)
+100     rgb_list(0) = Long_Color
+102     rgb_list(1) = rgb_list(0)
+104     rgb_list(2) = rgb_list(0)
+106     rgb_list(3) = rgb_list(0)
     
-    Exit Sub
+        Exit Sub
 
 Engine_Convert_List_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Module2.Engine_Convert_List", Erl)
+108     Call RegistrarError(Err.Number, Err.Description, "Module2.Engine_Convert_List", Erl)
 
-    Resume Next
+110     Resume Next
     
 End Sub
 
@@ -239,38 +239,38 @@ Public Sub Engine_Draw_Box(ByVal X As Integer, _
                            ByVal Height As Integer, _
                            color As Long)
     
-    On Error GoTo Engine_Draw_Box_Err
+        On Error GoTo Engine_Draw_Box_Err
 
-    ' / Author: Ezequiel Juárez (Standelf)
-    ' / Note: Extract to Blisse AO, modified by Dunkansdk
+        ' / Author: Ezequiel Juárez (Standelf)
+        ' / Note: Extract to Blisse AO, modified by Dunkansdk
 
-    Dim b_Rect           As RECT
+        Dim b_Rect           As RECT
 
-    Dim b_Color(0 To 3)  As Long
+        Dim b_Color(0 To 3)  As Long
 
-    Dim b_Vertex(0 To 3) As TLVERTEX
+        Dim b_Vertex(0 To 3) As TLVERTEX
     
-    With b_Rect
-        .Bottom = y + Height
-        .Left = X
-        .Right = X + Width
-        .Top = y
+100     With b_Rect
+102         .Bottom = y + Height
+104         .Left = X
+106         .Right = X + Width
+108         .Top = y
 
-    End With
+        End With
 
-    Engine_Convert_List b_Color(), color
+110     Engine_Convert_List b_Color(), color
 
-    Geometry_Create_Box b_Vertex(), b_Rect, b_Rect, b_Color(), 0, 0
+112     Geometry_Create_Box b_Vertex(), b_Rect, b_Rect, b_Color(), 0, 0
     
-    D3DDevice.SetTexture 0, Nothing
-    D3DDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, b_Vertex(0), Len(b_Vertex(0))
+114     D3DDevice.SetTexture 0, Nothing
+116     D3DDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, b_Vertex(0), Len(b_Vertex(0))
     
-    Exit Sub
+        Exit Sub
 
 Engine_Draw_Box_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Module2.Engine_Draw_Box", Erl)
+118     Call RegistrarError(Err.Number, Err.Description, "Module2.Engine_Draw_Box", Erl)
 
-    Resume Next
+120     Resume Next
     
 End Sub
 
@@ -281,84 +281,84 @@ Public Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
                                Optional ByRef Textures_Width As Long, _
                                Optional ByRef Textures_Height As Long)
     
-    On Error GoTo Geometry_Create_Box_Err
+        On Error GoTo Geometry_Create_Box_Err
 
-    ' / Author: Dunkansdk
+        ' / Author: Dunkansdk
 
-    ' * v0      * v1
-    ' |        /|
-    ' |      /  |
-    ' |    /    |
-    ' |  /      |
-    ' |/        |
-    ' * v2      * v3
+        ' * v0      * v1
+        ' |        /|
+        ' |      /  |
+        ' |    /    |
+        ' |  /      |
+        ' |/        |
+        ' * v2      * v3
 
-    Dim x_Cor As Single
+        Dim x_Cor As Single
 
-    Dim y_Cor As Single
+        Dim y_Cor As Single
     
-    ' * - - - - - - - Vertice 0 -
-    x_Cor = dest.Left
-    y_Cor = dest.Bottom
+        ' * - - - - - - - Vertice 0 -
+100     x_Cor = dest.Left
+102     y_Cor = dest.Bottom
     
-    '0 - Bottom left vertex
-    If Textures_Width Or Textures_Height Then
-        verts(0) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(0), 0, src.Left / Textures_Width + 0.001, (src.Bottom) / Textures_Height)
-    Else
-        verts(0) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(0), 0, 0, 0)
+        '0 - Bottom left vertex
+104     If Textures_Width Or Textures_Height Then
+106         verts(0) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(0), 0, src.Left / Textures_Width + 0.001, (src.Bottom) / Textures_Height)
+        Else
+108         verts(0) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(0), 0, 0, 0)
 
-    End If
+        End If
 
-    ' * - - - - - - - Vertice 0 -
+        ' * - - - - - - - Vertice 0 -
     
-    ' * - - - - - - - Vertice 1 -
-    x_Cor = dest.Left
-    y_Cor = dest.Top
+        ' * - - - - - - - Vertice 1 -
+110     x_Cor = dest.Left
+112     y_Cor = dest.Top
        
-    '1 - Top left vertex
-    If Textures_Width Or Textures_Height Then
-        verts(1) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(1), 0, src.Left / Textures_Width + 0.001, src.Top / Textures_Height + 0.001)
-    Else
-        verts(1) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(1), 0, 0, 1)
+        '1 - Top left vertex
+114     If Textures_Width Or Textures_Height Then
+116         verts(1) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(1), 0, src.Left / Textures_Width + 0.001, src.Top / Textures_Height + 0.001)
+        Else
+118         verts(1) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(1), 0, 0, 1)
 
-    End If
+        End If
 
-    ' * - - - - - - - Vertice 1 -
+        ' * - - - - - - - Vertice 1 -
 
-    ' * - - - - - - - Vertice 2 -
-    x_Cor = dest.Right
-    y_Cor = dest.Bottom
+        ' * - - - - - - - Vertice 2 -
+120     x_Cor = dest.Right
+122     y_Cor = dest.Bottom
     
-    '2 - Bottom right vertex
-    If Textures_Width Or Textures_Height Then
-        verts(2) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(2), 0, (src.Right) / Textures_Width, (src.Bottom) / Textures_Height)
-    Else
-        verts(2) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(2), 0, 1, 0)
+        '2 - Bottom right vertex
+124     If Textures_Width Or Textures_Height Then
+126         verts(2) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(2), 0, (src.Right) / Textures_Width, (src.Bottom) / Textures_Height)
+        Else
+128         verts(2) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(2), 0, 1, 0)
 
-    End If
+        End If
 
-    ' * - - - - - - - Vertice 2 -
+        ' * - - - - - - - Vertice 2 -
     
-    ' * - - - - - - - Vertice 3 -
-    x_Cor = dest.Right
-    y_Cor = dest.Top
+        ' * - - - - - - - Vertice 3 -
+130     x_Cor = dest.Right
+132     y_Cor = dest.Top
     
-    '3 - Top right vertex
-    If Textures_Width Or Textures_Height Then
-        verts(3) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, (src.Right) / Textures_Width, src.Top / Textures_Height + 0.001)
-    Else
-        verts(3) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, 1, 1)
+        '3 - Top right vertex
+134     If Textures_Width Or Textures_Height Then
+136         verts(3) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, (src.Right) / Textures_Width, src.Top / Textures_Height + 0.001)
+        Else
+138         verts(3) = CreateVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, 1, 1)
 
-    End If
+        End If
 
-    ' * - - - - - - - Vertice 3 -
+        ' * - - - - - - - Vertice 3 -
     
-    Exit Sub
+        Exit Sub
 
 Geometry_Create_Box_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Module2.Geometry_Create_Box", Erl)
+140     Call RegistrarError(Err.Number, Err.Description, "Module2.Geometry_Create_Box", Erl)
 
-    Resume Next
+142     Resume Next
     
 End Sub
 
@@ -371,26 +371,26 @@ Public Function CreateVertex(ByVal X As Single, _
                              tu As Single, _
                              ByVal tv As Single) As TLVERTEX
     
-    On Error GoTo CreateVertex_Err
+        On Error GoTo CreateVertex_Err
 
-    ' / Author: Aaron Perkins
-    ' / Last Modify Date: 10/07/2002
+        ' / Author: Aaron Perkins
+        ' / Last Modify Date: 10/07/2002
 
-    CreateVertex.X = X
-    CreateVertex.y = y
-    CreateVertex.Z = Z
-    CreateVertex.rhw = rhw
-    CreateVertex.color = color
-    CreateVertex.Specular = Specular
-    CreateVertex.tu = tu
-    CreateVertex.tv = tv
+100     CreateVertex.X = X
+102     CreateVertex.y = y
+104     CreateVertex.Z = Z
+106     CreateVertex.rhw = rhw
+108     CreateVertex.color = color
+110     CreateVertex.Specular = Specular
+112     CreateVertex.tu = tu
+114     CreateVertex.tv = tv
     
-    Exit Function
+        Exit Function
 
 CreateVertex_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Module2.CreateVertex", Erl)
+116     Call RegistrarError(Err.Number, Err.Description, "Module2.CreateVertex", Erl)
 
-    Resume Next
+118     Resume Next
     
 End Function
 
