@@ -1,13 +1,155 @@
 VERSION 5.00
 Begin VB.Form AutoReparacion 
    Caption         =   "Autoreparacion de mapas"
-   ClientHeight    =   2835
+   ClientHeight    =   6960
    ClientLeft      =   20160
    ClientTop       =   8460
    ClientWidth     =   4965
    LinkTopic       =   "Form4"
-   ScaleHeight     =   2835
+   ScaleHeight     =   6960
    ScaleWidth      =   4965
+   Begin VB.Frame FraGaficosCon 
+      Caption         =   "Gaficos con bloqueos en X-1 X X+1 Y"
+      Height          =   2295
+      Left            =   120
+      TabIndex        =   9
+      Top             =   2520
+      Width           =   4575
+      Begin VB.PictureBox Bloq3 
+         AutoSize        =   -1  'True
+         Height          =   1980
+         Left            =   2400
+         Picture         =   "AutoReparacion.frx":0000
+         ScaleHeight     =   1920
+         ScaleWidth      =   1920
+         TabIndex        =   13
+         TabStop         =   0   'False
+         Top             =   240
+         Width           =   1980
+      End
+      Begin VB.TextBox txtGrh3bloq 
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   480
+         TabIndex        =   12
+         Text            =   "1"
+         Top             =   840
+         Width           =   1215
+      End
+      Begin VB.CommandButton cmdAgregar 
+         Caption         =   "Agregar"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   360
+         Left            =   240
+         TabIndex        =   11
+         Top             =   360
+         Width           =   1455
+      End
+      Begin VB.CommandButton cmdEliminar 
+         Caption         =   "Eliminar"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   360
+         Left            =   240
+         TabIndex        =   10
+         Top             =   1320
+         Width           =   1455
+      End
+   End
+   Begin VB.Frame FraGraficosCon 
+      Caption         =   "Graficos con bloqueo en X Y"
+      Height          =   2295
+      Left            =   120
+      TabIndex        =   5
+      Top             =   120
+      Width           =   4575
+      Begin VB.PictureBox bloq1 
+         AutoSize        =   -1  'True
+         Height          =   1980
+         Left            =   2400
+         Picture         =   "AutoReparacion.frx":C044
+         ScaleHeight     =   1920
+         ScaleWidth      =   1920
+         TabIndex        =   14
+         TabStop         =   0   'False
+         Top             =   240
+         Width           =   1980
+      End
+      Begin VB.CommandButton cmdEliminarGRH 
+         Caption         =   "Eliminar GRH"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   240
+         TabIndex        =   8
+         Top             =   1320
+         Width           =   1455
+      End
+      Begin VB.TextBox TxtAgregar 
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   480
+         TabIndex        =   7
+         Text            =   "1"
+         Top             =   840
+         Width           =   1215
+      End
+      Begin VB.CommandButton cmdAgregarGHR 
+         Caption         =   "Agregar GHR"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   240
+         TabIndex        =   6
+         Top             =   360
+         Width           =   1455
+      End
+   End
    Begin VB.TextBox TxtNroGRH 
       BeginProperty Font 
          Name            =   "MS Sans Serif"
@@ -19,67 +161,16 @@ Begin VB.Form AutoReparacion
          Strikethrough   =   0   'False
       EndProperty
       Height          =   375
-      Left            =   840
-      TabIndex        =   5
-      Top             =   1440
-      Width           =   1215
-   End
-   Begin VB.CommandButton CmdAgregar 
-      Caption         =   "Agregar GHR"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
-      Left            =   3240
+      Left            =   600
       TabIndex        =   2
-      Top             =   360
-      Width           =   1455
-   End
-   Begin VB.TextBox TxtAgregar 
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
-      Left            =   1920
-      TabIndex        =   1
-      Text            =   "1"
-      Top             =   360
+      Top             =   5640
       Width           =   1215
-   End
-   Begin VB.CommandButton CmdEliminar 
-      Caption         =   "Eliminar GRH"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
-      Left            =   360
-      TabIndex        =   0
-      Top             =   360
-      Width           =   1455
    End
    Begin WorldEditor.lvButtons_H cmdCerrar 
       Height          =   495
-      Left            =   2640
-      TabIndex        =   3
-      Top             =   2160
+      Left            =   1200
+      TabIndex        =   0
+      Top             =   6240
       Width           =   2175
       _ExtentX        =   3836
       _ExtentY        =   873
@@ -114,17 +205,17 @@ Begin VB.Form AutoReparacion
          Strikethrough   =   0   'False
       EndProperty
       Height          =   375
-      Left            =   600
-      TabIndex        =   7
-      Top             =   2280
+      Left            =   3120
+      TabIndex        =   4
+      Top             =   5640
       Width           =   1575
    End
    Begin VB.Label LvlCorresponde 
       Caption         =   "Ese GRH corresponde al Grafico"
       Height          =   255
-      Left            =   240
-      TabIndex        =   6
-      Top             =   1920
+      Left            =   2400
+      TabIndex        =   3
+      Top             =   5280
       Width           =   2415
    End
    Begin VB.Label LblGRH 
@@ -139,9 +230,9 @@ Begin VB.Form AutoReparacion
          Strikethrough   =   0   'False
       EndProperty
       Height          =   255
-      Left            =   480
-      TabIndex        =   4
-      Top             =   1080
+      Left            =   120
+      TabIndex        =   1
+      Top             =   5280
       Width           =   2175
    End
 End
@@ -151,7 +242,58 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
-Private Sub CmdAgregar_Click()
+Private Sub cmdAgregar_Click()
+Dim iniFilePath As String
+Dim grhNumber As Long
+Dim fileContent As String
+Dim newContent As String
+Dim fileNumber As Integer
+Dim Index As Long
+Dim agregarNumero As Boolean
+
+    iniFilePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
+    grhNumber = txtGrh3bloq.Text
+
+' Verificar si el archivo INI existe
+If Dir(iniFilePath) <> "" Then
+    ' Leer el contenido del archivo INI
+    fileNumber = FreeFile
+    Open iniFilePath For Input As #fileNumber
+    fileContent = Input$(LOF(fileNumber), fileNumber)
+    Close #fileNumber
+    
+    ' Verificar si el número ya existe en el archivo
+    Index = InStr(1, fileContent, "Valores=")
+    If Index > 0 Then
+        ' Verificar si el número ya existe en la línea "Valores="
+        If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
+            MsgBox "El número ya existe en el archivo INI."
+            Exit Sub
+        Else
+            ' Pedir confirmación para agregar el número
+            agregarNumero = MsgBox("El número no existe en el archivo INI. ¿Deseas agregarlo?", vbYesNo) = vbYes
+            If agregarNumero Then
+                ' Construir el nuevo contenido con el número agregado
+                newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
+                
+                ' Abrir el archivo INI para escritura y sobrescribir su contenido
+                fileNumber = FreeFile
+                Open iniFilePath For Output As #fileNumber
+                Print #fileNumber, newContent
+                Close #fileNumber
+                
+                MsgBox "Se agregó el número al archivo INI."
+            End If
+        End If
+    Else
+        MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
+    End If
+Else
+    MsgBox "El archivo INI no existe."
+End If
+End Sub
+
+Private Sub cmdAgregarGHR_Click()
 Dim iniFilePath As String
 Dim grhNumber As Long
 Dim fileContent As String
@@ -200,11 +342,7 @@ If Dir(iniFilePath) <> "" Then
 Else
     MsgBox "El archivo INI no existe."
 End If
-
 End Sub
-
-
-
 
 Private Sub cmdCerrar_Click()
 Unload Me
@@ -219,7 +357,7 @@ Private Sub CmdEliminar_Click()
     Dim newValue As String
     
     ' Obtener la ruta del archivo
-    filePath = App.Path & "\..\AO20WEReyarB\BloqGrafXY.ini"
+    filePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
     
     ' Obtener el valor a buscar y eliminar
     searchValue = TxtAgregar.Text
@@ -243,11 +381,12 @@ Private Sub CmdEliminar_Click()
         End If
     End If
     
-    Call CmdEliminarXY_Click
+    'Call CmdEliminarXY_Click
 End Sub
 
-Private Sub CmdEliminarXY_Click()
 
+
+Private Sub cmdEliminarGRH_Click()
     Dim filePath As String
     Dim searchValue As String
     Dim fileContent As String
@@ -279,6 +418,7 @@ Private Sub CmdEliminarXY_Click()
         End If
     End If
 End Sub
+
 Private Sub TxtNroGRH_Change()
         
     If TxtNroGRH.Text <> "" And IsNumeric(TxtNroGRH.Text) = True Then

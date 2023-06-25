@@ -1,6 +1,6 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
-Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "Richtx32.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "ComDlg32.OCX"
+Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "RICHTX32.OCX"
 Begin VB.Form FrmMain 
    Appearance      =   0  'Flat
    BackColor       =   &H80000000&
@@ -994,6 +994,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":9FCA
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -4893,6 +4894,7 @@ End Sub
 Private Sub Autoreparar_Click()
 AutoReparacion.TxtNroGRH.Text = FrmMain.cGrh.Text
 AutoReparacion.TxtAgregar.Text = FrmMain.cGrh.Text
+AutoReparacion.txtGrh3bloq.Text = FrmMain.cGrh.Text
 AutoReparacion.Show
 End Sub
 
@@ -4986,7 +4988,10 @@ Private Sub borrarnegros_Click()
 
     For y = YMinMapSize To YMaxMapSize
         For X = XMinMapSize To XMaxMapSize
-
+        '***************************************************************************************************
+        'ReyarB Estos Grhs hay que pasarlos a BorrarNegros.ini. serian los Grh que estas demas en los mapas
+        '***************************************************************************************************
+        
             If MapData(X, y).Graphic(2).grhindex = 7284 Or MapData(X, y).Graphic(2).grhindex = 7303 Or MapData(X, y).Graphic(2).grhindex = 7304 _
                Or MapData(X, y).Graphic(2).grhindex = 7308 Or MapData(X, y).Graphic(2).grhindex = 7310 Or MapData(X, y).Graphic(2).grhindex = 7315 Or MapData(X, y).Graphic(2).grhindex = 7316 _
                Or MapData(X, y).Graphic(2).grhindex = 7306 Or MapData(X, y).Graphic(2).grhindex = 7328 Or MapData(X, y).Graphic(2).grhindex = 7327 Or MapData(X, y).Graphic(2).grhindex = 7357 _
@@ -5759,6 +5764,9 @@ Private Sub Remplazograficos()
     
     For y = YMinMapSize To YMaxMapSize
         For X = XMinMapSize To XMaxMapSize
+        '***************************************************************************
+        'ReyarB  comprobar bien antes de usar
+        '***************************************************************************
     
             ' If MapData(X, y).OBJInfo.objindex > 0 Then
             '  If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 Then
@@ -7056,8 +7064,6 @@ End Sub
 Private Sub insertarParticula_Click()
     
     On Error GoTo insertarParticula_Click_Err
-
-    'Call modEdicion.Deshacer_Add("Insertar Particula")
     
     modEdicion.Deshacer_Add "Insertar Particula" ' Hago deshacer
     

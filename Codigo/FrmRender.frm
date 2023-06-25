@@ -647,12 +647,73 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
     numberStrings = Split(returnedString, ",")
     ReDim numbers(0 To UBound(numberStrings))
 
-    For i = 0 To UBound(numberStrings)
-        numbers(i) = CLng(Trim(numberStrings(i)))
-    Next i
+        If IsNumeric(Trim(numberStrings(i))) Then
+            numbers(i) = CLng(Trim(numberStrings(i)))
+        Else
+            ' Depurar el valor en el índice problemático
+            Debug.Print "Valor problemático en el índice " & i & ": " & numberStrings(i)
+            ' Asignar un valor predeterminado o manejar el error según sea necesario
+            'numbers(i) = 0 ' Valor predeterminado en caso de error
+        End If
 
     ReadNumbersFromIni = numbers
 End Function
+'Private Function ReadNumbersFromIniDos(ByVal iniFilePath As String) As Long()
+'    Dim sectionName As String
+'    Dim keyName As String
+'    Dim DefaultValue As String
+'    Dim returnedStringDos As String
+'    Dim numberStringsDos() As String
+'    Dim numbers() As Long
+'    Dim i As Long
+'
+'    sectionName = "Numeros"
+'    keyName = "Valores"
+'    DefaultValue = ""
+'
+'    returnedStringDos = ReadIniFile(sectionName, keyName, DefaultValue, iniFilePath)
+'    numberStringsDos = Split(returnedStringDos, ",")
+'    ReDim numbers(0 To UBound(numberStringsDos))
+'
+'        If IsNumeric(Trim(numberStringsDos(i))) Then
+'            numbers(i) = CLng(Trim(numberStringsDos(i)))
+'        Else
+'            ' Depurar el valor en el índice problemático
+'            Debug.Print "Valor problemático en el índice " & i & ": " & numberStringsDos(i)
+'            ' Asignar un valor predeterminado o manejar el error según sea necesario
+'            'numbers(i) = 0 ' Valor predeterminado en caso de error
+'        End If
+'
+'    ReadNumbersFromIniDos = numbers
+'End Function
+'Private Function ReadNumbersFromIniTres(ByVal iniFilePath As String) As Long()
+'    Dim sectionName As String
+'    Dim keyName As String
+'    Dim DefaultValue As String
+'    Dim returnedStringTres As String
+'    Dim numberStringsTres() As String
+'    Dim numbers() As Long
+'    Dim i As Long
+'
+'    sectionName = "Numeros"
+'    keyName = "Valores"
+'    DefaultValue = ""
+'
+'    returnedStringTres = ReadIniFile(sectionName, keyName, DefaultValue, iniFilePath)
+'    numberStringsTres = Split(returnedStringTres, ",")
+'    ReDim numbers(0 To UBound(numberStringsTres))
+'
+'        If IsNumeric(Trim(numberStringsTres(i))) Then
+'            numbers(i) = CLng(Trim(numberStringsTres(i)))
+'        Else
+'            ' Depurar el valor en el índice problemático
+'            Debug.Print "Valor problemático en el índice " & i & ": " & numberStringsTres(i)
+'            ' Asignar un valor predeterminado o manejar el error según sea necesario
+'            'numbers(i) = 0 ' Valor predeterminado en caso de error
+'        End If
+'
+'    ReadNumbersFromIniTres = numbers
+'End Function
 Private Function ReadIniFile(ByVal Section As String, ByVal key As String, ByVal DefaultValue As String, ByVal FileName As String) As String
     Dim ReturnValue As String * 255
     Dim Length As Long
@@ -1292,9 +1353,13 @@ Private Sub SaveAllErrores_Timer()
     BordeY = 8
     
     Dim iniFilePath1 As String
-    Dim iniFilePath2 As String
     Dim numbers1()   As Long
+    
+    Dim iniFilePath2 As String
     Dim numbers2()   As Long
+    
+    Dim iniFilePath3 As String
+    Dim numbers3()   As Long
 
     ' Ruta del primer archivo INI
     iniFilePath1 = (App.Path & "\BloqEnXY.ini")
@@ -1302,11 +1367,17 @@ Private Sub SaveAllErrores_Timer()
     ' Ruta del segundo archivo INI
     iniFilePath2 = (App.Path & "\BloqGrafXY.ini")
     
+        ' Ruta del segundo archivo INI
+    iniFilePath3 = (App.Path & "\BloqEnXYEspeciales.ini")
+    
     ' Leer los números del primer archivo INI
     numbers1 = ReadNumbersFromIni(iniFilePath1)
     
     ' Leer los números del segundo archivo INI
     numbers2 = ReadNumbersFromIni(iniFilePath2)
+        
+    ' Leer los números del tercer archivo INI
+    numbers3 = ReadNumbersFromIni(iniFilePath3)
     
     Dim validGrhIndex() As Long
     validGrhIndex = numbers1
@@ -1314,6 +1385,9 @@ Private Sub SaveAllErrores_Timer()
     Dim validGrhIndexDoble() As Long
     validGrhIndexDoble = numbers2
 
+    Dim validGrhIndexTriple() As Long
+    validGrhIndexTriple = numbers3
+    
     '*****************************************************************************************************
     '*****************************************************************************************************
     'Grhs y Objetos en el mapa
@@ -1798,25 +1872,40 @@ Private Sub SaveAllErrores_Timer()
             End If
 
             '******************************************************************************************
-            'Arbol bloq total en X,Y X-1,Y X+1,Y
+            'Bloq total en X-1, X, X+1, y en Y gregarlos en BloqEnXYEspeciales.ini
             '******************************************************************************************
-            If MapData(X, y).Graphic(3).grhindex = 50987 Then
-                If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Or Not FrmRender.IsBlock(X + 1, y) Then
 
+            If IndexOf(validGrhIndexTriple, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0 Then
+            
+                If MapData(X - 1, y).Blocked <> 15 Then
                     If FrmRender.chkArboles.Value = 1 Then
-                        If (X - 1 > 0 And y > 0) Then MapData(X - 1, y).Blocked = 15
-                        If (X + 1 > 0 And y > 0) Then MapData(X + 1, y).Blocked = 15
+                        MapData(X - 1, y).Blocked = 15
+                        MapInfo.Changed = 1
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin bloqueo  : " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                    Else
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin bloqueo  : " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex
+                    End If
+                End If
+                
+                If MapData(X, y).Blocked <> 15 Then
+                    If FrmRender.chkArboles.Value = 1 Then
                         MapData(X, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex&; " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin bloqueo  : " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
                     Else
-
-                        If (X - 1 > 0 And y > 0) Then MapData(X - 1, y).Blocked = 15
-                        If (X + 1 > 0 And y > 0) Then MapData(X + 1, y).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex&; " ya fue puesto."
-
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin bloqueo  : " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex
                     End If
+                End If
 
+            
+                If MapData(X + 1, y).Blocked <> 15 Then
+                    If FrmRender.chkArboles.Value = 1 Then
+                        MapData(X + 1, y).Blocked = 15
+                        MapInfo.Changed = 1
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                    Else
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex
+                    End If
                 End If
 
             End If
@@ -2135,10 +2224,10 @@ Private Sub SaveAllErrores_Timer()
 
             'Arbol en su lugar
             '*******************************************************************************************************
-            ' Objetos para bloquear en el X,Y lugar Hongos
+            ' Objetos para bloquear en el X,Y Agregar en BloqGrafXY.ini
             '*******************************************************************************************************
 
-            If IndexOf(validGrhIndexDoble, MapData(X, y).Graphic(2).grhindex) > -1 Then
+            If IndexOf(validGrhIndexDoble, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0 Then
 
                 If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
                     If Not FrmRender.IsBlock(X, y) And Not ((MapData(X, y).Blocked And 1) <> 0) Then
@@ -2146,9 +2235,9 @@ Private Sub SaveAllErrores_Timer()
                             MapData(X, y).Blocked = 15
                             MapInfo.Changed = 1
 
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Hongo: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex&; " ya fue puesto."
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin Bloq : " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Hongo: " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin Bloq : " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
@@ -2158,22 +2247,6 @@ Private Sub SaveAllErrores_Timer()
 
             End If
             
-            If IndexOf(validGrhIndexDoble, MapData(X, y).Graphic(3).grhindex) > -1 Then
-
-                If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
-                    If Not FrmRender.IsBlock(X, y) And Not ((MapData(X, y).Blocked And 1) <> 0) Then
-                        If FrmRender.chkArboles.Value = 1 Then
-                            MapData(X, y).Blocked = 15
-                            MapInfo.Changed = 1
-
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del GRH   : " & X & ", " & y & " :::: Faltaba Bloqueo al gráfico  " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
-                        Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del GRH   : " & X & ", " & y & " :::: FALTA Bloqueo al gráfico " & MapData(X, y).Graphic(3).grhindex
-                        End If
-                    End If
-
-                End If
-            End If
 
             '*******************************************************************************************
             'Tiles sin bloquear
@@ -2676,15 +2749,15 @@ End Sub
 
 Public Sub VerMapaArriba()
 
-    Dim XMap As Integer
+    Dim xmap As Integer
 
-    Dim yMap As Integer
+    Dim ymap As Integer
 
-    yMap = 10
+    ymap = 10
 
-    For XMap = (14) To (87)
+    For xmap = (14) To (87)
 
-        If MapData(XMap, yMap).TileExit.Map > 0 Then
+        If MapData(xmap, ymap).TileExit.Map > 0 Then
             MapSup = 1
             Exit For
         Else
