@@ -1,6 +1,6 @@
 [History]
-1=#P0#=mb	#P1#=SaveAllErrores_Timer	#P2#=WorldEditor/FrmRender/SaveAllErrores_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20230627134730	#P7#=0	#P8#=130	.
-2=#P0#=mb	#P1#=particulas	#P2#=WorldEditor/modBloqEspecial/particulas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230627134956	#P7#=0	#P8#=19	.
+1=#P0#=mb	#P1#=particulas	#P2#=WorldEditor/modBloqEspecial/particulas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230627134956	#P7#=0	#P8#=-1	.
+2=#P0#=mb	#P1#=SaveAllErrores_Timer	#P2#=WorldEditor/FrmRender/SaveAllErrores_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20230627134730	#P7#=0	#P8#=130	.
 3=#P0#=mb	#P1#=FixLuces	#P2#=WorldEditor/ModParticulas/FixLuces	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230627092017	#P7#=0	#P8#=36	.
 4=#P0#=mb	#P1#=Faroles	#P2#=WorldEditor/ModParticulas/Faroles	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230627091821	#P7#=0	#P8#=358	.
 5=#P0#=mb	#P1#=FarolBander	#P2#=WorldEditor/ModParticulas/FarolBander	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20230627075027	#P7#=0	#P8#=4	.

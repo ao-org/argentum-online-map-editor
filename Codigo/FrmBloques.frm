@@ -83,124 +83,124 @@ Dim grafico As Long
 
 Private Sub Combo1_Click()
     
-    On Error GoTo Combo1_Click_Err
+        On Error GoTo Combo1_Click_Err
 
-    List1.Clear
-    Call CargarTipo(Combo1.ListIndex + 1)
+100     List1.Clear
+102     Call CargarTipo(Combo1.ListIndex + 1)
     
-    Exit Sub
+        Exit Sub
 
 Combo1_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Combo1_Click", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Combo1_Click", Erl)
 
-    Resume Next
+106     Resume Next
     
 End Sub
 
 Private Sub Command1_Click()
 
-    On Error Resume Next
+        On Error Resume Next
 
-    Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
+        Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
 
-    tXX = UltimoClickX
-    tYY = UltimoClickY
-    desptile = 0
+100     tXX = UltimoClickX
+102     tYY = UltimoClickY
+104     desptile = 0
 
-    For i = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
-        For j = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
+106     For i = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
+108         For j = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
         
-            aux = Val(Grh(List1.ListIndex + 1)) + desptile
+110             aux = Val(Grh(List1.ListIndex + 1)) + desptile
 
-            If tYY > 100 Then Exit Sub
-            If tXX > 100 Then Exit Sub
-            MapData(tXX, tYY).Graphic(CInt(Val(LAYER(TIPOOK(List1.ListIndex + 1))))).grhindex = aux
-            InitGrh MapData(tXX, tYY).Graphic(CInt(Val(LAYER(TIPOOK(List1.ListIndex + 1))))), aux
-            tXX = tXX + 1
-            desptile = desptile + 1
-        Next j
+112             If tYY > 100 Then Exit Sub
+114             If tXX > 100 Then Exit Sub
+116             MapData(tXX, tYY).Graphic(CInt(Val(LAYER(TIPOOK(List1.ListIndex + 1))))).grhindex = aux
+118             InitGrh MapData(tXX, tYY).Graphic(CInt(Val(LAYER(TIPOOK(List1.ListIndex + 1))))), aux
+120             tXX = tXX + 1
+122             desptile = desptile + 1
+124         Next j
 
-        tXX = UltimoClickX
-        tYY = tYY + 1
-    Next i
+126         tXX = UltimoClickX
+128         tYY = tYY + 1
+130     Next i
 
-    tYY = y
-    MapInfo.Changed = 1
+132     tYY = y
+134     MapInfo.Changed = 1
 
 End Sub
 
 Private Sub Form_Load()
     
-    On Error GoTo Form_Load_Err
+        On Error GoTo Form_Load_Err
     
-    Call CargarBloq
+100     Call CargarBloq
     
-    Exit Sub
+        Exit Sub
 
 Form_Load_Err:
-    Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Form_Load", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Form_Load", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Sub
 
 Private Sub List1_Click()
     
-    On Error GoTo List1_Click_Err
+        On Error GoTo List1_Click_Err
     
-    HotKeysAllow = False
-    DesdeBloq = False
-    PICTURE1.BackColor = vbBlack
-    PICTURE1.Refresh
+100     HotKeysAllow = False
+102     DesdeBloq = False
+104     picture1.BackColor = vbBlack
+106     picture1.Refresh
 
-    '    grafico = Grh(List1.ListIndex + 1)
-    If Grh(List1.ListIndex) < 0 Then
-        grafico = Clipboard.GetText()
-    Else
-        grafico = Grh(List1.ListIndex + 1)
-        Clipboard.Clear
+        '    grafico = Grh(List1.ListIndex + 1)
+108     If Grh(List1.ListIndex) < 0 Then
+110         grafico = Clipboard.GetText()
+        Else
+112         grafico = Grh(List1.ListIndex + 1)
+114         Clipboard.Clear
 
-    End If
+        End If
 
-    'For x = 1 To TILESX(TIPOOK(List1.ListIndex))
-    D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
+        'For x = 1 To TILESX(TIPOOK(List1.ListIndex))
+116     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
 
-    'Call Grh_Render_To_Hdc(FrmBloques.Picture1.hdc, grafico, 0, 0, False)
-    Dim SR  As RECT, DR As RECT
+        'Call Grh_Render_To_Hdc(FrmBloques.Picture1.hdc, grafico, 0, 0, False)
+        Dim SR  As RECT, DR As RECT
 
-    Dim aux As Long
+        Dim aux As Long
 
-    Dim Tem As Long
+        Dim Tem As Long
 
-    Debug.Print grafico
+118     Debug.Print grafico
 
-    If grafico = 0 Then Exit Sub
+120     If grafico = 0 Then Exit Sub
 
-    RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
-    RenderY = Val(TILESY(TIPOOK(List1.ListIndex + 1)))
+122     RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
+124     RenderY = Val(TILESY(TIPOOK(List1.ListIndex + 1)))
 
-    Dim X    As Integer, y As Integer, j As Integer, i As Integer
+        Dim X    As Integer, y As Integer, j As Integer, i As Integer
 
-    Dim Cont As Integer
+        Dim Cont As Integer
         
-    For i = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
-        For j = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
+126     For i = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
+128         For j = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
                
-            Call Grh_Render_To_HdcPNG(FrmBloques.PICTURE1, (grafico), j * 32 - 32, i * 32 - 32, False)
+130             Call Grh_Render_To_HdcPNG(FrmBloques.picture1, (grafico), j * 32 - 32, i * 32 - 32, False)
 
-            If Cont < CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1)))) * CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1)))) Then Cont = Cont + 1
-            grafico = grafico + 1
+132             If Cont < CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1)))) * CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1)))) Then Cont = Cont + 1
+134             grafico = grafico + 1
+            Next
         Next
-    Next
 
-    'Next x
+        'Next x
     
-    Exit Sub
+        Exit Sub
 
 List1_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "FrmBloques.List1_Click", Erl)
+136     Call RegistrarError(Err.Number, Err.Description, "FrmBloques.List1_Click", Erl)
 
-    Resume Next
+138     Resume Next
     
 End Sub
 
@@ -209,29 +209,29 @@ Private Sub Picture1_MouseUp(Button As Integer, _
                              X As Single, _
                              y As Single)
     
-    On Error GoTo Picture1_MouseUp_Err
+        On Error GoTo Picture1_MouseUp_Err
 
-    If List1.ListIndex = -1 Then
-        DesdeBloq = True
-        RenderGrh = Clipboard.GetText()
-        RenderX = 1
-        RenderY = 1
-        RenderLayer = 2
-    Else
-        DesdeBloq = True
-        RenderGrh = Grh(List1.ListIndex + 1)
-        RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
-        RenderY = Val(TILESY(TIPOOK(List1.ListIndex + 1)))
-        RenderLayer = Val(LAYER(TIPOOK(List1.ListIndex + 1)))
+100     If List1.ListIndex = -1 Then
+102         DesdeBloq = True
+104         RenderGrh = Clipboard.GetText()
+106         RenderX = 1
+108         RenderY = 1
+110         RenderLayer = 2
+        Else
+112         DesdeBloq = True
+114         RenderGrh = Grh(List1.ListIndex + 1)
+116         RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
+118         RenderY = Val(TILESY(TIPOOK(List1.ListIndex + 1)))
+120         RenderLayer = Val(LAYER(TIPOOK(List1.ListIndex + 1)))
 
-    End If
+        End If
     
-    Exit Sub
+        Exit Sub
 
 Picture1_MouseUp_Err:
-    Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Picture1_MouseUp", Erl)
+122     Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Picture1_MouseUp", Erl)
 
-    Resume Next
+124     Resume Next
     
 End Sub
 

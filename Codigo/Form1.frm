@@ -50,60 +50,60 @@ Attribute VB_Exposed = False
 
 Private Sub Form_Load()
     
-    On Error GoTo Form_Load_Err
+        On Error GoTo Form_Load_Err
     
-    Dim lR As Long
+        Dim lR As Long
 
-    lR = SetTopMostWindow(Form1.hWnd, True)
+100     lR = SetTopMostWindow(Form1.hWnd, True)
          
-    Dim i As Long
+        Dim i As Long
 
-    For i = 1 To MaxGrh
-        Rem    If GrhData(i).NumFrames > 0 Then
-        Form1.ListGraficosind.AddItem i
-        Rem   End If
-    Next i
+102     For i = 1 To MaxGrh
+            Rem    If GrhData(i).NumFrames > 0 Then
+104         Form1.ListGraficosind.AddItem i
+            Rem   End If
+106     Next i
     
-    Exit Sub
+        Exit Sub
 
 Form_Load_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form1.Form_Load", Erl)
+108     Call RegistrarError(Err.Number, Err.Description, "Form1.Form_Load", Erl)
 
-    Resume Next
+110     Resume Next
     
 End Sub
 
 Private Sub ListGraficosind_Click()
     
-    On Error GoTo ListGraficosind_Click_Err
+        On Error GoTo ListGraficosind_Click_Err
     
-    PICTURE1.Refresh
-    Call Grh_Render_To_Hdc(Form1.PICTURE1, str$(ListGraficosind.ListIndex And &HFFFF&) + 1, 0, 0, False)
-    frmConfigSup.MOSAICO.Value = vbUnchecked
-    frmConfigSup.mAncho.Text = "0"
-    frmConfigSup.mLargo.Text = "0"
-    HotKeysAllow = False
+100     picture1.Refresh
+102     Call Grh_Render_To_Hdc(Form1.picture1, str$(ListGraficosind.ListIndex And &HFFFF&) + 1, 0, 0, False)
+104     frmConfigSup.MOSAICO.Value = vbUnchecked
+106     frmConfigSup.mAncho.Text = "0"
+108     frmConfigSup.mLargo.Text = "0"
+110     HotKeysAllow = False
     
-    Exit Sub
+        Exit Sub
 
 ListGraficosind_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form1.ListGraficosind_Click", Erl)
+112     Call RegistrarError(Err.Number, Err.Description, "Form1.ListGraficosind_Click", Erl)
 
-    Resume Next
+114     Resume Next
     
 End Sub
 
 Private Sub ListGraficosind_DblClick()
     
-    On Error GoTo ListGraficosind_DblClick_Err
+        On Error GoTo ListGraficosind_DblClick_Err
     
-    FrmMain.cGrh.Text = str$(ListGraficosind.ListIndex And &HFFFF&) + 1
+100     FrmMain.cGrh.Text = str$(ListGraficosind.ListIndex And &HFFFF&) + 1
     
-    Exit Sub
+        Exit Sub
 
 ListGraficosind_DblClick_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form1.ListGraficosind_DblClick", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "Form1.ListGraficosind_DblClick", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Sub

@@ -1,5 +1,3 @@
-mapa1 ::: Faltan bloqueos en : 24, 18 ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa.
-mapa1 ::: Faltan bloqueos en : 17, 18 ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa.
-mapa1 ::: Faltan bloqueos en : 70, 30 ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa.
-mapa1 ::: Faltan bloqueos en : 69, 30 ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa.
-mapa1 ::: Faltan bloqueos en : 67, 29 ::::  SE PUEDE SALIR POR ATRAS. Falta bloqueo atras de la casa.
+mapa511 ::: Se coloca Partícula en: 41, 67 :::: : 273
+mapa511 ::: Se coloca Luz en: 41, 70 :::: Rango de: 103
+mapa511 ::: Se coloca Partícula en: 47, 67 :::: : 274
