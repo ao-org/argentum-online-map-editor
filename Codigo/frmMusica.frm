@@ -167,21 +167,21 @@ Private MidiActual As String
 
 Private Sub cmdAplicarYCerrar_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
 
-100     If Len(MidiActual) >= 5 Then
-102         MapInfo.Music = Left(MidiActual, Len(MidiActual) - 4)
-104         frmMapInfo.txtMapMusica.Text = MapInfo.Music
-            ' FrmMain.lblMapMusica = MapInfo.Music
-106         MidiActual = Empty
+    If Len(MidiActual) >= 5 Then
+        MapInfo.Music = Left(MidiActual, Len(MidiActual) - 4)
+        frmMapInfo.txtMapMusica.Text = MapInfo.Music
+        ' FrmMain.lblMapMusica = MapInfo.Music
+        MidiActual = Empty
 
-        End If
+    End If
 
-108     Me.Hide
+    Me.Hide
 
 End Sub
 
@@ -190,21 +190,21 @@ End Sub
 '
 
 Private Sub cmdCerrar_Click()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
     
-        On Error GoTo cmdCerrar_Click_Err
+    On Error GoTo cmdCerrar_Click_Err
     
-100     Me.Hide
+    Me.Hide
     
-        Exit Sub
+    Exit Sub
 
 cmdCerrar_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdCerrar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdCerrar_Click", Erl)
 
-104     Resume Next
+    Resume Next
     
 End Sub
 
@@ -213,23 +213,23 @@ End Sub
 '
 
 Private Sub cmdDetener_Click()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
     
-        On Error GoTo cmdDetener_Click_Err
+    On Error GoTo cmdDetener_Click_Err
 
-100     cmdEscuchar.Enabled = True
-102     cmdDetener.Enabled = False
-104     Play = False
+    cmdEscuchar.Enabled = True
+    cmdDetener.Enabled = False
+    Play = False
     
-        Exit Sub
+    Exit Sub
 
 cmdDetener_Click_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdDetener_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdDetener_Click", Erl)
 
-108     Resume Next
+    Resume Next
     
 End Sub
 
@@ -238,23 +238,23 @@ End Sub
 '
 
 Private Sub cmdEscuchar_Click()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
     
-        On Error GoTo cmdEscuchar_Click_Err
+    On Error GoTo cmdEscuchar_Click_Err
 
-100     cmdDetener.Enabled = True
-102     cmdEscuchar.Enabled = False
-104     Play = True
+    cmdDetener.Enabled = True
+    cmdEscuchar.Enabled = False
+    Play = True
     
-        Exit Sub
+    Exit Sub
 
 cmdEscuchar_Click_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdEscuchar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdEscuchar_Click", Erl)
 
-108     Resume Next
+    Resume Next
     
 End Sub
 
@@ -263,25 +263,25 @@ End Sub
 '
 
 Private Sub fleMusicas_Click()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
     
-        On Error GoTo fleMusicas_Click_Err
+    On Error GoTo fleMusicas_Click_Err
     
-100     MidiActual = fleMusicas.List(fleMusicas.ListIndex)
+    MidiActual = fleMusicas.List(fleMusicas.ListIndex)
 
-102     cmdAplicarYCerrar.Enabled = True
+    cmdAplicarYCerrar.Enabled = True
 
-104     If Play = False Then cmdEscuchar.Enabled = True
+    If Play = False Then cmdEscuchar.Enabled = True
     
-        Exit Sub
+    Exit Sub
 
 fleMusicas_Click_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "frmMusica.fleMusicas_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmMusica.fleMusicas_Click", Erl)
 
-108     Resume Next
+    Resume Next
     
 End Sub
 

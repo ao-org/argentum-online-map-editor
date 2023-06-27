@@ -148,38 +148,38 @@ Attribute VB_Exposed = False
 
 Private Sub Botones_Click(Index As Integer)
     
-        On Error GoTo Botones_Click_Err
+    On Error GoTo Botones_Click_Err
 
-100     Select Case Index
+    Select Case Index
 
-            Case 0
-102             Call modIndices.CargarIndicesDeGraficos
+        Case 0
+            Call modIndices.CargarIndicesDeGraficos
 
-104         Case 1
-106             Call modIndices.CargarIndicesSuperficie
+        Case 1
+            Call modIndices.CargarIndicesSuperficie
 
-108         Case 2
-110             Call modIndices.CargarIndicesDeCuerpos
+        Case 2
+            Call modIndices.CargarIndicesDeCuerpos
 
-112         Case 3
-114             Call modIndices.CargarIndicesDeCabezas
+        Case 3
+            Call modIndices.CargarIndicesDeCabezas
 
-116         Case 4
-118             Call modIndices.CargarIndicesTriggers
+        Case 4
+            Call modIndices.CargarIndicesTriggers
 
-120         Case 5
-122             Call modIndices.CargarIndicesOBJ
+        Case 5
+            Call modIndices.CargarIndicesOBJ
 
-124         Case 6
-126             Call modIndices.CargarIndicesNPC
+        Case 6
+            Call modIndices.CargarIndicesNPC
 
-        End Select
+    End Select
     
-        Exit Sub
+    Exit Sub
 
 Botones_Click_Err:
-128     Call RegistrarError(Err.Number, Err.Description, "frmActualizarIndices.Botones_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmActualizarIndices.Botones_Click", Erl)
 
-130     Resume Next
+    Resume Next
     
 End Sub
