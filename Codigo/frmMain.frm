@@ -994,6 +994,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":9FCA
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -9372,7 +9373,11 @@ Private Sub renderer_MouseMove(Button As Integer, _
 108         frmConfigSup.mAncho.Text = "0"
 110         frmConfigSup.mLargo.Text = "0"
 112         FrmMain.cGrh.Text = Clipboard.GetText()
-114         Call fPreviewGrh(FrmMain.cGrh.Text)
+            
+            If IsNumeric(FrmMain.cGrh.Text) Then
+                Call fPreviewGrh(FrmMain.cGrh.Text)
+            End If
+
 116         Call VistaPreviaDeSup
 118         Clipboard.Clear
 120         Debug.Print "portapapeles="; Clipboard.GetText()

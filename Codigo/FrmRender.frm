@@ -2092,7 +2092,6 @@ Private Sub SaveAllErrores_Timer()
 
                 If Not isBlocked Then
                     If FrmRender.chkArboles.Value = 1 Then
-                        If isBlocked = True Then
                             If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then MapData(X - 1, y).Blocked = 15
                             If X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Then MapData(X + 1, y).Blocked = 15
                             If y - 1 > 0 And MapData(X, y).Blocked = 0 Then MapData(X, y).Blocked = 15
@@ -2101,7 +2100,6 @@ Private Sub SaveAllErrores_Timer()
                             If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then MapData(X, y - 1).Blocked = 15
                             MapInfo.Changed = 1
                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban varios Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
-                        End If
 
                     Else
 
