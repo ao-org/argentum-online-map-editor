@@ -2814,7 +2814,7 @@ Private Sub CreateButtonRegion()
 ExitRegionCreator:
         Exit Sub
 
-302 LopOffCorners1:         ' left side top/bottom corners (Java/Win3.x)
+302 LopOffCorners1:                                 ' left side top/bottom corners (Java/Win3.x)
 
 304     If myProps.bBackStyle = 3 Then
 306         rgnA = CreateRectRgn(0, ScaleHeight, 1, ScaleHeight - 1)
@@ -2829,7 +2829,7 @@ ExitRegionCreator:
 316     CombineRgn rgn2Use, rgn2Use, rgnA, RGN_DIFF
 318     DeleteObject rgnA
 320     Return
-322 LopOffCorners2:         ' right side top/bottom corners (Java/Win3.x)
+322 LopOffCorners2:                                 ' right side top/bottom corners (Java/Win3.x)
 
 324     If myProps.bBackStyle = 3 Then
 326         rgnA = CreateRectRgn(ScaleWidth, 0, ScaleWidth - 1, 1)
@@ -2844,7 +2844,7 @@ ExitRegionCreator:
 336     CombineRgn rgn2Use, rgn2Use, rgnA, RGN_DIFF
 338     DeleteObject rgnA
 340     Return
-342 LopOffCorners3:         ' left side top/bottom corners (XP/Mac)
+342 LopOffCorners3:                                 ' left side top/bottom corners (XP/Mac)
 344     ptTRI(0).X = 0
 346     ptTRI(0).y = 0
 348     ptTRI(1).X = 2
@@ -2864,7 +2864,7 @@ ExitRegionCreator:
 376     CombineRgn rgn2Use, rgn2Use, rgnA, RGN_DIFF
 378     DeleteObject rgnA
 380     Return
-382 LopOffCorners4:         ' right side top/bottom corners (XP/Mac)
+382 LopOffCorners4:                                 ' right side top/bottom corners (XP/Mac)
 384     ptTRI(0).X = ScaleWidth
 386     ptTRI(0).y = 0
 388     ptTRI(1).X = ScaleWidth - 2

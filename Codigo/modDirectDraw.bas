@@ -1365,7 +1365,7 @@ Public Sub CopiarSeleccionCasa()
 120             SeleccionMap(X, y) = MapData(X + SeleccionIX, y + SeleccionIY)
             Next
         Next
-122     MapInfo.Changed = 1
+122     'MapInfo.Changed = 1
     
         Exit Sub
 
@@ -1377,28 +1377,32 @@ CopiarSeleccionCasa_Err:
 End Sub
 
 Public Sub CopiarSeleccion()
+
         '*************************************************
         'Author: Loopzer
         'Last modified: 21/11/07
         '*************************************************
         'podria usar copy mem , pero por las dudas no XD
-    
+        '<EhHeader>
         On Error GoTo CopiarSeleccion_Err
-    
+
+        '</EhHeader>
+
         Dim X As Integer
 
         Dim y As Integer
 
-100     Debug.Print
-102     Seleccionando = False
-104     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
-106     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
+100     Seleccionando = False
+102     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
+104     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
     
-108     Debug.Print SeleccionIX
-110     Debug.Print SeleccionFX
+106     Debug.Print SeleccionIX
+108     Debug.Print SeleccionFX
     
-112     Debug.Print SeleccionIY
-114     Debug.Print SeleccionFY
+110     Debug.Print SeleccionIY
+112     Debug.Print SeleccionFY
+
+114     If SeleccionFY = 0 And SeleccionIY = 0 And SeleccionFX = 0 And SeleccionIX = 0 Then Exit Sub
     
 116     ReDim SeleccionMap(SeleccionAncho, SeleccionAlto) As MapBlock
 
@@ -1410,12 +1414,16 @@ Public Sub CopiarSeleccion()
 124     MapInfo.Changed = 1
     
         Exit Sub
+    
+        '<EhFooter>
+        Exit Sub
 
 CopiarSeleccion_Err:
-126     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.CopiarSeleccion", Erl)
+        MsgBox Err.Description & vbCrLf & "in WorldEditor.modDirectDraw.CopiarSeleccion " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
 
-128     Resume Next
-    
+        Resume Next
+
+        '</EhFooter>
 End Sub
 
 Public Sub GenerarVista()

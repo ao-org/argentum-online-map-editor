@@ -467,8 +467,11 @@ End Sub
 ' @param Map Especifica el Path del mapa
 
 Public Sub MapaV3_Cargar(ByVal Map As String)
-    
+
+        '<EhHeader>
         On Error GoTo MapaV3_Cargar_Err
+
+        '</EhHeader>
 
         Dim loopc       As Integer
 
@@ -671,12 +674,16 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
 254     MapaCargado = True
     
         Exit Sub
+    
+        '<EhFooter>
+        Exit Sub
 
 MapaV3_Cargar_Err:
-256     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapaV3_Cargar", Erl)
+        MsgBox Err.Description & vbCrLf & "in WorldEditor.modMapIO.MapaV3_Cargar " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
 
-258     Resume Next
-    
+        Resume Next
+
+        '</EhFooter>
 End Sub
 
 Public Sub MapaV2_Cargar(ByVal Map As String)

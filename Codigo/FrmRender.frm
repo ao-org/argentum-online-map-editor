@@ -630,14 +630,22 @@ Dim Este   As Integer
 Dim Oeste  As Integer
 
 Dim MapSup
+
 Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
-        Dim sectionName As String
-        Dim keyName As String
-        Dim DefaultValue As String
-        Dim returnedString As String
+
+        Dim sectionName     As String
+
+        Dim keyName         As String
+
+        Dim DefaultValue    As String
+
+        Dim returnedString  As String
+
         Dim numberStrings() As String
-        Dim numbers() As Long
-        Dim i As Long
+
+        Dim numbers()       As Long
+
+        Dim i               As Long
 
 100     sectionName = "Numeros"
 102     keyName = "Valores"
@@ -648,19 +656,22 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 110     ReDim numbers(0 To UBound(numberStrings))
 
 112     For i = 0 To UBound(numberStrings)
+
 114         If IsNumeric(Trim(numberStrings(i))) Then
 116             numbers(i) = CLng(Trim(numberStrings(i)))
             Else
                 ' Depurar el valor en el índice problemático
 118             Debug.Print "Valor problemático en el índice " & i & ": " & numberStrings(i)
+
                 ' Asignar un valor predeterminado o manejar el error según sea necesario
                 'numbers(i) = 0 ' Valor predeterminado en caso de error
             End If
+
 120     Next i
 
 122     ReadNumbersFromIni = numbers
-End Function
 
+End Function
 
 Private Function ReadIniFile(ByVal Section As String, _
                              ByVal key As String, _
@@ -1304,6 +1315,9 @@ Private Sub SaveAll_Timer()
 End Sub
 
 Private Sub SaveAllErrores_Timer()
+    '<EhHeader>
+    On Error Resume Next
+    '</EhHeader>
 
     'Call FixMapas.FixAllErrores
     Dim X As Integer, y As Integer, BordeX As Integer, BordeY As Integer
@@ -1355,7 +1369,7 @@ Private Sub SaveAllErrores_Timer()
     ' Leer los números del tercer archivo INI
     numbers3 = ReadNumbersFromIni(iniFilePath3)
     
-     Dim validGrhIndexTriple() As Long
+    Dim validGrhIndexTriple() As Long
 
     validGrhIndexTriple = numbers3
     
@@ -1403,7 +1417,7 @@ Private Sub SaveAllErrores_Timer()
     For y = YMinMapSize + BordeY To YMaxMapSize - BordeY
         For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
 
-            Call ModParticulas.FixLuces(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
+            ' borrar  Call ModParticulas.FixLuces(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
             
             ModCasas.FixCasas X, y, handle, Norte, Sur, Este, Oeste
 
@@ -1417,28 +1431,31 @@ Private Sub SaveAllErrores_Timer()
                 MapData(X - 1, y).Blocked = 15
                 MapData(X + 1, y).Blocked = 15
                 MapInfo.Changed = 1
+
             End If
             
             If IndexOf(validGrhIndexDoble, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0 Then
                 MapData(X, y).Blocked = 15
                 MapInfo.Changed = 1
+
             End If
             
             If IndexOf(validGrhIndex, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0 Then
                 MapData(X, y).Blocked = 15
                 MapInfo.Changed = 1
+
             End If
 
-            If IndexOf(validGrhIndex5, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0 Then
-            Debug.Print "Encontre para poner una Particula"
-            Call modBloqEspecial.Particulas(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
-            End If
+            If (IndexOf(validGrhIndex5, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, y).Graphic(4).grhindex) > -1 And MapData(X, y).Graphic(4).grhindex <> 0) Then
             
+                Debug.Print "Encontré para poner una Particula"
+                Call modBloqEspecial.Particulas(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
+            
+            End If
 
             '**********************************************************************************************************************
             'Bloqueos Triple Doble y comun
             '**********************************************************************************************************************
-
 
             '**********************************************************************************************************************
             'Puertas Comunes
@@ -2067,60 +2084,64 @@ Private Sub SaveAllErrores_Timer()
             '**************************************************************************************************
             'Pinos del Polo
             '**************************************************************************************************
-            If MapData(X, y).Graphic(3).grhindex = 12166 Or MapData(X, y).Graphic(3).grhindex = 12168 Or MapData(X, y).Graphic(3).grhindex = 12165 Or MapData(X, y).Graphic(3).grhindex = 12169 Then  'bloques de 4 y 3 arriba
-                If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Or Not FrmRender.IsBlock(X + 1, y) Or Not FrmRender.IsBlock(X, y - 1) Or Not FrmRender.IsBlock(X - 1, y - 1) Or Not FrmRender.IsBlock(X + 1, y - 1) Or Not FrmRender.IsBlock(X + 2, y - 1) Or Not FrmRender.IsBlock(X - 2, y - 1) Then
-                    If FrmRender.chkArboles.Value = 1 Then
-                        MapData(X, y).Blocked = 15
-                        MapInfo.Changed = 1
+            If MapData(X, y).Graphic(3).grhindex = 12581 Or MapData(X, y).Graphic(3).grhindex = 12170 Or MapData(X, y).Graphic(3).grhindex = 12175 Or MapData(X, y).Graphic(3).grhindex = 12166 Or MapData(X, y).Graphic(3).grhindex = 12168 Or MapData(X, y).Graphic(3).grhindex = 12165 Or MapData(X, y).Graphic(3).grhindex = 12169 Then
 
-                        If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then MapData(X - 1, y).Blocked = 15
-                        If X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Then MapData(X + 1, y).Blocked = 15
-                        If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then MapData(X, y - 1).Blocked = 15
-                        '                        If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
-                        '                        If (X - 2 > 0 And y - 1 > 0) Then MapData(X - 2, y - 1).Blocked = 15
-                        '                        If (X + 1 < 100 And y - 1 > 0) Then MapData(X + 1, y - 1).Blocked = 15
-                        '                        If (X + 2 < 100 And y - 1 > 0) Then MapData(X + 2, y - 1).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                Dim isBlocked As Boolean
+
+                isBlocked = FrmRender.IsBlock(X, y) And FrmRender.IsBlock(X - 1, y) And FrmRender.IsBlock(X + 1, y) And FrmRender.IsBlock(X, y - 1) And FrmRender.IsBlock(X - 1, y - 1) And FrmRender.IsBlock(X + 1, y - 1)
+
+                If Not isBlocked Then
+                    If FrmRender.chkArboles.Value = 1 Then
+                        If isBlocked = True Then
+                            If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then MapData(X - 1, y).Blocked = 15
+                            If X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Then MapData(X + 1, y).Blocked = 15
+                            If y - 1 > 0 And MapData(X, y).Blocked = 0 Then MapData(X, y).Blocked = 15
+                            If X - 1 > 0 And MapData(X - 1, y - 1).Blocked = 0 Then MapData(X - 1, y - 1).Blocked = 15
+                            If X + 1 < 100 And MapData(X + 1, y - 1).Blocked = 0 Then MapData(X + 1, y - 1).Blocked = 15
+                            If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then MapData(X, y - 1).Blocked = 15
+                            MapInfo.Changed = 1
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban varios Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        End If
+
                     Else
 
-                        If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Or X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Or y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X - 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
+                        Dim printString As String
+
+                        If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X - 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            Print #handle, printString
 
                         End If
 
-                        '                           If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
-                        '                           If (X - 2 > 0 And y - 1 > 0) Then MapData(X - 2, y - 1).Blocked = 15
-                        '                           If (X + 1 < 100 And y - 1 > 0) Then MapData(X + 1, y - 1).Blocked = 15
-                        '                           If (X + 2 < 100 And y - 1 > 0) Then MapData(X + 2, y - 1).Blocked = 15
-                    End If
+                        If X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Then
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X + 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            Print #handle, printString
 
-                End If
+                        End If
 
-            End If
+                        If y - 1 > 0 And MapData(X, y).Blocked = 0 Then
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            Print #handle, printString
 
-            '**************************************************************************************************
-            'Pinos del Polo
-            '**************************************************************************************************
-            If MapData(X, y).Graphic(3).grhindex = 12581 Or MapData(X, y).Graphic(3).grhindex = 12170 Or MapData(X, y).Graphic(3).grhindex = 12175 Then   'bloques de 3 y 3 arriba
-                If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Or Not FrmRender.IsBlock(X + 1, y) Or Not FrmRender.IsBlock(X, y - 1) Or Not FrmRender.IsBlock(X - 1, y - 1) Or Not FrmRender.IsBlock(X + 1, y - 1) Then
-                    If FrmRender.chkArboles.Value = 1 Then
-                        MapData(X, y).Blocked = 15
-                        MapInfo.Changed = 1
+                        End If
 
-                        If X - 1 > 0 Then MapData(X - 1, y).Blocked = 15
-                        If X + 1 < 100 Then MapData(X + 1, y).Blocked = 15
-                        If y - 1 > 0 Then MapData(X, y - 1).Blocked = 15
-                        If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
-                        If (X + 1 < 100 And y - 1 > 0) Then MapData(X + 1, y - 1).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
-                    Else
+                        If X - 1 > 0 And MapData(X - 1, y - 1).Blocked = 0 Then
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X - 1 & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            Print #handle, printString
 
-                        If X - 1 > 0 Then MapData(X - 1, y).Blocked = 15
-                        If X + 1 < 100 Then MapData(X + 1, y).Blocked = 15
-                        If y - 1 > 0 Then MapData(X, y - 1).Blocked = 15
-                        If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
-                        If (X + 1 < 100 And y - 1 > 0) Then MapData(X + 1, y - 1).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
+                        End If
+
+                        If X + 1 < 100 And MapData(X + 1, y - 1).Blocked = 0 Then
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X + 1 & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            Print #handle, printString
+
+                        End If
+
+                        If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            Print #handle, printString
+
+                        End If
 
                     End If
 
@@ -2599,9 +2620,9 @@ Public Sub ListadoNpcs_Timer()
             'Listado NPCs
             '*************************************************************************************************
 
-            '                If MapData(X, y).NPCIndex >= 700 And MapData(X, y).NPCIndex <= 720 Then
-            '                        Print #handle, FrmMain.MapPest(4).Caption & ";Posición;" & X & ", " & y & ";NPC Nº; " & MapData(X, y).NPCIndex & ";Nombre;" & NpcData(MapData(X, y).NPCIndex).Name
-            '                End If
+'                If MapData(X, y).NPCIndex >= 700 And MapData(X, y).NPCIndex <= 720 Then
+'                        Print #handle, FrmMain.MapPest(4).Caption & ";Posición;" & X & ", " & y & ";NPC Nº; " & MapData(X, y).NPCIndex & ";Nombre;" & NpcData(MapData(X, y).NPCIndex).Name
+'                End If
 
             If MapData(X, y).NPCIndex > 0 Then
                 Print #handle, FrmMain.MapPest(4).Caption & ";Posición;" & X & ", " & y & ";NPC Nº; " & MapData(X, y).NPCIndex & ";Nombre;" & NpcData(MapData(X, y).NPCIndex).Name
@@ -2609,7 +2630,6 @@ Public Sub ListadoNpcs_Timer()
             End If
 
             'End If
-
         Next
 
     Next

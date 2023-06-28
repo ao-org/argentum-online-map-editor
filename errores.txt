@@ -1,3 +1,0 @@
-mapa511 ::: Se coloca Partícula en: 41, 67 :::: : 273
-mapa511 ::: Se coloca Luz en: 41, 70 :::: Rango de: 103
-mapa511 ::: Se coloca Partícula en: 47, 67 :::: : 274
