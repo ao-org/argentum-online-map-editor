@@ -122,173 +122,173 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Optimizar()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 16/10/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 16/10/06
+        '*************************************************
     
-    On Error GoTo Optimizar_Err
+        On Error GoTo Optimizar_Err
     
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
+100     If Not MapaCargado Then
+            Exit Sub
+
+        End If
+
+        ' Quita Translados Bloqueados
+        ' Quita Trigger's Bloqueados
+        ' Quita Trigger's en Translados
+        ' Quita NPCs, Objetos y Translados en los Bordes Exteriores
+        ' Mapea Arboles, Carteles, Foros y Yacimientos que no esten en la 3ra Capa
+
+102     modEdicion.Deshacer_Add "Aplicar Optimizacion del Mapa" ' Hago deshacer
+
+104     For y = YMinMapSize To YMaxMapSize
+106         For X = XMinMapSize To XMaxMapSize
+
+                ' ** Quitar NPCs, Objetos y Translados en los Bordes Exteriores
+108             If (X < 12 Or X > 88 Or y < 10 Or y > 91) And chkQuitarTodoBordes.Value = 1 Then
+
+                    'Quitar NPCs
+110                 If MapData(X, y).NPCIndex > 0 Then
+112                     EraseChar MapData(X, y).CharIndex
+114                     MapData(X, y).NPCIndex = 0
+
+                    End If
+
+                    ' Quitar Objetos
+116                 MapData(X, y).OBJInfo.objindex = 0
+118                 MapData(X, y).OBJInfo.Amount = 0
+120                 MapData(X, y).ObjGrh.grhindex = 0
+                    ' Quitar Translados
+122                 MapData(X, y).TileExit.Map = 0
+124                 MapData(X, y).TileExit.X = 0
+126                 MapData(X, y).TileExit.y = 0
+                    ' Quitar Triggers
+128                 MapData(X, y).Trigger = 0
+
+                End If
+
+                ' ** Quitar Translados y Triggers en Bloqueo
+130             If MapData(X, y).Blocked = &HF Then
+132                 If MapData(X, y).TileExit.Map <> 0 And chkQuitarTrans.Value = 1 Then ' Quita Translado Bloqueado
+134                     MapData(X, y).TileExit.Map = 0
+136                     MapData(X, y).TileExit.y = 0
+138                     MapData(X, y).TileExit.X = 0
+140                 ElseIf MapData(X, y).Trigger > 0 And chkQuitarTrigBloq.Value = 1 Then ' Quita Trigger Bloqueado
+142                     MapData(X, y).Trigger = 0
+
+                    End If
+
+                End If
+
+                ' ** Quitar Triggers en Translado
+144             If MapData(X, y).TileExit.Map <> 0 And chkQuitarTrigTrans.Value = 1 Then
+146                 If MapData(X, y).Trigger > 0 Then ' Quita Trigger en Translado
+148                     MapData(X, y).Trigger = 0
+
+                    End If
+
+                End If
+
+                ' ** Mapea Arboles, Carteles, Foros y Yacimientos que no esten en la 3ra Capa
+150             If MapData(X, y).OBJInfo.objindex > 0 And (chkMapearArbolesEtc.Value = 1 Or chkBloquearArbolesEtc.Value = 1) Then
+
+152                 Select Case ObjData(MapData(X, y).OBJInfo.objindex).ObjType
+
+                        Case 4, 10, 22  ' Arboles,  Foros, Yacimientos
+
+154                         If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
+156                             MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+
+                            End If
+
+158                         If chkBloquearArbolesEtc.Value = 1 And MapData(X, y).Blocked = 0 Then
+160                             MapData(X, y).Blocked = 15
+
+                            End If
+
+162                     Case 8 '  Carteles
+
+164                         If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
+166                             MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+
+                            End If
+
+168                         If chkBloquearArbolesEtc.Value = 1 Then
+                            
+170                             If (MapData(X, y).Blocked <> 1) Then
+172                                 MapData(X, y).Blocked = 1
+174                                 MapInfo.Changed = 1
+
+                                End If
+                            
+176                             If (MapData(X, y + 1).Blocked <> 4) Then
+178                                 MapData(X, y + 1).Blocked = 4
+180                                 MapInfo.Changed = 1
+
+                                End If
+                        
+                            End If
+
+                    End Select
+
+                End If
+
+                ' ** Mapea Arboles, Carteles, Foros y Yacimientos que no esten en la 3ra Capa
+182         Next X
+184     Next y
+
+        'Set changed flag
+    
         Exit Sub
 
-    End If
-
-    ' Quita Translados Bloqueados
-    ' Quita Trigger's Bloqueados
-    ' Quita Trigger's en Translados
-    ' Quita NPCs, Objetos y Translados en los Bordes Exteriores
-    ' Mapea Arboles, Carteles, Foros y Yacimientos que no esten en la 3ra Capa
-
-    modEdicion.Deshacer_Add "Aplicar Optimizacion del Mapa" ' Hago deshacer
-
-    For y = YMinMapSize To YMaxMapSize
-        For X = XMinMapSize To XMaxMapSize
-
-            ' ** Quitar NPCs, Objetos y Translados en los Bordes Exteriores
-            If (X < 12 Or X > 88 Or y < 10 Or y > 91) And chkQuitarTodoBordes.Value = 1 Then
-
-                'Quitar NPCs
-                If MapData(X, y).NPCIndex > 0 Then
-                    EraseChar MapData(X, y).CharIndex
-                    MapData(X, y).NPCIndex = 0
-
-                End If
-
-                ' Quitar Objetos
-                MapData(X, y).OBJInfo.objindex = 0
-                MapData(X, y).OBJInfo.Amount = 0
-                MapData(X, y).ObjGrh.grhindex = 0
-                ' Quitar Translados
-                MapData(X, y).TileExit.Map = 0
-                MapData(X, y).TileExit.X = 0
-                MapData(X, y).TileExit.y = 0
-                ' Quitar Triggers
-                MapData(X, y).Trigger = 0
-
-            End If
-
-            ' ** Quitar Translados y Triggers en Bloqueo
-            If MapData(X, y).Blocked = &HF Then
-                If MapData(X, y).TileExit.Map <> 0 And chkQuitarTrans.Value = 1 Then ' Quita Translado Bloqueado
-                    MapData(X, y).TileExit.Map = 0
-                    MapData(X, y).TileExit.y = 0
-                    MapData(X, y).TileExit.X = 0
-                ElseIf MapData(X, y).Trigger > 0 And chkQuitarTrigBloq.Value = 1 Then ' Quita Trigger Bloqueado
-                    MapData(X, y).Trigger = 0
-
-                End If
-
-            End If
-
-            ' ** Quitar Triggers en Translado
-            If MapData(X, y).TileExit.Map <> 0 And chkQuitarTrigTrans.Value = 1 Then
-                If MapData(X, y).Trigger > 0 Then ' Quita Trigger en Translado
-                    MapData(X, y).Trigger = 0
-
-                End If
-
-            End If
-
-            ' ** Mapea Arboles, Carteles, Foros y Yacimientos que no esten en la 3ra Capa
-            If MapData(X, y).OBJInfo.objindex > 0 And (chkMapearArbolesEtc.Value = 1 Or chkBloquearArbolesEtc.Value = 1) Then
-
-                Select Case ObjData(MapData(X, y).OBJInfo.objindex).ObjType
-
-                    Case 4, 10, 22  ' Arboles,  Foros, Yacimientos
-
-                        If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
-                            MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
-
-                        End If
-
-                        If chkBloquearArbolesEtc.Value = 1 And MapData(X, y).Blocked = 0 Then
-                            MapData(X, y).Blocked = 15
-
-                        End If
-
-                    Case 8 '  Carteles
-
-                        If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
-                            MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
-
-                        End If
-
-                        If chkBloquearArbolesEtc.Value = 1 Then
-                            
-                            If (MapData(X, y).Blocked <> 1) Then
-                                MapData(X, y).Blocked = 1
-                                MapInfo.Changed = 1
-
-                            End If
-                            
-                            If (MapData(X, y + 1).Blocked <> 4) Then
-                                MapData(X, y + 1).Blocked = 4
-                                MapInfo.Changed = 1
-
-                            End If
-                        
-                        End If
-
-                End Select
-
-            End If
-
-            ' ** Mapea Arboles, Carteles, Foros y Yacimientos que no esten en la 3ra Capa
-        Next X
-    Next y
-
-    'Set changed flag
-    
-    Exit Sub
-
 Optimizar_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.Optimizar", Erl)
+186     Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.Optimizar", Erl)
 
-    Resume Next
+188     Resume Next
     
 End Sub
 
 Private Sub cCancelar_Click()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 22/09/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 22/09/06
+        '*************************************************
     
-    On Error GoTo cCancelar_Click_Err
+        On Error GoTo cCancelar_Click_Err
     
-    Unload Me
+100     Unload Me
     
-    Exit Sub
+        Exit Sub
 
 cCancelar_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.cCancelar_Click", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.cCancelar_Click", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Sub
 
 Public Sub cOptimizar_Click()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 22/09/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 22/09/06
+        '*************************************************
     
-    On Error GoTo cOptimizar_Click_Err
+        On Error GoTo cOptimizar_Click_Err
     
-    Call Optimizar
-    MapInfo.Changed = 1
+100     Call Optimizar
+102     MapInfo.Changed = 1
     
-    Exit Sub
+        Exit Sub
 
 cOptimizar_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.cOptimizar_Click", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.cOptimizar_Click", Erl)
 
-    Resume Next
+106     Resume Next
     
 End Sub
 

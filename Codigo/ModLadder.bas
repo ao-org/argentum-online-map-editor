@@ -57,75 +57,75 @@ Declare Function SetWindowPos _
 
 Public Function SetTopMostWindow(hWnd As Long, Topmost As Boolean) As Long
     
-    On Error GoTo SetTopMostWindow_Err
+        On Error GoTo SetTopMostWindow_Err
 
-    If Topmost = True Then 'Make the window topmost
-        SetTopMostWindow = SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, FLAGS)
-    Else
-        SetTopMostWindow = SetWindowPos(hWnd, HWND_NOTOPMOST, 0, 0, 0, 0, FLAGS)
-        SetTopMostWindow = False
+100     If Topmost = True Then 'Make the window topmost
+102         SetTopMostWindow = SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, FLAGS)
+        Else
+104         SetTopMostWindow = SetWindowPos(hWnd, HWND_NOTOPMOST, 0, 0, 0, 0, FLAGS)
+106         SetTopMostWindow = False
 
-    End If
+        End If
     
-    Exit Function
+        Exit Function
 
 SetTopMostWindow_Err:
-    Call RegistrarError(Err.Number, Err.Description, "ModLadder.SetTopMostWindow", Erl)
+108     Call RegistrarError(Err.Number, Err.Description, "ModLadder.SetTopMostWindow", Erl)
 
-    Resume Next
+110     Resume Next
     
 End Function
 
 Public Sub Obtener_RGB(ByVal color As Long, Rojo As Byte, Verde As Byte, Azul As Byte)
     
-    On Error GoTo Obtener_RGB_Err
+        On Error GoTo Obtener_RGB_Err
     
-    Azul = (color And 16711680) / 65536
-    Verde = (color And 65280) / 256
-    Rojo = color And 255
+100     Azul = (color And 16711680) / 65536
+102     Verde = (color And 65280) / 256
+104     Rojo = color And 255
     
-    Exit Sub
+        Exit Sub
 
 Obtener_RGB_Err:
-    Call RegistrarError(Err.Number, Err.Description, "ModLadder.Obtener_RGB", Erl)
+106     Call RegistrarError(Err.Number, Err.Description, "ModLadder.Obtener_RGB", Erl)
 
-    Resume Next
+108     Resume Next
     
 End Sub
 
 Public Function General_Get_Temp_Dir() As String
-    '**************************************************************
-    'Author: Augusto José Rando
-    'Last Modify Date: 6/11/2005
-    'Gets windows temporary directory
-    '**************************************************************
+        '**************************************************************
+        'Author: Augusto José Rando
+        'Last Modify Date: 6/11/2005
+        'Gets windows temporary directory
+        '**************************************************************
     
-    On Error GoTo General_Get_Temp_Dir_Err
+        On Error GoTo General_Get_Temp_Dir_Err
     
-    Dim s As String
+        Dim s As String
 
-    Dim c As Long
+        Dim c As Long
 
-    s = Space$(MAX_LENGTH)
-    c = GetTempPath(MAX_LENGTH, s)
+100     s = Space$(MAX_LENGTH)
+102     c = GetTempPath(MAX_LENGTH, s)
 
-    If c > 0 Then
-        If c > Len(s) Then
-            s = Space$(c + 1)
-            c = GetTempPath(MAX_LENGTH, s)
+104     If c > 0 Then
+106         If c > Len(s) Then
+108             s = Space$(c + 1)
+110             c = GetTempPath(MAX_LENGTH, s)
+
+            End If
 
         End If
 
-    End If
-
-    General_Get_Temp_Dir = IIf(c > 0, Left$(s, c), "")
+112     General_Get_Temp_Dir = IIf(c > 0, Left$(s, c), "")
     
-    Exit Function
+        Exit Function
 
 General_Get_Temp_Dir_Err:
-    Call RegistrarError(Err.Number, Err.Description, "ModLadder.General_Get_Temp_Dir", Erl)
+114     Call RegistrarError(Err.Number, Err.Description, "ModLadder.General_Get_Temp_Dir", Erl)
 
-    Resume Next
+116     Resume Next
     
 End Function
 
@@ -138,43 +138,43 @@ Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
                      Optional ByVal italic As Boolean = False, _
                      Optional ByVal bCrLf As Boolean = False)
     
-    On Error GoTo AddtoRichTextBox_Err
+        On Error GoTo AddtoRichTextBox_Err
 
-    '******************************************
-    'Adds text to a Richtext box at the bottom.
-    'Automatically scrolls to new text.
-    'Text box MUST be multiline and have a 3D
-    'apperance!
-    'Pablo (ToxicWaste) 01/26/2007 : Now the list refeshes properly.
-    'Juan Martín Sotuyo Dodero (Maraxus) 03/29/2007 : Replaced ToxicWaste's code for extra performance.
-    '******************************************r
-    With RichTextBox
+        '******************************************
+        'Adds text to a Richtext box at the bottom.
+        'Automatically scrolls to new text.
+        'Text box MUST be multiline and have a 3D
+        'apperance!
+        'Pablo (ToxicWaste) 01/26/2007 : Now the list refeshes properly.
+        'Juan Martín Sotuyo Dodero (Maraxus) 03/29/2007 : Replaced ToxicWaste's code for extra performance.
+        '******************************************r
+100     With RichTextBox
 
-        If Len(.Text) > 1000 Then
-            'Get rid of first line
-            .SelStart = InStr(1, .Text, vbCrLf) + 1
-            .SelLength = Len(.Text) - .SelStart + 2
-            .TextRTF = .SelRTF
+102         If Len(.Text) > 1000 Then
+                'Get rid of first line
+104             .SelStart = InStr(1, .Text, vbCrLf) + 1
+106             .SelLength = Len(.Text) - .SelStart + 2
+108             .TextRTF = .SelRTF
 
-        End If
+            End If
         
-        .SelStart = Len(RichTextBox.Text)
-        .SelLength = 0
-        .SelBold = bold
-        .SelItalic = italic
+110         .SelStart = Len(RichTextBox.Text)
+112         .SelLength = 0
+114         .SelBold = bold
+116         .SelItalic = italic
         
-        If Not red = -1 Then .SelColor = RGB(red, green, blue)
+118         If Not red = -1 Then .SelColor = RGB(red, green, blue)
         
-        .SelText = IIf(bCrLf, Text, Text & vbCrLf)
+120         .SelText = IIf(bCrLf, Text, Text & vbCrLf)
         
-    End With
+        End With
     
-    Exit Sub
+        Exit Sub
 
 AddtoRichTextBox_Err:
-    Call RegistrarError(Err.Number, Err.Description, "ModLadder.AddtoRichTextBox", Erl)
+122     Call RegistrarError(Err.Number, Err.Description, "ModLadder.AddtoRichTextBox", Erl)
 
-    Resume Next
+124     Resume Next
     
 End Sub
 

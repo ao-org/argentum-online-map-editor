@@ -1028,194 +1028,194 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub Aplicar_Click(Index As Integer)
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Aplicar_Click_Err
+        On Error GoTo Aplicar_Click_Err
     
-    Dim i As Byte
+        Dim i As Byte
 
-    cmdAplicar.Enabled = False
+100     cmdAplicar.Enabled = False
 
-    For i = 0 To 3
+102     For i = 0 To 3
 
-        If Aplicar(i).Value = 1 Then cmdAplicar.Enabled = True
-    Next
+104         If Aplicar(i).Value = 1 Then cmdAplicar.Enabled = True
+        Next
     
-    Exit Sub
+        Exit Sub
 
 Aplicar_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Aplicar_Click", Erl)
+106     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Aplicar_Click", Erl)
 
-    Resume Next
+108     Resume Next
     
 End Sub
 
 Private Sub cmdAplicar_Click()
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
-    On Error Resume Next
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
+        On Error Resume Next
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    If Not MapaCargado Then
-        Exit Sub
+100     If Not MapaCargado Then
+            Exit Sub
 
-    End If
+        End If
 
-    modEdicion.Deshacer_Add "Insertar Translados a mapas Adyasentes" ' Hago deshacer
+102     modEdicion.Deshacer_Add "Insertar Translados a mapas Adyasentes" ' Hago deshacer
 
-    ' ARRIBA
-    If Mapa(0).Text > -1 And Aplicar(0).Value = 1 Then
-        y = PosLim(1).Text
+        ' ARRIBA
+104     If Mapa(0).Text > -1 And Aplicar(0).Value = 1 Then
+106         y = PosLim(1).Text
 
-        For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
+108         For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
 
-            If (MapData(X, y).Blocked And &HF) <> &HF Then
-                MapData(X, y).TileExit.Map = Mapa(0).Text
+110             If (MapData(X, y).Blocked And &HF) <> &HF Then
+112                 MapData(X, y).TileExit.Map = Mapa(0).Text
 
-                If Mapa(0).Text = 0 Then
-                    MapData(X, y).TileExit.X = 0
-                    MapData(X, y).TileExit.y = 0
-                Else
-                    MapData(X, y).TileExit.X = X
-                    MapData(X, y).TileExit.y = PosLim(4).Text
-                    MapInfo.Changed = 1
+114                 If Mapa(0).Text = 0 Then
+116                     MapData(X, y).TileExit.X = 0
+118                     MapData(X, y).TileExit.y = 0
+                    Else
+120                     MapData(X, y).TileExit.X = X
+122                     MapData(X, y).TileExit.y = PosLim(4).Text
+124                     MapInfo.Changed = 1
 
-                End If
-
-            End If
-
-        Next
-
-    End If
-
-    ' DERECHA
-    If Mapa(1).Text > -1 And Aplicar(1).Value = 1 Then
-        X = PosLim(2).Text
-
-        For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
-
-            If (MapData(X, y).Blocked And &HF) <> &HF Then
-                MapData(X, y).TileExit.Map = Mapa(1).Text
-
-                If Mapa(1).Text = 0 Then
-                    MapData(X, y).TileExit.X = 0
-                    MapData(X, y).TileExit.y = 0
-                Else
-                    MapData(X, y).TileExit.X = PosLim(6).Text
-                    MapData(X, y).TileExit.y = y
-                    MapInfo.Changed = 1
+                    End If
 
                 End If
 
-            End If
+            Next
 
-        Next
+        End If
 
-    End If
+        ' DERECHA
+126     If Mapa(1).Text > -1 And Aplicar(1).Value = 1 Then
+128         X = PosLim(2).Text
 
-    ' ABAJO
-    If Mapa(2).Text > -1 And Aplicar(2).Value = 1 Then
-        y = PosLim(0).Text
+130         For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
 
-        For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
+132             If (MapData(X, y).Blocked And &HF) <> &HF Then
+134                 MapData(X, y).TileExit.Map = Mapa(1).Text
 
-            If (MapData(X, y).Blocked And &HF) <> &HF Then
-                MapData(X, y).TileExit.Map = Mapa(2).Text
+136                 If Mapa(1).Text = 0 Then
+138                     MapData(X, y).TileExit.X = 0
+140                     MapData(X, y).TileExit.y = 0
+                    Else
+142                     MapData(X, y).TileExit.X = PosLim(6).Text
+144                     MapData(X, y).TileExit.y = y
+146                     MapInfo.Changed = 1
 
-                If Mapa(2).Text = 0 Then
-                    MapData(X, y).TileExit.X = 0
-                    MapData(X, y).TileExit.y = 0
-                Else
-                    MapData(X, y).TileExit.X = X
-                    MapData(X, y).TileExit.y = PosLim(5).Text
-                    MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Next
-
-    End If
-
-    ' IZQUIERDA
-    If Mapa(3).Text > -1 And Aplicar(3).Value = 1 Then
-        X = PosLim(3).Text
-
-        For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
-
-            If (MapData(X, y).Blocked And &HF) <> &HF Then
-                MapData(X, y).TileExit.Map = Mapa(3).Text
-
-                If Mapa(3).Text = 0 Then
-                    MapData(X, y).TileExit.X = 0
-                    MapData(X, y).TileExit.y = 0
-                Else
-                    MapData(X, y).TileExit.X = PosLim(7).Text
-                    MapData(X, y).TileExit.y = y
-                    MapInfo.Changed = 1
+                    End If
 
                 End If
 
-            End If
+            Next
 
-        Next
+        End If
 
-    End If
+        ' ABAJO
+148     If Mapa(2).Text > -1 And Aplicar(2).Value = 1 Then
+150         y = PosLim(0).Text
 
-    'Set changed flag
-    'ver ReyarB bloqueo bordes
-    'Call modEdicion.Bloquear_Bordes
+152         For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
+
+154             If (MapData(X, y).Blocked And &HF) <> &HF Then
+156                 MapData(X, y).TileExit.Map = Mapa(2).Text
+
+158                 If Mapa(2).Text = 0 Then
+160                     MapData(X, y).TileExit.X = 0
+162                     MapData(X, y).TileExit.y = 0
+                    Else
+164                     MapData(X, y).TileExit.X = X
+166                     MapData(X, y).TileExit.y = PosLim(5).Text
+168                     MapInfo.Changed = 1
+
+                    End If
+
+                End If
+
+            Next
+
+        End If
+
+        ' IZQUIERDA
+170     If Mapa(3).Text > -1 And Aplicar(3).Value = 1 Then
+172         X = PosLim(3).Text
+
+174         For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
+
+176             If (MapData(X, y).Blocked And &HF) <> &HF Then
+178                 MapData(X, y).TileExit.Map = Mapa(3).Text
+
+180                 If Mapa(3).Text = 0 Then
+182                     MapData(X, y).TileExit.X = 0
+184                     MapData(X, y).TileExit.y = 0
+                    Else
+186                     MapData(X, y).TileExit.X = PosLim(7).Text
+188                     MapData(X, y).TileExit.y = y
+190                     MapInfo.Changed = 1
+
+                    End If
+
+                End If
+
+            Next
+
+        End If
+
+        'Set changed flag
+        'ver ReyarB bloqueo bordes
+        'Call modEdicion.Bloquear_Bordes
     
-    DoEvents
-    Unload Me
+192     DoEvents
+194     Unload Me
 
 End Sub
 
 Private Sub cmdCancelar_Click()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo cmdCancelar_Click_Err
+        On Error GoTo cmdCancelar_Click_Err
     
-    Unload Me
+100     Unload Me
     
-    Exit Sub
+        Exit Sub
 
 cmdCancelar_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.cmdCancelar_Click", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.cmdCancelar_Click", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Sub
 
 Private Sub cmdDefault_Click()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo cmdDefault_Click_Err
+        On Error GoTo cmdDefault_Click_Err
     
-    Me.PopupMenu mnuDefault
+100     Me.PopupMenu mnuDefault
     
-    Exit Sub
+        Exit Sub
 
 cmdDefault_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.cmdDefault_Click", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.cmdDefault_Click", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Sub
 
@@ -1225,326 +1225,326 @@ End Sub
 
 Private Sub LeerMapaExit()
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
-    On Error Resume Next
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
+        On Error Resume Next
 
-    Dim X As Integer
+        Dim X As Integer
 
-    Dim y As Integer
+        Dim y As Integer
 
-    ' ARRIBA
-    Mapa(0).Text = 0
-    y = PosLim(1).Text
+        ' ARRIBA
+100     Mapa(0).Text = 0
+102     y = PosLim(1).Text
 
-    For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
+104     For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Mapa(0).Text = MapData(X, y).TileExit.Map
-            Exit For
+106         If MapData(X, y).TileExit.Map <> 0 Then
+108             Mapa(0).Text = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    Aplicar(0).Value = 0
+        Next
+110     Aplicar(0).Value = 0
 
-    ' DERECHA
-    Mapa(1).Text = 0
-    X = PosLim(2).Text
+        ' DERECHA
+112     Mapa(1).Text = 0
+114     X = PosLim(2).Text
 
-    For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
+116     For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Mapa(1).Text = MapData(X, y).TileExit.Map
-            Exit For
+118         If MapData(X, y).TileExit.Map <> 0 Then
+120             Mapa(1).Text = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    Aplicar(1).Value = 0
+        Next
+122     Aplicar(1).Value = 0
 
-    ' ABAJO
-    Mapa(2).Text = 0
-    y = PosLim(0).Text
+        ' ABAJO
+124     Mapa(2).Text = 0
+126     y = PosLim(0).Text
 
-    For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
+128     For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Mapa(2).Text = MapData(X, y).TileExit.Map
-            Exit For
+130         If MapData(X, y).TileExit.Map <> 0 Then
+132             Mapa(2).Text = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    Aplicar(2).Value = 0
+        Next
+134     Aplicar(2).Value = 0
 
-    ' IZQUIERDA
-    Mapa(3).Text = 0
-    X = PosLim(3).Text
+        ' IZQUIERDA
+136     Mapa(3).Text = 0
+138     X = PosLim(3).Text
 
-    For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
+140     For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Mapa(3).Text = MapData(X, y).TileExit.Map
-            Exit For
+142         If MapData(X, y).TileExit.Map <> 0 Then
+144             Mapa(3).Text = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    Aplicar(3).Value = 0
+        Next
+146     Aplicar(3).Value = 0
 
 End Sub
 
 Private Sub Form_Load()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Form_Load_Err
+        On Error GoTo Form_Load_Err
     
-    Call mnuBasica_Click
-    frmUnionAdyacente.lblMapaAct.Caption = FrmMain.Label16.Caption
+100     Call mnuBasica_Click
+102     frmUnionAdyacente.lblMapaAct.Caption = FrmMain.Label16.Caption
     
-    Exit Sub
+        Exit Sub
 
 Form_Load_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Form_Load", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Form_Load", Erl)
 
-    Resume Next
+106     Resume Next
     
 End Sub
 
 Private Sub Mapa_Change(Index As Integer)
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo Mapa_Change_Err
+        On Error GoTo Mapa_Change_Err
     
-    Aplicar(Index).Value = 1
+100     Aplicar(Index).Value = 1
     
-    Exit Sub
+        Exit Sub
 
 Mapa_Change_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_Change", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_Change", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Sub
 
 Private Sub Mapa_KeyPress(Index As Integer, KeyAscii As Integer)
     
-    On Error GoTo Mapa_KeyPress_Err
+        On Error GoTo Mapa_KeyPress_Err
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
-    If IsNumeric(Chr(KeyAscii)) = False And KeyAscii <> 8 Then
-        KeyAscii = 0
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
+100     If IsNumeric(Chr(KeyAscii)) = False And KeyAscii <> 8 Then
+102         KeyAscii = 0
+            Exit Sub
+
+        End If
+    
         Exit Sub
 
-    End If
-    
-    Exit Sub
-
 Mapa_KeyPress_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_KeyPress", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_KeyPress", Erl)
 
-    Resume Next
+106     Resume Next
     
 End Sub
 
 Private Sub Mapa_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
     
-    On Error GoTo Mapa_KeyUp_Err
+        On Error GoTo Mapa_KeyUp_Err
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 15/10/06
-    '*************************************************
-    If LenB(Mapa(Index).Text) = 0 Then Mapa(Index).Text = 0
-    If Mapa(Index).Text > 1024 Then Mapa(Index).Text = 1024
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 15/10/06
+        '*************************************************
+100     If LenB(Mapa(Index).Text) = 0 Then Mapa(Index).Text = 0
+102     If Mapa(Index).Text > 1024 Then Mapa(Index).Text = 1024
     
-    Exit Sub
+        Exit Sub
 
 Mapa_KeyUp_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_KeyUp", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_KeyUp", Erl)
 
-    Resume Next
+106     Resume Next
     
 End Sub
 
 Private Sub mnuBasica_Click()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo mnuBasica_Click_Err
+        On Error GoTo mnuBasica_Click_Err
 
-    Call LeerMapaExit
+100     Call LeerMapaExit
     
-    Exit Sub
+        Exit Sub
 
 mnuBasica_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuBasica_Click", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuBasica_Click", Erl)
 
-    Resume Next
+104     Resume Next
     
 End Sub
 
 Private Sub mnuLegal_Click()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 02/10/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 02/10/06
+        '*************************************************
     
-    On Error GoTo mnuLegal_Click_Err
+        On Error GoTo mnuLegal_Click_Err
     
-    PosLim(0).Text = MaxYBorder
-    PosLim(1).Text = MinYBorder
-    PosLim(2).Text = MaxXBorder
-    PosLim(3).Text = MinXBorder
-    PosLim(4).Text = MaxYBorder - 1
-    PosLim(5).Text = MinYBorder + 1
-    PosLim(6).Text = MinXBorder + 1
-    PosLim(7).Text = MaxXBorder - 1
-    Call LeerMapaExit
+100     PosLim(0).Text = MaxYBorder
+102     PosLim(1).Text = MinYBorder
+104     PosLim(2).Text = MaxXBorder
+106     PosLim(3).Text = MinXBorder
+108     PosLim(4).Text = MaxYBorder - 1
+110     PosLim(5).Text = MinYBorder + 1
+112     PosLim(6).Text = MinXBorder + 1
+114     PosLim(7).Text = MaxXBorder - 1
+116     Call LeerMapaExit
     
-    Exit Sub
+        Exit Sub
 
 mnuLegal_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuLegal_Click", Erl)
+118     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuLegal_Click", Erl)
 
-    Resume Next
+120     Resume Next
     
 End Sub
 
 Private Sub mnuUlla_Click()
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo mnuUlla_Click_Err
+        On Error GoTo mnuUlla_Click_Err
     
-    PosLim(0).Text = 94
-    PosLim(1).Text = 7
-    PosLim(2).Text = 92
-    PosLim(3).Text = 9
-    PosLim(4).Text = 93
-    PosLim(5).Text = 8
-    PosLim(6).Text = 10
-    PosLim(7).Text = 91
-    Call LeerMapaExit
+100     PosLim(0).Text = 94
+102     PosLim(1).Text = 7
+104     PosLim(2).Text = 92
+106     PosLim(3).Text = 9
+108     PosLim(4).Text = 93
+110     PosLim(5).Text = 8
+112     PosLim(6).Text = 10
+114     PosLim(7).Text = 91
+116     Call LeerMapaExit
     
-    Exit Sub
+        Exit Sub
 
 mnuUlla_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuUlla_Click", Erl)
+118     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuUlla_Click", Erl)
 
-    Resume Next
+120     Resume Next
     
 End Sub
 
 Private Sub PosLim_KeyPress(Index As Integer, KeyAscii As Integer)
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo PosLim_KeyPress_Err
+        On Error GoTo PosLim_KeyPress_Err
 
-    If IsNumeric(Chr(KeyAscii)) = False And KeyAscii <> 8 Then
-        KeyAscii = 0
+100     If IsNumeric(Chr(KeyAscii)) = False And KeyAscii <> 8 Then
+102         KeyAscii = 0
+            Exit Sub
+
+        End If
+    
         Exit Sub
 
-    End If
-    
-    Exit Sub
-
 PosLim_KeyPress_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.PosLim_KeyPress", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.PosLim_KeyPress", Erl)
 
-    Resume Next
+106     Resume Next
     
 End Sub
 
 Private Sub PosLim_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 26/05/06
-    '*************************************************
-    On Error Resume Next
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 26/05/06
+        '*************************************************
+        On Error Resume Next
 
-    If LenB(PosLim(Index).Text) = 0 Then PosLim(Index).Text = 1
-    If PosLim(Index).Text > 99 Then PosLim(Index) = 99
-    If PosLim(Index).Text < 1 Then PosLim(Index) = 1
+100     If LenB(PosLim(Index).Text) = 0 Then PosLim(Index).Text = 1
+102     If PosLim(Index).Text > 99 Then PosLim(Index) = 99
+104     If PosLim(Index).Text < 1 Then PosLim(Index) = 1
 
-    Dim y As Integer
+        Dim y As Integer
 
-    Dim X As Integer
+        Dim X As Integer
 
-    ' ARRIBA
-    y = PosLim(1).Text
+        ' ARRIBA
+106     y = PosLim(1).Text
 
-    For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
+108     For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Mapa(0).Text = MapData(X, y).TileExit.Map
-            Aplicar(0).Value = 0
-            Exit For
+110         If MapData(X, y).TileExit.Map <> 0 Then
+112             Mapa(0).Text = MapData(X, y).TileExit.Map
+114             Aplicar(0).Value = 0
+                Exit For
 
-        End If
+            End If
 
-    Next
+        Next
 
-    ' DERECHA
-    X = PosLim(2).Text
+        ' DERECHA
+116     X = PosLim(2).Text
 
-    For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
+118     For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Mapa(1).Text = MapData(X, y).TileExit.Map
-            Aplicar(1).Value = 0
-            Exit For
+120         If MapData(X, y).TileExit.Map <> 0 Then
+122             Mapa(1).Text = MapData(X, y).TileExit.Map
+124             Aplicar(1).Value = 0
+                Exit For
 
-        End If
+            End If
 
-    Next
+        Next
 
-    ' ABAJO
-    y = PosLim(0).Text
+        ' ABAJO
+126     y = PosLim(0).Text
 
-    For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
+128     For X = (PosLim(3).Text + 1) To (PosLim(2).Text - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Mapa(2).Text = MapData(X, y).TileExit.Map
-            Aplicar(2).Value = 0
-            Exit For
+130         If MapData(X, y).TileExit.Map <> 0 Then
+132             Mapa(2).Text = MapData(X, y).TileExit.Map
+134             Aplicar(2).Value = 0
+                Exit For
 
-        End If
+            End If
 
-    Next
+        Next
 
-    ' IZQUIERDA
-    X = PosLim(3).Text
+        ' IZQUIERDA
+136     X = PosLim(3).Text
 
-    For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
+138     For y = (PosLim(1).Text + 1) To (PosLim(0).Text - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Mapa(3).Text = MapData(X, y).TileExit.Map
-            Aplicar(3).Value = 0
-            Exit For
+140         If MapData(X, y).TileExit.Map <> 0 Then
+142             Mapa(3).Text = MapData(X, y).TileExit.Map
+144             Aplicar(3).Value = 0
+                Exit For
 
-        End If
+            End If
 
-    Next
+        Next
 
 End Sub

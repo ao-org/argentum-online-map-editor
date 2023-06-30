@@ -15,28 +15,28 @@ Public Function lv_TimerCallBack(ByVal hWnd As Long, _
                                  ByVal Message As Long, _
                                  ByVal wParam As Long, _
                                  ByVal lParam As Long) As Long
-    '*************************************************
-    'Author: LaVolpe
-    'Last modified: 20/05/06
-    '*************************************************
+        '*************************************************
+        'Author: LaVolpe
+        'Last modified: 20/05/06
+        '*************************************************
     
-    On Error GoTo lv_TimerCallBack_Err
+        On Error GoTo lv_TimerCallBack_Err
 
-    Dim tgtButton As lvButtons_H
+        Dim tgtButton As lvButtons_H
 
-    ' when timer was intialized, the button control's hWnd
-    ' had property set to the handle of the control itself
-    ' and the timer ID was also set as a window property
-    CopyMemory tgtButton, GetProp(hWnd, "lv_ClassID"), &H4
-    Call tgtButton.TimerUpdate(GetProp(hWnd, "lv_TimerID"))  ' fire the button's event
-    CopyMemory tgtButton, 0&, &H4                                    ' erase this instance
+        ' when timer was intialized, the button control's hWnd
+        ' had property set to the handle of the control itself
+        ' and the timer ID was also set as a window property
+100     CopyMemory tgtButton, GetProp(hWnd, "lv_ClassID"), &H4
+102     Call tgtButton.TimerUpdate(GetProp(hWnd, "lv_TimerID"))  ' fire the button's event
+104     CopyMemory tgtButton, 0&, &H4                                    ' erase this instance
     
-    Exit Function
+        Exit Function
 
 lv_TimerCallBack_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modLvTimer.lv_TimerCallBack", Erl)
+106     Call RegistrarError(Err.Number, Err.Description, "modLvTimer.lv_TimerCallBack", Erl)
 
-    Resume Next
+108     Resume Next
     
 End Function
 
