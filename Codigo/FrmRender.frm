@@ -631,312 +631,321 @@ Dim Oeste  As Integer
 
 Dim MapSup
 
+Private Declare Function GetPrivateProfileString _
+                Lib "kernel32" _
+                Alias "GetPrivateProfileStringA" (ByVal lpAppName As String, _
+                                                  ByVal lpKeyName As Any, _
+                                                  ByVal lpDefault As String, _
+                                                  ByVal lpReturnedString As String, _
+                                                  ByVal nSize As Long, _
+                                                  ByVal lpFileName As String) As Long
+
 Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 
-        Dim sectionName     As String
+    Dim sectionName     As String
 
-        Dim keyName         As String
+    Dim keyName         As String
 
-        Dim DefaultValue    As String
+    Dim defaultValue    As String
 
-        Dim returnedString  As String
+    Dim returnedString  As String
 
-        Dim numberStrings() As String
+    Dim numberStrings() As String
 
-        Dim numbers()       As Long
+    Dim numbers()       As Long
 
-        Dim i               As Long
+    Dim i               As Long
+    
+    sectionName = "Numeros"
+    keyName = "Valores"
+    defaultValue = ""
+    
+    returnedString = Space$(4096) ' Tamaño máximo esperado del valor
+    GetPrivateProfileString sectionName, keyName, defaultValue, returnedString, Len(returnedString), iniFilePath
+    returnedString = Left$(returnedString, InStr(returnedString, vbNullChar) - 1) ' Eliminar caracteres nulos
+    
+    numberStrings = Split(returnedString, ",")
+    ReDim numbers(0 To UBound(numberStrings))
+    
+    For i = 0 To UBound(numberStrings)
 
-100     sectionName = "Numeros"
-102     keyName = "Valores"
-104     DefaultValue = ""
+        If IsNumeric(Trim(numberStrings(i))) Then
+            numbers(i) = CLng(Trim(numberStrings(i)))
+        Else
+            Debug.Print "Valor problemático en el índice " & i & ": " & numberStrings(i)
 
-106     returnedString = ReadIniFile(sectionName, keyName, DefaultValue, iniFilePath)
-108     numberStrings = Split(returnedString, ",")
-110     ReDim numbers(0 To UBound(numberStrings))
+        End If
 
-112     For i = 0 To UBound(numberStrings)
-
-114         If IsNumeric(Trim(numberStrings(i))) Then
-116             numbers(i) = CLng(Trim(numberStrings(i)))
-            Else
-                ' Depurar el valor en el índice problemático
-118             Debug.Print "Valor problemático en el índice " & i & ": " & numberStrings(i)
-
-                ' Asignar un valor predeterminado o manejar el error según sea necesario
-                'numbers(i) = 0 ' Valor predeterminado en caso de error
-            End If
-
-120     Next i
-
-122     ReadNumbersFromIni = numbers
+    Next i
+    
+    ReadNumbersFromIni = numbers
 
 End Function
 
 Private Function ReadIniFile(ByVal Section As String, _
                              ByVal key As String, _
-                             ByVal DefaultValue As String, _
+                             ByVal defaultValue As String, _
                              ByVal FileName As String) As String
 
-        Dim ReturnValue As String * 255
+    Dim ReturnValue As String * 255
 
-        Dim Length      As Long
+    Dim Length      As Long
 
-100     Length = GetPrivateProfileString(Section, key, DefaultValue, ReturnValue, 255, FileName)
+    Length = GetPrivateProfileString(Section, key, defaultValue, ReturnValue, 255, FileName)
 
-102     If Length > 0 Then
-104         ReadIniFile = Left(ReturnValue, Length)
-        Else
-106         ReadIniFile = ""
+    If Length > 0 Then
+        ReadIniFile = Left(ReturnValue, Length)
+    Else
+        ReadIniFile = ""
 
-        End If
+    End If
 
 End Function
 
 Public Function IndexOf(arr As Variant, Value As Variant) As Long
 
-        Dim i As Long
+    Dim i As Long
 
-100     For i = LBound(arr) To UBound(arr)
+    For i = LBound(arr) To UBound(arr)
 
-102         If arr(i) = Value Then
-104             IndexOf = i
-                Exit Function
+        If arr(i) = Value Then
+            IndexOf = i
+            Exit Function
 
-            End If
+        End If
 
-106     Next i
+    Next i
 
-108     IndexOf = -1 ' Valor no encontrado
+    IndexOf = -1 ' Valor no encontrado
 
 End Function
 
 Private Sub chkArreglarTodo_Click()
 
-100     If chkArreglarTodo.Value = 1 Then
-102         chkGraficosDe.Value = 1
-104         chkBloqueosSin.Value = 1
-106         chkArboles.Value = 1
-108         chkNPCsSin.Value = 1
-110         chkPuertas.Value = 1
-112         chkCarteles.Value = 1
-114         chkFaroles.Value = 1
-116         chkCasas.Value = 1
-118         chkLuzFalor.Value = 1
-120         chkQuitarNPCs.Value = 1
-122         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-124         chkGraficosDe.Value = 0
-126         chkBloqueosSin.Value = 0
-128         chkArboles.Value = 0
-130         chkNPCsSin.Value = 0
-132         chkPuertas.Value = 0
-134         chkCarteles.Value = 0
-136         chkFaroles.Value = 0
-138         chkCasas.Value = 0
-140         chkLuzFalor.Value = 0
-142         chkQuitarNPCs.Value = 0
-144         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkArreglarTodo.Value = 1 Then
+        chkGraficosDe.Value = 1
+        chkBloqueosSin.Value = 1
+        chkArboles.Value = 1
+        chkNPCsSin.Value = 1
+        chkPuertas.Value = 1
+        chkCarteles.Value = 1
+        chkFaroles.Value = 1
+        chkCasas.Value = 1
+        chkLuzFalor.Value = 1
+        chkQuitarNPCs.Value = 1
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        chkGraficosDe.Value = 0
+        chkBloqueosSin.Value = 0
+        chkArboles.Value = 0
+        chkNPCsSin.Value = 0
+        chkPuertas.Value = 0
+        chkCarteles.Value = 0
+        chkFaroles.Value = 0
+        chkCasas.Value = 0
+        chkLuzFalor.Value = 0
+        chkQuitarNPCs.Value = 0
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkArboles_Click()
 
-100     If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
-102         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-104         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkBloqueosSin_Click()
 
-100     If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
-102         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-104         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkCarteles_Click()
 
-100     If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
-102         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-104         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkCasas_Click()
 
-100     If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
-102         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-104         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkFaroles_Click()
 
-100     If chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
-102         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-104         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkLuzFalor_Click()
 
-100     If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
-102         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-104         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkNPCsSin_Click()
 
-100     If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
-102         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-104         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkPuertas_Click()
 
-100     If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
-102         cmdBuscarErrores.Caption = "Reparar Errores"
-        Else
-104         cmdBuscarErrores.Caption = "Buscar Errores"
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+        cmdBuscarErrores.Caption = "Reparar Errores"
+    Else
+        cmdBuscarErrores.Caption = "Buscar Errores"
 
-        End If
+    End If
 
 End Sub
 
 Private Sub chkReparar_Click()
 
-100     Select Case chkReparar
+    Select Case chkReparar
 
-            Case 0
-                'FrmRender.Height = 2900
-102             FrmRender.Top = 2900
-104             cmdAceptar.Visible = True
-106             Command2.Visible = True
-108             Command3.Visible = True
-110             OptMinimapasWE.Visible = True
-112             OptMapasMundo.Visible = True
-114             OptMinimapas100.Visible = True
+        Case 0
+            'FrmRender.Height = 2900
+            FrmRender.Top = 2900
+            cmdAceptar.Visible = True
+            Command2.Visible = True
+            Command3.Visible = True
+            OptMinimapasWE.Visible = True
+            OptMapasMundo.Visible = True
+            OptMinimapas100.Visible = True
     
-116             lblHerramienta.Visible = False
-118             chkBuscarGrafico.Visible = False
-120             txtBuscoGrafico.Visible = False
-122             lblEn(0).Visible = False
-124             lblEn(1).Visible = False
-126             lblEn(2).Visible = False
-128             lblEn(3).Visible = False
-130             chkCapa1.Visible = False
-132             chkCapa2.Visible = False
-134             chkCapa3.Visible = False
-136             chkCapa4.Visible = False
-138             chkRemplazobloqdegrh.Visible = False
-140             lblPrimerGRH.Visible = False
-142             lblRemplazarPor.Visible = False
-144             Primergrhnuevo.Visible = False
-146             txtPrimergrh.Visible = False
+            lblHerramienta.Visible = False
+            chkBuscarGrafico.Visible = False
+            txtBuscoGrafico.Visible = False
+            lblEn(0).Visible = False
+            lblEn(1).Visible = False
+            lblEn(2).Visible = False
+            lblEn(3).Visible = False
+            chkCapa1.Visible = False
+            chkCapa2.Visible = False
+            chkCapa3.Visible = False
+            chkCapa4.Visible = False
+            chkRemplazobloqdegrh.Visible = False
+            lblPrimerGRH.Visible = False
+            lblRemplazarPor.Visible = False
+            Primergrhnuevo.Visible = False
+            txtPrimergrh.Visible = False
     
-148             chkBloqueosSin.Visible = False
-150             chkArboles.Visible = False
-152             chkQuitarNPCs.Visible = False
-154             chkLuzFalor.Visible = False
-156             chkNPCsSin.Visible = False
-158             chkPuertas.Visible = False
-160             chkCarteles.Visible = False
-162             chkFaroles.Visible = False
-164             chkCasas.Visible = False
-166             chkGraficosDe.Visible = False
-168             chkArreglarTodo.Visible = False
-170             cmdBuscarErrores.Caption = "Buscar Errores"
-172             cmdArbolesFix.Caption = "Informar error del mapa"
-174             chkBloqueosSin.Value = False
-176             chkArboles.Value = False
-178             chkNPCsSin.Value = False
-180             chkPuertas.Value = False
-182             chkCarteles.Value = False
-184             chkFaroles.Value = False
-186             chkCasas.Value = False
-188             chkGraficosDe.Value = 0
-190             chkQuitarNPCs.Value = 0
-192             chkArreglarTodo.Value = 0
-194             chkBloqueosSin.Value = 0
-196             chkArboles.Value = 0
-198             chkLuzFalor.Value = 0
-200             chkNPCsSin.Value = 0
-202             chkPuertas.Value = 0
-204             chkCarteles.Value = 0
-206             chkFaroles.Value = 0
-208             chkCasas.Value = 0
-210             chkGraficosDe.Value = 0
-212             cmdBuscarErrores.Caption = "Buscar Errores"
+            chkBloqueosSin.Visible = False
+            chkArboles.Visible = False
+            chkQuitarNPCs.Visible = False
+            chkLuzFalor.Visible = False
+            chkNPCsSin.Visible = False
+            chkPuertas.Visible = False
+            chkCarteles.Visible = False
+            chkFaroles.Visible = False
+            chkCasas.Visible = False
+            chkGraficosDe.Visible = False
+            chkArreglarTodo.Visible = False
+            cmdBuscarErrores.Caption = "Buscar Errores"
+            cmdArbolesFix.Caption = "Informar error del mapa"
+            chkBloqueosSin.Value = False
+            chkArboles.Value = False
+            chkNPCsSin.Value = False
+            chkPuertas.Value = False
+            chkCarteles.Value = False
+            chkFaroles.Value = False
+            chkCasas.Value = False
+            chkGraficosDe.Value = 0
+            chkQuitarNPCs.Value = 0
+            chkArreglarTodo.Value = 0
+            chkBloqueosSin.Value = 0
+            chkArboles.Value = 0
+            chkLuzFalor.Value = 0
+            chkNPCsSin.Value = 0
+            chkPuertas.Value = 0
+            chkCarteles.Value = 0
+            chkFaroles.Value = 0
+            chkCasas.Value = 0
+            chkGraficosDe.Value = 0
+            cmdBuscarErrores.Caption = "Buscar Errores"
 
-214         Case 1
-                'FrmRender.Height = 2900
-216             FrmRender.Top = 2900
-                'FrmRender.picMap.Visible = False
-218             lblHerramienta.Visible = True
-220             chkBuscarGrafico.Visible = True
-222             txtBuscoGrafico.Visible = True
-224             lblEn(0).Visible = True
-226             lblEn(1).Visible = True
-228             lblEn(2).Visible = True
-230             lblEn(3).Visible = True
-232             chkCapa1.Visible = True
-234             chkCapa2.Visible = True
-236             chkCapa3.Visible = True
-238             chkCapa4.Visible = True
-240             chkRemplazobloqdegrh.Visible = True
-242             lblPrimerGRH.Visible = True
-244             lblRemplazarPor.Visible = True
-246             Primergrhnuevo.Visible = True
-248             txtPrimergrh.Visible = True
+        Case 1
+            'FrmRender.Height = 2900
+            FrmRender.Top = 2900
+            'FrmRender.picMap.Visible = False
+            lblHerramienta.Visible = True
+            chkBuscarGrafico.Visible = True
+            txtBuscoGrafico.Visible = True
+            lblEn(0).Visible = True
+            lblEn(1).Visible = True
+            lblEn(2).Visible = True
+            lblEn(3).Visible = True
+            chkCapa1.Visible = True
+            chkCapa2.Visible = True
+            chkCapa3.Visible = True
+            chkCapa4.Visible = True
+            chkRemplazobloqdegrh.Visible = True
+            lblPrimerGRH.Visible = True
+            lblRemplazarPor.Visible = True
+            Primergrhnuevo.Visible = True
+            txtPrimergrh.Visible = True
     
-250             OptMinimapasWE.Visible = False
-252             OptMinimapas100.Visible = False
-254             OptMapasMundo.Visible = False
-256             cmdAceptar.Visible = False
-258             Command2.Visible = False
-260             Command3.Visible = False
-262             cmdBuscarErrores.Caption = "Reparar Errores"
-264             cmdArbolesFix.Caption = "Informar error del mapa"
-266             chkBloqueosSin.Visible = True
-268             chkNPCsSin.Visible = True
-270             chkPuertas.Visible = True
-272             chkCarteles.Visible = True
-274             chkFaroles.Visible = True
-276             chkCasas.Visible = True
-278             chkArreglarTodo.Visible = True
-280             chkQuitarNPCs.Visible = True
-282             chkGraficosDe.Visible = True
-284             chkArboles.Visible = True
-286             chkLuzFalor.Visible = True
+            OptMinimapasWE.Visible = False
+            OptMinimapas100.Visible = False
+            OptMapasMundo.Visible = False
+            cmdAceptar.Visible = False
+            Command2.Visible = False
+            Command3.Visible = False
+            cmdBuscarErrores.Caption = "Reparar Errores"
+            cmdArbolesFix.Caption = "Informar error del mapa"
+            chkBloqueosSin.Visible = True
+            chkNPCsSin.Visible = True
+            chkPuertas.Visible = True
+            chkCarteles.Visible = True
+            chkFaroles.Visible = True
+            chkCasas.Visible = True
+            chkArreglarTodo.Visible = True
+            chkQuitarNPCs.Visible = True
+            chkGraficosDe.Visible = True
+            chkArboles.Visible = True
+            chkLuzFalor.Visible = True
 
-        End Select
+    End Select
 
 End Sub
 
@@ -956,16 +965,16 @@ End Sub
 
 Private Sub cmdAceptar_Click()
 
-        On Error GoTo cmdAceptar_Click_Err
+    On Error GoTo cmdAceptar_Click_Err
     
-100     Call engine.MapCapture(False, True)
+    Call engine.MapCapture(False, True)
     
-        Exit Sub
+    Exit Sub
 
 cmdAceptar_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmRender.cmdAceptar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "FrmRender.cmdAceptar_Click", Erl)
 
-104     Resume Next
+    Resume Next
     
 End Sub
 
@@ -974,323 +983,323 @@ End Sub
 '*************************************************************
 Public Sub Capturar_Imagen(Control As Control, Destino As Object)
           
-        Dim hdc             As Long
+    Dim hdc             As Long
 
-        Dim Escala_Anterior As Integer
+    Dim Escala_Anterior As Integer
 
-        Dim Ancho           As Long
+    Dim Ancho           As Long
 
-        Dim Alto            As Long
+    Dim Alto            As Long
           
-        ' Para que se mantenga la imagen por si se repinta la ventana
-100     Destino.AutoRedraw = True
+    ' Para que se mantenga la imagen por si se repinta la ventana
+    Destino.AutoRedraw = True
           
-        On Error Resume Next
+    On Error Resume Next
 
-        ' Si da error es por que el control está dentro de un Frame _
-          ya que  los Frame no tiene  dicha propiedad
-102     Escala_Anterior = Control.Container.ScaleMode
+    ' Si da error es por que el control está dentro de un Frame _
+      ya que  los Frame no tiene  dicha propiedad
+    Escala_Anterior = Control.Container.ScaleMode
           
-104     If Err.Number = 438 Then
-            ' Si el control está en un Frame, convierte la escala
-106         Ancho = ScaleX(Control.Width, vbTwips, vbPixels)
-108         Alto = ScaleY(Control.Height, vbTwips, vbPixels)
-        Else
-            ' Si no cambia la escala del  contenedor a pixeles
-110         Control.Container.ScaleMode = vbPixels
-112         Ancho = Control.Width
-114         Alto = Control.Height
+    If Err.Number = 438 Then
+        ' Si el control está en un Frame, convierte la escala
+        Ancho = ScaleX(Control.Width, vbTwips, vbPixels)
+        Alto = ScaleY(Control.Height, vbTwips, vbPixels)
+    Else
+        ' Si no cambia la escala del  contenedor a pixeles
+        Control.Container.ScaleMode = vbPixels
+        Ancho = Control.Width
+        Alto = Control.Height
 
-        End If
+    End If
           
-        ' limpia el error
-        On Error GoTo 0
+    ' limpia el error
+    On Error GoTo 0
 
-        ' Captura el área de pantalla correspondiente al control
-116     hdc = GetWindowDC(Control.hWnd)
+    ' Captura el área de pantalla correspondiente al control
+    hdc = GetWindowDC(Control.hWnd)
     
-        ' Copia esa área al picturebox
-118     If ToWorldMap2 Then
-            'Call BitBlt(Destino.hdc, 0 - 50, 0 - 50, Ancho - 50, Alto - 50, hdc, 0, 0, vbSrcCopy) '
-120         Call BitBlt(Destino.hdc, 0, 0, Ancho, Alto, hdc, 0, 0, vbSrcCopy)
-        Else
-122         Call BitBlt(Destino.hdc, 0, 0, 3000, 3000, hdc, 0, 0, vbSrcCopy)
+    ' Copia esa área al picturebox
+    If ToWorldMap2 Then
+        'Call BitBlt(Destino.hdc, 0 - 50, 0 - 50, Ancho - 50, Alto - 50, hdc, 0, 0, vbSrcCopy) '
+        Call BitBlt(Destino.hdc, 0, 0, Ancho, Alto, hdc, 0, 0, vbSrcCopy)
+    Else
+        Call BitBlt(Destino.hdc, 0, 0, 3000, 3000, hdc, 0, 0, vbSrcCopy)
 
-        End If
+    End If
     
-        ' Convierte la imagen anterior en un Mapa de bits
-124     Destino.Picture = Destino.image
+    ' Convierte la imagen anterior en un Mapa de bits
+    Destino.Picture = Destino.image
     
-        ' Borra la imagen ya que ahora usa el Picture
-126     Call Destino.Cls
+    ' Borra la imagen ya que ahora usa el Picture
+    Call Destino.Cls
           
-        On Error Resume Next
+    On Error Resume Next
 
-128     If Err.Number = 0 Then
-            ' Si el control no está en un  Frame, restaura la escala del contenedor
-130         Control.Container.ScaleMode = Escala_Anterior
+    If Err.Number = 0 Then
+        ' Si el control no está en un  Frame, restaura la escala del contenedor
+        Control.Container.ScaleMode = Escala_Anterior
 
-        End If
+    End If
           
 End Sub
 
 Private Sub cmdArbolesFix_Click()
 
-100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
-104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-            Else
-                Exit Sub
-
-            End If
-
-        End If
-   
-        Dim FileName As String
-    
-106     If chkSoloMapa.Value = 0 Then
-108         FileName = PATH_Save & NameMap_Save & "1.csm"
+    If MapInfo.Changed = 1 Then
+        If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+            Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
         Else
-110         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
-
-        End If
-
-112     If FileExist(FileName, vbArchive) = False Then
-114         Unload Me
-116         MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
             Exit Sub
 
         End If
-    
-        'FrmRender.Height = 2900
-118     FrmRender.Top = 2900
-    
-120     Call AbrirMapa(FileName)
-    
-122     SaveallMapaFix.Enabled = True
-    
-124     handle = FreeFile
 
-126     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
-128         Kill (App.Path & "\errores.txt")
+    End If
+   
+    Dim FileName As String
+    
+    If chkSoloMapa.Value = 0 Then
+        FileName = PATH_Save & NameMap_Save & "1.csm"
+    Else
+        FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
 
-        End If
+    End If
 
-130     Open App.Path & "\errores.txt" For Append As #handle
+    If FileExist(FileName, vbArchive) = False Then
+        Unload Me
+        MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+        Exit Sub
+
+    End If
+    
+    'FrmRender.Height = 2900
+    FrmRender.Top = 2900
+    
+    Call AbrirMapa(FileName)
+    
+    SaveallMapaFix.Enabled = True
+    
+    handle = FreeFile
+
+    If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
+        Kill (App.Path & "\errores.txt")
+
+    End If
+
+    Open App.Path & "\errores.txt" For Append As #handle
 
 End Sub
 
 Private Sub cmdBuscarErrores_Click()
 
-100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
-104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-            Else
-                Exit Sub
-
-            End If
-
-        End If
-   
-        Dim FileName As String
-    
-106     If chkSoloMapa.Value = 0 Then
-108         FileName = PATH_Save & NameMap_Save & "1.csm"
+    If MapInfo.Changed = 1 Then
+        If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+            Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
         Else
-110         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
-
-        End If
-
-112     If FileExist(FileName, vbArchive) = False Then
-114         Unload Me
-116         MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
             Exit Sub
 
         End If
-    
-        'FrmRender.Height = 2900
-118     FrmRender.Top = 2900
-    
-120     Call AbrirMapa(FileName)
-    
-122     SaveAllErrores.Enabled = True
-    
-124     handle = FreeFile
 
-126     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
-128         Kill (App.Path & "\errores.txt")
+    End If
+   
+    Dim FileName As String
+    
+    If chkSoloMapa.Value = 0 Then
+        FileName = PATH_Save & NameMap_Save & "1.csm"
+    Else
+        FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
 
-        End If
+    End If
 
-130     Open App.Path & "\errores.txt" For Append As #handle
+    If FileExist(FileName, vbArchive) = False Then
+        Unload Me
+        MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+        Exit Sub
+
+    End If
+    
+    'FrmRender.Height = 2900
+    FrmRender.Top = 2900
+    
+    Call AbrirMapa(FileName)
+    
+    SaveAllErrores.Enabled = True
+    
+    handle = FreeFile
+
+    If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
+        Kill (App.Path & "\errores.txt")
+
+    End If
+
+    Open App.Path & "\errores.txt" For Append As #handle
     
 End Sub
 
 Private Sub cmdListadoDe_Click()
 
-        Dim FileName As String
+    Dim FileName As String
 
-100     FileName = PATH_Save & NameMap_Save & "1.csm"
+    FileName = PATH_Save & NameMap_Save & "1.csm"
 
-102     If FileExist(FileName, vbArchive) = False Then
-104         Unload Me
-106         MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
-            Exit Sub
+    If FileExist(FileName, vbArchive) = False Then
+        Unload Me
+        MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+        Exit Sub
 
-        End If
+    End If
     
-        'FrmRender.Height = 2900
-108     FrmRender.Top = 2900
+    'FrmRender.Height = 2900
+    FrmRender.Top = 2900
     
-110     Call AbrirMapa(FileName)
+    Call AbrirMapa(FileName)
     
-112     ListadoNPCs.Enabled = True
+    ListadoNPCs.Enabled = True
     
-114     handle = FreeFile
+    handle = FreeFile
 
-116     If Dir(App.Path & "\ListadoNPCs.txt", vbArchive) <> "" Then
-118         Kill (App.Path & "\ListadoNPCs.txt")
+    If Dir(App.Path & "\ListadoNPCs.txt", vbArchive) <> "" Then
+        Kill (App.Path & "\ListadoNPCs.txt")
 
-        End If
+    End If
 
-120     Open App.Path & "\ListadoNPCs.txt" For Append As #handle
+    Open App.Path & "\ListadoNPCs.txt" For Append As #handle
 
 End Sub
 
 Private Sub cmdVerErrores_Click()
-100     Shell "C:\WINDOWS\System32\notepad.exe " & App.Path & "\errores.txt", vbNormalFocus
+    Shell "C:\WINDOWS\System32\notepad.exe " & App.Path & "\errores.txt", vbNormalFocus
 
 End Sub
 
 Private Sub Command1_Click()
     
-        On Error GoTo Command1_Click_Err
+    On Error GoTo Command1_Click_Err
     
-100     Unload Me
+    Unload Me
     
-        Exit Sub
+    Exit Sub
 
 Command1_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmRender.Command1_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "FrmRender.Command1_Click", Erl)
 
-104     Resume Next
+    Resume Next
     
 End Sub
 
 Private Sub Command2_Click()
-100     Call engine.MapCapture(False, False)
+    Call engine.MapCapture(False, False)
 
 End Sub
 
 Public Sub Command3_Click()
 
-        Dim FileName As String
+    Dim FileName As String
     
-100     FrmMain.cVerBloqueos.Value = (FrmMain.cVerBloqueos.Value = False)
-        'FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
+    FrmMain.cVerBloqueos.Value = (FrmMain.cVerBloqueos.Value = False)
+    'FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
     
-102     FrmMain.mnuVerTranslados.Checked = (FrmMain.mnuVerTranslados.Checked = False)
+    FrmMain.mnuVerTranslados.Checked = (FrmMain.mnuVerTranslados.Checked = False)
     
-104     FrmMain.cVerTriggers.Value = (FrmMain.cVerTriggers.Value = False)
-        'FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
+    FrmMain.cVerTriggers.Value = (FrmMain.cVerTriggers.Value = False)
+    'FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
 
-106     If chkSoloMapa.Value = 0 Then
-108         FileName = PATH_Save & NameMap_Save & "1.csm"
-        Else
-110         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
+    If chkSoloMapa.Value = 0 Then
+        FileName = PATH_Save & NameMap_Save & "1.csm"
+    Else
+        FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
 
-        End If
+    End If
 
-112     If FileExist(FileName, vbArchive) = False Then
-114         Unload Me
-116         MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
-            Exit Sub
+    If FileExist(FileName, vbArchive) = False Then
+        Unload Me
+        MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+        Exit Sub
 
-        End If
+    End If
 
-118     If MapInfo.Changed = 1 Then
-120         Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
+    If MapInfo.Changed = 1 Then
+        Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
-        End If
+    End If
 
-122     Call AbrirMapa(FileName)
+    Call AbrirMapa(FileName)
     
-124     SaveAll.Enabled = True
+    SaveAll.Enabled = True
 
 End Sub
 
 Public Function IsNorte(ByVal X As Integer, ByVal y As Integer) As Boolean
 
-100     If MapData(X, y).Blocked = 1 Or MapData(X, y).Blocked = 3 Or MapData(X, y).Blocked = 5 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 9 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 15 Then
-102         IsNorte = True
-104         Norte = 4
-            Exit Function
-            Else:
-106         IsNorte = False
-            Exit Function
+    If MapData(X, y).Blocked = 1 Or MapData(X, y).Blocked = 3 Or MapData(X, y).Blocked = 5 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 9 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 15 Then
+        IsNorte = True
+        Norte = 4
+        Exit Function
+        Else:
+        IsNorte = False
+        Exit Function
 
-        End If
+    End If
     
 End Function
 
 Public Function IsSur(ByVal X As Integer, ByVal y As Integer) As Boolean
 
-100     If MapData(X, y).Blocked = 4 Or MapData(X, y).Blocked = 5 Or MapData(X, y).Blocked = 6 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 12 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
-102         Sur = 1
-104         IsSur = True
-            Exit Function
-        Else
-106         IsSur = False
-            Exit Function
+    If MapData(X, y).Blocked = 4 Or MapData(X, y).Blocked = 5 Or MapData(X, y).Blocked = 6 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 12 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
+        Sur = 1
+        IsSur = True
+        Exit Function
+    Else
+        IsSur = False
+        Exit Function
 
-        End If
+    End If
     
 End Function
 
 Public Function IsEste(ByVal X As Integer, ByVal y As Integer) As Boolean
 
-100     If MapData(X, y).Blocked = 2 Or MapData(X, y).Blocked = 3 Or MapData(X, y).Blocked = 6 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 10 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
-102         Este = 8
-104         IsEste = True
-            Exit Function
-        Else
-106         IsEste = False
-            Exit Function
+    If MapData(X, y).Blocked = 2 Or MapData(X, y).Blocked = 3 Or MapData(X, y).Blocked = 6 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 10 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
+        Este = 8
+        IsEste = True
+        Exit Function
+    Else
+        IsEste = False
+        Exit Function
 
-        End If
+    End If
     
 End Function
 
 Public Function IsOeste(ByVal X As Integer, ByVal y As Integer) As Boolean
 
-100     If MapData(X, y).Blocked = 8 Or MapData(X, y).Blocked = 9 Or MapData(X, y).Blocked = 10 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 12 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
-102         Oeste = 2
-104         IsOeste = True
-            Exit Function
-        Else
-106         IsOeste = False
-            Exit Function
+    If MapData(X, y).Blocked = 8 Or MapData(X, y).Blocked = 9 Or MapData(X, y).Blocked = 10 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 12 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
+        Oeste = 2
+        IsOeste = True
+        Exit Function
+    Else
+        IsOeste = False
+        Exit Function
 
-        End If
+    End If
     
 End Function
 
 Public Function IsBlock(ByVal X As Integer, ByVal y As Integer) As Boolean
 
-100     If X - 1 < XMinMapSize Or X + 1 > XMaxMapSize Then
-102         IsBlock = True
-            Exit Function
+    If X - 1 < XMinMapSize Or X + 1 > XMaxMapSize Then
+        IsBlock = True
+        Exit Function
 
-        End If
+    End If
     
-104     If y - 1 < YMinMapSize Or y + 1 > YMaxMapSize Then
-106         IsBlock = True
-            Exit Function
+    If y - 1 < YMinMapSize Or y + 1 > YMaxMapSize Then
+        IsBlock = True
+        Exit Function
 
-        End If
+    End If
     
-108     IsBlock = (MapData(X, y).Blocked And &HF) >= 1
-        'IsBlock = (MapData(X, y).Blocked And &HF) = &HF
+    IsBlock = (MapData(X, y).Blocked And &HF) >= 1
+    'IsBlock = (MapData(X, y).Blocked And &HF) = &HF
     
 End Function
 
@@ -1315,8 +1324,10 @@ Private Sub SaveAll_Timer()
 End Sub
 
 Private Sub SaveAllErrores_Timer()
+
     '<EhHeader>
     On Error Resume Next
+
     '</EhHeader>
 
     'Call FixMapas.FixAllErrores
@@ -1419,8 +1430,6 @@ Private Sub SaveAllErrores_Timer()
 
             ' borrar  Call ModParticulas.FixLuces(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
             
-            ModCasas.FixCasas X, y, handle, Norte, Sur, Este, Oeste
-
             'Call cabañas(X, y, MapData(X, y).Graphic(3).grhindex)
             
             '**********************************************************************************************************************
@@ -1449,10 +1458,11 @@ Private Sub SaveAllErrores_Timer()
             If (IndexOf(validGrhIndex5, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, y).Graphic(4).grhindex) > -1 And MapData(X, y).Graphic(4).grhindex <> 0) Then
             
                 Debug.Print "Encontré para poner una Particula"
-                Call modBloqEspecial.Particulas(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
+                Call modBloqEspecial.Particulas(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index, Norte, Sur, Este, Oeste)
             
             End If
-
+            
+            ModCasas.FixCasas X, y, handle, Norte, Sur, Este, Oeste
             '**********************************************************************************************************************
             'Bloqueos Triple Doble y comun
             '**********************************************************************************************************************
@@ -2092,14 +2102,14 @@ Private Sub SaveAllErrores_Timer()
 
                 If Not isBlocked Then
                     If FrmRender.chkArboles.Value = 1 Then
-                            If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then MapData(X - 1, y).Blocked = 15
-                            If X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Then MapData(X + 1, y).Blocked = 15
-                            If y - 1 > 0 And MapData(X, y).Blocked = 0 Then MapData(X, y).Blocked = 15
-                            If X - 1 > 0 And MapData(X - 1, y - 1).Blocked = 0 Then MapData(X - 1, y - 1).Blocked = 15
-                            If X + 1 < 100 And MapData(X + 1, y - 1).Blocked = 0 Then MapData(X + 1, y - 1).Blocked = 15
-                            If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then MapData(X, y - 1).Blocked = 15
-                            MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban varios Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then MapData(X - 1, y).Blocked = 15
+                        If X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Then MapData(X + 1, y).Blocked = 15
+                        If y - 1 > 0 And MapData(X, y).Blocked = 0 Then MapData(X, y).Blocked = 15
+                        If X - 1 > 0 And MapData(X - 1, y - 1).Blocked = 0 Then MapData(X - 1, y - 1).Blocked = 15
+                        If X + 1 < 100 And MapData(X + 1, y - 1).Blocked = 0 Then MapData(X + 1, y - 1).Blocked = 15
+                        If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then MapData(X, y - 1).Blocked = 15
+                        MapInfo.Changed = 1
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban varios Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
 
                     Else
 
@@ -2618,9 +2628,9 @@ Public Sub ListadoNpcs_Timer()
             'Listado NPCs
             '*************************************************************************************************
 
-'                If MapData(X, y).NPCIndex >= 700 And MapData(X, y).NPCIndex <= 720 Then
-'                        Print #handle, FrmMain.MapPest(4).Caption & ";Posición;" & X & ", " & y & ";NPC Nº; " & MapData(X, y).NPCIndex & ";Nombre;" & NpcData(MapData(X, y).NPCIndex).Name
-'                End If
+            '                If MapData(X, y).NPCIndex >= 700 And MapData(X, y).NPCIndex <= 720 Then
+            '                        Print #handle, FrmMain.MapPest(4).Caption & ";Posición;" & X & ", " & y & ";NPC Nº; " & MapData(X, y).NPCIndex & ";Nombre;" & NpcData(MapData(X, y).NPCIndex).Name
+            '                End If
 
             If MapData(X, y).NPCIndex > 0 Then
                 Print #handle, FrmMain.MapPest(4).Caption & ";Posición;" & X & ", " & y & ";NPC Nº; " & MapData(X, y).NPCIndex & ";Nombre;" & NpcData(MapData(X, y).NPCIndex).Name
@@ -2752,63 +2762,63 @@ End Sub
 
 Public Sub HogarLeña(ByVal X As Integer, ByVal y As Integer, ByVal grafico As Long, ByVal part As Long)
 
-        '*********************************************************************
-        'Hogar a leña de casas grh 2407,2408 by ReyarB
-        '*********************************************************************
-100     If ((MapData(X, y).Graphic(3).grhindex = 2407 Or MapData(X, y).Graphic(3).grhindex = 2408) And MapData(X, y).Trigger < 50) Then
-102         If FrmRender.chkCasas.Value = 1 Then
-104             If MapData(X, y).particle_Index <> 250 Then
-106                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 250"
-108                 MapData(X, y).particle_Index = 250
-110                 MapInfo.Changed = 1
+    '*********************************************************************
+    'Hogar a leña de casas grh 2407,2408 by ReyarB
+    '*********************************************************************
+    If ((MapData(X, y).Graphic(3).grhindex = 2407 Or MapData(X, y).Graphic(3).grhindex = 2408) And MapData(X, y).Trigger < 50) Then
+        If FrmRender.chkCasas.Value = 1 Then
+            If MapData(X, y).particle_Index <> 250 Then
+                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 250"
+                MapData(X, y).particle_Index = 250
+                MapInfo.Changed = 1
 
-                End If
+            End If
 
-112             If MapData(X, y - 4).particle_Index <> 180 Then
-114                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 4 & " :::: Se puso la Particula = 180"
-116                 MapData(X, y - 4).particle_Index = 180
-118                 MapInfo.Changed = 1
+            If MapData(X, y - 4).particle_Index <> 180 Then
+                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 4 & " :::: Se puso la Particula = 180"
+                MapData(X, y - 4).particle_Index = 180
+                MapInfo.Changed = 1
 
-                End If
+            End If
 
-            Else
+        Else
 
-120             If MapData(X, y).particle_Index <> 250 Then
-122                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 250"
+            If MapData(X, y).particle_Index <> 250 Then
+                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 250"
 
-                End If
+            End If
 
-124             If MapData(X, y - 4).particle_Index <> 180 Then
-126                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 4 & " :::: FALTA la Particula = 180"
-128                 MapData(X, y - 4).particle_Index = 180
-
-                End If
+            If MapData(X, y - 4).particle_Index <> 180 Then
+                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 4 & " :::: FALTA la Particula = 180"
+                MapData(X, y - 4).particle_Index = 180
 
             End If
 
         End If
 
+    End If
+
 End Sub
 
 Public Sub VerMapaArriba()
 
-        Dim xmap As Integer
+    Dim xmap As Integer
 
-        Dim ymap As Integer
+    Dim ymap As Integer
 
-100     ymap = 10
+    ymap = 10
 
-102     For xmap = (14) To (87)
+    For xmap = (14) To (87)
 
-104         If MapData(xmap, ymap).TileExit.Map > 0 Then
-106             MapSup = 1
-                Exit For
-            Else
+        If MapData(xmap, ymap).TileExit.Map > 0 Then
+            MapSup = 1
+            Exit For
+        Else
 
-                'Debug.Print "NO hay traslados"
-            End If
+            'Debug.Print "NO hay traslados"
+        End If
 
-        Next
+    Next
 
 End Sub
 
@@ -2817,664 +2827,664 @@ Private Sub Puertatipo2(ByVal X As Integer, _
                         ByVal ObjetoType As Integer, _
                         ByVal SuptipoObj As Integer)
 
-        '*********************************************************************************************************
-        ' Falta la IA
-        '*********************************************************************************************************
-100     If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 6 And ObjData(MapData(X, y).OBJInfo.objindex).Subtipo = 2 Then
+    '*********************************************************************************************************
+    ' Falta la IA
+    '*********************************************************************************************************
+    If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 6 And ObjData(MapData(X, y).OBJInfo.objindex).Subtipo = 2 Then
 
-102         If X > (XMinMapSize) And X < (XMaxMapSize) And y > (YMinMapSize) And y < (YMaxMapSize) Then
+        If X > (XMinMapSize) And X < (XMaxMapSize) And y > (YMinMapSize) And y < (YMaxMapSize) Then
 
-104             If Not FrmRender.IsBlock(X + 2, y - 1) And Not ((MapData(X + 2, y - 1).Blocked And 1) <> 0 And (MapData(X + 2, y + 2).Blocked And 4) <> 0) Then
-106                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 2 & ", " & y - 1 & " :::: FALTA BLOQUEO TOTAL"
+            If Not FrmRender.IsBlock(X + 2, y - 1) And Not ((MapData(X + 2, y - 1).Blocked And 1) <> 0 And (MapData(X + 2, y + 2).Blocked And 4) <> 0) Then
+                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 2 & ", " & y - 1 & " :::: FALTA BLOQUEO TOTAL"
+
+            End If
+
+            If Not FrmRender.IsBlock(X - 2, y - 1) And Not ((MapData(X - 2, y - 1).Blocked And 1) <> 0 And (MapData(X - 2, y + 2).Blocked And 4) <> 0) Then
+                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 2 & ", " & y - 1 & " :::: FALTA BLOQUEO TOTAL"
+
+            End If
+
+            If ObjData(MapData(X, y).OBJInfo.objindex).Cerrada = 1 Then
+
+                If (MapData(X - 1, y - 1).Blocked And 1) = 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                 End If
 
-108             If Not FrmRender.IsBlock(X - 2, y - 1) And Not ((MapData(X - 2, y - 1).Blocked And 1) <> 0 And (MapData(X - 2, y + 2).Blocked And 4) <> 0) Then
-110                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 2 & ", " & y - 1 & " :::: FALTA BLOQUEO TOTAL"
+                If (MapData(X, y - 1).Blocked And 1) = 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                 End If
 
-112             If ObjData(MapData(X, y).OBJInfo.objindex).Cerrada = 1 Then
+                If (MapData(X + 1, y - 1).Blocked And 1) = 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
 
-114                 If (MapData(X - 1, y - 1).Blocked And 1) = 0 Then
-116                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
+                End If
 
-                    End If
+                If (MapData(X - 1, y).Blocked And 4) = 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
-118                 If (MapData(X, y - 1).Blocked And 1) = 0 Then
-120                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
+                End If
 
-                    End If
+                If (MapData(X, y).Blocked And 4) = 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
-122                 If (MapData(X + 1, y - 1).Blocked And 1) = 0 Then
-124                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
+                End If
 
-                    End If
+                If (MapData(X + 1, y).Blocked And 4) = 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
-126                 If (MapData(X - 1, y).Blocked And 4) = 0 Then
-128                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                End If
 
-                    End If
+            Else
 
-130                 If (MapData(X, y).Blocked And 4) = 0 Then
-132                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                If (MapData(X, y - 1).Blocked And 1) <> 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
 
-                    End If
+                End If
 
-134                 If (MapData(X + 1, y).Blocked And 4) = 0 Then
-136                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                If (MapData(X - 1, y - 1).Blocked And 1) <> 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
 
-                    End If
+                End If
 
-                Else
+                If (MapData(X - 1, y).Blocked And 4) <> 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y & " :::: HAY BLOQUEO PARCIAL"
 
-138                 If (MapData(X, y - 1).Blocked And 1) <> 0 Then
-140                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
+                End If
 
-                    End If
+                If (MapData(X + 1, y - 1).Blocked And 1) <> 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
 
-142                 If (MapData(X - 1, y - 1).Blocked And 1) <> 0 Then
-144                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
+                End If
 
-                    End If
+                If (MapData(X + 1, y).Blocked And 4) <> 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
-146                 If (MapData(X - 1, y).Blocked And 4) <> 0 Then
-148                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y & " :::: HAY BLOQUEO PARCIAL"
+                End If
 
-                    End If
-
-150                 If (MapData(X + 1, y - 1).Blocked And 1) <> 0 Then
-152                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
-
-                    End If
-
-154                 If (MapData(X + 1, y).Blocked And 4) <> 0 Then
-156                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
-
-                    End If
-
-158                 If (MapData(X, y).Blocked And 4) <> 0 Then
-160                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: HAY BLOQUEO PARCIAL"
-
-                    End If
+                If (MapData(X, y).Blocked And 4) <> 0 Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: HAY BLOQUEO PARCIAL"
 
                 End If
 
             End If
 
         End If
+
+    End If
 
 End Sub
 
 Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 
-100     If FrmRender.chkArboles.Value = 1 Then
+    If FrmRender.chkArboles.Value = 1 Then
 
-102         iz = 0
+        iz = 0
 
-104         If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
-106         If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
-108         If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
+        If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
+        If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
+        If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
 
-110         If (MapData(X, y).Blocked <> 1 + iz) Then
-112             MapData(X, y).Blocked = 1 + iz
-114             MapInfo.Changed = 1
-116             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
-
-            End If
-
-118         iz = 0
-
-120         If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
-122         If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
-124         If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
-
-126         If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-128             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
-130             MapData(X, y + 1).Blocked = 4 + iz
-132             MapInfo.Changed = 1
-
-            End If
-
-        Else
-134         iz = 0
-
-136         If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
-138         If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
-140         If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
-142         If (MapData(X, y).Blocked <> 1 + iz) Then
-144             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
-
-            End If
-
-146         iz = 0
-
-148         If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
-150         If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
-152         If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
-154         If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-156             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
-
-            End If
+        If (MapData(X, y).Blocked <> 1 + iz) Then
+            MapData(X, y).Blocked = 1 + iz
+            MapInfo.Changed = 1
+            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
 
         End If
+
+        iz = 0
+
+        If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
+        If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
+        If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
+
+        If (MapData(X, y + 1).Blocked <> 4 + iz) Then
+            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+            MapData(X, y + 1).Blocked = 4 + iz
+            MapInfo.Changed = 1
+
+        End If
+
+    Else
+        iz = 0
+
+        If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
+        If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
+        If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
+        If (MapData(X, y).Blocked <> 1 + iz) Then
+            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
+
+        End If
+
+        iz = 0
+
+        If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
+        If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
+        If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
+        If (MapData(X, y + 1).Blocked <> 4 + iz) Then
+            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
+
+        End If
+
+    End If
 
 End Sub
 
 Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
-100     For y = YMinMapSize To YMaxMapSize
-102         For X = XMinMapSize To XMaxMapSize
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
 
-                '           **********************************************************************
-                '             pongo grafico doble a arboles
+            '           **********************************************************************
+            '             pongo grafico doble a arboles
 
-                '            If MapData(X, y).OBJInfo.objindex Then
-                '                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And (MapData(X, y).Graphic(3).grhindex = 0)) Then
-                '                    If  frmrender.chkArboles.Value = 1 Then
-                '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol con doble Grafico :" & MapData(X, y).Graphic(3).grhindex
-                '                        MapData(X, y).Graphic(3).grhindex = MapData(X, y).ObjGrh.grhindex
-                '                        MapInfo.Changed = 1
-                '                    Else
-                '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol Falta el doble Grafico " & MapData(X, y).Graphic(3).grhindex
-                '
-                '                    End If
-                '                End If
-                '            End If
+            '            If MapData(X, y).OBJInfo.objindex Then
+            '                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And (MapData(X, y).Graphic(3).grhindex = 0)) Then
+            '                    If  frmrender.chkArboles.Value = 1 Then
+            '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol con doble Grafico :" & MapData(X, y).Graphic(3).grhindex
+            '                        MapData(X, y).Graphic(3).grhindex = MapData(X, y).ObjGrh.grhindex
+            '                        MapInfo.Changed = 1
+            '                    Else
+            '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol Falta el doble Grafico " & MapData(X, y).Graphic(3).grhindex
+            '
+            '                    End If
+            '                End If
+            '            End If
 
-                '            ********************************************************************
-                'Remplaso Bloques  4*4
-104             If FrmRender.chkRemplazobloqdegrh.Value = 1 Then
+            '            ********************************************************************
+            'Remplaso Bloques  4*4
+            If FrmRender.chkRemplazobloqdegrh.Value = 1 Then
 
-                    Dim igraf            As Integer
+                Dim igraf            As Integer
 
-                    Dim PrimerGraficoOLD As Long
+                Dim PrimerGraficoOLD As Long
 
-                    Dim PrimerGraficoNEW As Long
+                Dim PrimerGraficoNEW As Long
 
-106                 PrimerGraficoOLD = txtPrimergrh.Text
-108                 PrimerGraficoNEW = Primergrhnuevo
+                PrimerGraficoOLD = txtPrimergrh.Text
+                PrimerGraficoNEW = Primergrhnuevo
 
-110                 For igraf = 0 To 15
+                For igraf = 0 To 15
 
-112                     If MapData(X, y).Graphic(1).grhindex = (PrimerGraficoOLD + igraf) Then
-114                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición camino : " & X & ", " & y & " ; " & MapData(X, y).Graphic(1).grhindex
-116                         Debug.Print igraf
-118                         MapData(X, y).Graphic(1).grhindex = 0
-120                         MapData(X, y).Graphic(3).grhindex = (PrimerGraficoNEW + igraf)
+                    If MapData(X, y).Graphic(1).grhindex = (PrimerGraficoOLD + igraf) Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición camino : " & X & ", " & y & " ; " & MapData(X, y).Graphic(1).grhindex
+                        Debug.Print igraf
+                        MapData(X, y).Graphic(1).grhindex = 0
+                        MapData(X, y).Graphic(3).grhindex = (PrimerGraficoNEW + igraf)
 
-122                         MapInfo.Changed = 1
+                        MapInfo.Changed = 1
 
-                        End If
+                    End If
 
-124                 Next igraf
+                Next igraf
 
-                End If
+            End If
 
-                ' ** Quitar NPCs, Objetos y Translados en los Bordes Exteriores
-126             If (X < 12 Or X > 88 Or y < 10 Or y > 91) Then
-128                 If FrmRender.chkQuitarNPCs.Value = 1 Then
+            ' ** Quitar NPCs, Objetos y Translados en los Bordes Exteriores
+            If (X < 12 Or X > 88 Or y < 10 Or y > 91) Then
+                If FrmRender.chkQuitarNPCs.Value = 1 Then
 
-                        'Quitar NPCs
-130                     If MapData(X, y).NPCIndex > 0 Then
-132                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del NPC: " & X & ", " & y & " :::: Saco el NPC fuera del Mapa." & MapData(X, y).NPCIndex
-134                         EraseChar MapData(X, y).CharIndex
-136                         MapData(X, y).NPCIndex = 0
-138                         MapInfo.Changed = 1
+                    'Quitar NPCs
+                    If MapData(X, y).NPCIndex > 0 Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del NPC: " & X & ", " & y & " :::: Saco el NPC fuera del Mapa." & MapData(X, y).NPCIndex
+                        EraseChar MapData(X, y).CharIndex
+                        MapData(X, y).NPCIndex = 0
+                        MapInfo.Changed = 1
 
-                        End If
+                    End If
 
-                        ' Quitar Objetos
-                        '                MapData(X, Y).OBJInfo.objindex = 0
-                        '                MapData(X, Y).OBJInfo.Amount = 0
-                        '                MapData(X, Y).ObjGrh.grhindex = 0
-                        ' Quitar Translado
-140                     If MapData(X, y).TileExit.Map > 0 Then
-142                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a :" & MapData(X, y).TileExit.Map & ", " & MapData(X, y).TileExit.X & ", " & MapData(X, y).TileExit.y & " Eliminado"
-144                         MapData(X, y).TileExit.Map = 0
-146                         MapData(X, y).TileExit.X = 0
-148                         MapData(X, y).TileExit.y = 0
-150                         MapInfo.Changed = 1
+                    ' Quitar Objetos
+                    '                MapData(X, Y).OBJInfo.objindex = 0
+                    '                MapData(X, Y).OBJInfo.Amount = 0
+                    '                MapData(X, Y).ObjGrh.grhindex = 0
+                    ' Quitar Translado
+                    If MapData(X, y).TileExit.Map > 0 Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a :" & MapData(X, y).TileExit.Map & ", " & MapData(X, y).TileExit.X & ", " & MapData(X, y).TileExit.y & " Eliminado"
+                        MapData(X, y).TileExit.Map = 0
+                        MapData(X, y).TileExit.X = 0
+                        MapData(X, y).TileExit.y = 0
+                        MapInfo.Changed = 1
 
-                        End If
+                    End If
 
-                        ' Quitar Triggers
-152                     If MapData(X, y).Trigger > 0 Then
-154                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger & " Eliminado"
-156                         MapData(X, y).Trigger = 0
-158                         MapInfo.Changed = 1
+                    ' Quitar Triggers
+                    If MapData(X, y).Trigger > 0 Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger & " Eliminado"
+                        MapData(X, y).Trigger = 0
+                        MapInfo.Changed = 1
 
-                        End If
+                    End If
 
-                    Else
+                Else
 
-160                     If MapData(X, y).NPCIndex > 0 Then
-162                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del NPC: " & X + 1 & ", " & y & " :::: NPC fuera del Mapa." & MapData(X, y).NPCIndex
+                    If MapData(X, y).NPCIndex > 0 Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del NPC: " & X + 1 & ", " & y & " :::: NPC fuera del Mapa." & MapData(X, y).NPCIndex
 
-                        End If
+                    End If
 
-164                     If MapData(X, y).TileExit.Map > 0 Then
-166                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a : & MapData(X, Y).TileExit.Map & ", " & MapData(X, Y).TileExit.X & ", " & MapData(X, Y).TileExit.Y"
+                    If MapData(X, y).TileExit.Map > 0 Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a : & MapData(X, Y).TileExit.Map & ", " & MapData(X, Y).TileExit.X & ", " & MapData(X, Y).TileExit.Y"
 
-                        End If
+                    End If
 
-168                     If MapData(X, y).Trigger > 0 Then
-170                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Trigger fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger
-
-                        End If
+                    If MapData(X, y).Trigger > 0 Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Trigger fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger
 
                     End If
 
                 End If
 
-172         Next X
-174     Next y
+            End If
+
+        Next X
+    Next y
 
 End Sub
 
-Private Sub cabañas(ByVal X As Integer, ByVal y As Integer, ByVal Grh As Long)
-
-        '***************************************************************************************
-        'Bloqeos Cabañas by ReyarB
-        '***************************************************************************************
-100     If FrmRender.chkCasas.Value = 1 Then
-102         If MapData(X, y).Graphic(3).grhindex = 5307 Then
-104             If MapData(X - 1, y + 1).Blocked <> 12 Or MapData(X - 1, y).Blocked <> 1 And Not MapData(X, y).Blocked = 15 Then
-106                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y + 1 & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-108                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-110                 MapData(X - 1, y + 1).Blocked = 12
-112                 MapData(X - 1, y).Blocked = 1
-114                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-116         If MapData(X - 1, y + 1).Blocked <> 12 Or MapData(X - 1, y).Blocked <> 1 And Not MapData(X, y).Blocked = 15 Then
-118             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  Se puede entrar falta bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-120     If FrmRender.chkCasas.Value = 1 Then
-122         If MapData(X, y).Graphic(3).grhindex = 5309 Then
-124             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
-126                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-128                 If FrmRender.IsNorte(X, y - 3) Then iz = iz + Norte
-
-130                 MapData(X, y).Blocked = 2
-132                 MapData(X - 1, y).Blocked = 8
-134                 MapData(X, y - 1).Blocked = 2
-136                 MapData(X - 1, y - 1).Blocked = 8
-138                 MapData(X, y - 2).Blocked = 2 + iz
-140                 MapData(X - 1, y - 2).Blocked = 8
-
-142                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-144         If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
-146             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-148     If FrmRender.chkCasas.Value = 1 Then
-150         If MapData(X, y).Graphic(3).grhindex = 5645 Then
-152             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
-154                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-156                 If FrmRender.IsNorte(X, y - 3) Then iz = iz + Norte
-
-158                 MapData(X, y).Blocked = 2
-160                 MapData(X - 1, y).Blocked = 8
-162                 MapData(X, y - 1).Blocked = 2
-164                 MapData(X - 1, y - 1).Blocked = 8
-166                 MapData(X, y - 2).Blocked = 2 + iz
-168                 MapData(X - 1, y - 2).Blocked = 8
-
-170                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-172         If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
-174             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-176     If FrmRender.chkCasas.Value = 1 Then
-178         If MapData(X, y).Graphic(3).grhindex = 5643 Or MapData(X, y).Graphic(3).grhindex = 5847 Then
-180             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
-182                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-184                 If FrmRender.IsNorte(X - 1, y - 3) Then iz = iz + Norte
-
-186                 MapData(X, y).Blocked = 2
-188                 MapData(X - 1, y).Blocked = 8
-190                 MapData(X, y - 1).Blocked = 2
-192                 MapData(X - 1, y - 1).Blocked = 8
-194                 MapData(X, y - 2).Blocked = 2
-196                 MapData(X - 1, y - 2).Blocked = 8 + iz
-
-198                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-200         If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
-202             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-204     If FrmRender.chkCasas.Value = 1 Then
-206         If MapData(X, y).Graphic(3).grhindex = 5682 Then
-208             If MapData(X, y).Blocked <> 1 Or MapData(X - 1, y + 1).Blocked <> 4 And Not MapData(X, y).Blocked = 15 Then
-210                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-212                 MapData(X, y).Blocked = 1
-214                 MapData(X, y + 1).Blocked = 4
-216                 MapData(X - 1, y).Blocked = 1
-218                 MapData(X - 1, y + 1).Blocked = 4
-
-220                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-222         If MapData(X, y).Blocked <> 1 Or MapData(X - 1, y + 1).Blocked <> 4 And Not MapData(X, y).Blocked = 15 Then
-224             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-226     If FrmRender.chkCasas.Value = 1 Then
-228         If MapData(X, y).Graphic(3).grhindex = 5678 Or MapData(X, y).Graphic(3).grhindex = 5683 Then
-230             If MapData(X + 1, y).Blocked <> 1 Or MapData(X + 1, y + 1).Blocked <> 4 And Not MapData(X, y).Blocked = 15 Then
-232                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-234                 MapData(X + 1, y).Blocked = 1
-236                 MapData(X + 1, y + 1).Blocked = 4
-
-238                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-240         If MapData(X + 1, y).Blocked <> 1 Or MapData(X + 1, y + 1).Blocked <> 4 And Not MapData(X, y).Blocked = 15 Then
-242             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-244     If FrmRender.chkCasas.Value = 1 Then
-246         If MapData(X, y).Graphic(3).grhindex = 5676 Or MapData(X, y).Graphic(3).grhindex = 5681 Then
-248             If MapData(X, y).Blocked <> 3 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X + 1, y).Blocked <> 1 Or MapData(X + 1, y + 1).Blocked <> 4 Or MapData(X, y + 1).Blocked <> 4 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
-250                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-252                 MapData(X, y).Blocked = 3
-254                 MapData(X - 1, y).Blocked = 8
-256                 MapData(X, y + 1).Blocked = 4
-258                 MapData(X, y - 1).Blocked = 2
-260                 MapData(X - 1, y - 1).Blocked = 8
-262                 MapData(X, y - 2).Blocked = 2
-264                 MapData(X - 1, y - 2).Blocked = 8
-266                 MapData(X + 1, y).Blocked = 1
-268                 MapData(X + 1, y + 1).Blocked = 4
-
-270                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-272         If MapData(X, y).Blocked <> 3 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X + 1, y).Blocked <> 1 Or MapData(X + 1, y + 1).Blocked <> 4 Or MapData(X, y + 1).Blocked <> 4 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
-274             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-276     If FrmRender.chkCasas.Value = 1 Then
-278         If MapData(X, y).Graphic(3).grhindex = 5680 Then
-280             If MapData(X - 1, y).Blocked <> 9 Or MapData(X - 1, y + 1).Blocked <> 4 Or MapData(X, y).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 8 And Not MapData(X - 1, y).Blocked = 15 Then
-282                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-284                 MapData(X - 1, y).Blocked = 9
-286                 MapData(X, y).Blocked = 2
-288                 MapData(X - 1, y + 1).Blocked = 4
-290                 MapData(X - 1, y - 1).Blocked = 8
-292                 MapData(X, y - 1).Blocked = 2
-294                 MapData(X - 1, y - 2).Blocked = 8
-296                 MapData(X, y - 2).Blocked = 2
-
-298                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-300         If MapData(X - 1, y).Blocked <> 9 Or MapData(X - 1, y + 1).Blocked <> 4 Or MapData(X, y).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 8 And Not MapData(X - 1, y).Blocked = 15 Then
-302             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-304     If FrmRender.chkCasas.Value = 1 Then
-306         If MapData(X, y).Graphic(3).grhindex = 5684 Then
-308             If MapData(X + 1, y).Blocked <> 9 Or MapData(X + 1, y + 1).Blocked <> 4 Or MapData(X + 2, y).Blocked <> 2 Or MapData(X + 2, y - 1).Blocked <> 2 Or MapData(X + 2, y - 2).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 8 And Not MapData(X + 1, y).Blocked = 15 Then
-310                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-312                 MapData(X + 1, y).Blocked = 9
-314                 MapData(X + 2, y).Blocked = 2
-316                 MapData(X + 1, y + 1).Blocked = 4
-318                 MapData(X + 1, y - 1).Blocked = 8
-320                 MapData(X + 2, y - 1).Blocked = 2
-322                 MapData(X + 1, y - 2).Blocked = 8
-324                 MapData(X + 2, y - 2).Blocked = 2
-
-326                 MapData(X, y).Blocked = 1
-328                 MapData(X, y + 1).Blocked = 4
-330                 MapData(X - 1, y).Blocked = 1
-332                 MapData(X - 1, y + 1).Blocked = 4
-
-334                 MapInfo.Changed = 1
-
-                End If
-
-            End If
-
-        Else
-
-336         If MapData(X + 1, y).Blocked <> 9 Or MapData(X + 1, y + 1).Blocked <> 4 Or MapData(X + 2, y).Blocked <> 2 Or MapData(X + 2, y - 1).Blocked <> 2 Or MapData(X + 2, y - 2).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 8 And Not MapData(X + 1, y).Blocked = 15 Then
-338             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-
-            End If
-
-        End If
-
-340     If MapData(X, y).Graphic(3).grhindex = 5687 Or MapData(X, y).Graphic(3).grhindex = 5688 Or MapData(X, y).Graphic(3).grhindex = 5689 Or MapData(X, y).Graphic(3).grhindex = 5257 Or MapData(X, y).Graphic(3).grhindex = 5305 Or MapData(X, y).Graphic(3).grhindex = 5306 Or MapData(X, y).Graphic(3).grhindex = 5677 Or MapData(X, y).Graphic(3).grhindex = 5679 Then
-
-            Dim Costado As Integer
-
-            Dim i       As Integer
-
-342         If FrmRender.chkCasas.Value = 1 Then
-344             iz = 0
-
-346             For i = 1 To 3
-
-348                 If FrmRender.IsNorte(X + 2 - i, y - 1) Then iz = iz + Norte
-
-                    'If FrmRender.IsSur(X + 2 - i, Y + 1) Then iz = iz + Sur
-350                 If FrmRender.IsEste(X + 2 - i + 1, y) Then iz = iz + Este
-352                 If FrmRender.IsOeste(X - 1 - i + 1, y) Then iz = iz + Oeste
-354                 If iz = 16 Then iz = 0
-356                 If MapData(X + 2 - i, y).Blocked <> (1 + iz) And Not MapData(X + 2 - i, y).Blocked = 15 Then
-358                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-360                     MapData(X + 2 - i, y).Blocked = (1 + iz)
-362                     MapInfo.Changed = 1
-
-                    End If
-
-364                 iz = 0
-                Next
-
-366             For i = 1 To 3
-
-                    'If FrmRender.IsNorte(X + 1 - i, Y) Then iz = iz + Norte
-368                 If FrmRender.IsSur(X + 2 - i, y + 2) Then iz = iz + Sur
-370                 If FrmRender.IsEste(X + 2 - i + 1, y + 1) Then iz = iz + Este
-372                 If FrmRender.IsOeste(X - 1 - i + 1, y + 1) Then iz = iz + Oeste
-374                 If iz = 16 Then iz = 0
-376                 If MapData(X + 2 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 2 - i, y + 1).Blocked = 15 Then
-378                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 - i & ", " & y + 1 & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-380                     MapData(X + 2 - i, y + 1).Blocked = (4 + iz)
-382                     MapInfo.Changed = 1
-
-                    End If
-
-384                 iz = 0
-                Next
-
-            Else
-
-386             For i = 1 To 3
-
-388                 If FrmRender.IsNorte(X + 2 - i, y - 1) Then iz = iz + Norte
-
-                    'If FrmRender.IsSur(X + 2 - i, Y + 1) Then iz = iz + Sur
-390                 If FrmRender.IsEste(X + 2 - i + 1, y) Then iz = iz + Este
-392                 If FrmRender.IsOeste(X - 2 - i + 1, y) Then iz = iz + Oeste
-394                 If iz = 16 Then iz = 0
-396                 If MapData(X + 2 - i, y).Blocked <> (1 + iz) And Not MapData(X + 2 - i, y).Blocked = 15 Then
-398                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y & " ::::  SE puede entrar falta bloqueo en la Pared de la casa."
-
-                    End If
-
-400                 iz = 0
-                Next
-
-402             For i = 1 To 3
-
-                    'If FrmRender.IsNorte(X + 2 - i, Y) Then iz = iz + Norte
-404                 If FrmRender.IsSur(X + 2 - i, y + 2) Then iz = iz + Sur
-406                 If FrmRender.IsEste(X + 2 - i + 1, y + 1) Then iz = iz + Este
-408                 If FrmRender.IsOeste(X - 2 - i + 1, y + 1) Then iz = iz + Oeste
-410                 If iz = 16 Then iz = 0
-412                 If MapData(X + 2 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 2 - i, y + 1).Blocked = 15 Then
-414                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y + 1 & " ::::  SE puede entrar falta bloqueo en la Pared de la casa."
-
-                    End If
-
-416                 iz = 0
-                Next
-
-            End If
-
-        End If
-
-418     If MapData(X, y).Graphic(3).grhindex = 5256 Or MapData(X, y).Graphic(3).grhindex = 5576 Or MapData(X, y).Graphic(3).grhindex = 5686 Then
-
-420         If FrmRender.chkCasas.Value = 1 Then
-422             iz = 0
-
-424             For i = 1 To 2
-
-                    '                If FrmRender.IsNorte(X + 2 - i, Y - 1) Then iz = iz + Norte
-                    '                'If FrmRender.IsSur(X + 2 - i, Y + 1) Then iz = iz + Sur
-                    '                If FrmRender.IsEste(X + 2 - i + 1, Y) Then iz = iz + Este
-                    '                If FrmRender.IsOeste(X - 1 - i + 1, Y) Then iz = iz + Oeste
-                    '                If iz = 16 Then iz = 0
-426                 If MapData(X + 2 - i, y).Blocked <> (1 + iz) And Not MapData(X + 2 - i, y).Blocked = 15 Then
-428                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-430                     MapData(X + 2 - i, y).Blocked = (1 + iz)
-432                     MapInfo.Changed = 1
-
-                    End If
-
-434                 iz = 0
-                Next
-
-436             For i = 1 To 2
-
-                    '                'If FrmRender.IsNorte(X + 2 - i, Y) Then iz = iz + Norte
-                    '                If FrmRender.IsSur(X + 2 - i, Y + 2) Then iz = iz + Sur
-                    '                If FrmRender.IsEste(X + 2 - i + 1, Y + 1) Then iz = iz + Este
-                    '                If FrmRender.IsOeste(X - 2 + 1, Y + 1) Then iz = iz + Oeste
-                    '                If iz = 16 Then iz = 0
-438                 If MapData(X + 2 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 2 - i, y + 1).Blocked = 15 Then
-440                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y + 1 & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
-442                     MapData(X + 2 - i, y + 1).Blocked = (4 + iz)
-444                     MapInfo.Changed = 1
-
-                    End If
-
-446                 iz = 0
-                Next
-
-            Else
-
-448             For i = 1 To 2
-
-                    '                If FrmRender.IsNorte(X + 2 - i, Y - 1) Then iz = iz + Norte
-                    '                'If FrmRender.IsSur(X + 2 - i, Y + 1) Then iz = iz + Sur
-                    '                If FrmRender.IsEste(X + 2 - i + 1, Y) Then iz = iz + Este
-                    '                If FrmRender.IsOeste(X - 2 + 1, Y) Then iz = iz + Oeste
-                    '                If iz = 16 Then iz = 0
-450                 If MapData(X + 2 - i, y).Blocked <> (1 + iz) And Not MapData(X + 2 - i, y).Blocked = 15 Then
-452                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y & " ::::  SE puede entrar falta bloqueo en la Pared de la casa."
-
-                    End If
-
-454                 iz = 0
-                Next
-
-456             For i = 1 To 2
-
-                    '                'If FrmRender.IsNorte(X + 2 - i, Y) Then iz = iz + Norte
-                    '                If FrmRender.IsSur(X + 2 - i, Y + 2) Then iz = iz + Sur
-                    '                If FrmRender.IsEste(X + 2 - i + 1, Y + 1) Then iz = iz + Este
-                    '                If FrmRender.IsOeste(X - 2 - i + 1, Y + 1) Then iz = iz + Oeste
-                    '                If iz = 16 Then iz = 0
-458                 If MapData(X + 2 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 2 - i, y + 1).Blocked = 15 Then
-460                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 - i & ", " & y + 1 & " ::::  SE puede entrar falta bloqueo en la Pared de la casa."
-
-                    End If
-
-462                 iz = 0
-                Next
-
-            End If
-
-        End If
-
-End Sub
+'Private Sub cabañas(ByVal X As Integer, ByVal y As Integer, ByVal Grh As Long)
+'
+'    '***************************************************************************************
+'    'Bloqeos Cabañas by ReyarB
+'    '***************************************************************************************
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5307 Then
+'            If MapData(X - 1, y + 1).Blocked <> 12 Or MapData(X - 1, y).Blocked <> 1 And Not MapData(X, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y + 1 & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                MapData(X - 1, y + 1).Blocked = 12
+'                MapData(X - 1, y).Blocked = 1
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X - 1, y + 1).Blocked <> 12 Or MapData(X - 1, y).Blocked <> 1 And Not MapData(X, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  Se puede entrar falta bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5309 Then
+'            If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'                If FrmRender.IsNorte(X, y - 3) Then iz = iz + Norte
+'
+'                MapData(X, y).Blocked = 2
+'                MapData(X - 1, y).Blocked = 8
+'                MapData(X, y - 1).Blocked = 2
+'                MapData(X - 1, y - 1).Blocked = 8
+'                MapData(X, y - 2).Blocked = 2 + iz
+'                MapData(X - 1, y - 2).Blocked = 8
+'
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5645 Then
+'            If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'                If FrmRender.IsNorte(X, y - 3) Then iz = iz + Norte
+'
+'                MapData(X, y).Blocked = 2
+'                MapData(X - 1, y).Blocked = 8
+'                MapData(X, y - 1).Blocked = 2
+'                MapData(X - 1, y - 1).Blocked = 8
+'                MapData(X, y - 2).Blocked = 2 + iz
+'                MapData(X - 1, y - 2).Blocked = 8
+'
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5643 Or MapData(X, y).Graphic(3).grhindex = 5847 Then
+'            If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'                If FrmRender.IsNorte(X - 1, y - 3) Then iz = iz + Norte
+'
+'                MapData(X, y).Blocked = 2
+'                MapData(X - 1, y).Blocked = 8
+'                MapData(X, y - 1).Blocked = 2
+'                MapData(X - 1, y - 1).Blocked = 8
+'                MapData(X, y - 2).Blocked = 2
+'                MapData(X - 1, y - 2).Blocked = 8 + iz
+'
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5682 Then
+'            If MapData(X, y).Blocked <> 1 Or MapData(X - 1, y + 1).Blocked <> 4 And Not MapData(X, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                MapData(X, y).Blocked = 1
+'                MapData(X, y + 1).Blocked = 4
+'                MapData(X - 1, y).Blocked = 1
+'                MapData(X - 1, y + 1).Blocked = 4
+'
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X, y).Blocked <> 1 Or MapData(X - 1, y + 1).Blocked <> 4 And Not MapData(X, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5678 Or MapData(X, y).Graphic(3).grhindex = 5683 Then
+'            If MapData(X + 1, y).Blocked <> 1 Or MapData(X + 1, y + 1).Blocked <> 4 And Not MapData(X, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                MapData(X + 1, y).Blocked = 1
+'                MapData(X + 1, y + 1).Blocked = 4
+'
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X + 1, y).Blocked <> 1 Or MapData(X + 1, y + 1).Blocked <> 4 And Not MapData(X, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5676 Or MapData(X, y).Graphic(3).grhindex = 5681 Then
+'            If MapData(X, y).Blocked <> 3 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X + 1, y).Blocked <> 1 Or MapData(X + 1, y + 1).Blocked <> 4 Or MapData(X, y + 1).Blocked <> 4 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                MapData(X, y).Blocked = 3
+'                MapData(X - 1, y).Blocked = 8
+'                MapData(X, y + 1).Blocked = 4
+'                MapData(X, y - 1).Blocked = 2
+'                MapData(X - 1, y - 1).Blocked = 8
+'                MapData(X, y - 2).Blocked = 2
+'                MapData(X - 1, y - 2).Blocked = 8
+'                MapData(X + 1, y).Blocked = 1
+'                MapData(X + 1, y + 1).Blocked = 4
+'
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X, y).Blocked <> 3 Or MapData(X - 1, y).Blocked <> 8 Or MapData(X + 1, y).Blocked <> 1 Or MapData(X + 1, y + 1).Blocked <> 4 Or MapData(X, y + 1).Blocked <> 4 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X - 1, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X - 1, y - 2).Blocked <> 8 And Not MapData(X, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5680 Then
+'            If MapData(X - 1, y).Blocked <> 9 Or MapData(X - 1, y + 1).Blocked <> 4 Or MapData(X, y).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 8 And Not MapData(X - 1, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                MapData(X - 1, y).Blocked = 9
+'                MapData(X, y).Blocked = 2
+'                MapData(X - 1, y + 1).Blocked = 4
+'                MapData(X - 1, y - 1).Blocked = 8
+'                MapData(X, y - 1).Blocked = 2
+'                MapData(X - 1, y - 2).Blocked = 8
+'                MapData(X, y - 2).Blocked = 2
+'
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X - 1, y).Blocked <> 9 Or MapData(X - 1, y + 1).Blocked <> 4 Or MapData(X, y).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 2 Or MapData(X, y - 2).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 8 And Not MapData(X - 1, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If FrmRender.chkCasas.Value = 1 Then
+'        If MapData(X, y).Graphic(3).grhindex = 5684 Then
+'            If MapData(X + 1, y).Blocked <> 9 Or MapData(X + 1, y + 1).Blocked <> 4 Or MapData(X + 2, y).Blocked <> 2 Or MapData(X + 2, y - 1).Blocked <> 2 Or MapData(X + 2, y - 2).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 8 And Not MapData(X + 1, y).Blocked = 15 Then
+'                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                MapData(X + 1, y).Blocked = 9
+'                MapData(X + 2, y).Blocked = 2
+'                MapData(X + 1, y + 1).Blocked = 4
+'                MapData(X + 1, y - 1).Blocked = 8
+'                MapData(X + 2, y - 1).Blocked = 2
+'                MapData(X + 1, y - 2).Blocked = 8
+'                MapData(X + 2, y - 2).Blocked = 2
+'
+'                MapData(X, y).Blocked = 1
+'                MapData(X, y + 1).Blocked = 4
+'                MapData(X - 1, y).Blocked = 1
+'                MapData(X - 1, y + 1).Blocked = 4
+'
+'                MapInfo.Changed = 1
+'
+'            End If
+'
+'        End If
+'
+'    Else
+'
+'        If MapData(X + 1, y).Blocked <> 9 Or MapData(X + 1, y + 1).Blocked <> 4 Or MapData(X + 2, y).Blocked <> 2 Or MapData(X + 2, y - 1).Blocked <> 2 Or MapData(X + 2, y - 2).Blocked <> 2 Or MapData(X, y - 1).Blocked <> 8 Or MapData(X, y - 2).Blocked <> 8 And Not MapData(X + 1, y).Blocked = 15 Then
+'            Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'
+'        End If
+'
+'    End If
+'
+'    If MapData(X, y).Graphic(3).grhindex = 5687 Or MapData(X, y).Graphic(3).grhindex = 5688 Or MapData(X, y).Graphic(3).grhindex = 5689 Or MapData(X, y).Graphic(3).grhindex = 5257 Or MapData(X, y).Graphic(3).grhindex = 5305 Or MapData(X, y).Graphic(3).grhindex = 5306 Or MapData(X, y).Graphic(3).grhindex = 5677 Or MapData(X, y).Graphic(3).grhindex = 5679 Then
+'
+'        Dim Costado As Integer
+'
+'        Dim i       As Integer
+'
+'        If FrmRender.chkCasas.Value = 1 Then
+'            iz = 0
+'
+'            For i = 1 To 3
+'
+'                If FrmRender.IsNorte(X + 2 - i, y - 1) Then iz = iz + Norte
+'
+'                'If FrmRender.IsSur(X + 2 - i, Y + 1) Then iz = iz + Sur
+'                If FrmRender.IsEste(X + 2 - i + 1, y) Then iz = iz + Este
+'                If FrmRender.IsOeste(X - 1 - i + 1, y) Then iz = iz + Oeste
+'                If iz = 16 Then iz = 0
+'                If MapData(X + 2 - i, y).Blocked <> (1 + iz) And Not MapData(X + 2 - i, y).Blocked = 15 Then
+'                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                    MapData(X + 2 - i, y).Blocked = (1 + iz)
+'                    MapInfo.Changed = 1
+'
+'                End If
+'
+'                iz = 0
+'            Next
+'
+'            For i = 1 To 3
+'
+'                'If FrmRender.IsNorte(X + 1 - i, Y) Then iz = iz + Norte
+'                If FrmRender.IsSur(X + 2 - i, y + 2) Then iz = iz + Sur
+'                If FrmRender.IsEste(X + 2 - i + 1, y + 1) Then iz = iz + Este
+'                If FrmRender.IsOeste(X - 1 - i + 1, y + 1) Then iz = iz + Oeste
+'                If iz = 16 Then iz = 0
+'                If MapData(X + 2 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 2 - i, y + 1).Blocked = 15 Then
+'                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 - i & ", " & y + 1 & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                    MapData(X + 2 - i, y + 1).Blocked = (4 + iz)
+'                    MapInfo.Changed = 1
+'
+'                End If
+'
+'                iz = 0
+'            Next
+'
+'        Else
+'
+'            For i = 1 To 3
+'
+'                If FrmRender.IsNorte(X + 2 - i, y - 1) Then iz = iz + Norte
+'
+'                'If FrmRender.IsSur(X + 2 - i, Y + 1) Then iz = iz + Sur
+'                If FrmRender.IsEste(X + 2 - i + 1, y) Then iz = iz + Este
+'                If FrmRender.IsOeste(X - 2 - i + 1, y) Then iz = iz + Oeste
+'                If iz = 16 Then iz = 0
+'                If MapData(X + 2 - i, y).Blocked <> (1 + iz) And Not MapData(X + 2 - i, y).Blocked = 15 Then
+'                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y & " ::::  SE puede entrar falta bloqueo en la Pared de la casa."
+'
+'                End If
+'
+'                iz = 0
+'            Next
+'
+'            For i = 1 To 3
+'
+'                'If FrmRender.IsNorte(X + 2 - i, Y) Then iz = iz + Norte
+'                If FrmRender.IsSur(X + 2 - i, y + 2) Then iz = iz + Sur
+'                If FrmRender.IsEste(X + 2 - i + 1, y + 1) Then iz = iz + Este
+'                If FrmRender.IsOeste(X - 2 - i + 1, y + 1) Then iz = iz + Oeste
+'                If iz = 16 Then iz = 0
+'                If MapData(X + 2 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 2 - i, y + 1).Blocked = 15 Then
+'                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y + 1 & " ::::  SE puede entrar falta bloqueo en la Pared de la casa."
+'
+'                End If
+'
+'                iz = 0
+'            Next
+'
+'        End If
+'
+'    End If
+'
+'    If MapData(X, y).Graphic(3).grhindex = 5256 Or MapData(X, y).Graphic(3).grhindex = 5576 Or MapData(X, y).Graphic(3).grhindex = 5686 Then
+'
+'        If FrmRender.chkCasas.Value = 1 Then
+'            iz = 0
+'
+'            For i = 1 To 2
+'
+'                '                If FrmRender.IsNorte(X + 2 - i, Y - 1) Then iz = iz + Norte
+'                '                'If FrmRender.IsSur(X + 2 - i, Y + 1) Then iz = iz + Sur
+'                '                If FrmRender.IsEste(X + 2 - i + 1, Y) Then iz = iz + Este
+'                '                If FrmRender.IsOeste(X - 1 - i + 1, Y) Then iz = iz + Oeste
+'                '                If iz = 16 Then iz = 0
+'                If MapData(X + 2 - i, y).Blocked <> (1 + iz) And Not MapData(X + 2 - i, y).Blocked = 15 Then
+'                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                    MapData(X + 2 - i, y).Blocked = (1 + iz)
+'                    MapInfo.Changed = 1
+'
+'                End If
+'
+'                iz = 0
+'            Next
+'
+'            For i = 1 To 2
+'
+'                '                'If FrmRender.IsNorte(X + 2 - i, Y) Then iz = iz + Norte
+'                '                If FrmRender.IsSur(X + 2 - i, Y + 2) Then iz = iz + Sur
+'                '                If FrmRender.IsEste(X + 2 - i + 1, Y + 1) Then iz = iz + Este
+'                '                If FrmRender.IsOeste(X - 2 + 1, Y + 1) Then iz = iz + Oeste
+'                '                If iz = 16 Then iz = 0
+'                If MapData(X + 2 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 2 - i, y + 1).Blocked = 15 Then
+'                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y + 1 & " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
+'                    MapData(X + 2 - i, y + 1).Blocked = (4 + iz)
+'                    MapInfo.Changed = 1
+'
+'                End If
+'
+'                iz = 0
+'            Next
+'
+'        Else
+'
+'            For i = 1 To 2
+'
+'                '                If FrmRender.IsNorte(X + 2 - i, Y - 1) Then iz = iz + Norte
+'                '                'If FrmRender.IsSur(X + 2 - i, Y + 1) Then iz = iz + Sur
+'                '                If FrmRender.IsEste(X + 2 - i + 1, Y) Then iz = iz + Este
+'                '                If FrmRender.IsOeste(X - 2 + 1, Y) Then iz = iz + Oeste
+'                '                If iz = 16 Then iz = 0
+'                If MapData(X + 2 - i, y).Blocked <> (1 + iz) And Not MapData(X + 2 - i, y).Blocked = 15 Then
+'                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 2 - i & ", " & y & " ::::  SE puede entrar falta bloqueo en la Pared de la casa."
+'
+'                End If
+'
+'                iz = 0
+'            Next
+'
+'            For i = 1 To 2
+'
+'                '                'If FrmRender.IsNorte(X + 2 - i, Y) Then iz = iz + Norte
+'                '                If FrmRender.IsSur(X + 2 - i, Y + 2) Then iz = iz + Sur
+'                '                If FrmRender.IsEste(X + 2 - i + 1, Y + 1) Then iz = iz + Este
+'                '                If FrmRender.IsOeste(X - 2 - i + 1, Y + 1) Then iz = iz + Oeste
+'                '                If iz = 16 Then iz = 0
+'                If MapData(X + 2 - i, y + 1).Blocked <> (4 + iz) And Not MapData(X + 2 - i, y + 1).Blocked = 15 Then
+'                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 - i & ", " & y + 1 & " ::::  SE puede entrar falta bloqueo en la Pared de la casa."
+'
+'                End If
+'
+'                iz = 0
+'            Next
+'
+'        End If
+'
+'    End If
+'
+'End Sub
 

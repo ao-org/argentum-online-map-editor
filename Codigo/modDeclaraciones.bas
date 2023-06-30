@@ -736,18 +736,18 @@ Public Declare Function sndPlaySound _
 Public Declare Function writeprivateprofilestring _
                Lib "kernel32" _
                Alias "WritePrivateProfileStringA" (ByVal lpApplicationname As String, _
-                                                   ByVal lpKeyname As Any, _
+                                                   ByVal lpKeyName As Any, _
                                                    ByVal lpString As String, _
-                                                   ByVal lpfilename As String) As Long
+                                                   ByVal lpFileName As String) As Long
 
 Public Declare Function GetPrivateProfileString _
                Lib "kernel32" _
                Alias "GetPrivateProfileStringA" (ByVal lpApplicationname As String, _
-                                                 ByVal lpKeyname As Any, _
-                                                 ByVal lpdefault As String, _
-                                                 ByVal lpreturnedstring As String, _
+                                                 ByVal lpKeyName As Any, _
+                                                 ByVal lpDefault As String, _
+                                                 ByVal lpReturnedString As String, _
                                                  ByVal nSize As Long, _
-                                                 ByVal lpfilename As String) As Long
+                                                 ByVal lpFileName As String) As Long
 
 'For KeyInput
 Public Declare Function GetKeyState Lib "user32" (ByVal nVirtKey As Long) As Integer

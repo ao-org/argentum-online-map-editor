@@ -125,85 +125,85 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdCerrar_Click()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 01/11/08
+    '*************************************************
     
-        On Error GoTo cmdCerrar_Click_Err
+    On Error GoTo cmdCerrar_Click_Err
     
-100     Unload Me
+    Unload Me
     
-        Exit Sub
+    Exit Sub
 
 cmdCerrar_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.cmdCerrar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.cmdCerrar_Click", Erl)
 
-104     Resume Next
+    Resume Next
     
 End Sub
 
 Private Sub Form_Load()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 01/11/08
+    '*************************************************
     
-        On Error GoTo Form_Load_Err
+    On Error GoTo Form_Load_Err
     
-100     Me.Icon = FrmMain.Icon
+    Me.Icon = FrmMain.Icon
     
-        Exit Sub
+    Exit Sub
 
 Form_Load_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.Form_Load", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.Form_Load", Erl)
 
-104     Resume Next
+    Resume Next
     
 End Sub
 
 Private Sub txtGrh_Change()
     
-        On Error GoTo txtGRH_Change_Err
+    On Error GoTo txtGRH_Change_Err
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
-100     If txtGrh.Text <> "" And IsNumeric(txtGrh.Text) = True Then
-102         If txtGrh.Text > MaxGrhs Then Exit Sub
-104         If txtGrh.Text < 1 Then Exit Sub
-106         lblBMP.Caption = GrhData(txtGrh.Text).FileNum
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 01/11/08
+    '*************************************************
+    If txtGrh.Text <> "" And IsNumeric(txtGrh.Text) = True Then
+        If txtGrh.Text > MaxGrhs Then Exit Sub
+        If txtGrh.Text < 1 Then Exit Sub
+        lblBMP.Caption = GrhData(txtGrh.Text).FileNum
 
-        End If
+    End If
     
-        Exit Sub
+    Exit Sub
 
 txtGRH_Change_Err:
-108     Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.txtGRH_Change", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.txtGRH_Change", Erl)
 
-110     Resume Next
+    Resume Next
     
 End Sub
 
 Private Sub txtGRH_KeyPress(KeyAscii As Integer)
     
-        On Error GoTo txtGRH_KeyPress_Err
+    On Error GoTo txtGRH_KeyPress_Err
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
-100     If IsNumeric(Chr(KeyAscii)) = False And KeyAscii <> 8 Then
-102         KeyAscii = 0
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 01/11/08
+    '*************************************************
+    If IsNumeric(Chr(KeyAscii)) = False And KeyAscii <> 8 Then
+        KeyAscii = 0
 
-        End If
+    End If
     
-        Exit Sub
+    Exit Sub
 
 txtGRH_KeyPress_Err:
-104     Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.txtGRH_KeyPress", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmGRHaBMP.txtGRH_KeyPress", Erl)
 
-106     Resume Next
+    Resume Next
     
 End Sub

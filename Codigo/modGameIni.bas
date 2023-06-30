@@ -59,79 +59,79 @@ Public MiCabecera    As tCabecera
 Public Config_Inicio As tGameIni
 
 Public Sub IniciarCabecera(ByRef Cabecera As tCabecera)
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: Unkwown
+    'Last modified: 20/05/06
+    '*************************************************
     
-        On Error GoTo IniciarCabecera_Err
+    On Error GoTo IniciarCabecera_Err
     
-100     Cabecera.Desc = "Argentum Online by Noland Studios. Copyright Noland-Studios 2001, pablomarquez@noland-studios.com.ar"
-102     Cabecera.CRC = Rnd * 100
-104     Cabecera.MagicWord = Rnd * 10
+    Cabecera.Desc = "Argentum Online by Noland Studios. Copyright Noland-Studios 2001, pablomarquez@noland-studios.com.ar"
+    Cabecera.CRC = Rnd * 100
+    Cabecera.MagicWord = Rnd * 10
     
-        Exit Sub
+    Exit Sub
 
 IniciarCabecera_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "modGameIni.IniciarCabecera", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "modGameIni.IniciarCabecera", Erl)
 
-108     Resume Next
+    Resume Next
     
 End Sub
 
 Public Function LeerGameIni() As tGameIni
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: Unkwown
+    'Last modified: 20/05/06
+    '*************************************************
     
-        On Error GoTo LeerGameIni_Err
+    On Error GoTo LeerGameIni_Err
     
-        Dim n       As Integer
+    Dim n       As Integer
 
-        Dim GameIni As tGameIni
+    Dim GameIni As tGameIni
 
-100     n = FreeFile
-102     Open DirIndex & "Inicio.con" For Binary As #n
-104     Get #n, , MiCabecera
+    n = FreeFile
+    Open DirIndex & "Inicio.con" For Binary As #n
+    Get #n, , MiCabecera
 
-106     Get #n, , GameIni
+    Get #n, , GameIni
 
-108     Close #n
-110     LeerGameIni = GameIni
+    Close #n
+    LeerGameIni = GameIni
     
-        Exit Function
+    Exit Function
 
 LeerGameIni_Err:
-112     Call RegistrarError(Err.Number, Err.Description, "modGameIni.LeerGameIni", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "modGameIni.LeerGameIni", Erl)
 
-114     Resume Next
+    Resume Next
     
 End Function
 
 Public Sub EscribirGameIni(ByRef GameIniConfiguration As tGameIni)
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: Unkwown
+    'Last modified: 20/05/06
+    '*************************************************
     
-        On Error GoTo EscribirGameIni_Err
+    On Error GoTo EscribirGameIni_Err
     
-        Dim n As Integer
+    Dim n As Integer
 
-100     n = FreeFile
-102     Open DirIndex & "Inicio.con" For Binary As #n
-104     Put #n, , MiCabecera
-106     GameIniConfiguration.Password = "DAMMLAMERS!"
-108     Put #n, , GameIniConfiguration
-110     Close #n
+    n = FreeFile
+    Open DirIndex & "Inicio.con" For Binary As #n
+    Put #n, , MiCabecera
+    GameIniConfiguration.Password = "DAMMLAMERS!"
+    Put #n, , GameIniConfiguration
+    Close #n
     
-        Exit Sub
+    Exit Sub
 
 EscribirGameIni_Err:
-112     Call RegistrarError(Err.Number, Err.Description, "modGameIni.EscribirGameIni", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "modGameIni.EscribirGameIni", Erl)
 
-114     Resume Next
+    Resume Next
     
 End Sub
 

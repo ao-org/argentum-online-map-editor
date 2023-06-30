@@ -38,26 +38,26 @@ Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 ' @return   Nos devuelve el tamaño
 
 Public Function FileSize(ByVal FileName As String) As Long
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: Unkwown
+    'Last modified: 20/05/06
+    '*************************************************
 
-        On Error GoTo FalloFile
+    On Error GoTo FalloFile
 
-        Dim nFileNum  As Integer
+    Dim nFileNum  As Integer
 
-        Dim lFileSize As Long
+    Dim lFileSize As Long
     
-100     nFileNum = FreeFile
-102     Open FileName For Input As nFileNum
-104     lFileSize = LOF(nFileNum)
-106     Close nFileNum
-108     FileSize = lFileSize
+    nFileNum = FreeFile
+    Open FileName For Input As nFileNum
+    lFileSize = LOF(nFileNum)
+    Close nFileNum
+    FileSize = lFileSize
     
-        Exit Function
+    Exit Function
 FalloFile:
-110     FileSize = -1
+    FileSize = -1
 
 End Function
 
@@ -71,25 +71,25 @@ End Function
 Public Function FileExist(ByVal File As String, _
                           ByVal FileType As VbFileAttribute) As Boolean
     
-        On Error GoTo FileExist_Err
+    On Error GoTo FileExist_Err
 
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 26/05/06
-        '*************************************************
-100     If LenB(Dir(File, FileType)) = 0 Then
-102         FileExist = False
-        Else
-104         FileExist = True
+    '*************************************************
+    'Author: Unkwown
+    'Last modified: 26/05/06
+    '*************************************************
+    If LenB(Dir(File, FileType)) = 0 Then
+        FileExist = False
+    Else
+        FileExist = True
 
-        End If
+    End If
     
-        Exit Function
+    Exit Function
 
 FileExist_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "modMapIO.FileExist", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "modMapIO.FileExist", Erl)
 
-108     Resume Next
+    Resume Next
     
 End Function
 
@@ -100,25 +100,25 @@ End Function
 
 Public Sub AbrirMapa(ByVal Path As String)
     
-        On Error GoTo AbrirMapa_Err
+    On Error GoTo AbrirMapa_Err
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
-100     If FormatoIAO = True Then
-102         Call MapaV2_Cargar(Path)
-        Else
-104         Call MapaV3_Cargar(Path)
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 01/11/08
+    '*************************************************
+    If FormatoIAO = True Then
+        Call MapaV2_Cargar(Path)
+    Else
+        Call MapaV3_Cargar(Path)
 
-        End If
+    End If
     
-        Exit Sub
+    Exit Sub
 
 AbrirMapa_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "modMapIO.AbrirMapa", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "modMapIO.AbrirMapa", Erl)
 
-108     Resume Next
+    Resume Next
     
 End Sub
 
@@ -128,24 +128,24 @@ End Sub
 ' @param Path Especifica el path del mapa
 
 Public Sub GuardarMapa(Optional Path As String)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 01/11/08
+    '*************************************************
 
-100     FrmMain.Dialog.CancelError = True
+    FrmMain.Dialog.CancelError = True
 
-        On Error GoTo ErrHandler
+    On Error GoTo ErrHandler
 
-102     If LenB(Path) = 0 Then
-104         FrmMain.ObtenerNombreArchivo True
-106         Path = FrmMain.Dialog.FileName
+    If LenB(Path) = 0 Then
+        FrmMain.ObtenerNombreArchivo True
+        Path = FrmMain.Dialog.FileName
 
-108         If LenB(Path) = 0 Then Exit Sub
+        If LenB(Path) = 0 Then Exit Sub
 
-        End If
+    End If
 
-110     Call MapaV2_Guardar(Path)
+    Call MapaV2_Guardar(Path)
 
 ErrHandler:
 
@@ -157,28 +157,28 @@ End Sub
 ' @param Path Especifica si existiera un path donde guardar el mapa
 
 Public Sub DeseaGuardarMapa(Optional Path As String)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
     
-        On Error GoTo DeseaGuardarMapa_Err
+    On Error GoTo DeseaGuardarMapa_Err
 
-100     If MapInfo.Changed = 1 Then
-102         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-104             GuardarMapa Path
-                'Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-            End If
+    If MapInfo.Changed = 1 Then
+        If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
+            GuardarMapa Path
+            'Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
         End If
+
+    End If
     
-        Exit Sub
+    Exit Sub
 
 DeseaGuardarMapa_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "modMapIO.DeseaGuardarMapa", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "modMapIO.DeseaGuardarMapa", Erl)
 
-108     Resume Next
+    Resume Next
     
 End Sub
 
@@ -187,273 +187,273 @@ End Sub
 '
 
 Public Sub NuevoMapa()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 21/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 21/05/06
+    '*************************************************
 
-        On Error Resume Next
+    On Error Resume Next
 
-        Dim loopc As Integer
+    Dim loopc As Integer
 
-        Dim y     As Integer
+    Dim y     As Integer
 
-        Dim X     As Integer
+    Dim X     As Integer
 
-100     bAutoGuardarMapaCount = 0
+    bAutoGuardarMapaCount = 0
 
-        'frmMain.mnuUtirialNuevoFormato.Checked = True
-102     FrmMain.mnuReAbrirMapa.Enabled = False
-104     FrmMain.TimAutoGuardarMapa.Enabled = False
+    'frmMain.mnuUtirialNuevoFormato.Checked = True
+    FrmMain.mnuReAbrirMapa.Enabled = False
+    FrmMain.TimAutoGuardarMapa.Enabled = False
 
-106     MapaCargado = False
+    MapaCargado = False
 
-108     For loopc = 0 To FrmMain.MapPest.Count - 1
-110         FrmMain.MapPest(loopc).Enabled = False
-        Next
+    For loopc = 0 To FrmMain.MapPest.Count - 1
+        FrmMain.MapPest(loopc).Enabled = False
+    Next
 
-112     FrmMain.MousePointer = 11
+    FrmMain.MousePointer = 11
 
-114     For y = YMinMapSize To YMaxMapSize
-116         For X = XMinMapSize To XMaxMapSize
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
     
-                ' Capa 1
-118             MapData(X, y).Graphic(1).grhindex = 1
+            ' Capa 1
+            MapData(X, y).Graphic(1).grhindex = 1
         
-                ' Bloqueos
-120             MapData(X, y).Blocked = 0
+            ' Bloqueos
+            MapData(X, y).Blocked = 0
 
-                ' Capas 2, 3 y 4
-122             MapData(X, y).Graphic(2).grhindex = 0
-124             MapData(X, y).Graphic(3).grhindex = 0
-126             MapData(X, y).Graphic(4).grhindex = 0
+            ' Capas 2, 3 y 4
+            MapData(X, y).Graphic(2).grhindex = 0
+            MapData(X, y).Graphic(3).grhindex = 0
+            MapData(X, y).Graphic(4).grhindex = 0
 
-                ' NPCs
-128             If MapData(X, y).CharIndex > 0 Then
-130                 EraseChar MapData(X, y).CharIndex
-132                 MapData(X, y).NPCIndex = 0
+            ' NPCs
+            If MapData(X, y).CharIndex > 0 Then
+                EraseChar MapData(X, y).CharIndex
+                MapData(X, y).NPCIndex = 0
 
-                End If
+            End If
 
-                ' OBJs
-134             MapData(X, y).OBJInfo.objindex = 0
-136             MapData(X, y).OBJInfo.Amount = 0
-138             MapData(X, y).ObjGrh.grhindex = 0
+            ' OBJs
+            MapData(X, y).OBJInfo.objindex = 0
+            MapData(X, y).OBJInfo.Amount = 0
+            MapData(X, y).ObjGrh.grhindex = 0
 
-                ' Translados
-140             MapData(X, y).TileExit.Map = 0
-142             MapData(X, y).TileExit.X = 0
-144             MapData(X, y).TileExit.y = 0
+            ' Translados
+            MapData(X, y).TileExit.Map = 0
+            MapData(X, y).TileExit.X = 0
+            MapData(X, y).TileExit.y = 0
         
-                ' Triggers
-146             MapData(X, y).Trigger = 0
+            ' Triggers
+            MapData(X, y).Trigger = 0
         
-148             InitGrh MapData(X, y).Graphic(1), 1
-150         Next X
-152     Next y
+            InitGrh MapData(X, y).Graphic(1), 1
+        Next X
+    Next y
 
-154     MapInfo.MapVersion = 0
-156     MapInfo.Name = "Nuevo Mapa"
-158     MapInfo.Music = 0
-160     MapInfo.PK = 0
-162     MapInfo.MagiaSinEfecto = 0
-164     MapInfo.InviSinEfecto = 0
-166     MapInfo.ResuSinEfecto = 0
-168     MapInfo.Terreno = "BOSQUE"
-170     MapInfo.Zona = "CAMPO"
-172     MapInfo.Restringir = "No"
-174     MapInfo.NoEncriptarMP = 0
+    MapInfo.MapVersion = 0
+    MapInfo.Name = "Nuevo Mapa"
+    MapInfo.Music = 0
+    MapInfo.PK = 0
+    MapInfo.MagiaSinEfecto = 0
+    MapInfo.InviSinEfecto = 0
+    MapInfo.ResuSinEfecto = 0
+    MapInfo.Terreno = "BOSQUE"
+    MapInfo.Zona = "CAMPO"
+    MapInfo.Restringir = "No"
+    MapInfo.NoEncriptarMP = 0
 
-176     Call MapInfo_Actualizar
-178     Call DibujarMiniMapa
+    Call MapInfo_Actualizar
+    Call DibujarMiniMapa
 
-180     bRefreshRadar = True ' Radar
+    bRefreshRadar = True ' Radar
 
-        'Set changed flag
-182     MapInfo.Changed = 0
-184     FrmMain.MousePointer = 0
+    'Set changed flag
+    MapInfo.Changed = 0
+    FrmMain.MousePointer = 0
 
-        ' Vacio deshacer
-186     modEdicion.Deshacer_Clear
+    ' Vacio deshacer
+    modEdicion.Deshacer_Clear
 
-188     MapaCargado = True
-190     EngineRun = True
+    MapaCargado = True
+    EngineRun = True
 
-        'FrmMain.SetFocus
+    'FrmMain.SetFocus
 
 End Sub
 
 Public Sub MapaV2_Guardar(ByVal SaveAs As String)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
 
-        On Error GoTo ErrorSave
+    On Error GoTo ErrorSave
 
-        Dim FreeFileMap As Long
+    Dim FreeFileMap As Long
 
-        Dim FreeFileInf As Long
+    Dim FreeFileInf As Long
 
-        Dim loopc       As Long
+    Dim loopc       As Long
 
-        Dim TempInt     As Integer
+    Dim TempInt     As Integer
 
-        Dim y           As Long
+    Dim y           As Long
 
-        Dim X           As Long
+    Dim X           As Long
 
-        Dim ByFlags     As Byte
+    Dim ByFlags     As Byte
 
-100     If FormatoIAO Then
-102         Save_Map_Data (SaveAs)
-104         MapInfo.Changed = 0
-            Exit Sub
-
-        End If
-
-106     Kill SaveAs
-
-108     FrmMain.MousePointer = 11
-
-        ' y borramos el .inf tambien
-110     If FileExist(Left(SaveAs, Len(SaveAs) - 4) & ".inf", vbNormal) = True Then
-112         Kill Left(SaveAs, Len(SaveAs) - 4) & ".inf"
-
-        End If
-
-        'Open .map file
-114     FreeFileMap = FreeFile
-116     Open SaveAs For Binary As FreeFileMap
-118     Seek FreeFileMap, 1
-
-120     SaveAs = Left(SaveAs, Len(SaveAs) - 4)
-122     SaveAs = SaveAs & ".inf"
-
-        'Open .inf file
-124     FreeFileInf = FreeFile
-126     Open SaveAs For Binary As FreeFileInf
-128     Seek FreeFileInf, 1
-
-        'map Header
-    
-        ' Version del Mapa
-        'If FrmMain.lblMapVersion.Caption < 32767 Then
-        '    FrmMain.lblMapVersion.Caption = FrmMain.lblMapVersion + 1
-        '    frmMapInfo.txtMapVersion = FrmMain.lblMapVersion.Caption
-        'End If
-130     Put FreeFileMap, , CInt(1)
-132     Put FreeFileMap, , MiCabecera
-134     Put FreeFileMap, , CByte(Llueve)
-136     Put FreeFileMap, , CByte(Nieba)
-138     Put FreeFileMap, , CByte(nieblaV)
-140     Put FreeFileMap, , CLng(ColorAmb)
-142     Put FreeFileMap, , CInt(Ambiente)
-144     Put FreeFileMap, , CInt(AmbienteNoche)
-146     Put FreeFileMap, , CInt(MidiMusic)
-148     Put FreeFileMap, , CInt(Mp3Music)
-    
-150     Put FreeFileMap, , TempInt
-152     Put FreeFileMap, , TempInt
-154     Put FreeFileMap, , TempInt
-156     Put FreeFileMap, , TempInt
-158     Put FreeFileMap, , TempInt 'Cabezera Particulas
-160     Put FreeFileMap, , TempInt 'Cabezera Luces
-    
-        'inf Header
-162     Put FreeFileInf, , TempInt
-164     Put FreeFileInf, , TempInt
-166     Put FreeFileInf, , TempInt
-168     Put FreeFileInf, , TempInt
-170     Put FreeFileInf, , TempInt
-    
-        'Write .map file
-172     For y = YMinMapSize To YMaxMapSize
-174         For X = XMinMapSize To XMaxMapSize
-            
-176             ByFlags = 0
-                
-178             If MapData(X, y).Blocked = 1 Then ByFlags = ByFlags Or 1
-180             If MapData(X, y).Graphic(2).grhindex Then ByFlags = ByFlags Or 2
-182             If MapData(X, y).Graphic(3).grhindex Then ByFlags = ByFlags Or 4
-184             If MapData(X, y).Graphic(4).grhindex Then ByFlags = ByFlags Or 8
-186             If MapData(X, y).Trigger Then ByFlags = ByFlags Or 16
-188             If MapData(X, y).particle_group Then ByFlags = ByFlags Or 32
-190             If MapData(X, y).luz.Rango Then ByFlags = ByFlags Or 64
-                
-192             Put FreeFileMap, , ByFlags
-                
-194             Put FreeFileMap, , MapData(X, y).Graphic(1).grhindex
-                
-196             For loopc = 2 To 4
-
-198                 If MapData(X, y).Graphic(loopc).grhindex Then Put FreeFileMap, , MapData(X, y).Graphic(loopc).grhindex
-200             Next loopc
-                
-202             If MapData(X, y).Trigger Then Put FreeFileMap, , MapData(X, y).Trigger
-                    
-204             If MapData(X, y).particle_group > 0 Then Put FreeFileMap, , MapData(X, y).particle_Index
-                ' MsgBox ("Particula: " & MapData(X, y).particle_group & " en: " & X & "-" & y)
-                
-206             If MapData(X, y).luz.Rango > 0 Then
-                    'MsgBox ("Luz: " & MapData(X, y).Luz.Rango & " en: " & X & "-" & y & "Color: " & MapData(X, y).Luz.Color)
-208                 Put FreeFileMap, , MapData(X, y).luz.Rango
-210                 Put FreeFileMap, , MapData(X, y).luz.color
-
-                End If
-
-                '.inf file
-                
-212             ByFlags = 0
-                
-214             If MapData(X, y).TileExit.Map Then ByFlags = ByFlags Or 1
-216             If MapData(X, y).NPCIndex Then ByFlags = ByFlags Or 2
-218             If MapData(X, y).OBJInfo.objindex Then ByFlags = ByFlags Or 4
-                
-220             Put FreeFileInf, , ByFlags
-                
-222             If MapData(X, y).TileExit.Map Then
-224                 Put FreeFileInf, , MapData(X, y).TileExit.Map
-226                 Put FreeFileInf, , MapData(X, y).TileExit.X
-228                 Put FreeFileInf, , MapData(X, y).TileExit.y
-
-                End If
-                
-230             If MapData(X, y).NPCIndex Then
-                
-232                 Put FreeFileInf, , CInt(MapData(X, y).NPCIndex)
-
-                End If
-                
-234             If MapData(X, y).OBJInfo.objindex Then
-236                 Put FreeFileInf, , MapData(X, y).OBJInfo.objindex
-238                 Put FreeFileInf, , MapData(X, y).OBJInfo.Amount
-
-                End If
-            
-240         Next X
-242     Next y
-    
-        'Close .map file
-244     Close FreeFileMap
-    
-        'Close .inf file
-246     Close FreeFileInf
-
-248     Call Pestañas(SaveAs)
-
-        'write .dat file
-250     SaveAs = Left$(SaveAs, Len(SaveAs) - 4) & ".dat"
-252     MapInfo_Guardar SaveAs
-
-        'Change mouse icon
-254     FrmMain.MousePointer = 0
-256     MapInfo.Changed = 0
-
+    If FormatoIAO Then
+        Save_Map_Data (SaveAs)
+        MapInfo.Changed = 0
         Exit Sub
 
+    End If
+
+    Kill SaveAs
+
+    FrmMain.MousePointer = 11
+
+    ' y borramos el .inf tambien
+    If FileExist(Left(SaveAs, Len(SaveAs) - 4) & ".inf", vbNormal) = True Then
+        Kill Left(SaveAs, Len(SaveAs) - 4) & ".inf"
+
+    End If
+
+    'Open .map file
+    FreeFileMap = FreeFile
+    Open SaveAs For Binary As FreeFileMap
+    Seek FreeFileMap, 1
+
+    SaveAs = Left(SaveAs, Len(SaveAs) - 4)
+    SaveAs = SaveAs & ".inf"
+
+    'Open .inf file
+    FreeFileInf = FreeFile
+    Open SaveAs For Binary As FreeFileInf
+    Seek FreeFileInf, 1
+
+    'map Header
+    
+    ' Version del Mapa
+    'If FrmMain.lblMapVersion.Caption < 32767 Then
+    '    FrmMain.lblMapVersion.Caption = FrmMain.lblMapVersion + 1
+    '    frmMapInfo.txtMapVersion = FrmMain.lblMapVersion.Caption
+    'End If
+    Put FreeFileMap, , CInt(1)
+    Put FreeFileMap, , MiCabecera
+    Put FreeFileMap, , CByte(Llueve)
+    Put FreeFileMap, , CByte(Nieba)
+    Put FreeFileMap, , CByte(nieblaV)
+    Put FreeFileMap, , CLng(ColorAmb)
+    Put FreeFileMap, , CInt(Ambiente)
+    Put FreeFileMap, , CInt(AmbienteNoche)
+    Put FreeFileMap, , CInt(MidiMusic)
+    Put FreeFileMap, , CInt(Mp3Music)
+    
+    Put FreeFileMap, , TempInt
+    Put FreeFileMap, , TempInt
+    Put FreeFileMap, , TempInt
+    Put FreeFileMap, , TempInt
+    Put FreeFileMap, , TempInt 'Cabezera Particulas
+    Put FreeFileMap, , TempInt 'Cabezera Luces
+    
+    'inf Header
+    Put FreeFileInf, , TempInt
+    Put FreeFileInf, , TempInt
+    Put FreeFileInf, , TempInt
+    Put FreeFileInf, , TempInt
+    Put FreeFileInf, , TempInt
+    
+    'Write .map file
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            
+            ByFlags = 0
+                
+            If MapData(X, y).Blocked = 1 Then ByFlags = ByFlags Or 1
+            If MapData(X, y).Graphic(2).grhindex Then ByFlags = ByFlags Or 2
+            If MapData(X, y).Graphic(3).grhindex Then ByFlags = ByFlags Or 4
+            If MapData(X, y).Graphic(4).grhindex Then ByFlags = ByFlags Or 8
+            If MapData(X, y).Trigger Then ByFlags = ByFlags Or 16
+            If MapData(X, y).particle_group Then ByFlags = ByFlags Or 32
+            If MapData(X, y).luz.Rango Then ByFlags = ByFlags Or 64
+                
+            Put FreeFileMap, , ByFlags
+                
+            Put FreeFileMap, , MapData(X, y).Graphic(1).grhindex
+                
+            For loopc = 2 To 4
+
+                If MapData(X, y).Graphic(loopc).grhindex Then Put FreeFileMap, , MapData(X, y).Graphic(loopc).grhindex
+            Next loopc
+                
+            If MapData(X, y).Trigger Then Put FreeFileMap, , MapData(X, y).Trigger
+                    
+            If MapData(X, y).particle_group > 0 Then Put FreeFileMap, , MapData(X, y).particle_Index
+            ' MsgBox ("Particula: " & MapData(X, y).particle_group & " en: " & X & "-" & y)
+                
+            If MapData(X, y).luz.Rango > 0 Then
+                'MsgBox ("Luz: " & MapData(X, y).Luz.Rango & " en: " & X & "-" & y & "Color: " & MapData(X, y).Luz.Color)
+                Put FreeFileMap, , MapData(X, y).luz.Rango
+                Put FreeFileMap, , MapData(X, y).luz.color
+
+            End If
+
+            '.inf file
+                
+            ByFlags = 0
+                
+            If MapData(X, y).TileExit.Map Then ByFlags = ByFlags Or 1
+            If MapData(X, y).NPCIndex Then ByFlags = ByFlags Or 2
+            If MapData(X, y).OBJInfo.objindex Then ByFlags = ByFlags Or 4
+                
+            Put FreeFileInf, , ByFlags
+                
+            If MapData(X, y).TileExit.Map Then
+                Put FreeFileInf, , MapData(X, y).TileExit.Map
+                Put FreeFileInf, , MapData(X, y).TileExit.X
+                Put FreeFileInf, , MapData(X, y).TileExit.y
+
+            End If
+                
+            If MapData(X, y).NPCIndex Then
+                
+                Put FreeFileInf, , CInt(MapData(X, y).NPCIndex)
+
+            End If
+                
+            If MapData(X, y).OBJInfo.objindex Then
+                Put FreeFileInf, , MapData(X, y).OBJInfo.objindex
+                Put FreeFileInf, , MapData(X, y).OBJInfo.Amount
+
+            End If
+            
+        Next X
+    Next y
+    
+    'Close .map file
+    Close FreeFileMap
+    
+    'Close .inf file
+    Close FreeFileInf
+
+    Call Pestañas(SaveAs)
+
+    'write .dat file
+    SaveAs = Left$(SaveAs, Len(SaveAs) - 4) & ".dat"
+    MapInfo_Guardar SaveAs
+
+    'Change mouse icon
+    FrmMain.MousePointer = 0
+    MapInfo.Changed = 0
+
+    Exit Sub
+
 ErrorSave:
-258     MsgBox "Error en GuardarV2, nro. " & Err.Number & " - " & Err.Description
+    MsgBox "Error en GuardarV2, nro. " & Err.Number & " - " & Err.Description
 
 End Sub
 
@@ -468,497 +468,497 @@ End Sub
 
 Public Sub MapaV3_Cargar(ByVal Map As String)
 
-        '<EhHeader>
-        On Error GoTo MapaV3_Cargar_Err
+    '<EhHeader>
+    On Error GoTo MapaV3_Cargar_Err
 
-        '</EhHeader>
+    '</EhHeader>
 
-        Dim loopc       As Integer
+    Dim loopc       As Integer
 
-        Dim TempInt     As Integer
+    Dim TempInt     As Integer
 
-        Dim Body        As Integer
+    Dim Body        As Integer
 
-        Dim Head        As Integer
+    Dim Head        As Integer
 
-        Dim Heading     As Byte
+    Dim Heading     As Byte
 
-        Dim y           As Integer
+    Dim y           As Integer
 
-        Dim X           As Integer
+    Dim X           As Integer
 
-        Dim i           As Byte
+    Dim i           As Byte
 
-        Dim ByFlags     As Byte
+    Dim ByFlags     As Byte
 
-        Dim FreeFileMap As Long
+    Dim FreeFileMap As Long
 
-        Dim FreeFileInf As Long
+    Dim FreeFileInf As Long
 
-100     DoEvents
+    DoEvents
     
-        'Change mouse icon
-102     FrmMain.MousePointer = 11
+    'Change mouse icon
+    FrmMain.MousePointer = 11
 
-        'Open files
-104     FreeFileMap = FreeFile
-106     Open Map For Binary As FreeFileMap
-108     Seek FreeFileMap, 1
+    'Open files
+    FreeFileMap = FreeFile
+    Open Map For Binary As FreeFileMap
+    Seek FreeFileMap, 1
     
-110     Map = Left$(Map, Len(Map) - 4)
-112     Map = Map & ".inf"
+    Map = Left$(Map, Len(Map) - 4)
+    Map = Map & ".inf"
     
-114     FreeFileInf = FreeFile
-116     Open Map For Binary As FreeFileInf
-118     Seek FreeFileInf, 1
+    FreeFileInf = FreeFile
+    Open Map For Binary As FreeFileInf
+    Seek FreeFileInf, 1
     
-        'Cabecera map
-120     Get FreeFileMap, , MapInfo.MapVersion
-122     Get FreeFileMap, , MiCabecera
-124     Get FreeFileMap, , TempInt
-126     Get FreeFileMap, , TempInt
-128     Get FreeFileMap, , TempInt
-130     Get FreeFileMap, , TempInt
+    'Cabecera map
+    Get FreeFileMap, , MapInfo.MapVersion
+    Get FreeFileMap, , MiCabecera
+    Get FreeFileMap, , TempInt
+    Get FreeFileMap, , TempInt
+    Get FreeFileMap, , TempInt
+    Get FreeFileMap, , TempInt
     
-        'Cabecera inf
-132     Get FreeFileInf, , TempInt
-134     Get FreeFileInf, , TempInt
-136     Get FreeFileInf, , TempInt
-138     Get FreeFileInf, , TempInt
-140     Get FreeFileInf, , TempInt
+    'Cabecera inf
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
 
-        'Vamos a limpiar las luces y particulas del mapa anterior
-        'Engine.Particle_Group_Remove_All
+    'Vamos a limpiar las luces y particulas del mapa anterior
+    'Engine.Particle_Group_Remove_All
     
-        'Load arrays Ver ReyarB
-142     For y = YMinMapSize To YMaxMapSize
-144         For X = XMinMapSize To XMaxMapSize
+    'Load arrays Ver ReyarB
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
             
-146             With MapData(X, y)
+            With MapData(X, y)
             
-148                 For i = 0 To 3
+                For i = 0 To 3
 
-150                     If .light_value(i) = True Then
-152                         .light_value(i) = False
+                    If .light_value(i) = True Then
+                        .light_value(i) = False
 
-                        End If
+                    End If
 
-154                 Next i
+                Next i
             
-156                 Get FreeFileMap, , ByFlags
-158                 .Blocked = (ByFlags And 1)
+                Get FreeFileMap, , ByFlags
+                .Blocked = (ByFlags And 1)
             
-                    'Layer 1
+                'Layer 1
 
-160                 Get FreeFileMap, , .Graphic(1).grhindex
-162                 Call InitGrh(.Graphic(1), .Graphic(1).grhindex)
+                Get FreeFileMap, , .Graphic(1).grhindex
+                Call InitGrh(.Graphic(1), .Graphic(1).grhindex)
             
-                    'Layer 2 used?
-164                 If ByFlags And 2 Then
+                'Layer 2 used?
+                If ByFlags And 2 Then
 
-166                     Get FreeFileMap, , .Graphic(2).grhindex
-168                     Call InitGrh(.Graphic(2), .Graphic(2).grhindex)
+                    Get FreeFileMap, , .Graphic(2).grhindex
+                    Call InitGrh(.Graphic(2), .Graphic(2).grhindex)
  
-                    Else
+                Else
                 
-170                     .Graphic(2).grhindex = 0
+                    .Graphic(2).grhindex = 0
                     
-                    End If
+                End If
                 
-                    'Layer 3 used?
-172                 If ByFlags And 4 Then
+                'Layer 3 used?
+                If ByFlags And 4 Then
 
-174                     Get FreeFileMap, , .Graphic(3).grhindex
-176                     Call InitGrh(.Graphic(3), .Graphic(3).grhindex)
+                    Get FreeFileMap, , .Graphic(3).grhindex
+                    Call InitGrh(.Graphic(3), .Graphic(3).grhindex)
 
-                    Else
+                Else
                 
-178                     .Graphic(3).grhindex = 0
+                    .Graphic(3).grhindex = 0
                     
-                    End If
+                End If
                 
-                    'Layer 4 used?
-180                 If ByFlags And 8 Then
-182                     Get FreeFileMap, , .Graphic(4).grhindex
-184                     Call InitGrh(.Graphic(4), .Graphic(4).grhindex)
+                'Layer 4 used?
+                If ByFlags And 8 Then
+                    Get FreeFileMap, , .Graphic(4).grhindex
+                    Call InitGrh(.Graphic(4), .Graphic(4).grhindex)
 
-                    Else
+                Else
                     
-186                     .Graphic(4).grhindex = 0
+                    .Graphic(4).grhindex = 0
 
-                    End If
+                End If
              
-                    'Trigger used?
-188                 If ByFlags And 16 Then
-190                     Get FreeFileMap, , .Trigger
+                'Trigger used?
+                If ByFlags And 16 Then
+                    Get FreeFileMap, , .Trigger
+                Else
+                    .Trigger = 0
+
+                End If
+
+                'Cargamos el archivo ".INF"
+                Get FreeFileInf, , ByFlags
+            
+                If ByFlags And 1 Then
+                    
+                    With .TileExit
+                    
+                        Get FreeFileInf, , .Map
+                        Get FreeFileInf, , .X
+                        Get FreeFileInf, , .y
+                    
+                    End With
+
+                End If
+    
+                If ByFlags And 2 Then
+                
+                    'Get and make NPC
+                    Get FreeFileInf, , .NPCIndex
+    
+                    If .NPCIndex < 0 Or .NPCIndex > 592 Then
+                        .NPCIndex = 0
                     Else
-192                     .Trigger = 0
+                        Body = NpcData(.NPCIndex).Body
+                        Head = NpcData(.NPCIndex).Head
+                        Heading = NpcData(.NPCIndex).Heading
+                        Call MakeChar(NextOpenChar(), Body, Head, Heading, X, y)
 
                     End If
 
-                    'Cargamos el archivo ".INF"
-194                 Get FreeFileInf, , ByFlags
+                End If
+
+                If ByFlags And 4 Then
+                    
+                    'Get and make Object
+                    Get FreeFileInf, , .OBJInfo.objindex
+                    Get FreeFileInf, , .OBJInfo.Amount
+
+                    If .OBJInfo.objindex > 0 And ObjData(.OBJInfo.objindex).grhindex > 0 Then
+                        Call InitGrh(.ObjGrh, ObjData(.OBJInfo.objindex).grhindex)
+                    
+                    End If
+
+                End If
             
-196                 If ByFlags And 1 Then
-                    
-198                     With .TileExit
-                    
-200                         Get FreeFileInf, , .Map
-202                         Get FreeFileInf, , .X
-204                         Get FreeFileInf, , .y
-                    
-                        End With
-
-                    End If
+            End With
     
-206                 If ByFlags And 2 Then
+        Next X
+    Next y
+    
+    'Close files
+    Close FreeFileMap
+    Close FreeFileInf
+    
+    Map = Left$(Map, Len(Map) - 4) & ".dat"
+    
+    Call MapInfo_Cargar(Map)
+    
+    With FrmMain
+    
+        '        FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
+        
+        'Set changed flag
+        MapInfo.Changed = 0
+        
+        ' Vacia el Deshacer
+        Call modEdicion.Deshacer_Clear
+        
+        'Change mouse icon
+        .MousePointer = 0
                 
-                        'Get and make NPC
-208                     Get FreeFileInf, , .NPCIndex
-    
-210                     If .NPCIndex < 0 Or .NPCIndex > 592 Then
-212                         .NPCIndex = 0
-                        Else
-214                         Body = NpcData(.NPCIndex).Body
-216                         Head = NpcData(.NPCIndex).Head
-218                         Heading = NpcData(.NPCIndex).Heading
-220                         Call MakeChar(NextOpenChar(), Body, Head, Heading, X, y)
+        Call DibujarMiniMapa
 
-                        End If
-
-                    End If
-
-222                 If ByFlags And 4 Then
-                    
-                        'Get and make Object
-224                     Get FreeFileInf, , .OBJInfo.objindex
-226                     Get FreeFileInf, , .OBJInfo.Amount
-
-228                     If .OBJInfo.objindex > 0 And ObjData(.OBJInfo.objindex).grhindex > 0 Then
-230                         Call InitGrh(.ObjGrh, ObjData(.OBJInfo.objindex).grhindex)
-                    
-                        End If
-
-                    End If
-            
-                End With
+    End With
     
-232         Next X
-234     Next y
+    MapaCargado = True
     
-        'Close files
-236     Close FreeFileMap
-238     Close FreeFileInf
+    Exit Sub
     
-240     Map = Left$(Map, Len(Map) - 4) & ".dat"
-    
-242     Call MapInfo_Cargar(Map)
-    
-244     With FrmMain
-    
-            '        FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
-        
-            'Set changed flag
-246         MapInfo.Changed = 0
-        
-            ' Vacia el Deshacer
-248         Call modEdicion.Deshacer_Clear
-        
-            'Change mouse icon
-250         .MousePointer = 0
-                
-252         Call DibujarMiniMapa
-
-        End With
-    
-254     MapaCargado = True
-    
-        Exit Sub
-    
-        '<EhFooter>
-        Exit Sub
+    '<EhFooter>
+    Exit Sub
 
 MapaV3_Cargar_Err:
-        MsgBox Err.Description & vbCrLf & "in WorldEditor.modMapIO.MapaV3_Cargar " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
+    MsgBox Err.Description & vbCrLf & "in WorldEditor.modMapIO.MapaV3_Cargar " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
 
-        Resume Next
+    Resume Next
 
-        '</EhFooter>
+    '</EhFooter>
 End Sub
 
 Public Sub MapaV2_Cargar(ByVal Map As String)
-        '****************************************************************************
-        'Author ^[GS]^
-        'Last modified 200506
-        '
+    '****************************************************************************
+    'Author ^[GS]^
+    'Last modified 200506
+    '
     
-        On Error GoTo MapaV2_Cargar_Err
+    On Error GoTo MapaV2_Cargar_Err
 
-100     If FormatoIAO Then
-102         Load_Map_Data_CSM (Map)
+    If FormatoIAO Then
+        Load_Map_Data_CSM (Map)
 
-            Dim ObtenerMapa As String
+        Dim ObtenerMapa As String
     
-104         ObtenerMapa = FrmMain.MapPest(4).Caption
+        ObtenerMapa = FrmMain.MapPest(4).Caption
     
-106         FrmMain.Label16.Caption = ReadField(3, ObtenerMapa, Asc("a"))
-            Exit Sub
-
-        End If
-
-        Dim loopc       As Integer
-
-        Dim TempInt     As Integer
-
-        Dim Body        As Integer
-
-        Dim Head        As Integer
-
-        Dim Heading     As Byte
-
-        Dim y           As Integer
-
-        Dim X           As Integer
-
-        Dim ByFlags     As Byte
-
-        Dim FreeFileMap As Long
-
-        Dim FreeFileInf As Long
-
-108     DoEvents
-
-        'Change mouse icon
-110     FrmMain.MousePointer = 11
-
-        'Open files
-112     FreeFileMap = FreeFile
-114     Open Map For Binary As FreeFileMap
-116     Seek FreeFileMap, 1
-
-118     Map = Left(Map, Len(Map) - 4)
-120     Map = Map & ".inf"
-
-122     FreeFileInf = FreeFile
-124     Open Map For Binary As FreeFileInf
-126     Seek FreeFileInf, 1
-
-        'Cabecera map
-128     Get FreeFileMap, , MapInfo.MapVersion
-130     Get FreeFileMap, , MiCabecera
-
-132     Get FreeFileMap, , Llueve
-134     Get FreeFileMap, , Nieba
-136     Get FreeFileMap, , TempInt
-138     Get FreeFileMap, , TempInt
-140     Get FreeFileMap, , TempInt
-142     Get FreeFileMap, , TempInt
-
-144     If Not formatoAo Then
-146         Get FreeFileMap, , TempInt 'Cabezara Particula
-148         Get FreeFileMap, , TempInt 'Cabezara Luces
-
-        End If
-
-        'Cabecera inf
-150     Get FreeFileInf, , TempInt
-152     Get FreeFileInf, , TempInt
-154     Get FreeFileInf, , TempInt
-156     Get FreeFileInf, , TempInt
-158     Get FreeFileInf, , TempInt
-
-160     engine.Light_Remove_All
-162     engine.Particle_Group_Remove_All
-
-        'Load arrays
-164     For y = YMinMapSize To YMaxMapSize
-166         For X = XMinMapSize To XMaxMapSize
-
-168             Get FreeFileMap, , ByFlags
-
-170             MapData(X, y).Blocked = (ByFlags And 1)
-
-172             Get FreeFileMap, , MapData(X, y).Graphic(1).grhindex
-174             InitGrh MapData(X, y).Graphic(1), MapData(X, y).Graphic(1).grhindex
-
-                'Layer 2 used
-176             If ByFlags And 2 Then
-178                 Get FreeFileMap, , MapData(X, y).Graphic(2).grhindex
-180                 InitGrh MapData(X, y).Graphic(2), MapData(X, y).Graphic(2).grhindex
-                Else
-182                 MapData(X, y).Graphic(2).grhindex = 0
-
-                End If
-
-                'Layer 3 used
-184             If ByFlags And 4 Then
-186                 Get FreeFileMap, , MapData(X, y).Graphic(3).grhindex
-188                 InitGrh MapData(X, y).Graphic(3), MapData(X, y).Graphic(3).grhindex
-                Else
-190                 MapData(X, y).Graphic(3).grhindex = 0
-
-                End If
-
-                'Layer 4 used
-192             If ByFlags And 8 Then
-194                 Get FreeFileMap, , MapData(X, y).Graphic(4).grhindex
-196                 InitGrh MapData(X, y).Graphic(4), MapData(X, y).Graphic(4).grhindex
-                Else
-198                 MapData(X, y).Graphic(4).grhindex = 0
-
-                End If
-
-                'Trigger used
-200             If ByFlags And 16 Then
-202                 Get FreeFileMap, , MapData(X, y).Trigger
-                Else
-204                 MapData(X, y).Trigger = 0
-
-                End If
-
-206             If Not formatoAo Then
-208                 If ByFlags And 32 Then
-210                     Get FreeFileMap, , MapData(X, y).particle_Index
-
-212                     If MapData(X, y).particle_Index > 0 Then
-214                         General_Particle_Create MapData(X, y).particle_Index, X, y
-
-                        End If
-
-                    Else
-216                     MapData(X, y).particle_group = 0
-
-                    End If
-
-218                 If ByFlags And 64 Then
-220                     Get FreeFileMap, , MapData(X, y).luz.Rango
-222                     Get FreeFileMap, , MapData(X, y).luz.color
-
-224                     If MapData(X, y).luz.Rango > 0 Then
-226                         engine.Light_Create X, y, MapData(X, y).luz.color, MapData(X, y).luz.Rango, X & y
-
-                        End If
-
-                    Else
-228                     MapData(X, y).luz.Rango = 0
-230                     MapData(X, y).luz.color = 0
-
-                    End If
-
-                End If
-
-                '.inf file
-232             Get FreeFileInf, , ByFlags
-
-234             If ByFlags And 1 Then
-236                 Get FreeFileInf, , MapData(X, y).TileExit.Map
-238                 Get FreeFileInf, , MapData(X, y).TileExit.X
-240                 Get FreeFileInf, , MapData(X, y).TileExit.y
-
-                End If
-
-242             If ByFlags And 2 Then
-                    'Get and make NPC
-244                 Get FreeFileInf, , MapData(X, y).NPCIndex
-
-246                 If MapData(X, y).NPCIndex > 0 Then
-248                     MapData(X, y).NPCIndex = 0
-                    Else
-250                     Body = NpcData(MapData(X, y).NPCIndex).Body
-252                     Head = NpcData(MapData(X, y).NPCIndex).Head
-254                     Heading = NpcData(MapData(X, y).NPCIndex).Heading
-256                     Call MakeChar(NextOpenChar(), Body, Head, Heading, X, y)
-
-                    End If
-
-                End If
-
-258             If ByFlags And 4 Then
-                    'Get and make Object
-260                 Get FreeFileInf, , MapData(X, y).OBJInfo.objindex
-262                 Get FreeFileInf, , MapData(X, y).OBJInfo.Amount
-
-264                 If MapData(X, y).OBJInfo.objindex > 0 Then
-266                     InitGrh MapData(X, y).ObjGrh, ObjData(MapData(X, y).OBJInfo.objindex).grhindex
-
-                    End If
-
-                End If
-
-268         Next X
-270     Next y
-
-        'Close files
-272     Close FreeFileMap
-274     Close FreeFileInf
-276     Call Pestañas(Map)
-278     Call DibujarMiniMapa
-280     engine.Light_Render_All
-
-282     bRefreshRadar = True ' Radar
-
-284     Map = Left$(Map, Len(Map) - 4) & ".dat"
-
-286     MapInfo_Cargar Map
-        'FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
-
-288     If Nieba Then
-290         FrmMain.Check2.Value = 1
-        Else
-292         FrmMain.Check2.Value = 0
-
-        End If
-
-294     If nieblaV Then
-296         FrmMain.niebla.Value = 1
-        Else
-298         FrmMain.niebla.Value = 0
-
-        End If
-
-        ' If ColorAmb = -1 Then
-        '     FrmMain.Check3.value = 1
-        '     FrmMain.Picture3.BackColor = CLng(&HFFFFFF)
-        '     engine.Map_Base_Light_Set &HFFFFFF
-        ' Else
-        '     engine.Map_Base_Light_Set ColorAmb
-        '     FrmMain.Picture3.BackColor = CLng(ColorAmb)
-        '
-        ' FrmMain.Check3.value = 0
-        ' End If
-
-300     FrmMain.TxtWav.Text = Ambiente
-302     FrmMain.TxtMidi.Text = MidiMusic
-304     FrmMain.TxtMp3.Text = Mp3Music
-
-306     If Llueve Then
-308         FrmMain.check1.Value = 1
-        Else
-310         FrmMain.check1.Value = 0
-
-        End If
-
-312     MapDat.music_numberHi = Mp3Music
-314     MapDat.ambient = Ambiente
-316     MapDat.lluvia = Llueve
-318     MapDat.nieve = Nieba
-320     MapDat.niebla = nieblaV
-        'Set changed flag
-322     MapInfo.Changed = 0
-
-        ' Vacia el Deshacer
-324     modEdicion.Deshacer_Clear
-
-        'Change mouse icon
-326     FrmMain.MousePointer = 0
-328     MapaCargado = True
-    
+        FrmMain.Label16.Caption = ReadField(3, ObtenerMapa, Asc("a"))
         Exit Sub
 
-MapaV2_Cargar_Err:
-330     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapaV2_Cargar", Erl)
+    End If
 
-332     Resume Next
+    Dim loopc       As Integer
+
+    Dim TempInt     As Integer
+
+    Dim Body        As Integer
+
+    Dim Head        As Integer
+
+    Dim Heading     As Byte
+
+    Dim y           As Integer
+
+    Dim X           As Integer
+
+    Dim ByFlags     As Byte
+
+    Dim FreeFileMap As Long
+
+    Dim FreeFileInf As Long
+
+    DoEvents
+
+    'Change mouse icon
+    FrmMain.MousePointer = 11
+
+    'Open files
+    FreeFileMap = FreeFile
+    Open Map For Binary As FreeFileMap
+    Seek FreeFileMap, 1
+
+    Map = Left(Map, Len(Map) - 4)
+    Map = Map & ".inf"
+
+    FreeFileInf = FreeFile
+    Open Map For Binary As FreeFileInf
+    Seek FreeFileInf, 1
+
+    'Cabecera map
+    Get FreeFileMap, , MapInfo.MapVersion
+    Get FreeFileMap, , MiCabecera
+
+    Get FreeFileMap, , Llueve
+    Get FreeFileMap, , Nieba
+    Get FreeFileMap, , TempInt
+    Get FreeFileMap, , TempInt
+    Get FreeFileMap, , TempInt
+    Get FreeFileMap, , TempInt
+
+    If Not formatoAo Then
+        Get FreeFileMap, , TempInt 'Cabezara Particula
+        Get FreeFileMap, , TempInt 'Cabezara Luces
+
+    End If
+
+    'Cabecera inf
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+
+    engine.Light_Remove_All
+    engine.Particle_Group_Remove_All
+
+    'Load arrays
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+
+            Get FreeFileMap, , ByFlags
+
+            MapData(X, y).Blocked = (ByFlags And 1)
+
+            Get FreeFileMap, , MapData(X, y).Graphic(1).grhindex
+            InitGrh MapData(X, y).Graphic(1), MapData(X, y).Graphic(1).grhindex
+
+            'Layer 2 used
+            If ByFlags And 2 Then
+                Get FreeFileMap, , MapData(X, y).Graphic(2).grhindex
+                InitGrh MapData(X, y).Graphic(2), MapData(X, y).Graphic(2).grhindex
+            Else
+                MapData(X, y).Graphic(2).grhindex = 0
+
+            End If
+
+            'Layer 3 used
+            If ByFlags And 4 Then
+                Get FreeFileMap, , MapData(X, y).Graphic(3).grhindex
+                InitGrh MapData(X, y).Graphic(3), MapData(X, y).Graphic(3).grhindex
+            Else
+                MapData(X, y).Graphic(3).grhindex = 0
+
+            End If
+
+            'Layer 4 used
+            If ByFlags And 8 Then
+                Get FreeFileMap, , MapData(X, y).Graphic(4).grhindex
+                InitGrh MapData(X, y).Graphic(4), MapData(X, y).Graphic(4).grhindex
+            Else
+                MapData(X, y).Graphic(4).grhindex = 0
+
+            End If
+
+            'Trigger used
+            If ByFlags And 16 Then
+                Get FreeFileMap, , MapData(X, y).Trigger
+            Else
+                MapData(X, y).Trigger = 0
+
+            End If
+
+            If Not formatoAo Then
+                If ByFlags And 32 Then
+                    Get FreeFileMap, , MapData(X, y).particle_Index
+
+                    If MapData(X, y).particle_Index > 0 Then
+                        General_Particle_Create MapData(X, y).particle_Index, X, y
+
+                    End If
+
+                Else
+                    MapData(X, y).particle_group = 0
+
+                End If
+
+                If ByFlags And 64 Then
+                    Get FreeFileMap, , MapData(X, y).luz.Rango
+                    Get FreeFileMap, , MapData(X, y).luz.color
+
+                    If MapData(X, y).luz.Rango > 0 Then
+                        engine.Light_Create X, y, MapData(X, y).luz.color, MapData(X, y).luz.Rango, X & y
+
+                    End If
+
+                Else
+                    MapData(X, y).luz.Rango = 0
+                    MapData(X, y).luz.color = 0
+
+                End If
+
+            End If
+
+            '.inf file
+            Get FreeFileInf, , ByFlags
+
+            If ByFlags And 1 Then
+                Get FreeFileInf, , MapData(X, y).TileExit.Map
+                Get FreeFileInf, , MapData(X, y).TileExit.X
+                Get FreeFileInf, , MapData(X, y).TileExit.y
+
+            End If
+
+            If ByFlags And 2 Then
+                'Get and make NPC
+                Get FreeFileInf, , MapData(X, y).NPCIndex
+
+                If MapData(X, y).NPCIndex > 0 Then
+                    MapData(X, y).NPCIndex = 0
+                Else
+                    Body = NpcData(MapData(X, y).NPCIndex).Body
+                    Head = NpcData(MapData(X, y).NPCIndex).Head
+                    Heading = NpcData(MapData(X, y).NPCIndex).Heading
+                    Call MakeChar(NextOpenChar(), Body, Head, Heading, X, y)
+
+                End If
+
+            End If
+
+            If ByFlags And 4 Then
+                'Get and make Object
+                Get FreeFileInf, , MapData(X, y).OBJInfo.objindex
+                Get FreeFileInf, , MapData(X, y).OBJInfo.Amount
+
+                If MapData(X, y).OBJInfo.objindex > 0 Then
+                    InitGrh MapData(X, y).ObjGrh, ObjData(MapData(X, y).OBJInfo.objindex).grhindex
+
+                End If
+
+            End If
+
+        Next X
+    Next y
+
+    'Close files
+    Close FreeFileMap
+    Close FreeFileInf
+    Call Pestañas(Map)
+    Call DibujarMiniMapa
+    engine.Light_Render_All
+
+    bRefreshRadar = True ' Radar
+
+    Map = Left$(Map, Len(Map) - 4) & ".dat"
+
+    MapInfo_Cargar Map
+    'FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
+
+    If Nieba Then
+        FrmMain.Check2.Value = 1
+    Else
+        FrmMain.Check2.Value = 0
+
+    End If
+
+    If nieblaV Then
+        FrmMain.niebla.Value = 1
+    Else
+        FrmMain.niebla.Value = 0
+
+    End If
+
+    ' If ColorAmb = -1 Then
+    '     FrmMain.Check3.value = 1
+    '     FrmMain.Picture3.BackColor = CLng(&HFFFFFF)
+    '     engine.Map_Base_Light_Set &HFFFFFF
+    ' Else
+    '     engine.Map_Base_Light_Set ColorAmb
+    '     FrmMain.Picture3.BackColor = CLng(ColorAmb)
+    '
+    ' FrmMain.Check3.value = 0
+    ' End If
+
+    FrmMain.TxtWav.Text = Ambiente
+    FrmMain.TxtMidi.Text = MidiMusic
+    FrmMain.TxtMp3.Text = Mp3Music
+
+    If Llueve Then
+        FrmMain.check1.Value = 1
+    Else
+        FrmMain.check1.Value = 0
+
+    End If
+
+    MapDat.music_numberHi = Mp3Music
+    MapDat.ambient = Ambiente
+    MapDat.lluvia = Llueve
+    MapDat.nieve = Nieba
+    MapDat.niebla = nieblaV
+    'Set changed flag
+    MapInfo.Changed = 0
+
+    ' Vacia el Deshacer
+    modEdicion.Deshacer_Clear
+
+    'Change mouse icon
+    FrmMain.MousePointer = 0
+    MapaCargado = True
+    
+    Exit Sub
+
+MapaV2_Cargar_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapaV2_Cargar", Erl)
+
+    Resume Next
     
 End Sub
 
@@ -972,45 +972,45 @@ End Sub
 ' @param Archivo Especifica el Path del archivo .DAT
 
 Public Sub MapInfo_Guardar(ByVal Archivo As String)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 28/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 28/05/06
+    '*************************************************
     
-        On Error GoTo MapInfo_Guardar_Err
+    On Error GoTo MapInfo_Guardar_Err
 
-100     If LenB(MapTitulo) = 0 Then
-102         MapTitulo = NameMap_Save
+    If LenB(MapTitulo) = 0 Then
+        MapTitulo = NameMap_Save
 
-        End If
+    End If
 
-104     Call WriteVar(Archivo, MapTitulo, "Name", MapInfo.Name)
-106     Call WriteVar(Archivo, MapTitulo, "MusicNum", MapInfo.Music)
-108     Call WriteVar(Archivo, MapTitulo, "MagiaSinefecto", Val(MapInfo.MagiaSinEfecto))
-110     Call WriteVar(Archivo, MapTitulo, "InviSinEfecto", Val(MapInfo.InviSinEfecto))
-112     Call WriteVar(Archivo, MapTitulo, "ResuSinEfecto", Val(MapInfo.ResuSinEfecto))
-114     Call WriteVar(Archivo, MapTitulo, "NoEncriptarMP", Val(MapInfo.NoEncriptarMP))
+    Call WriteVar(Archivo, MapTitulo, "Name", MapInfo.Name)
+    Call WriteVar(Archivo, MapTitulo, "MusicNum", MapInfo.Music)
+    Call WriteVar(Archivo, MapTitulo, "MagiaSinefecto", Val(MapInfo.MagiaSinEfecto))
+    Call WriteVar(Archivo, MapTitulo, "InviSinEfecto", Val(MapInfo.InviSinEfecto))
+    Call WriteVar(Archivo, MapTitulo, "ResuSinEfecto", Val(MapInfo.ResuSinEfecto))
+    Call WriteVar(Archivo, MapTitulo, "NoEncriptarMP", Val(MapInfo.NoEncriptarMP))
     
-116     Call WriteVar(Archivo, MapTitulo, "Light", MapInfo.Light)
+    Call WriteVar(Archivo, MapTitulo, "Light", MapInfo.Light)
     
-118     Call WriteVar(Archivo, MapTitulo, "Terreno", MapInfo.Terreno)
-120     Call WriteVar(Archivo, MapTitulo, "Zona", MapInfo.Zona)
-122     Call WriteVar(Archivo, MapTitulo, "Restringir", MapInfo.Restringir)
-124     Call WriteVar(Archivo, MapTitulo, "BackUp", str(MapInfo.BackUp))
+    Call WriteVar(Archivo, MapTitulo, "Terreno", MapInfo.Terreno)
+    Call WriteVar(Archivo, MapTitulo, "Zona", MapInfo.Zona)
+    Call WriteVar(Archivo, MapTitulo, "Restringir", MapInfo.Restringir)
+    Call WriteVar(Archivo, MapTitulo, "BackUp", str(MapInfo.BackUp))
 
-126     If MapInfo.PK Then
-128         Call WriteVar(Archivo, MapTitulo, "Pk", "0")
-        Else
-130         Call WriteVar(Archivo, MapTitulo, "Pk", "1")
+    If MapInfo.PK Then
+        Call WriteVar(Archivo, MapTitulo, "Pk", "0")
+    Else
+        Call WriteVar(Archivo, MapTitulo, "Pk", "1")
 
-        End If
+    End If
     
-        Exit Sub
+    Exit Sub
 
 MapInfo_Guardar_Err:
-132     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapInfo_Guardar", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapInfo_Guardar", Erl)
 
-134     Resume Next
+    Resume Next
     
 End Sub
 
@@ -1020,65 +1020,65 @@ End Sub
 ' @param Archivo Especifica el Path del archivo .DAT
 
 Public Sub MapInfo_Cargar(ByVal Archivo As String)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 02/06/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 02/06/06
+    '*************************************************
 
-        On Error Resume Next
+    On Error Resume Next
 
-        Dim Leer  As New clsIniReader
+    Dim Leer  As New clsIniReader
 
-        Dim loopc As Integer
+    Dim loopc As Integer
 
-        Dim Path  As String
+    Dim Path  As String
 
-100     MapTitulo = Empty
-102     Leer.Initialize Archivo
+    MapTitulo = Empty
+    Leer.Initialize Archivo
 
-104     For loopc = Len(Archivo) To 1 Step -1
+    For loopc = Len(Archivo) To 1 Step -1
 
-106         If mid(Archivo, loopc, 1) = "\" Then
-108             Path = Left(Archivo, loopc)
-                Exit For
-
-            End If
-
-        Next
-110     Archivo = Right(Archivo, Len(Archivo) - (Len(Path)))
-112     MapTitulo = UCase(Left(Archivo, Len(Archivo) - 4))
-
-114     MapInfo.Name = Leer.GetValue(MapTitulo, "Name")
-116     MapInfo.Music = Leer.GetValue(MapTitulo, "MusicNum")
-118     MapInfo.MagiaSinEfecto = Val(Leer.GetValue(MapTitulo, "MagiaSinEfecto"))
-120     MapInfo.InviSinEfecto = Val(Leer.GetValue(MapTitulo, "InviSinEfecto"))
-122     MapInfo.ResuSinEfecto = Val(Leer.GetValue(MapTitulo, "ResuSinEfecto"))
-124     MapInfo.NoEncriptarMP = Val(Leer.GetValue(MapTitulo, "NoEncriptarMP"))
-126     MapInfo.Light = Leer.GetValue(MapTitulo, "Light")
-
-128     If Val(Leer.GetValue(MapTitulo, "Pk")) = 0 Then
-130         MapInfo.PK = True
-        Else
-132         MapInfo.PK = False
+        If mid(Archivo, loopc, 1) = "\" Then
+            Path = Left(Archivo, loopc)
+            Exit For
 
         End If
-    
-134     MapInfo.Terreno = Leer.GetValue(MapTitulo, "Terreno")
-136     MapInfo.Zona = Leer.GetValue(MapTitulo, "Zona")
-138     MapInfo.Restringir = Leer.GetValue(MapTitulo, "Restringir")
-140     MapInfo.BackUp = Val(Leer.GetValue(MapTitulo, "BACKUP"))
-    
-        'FORMATO IAO
-142     MapDat.map_name = MapInfo.Name
-144     MapDat.backup_mode = MapInfo.BackUp
-146     MapDat.restrict_mode = MapInfo.Restringir
-148     MapDat.music_numberLow = MapInfo.Music
-150     MapDat.zone = MapInfo.Zona
-152     MapDat.terrain = MapInfo.Terreno
 
-154     MidiMusic = MapDat.music_numberLow
+    Next
+    Archivo = Right(Archivo, Len(Archivo) - (Len(Path)))
+    MapTitulo = UCase(Left(Archivo, Len(Archivo) - 4))
+
+    MapInfo.Name = Leer.GetValue(MapTitulo, "Name")
+    MapInfo.Music = Leer.GetValue(MapTitulo, "MusicNum")
+    MapInfo.MagiaSinEfecto = Val(Leer.GetValue(MapTitulo, "MagiaSinEfecto"))
+    MapInfo.InviSinEfecto = Val(Leer.GetValue(MapTitulo, "InviSinEfecto"))
+    MapInfo.ResuSinEfecto = Val(Leer.GetValue(MapTitulo, "ResuSinEfecto"))
+    MapInfo.NoEncriptarMP = Val(Leer.GetValue(MapTitulo, "NoEncriptarMP"))
+    MapInfo.Light = Leer.GetValue(MapTitulo, "Light")
+
+    If Val(Leer.GetValue(MapTitulo, "Pk")) = 0 Then
+        MapInfo.PK = True
+    Else
+        MapInfo.PK = False
+
+    End If
     
-156     Call MapInfo_Actualizar
+    MapInfo.Terreno = Leer.GetValue(MapTitulo, "Terreno")
+    MapInfo.Zona = Leer.GetValue(MapTitulo, "Zona")
+    MapInfo.Restringir = Leer.GetValue(MapTitulo, "Restringir")
+    MapInfo.BackUp = Val(Leer.GetValue(MapTitulo, "BACKUP"))
+    
+    'FORMATO IAO
+    MapDat.map_name = MapInfo.Name
+    MapDat.backup_mode = MapInfo.BackUp
+    MapDat.restrict_mode = MapInfo.Restringir
+    MapDat.music_numberLow = MapInfo.Music
+    MapDat.zone = MapInfo.Zona
+    MapDat.terrain = MapInfo.Terreno
+
+    MidiMusic = MapDat.music_numberLow
+    
+    Call MapInfo_Actualizar
     
 End Sub
 
@@ -1087,26 +1087,26 @@ End Sub
 '
 
 Public Sub MapInfo_Actualizar()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 02/06/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 02/06/06
+    '*************************************************
 
-        On Error Resume Next
+    On Error Resume Next
 
-        ' Mostrar en Formularios
-100     frmMapInfo.txtMapNombre.Text = MapInfo.Name
-102     frmMapInfo.txtMapMusica.Text = MapInfo.Music
-104     frmMapInfo.txtMapTerreno.Text = MapInfo.Terreno
-106     frmMapInfo.txtMapZona.Text = MapInfo.Zona
+    ' Mostrar en Formularios
+    frmMapInfo.txtMapNombre.Text = MapInfo.Name
+    frmMapInfo.txtMapMusica.Text = MapInfo.Music
+    frmMapInfo.txtMapTerreno.Text = MapInfo.Terreno
+    frmMapInfo.txtMapZona.Text = MapInfo.Zona
  
-108     frmMapInfo.chkMapBackup.Value = MapInfo.BackUp
-110     frmMapInfo.chkMapMagiaSinEfecto.Value = MapInfo.MagiaSinEfecto
-112     frmMapInfo.chkMapInviSinEfecto.Value = MapInfo.InviSinEfecto
-114     frmMapInfo.chkMapResuSinEfecto.Value = MapInfo.ResuSinEfecto
-116     frmMapInfo.chkMapNoEncriptarMP.Value = MapInfo.NoEncriptarMP
-118     frmMapInfo.chkMapPK.Value = MapInfo.PK
-120     frmMapInfo.txtMapVersion = MapInfo.MapVersion
+    frmMapInfo.chkMapBackup.Value = MapInfo.BackUp
+    frmMapInfo.chkMapMagiaSinEfecto.Value = MapInfo.MagiaSinEfecto
+    frmMapInfo.chkMapInviSinEfecto.Value = MapInfo.InviSinEfecto
+    frmMapInfo.chkMapResuSinEfecto.Value = MapInfo.ResuSinEfecto
+    frmMapInfo.chkMapNoEncriptarMP.Value = MapInfo.NoEncriptarMP
+    frmMapInfo.chkMapPK.Value = MapInfo.PK
+    frmMapInfo.txtMapVersion = MapInfo.MapVersion
 
 End Sub
 
@@ -1116,96 +1116,96 @@ End Sub
 ' @param Map Especifica path del mapa
 
 Public Sub Pestañas(ByVal Map As String)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 28/05/06
-        '*************************************************
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 28/05/06
+    '*************************************************
     
-        On Error GoTo Pestañas_Err
+    On Error GoTo Pestañas_Err
 
-        Dim loopc As Integer
+    Dim loopc As Integer
 
-100     If FormatoIAO Then
+    If FormatoIAO Then
 
-102         For loopc = Len(Map) To 1 Step -1
+        For loopc = Len(Map) To 1 Step -1
 
-104             If mid(Map, loopc, 1) = "\" Then
-106                 PATH_Save = Left(Map, loopc)
-                    Exit For
+            If mid(Map, loopc, 1) = "\" Then
+                PATH_Save = Left(Map, loopc)
+                Exit For
 
-                End If
+            End If
 
-            Next
-108         Map = Right(Map, Len(Map) - (Len(PATH_Save)))
+        Next
+        Map = Right(Map, Len(Map) - (Len(PATH_Save)))
 
-110         For loopc = Len(Left(Map, Len(Map) - 4)) To 1 Step -1
+        For loopc = Len(Left(Map, Len(Map) - 4)) To 1 Step -1
 
-112             If IsNumeric(mid(Left(Map, Len(Map) - 4), loopc, 1)) = False Then
-114                 NumMap_Save = Right(Left(Map, Len(Map) - 4), Len(Left(Map, Len(Map) - 4)) - loopc)
-116                 NameMap_Save = Left(Map, loopc)
-                    Exit For
+            If IsNumeric(mid(Left(Map, Len(Map) - 4), loopc, 1)) = False Then
+                NumMap_Save = Right(Left(Map, Len(Map) - 4), Len(Left(Map, Len(Map) - 4)) - loopc)
+                NameMap_Save = Left(Map, loopc)
+                Exit For
 
-                End If
+            End If
 
-            Next
+        Next
 
-118         For loopc = (NumMap_Save - 4) To (NumMap_Save + 8)
+        For loopc = (NumMap_Save - 4) To (NumMap_Save + 8)
 
-120             If FileExist(PATH_Save & NameMap_Save & loopc & ".csm", vbArchive) = True Then
-122                 FrmMain.MapPest(loopc - NumMap_Save + 4).Visible = True
-124                 FrmMain.MapPest(loopc - NumMap_Save + 4).Enabled = True
-126                 FrmMain.MapPest(loopc - NumMap_Save + 4).Caption = NameMap_Save & loopc
-                Else
-128                 FrmMain.MapPest(loopc - NumMap_Save + 4).Visible = False
+            If FileExist(PATH_Save & NameMap_Save & loopc & ".csm", vbArchive) = True Then
+                FrmMain.MapPest(loopc - NumMap_Save + 4).Visible = True
+                FrmMain.MapPest(loopc - NumMap_Save + 4).Enabled = True
+                FrmMain.MapPest(loopc - NumMap_Save + 4).Caption = NameMap_Save & loopc
+            Else
+                FrmMain.MapPest(loopc - NumMap_Save + 4).Visible = False
 
-                End If
+            End If
 
-            Next
+        Next
 
-        Else
+    Else
 
-130         For loopc = Len(Map) To 1 Step -1
+        For loopc = Len(Map) To 1 Step -1
 
-132             If mid(Map, loopc, 1) = "\" Then
-134                 PATH_Save = Left(Map, loopc)
-                    Exit For
+            If mid(Map, loopc, 1) = "\" Then
+                PATH_Save = Left(Map, loopc)
+                Exit For
 
-                End If
+            End If
 
-            Next
-136         Map = Right(Map, Len(Map) - (Len(PATH_Save)))
+        Next
+        Map = Right(Map, Len(Map) - (Len(PATH_Save)))
 
-138         For loopc = Len(Left(Map, Len(Map) - 4)) To 1 Step -1
+        For loopc = Len(Left(Map, Len(Map) - 4)) To 1 Step -1
 
-140             If IsNumeric(mid(Left(Map, Len(Map) - 4), loopc, 1)) = False Then
-142                 NumMap_Save = Right(Left(Map, Len(Map) - 4), Len(Left(Map, Len(Map) - 4)) - loopc)
-144                 NameMap_Save = Left(Map, loopc)
-                    Exit For
+            If IsNumeric(mid(Left(Map, Len(Map) - 4), loopc, 1)) = False Then
+                NumMap_Save = Right(Left(Map, Len(Map) - 4), Len(Left(Map, Len(Map) - 4)) - loopc)
+                NameMap_Save = Left(Map, loopc)
+                Exit For
 
-                End If
+            End If
 
-            Next
+        Next
 
-146         For loopc = (NumMap_Save - 4) To (NumMap_Save + 8)
+        For loopc = (NumMap_Save - 4) To (NumMap_Save + 8)
 
-148             If FileExist(PATH_Save & NameMap_Save & loopc & ".map", vbArchive) = True Then
-150                 FrmMain.MapPest(loopc - NumMap_Save + 4).Visible = True
-152                 FrmMain.MapPest(loopc - NumMap_Save + 4).Enabled = True
-154                 FrmMain.MapPest(loopc - NumMap_Save + 4).Caption = NameMap_Save & loopc
-                Else
-156                 FrmMain.MapPest(loopc - NumMap_Save + 4).Visible = False
+            If FileExist(PATH_Save & NameMap_Save & loopc & ".map", vbArchive) = True Then
+                FrmMain.MapPest(loopc - NumMap_Save + 4).Visible = True
+                FrmMain.MapPest(loopc - NumMap_Save + 4).Enabled = True
+                FrmMain.MapPest(loopc - NumMap_Save + 4).Caption = NameMap_Save & loopc
+            Else
+                FrmMain.MapPest(loopc - NumMap_Save + 4).Visible = False
 
-                End If
+            End If
 
-            Next
+        Next
 
-        End If
+    End If
     
-        Exit Sub
+    Exit Sub
 
 Pestañas_Err:
-158     Call RegistrarError(Err.Number, Err.Description, "modMapIO.Pestañas", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "modMapIO.Pestañas", Erl)
 
-160     Resume Next
+    Resume Next
     
 End Sub

@@ -480,32 +480,32 @@ Option Explicit
 Dim Replacing As Integer
 
 Private Sub DesdeCapa_Change()
-100     DesdeCapa.Text = Val(DesdeCapa.Text)
+    DesdeCapa.Text = Val(DesdeCapa.Text)
 
 End Sub
 
 Private Sub txtGrh_Change()
-100     txtGrh.Text = Val(txtGrh.Text)
+    txtGrh.Text = Val(txtGrh.Text)
 
 End Sub
 
 Private Sub GrhReplaceFrom_Change()
-100     GrhReplaceFrom.Text = Val(GrhReplaceFrom.Text)
+    GrhReplaceFrom.Text = Val(GrhReplaceFrom.Text)
     
-102     If SameGrh.Value = vbChecked Then
-104         GrhReplaceTo.Text = GrhReplaceFrom.Text
+    If SameGrh.Value = vbChecked Then
+        GrhReplaceTo.Text = GrhReplaceFrom.Text
 
-        End If
+    End If
 
 End Sub
 
 Private Sub GrhReplaceTo_Change()
-100     GrhReplaceTo.Text = Val(GrhReplaceTo.Text)
+    GrhReplaceTo.Text = Val(GrhReplaceTo.Text)
 
 End Sub
 
 Private Sub HastaCapa_Change()
-100     HastaCapa.Text = Val(HastaCapa.Text)
+    HastaCapa.Text = Val(HastaCapa.Text)
 
 End Sub
 
@@ -525,212 +525,212 @@ Private Sub IterateMaps_Timer()
 End Sub
 
 Private Sub NpcReplaceFrom_Change()
-100     NpcReplaceFrom.Text = Val(NpcReplaceFrom.Text)
+    NpcReplaceFrom.Text = Val(NpcReplaceFrom.Text)
 
 End Sub
 
 Private Sub NpcReplaceTo_Change()
-100     NpcReplaceTo.Text = Val(NpcReplaceTo.Text)
+    NpcReplaceTo.Text = Val(NpcReplaceTo.Text)
 
 End Sub
 
 Private Sub ObjReplaceFrom_Change()
-100     ObjReplaceFrom.Text = Val(ObjReplaceFrom.Text)
+    ObjReplaceFrom.Text = Val(ObjReplaceFrom.Text)
 
 End Sub
 
 Private Sub ObjReplaceTo_Change()
-100     ObjReplaceTo.Text = Val(ObjReplaceTo.Text)
+    ObjReplaceTo.Text = Val(ObjReplaceTo.Text)
 
 End Sub
 
 Private Sub Reemplazar_Click(Index As Integer)
 
-100     If AllMaps.Value = vbChecked Then
-102         If MsgBox("¿Está seguro que desea remplazar en todos los mapas?", vbYesNo, "Reemplazar") = vbYes Then
+    If AllMaps.Value = vbChecked Then
+        If MsgBox("¿Está seguro que desea remplazar en todos los mapas?", vbYesNo, "Reemplazar") = vbYes Then
 
-                Dim FileName As String
+            Dim FileName As String
 
-104             FileName = PATH_Save & NameMap_Save & "1.csm"
+            FileName = PATH_Save & NameMap_Save & "1.csm"
         
-106             If FileExist(FileName, vbArchive) = False Then
-108                 Unload Me
-110                 MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
-                    Exit Sub
-
-                End If
-            
-112             Call AbrirMapa(FileName)
-
-114             Replacing = Index
-
-116             IterateMaps.Enabled = True
+            If FileExist(FileName, vbArchive) = False Then
+                Unload Me
+                MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+                Exit Sub
 
             End If
+            
+            Call AbrirMapa(FileName)
 
-        Else
-118         Call ReplaceOnMap(Index)
+            Replacing = Index
+
+            IterateMaps.Enabled = True
 
         End If
+
+    Else
+        Call ReplaceOnMap(Index)
+
+    End If
 
 End Sub
 
 Private Sub SameGrh_Click()
 
-100     If SameGrh.Value = vbChecked Then
-102         GrhReplaceTo.Text = GrhReplaceFrom.Text
-104         GrhReplaceTo.Enabled = False
-        Else
-106         GrhReplaceTo.Enabled = True
+    If SameGrh.Value = vbChecked Then
+        GrhReplaceTo.Text = GrhReplaceFrom.Text
+        GrhReplaceTo.Enabled = False
+    Else
+        GrhReplaceTo.Enabled = True
 
-        End If
+    End If
 
 End Sub
 
 Private Sub TriggerReplaceFrom_Change()
-100     TriggerReplaceFrom.Text = Val(TriggerReplaceFrom.Text)
+    TriggerReplaceFrom.Text = Val(TriggerReplaceFrom.Text)
 
 End Sub
 
 Private Sub TriggerReplaceTo_Change()
-100     TriggerReplaceTo.Text = Val(TriggerReplaceTo.Text)
+    TriggerReplaceTo.Text = Val(TriggerReplaceTo.Text)
 
 End Sub
 
 Private Sub ReplaceOnMap(ByVal Index As Integer)
 
-        Dim ValueFrom As Long, ValueTo As Long
+    Dim ValueFrom As Long, ValueTo As Long
 
-        Dim X         As Integer, y As Integer
+    Dim X         As Integer, y As Integer
 
-100     Select Case Index
+    Select Case Index
 
-            Case 0
-102             ValueFrom = Val(GrhReplaceFrom.Text)
-104             ValueTo = Val(GrhReplaceTo.Text)
+        Case 0
+            ValueFrom = Val(GrhReplaceFrom.Text)
+            ValueTo = Val(GrhReplaceTo.Text)
             
-                Dim LayerFrom As Integer, LayerTo As Integer
+            Dim LayerFrom As Integer, LayerTo As Integer
 
-106             LayerFrom = Val(DesdeCapa.Text)
-108             LayerTo = Val(HastaCapa.Text)
+            LayerFrom = Val(DesdeCapa.Text)
+            LayerTo = Val(HastaCapa.Text)
 
-110             For y = YMinMapSize To YMaxMapSize
-112                 For X = XMinMapSize To XMaxMapSize
+            For y = YMinMapSize To YMaxMapSize
+                For X = XMinMapSize To XMaxMapSize
 
-114                     With MapData(X, y)
+                    With MapData(X, y)
 
-116                         If .Graphic(LayerFrom).grhindex = ValueFrom Then
-118                             .Graphic(LayerFrom).grhindex = 0
-120                             Call InitGrh(.Graphic(LayerTo), ValueTo)
+                        If .Graphic(LayerFrom).grhindex = ValueFrom Then
+                            .Graphic(LayerFrom).grhindex = 0
+                            Call InitGrh(.Graphic(LayerTo), ValueTo)
 
-122                             If ValueTo = 0 Then
-124                                 .Blocked = 16
-
-                                End If
+                            If ValueTo = 0 Then
+                                .Blocked = 16
 
                             End If
 
-                        End With
+                        End If
 
-126                 Next X
-128             Next y
+                    End With
+
+                Next X
+            Next y
             
-130         Case 1
-132             ValueFrom = Val(ObjReplaceFrom.Text)
-134             ValueTo = Val(ObjReplaceTo.Text)
+        Case 1
+            ValueFrom = Val(ObjReplaceFrom.Text)
+            ValueTo = Val(ObjReplaceTo.Text)
 
-136             For y = YMinMapSize To YMaxMapSize
-138                 For X = XMinMapSize To XMaxMapSize
+            For y = YMinMapSize To YMaxMapSize
+                For X = XMinMapSize To XMaxMapSize
 
-140                     With MapData(X, y)
+                    With MapData(X, y)
 
-142                         If .OBJInfo.objindex = ValueFrom Then
-144                             If ValueTo <> 0 Then
-146                                 Call InitGrh(.ObjGrh, ObjData(ValueTo).grhindex)
-                                Else
-148                                 .ObjGrh.grhindex = 0
-150                                 .Blocked = 16
-
-                                End If
-
-152                             .OBJInfo.objindex = ValueTo
+                        If .OBJInfo.objindex = ValueFrom Then
+                            If ValueTo <> 0 Then
+                                Call InitGrh(.ObjGrh, ObjData(ValueTo).grhindex)
+                            Else
+                                .ObjGrh.grhindex = 0
+                                .Blocked = 16
 
                             End If
 
-                        End With
+                            .OBJInfo.objindex = ValueTo
 
-154                 Next X
-156             Next y
+                        End If
+
+                    End With
+
+                Next X
+            Next y
             
-158         Case 2
-160             ValueFrom = Val(NpcReplaceFrom.Text)
-162             ValueTo = Val(NpcReplaceTo.Text)
+        Case 2
+            ValueFrom = Val(NpcReplaceFrom.Text)
+            ValueTo = Val(NpcReplaceTo.Text)
 
-164             For y = YMinMapSize To YMaxMapSize
-166                 For X = XMinMapSize To XMaxMapSize
+            For y = YMinMapSize To YMaxMapSize
+                For X = XMinMapSize To XMaxMapSize
 
-168                     With MapData(X, y)
+                    With MapData(X, y)
 
-170                         If .NPCIndex = ValueFrom Then
-172                             If ValueTo <> 0 Then
-174                                 Call MakeChar(NextOpenChar(), NpcData(ValueTo).Body, NpcData(ValueTo).Head, NpcData(ValueTo).Heading, X, y)
-                                Else
-176                                 Call EraseChar(.CharIndex)
-
-                                End If
-
-178                             .NPCIndex = ValueTo
+                        If .NPCIndex = ValueFrom Then
+                            If ValueTo <> 0 Then
+                                Call MakeChar(NextOpenChar(), NpcData(ValueTo).Body, NpcData(ValueTo).Head, NpcData(ValueTo).Heading, X, y)
+                            Else
+                                Call EraseChar(.CharIndex)
 
                             End If
 
-                        End With
+                            .NPCIndex = ValueTo
 
-180                 Next X
-182             Next y
+                        End If
+
+                    End With
+
+                Next X
+            Next y
             
-184         Case 3
-186             ValueFrom = Val(TriggerReplaceFrom.Text)
-188             ValueTo = Val(TriggerReplaceTo.Text)
+        Case 3
+            ValueFrom = Val(TriggerReplaceFrom.Text)
+            ValueTo = Val(TriggerReplaceTo.Text)
 
-190             For y = YMinMapSize To YMaxMapSize
-192                 For X = XMinMapSize To XMaxMapSize
+            For y = YMinMapSize To YMaxMapSize
+                For X = XMinMapSize To XMaxMapSize
 
-194                     With MapData(X, y)
+                    With MapData(X, y)
 
-196                         If .Trigger = ValueFrom Then
-198                             .Trigger = ValueTo
+                        If .Trigger = ValueFrom Then
+                            .Trigger = ValueTo
 
-                            End If
+                        End If
 
-                        End With
+                    End With
 
-200                 Next X
-202             Next y
+                Next X
+            Next y
             
-204         Case 4
+        Case 4
         
-206             LayerFrom = Val(txtCapa.Text)
-208             ValueFrom = Val(txtGrh.Text)
-210             ValueTo = Val(txtTrigger.Text)
+            LayerFrom = Val(txtCapa.Text)
+            ValueFrom = Val(txtGrh.Text)
+            ValueTo = Val(txtTrigger.Text)
             
-212             For y = YMinMapSize To YMaxMapSize
-214                 For X = XMinMapSize To XMaxMapSize
+            For y = YMinMapSize To YMaxMapSize
+                For X = XMinMapSize To XMaxMapSize
 
-216                     With MapData(X, y)
+                    With MapData(X, y)
 
-218                         If .Graphic(LayerFrom).grhindex = ValueFrom Then
-220                             .Trigger = ValueTo
+                        If .Graphic(LayerFrom).grhindex = ValueFrom Then
+                            .Trigger = ValueTo
 
-                            End If
+                        End If
 
-                        End With
+                    End With
 
-222                 Next X
-224             Next y
+                Next X
+            Next y
 
-        End Select
+    End Select
 
-226     MapInfo.Changed = 1
+    MapInfo.Changed = 1
 
 End Sub
 
