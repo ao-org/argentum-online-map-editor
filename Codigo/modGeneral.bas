@@ -720,7 +720,7 @@ Public Sub ToggleWalkMode()
 118             UserCharIndex = MapData(UserPos.X, UserPos.y).CharIndex
 120             FrmMain.mnuModoCaminata.Checked = True
             Else
-122             MsgBox "ERROR: Ubicacion ilegal."
+122             MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
 124             WalkMode = False
 
             End If

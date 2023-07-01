@@ -994,6 +994,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":9FCA
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -1451,10 +1452,10 @@ Begin VB.Form FrmMain
                Strikethrough   =   0   'False
             EndProperty
             Height          =   285
-            Left            =   1150
+            Left            =   960
             TabIndex        =   114
             Top             =   1440
-            Width           =   615
+            Width           =   975
          End
          Begin VB.TextBox TxtWav 
             Alignment       =   2  'Center
@@ -1472,7 +1473,7 @@ Begin VB.Form FrmMain
             TabIndex        =   113
             Text            =   "0"
             Top             =   1440
-            Width           =   975
+            Width           =   735
          End
          Begin VB.Label Label7 
             BackStyle       =   0  'Transparent
@@ -3804,6 +3805,7 @@ Begin VB.Form FrmMain
       Left            =   5040
       TabIndex        =   139
       Top             =   720
+      Visible         =   0   'False
       Width           =   855
    End
    Begin VB.Label Label16 

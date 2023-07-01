@@ -428,49 +428,50 @@ NextOpenChar_Err:
 110     Resume Next
     
 End Function
-
+           
 Function LegalPos(X As Integer, y As Integer) As Boolean
         '*************************************************
         'Author: Unkwown
         'Last modified: 28/05/06 - GS
         '*************************************************
-    
+
         On Error GoTo LegalPos_Err
-    
+
 100     LegalPos = True
-    
+
         'Check to see if its out of bounds
 102     If X - 12 < YMinMapSize Or X - 12 > XMaxMapSize Or y - 9 < YMinMapSize Or y - 9 > YMaxMapSize Then
 104         LegalPos = False
             Exit Function
 
         End If
-    
+
         'Check to see if its blocked
 106     If X > XMaxMapSize Or X < XMinMapSize Then Exit Function
 108     If y > YMaxMapSize Or y < YMinMapSize Then Exit Function
-    
+
         'Check for character
 110     If MapData(X, y).CharIndex > 0 Then
 112         LegalPos = False
             Exit Function
 
         End If
-    
+
         'Tile Bloqueado? (todo bloqueado)
+
 114     If MapData(X, y).Blocked > 0 Then
 116         LegalPos = False
             Exit Function
 
         End If
-    
+
         Exit Function
 
 LegalPos_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.LegalPos", Erl)
 
 120     Resume Next
-    
+
 End Function
 
 Function InMapLegalBounds(X As Integer, y As Integer) As Boolean
