@@ -9364,9 +9364,11 @@ Private Sub renderer_MouseMove(Button As Integer, _
         On Error GoTo renderer_MouseMove_Err
 
         Dim papelera As String
-
-100     papelera = Clipboard.GetText()
-    
+        
+      If Clipboard.GetText() <> "" Then
+        papelera = Clipboard.GetText()
+      End If
+        
 102     If papelera <> FrmMain.cGrh.Text And papelera > "" Then
     
 104         FrmMain.cCapas.Text = "3"
@@ -9377,11 +9379,12 @@ Private Sub renderer_MouseMove(Button As Integer, _
             
 114         If IsNumeric(FrmMain.cGrh.Text) Then
 116             Call fPreviewGrh(FrmMain.cGrh.Text)
-
             End If
 
 118         Call VistaPreviaDeSup
-120         Clipboard.Clear
+            If Clipboard.GetText() <> "" Then
+120             Clipboard.Clear
+            End If
 122         Debug.Print "portapapeles="; Clipboard.GetText()
         
         End If

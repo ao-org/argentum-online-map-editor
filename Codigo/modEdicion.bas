@@ -1321,9 +1321,8 @@ Sub ClickEdit(Button As Integer, _
         End If
     
 178     If Button = 4 Then ' ReyarB copy paste
-180         Debug.Print "click en la ruedita"
 
-182         FrmMain.cCapas.Text = "2"
+182         FrmMain.cCapas.Text = "3"
 184         frmConfigSup.MOSAICO.Value = vbUnchecked
 186         frmConfigSup.mAncho.Text = "0"
 188         frmConfigSup.mLargo.Text = "0"
