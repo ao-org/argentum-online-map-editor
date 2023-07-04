@@ -405,7 +405,6 @@ Private Sub Picture1_MouseDown(Button As Integer, _
         
 126         If MapInfo.Changed = 1 Then
 128             If MsgBox("El mapa " & (FrmMain.MapPest(4).Caption) & MSGMod, vbExclamation + vbYesNo) = vbYes Then
-                    'modMapIO.GuardarMapa Dialog.FileName
 130                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
                 End If

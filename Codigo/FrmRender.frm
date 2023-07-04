@@ -1238,7 +1238,6 @@ Public Sub Command3_Click()
 
 118     If MapInfo.Changed = 1 Then
 120         Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
         End If
 
 122     Call AbrirMapa(FileName)
@@ -2621,7 +2620,6 @@ Private Sub SaveAllErrores_Timer()
 
     If MapInfo.Changed = 1 Then
         Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
     End If
 
     If FrmRender.chkSoloMapa.Value = 0 Then
