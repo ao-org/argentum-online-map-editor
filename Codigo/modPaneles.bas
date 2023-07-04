@@ -18,7 +18,6 @@ Attribute VB_Name = "modPaneles"
 'You can contact the original creator of ORE at aaron@baronsoft.com
 'for more information about ORE please visit http://www.baronsoft.com/
 '**************************************************************
-
 ''
 ' modPaneles
 '
@@ -26,7 +25,6 @@ Attribute VB_Name = "modPaneles"
 ' @author gshaxor@gmail.com
 ' @version 0.3.28
 ' @date 20060530
-
 Option Explicit
 
 ''
@@ -34,9 +32,8 @@ Option Explicit
 '
 ' @param Numero Especifica en numero de funcion
 ' @param Activado Especifica si esta o no activado
-
 Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
-    
+
         On Error GoTo EstSelectPanel_Err
 
         '*************************************************
@@ -117,14 +114,13 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 EstSelectPanel_Err:
 180     Call RegistrarError(Err.Number, Err.Description, "modPaneles.EstSelectPanel", Erl)
 
 182     Resume Next
-    
+
 End Sub
 
 ''
@@ -133,11 +129,10 @@ End Sub
 ' @param Numero Especifica el numero de Funcion
 ' @param Ver Especifica si se va a ver o no
 ' @param Normal Inidica que ahi que volver todo No visible
-
 Public Sub VerFuncion(ByVal Numero As Byte, _
                       ByVal Ver As Boolean, _
                       Optional Normal As Boolean)
-    
+
         On Error GoTo VerFuncion_Err
 
         '*************************************************
@@ -197,7 +192,7 @@ Public Sub VerFuncion(ByVal Numero As Byte, _
 172                 FrmMain.chkBloqueo(i).Visible = Ver
                 Next
 174             FrmMain.BloqAll.Visible = Ver
-            
+
 176         Case 3  ' NPCs
 178             FrmMain.lListado(1).Visible = Ver
 180             FrmMain.cFiltro(1).Visible = Ver
@@ -247,7 +242,7 @@ Public Sub VerFuncion(ByVal Numero As Byte, _
 240             FrmMain.quitarparticula.Visible = Ver
 242             FrmMain.ListaParticulas.Visible = Ver
 244             FrmMain.mnuVerParticulas.Checked = True
-    
+
 246         Case 8 ' Luces
 248             FrmMain.Label8.Visible = Ver
 250             FrmMain.insertarLuz.Visible = Ver
@@ -276,27 +271,25 @@ Public Sub VerFuncion(ByVal Numero As Byte, _
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 VerFuncion_Err:
 276     Call RegistrarError(Err.Number, Err.Description, "modPaneles.VerFuncion", Erl)
 
 278     Resume Next
-    
+
 End Sub
 
 ''
 ' Filtra del Listado de Elementos de una Funcion
 '
 ' @param Numero Indica la funcion a Filtrar
-
 Public Sub Filtrar(ByVal Numero As Byte)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 26/05/06
         '*************************************************
-    
         On Error GoTo Filtrar_Err
 
         Dim vMaximo As Integer
@@ -308,7 +301,7 @@ Public Sub Filtrar(ByVal Numero As Byte)
         Dim i       As Integer
 
         Dim j       As Integer
-    
+
 100     If FrmMain.cFiltro(Numero).ListCount > 5 Then
 102         FrmMain.cFiltro(Numero).RemoveItem 0
 
@@ -316,7 +309,7 @@ Public Sub Filtrar(ByVal Numero As Byte)
 
 104     FrmMain.cFiltro(Numero).AddItem FrmMain.cFiltro(Numero).Text
 106     FrmMain.lListado(Numero).Clear
-        
+
 108     Select Case Numero
 
             Case 0 ' superficie
@@ -332,9 +325,9 @@ Public Sub Filtrar(ByVal Numero As Byte)
 120             vMaximo = NumOBJs - 1
 
         End Select
-    
+
 122     For i = 0 To vMaximo
-    
+
 124         Select Case Numero
 
                 Case 0 ' superficie
@@ -354,38 +347,36 @@ Public Sub Filtrar(ByVal Numero As Byte)
 142                 NumI = i + 1
 
             End Select
-        
+
 144         If LenB(vDatos) > 0 Then
-        
+
 146             For j = 1 To Len(vDatos)
-    
+
 148                 If UCase$(mid$(vDatos & str(i), j, Len(FrmMain.cFiltro(Numero).Text))) = UCase$(FrmMain.cFiltro(Numero).Text) Or LenB(FrmMain.cFiltro(Numero).Text) = 0 Then
 150                     FrmMain.lListado(Numero).AddItem vDatos & " - #" & NumI
                         Exit For
-    
+
                     End If
-    
+
                 Next
 
             End If
 
         Next
-    
         Exit Sub
-
 Filtrar_Err:
 152     Call RegistrarError(Err.Number, Err.Description, "modPaneles.Filtrar", Erl)
 
 154     Resume Next
-    
+
 End Sub
 
 Public Function DameGrhIndex(ByVal GrhIn As Long) As Long
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo DameGrhIndex_Err
 
 100     DameGrhIndex = SupData(GrhIn).Grh
@@ -400,22 +391,21 @@ Public Function DameGrhIndex(ByVal GrhIn As Long) As Long
 114         frmConfigSup.mLargo.Text = "0"
 
         End If
-    
-        Exit Function
 
+        Exit Function
 DameGrhIndex_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "modPaneles.DameGrhIndex", Erl)
 
 118     Resume Next
-    
+
 End Function
 
 Public Sub fPreviewGrh(ByVal GrhIn As Long)
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 22/05/06
         '*************************************************
-    
         On Error GoTo fPreviewGrh_Err
 
 100     If Val(GrhIn) < 1 Then
@@ -434,20 +424,17 @@ Public Sub fPreviewGrh(ByVal GrhIn As Long)
 108     CurrentGrh.grhindex = GrhIn
 110     CurrentGrh.Started = 1
 112     CurrentGrh.FrameCounter = 1
-    
         Exit Sub
-
 fPreviewGrh_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "modPaneles.fPreviewGrh", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 ''
 ' Indica la accion de mostrar Vista Previa de la Superficie seleccionada
 '
-
 Public Sub VistaPreviaDeSup()
 
         '*************************************************
@@ -465,10 +452,9 @@ Public Sub VistaPreviaDeSup()
         Dim w   As Long, h As Long
 
 100     If CurrentGrh.grhindex = 0 Then Exit Sub
-102     frmGrafico.ShowPic = frmGrafico.picture1
+102     frmGrafico.ShowPic = frmGrafico.PICTURE1
 
 104     If frmConfigSup.MOSAICO = vbUnchecked Then
-    
 106         DR.Left = 0
 108         DR.Top = 0
 110         DR.Bottom = (GrhData(CurrentGrh.grhindex).pixelHeight)
@@ -477,27 +463,24 @@ Public Sub VistaPreviaDeSup()
 116         SR.Top = GrhData(CurrentGrh.grhindex).sY
 118         SR.Bottom = SR.Top + (GrhData(CurrentGrh.grhindex).pixelHeight)
 120         SR.Right = SR.Left + (GrhData(CurrentGrh.grhindex).pixelWidth)
-        
 122         h = frmConfigSup.mLargo.Text
 
 124         If h <= 0 Then h = 1
 126         w = frmConfigSup.mAncho.Text
 
 128         If w <= 0 Then w = 1
-        
 130         aux = Val(FrmMain.cGrh.Text) + (((1 + 1) Mod h) * w) + ((1 + 1) Mod w)
 132         Call Grh_Render_To_Hdc(FrmMain.PreviewGrh, (aux), 0, 0, False)
         Else
-    
+
             Dim X    As Integer, y As Integer, j As Integer, i As Integer
 
             Dim ww   As Integer, hh As Integer
 
             Dim Cont As Integer
-        
+
 134         hh = Val(frmConfigSup.mLargo)
 136         ww = Val(frmConfigSup.mAncho)
-        
 138         Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0)
 
 140         For i = 1 To hh
@@ -516,9 +499,8 @@ Public Sub VistaPreviaDeSup()
 164                 CurrentGrh.grhindex = CurrentGrh.grhindex + 1
                 Next
             Next
- 
 166         CurrentGrh.grhindex = CurrentGrh.grhindex - Cont
 
         End If
- 
+
 End Sub

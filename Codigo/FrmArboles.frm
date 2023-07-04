@@ -135,26 +135,24 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub Form_Load()
-    
+
         On Error GoTo Form_Load_Err
-    
+
         Dim lR As Long
 
 100     lR = SetTopMostWindow(FrmArboles.hWnd, True)
-    
         Exit Sub
-
 Form_Load_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmArboles.Form_Load", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Insertar_Click()
-    
+
         On Error GoTo Insertar_Click_Err
-    
+
         Dim cantidad As Long
 
         Dim bloquear As Byte
@@ -192,7 +190,6 @@ Private Sub Insertar_Click()
 112     maxx = 8
 
 114     If Text2 > 0 Then
-
 116         objeto = Text2
 
 118         For i = 1 To cantidad
@@ -223,7 +220,7 @@ Private Sub Insertar_Click()
 150                     MapData(X, y).OBJInfo.Amount = 1
 
                     End If
-        
+
 152                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
                 Else
 154                 i = i - 1
@@ -267,7 +264,7 @@ Private Sub Insertar_Click()
 196                     MapData(X, y).OBJInfo.Amount = 1
 
                     End If
-        
+
 198                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
                 Else
 200                 i = i - 1
@@ -277,7 +274,7 @@ Private Sub Insertar_Click()
 202         Next i
 
         End If
-            
+
 204     i = 0
 
 206     If Text4 > 0 Then
@@ -311,7 +308,7 @@ Private Sub Insertar_Click()
 242                     MapData(X, y).OBJInfo.Amount = 1
 
                     End If
-        
+
 244                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
                 Else
 246                 i = i - 1
@@ -321,7 +318,7 @@ Private Sub Insertar_Click()
 248         Next i
 
         End If
-            
+
 250     If Text5 > 0 Then
 252         objeto = Text5
 
@@ -353,7 +350,7 @@ Private Sub Insertar_Click()
 286                     MapData(X, y).OBJInfo.Amount = 1
 
                     End If
-        
+
 288                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
                 Else
 290                 i = i - 1
@@ -363,18 +360,15 @@ Private Sub Insertar_Click()
 292         Next i
 
         End If
-            
+
 294     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Se agregaron " & cantidad & " arboles al mapa.", 255, 255, 255, False, True, False)
 296     Call DibujarMiniMapa
 298     DibujarMiniMapaParaMAPA
 300     MapInfo.Changed = 1
-    
         Exit Sub
-
 Insertar_Click_Err:
 302     Call RegistrarError(Err.Number, Err.Description, "FrmArboles.Insertar_Click", Erl)
 
 304     Resume Next
-    
-End Sub
 
+End Sub

@@ -48,18 +48,18 @@ Private mFreeMemoryBytes             As Long
 Private Declare Function GetTickCount Lib "kernel32" () As Long
 
 Private Sub Class_Terminate()
+
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/04/2005
     '
     '**************************************************************
-    
     On Error GoTo Class_Terminate_Err
-    
+
     Dim i As Long
 
     Dim j As Long
-    
+
     'Destroy every surface in memory
     For i = 0 To HASH_TABLE_SIZE - 1
 
@@ -68,27 +68,26 @@ Private Sub Class_Terminate()
             For j = 1 To .surfaceCount
                 Set .SurfaceEntry(j).texture = Nothing
             Next j
-            
+
             'Destroy the arrays
             Erase .SurfaceEntry
 
         End With
 
     Next i
-    
-    Exit Sub
 
+    Exit Sub
 Class_Terminate_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.Class_Terminate", Erl)
 
     Resume Next
-    
+
 End Sub
 
 Public Function GetTexture(ByVal FileName As Integer, _
                            ByRef textwidth As Long, _
                            ByRef textheight As Long) As Direct3DTexture8
-    
+
         On Error GoTo GetTexture_Err
 
 100     If FileName = 0 Then
@@ -119,43 +118,37 @@ Public Function GetTexture(ByVal FileName As Integer, _
 
         'Not in memory, load it!
 120     Set GetTexture = CrearGrafico(FileName, textwidth, textheight)
-    
         Exit Function
-
 GetTexture_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.GetTexture", Erl)
 
 124     Resume Next
-    
+
 End Function
 
 Public Function Init(ByRef D3D8 As D3DX8, _
                      ByRef d3d_device As Direct3DDevice8, _
                      ByVal MaxMemory As Long) As Boolean
+
         '**************************************************************
         'Author: Juan Martín Sotuyo Dodero
         'Last Modify Date: 5/04/2005
         '
         '**************************************************************
-    
         On Error GoTo Init_Err
-    
+
 100     mCantidadGraficos = 0
-    
         'Seteamos el objeto
 102     Set mD3D = D3D8
 104     Set device = d3d_device
 106     mFreeMemoryBytes = MaxMemory
-    
 108     Init = True
-    
         Exit Function
-
 Init_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.Init", Erl)
 
 112     Resume Next
-    
+
 End Function
 
 Private Function CrearGrafico(ByVal Archivo As Integer, _
@@ -178,7 +171,7 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
         Dim DirArchico   As String
 
         Dim bytArr()     As Byte
-    
+
 100     Index = Archivo Mod HASH_TABLE_SIZE
 
 102     With TexList(Index)
@@ -188,14 +181,11 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
 108         With .SurfaceEntry(.surfaceCount)
                 'Nombre
 110             .FileName = Archivo
-            
                 'Ultimo acceso
 112             .UltimoAcceso = GetTickCount
-            
                 '  Dim demora As Long
                 '  Dim demoraok As Long
                 ' demora = GetTickCount
-    
                 #If Compresion = 1 Then
 
 114                 If Not Extract_File_EX(Graphics, App.Path & "\..\Recursos\OUTPUT\", LTrim(str(Archivo)) & ".png", bytArr) Then
@@ -204,19 +194,17 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
                         Exit Function
 
                     End If
-        
+
                     'demoraok = GetTickCount - demora
                     'Debug.Print "Extract_File_EX Demoro: " & demoraok
-        
                     'DirArchico = Windows_Temp_Dir & LTrim(str(Archivo)) & ".png"
-        
 120                 Set .texture = mD3D.CreateTextureFromFileInMemoryEx(device, bytArr(0), UBound(bytArr) + 1, D3DX_DEFAULT, D3DX_DEFAULT, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_FILTER_NONE, D3DX_FILTER_NONE, &HFF000000, texture_info, ByVal 0)
                 #Else
 
                     Dim PathToFile As String
 
 122                 PathToFile = App.Path & "\..\Recursos\Graficos\" & LTrim(str(Archivo)) & ".png"
-        
+
 124                 If Not FileExist(PathToFile, vbArchive) Then
 126                     Err.Description = "¡No se puede cargar el bmp numero" & Archivo & "!"
 128                     Call AddtoRichTextBox(FrmMain.RichTextBox1, Err.Description, 255, 255, 255, False, True, False)
@@ -226,14 +214,12 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
 
 130                 Set .texture = mD3D.CreateTextureFromFileEx(device, PathToFile, D3DX_DEFAULT, D3DX_DEFAULT, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_FILTER_NONE, D3DX_FILTER_NONE, &HFF000000, texture_info, ByVal 0)
                 #End If
-                
 132             .texture.GetLevelDesc 0, surface_desc
 134             .texture_width = texture_info.Width
 136             .texture_height = texture_info.Height
 138             .Size = surface_desc.Size
 140             texwidth = .texture_width
 142             textheight = .texture_height
-            
 144             Set CrearGrafico = .texture
 
                 ' mFreeMemoryBytes = mFreeMemoryBytes - surface_desc.size
@@ -242,30 +228,27 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
         End With
 
         'Debug.Print mFreeMemoryBytes / 1024 / 1024; " MB LIBRES"
-    
         'REVISAR Sacamos todo lo que es borrar de la memoria, total ya las pcs evolucionaron..
         '  Do While mFreeMemoryBytes < 0
         '    If Not RemoveLRU() Then
         '        Exit Do
         '     End If
         '  Loop
-
         Exit Function
-
 ErrHandler:
 146     Debug.Print "ERROR EN GRHLOAD>" & Archivo & ".png"
 
 End Function
 
 Private Function RemoveLRU() As Boolean
+
         '**************************************************************
         'Author: Juan Mart?n Sotuyo Dodero
         'Last Modify Date: 3/06/2006
         'Removes the Least Recently Used surface to make some room for new ones
         '**************************************************************
-    
         On Error GoTo RemoveLRU_Err
-    
+
         Dim LRUi         As Long
 
         Dim LRUj         As Long
@@ -277,9 +260,9 @@ Private Function RemoveLRU() As Boolean
         Dim j            As Long
 
         Dim surface_desc As D3DSURFACE_DESC
-    
+
 100     LRUtime = GetTickCount
-    
+
         'Check out through the whole list for the least recently used
 102     For i = 0 To HASH_TABLE_SIZE - 1
 
@@ -299,24 +282,23 @@ Private Function RemoveLRU() As Boolean
             End With
 
 118     Next i
-    
+
         'Retrieve the surface desc
 120     Call TexList(LRUi).SurfaceEntry(LRUj).texture.GetLevelDesc(0, surface_desc)
-    
         'Remove it
 122     Set TexList(LRUi).SurfaceEntry(LRUj).texture = Nothing
 124     TexList(LRUi).SurfaceEntry(LRUj).FileName = 0
-    
+
         'Move back the list (if necessary)
 126     If LRUj Then
 128         RemoveLRU = True
-        
+
 130         With TexList(LRUi)
 
 132             For j = LRUj To .surfaceCount - 1
 134                 .SurfaceEntry(j) = .SurfaceEntry(j + 1)
 136             Next j
-            
+
 138             .surfaceCount = .surfaceCount - 1
 
 140             If .surfaceCount Then
@@ -329,16 +311,13 @@ Private Function RemoveLRU() As Boolean
             End With
 
         End If
-    
+
         'Update the used bytes
 146     mFreeMemoryBytes = mFreeMemoryBytes + surface_desc.Size
-    
         Exit Function
-
 RemoveLRU_Err:
 148     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.RemoveLRU", Erl)
 
 150     Resume Next
-    
-End Function
 
+End Function

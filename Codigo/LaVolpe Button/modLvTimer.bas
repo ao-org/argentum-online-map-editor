@@ -15,11 +15,11 @@ Public Function lv_TimerCallBack(ByVal hWnd As Long, _
                                  ByVal Message As Long, _
                                  ByVal wParam As Long, _
                                  ByVal lParam As Long) As Long
+
         '*************************************************
         'Author: LaVolpe
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo lv_TimerCallBack_Err
 
         Dim tgtButton As lvButtons_H
@@ -30,13 +30,10 @@ Public Function lv_TimerCallBack(ByVal hWnd As Long, _
 100     CopyMemory tgtButton, GetProp(hWnd, "lv_ClassID"), &H4
 102     Call tgtButton.TimerUpdate(GetProp(hWnd, "lv_TimerID"))  ' fire the button's event
 104     CopyMemory tgtButton, 0&, &H4                                    ' erase this instance
-    
         Exit Function
-
 lv_TimerCallBack_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "modLvTimer.lv_TimerCallBack", Erl)
 
 108     Resume Next
-    
-End Function
 
+End Function

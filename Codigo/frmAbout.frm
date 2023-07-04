@@ -244,42 +244,37 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdOK_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdOK_Click_Err
-    
-100     Unload Me
-    
-        Exit Sub
 
+100     Unload Me
+        Exit Sub
 cmdOK_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmAbout.cmdOK_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Form_Load()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo Form_Load_Err
-    
+
 100     Me.Caption = "Acerca de " & App.Title
 102     lblVersion.Caption = "Versión " & App.Major & "." & App.Minor & "." & App.Revision
 104     lblTitle.Caption = App.Title
-    
         Exit Sub
-
 Form_Load_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "frmAbout.Form_Load", Erl)
 
 108     Resume Next
-    
-End Sub
 
+End Sub

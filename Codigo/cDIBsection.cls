@@ -185,9 +185,9 @@ Private m_lPtr    As Long
 Private m_tBI     As BITMAPINFO
 
 Public Function CopyToClipboard(Optional ByVal bAsDIB As Boolean = True) As Boolean
-    
+
         On Error GoTo CopyToClipboard_Err
-    
+
         Dim lhDCDesktop As Long
 
         Dim lhDC        As Long
@@ -230,7 +230,6 @@ Public Function CopyToClipboard(Optional ByVal bAsDIB As Boolean = True) As Bool
                     '    lFmt = CF_DIB
                     '
                     '     '....
-                                    
                     'Else
                     '    hObj = 0
                     'End If
@@ -269,21 +268,20 @@ Public Function CopyToClipboard(Optional ByVal bAsDIB As Boolean = True) As Bool
 136         DeleteDC lhDCDesktop
 
         End If
-    
-        Exit Function
 
+        Exit Function
 CopyToClipboard_Err:
 138     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.CopyToClipboard", Erl)
 
 140     Resume Next
-    
+
 End Function
 
 Public Function CreateDIB(ByVal lhDC As Long, _
                           ByVal lWidth As Long, _
                           ByVal lHeight As Long, _
                           ByRef hDib As Long) As Boolean
-    
+
         On Error GoTo CreateDIB_Err
 
 100     With m_tBI.bmiHeader
@@ -299,20 +297,18 @@ Public Function CreateDIB(ByVal lhDC As Long, _
 
 116     hDib = CreateDIBSection(lhDC, m_tBI, DIB_RGB_COLORS, m_lPtr, 0, 0)
 118     CreateDIB = (hDib <> 0)
-    
         Exit Function
-
 CreateDIB_Err:
 120     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.CreateDIB", Erl)
 
 122     Resume Next
-    
+
 End Function
 
 Public Function CreateFromPicture(ByRef picThis As StdPicture)
-    
+
         On Error GoTo CreateFromPicture_Err
-    
+
         Dim lhDC        As Long
 
         Dim lhDCDesktop As Long
@@ -322,7 +318,7 @@ Public Function CreateFromPicture(ByRef picThis As StdPicture)
         Dim tBMP        As BITMAP
 
         Dim lhWnd       As Long
-    
+
 100     GetObjectAPI picThis.handle, Len(tBMP), tBMP
 
 102     If (Create(tBMP.bmWidth, tBMP.bmHeight)) Then
@@ -344,20 +340,19 @@ Public Function CreateFromPicture(ByRef picThis As StdPicture)
             End If
 
         End If
-    
-        Exit Function
 
+        Exit Function
 CreateFromPicture_Err:
 124     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.CreateFromPicture", Erl)
 
 126     Resume Next
-    
+
 End Function
 
 Public Function Create(ByVal lWidth As Long, ByVal lHeight As Long) As Boolean
-    
+
         On Error GoTo Create_Err
-    
+
 100     ClearUp
 102     m_hDC = CreateCompatibleDC(0)
 
@@ -372,60 +367,53 @@ Public Function Create(ByVal lWidth As Long, ByVal lHeight As Long) As Boolean
             End If
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Create_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.Create", Erl)
 
 118     Resume Next
-    
+
 End Function
 
 Public Property Get BytesPerScanLine() As Long
-        ' Scans must align on dword boundaries:
-    
-        On Error GoTo BytesPerScanLine_Err
-    
-100     BytesPerScanLine = (m_tBI.bmiHeader.biWidth * 3 + 3) And &HFFFFFFFC
-    
-        Exit Property
 
+        ' Scans must align on dword boundaries:
+        On Error GoTo BytesPerScanLine_Err
+
+100     BytesPerScanLine = (m_tBI.bmiHeader.biWidth * 3 + 3) And &HFFFFFFFC
+        Exit Property
 BytesPerScanLine_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.BytesPerScanLine", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Get Width() As Long
-    
-        On Error GoTo Width_Err
-    
-100     Width = m_tBI.bmiHeader.biWidth
-    
-        Exit Property
 
+        On Error GoTo Width_Err
+
+100     Width = m_tBI.bmiHeader.biWidth
+        Exit Property
 Width_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.Width", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Get Height() As Long
-    
-        On Error GoTo Height_Err
-    
-100     Height = m_tBI.bmiHeader.biHeight
-    
-        Exit Property
 
+        On Error GoTo Height_Err
+
+100     Height = m_tBI.bmiHeader.biHeight
+        Exit Property
 Height_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.Height", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Sub LoadPictureBlt(ByVal lhDC As Long, _
@@ -434,20 +422,18 @@ Public Sub LoadPictureBlt(ByVal lhDC As Long, _
                           Optional ByVal lSrcWidth As Long = -1, _
                           Optional ByVal lSrcHeight As Long = -1, _
                           Optional ByVal eRop As RasterOpConstants = vbSrcCopy)
-    
+
         On Error GoTo LoadPictureBlt_Err
 
 100     If lSrcWidth < 0 Then lSrcWidth = m_tBI.bmiHeader.biWidth
 102     If lSrcHeight < 0 Then lSrcHeight = m_tBI.bmiHeader.biHeight
 104     BitBlt m_hDC, 0, 0, lSrcWidth, lSrcHeight, lhDC, lSrcLeft, lSrcTop, eRop
-    
         Exit Sub
-
 LoadPictureBlt_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.LoadPictureBlt", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Public Sub PaintPicture(ByVal lhDC As Long, _
@@ -458,71 +444,63 @@ Public Sub PaintPicture(ByVal lhDC As Long, _
                         Optional ByVal lSrcLeft As Long = 0, _
                         Optional ByVal lSrcTop As Long = 0, _
                         Optional ByVal eRop As RasterOpConstants = vbSrcCopy)
-    
+
         On Error GoTo PaintPicture_Err
 
 100     If (lDestWidth < 0) Then lDestWidth = m_tBI.bmiHeader.biWidth
 102     If (lDestHeight < 0) Then lDestHeight = m_tBI.bmiHeader.biHeight
 104     BitBlt lhDC, lDestLeft, lDestTop, lDestWidth, lDestHeight, m_hDC, lSrcLeft, lSrcTop, eRop
-    
         Exit Sub
-
 PaintPicture_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.PaintPicture", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Public Property Get hdc() As Long
-    
-        On Error GoTo hdc_Err
-    
-100     hdc = m_hDC
-    
-        Exit Property
 
+        On Error GoTo hdc_Err
+
+100     hdc = m_hDC
+        Exit Property
 hdc_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.hdc", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Get hDib() As Long
-    
-        On Error GoTo hDib_Err
-    
-100     hDib = m_hDIb
-    
-        Exit Property
 
+        On Error GoTo hDib_Err
+
+100     hDib = m_hDIb
+        Exit Property
 hDib_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.hDib", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Get DIBSectionBitsPtr() As Long
-    
-        On Error GoTo DIBSectionBitsPtr_Err
-    
-100     DIBSectionBitsPtr = m_lPtr
-    
-        Exit Property
 
+        On Error GoTo DIBSectionBitsPtr_Err
+
+100     DIBSectionBitsPtr = m_lPtr
+        Exit Property
 DIBSectionBitsPtr_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.DIBSectionBitsPtr", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Sub RandomiseBits(Optional ByVal bGray As Boolean = False)
-    
+
         On Error GoTo RandomiseBits_Err
-    
+
         Dim bDib() As Byte
 
         Dim X      As Long, y As Long
@@ -532,7 +510,7 @@ Public Sub RandomiseBits(Optional ByVal bGray As Boolean = False)
         Dim tSA    As SAFEARRAY2D
 
         Dim xEnd   As Long
-    
+
         ' Get the bits in the from DIB section:
 100     With tSA
 102         .cbElements = 1
@@ -546,10 +524,8 @@ Public Sub RandomiseBits(Optional ByVal bGray As Boolean = False)
         End With
 
 116     CopyMemory ByVal VarPtrArray(bDib()), VarPtr(tSA), 4
-
         ' random:
 118     Randomize Timer
-    
 120     xEnd = (Width - 1) * 3
 
 122     If (bGray) Then
@@ -574,23 +550,21 @@ Public Sub RandomiseBits(Optional ByVal bGray As Boolean = False)
 152         Next X
 
         End If
-    
+
         ' Clear the temporary array descriptor
         ' (This does not appear to be necessary, but
         ' for safety do it anyway)
 154     CopyMemory ByVal VarPtrArray(bDib), 0&, 4
-    
         Exit Sub
-
 RandomiseBits_Err:
 156     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.RandomiseBits", Erl)
 
 158     Resume Next
-    
+
 End Sub
 
 Public Sub ClearUp()
-    
+
         On Error GoTo ClearUp_Err
 
 100     If (m_hDC <> 0) Then
@@ -608,20 +582,18 @@ Public Sub ClearUp()
 112     m_hDIb = 0
 114     m_hBmpOld = 0
 116     m_lPtr = 0
-    
         Exit Sub
-
 ClearUp_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.ClearUp", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Public Function Resample(ByVal lNewHeight As Long, ByVal lNewWidth As Long) As cDIBSection
-    
+
         On Error GoTo Resample_Err
-    
+
         Dim cDib As cDIBSection
 
 100     Set cDib = New cDIBSection
@@ -639,20 +611,19 @@ Public Function Resample(ByVal lNewHeight As Long, ByVal lNewWidth As Long) As c
 110         Set Resample = cDib
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Resample_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.Resample", Erl)
 
 114     Resume Next
-    
+
 End Function
 
 Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
-    
+
         On Error GoTo ResampleDib_Err
-    
+
         Dim bDibFrom() As Byte
 
         Dim bDibTo()   As Byte
@@ -713,20 +684,17 @@ Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
 
 136     xScale = (Width - 1) / cDibTo.Width
 138     yScale = (Height - 1) / cDibTo.Height
-    
 140     xEnd = cDibTo.Width - 1
-        
+
 142     For y = 0 To cDibTo.Height - 1
-        
 144         fY = y * yScale
 146         ifY = Int(fY)
 148         dy = fY - ifY
-        
+
 150         For X = 0 To xEnd
 152             fX = X * xScale
 154             ifX = Int(fX)
 156             dX = fX - ifX
-            
 158             ifX = ifX * 3
                 ' Interpolate using the four nearest pixels in the source
 160             b1 = bDibFrom(ifX, ifY)
@@ -741,7 +709,6 @@ Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
 178             b4 = bDibFrom(ifX + 3, ifY + 1)
 180             g4 = bDibFrom(ifX + 4, ifY + 1)
 182             r4 = bDibFrom(ifX + 5, ifY + 1)
-            
                 ' Interplate in x direction:
 184             ir1 = r1 * (1 - dy) + r3 * dy
 186             ig1 = G1 * (1 - dy) + g3 * dy
@@ -753,7 +720,7 @@ Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
 196             r = ir1 * (1 - dX) + ir2 * dX
 198             g = ig1 * (1 - dX) + ig2 * dX
 200             b = ib1 * (1 - dX) + ib2 * dX
-            
+
                 ' Set output:
 202             If (r < 0) Then r = 0
 204             If (r > 255) Then r = 255
@@ -769,9 +736,7 @@ Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
 218             bDibTo(xOut, y) = b
 220             bDibTo(xOut + 1, y) = g
 222             bDibTo(xOut + 2, y) = r
-            
 224         Next X
-        
 226     Next y
 
         ' Clear the temporary array descriptor
@@ -779,28 +744,23 @@ Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
         ' for safety do it anyway)
 228     CopyMemory ByVal VarPtrArray(bDibFrom), 0&, 4
 230     CopyMemory ByVal VarPtrArray(bDibTo), 0&, 4
-    
         Exit Function
-
 ResampleDib_Err:
 232     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.ResampleDib", Erl)
 
 234     Resume Next
-    
+
 End Function
 
 Private Sub Class_Terminate()
-    
-    On Error GoTo Class_Terminate_Err
-    
-    ClearUp
-    
-    Exit Sub
 
+    On Error GoTo Class_Terminate_Err
+
+    ClearUp
+    Exit Sub
 Class_Terminate_Err:
     Call RegistrarError(Err.Number, Err.Description, "cDIBSection.Class_Terminate", Erl)
 
     Resume Next
-    
-End Sub
 
+End Sub

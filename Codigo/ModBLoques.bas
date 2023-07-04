@@ -31,7 +31,7 @@ Public RenderGrh   As Long
 Public RenderLayer As Byte
 
 Public Sub InsertarBloque()
-    
+
         On Error GoTo InsertarBloque_Err
 
 100     If FrmBloques.List1.ListIndex + 1 > 0 Then
@@ -42,40 +42,37 @@ Public Sub InsertarBloque()
 110         RenderLayer = Val(LAYER(TIPOOK(FrmBloques.List1.ListIndex + 1)))
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 InsertarBloque_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "ModBLoques.InsertarBloque", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Public Sub PonerGrh()
-    
+
         On Error GoTo PonerGrh_Err
 
         Dim j    As Integer, i As Integer, grafico As Integer, GrhX As Integer, GrhY As Integer, SumaX As Integer
-            
+
         Dim Cont As Integer
-        
+
         Dim grha As Long
 
 100     grha = RenderGrh
 102     Sobre = RenderGrh
-       
 104     GrhY = GrhData(grha).pixelHeight / 32
 106     Suma = GrhY - 2
-        
 108     GrhX = GrhData(grha).pixelWidth / 32
-        
+
 110     If RenderLayer = 1 Then
 112         Suma = 0
         Else
 
 114         Select Case GrhX
-        
+
                 Case 1
 116                 SumaX = GrhX - 2
 
@@ -99,7 +96,7 @@ Public Sub PonerGrh()
 
 142             Case 8
 144                 SumaX = GrhX - 8
-        
+
             End Select
 
         End If
@@ -120,25 +117,21 @@ Public Sub PonerGrh()
 
             Next
         Next
-    
         Exit Sub
-
 PonerGrh_Err:
 166     Call RegistrarError(Err.Number, Err.Description, "ModBLoques.PonerGrh", Erl)
 
 168     Resume Next
-    
+
 End Sub
  
 Public Sub CargarBloq()
-    
+
         On Error GoTo CargarBloq_Err
-   
+
 100     FrmBloques.List1.Clear
 102     FrmBloques.Combo1.Clear
-    
         ' frmbloques.combo1.AddItem A
-
 104     NTIPOS = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "NTIPOS"))
 
         Dim i As Integer
@@ -160,26 +153,22 @@ Public Sub CargarBloq()
 132     Next i
 
 134     FrmBloques.Show , FrmMain
-
         Exit Sub
-    
         Exit Sub
-
 CargarBloq_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "ModBLoques.CargarBloq", Erl)
 
 138     Resume Next
-    
+
 End Sub
 
 Public Sub CargarTipo(ByVal Indice As Byte)
-    
+
         On Error GoTo CargarTipo_Err
 
         Dim NITEMS As Byte
-   
-100     FrmBloques.List1.Clear
 
+100     FrmBloques.List1.Clear
 102     NITEMS = Val(GetVar(App.Path & "\bloq_database.txt", tipo(Indice), "NITEMS"))
 
         Dim i As Integer
@@ -196,12 +185,10 @@ Public Sub CargarTipo(ByVal Indice As Byte)
 120     Next i
 
         Exit Sub
-    
         Exit Sub
-
 CargarTipo_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "ModBLoques.CargarTipo", Erl)
 
 124     Resume Next
-    
+
 End Sub

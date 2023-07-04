@@ -122,13 +122,13 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Optimizar()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 16/10/06
         '*************************************************
-    
         On Error GoTo Optimizar_Err
-    
+
         Dim y As Integer
 
         Dim X As Integer
@@ -143,7 +143,6 @@ Public Sub Optimizar()
         ' Quita Trigger's en Translados
         ' Quita NPCs, Objetos y Translados en los Bordes Exteriores
         ' Mapea Arboles, Carteles, Foros y Yacimientos que no esten en la 3ra Capa
-
 102     modEdicion.Deshacer_Add "Aplicar Optimizacion del Mapa" ' Hago deshacer
 
 104     For y = YMinMapSize To YMaxMapSize
@@ -219,19 +218,18 @@ Public Sub Optimizar()
                             End If
 
 168                         If chkBloquearArbolesEtc.Value = 1 Then
-                            
 170                             If (MapData(X, y).Blocked <> 1) Then
 172                                 MapData(X, y).Blocked = 1
 174                                 MapInfo.Changed = 1
 
                                 End If
-                            
+
 176                             If (MapData(X, y + 1).Blocked <> 4) Then
 178                                 MapData(X, y + 1).Blocked = 4
 180                                 MapInfo.Changed = 1
 
                                 End If
-                        
+
                             End If
 
                     End Select
@@ -243,52 +241,45 @@ Public Sub Optimizar()
 184     Next y
 
         'Set changed flag
-    
         Exit Sub
-
 Optimizar_Err:
 186     Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.Optimizar", Erl)
 
 188     Resume Next
-    
+
 End Sub
 
 Private Sub cCancelar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 22/09/06
         '*************************************************
-    
         On Error GoTo cCancelar_Click_Err
-    
-100     Unload Me
-    
-        Exit Sub
 
+100     Unload Me
+        Exit Sub
 cCancelar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.cCancelar_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Public Sub cOptimizar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 22/09/06
         '*************************************************
-    
         On Error GoTo cOptimizar_Click_Err
-    
+
 100     Call Optimizar
 102     MapInfo.Changed = 1
-    
         Exit Sub
-
 cOptimizar_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "frmOptimizar.cOptimizar_Click", Erl)
 
 106     Resume Next
-    
-End Sub
 
+End Sub

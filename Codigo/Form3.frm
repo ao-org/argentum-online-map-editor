@@ -131,23 +131,21 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Command1_Click()
+
         'FrmMain.Timer4.Enabled = True
-    
         On Error GoTo Command1_Click_Err
-    
+
 100     FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
 102     FrmMain.mnuGuardarMapa_Click
 104     Label5.Caption = MapaActual
 106     Call HacerTranslados
 108     Label5.Caption = 0
-    
         Exit Sub
-
 Command1_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "Form3.Command1_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Public Sub LogError(Desc As String)
@@ -160,17 +158,15 @@ Public Sub LogError(Desc As String)
 102     Open App.Path & "\logs\errores.log" For Append Shared As #nfile
 104     Print #nfile, Date & " " & Time & " " & Desc
 106     Close #nfile
-
         Exit Sub
-
 ErrHandler:
 
 End Sub
 
 Public Sub HacerTranslados()
-    
+
         On Error GoTo HacerTranslados_Err
-    
+
 100     Label5.Caption = MapaActual
 
         Dim X As Integer
@@ -189,7 +185,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'arriba
 110     y = 10
 
@@ -202,7 +197,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'Derecha
 118     X = 88
 
@@ -215,7 +209,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'Abajo
 126     y = 91
 
@@ -253,11 +246,10 @@ Public Sub HacerTranslados()
 158             Call modMapIO.NuevoMapa
 160             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label2.Caption) & ".csm"
 162             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-
 164             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
-    
+
 166         SobreX = 1
 168         SobreY = 90
 170         Call PegarSeleccion
@@ -265,7 +257,6 @@ Public Sub HacerTranslados()
 174         FrmMain.mnuGuardarMapa_Click
 
             'Call Form_Load
-    
 176         If CLng(Label4.Caption) = 0 Then
 178             Label4.Caption = MapData(49, 91).TileExit.Map
 
@@ -276,12 +267,11 @@ Public Sub HacerTranslados()
                 End If
 
             End If
-    
+
 184         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
 186             Call modMapIO.NuevoMapa
 188             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
 190             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-    
 192             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
@@ -300,7 +290,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'arriba
 202     y = 10
 
@@ -313,7 +302,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'Derecha
 210     X = 88
 
@@ -326,7 +314,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'Abajo
 218     y = 91
 
@@ -358,31 +345,27 @@ Public Sub HacerTranslados()
 240         SeleccionFX = 100
 242         SeleccionIY = 81
 244         SeleccionFY = 89
-
 246         Call CopiarSeleccion
 
 248         If FileExist(PATH_Save & NameMap_Save & CLng(Label4.Caption) & ".csm", vbArchive) = True Then
 250             Call modMapIO.NuevoMapa
 252             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label4.Caption) & ".csm"
 254             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-                
 256             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
-                
+
 258         SobreX = 1
 260         SobreY = 1
 262         Call PegarSeleccion
 264         Call modEdicion.Bloquear_Bordes
 266         FrmMain.mnuGuardarMapa_Click
-            
 268         Call Form_Load
-                
+
 270         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
 272             Call modMapIO.NuevoMapa
 274             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
 276             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-                
 278             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
@@ -401,7 +384,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'arriba
 288     y = 10
 
@@ -414,7 +396,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'Derecha
 296     X = 88
 
@@ -427,7 +408,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'Abajo
 304     y = 91
 
@@ -465,11 +445,10 @@ Public Sub HacerTranslados()
 336             Call modMapIO.NuevoMapa
 338             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label3.Caption) & ".csm"
 340             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-                
 342             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
-                
+
 344         SobreX = 1
 346         SobreY = 1
 348         Call PegarSeleccion
@@ -480,13 +459,12 @@ Public Sub HacerTranslados()
 356             Call modMapIO.NuevoMapa
 358             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
 360             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-                
 362             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
 
         End If
-            
+
         'Izquierda
 364     X = 13
 
@@ -499,7 +477,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'arriba
 372     y = 10
 
@@ -512,7 +489,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'Derecha
 380     X = 88
 
@@ -525,7 +501,6 @@ Public Sub HacerTranslados()
             End If
 
         Next
-    
         'Abajo
 388     y = 91
 
@@ -563,11 +538,10 @@ Public Sub HacerTranslados()
 420             Call modMapIO.NuevoMapa
 422             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label1.Caption) & ".csm"
 424             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-                
 426             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
-                
+
 428         SobreX = 88
 430         SobreY = 1
 432         Call PegarSeleccion
@@ -578,39 +552,34 @@ Public Sub HacerTranslados()
 440             Call modMapIO.NuevoMapa
 442             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
 444             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-                
 446             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
 
         End If
-            
+
 448     Debug.Print "TERMINADO"
 450     Unload Me
-    
         Exit Sub
-
 HacerTranslados_Err:
 452     Call RegistrarError(Err.Number, Err.Description, "Form3.HacerTranslados", Erl)
 
 454     Resume Next
-    
+
 End Sub
 
 Private Sub Form_Load()
-    
+
         On Error GoTo Form_Load_Err
 
         Dim X           As Integer
 
         Dim y           As Integer
-    
-        Dim ObtenerMapa As String
-    
-100     ObtenerMapa = FrmMain.MapPest(4).Caption
-    
-102     Label5.Caption = ReadField(3, ObtenerMapa, Asc("a"))
 
+        Dim ObtenerMapa As String
+
+100     ObtenerMapa = FrmMain.MapPest(4).Caption
+102     Label5.Caption = ReadField(3, ObtenerMapa, Asc("a"))
 104     X = 13
 
 106     For y = (MinYBorder + 1) To (MaxYBorder - 1)
@@ -622,7 +591,6 @@ Private Sub Form_Load()
             End If
 
         Next
-
 112     y = 10
 
 114     For X = (MinXBorder + 1) To (MaxXBorder - 1)
@@ -634,7 +602,6 @@ Private Sub Form_Load()
             End If
 
         Next
-
 120     X = 88
 
 122     For y = (MinYBorder + 1) To (MaxYBorder - 1)
@@ -646,7 +613,6 @@ Private Sub Form_Load()
             End If
 
         Next
-
 128     y = 91
 
 130     For X = (MinXBorder + 1) To (MaxXBorder - 1)
@@ -658,13 +624,10 @@ Private Sub Form_Load()
             End If
 
         Next
-    
         Exit Sub
-
 Form_Load_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "Form3.Form_Load", Erl)
 
 138     Resume Next
-    
-End Sub
 
+End Sub

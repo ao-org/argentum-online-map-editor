@@ -82,19 +82,17 @@ Attribute VB_Exposed = False
 Dim grafico As Long
 
 Private Sub Combo1_Click()
-    
+
         On Error GoTo Combo1_Click_Err
 
 100     List1.Clear
 102     Call CargarTipo(Combo1.ListIndex + 1)
-    
         Exit Sub
-
 Combo1_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Combo1_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub Command1_Click()
@@ -109,7 +107,6 @@ Private Sub Command1_Click()
 
 106     For i = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
 108         For j = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
-        
 110             aux = Val(Grh(List1.ListIndex + 1)) + desptile
 
 112             If tYY > 100 Then Exit Sub
@@ -130,24 +127,22 @@ Private Sub Command1_Click()
 End Sub
 
 Private Sub Form_Load()
-    
-        On Error GoTo Form_Load_Err
-    
-100     Call CargarBloq
-    
-        Exit Sub
 
+        On Error GoTo Form_Load_Err
+
+100     Call CargarBloq
+        Exit Sub
 Form_Load_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Form_Load", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub List1_Click()
-    
+
         On Error GoTo List1_Click_Err
-    
+
 100     HotKeysAllow = False
 102     DesdeBloq = False
 104     picture1.BackColor = vbBlack
@@ -175,40 +170,35 @@ Private Sub List1_Click()
 118     Debug.Print grafico
 
 120     If grafico = 0 Then Exit Sub
-
 122     RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
 124     RenderY = Val(TILESY(TIPOOK(List1.ListIndex + 1)))
 
         Dim X    As Integer, y As Integer, j As Integer, i As Integer
 
         Dim Cont As Integer
-        
+
 126     For i = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
 128         For j = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
-               
 130             Call Grh_Render_To_HdcPNG(FrmBloques.picture1, (grafico), j * 32 - 32, i * 32 - 32, False)
 
 132             If Cont < CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1)))) * CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1)))) Then Cont = Cont + 1
 134             grafico = grafico + 1
             Next
         Next
-
         'Next x
-    
         Exit Sub
-
 List1_Click_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "FrmBloques.List1_Click", Erl)
 
 138     Resume Next
-    
+
 End Sub
 
 Private Sub Picture1_MouseUp(Button As Integer, _
                              Shift As Integer, _
                              X As Single, _
                              y As Single)
-    
+
         On Error GoTo Picture1_MouseUp_Err
 
 100     If List1.ListIndex = -1 Then
@@ -225,13 +215,11 @@ Private Sub Picture1_MouseUp(Button As Integer, _
 120         RenderLayer = Val(LAYER(TIPOOK(List1.ListIndex + 1)))
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Picture1_MouseUp_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "FrmBloques.Picture1_MouseUp", Erl)
 
 124     Resume Next
-    
-End Sub
 
+End Sub

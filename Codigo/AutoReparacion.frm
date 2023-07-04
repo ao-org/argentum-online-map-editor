@@ -268,7 +268,6 @@ Private Sub cmdAgregar_Click()
 108         Open iniFilePath For Input As #fileNumber
 110         fileContent = Input$(LOF(fileNumber), fileNumber)
 112         Close #fileNumber
-    
             ' Verificar si el número ya existe en el archivo
 114         Index = InStr(1, fileContent, "Valores=")
 
@@ -285,13 +284,11 @@ Private Sub cmdAgregar_Click()
 124                 If agregarNumero Then
                         ' Construir el nuevo contenido con el número agregado
 126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
-                
                         ' Abrir el archivo INI para escritura y sobrescribir su contenido
 128                     fileNumber = FreeFile
 130                     Open iniFilePath For Output As #fileNumber
 132                     Print #fileNumber, newContent
 134                     Close #fileNumber
-                
 136                     MsgBox "Se agregó el número al archivo INI."
 
                     End If
@@ -307,7 +304,9 @@ Private Sub cmdAgregar_Click()
 140         MsgBox "El archivo INI no existe."
 
         End If
-        Unload Me
+
+142     Unload Me
+
 End Sub
 
 Private Sub cmdAgregarGHR_Click()
@@ -336,7 +335,6 @@ Private Sub cmdAgregarGHR_Click()
 108         Open iniFilePath For Input As #fileNumber
 110         fileContent = Input$(LOF(fileNumber), fileNumber)
 112         Close #fileNumber
-    
             ' Verificar si el número ya existe en el archivo
 114         Index = InStr(1, fileContent, "Valores=")
 
@@ -353,13 +351,11 @@ Private Sub cmdAgregarGHR_Click()
 124                 If agregarNumero Then
                         ' Construir el nuevo contenido con el número agregado
 126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
-                
                         ' Abrir el archivo INI para escritura y sobrescribir su contenido
 128                     fileNumber = FreeFile
 130                     Open iniFilePath For Output As #fileNumber
 132                     Print #fileNumber, newContent
 134                     Close #fileNumber
-                
 136                     MsgBox "Se agregó el número al archivo INI."
 
                     End If
@@ -375,7 +371,9 @@ Private Sub cmdAgregarGHR_Click()
 140         MsgBox "El archivo INI no existe."
 
         End If
-        Unload Me
+
+142     Unload Me
+
 End Sub
 
 Private Sub cmdCerrar_Click()
@@ -392,18 +390,15 @@ Private Sub CmdEliminar_Click()
         Dim fileContent As String
 
         Dim newValue    As String
-    
+
         ' Obtener la ruta del archivo
 100     filePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
-    
         ' Obtener el valor a buscar y eliminar
 102     searchValue = TxtAgregar.Text
-    
         ' Leer el contenido del archivo
 104     Open filePath For Input As #1
 106     fileContent = Input$(LOF(1), #1)
 108     Close #1
-    
         ' Buscar el valor en el contenido del archivo
 110     newValue = Replace(fileContent, searchValue & ",", "")
 
@@ -421,7 +416,8 @@ Private Sub CmdEliminar_Click()
             End If
 
         End If
-        Unload Me
+
+124     Unload Me
 
 End Sub
 
@@ -437,15 +433,12 @@ Private Sub cmdEliminarGRH_Click()
 
         ' Obtener la ruta del archivo
 100     filePath = App.Path & "\..\AO20WEReyarB\BloqEnXY.ini"
-
         ' Obtener el valor a buscar y eliminar
 102     searchValue = TxtAgregar.Text
-
         ' Leer el contenido del archivo
 104     Open filePath For Input As #1
 106     fileContent = Input$(LOF(1), #1)
 108     Close #1
-
         ' Buscar el valor en el contenido del archivo
 110     newValue = Replace(fileContent, searchValue & ",", "")
 
@@ -463,11 +456,13 @@ Private Sub cmdEliminarGRH_Click()
             End If
 
         End If
-        Unload Me
+
+124     Unload Me
+
 End Sub
 
 Private Sub TxtNroGRH_Change()
-        
+
 100     If TxtNroGRH.Text <> "" And IsNumeric(TxtNroGRH.Text) = True Then
 102         If TxtNroGRH.Text > MaxGrhs Then Exit Sub
 104         If TxtNroGRH.Text < 1 Then Exit Sub
@@ -476,4 +471,3 @@ Private Sub TxtNroGRH_Change()
         End If
 
 End Sub
-

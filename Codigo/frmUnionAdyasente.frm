@@ -1028,13 +1028,13 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub Aplicar_Click(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo Aplicar_Click_Err
-    
+
         Dim i As Byte
 
 100     cmdAplicar.Enabled = False
@@ -1043,14 +1043,12 @@ Private Sub Aplicar_Click(Index As Integer)
 
 104         If Aplicar(i).Value = 1 Then cmdAplicar.Enabled = True
         Next
-    
         Exit Sub
-
 Aplicar_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Aplicar_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub cmdAplicar_Click()
@@ -1175,54 +1173,48 @@ Private Sub cmdAplicar_Click()
         'Set changed flag
         'ver ReyarB bloqueo bordes
         'Call modEdicion.Bloquear_Bordes
-    
 192     DoEvents
 194     Unload Me
 
 End Sub
 
 Private Sub cmdCancelar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdCancelar_Click_Err
-    
-100     Unload Me
-    
-        Exit Sub
 
+100     Unload Me
+        Exit Sub
 cmdCancelar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.cmdCancelar_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub cmdDefault_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdDefault_Click_Err
-    
-100     Me.PopupMenu mnuDefault
-    
-        Exit Sub
 
+100     Me.PopupMenu mnuDefault
+        Exit Sub
 cmdDefault_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.cmdDefault_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 ''
 '   Lee los Translados existentes en lugares claves en el Mapa
 '
-
 Private Sub LeerMapaExit()
 
         '*************************************************
@@ -1249,7 +1241,6 @@ Private Sub LeerMapaExit()
 
         Next
 110     Aplicar(0).Value = 0
-
         ' DERECHA
 112     Mapa(1).Text = 0
 114     X = PosLim(2).Text
@@ -1264,7 +1255,6 @@ Private Sub LeerMapaExit()
 
         Next
 122     Aplicar(1).Value = 0
-
         ' ABAJO
 124     Mapa(2).Text = 0
 126     y = PosLim(0).Text
@@ -1279,7 +1269,6 @@ Private Sub LeerMapaExit()
 
         Next
 134     Aplicar(2).Value = 0
-
         ' IZQUIERDA
 136     Mapa(3).Text = 0
 138     X = PosLim(3).Text
@@ -1298,46 +1287,42 @@ Private Sub LeerMapaExit()
 End Sub
 
 Private Sub Form_Load()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo Form_Load_Err
-    
+
 100     Call mnuBasica_Click
 102     frmUnionAdyacente.lblMapaAct.Caption = FrmMain.Label16.Caption
-    
         Exit Sub
-
 Form_Load_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Form_Load", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub Mapa_Change(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo Mapa_Change_Err
-    
-100     Aplicar(Index).Value = 1
-    
-        Exit Sub
 
+100     Aplicar(Index).Value = 1
+        Exit Sub
 Mapa_Change_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_Change", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Mapa_KeyPress(Index As Integer, KeyAscii As Integer)
-    
+
         On Error GoTo Mapa_KeyPress_Err
 
         '*************************************************
@@ -1349,18 +1334,17 @@ Private Sub Mapa_KeyPress(Index As Integer, KeyAscii As Integer)
             Exit Sub
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Mapa_KeyPress_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_KeyPress", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub Mapa_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
-    
+
         On Error GoTo Mapa_KeyUp_Err
 
         '*************************************************
@@ -1369,43 +1353,39 @@ Private Sub Mapa_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
         '*************************************************
 100     If LenB(Mapa(Index).Text) = 0 Then Mapa(Index).Text = 0
 102     If Mapa(Index).Text > 1024 Then Mapa(Index).Text = 1024
-    
         Exit Sub
-
 Mapa_KeyUp_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.Mapa_KeyUp", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuBasica_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuBasica_Click_Err
 
 100     Call LeerMapaExit
-    
         Exit Sub
-
 mnuBasica_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuBasica_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuLegal_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 02/10/06
         '*************************************************
-    
         On Error GoTo mnuLegal_Click_Err
-    
+
 100     PosLim(0).Text = MaxYBorder
 102     PosLim(1).Text = MinYBorder
 104     PosLim(2).Text = MaxXBorder
@@ -1415,24 +1395,22 @@ Private Sub mnuLegal_Click()
 112     PosLim(6).Text = MinXBorder + 1
 114     PosLim(7).Text = MaxXBorder - 1
 116     Call LeerMapaExit
-    
         Exit Sub
-
 mnuLegal_Click_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuLegal_Click", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub mnuUlla_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuUlla_Click_Err
-    
+
 100     PosLim(0).Text = 94
 102     PosLim(1).Text = 7
 104     PosLim(2).Text = 92
@@ -1442,22 +1420,20 @@ Private Sub mnuUlla_Click()
 112     PosLim(6).Text = 10
 114     PosLim(7).Text = 91
 116     Call LeerMapaExit
-    
         Exit Sub
-
 mnuUlla_Click_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.mnuUlla_Click", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub PosLim_KeyPress(Index As Integer, KeyAscii As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo PosLim_KeyPress_Err
 
 100     If IsNumeric(Chr(KeyAscii)) = False And KeyAscii <> 8 Then
@@ -1465,14 +1441,13 @@ Private Sub PosLim_KeyPress(Index As Integer, KeyAscii As Integer)
             Exit Sub
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 PosLim_KeyPress_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "frmUnionAdyacente.PosLim_KeyPress", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub PosLim_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
@@ -1504,7 +1479,6 @@ Private Sub PosLim_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
             End If
 
         Next
-
         ' DERECHA
 116     X = PosLim(2).Text
 
@@ -1518,7 +1492,6 @@ Private Sub PosLim_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
             End If
 
         Next
-
         ' ABAJO
 126     y = PosLim(0).Text
 
@@ -1532,7 +1505,6 @@ Private Sub PosLim_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
             End If
 
         Next
-
         ' IZQUIERDA
 136     X = PosLim(3).Text
 

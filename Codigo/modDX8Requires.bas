@@ -71,8 +71,8 @@ Public luz_dia(0 To 24) As luzxhora '¬¬ la hora 24 dura 1 minuto entre las 24 y 
 
 'JOJOJO
 Public engine           As New clsDX8Engine
-'JOJOJO
 
+'JOJOJO
 'To get free bytes in drive
 Private Declare Function GetDiskFreeSpace _
                 Lib "kernel32" _
@@ -82,7 +82,6 @@ Private Declare Function GetDiskFreeSpace _
                                              FreeBytesTotal As Currency) As Long
 
 'To get free bytes in RAM
-
 Private pUdtMemStatus As MEMORYSTATUS
 
 Private Type MEMORYSTATUS
@@ -101,68 +100,62 @@ End Type
 Private Declare Sub GlobalMemoryStatus Lib "kernel32" (lpBuffer As MEMORYSTATUS)
 
 Public Function General_Bytes_To_Megabytes(Bytes As Double) As Double
-    
+
         On Error GoTo General_Bytes_To_Megabytes_Err
-    
+
         Dim dblAns As Double
 
 100     dblAns = (Bytes / 1024) / 1024
 102     General_Bytes_To_Megabytes = Format(dblAns, "###,###,##0.00")
-    
         Exit Function
-
 General_Bytes_To_Megabytes_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Bytes_To_Megabytes", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Public Function General_Get_Free_Ram() As Double
+
         'Return Value in Megabytes
-    
         On Error GoTo General_Get_Free_Ram_Err
-    
+
         Dim dblAns As Double
 
 100     GlobalMemoryStatus pUdtMemStatus
 102     dblAns = pUdtMemStatus.dwAvailPhys
 104     General_Get_Free_Ram = General_Bytes_To_Megabytes(dblAns)
-    
         Exit Function
-
 General_Get_Free_Ram_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Get_Free_Ram", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Function General_Get_Free_Ram_Bytes() As Long
-    
+
         On Error GoTo General_Get_Free_Ram_Bytes_Err
-    
+
 100     GlobalMemoryStatus pUdtMemStatus
 102     General_Get_Free_Ram_Bytes = pUdtMemStatus.dwAvailPhys
-    
         Exit Function
-
 General_Get_Free_Ram_Bytes_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Get_Free_Ram_Bytes", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Public Function ARGB(ByVal r As Long, _
                      ByVal g As Long, _
                      ByVal b As Long, _
                      ByVal A As Long) As Long
-    
+
         On Error GoTo ARGB_Err
-        
+
         Dim c As Long
-        
+
 100     If A > 127 Then
 102         A = A - 128
 104         c = A * 2 ^ 24 Or &H80000000
@@ -176,15 +169,12 @@ Public Function ARGB(ByVal r As Long, _
 118         c = c Or b
 
         End If
-    
-120     ARGB = c
-    
-        Exit Function
 
+120     ARGB = c
+        Exit Function
 ARGB_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.ARGB", Erl)
 
 124     Resume Next
-    
-End Function
 
+End Function

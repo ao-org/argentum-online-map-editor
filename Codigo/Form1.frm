@@ -49,13 +49,13 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Private Sub Form_Load()
-    
+
         On Error GoTo Form_Load_Err
-    
+
         Dim lR As Long
 
 100     lR = SetTopMostWindow(Form1.hWnd, True)
-         
+
         Dim i As Long
 
 102     For i = 1 To MaxGrh
@@ -63,47 +63,42 @@ Private Sub Form_Load()
 104         Form1.ListGraficosind.AddItem i
             Rem   End If
 106     Next i
-    
-        Exit Sub
 
+        Exit Sub
 Form_Load_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "Form1.Form_Load", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub ListGraficosind_Click()
-    
+
         On Error GoTo ListGraficosind_Click_Err
-    
+
 100     picture1.Refresh
 102     Call Grh_Render_To_Hdc(Form1.picture1, str$(ListGraficosind.ListIndex And &HFFFF&) + 1, 0, 0, False)
 104     frmConfigSup.MOSAICO.Value = vbUnchecked
 106     frmConfigSup.mAncho.Text = "0"
 108     frmConfigSup.mLargo.Text = "0"
 110     HotKeysAllow = False
-    
         Exit Sub
-
 ListGraficosind_Click_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "Form1.ListGraficosind_Click", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub ListGraficosind_DblClick()
-    
-        On Error GoTo ListGraficosind_DblClick_Err
-    
-100     FrmMain.cGrh.Text = str$(ListGraficosind.ListIndex And &HFFFF&) + 1
-    
-        Exit Sub
 
+        On Error GoTo ListGraficosind_DblClick_Err
+
+100     FrmMain.cGrh.Text = str$(ListGraficosind.ListIndex And &HFFFF&) + 1
+        Exit Sub
 ListGraficosind_DblClick_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "Form1.ListGraficosind_DblClick", Erl)
 
 104     Resume Next
-    
+
 End Sub

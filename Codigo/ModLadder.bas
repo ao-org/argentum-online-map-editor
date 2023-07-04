@@ -56,7 +56,7 @@ Declare Function SetWindowPos _
                       ByVal wFlags As Long) As Long
 
 Public Function SetTopMostWindow(hWnd As Long, Topmost As Boolean) As Long
-    
+
         On Error GoTo SetTopMostWindow_Err
 
 100     If Topmost = True Then 'Make the window topmost
@@ -66,42 +66,39 @@ Public Function SetTopMostWindow(hWnd As Long, Topmost As Boolean) As Long
 106         SetTopMostWindow = False
 
         End If
-    
-        Exit Function
 
+        Exit Function
 SetTopMostWindow_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "ModLadder.SetTopMostWindow", Erl)
 
 110     Resume Next
-    
+
 End Function
 
 Public Sub Obtener_RGB(ByVal color As Long, Rojo As Byte, Verde As Byte, Azul As Byte)
-    
+
         On Error GoTo Obtener_RGB_Err
-    
+
 100     Azul = (color And 16711680) / 65536
 102     Verde = (color And 65280) / 256
 104     Rojo = color And 255
-    
         Exit Sub
-
 Obtener_RGB_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "ModLadder.Obtener_RGB", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Public Function General_Get_Temp_Dir() As String
+
         '**************************************************************
         'Author: Augusto José Rando
         'Last Modify Date: 6/11/2005
         'Gets windows temporary directory
         '**************************************************************
-    
         On Error GoTo General_Get_Temp_Dir_Err
-    
+
         Dim s As String
 
         Dim c As Long
@@ -119,14 +116,12 @@ Public Function General_Get_Temp_Dir() As String
         End If
 
 112     General_Get_Temp_Dir = IIf(c > 0, Left$(s, c), "")
-    
         Exit Function
-
 General_Get_Temp_Dir_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "ModLadder.General_Get_Temp_Dir", Erl)
 
 116     Resume Next
-    
+
 End Function
 
 Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
@@ -137,7 +132,7 @@ Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
                      Optional ByVal bold As Boolean = False, _
                      Optional ByVal italic As Boolean = False, _
                      Optional ByVal bCrLf As Boolean = False)
-    
+
         On Error GoTo AddtoRichTextBox_Err
 
         '******************************************
@@ -157,24 +152,21 @@ Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
 108             .TextRTF = .SelRTF
 
             End If
-        
+
 110         .SelStart = Len(RichTextBox.Text)
 112         .SelLength = 0
 114         .SelBold = bold
 116         .SelItalic = italic
-        
-118         If Not red = -1 Then .SelColor = RGB(red, green, blue)
-        
-120         .SelText = IIf(bCrLf, Text, Text & vbCrLf)
-        
-        End With
-    
-        Exit Sub
 
+118         If Not red = -1 Then .SelColor = RGB(red, green, blue)
+120         .SelText = IIf(bCrLf, Text, Text & vbCrLf)
+
+        End With
+
+        Exit Sub
 AddtoRichTextBox_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "ModLadder.AddtoRichTextBox", Erl)
 
 124     Resume Next
-    
-End Sub
 
+End Sub

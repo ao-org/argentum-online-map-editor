@@ -26,10 +26,9 @@ Attribute VB_Name = "modDeclaraciones"
 ' @author ^[GS]^
 ' @version 0.1.12
 ' @date 20081218
-
 Option Explicit
-'Compresion
 
+'Compresion
 Public LightA           As New clsLight
 
 Public Windows_Temp_Dir As String
@@ -134,8 +133,8 @@ Public VerNpcs               As Boolean
 Public VerParticulas         As Boolean
 
 Public VerLuces              As Boolean
-'[/Loopzer]
 
+'[/Loopzer]
 ' Objeto de Translado
 Public Cfg_TrOBJ             As Integer
 
@@ -206,18 +205,13 @@ Public Type GrhData
 
     sX As Integer
     sY As Integer
-    
     FileNum As Long
-    
     pixelWidth As Integer
     pixelHeight As Integer
-    
     TileWidth As Single
     TileHeight As Single
-    
     NumFrames As Integer
     Frames() As Long
-    
     speed As Single
     active As Boolean
     MiniMap_color As Long
@@ -253,7 +247,6 @@ Public Enum E_Heading
 End Enum
 
 'Lista de cuerpos
-
 Public GrhData()        As GrhData 'Guarda todos los grh
 
 Public WeaponAnimData() As WeaponAnimData
@@ -435,9 +428,9 @@ Public NumZonas          As Integer
 Public NumAreas          As Integer
 
 Public SelZona           As Integer
+
 '********** CONSTANTS ***********
 'Heading Constants
-
 'Map sizes in tiles
 Public Const XMaxMapSize As Byte = 100
 
@@ -449,7 +442,6 @@ Public Const YMinMapSize As Byte = 1
 
 '********** TYPES ***********
 'Holds a local position
-
 'Holds a world position
 Public Type WorldPos
 
@@ -460,10 +452,8 @@ Public Type WorldPos
 End Type
 
 'Points to a grhData and keeps animation info
-
 'Holds data about where a bmp can be found,
 'How big it is and animation info
-
 Rem Particle Groups
 Public ParticulasTotales As Integer
 
@@ -485,13 +475,11 @@ Public Type tIndiceCuerpo
 End Type
 
 'Hold info about a character
-
 Public Type char
 
     active As Byte
     Heading As E_Heading
     Pos As Position
-    
     iHead As Integer
     iBody As Integer
     Body As BodyData
@@ -500,23 +488,16 @@ Public Type char
     Arma As WeaponAnimData
     Escudo As ShieldAnimData
     UsandoArma As Boolean
-    
     fX As Grh
     FxIndex As Integer
-    
     group_index As Integer
-    
     Criminal As Byte
-    
     Nombre As String
-    
     scrollDirectionX As Integer
     scrollDirectionY As Integer
-    
     Moving As Byte
     MoveOffsetX As Single
     MoveOffsetY As Single
-    
     pie As Boolean
     muerto As Boolean
     invisible As Boolean
@@ -545,26 +526,21 @@ Public Type MapBlock
     Graphic(1 To 8) As Grh
     CharIndex As Integer
     ObjGrh As Grh
-    
     light_value(3) As Long
-    
     luz As Light
     color(3) As Long
     particle_group As Integer
     particle_Index As Integer
-
     Marcado As Boolean
-    
     NPCIndex As Integer
     OBJInfo As Obj
     TileExit As WorldPos
     Blocked As Byte
-    
     Trigger As Integer
     cRojo As Byte
     cVerde As Byte
     cAzul As Byte
-    
+
 End Type
 
 '********** Public VARS ***********
@@ -595,7 +571,6 @@ End Type
 Public MapData_Deshacer_Info(1 To maxDeshacer) As tDeshacerInfo
 
 '********** Public ARRAYS ***********
-
 Public MapData()                               As MapBlock 'Holds map data for current map
 
 Public MapInfo                                 As MapInfo 'Holds map info for current map
@@ -799,7 +774,6 @@ Public Type Stream
     move_y2 As Long
     grh_list() As Long
     colortint(0 To 3) As RGB
-    
     speed As Single
     life_counter As Long
     grh_resize As Boolean

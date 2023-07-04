@@ -26,7 +26,6 @@ Attribute VB_Name = "modMapIO"
 ' @author gshaxor@gmail.com
 ' @version 0.1.15
 ' @date 20060602
-
 Option Explicit
 
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
@@ -36,25 +35,23 @@ Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 '
 ' @param FileName Especifica el path del archivo
 ' @return   Nos devuelve el tamaño
-
 Public Function FileSize(ByVal FileName As String) As Long
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-
         On Error GoTo FalloFile
 
         Dim nFileNum  As Integer
 
         Dim lFileSize As Long
-    
+
 100     nFileNum = FreeFile
 102     Open FileName For Input As nFileNum
 104     lFileSize = LOF(nFileNum)
 106     Close nFileNum
 108     FileSize = lFileSize
-    
         Exit Function
 FalloFile:
 110     FileSize = -1
@@ -67,10 +64,9 @@ End Function
 ' @param file Especifica el path
 ' @param FileType Especifica el tipo de archivo/directorio
 ' @return   Nos devuelve verdadero o falso
-
 Public Function FileExist(ByVal File As String, _
                           ByVal FileType As VbFileAttribute) As Boolean
-    
+
         On Error GoTo FileExist_Err
 
         '*************************************************
@@ -83,23 +79,21 @@ Public Function FileExist(ByVal File As String, _
 104         FileExist = True
 
         End If
-    
-        Exit Function
 
+        Exit Function
 FileExist_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "modMapIO.FileExist", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 ''
 ' Abre un Mapa
 '
 ' @param Path Especifica el path del mapa
-
 Public Sub AbrirMapa(ByVal Path As String)
-    
+
         On Error GoTo AbrirMapa_Err
 
         '*************************************************
@@ -112,27 +106,24 @@ Public Sub AbrirMapa(ByVal Path As String)
 104         Call MapaV3_Cargar(Path)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 AbrirMapa_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "modMapIO.AbrirMapa", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 ''
 ' Guarda el Mapa
 '
 ' @param Path Especifica el path del mapa
-
 Public Sub GuardarMapa(Optional Path As String)
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-
 100     FrmMain.Dialog.CancelError = True
 
         On Error GoTo ErrHandler
@@ -146,7 +137,6 @@ Public Sub GuardarMapa(Optional Path As String)
         End If
 
 110     Call MapaV2_Guardar(Path)
-
 ErrHandler:
 
 End Sub
@@ -155,43 +145,40 @@ End Sub
 ' Nos pregunta donde guardar el mapa en caso de modificarlo
 '
 ' @param Path Especifica si existiera un path donde guardar el mapa
-
 Public Sub DeseaGuardarMapa(Optional Path As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo DeseaGuardarMapa_Err
 
 100     If MapInfo.Changed = 1 Then
 102         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
 104             GuardarMapa Path
-                'Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
+                'Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DeseaGuardarMapa_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "modMapIO.DeseaGuardarMapa", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 ''
 ' Limpia todo el mapa a uno nuevo
 '
-
 Public Sub NuevoMapa()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 21/05/06
         '*************************************************
-
         On Error Resume Next
 
         Dim loopc As Integer
@@ -201,28 +188,22 @@ Public Sub NuevoMapa()
         Dim X     As Integer
 
 100     bAutoGuardarMapaCount = 0
-
         'frmMain.mnuUtirialNuevoFormato.Checked = True
 102     FrmMain.mnuReAbrirMapa.Enabled = False
 104     FrmMain.TimAutoGuardarMapa.Enabled = False
-
 106     MapaCargado = False
 
 108     For loopc = 0 To FrmMain.MapPest.Count - 1
 110         FrmMain.MapPest(loopc).Enabled = False
         Next
-
 112     FrmMain.MousePointer = 11
 
 114     For y = YMinMapSize To YMaxMapSize
 116         For X = XMinMapSize To XMaxMapSize
-    
                 ' Capa 1
 118             MapData(X, y).Graphic(1).grhindex = 1
-        
                 ' Bloqueos
 120             MapData(X, y).Blocked = 0
-
                 ' Capas 2, 3 y 4
 122             MapData(X, y).Graphic(2).grhindex = 0
 124             MapData(X, y).Graphic(3).grhindex = 0
@@ -239,15 +220,12 @@ Public Sub NuevoMapa()
 134             MapData(X, y).OBJInfo.objindex = 0
 136             MapData(X, y).OBJInfo.Amount = 0
 138             MapData(X, y).ObjGrh.grhindex = 0
-
                 ' Translados
 140             MapData(X, y).TileExit.Map = 0
 142             MapData(X, y).TileExit.X = 0
 144             MapData(X, y).TileExit.y = 0
-        
                 ' Triggers
 146             MapData(X, y).Trigger = 0
-        
 148             InitGrh MapData(X, y).Graphic(1), 1
 150         Next X
 152     Next y
@@ -263,32 +241,26 @@ Public Sub NuevoMapa()
 170     MapInfo.Zona = "CAMPO"
 172     MapInfo.Restringir = "No"
 174     MapInfo.NoEncriptarMP = 0
-
 176     Call MapInfo_Actualizar
 178     Call DibujarMiniMapa
-
 180     bRefreshRadar = True ' Radar
-
         'Set changed flag
 182     MapInfo.Changed = 0
 184     FrmMain.MousePointer = 0
-
         ' Vacio deshacer
 186     modEdicion.Deshacer_Clear
-
 188     MapaCargado = True
 190     EngineRun = True
 
         'FrmMain.SetFocus
-
 End Sub
 
 Public Sub MapaV2_Guardar(ByVal SaveAs As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-
         On Error GoTo ErrorSave
 
         Dim FreeFileMap As Long
@@ -313,7 +285,6 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
         End If
 
 106     Kill SaveAs
-
 108     FrmMain.MousePointer = 11
 
         ' y borramos el .inf tambien
@@ -326,17 +297,13 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 114     FreeFileMap = FreeFile
 116     Open SaveAs For Binary As FreeFileMap
 118     Seek FreeFileMap, 1
-
 120     SaveAs = Left(SaveAs, Len(SaveAs) - 4)
 122     SaveAs = SaveAs & ".inf"
-
         'Open .inf file
 124     FreeFileInf = FreeFile
 126     Open SaveAs For Binary As FreeFileInf
 128     Seek FreeFileInf, 1
-
         'map Header
-    
         ' Version del Mapa
         'If FrmMain.lblMapVersion.Caption < 32767 Then
         '    FrmMain.lblMapVersion.Caption = FrmMain.lblMapVersion + 1
@@ -352,27 +319,24 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 144     Put FreeFileMap, , CInt(AmbienteNoche)
 146     Put FreeFileMap, , CInt(MidiMusic)
 148     Put FreeFileMap, , CInt(Mp3Music)
-    
 150     Put FreeFileMap, , TempInt
 152     Put FreeFileMap, , TempInt
 154     Put FreeFileMap, , TempInt
 156     Put FreeFileMap, , TempInt
 158     Put FreeFileMap, , TempInt 'Cabezera Particulas
 160     Put FreeFileMap, , TempInt 'Cabezera Luces
-    
         'inf Header
 162     Put FreeFileInf, , TempInt
 164     Put FreeFileInf, , TempInt
 166     Put FreeFileInf, , TempInt
 168     Put FreeFileInf, , TempInt
 170     Put FreeFileInf, , TempInt
-    
+
         'Write .map file
 172     For y = YMinMapSize To YMaxMapSize
 174         For X = XMinMapSize To XMaxMapSize
-            
 176             ByFlags = 0
-                
+
 178             If MapData(X, y).Blocked = 1 Then ByFlags = ByFlags Or 1
 180             If MapData(X, y).Graphic(2).grhindex Then ByFlags = ByFlags Or 2
 182             If MapData(X, y).Graphic(3).grhindex Then ByFlags = ByFlags Or 4
@@ -380,21 +344,18 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 186             If MapData(X, y).Trigger Then ByFlags = ByFlags Or 16
 188             If MapData(X, y).particle_group Then ByFlags = ByFlags Or 32
 190             If MapData(X, y).luz.Rango Then ByFlags = ByFlags Or 64
-                
 192             Put FreeFileMap, , ByFlags
-                
 194             Put FreeFileMap, , MapData(X, y).Graphic(1).grhindex
-                
+
 196             For loopc = 2 To 4
 
 198                 If MapData(X, y).Graphic(loopc).grhindex Then Put FreeFileMap, , MapData(X, y).Graphic(loopc).grhindex
 200             Next loopc
-                
+
 202             If MapData(X, y).Trigger Then Put FreeFileMap, , MapData(X, y).Trigger
-                    
 204             If MapData(X, y).particle_group > 0 Then Put FreeFileMap, , MapData(X, y).particle_Index
+
                 ' MsgBox ("Particula: " & MapData(X, y).particle_group & " en: " & X & "-" & y)
-                
 206             If MapData(X, y).luz.Rango > 0 Then
                     'MsgBox ("Luz: " & MapData(X, y).Luz.Rango & " en: " & X & "-" & y & "Color: " & MapData(X, y).Luz.Color)
 208                 Put FreeFileMap, , MapData(X, y).luz.Rango
@@ -403,55 +364,46 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
                 End If
 
                 '.inf file
-                
 212             ByFlags = 0
-                
+
 214             If MapData(X, y).TileExit.Map Then ByFlags = ByFlags Or 1
 216             If MapData(X, y).NPCIndex Then ByFlags = ByFlags Or 2
 218             If MapData(X, y).OBJInfo.objindex Then ByFlags = ByFlags Or 4
-                
 220             Put FreeFileInf, , ByFlags
-                
+
 222             If MapData(X, y).TileExit.Map Then
 224                 Put FreeFileInf, , MapData(X, y).TileExit.Map
 226                 Put FreeFileInf, , MapData(X, y).TileExit.X
 228                 Put FreeFileInf, , MapData(X, y).TileExit.y
 
                 End If
-                
+
 230             If MapData(X, y).NPCIndex Then
-                
 232                 Put FreeFileInf, , CInt(MapData(X, y).NPCIndex)
 
                 End If
-                
+
 234             If MapData(X, y).OBJInfo.objindex Then
 236                 Put FreeFileInf, , MapData(X, y).OBJInfo.objindex
 238                 Put FreeFileInf, , MapData(X, y).OBJInfo.Amount
 
                 End If
-            
+
 240         Next X
 242     Next y
-    
+
         'Close .map file
 244     Close FreeFileMap
-    
         'Close .inf file
 246     Close FreeFileInf
-
 248     Call Pestañas(SaveAs)
-
         'write .dat file
 250     SaveAs = Left$(SaveAs, Len(SaveAs) - 4) & ".dat"
 252     MapInfo_Guardar SaveAs
-
         'Change mouse icon
 254     FrmMain.MousePointer = 0
 256     MapInfo.Changed = 0
-
         Exit Sub
-
 ErrorSave:
 258     MsgBox "Error en GuardarV2, nro. " & Err.Number & " - " & Err.Description
 
@@ -465,14 +417,12 @@ End Sub
 ' Abrir Mapa con el formato V2
 '
 ' @param Map Especifica el Path del mapa
-
 Public Sub MapaV3_Cargar(ByVal Map As String)
 
         '<EhHeader>
         On Error GoTo MapaV3_Cargar_Err
 
         '</EhHeader>
-
         Dim loopc       As Integer
 
         Dim TempInt     As Integer
@@ -496,22 +446,17 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
         Dim FreeFileInf As Long
 
 100     DoEvents
-    
         'Change mouse icon
 102     FrmMain.MousePointer = 11
-
         'Open files
 104     FreeFileMap = FreeFile
 106     Open Map For Binary As FreeFileMap
 108     Seek FreeFileMap, 1
-    
 110     Map = Left$(Map, Len(Map) - 4)
 112     Map = Map & ".inf"
-    
 114     FreeFileInf = FreeFile
 116     Open Map For Binary As FreeFileInf
 118     Seek FreeFileInf, 1
-    
         'Cabecera map
 120     Get FreeFileMap, , MapInfo.MapVersion
 122     Get FreeFileMap, , MiCabecera
@@ -519,7 +464,6 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
 126     Get FreeFileMap, , TempInt
 128     Get FreeFileMap, , TempInt
 130     Get FreeFileMap, , TempInt
-    
         'Cabecera inf
 132     Get FreeFileInf, , TempInt
 134     Get FreeFileInf, , TempInt
@@ -529,13 +473,12 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
 
         'Vamos a limpiar las luces y particulas del mapa anterior
         'Engine.Particle_Group_Remove_All
-    
         'Load arrays Ver ReyarB
 142     For y = YMinMapSize To YMaxMapSize
 144         For X = XMinMapSize To XMaxMapSize
-            
+
 146             With MapData(X, y)
-            
+
 148                 For i = 0 To 3
 
 150                     If .light_value(i) = True Then
@@ -544,50 +487,40 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
                         End If
 
 154                 Next i
-            
+
 156                 Get FreeFileMap, , ByFlags
 158                 .Blocked = (ByFlags And 1)
-            
                     'Layer 1
-
 160                 Get FreeFileMap, , .Graphic(1).grhindex
 162                 Call InitGrh(.Graphic(1), .Graphic(1).grhindex)
-            
+
                     'Layer 2 used?
 164                 If ByFlags And 2 Then
-
 166                     Get FreeFileMap, , .Graphic(2).grhindex
 168                     Call InitGrh(.Graphic(2), .Graphic(2).grhindex)
- 
                     Else
-                
 170                     .Graphic(2).grhindex = 0
-                    
+
                     End If
-                
+
                     'Layer 3 used?
 172                 If ByFlags And 4 Then
-
 174                     Get FreeFileMap, , .Graphic(3).grhindex
 176                     Call InitGrh(.Graphic(3), .Graphic(3).grhindex)
-
                     Else
-                
 178                     .Graphic(3).grhindex = 0
-                    
+
                     End If
-                
+
                     'Layer 4 used?
 180                 If ByFlags And 8 Then
 182                     Get FreeFileMap, , .Graphic(4).grhindex
 184                     Call InitGrh(.Graphic(4), .Graphic(4).grhindex)
-
                     Else
-                    
 186                     .Graphic(4).grhindex = 0
 
                     End If
-             
+
                     'Trigger used?
 188                 If ByFlags And 16 Then
 190                     Get FreeFileMap, , .Trigger
@@ -598,24 +531,22 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
 
                     'Cargamos el archivo ".INF"
 194                 Get FreeFileInf, , ByFlags
-            
+
 196                 If ByFlags And 1 Then
-                    
+
 198                     With .TileExit
-                    
 200                         Get FreeFileInf, , .Map
 202                         Get FreeFileInf, , .X
 204                         Get FreeFileInf, , .y
-                    
+
                         End With
 
                     End If
-    
+
 206                 If ByFlags And 2 Then
-                
                         'Get and make NPC
 208                     Get FreeFileInf, , .NPCIndex
-    
+
 210                     If .NPCIndex < 0 Or .NPCIndex > 592 Then
 212                         .NPCIndex = 0
                         Else
@@ -629,55 +560,44 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
                     End If
 
 222                 If ByFlags And 4 Then
-                    
                         'Get and make Object
 224                     Get FreeFileInf, , .OBJInfo.objindex
 226                     Get FreeFileInf, , .OBJInfo.Amount
 
 228                     If .OBJInfo.objindex > 0 And ObjData(.OBJInfo.objindex).grhindex > 0 Then
 230                         Call InitGrh(.ObjGrh, ObjData(.OBJInfo.objindex).grhindex)
-                    
+
                         End If
 
                     End If
-            
+
                 End With
-    
+
 232         Next X
 234     Next y
-    
+
         'Close files
 236     Close FreeFileMap
 238     Close FreeFileInf
-    
 240     Map = Left$(Map, Len(Map) - 4) & ".dat"
-    
 242     Call MapInfo_Cargar(Map)
-    
+
 244     With FrmMain
-    
             '        FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
-        
             'Set changed flag
 246         MapInfo.Changed = 0
-        
             ' Vacia el Deshacer
 248         Call modEdicion.Deshacer_Clear
-        
             'Change mouse icon
 250         .MousePointer = 0
-                
 252         Call DibujarMiniMapa
 
         End With
-    
+
 254     MapaCargado = True
-    
         Exit Sub
-    
         '<EhFooter>
         Exit Sub
-
 MapaV3_Cargar_Err:
         MsgBox Err.Description & vbCrLf & "in WorldEditor.modMapIO.MapaV3_Cargar " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
 
@@ -687,20 +607,19 @@ MapaV3_Cargar_Err:
 End Sub
 
 Public Sub MapaV2_Cargar(ByVal Map As String)
+
         '****************************************************************************
         'Author ^[GS]^
         'Last modified 200506
         '
-    
         On Error GoTo MapaV2_Cargar_Err
 
 100     If FormatoIAO Then
 102         Load_Map_Data_CSM (Map)
 
             Dim ObtenerMapa As String
-    
+
 104         ObtenerMapa = FrmMain.MapPest(4).Caption
-    
 106         FrmMain.Label16.Caption = ReadField(3, ObtenerMapa, Asc("a"))
             Exit Sub
 
@@ -727,26 +646,20 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
         Dim FreeFileInf As Long
 
 108     DoEvents
-
         'Change mouse icon
 110     FrmMain.MousePointer = 11
-
         'Open files
 112     FreeFileMap = FreeFile
 114     Open Map For Binary As FreeFileMap
 116     Seek FreeFileMap, 1
-
 118     Map = Left(Map, Len(Map) - 4)
 120     Map = Map & ".inf"
-
 122     FreeFileInf = FreeFile
 124     Open Map For Binary As FreeFileInf
 126     Seek FreeFileInf, 1
-
         'Cabecera map
 128     Get FreeFileMap, , MapInfo.MapVersion
 130     Get FreeFileMap, , MiCabecera
-
 132     Get FreeFileMap, , Llueve
 134     Get FreeFileMap, , Nieba
 136     Get FreeFileMap, , TempInt
@@ -766,18 +679,14 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 154     Get FreeFileInf, , TempInt
 156     Get FreeFileInf, , TempInt
 158     Get FreeFileInf, , TempInt
-
 160     engine.Light_Remove_All
 162     engine.Particle_Group_Remove_All
 
         'Load arrays
 164     For y = YMinMapSize To YMaxMapSize
 166         For X = XMinMapSize To XMaxMapSize
-
 168             Get FreeFileMap, , ByFlags
-
 170             MapData(X, y).Blocked = (ByFlags And 1)
-
 172             Get FreeFileMap, , MapData(X, y).Graphic(1).grhindex
 174             InitGrh MapData(X, y).Graphic(1), MapData(X, y).Graphic(1).grhindex
 
@@ -894,14 +803,11 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 276     Call Pestañas(Map)
 278     Call DibujarMiniMapa
 280     engine.Light_Render_All
-
 282     bRefreshRadar = True ' Radar
-
 284     Map = Left$(Map, Len(Map) - 4) & ".dat"
-
 286     MapInfo_Cargar Map
-        'FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
 
+        'FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
 288     If Nieba Then
 290         FrmMain.Check2.Value = 1
         Else
@@ -926,7 +832,6 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
         '
         ' FrmMain.Check3.value = 0
         ' End If
-
 300     FrmMain.TxtWav.Text = Ambiente
 302     FrmMain.TxtMidi.Text = MidiMusic
 304     FrmMain.TxtMp3.Text = Mp3Music
@@ -945,38 +850,32 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 320     MapDat.niebla = nieblaV
         'Set changed flag
 322     MapInfo.Changed = 0
-
         ' Vacia el Deshacer
 324     modEdicion.Deshacer_Clear
-
         'Change mouse icon
 326     FrmMain.MousePointer = 0
 328     MapaCargado = True
-    
         Exit Sub
-
 MapaV2_Cargar_Err:
 330     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapaV2_Cargar", Erl)
 
 332     Resume Next
-    
+
 End Sub
 
 ' *****************************************************************************
 ' MAPINFO *********************************************************************
 ' *****************************************************************************
-
 ''
 ' Guardar Informacion del Mapa (.dat)
 '
 ' @param Archivo Especifica el Path del archivo .DAT
-
 Public Sub MapInfo_Guardar(ByVal Archivo As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
-    
         On Error GoTo MapInfo_Guardar_Err
 
 100     If LenB(MapTitulo) = 0 Then
@@ -990,9 +889,7 @@ Public Sub MapInfo_Guardar(ByVal Archivo As String)
 110     Call WriteVar(Archivo, MapTitulo, "InviSinEfecto", Val(MapInfo.InviSinEfecto))
 112     Call WriteVar(Archivo, MapTitulo, "ResuSinEfecto", Val(MapInfo.ResuSinEfecto))
 114     Call WriteVar(Archivo, MapTitulo, "NoEncriptarMP", Val(MapInfo.NoEncriptarMP))
-    
 116     Call WriteVar(Archivo, MapTitulo, "Light", MapInfo.Light)
-    
 118     Call WriteVar(Archivo, MapTitulo, "Terreno", MapInfo.Terreno)
 120     Call WriteVar(Archivo, MapTitulo, "Zona", MapInfo.Zona)
 122     Call WriteVar(Archivo, MapTitulo, "Restringir", MapInfo.Restringir)
@@ -1004,27 +901,25 @@ Public Sub MapInfo_Guardar(ByVal Archivo As String)
 130         Call WriteVar(Archivo, MapTitulo, "Pk", "1")
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 MapInfo_Guardar_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapInfo_Guardar", Erl)
 
 134     Resume Next
-    
+
 End Sub
 
 ''
 ' Abrir Informacion del Mapa (.dat)
 '
 ' @param Archivo Especifica el Path del archivo .DAT
-
 Public Sub MapInfo_Cargar(ByVal Archivo As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 02/06/06
         '*************************************************
-
         On Error Resume Next
 
         Dim Leer  As New clsIniReader
@@ -1047,7 +942,6 @@ Public Sub MapInfo_Cargar(ByVal Archivo As String)
         Next
 110     Archivo = Right(Archivo, Len(Archivo) - (Len(Path)))
 112     MapTitulo = UCase(Left(Archivo, Len(Archivo) - 4))
-
 114     MapInfo.Name = Leer.GetValue(MapTitulo, "Name")
 116     MapInfo.Music = Leer.GetValue(MapTitulo, "MusicNum")
 118     MapInfo.MagiaSinEfecto = Val(Leer.GetValue(MapTitulo, "MagiaSinEfecto"))
@@ -1062,12 +956,11 @@ Public Sub MapInfo_Cargar(ByVal Archivo As String)
 132         MapInfo.PK = False
 
         End If
-    
+
 134     MapInfo.Terreno = Leer.GetValue(MapTitulo, "Terreno")
 136     MapInfo.Zona = Leer.GetValue(MapTitulo, "Zona")
 138     MapInfo.Restringir = Leer.GetValue(MapTitulo, "Restringir")
 140     MapInfo.BackUp = Val(Leer.GetValue(MapTitulo, "BACKUP"))
-    
         'FORMATO IAO
 142     MapDat.map_name = MapInfo.Name
 144     MapDat.backup_mode = MapInfo.BackUp
@@ -1075,23 +968,20 @@ Public Sub MapInfo_Cargar(ByVal Archivo As String)
 148     MapDat.music_numberLow = MapInfo.Music
 150     MapDat.zone = MapInfo.Zona
 152     MapDat.terrain = MapInfo.Terreno
-
 154     MidiMusic = MapDat.music_numberLow
-    
 156     Call MapInfo_Actualizar
-    
+
 End Sub
 
 ''
 ' Actualiza el formulario de MapInfo
 '
-
 Public Sub MapInfo_Actualizar()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 02/06/06
         '*************************************************
-
         On Error Resume Next
 
         ' Mostrar en Formularios
@@ -1099,7 +989,6 @@ Public Sub MapInfo_Actualizar()
 102     frmMapInfo.txtMapMusica.Text = MapInfo.Music
 104     frmMapInfo.txtMapTerreno.Text = MapInfo.Terreno
 106     frmMapInfo.txtMapZona.Text = MapInfo.Zona
- 
 108     frmMapInfo.chkMapBackup.Value = MapInfo.BackUp
 110     frmMapInfo.chkMapMagiaSinEfecto.Value = MapInfo.MagiaSinEfecto
 112     frmMapInfo.chkMapInviSinEfecto.Value = MapInfo.InviSinEfecto
@@ -1114,13 +1003,12 @@ End Sub
 ' Calcula la orden de Pestañas
 '
 ' @param Map Especifica path del mapa
-
 Public Sub Pestañas(ByVal Map As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
-    
         On Error GoTo Pestañas_Err
 
         Dim loopc As Integer
@@ -1161,7 +1049,6 @@ Public Sub Pestañas(ByVal Map As String)
                 End If
 
             Next
-
         Else
 
 130         For loopc = Len(Map) To 1 Step -1
@@ -1200,12 +1087,11 @@ Public Sub Pestañas(ByVal Map As String)
             Next
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Pestañas_Err:
 158     Call RegistrarError(Err.Number, Err.Description, "modMapIO.Pestañas", Erl)
 
 160     Resume Next
-    
+
 End Sub

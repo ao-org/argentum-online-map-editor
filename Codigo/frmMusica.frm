@@ -164,7 +164,6 @@ Private MidiActual As String
 ''
 ' Aplica la Musica seleccionada y oculta la ventana
 '
-
 Private Sub cmdAplicarYCerrar_Click()
 
         '*************************************************
@@ -188,100 +187,86 @@ End Sub
 ''
 ' Oculta la ventana
 '
-
 Private Sub cmdCerrar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdCerrar_Click_Err
-    
-100     Me.Hide
-    
-        Exit Sub
 
+100     Me.Hide
+        Exit Sub
 cmdCerrar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdCerrar_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 ''
 ' Detiene la Musica que se encuentra Reproduciendo
 '
-
 Private Sub cmdDetener_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdDetener_Click_Err
 
 100     cmdEscuchar.Enabled = True
 102     cmdDetener.Enabled = False
 104     Play = False
-    
         Exit Sub
-
 cmdDetener_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdDetener_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 ''
 ' Inicia la reproduccion de la Musica Seleccionada
 '
-
 Private Sub cmdEscuchar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdEscuchar_Click_Err
 
 100     cmdDetener.Enabled = True
 102     cmdEscuchar.Enabled = False
 104     Play = True
-    
         Exit Sub
-
 cmdEscuchar_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "frmMusica.cmdEscuchar_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 ''
 ' Selecciona una nueva Musica del listado
 '
-
 Private Sub fleMusicas_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo fleMusicas_Click_Err
-    
-100     MidiActual = fleMusicas.List(fleMusicas.ListIndex)
 
+100     MidiActual = fleMusicas.List(fleMusicas.ListIndex)
 102     cmdAplicarYCerrar.Enabled = True
 
 104     If Play = False Then cmdEscuchar.Enabled = True
-    
         Exit Sub
-
 fleMusicas_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "frmMusica.fleMusicas_Click", Erl)
 
 108     Resume Next
-    
-End Sub
 
+End Sub

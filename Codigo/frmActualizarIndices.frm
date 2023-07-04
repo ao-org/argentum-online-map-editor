@@ -147,7 +147,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Private Sub Botones_Click(Index As Integer)
-    
+
         On Error GoTo Botones_Click_Err
 
 100     Select Case Index
@@ -174,12 +174,11 @@ Private Sub Botones_Click(Index As Integer)
 126             Call modIndices.CargarIndicesNPC
 
         End Select
-    
-        Exit Sub
 
+        Exit Sub
 Botones_Click_Err:
 128     Call RegistrarError(Err.Number, Err.Description, "frmActualizarIndices.Botones_Click", Erl)
 
 130     Resume Next
-    
+
 End Sub

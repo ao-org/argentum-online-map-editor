@@ -201,9 +201,9 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Public Sub Command1_Click()
-    
+
         On Error GoTo Command1_Click_Err
-    
+
         Dim X As Byte
 
         Dim y As Byte
@@ -271,12 +271,11 @@ Public Sub Command1_Click()
 
 184         Next y
 186     Next X
-    
-        Exit Sub
 
+        Exit Sub
 Command1_Click_Err:
 188     Call RegistrarError(Err.Number, Err.Description, "DesplazarTranslados.Command1_Click", Erl)
 
 190     Resume Next
-    
+
 End Sub

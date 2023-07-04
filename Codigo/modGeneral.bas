@@ -18,7 +18,6 @@ Attribute VB_Name = "modGeneral"
 'You can contact the original creator of ORE at aaron@baronsoft.com
 'for more information about ORE please visit http://www.baronsoft.com/
 '**************************************************************
-
 ''
 ' modGeneral
 '
@@ -26,7 +25,6 @@ Attribute VB_Name = "modGeneral"
 ' @author unkwown
 ' @version 0.4.11
 ' @date 20061015
-
 Option Explicit
 
 Public Type typDevMODE
@@ -96,17 +94,15 @@ Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
 ''
 ' Realiza acciones de desplasamiento segun las teclas que hallamos precionado
 '
-
 Public Sub CheckKeys()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-    
         On Error GoTo CheckKeys_Err
 
 100     If HotKeysAllow = False Then Exit Sub
-
 102     If GetKeyState(vbKeyUp) < 0 Then
 104         If UserPos.y < 1 Then Exit Sub ' 15
 106         If LegalPos(UserPos.X, UserPos.y - 1) And WalkMode = True Then
@@ -154,7 +150,7 @@ Public Sub CheckKeys()
 162             UserPos.y = UserPos.y + 1
 
             End If
-        
+
 164         bRefreshRadar = True ' Radar
 166         FrmMain.SetFocus
             Exit Sub
@@ -178,24 +174,23 @@ Public Sub CheckKeys()
             Exit Sub
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 CheckKeys_Err:
 190     Call RegistrarError(Err.Number, Err.Description, "modGeneral.CheckKeys", Erl)
 
 192     Resume Next
-    
+
 End Sub
 
 Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) As String
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo ReadField_Err
-    
+
         Dim i         As Integer
 
         Dim LastPos   As Integer
@@ -234,14 +229,13 @@ Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) A
 126         ReadField = mid(Text, LastPos + 1)
 
         End If
-    
-        Exit Function
 
+        Exit Function
 ReadField_Err:
 128     Call RegistrarError(Err.Number, Err.Description, "modGeneral.ReadField", Erl)
 
 130     Resume Next
-    
+
 End Function
 
 ''
@@ -249,15 +243,14 @@ End Function
 '
 ' @param Path Especifica el path con el que se trabajara
 ' @return   Nos devuelve el path completado
-
 Private Function autoCompletaPath(ByVal Path As String) As String
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 22/05/06
         '*************************************************
-    
         On Error GoTo autoCompletaPath_Err
-    
+
 100     Path = Replace(Path, "/", "\")
 
 102     If Left(Path, 1) = "\" Then
@@ -273,20 +266,17 @@ Private Function autoCompletaPath(ByVal Path As String) As String
         End If
 
 110     autoCompletaPath = Path
-    
         Exit Function
-
 autoCompletaPath_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "modGeneral.autoCompletaPath", Erl)
 
 114     Resume Next
-    
+
 End Function
 
 ''
 ' Carga la configuracion del WorldEditor de WorldEditor.ini
 '
-
 Private Sub CargarMapIni()
 
         '*************************************************
@@ -318,19 +308,15 @@ Private Sub CargarMapIni()
         End If
 
 124     Call Leer.Initialize(IniPath & "WorldEditor.ini")
-
         ' Obj de Translado
 126     Cfg_TrOBJ = Val(Leer.GetValue("CONFIGURACION", "ObjTranslado"))
 128     FrmMain.mnuAutoCapturarTranslados.Checked = Val(Leer.GetValue("CONFIGURACION", "AutoCapturarTrans"))
 130     FrmMain.mnuAutoCapturarSuperficie.Checked = Val(Leer.GetValue("CONFIGURACION", "AutoCapturarSup"))
 132     FrmMain.mnuUtilizarDeshacer.Checked = Val(Leer.GetValue("CONFIGURACION", "UtilizarDeshacer"))
-
         ' Guardar Ultima Configuracion
         Rem FrmMain.mnuGuardarUltimaConfig.Checked = Val(Leer.GetValue("CONFIGURACION", "GuardarConfig"))
-
         'Reciente
 134     FrmMain.Dialog.InitDir = Leer.GetValue("PATH", "UltimoMapa")
-
 136     tStr = Leer.GetValue("MOSTRAR", "LastPos") ' x-y
 138     UserPos.X = Val(ReadField(1, tStr, Asc("-")))
 140     UserPos.y = Val(ReadField(2, tStr, Asc("-")))
@@ -361,14 +347,12 @@ Private Sub CargarMapIni()
 174     FrmMain.mnuVerBloqueos.Checked = Val(Leer.GetValue("MOSTRAR", "Bloqueos"))
 176     FrmMain.cVerTriggers.Value = FrmMain.mnuVerTriggers.Checked
 178     FrmMain.cVerBloqueos.Value = FrmMain.mnuVerBloqueos.Checked
-
         ' Tamaño de visualizacion
 180     PantallaX = Val(Leer.GetValue("MOSTRAR", "PantallaX"))
 182     PantallaY = Val(Leer.GetValue("MOSTRAR", "PantallaY"))
 
 184     If PantallaX > 23 Or PantallaX <= 2 Then PantallaX = 23
 186     If PantallaY > 32 Or PantallaY <= 2 Then PantallaY = 32
-
         ' [GS] 02/10/06
         ' Tamaño de visualizacion en el cliente
 188     ClienteHeight = Val(Leer.GetValue("MOSTRAR", "ClienteHeight"))
@@ -376,63 +360,62 @@ Private Sub CargarMapIni()
 
 192     If ClienteHeight <= 0 Then ClienteHeight = 13
 194     If ClienteWidth <= 0 Then ClienteWidth = 17
-
 196     If FrmMain.cVerBloqueos.Value = False Then
 198         FrmMain.LvBOpcion(0).BackColor = &H80000000
         Else
 200         FrmMain.LvBOpcion(0).BackColor = &H80FF80
 
         End If
-    
+
 202     If FrmMain.cVerTriggers.Value = False Then
 204         FrmMain.LvBOpcion(1).BackColor = &H80000000
         Else
 206         FrmMain.LvBOpcion(1).BackColor = &H80FF80
 
         End If
-        
+
 208     If FrmMain.mnuVerCapa1.Checked = False Then
 210         FrmMain.LvBOpcion(4).BackColor = &H80000000
         Else
 212         FrmMain.LvBOpcion(4).BackColor = &H80FF80
 
         End If
-        
+
 214     If FrmMain.mnuVerCapa2.Checked = False Then
 216         FrmMain.LvBOpcion(5).BackColor = &H80000000
         Else
 218         FrmMain.LvBOpcion(5).BackColor = &H80FF80
 
         End If
-    
+
 220     If FrmMain.mnuVerCapa3.Checked = False Then
 222         FrmMain.LvBOpcion(6).BackColor = &H80000000
         Else
 224         FrmMain.LvBOpcion(6).BackColor = &H80FF80
 
         End If
-        
+
 226     If FrmMain.mnuVerCapa4.Checked = False Then
 228         FrmMain.LvBOpcion(7).BackColor = &H80000000
         Else
 230         FrmMain.LvBOpcion(7).BackColor = &H80FF80
 
         End If
-    
+
 232     If FrmMain.mnuVerObjetos.Checked = False Then
 234         FrmMain.LvBOpcion(2).BackColor = &H80000000
         Else
 236         FrmMain.LvBOpcion(2).BackColor = &H80FF80
 
         End If
-        
+
 238     If FrmMain.mnuVerTriggers.Checked = False Then
 240         FrmMain.LvBOpcion(3).BackColor = &H80000000
         Else
 242         FrmMain.LvBOpcion(3).BackColor = &H80FF80
 
         End If
-    
+
         Exit Sub
 Fallo:
 244     MsgBox "ERROR " & Err.Number & " en WorldEditor.ini" & vbCrLf & Err.Description, vbCritical
@@ -442,30 +425,28 @@ Fallo:
 End Sub
 
 Public Function TomarBPP() As Integer
-    
+
         On Error GoTo TomarBPP_Err
-    
+
         Dim ModoDeVideo As typDevMODE
 
 100     Call EnumDisplaySettings(0, -1, ModoDeVideo)
 102     TomarBPP = CInt(ModoDeVideo.dmBitsPerPel)
-    
         Exit Function
-
 TomarBPP_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "modGeneral.TomarBPP", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Public Sub CambioDeVideo()
+
         '*************************************************
         'Author: Loopzer
         '*************************************************
-    
         On Error GoTo CambioDeVideo_Err
-    
+
         Exit Sub
 
         Dim ModoDeVideo As typDevMODE
@@ -496,14 +477,13 @@ Public Sub CambioDeVideo()
             End Select
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 CambioDeVideo_Err:
 124     Call RegistrarError(Err.Number, Err.Description, "modGeneral.CambioDeVideo", Erl)
 
 126     Resume Next
-    
+
 End Sub
 
 Public Sub Main()
@@ -528,17 +508,14 @@ Public Sub Main()
 108     ColorAmb = 0 'Luz Base por defecto
 110     FormatoIAO = True
 
-112     If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
+112     If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.PICTURE1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
 114     frmCargando.verX = "v" & App.Major & "." & App.Minor & "." & App.Revision
 116     frmCargando.Show
 118     frmCargando.SetFocus
 120     DoEvents
-    
 122     Call InitTileEngine(FrmMain.hWnd, FrmMain.MainViewShp.Top + 47, FrmMain.MainViewShp.Left + 4, 32, 32, PantallaX, PantallaY, 9)
         'Display form handle, View window offset from 0,0 of display form, Tile Size, Display size in tiles, Screen buffer
-    
 124     Call modIndices.CargarMoldes
-    
 126     Call modIndices.CargarIndicesDeGraficos
 128     frmCargando.X.Caption = "Cargando Indice de Superficies..."
 130     modIndices.CargarIndicesSuperficie
@@ -546,11 +523,9 @@ Public Sub Main()
 134     frmCargando.X.Caption = "Indexando Cargado de Imagenes..."
 136     DoEvents
 138     Call CargarParticulasBinary
-    
 140     Set LightA = New clsLight
 142     Call engine.Engine_Init
 144     Call engine.setup_ambient
-    
 146     frmCargando.P1.Visible = True
 148     frmCargando.L(0).Visible = True
 150     frmCargando.X.Caption = "Cargando Cuerpos..."
@@ -579,13 +554,12 @@ Public Sub Main()
 196     frmCargando.P6.Visible = True
 198     frmCargando.L(5).Visible = True
 200     DoEvents
-
         'frmCargando.SetFocus
 202     frmCargando.X.Caption = "Iniciando Ventana de Edición..."
 204     DoEvents
 
 206     If LenB(Dir(App.Path & "\manual\index.html", vbArchive)) = 0 Then
-   
+
         End If
 
 208     MMiniMap_capa2 = True
@@ -616,11 +590,9 @@ Public Sub Main()
 244     cFPS = 0
 246     Chkflag = 0
 248     dTiempoGT = GetTickCount
-
 250     maskBloqueo = &HF
-
 252     engine.Start
-    
+
 254     If MapInfo.Changed = 1 Then
 256         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
                 'modMapIO.GuardarMapa FrmMain.Dialog.FileName
@@ -643,13 +615,13 @@ Public Sub Main()
 End Sub
 
 Public Function GetVar(File As String, Main As String, var As String) As String
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo GetVar_Err
-    
+
         Dim L        As Integer
 
         Dim char     As String
@@ -663,33 +635,29 @@ Public Function GetVar(File As String, Main As String, var As String) As String
 104     GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), File
 106     GetVar = RTrim(sSpaces)
 108     GetVar = Left(GetVar, Len(GetVar) - 1)
-    
         Exit Function
-
 GetVar_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "modGeneral.GetVar", Erl)
 
 112     Resume Next
-    
+
 End Function
 
 Public Sub WriteVar(File As String, Main As String, var As String, Value As String)
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo WriteVar_Err
-    
-100     writeprivateprofilestring Main, var, Value, File
-    
-        Exit Sub
 
+100     writeprivateprofilestring Main, var, Value, File
+        Exit Sub
 WriteVar_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "modGeneral.WriteVar", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Public Sub ToggleWalkMode()
@@ -732,70 +700,63 @@ fin:
 End Sub
 
 Public Sub FixCoasts(ByVal grhindex As Long, ByVal X As Integer, ByVal y As Integer)
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo FixCoasts_Err
 
 100     If grhindex = 7284 Or grhindex = 7290 Or grhindex = 7291 Or grhindex = 7297 Or grhindex = 7300 Or grhindex = 7301 Or grhindex = 7302 Or grhindex = 7303 Or grhindex = 7304 Or grhindex = 7306 Or grhindex = 7308 Or grhindex = 7310 Or grhindex = 7311 Or grhindex = 7313 Or grhindex = 7314 Or grhindex = 7315 Or grhindex = 7316 Or grhindex = 7317 Or grhindex = 7319 Or grhindex = 7321 Or grhindex = 7325 Or grhindex = 7326 Or grhindex = 7327 Or grhindex = 7328 Or grhindex = 7332 Or grhindex = 7338 Or grhindex = 7339 Or grhindex = 7345 Or grhindex = 7348 Or grhindex = 7349 Or grhindex = 7350 Or grhindex = 7351 Or grhindex = 7352 Or grhindex = 7349 Or grhindex = 7350 Or grhindex = 7351 Or grhindex = 7354 Or grhindex = 7357 Or grhindex = 7358 Or grhindex = 7360 Or grhindex = 7362 Or grhindex = 7363 Or grhindex = 7365 Or grhindex = 7366 Or grhindex = 7367 Or grhindex = 7368 Or grhindex = 7369 Or grhindex = 7371 Or grhindex = 7373 Or grhindex = 7375 Or grhindex = 7376 Then MapData(X, y).Graphic(2).grhindex = 0
-    
         Exit Sub
-
 FixCoasts_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "modGeneral.FixCoasts", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Public Function RandomNumber(ByVal LowerBound As Variant, _
                              ByVal UpperBound As Variant) As Single
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo RandomNumber_Err
-    
+
 100     Randomize Timer
 102     RandomNumber = (UpperBound - LowerBound + 1) * Rnd + LowerBound
-    
         Exit Function
-
 RandomNumber_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "modGeneral.RandomNumber", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Public Function RandomNumber2(ByVal LowerBound As Variant, _
                               ByVal UpperBound As Variant) As Long
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo RandomNumber2_Err
-    
+
 100     Randomize Timer
 102     RandomNumber2 = (UpperBound - LowerBound + 1) * Rnd + LowerBound
-    
         Exit Function
-
 RandomNumber2_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "modGeneral.RandomNumber2", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 ''
 ' Actualiza todos los Chars en el mapa
 '
-
 Public Sub RefreshAllChars()
 
         '*************************************************
@@ -807,7 +768,6 @@ Public Sub RefreshAllChars()
         Dim loopc As Integer
 
 100     FrmMain.ApuntadorRadar.Move UserPos.X - 12, UserPos.y - 10
-
 102     bRefreshRadar = False
 
 End Sub
@@ -817,9 +777,8 @@ End Sub
 '
 ' @param Trabajando Indica el path del mapa con el que se esta trabajando
 ' @param Editado Indica si el mapa esta editado
-
 Public Sub CaptionWorldEditor(ByVal Trabajando As String, ByVal Editado As Boolean)
-    
+
         On Error GoTo CaptionWorldEditor_Err
 
         '*************************************************
@@ -837,39 +796,36 @@ Public Sub CaptionWorldEditor(ByVal Trabajando As String, ByVal Editado As Boole
 108         FrmMain.Caption = FrmMain.Caption & " (modificado)"
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 CaptionWorldEditor_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "modGeneral.CaptionWorldEditor", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub LoadClientSetup()
+
         '**************************************************************
         'Author: Juan Martín Sotuyo Dodero (Maraxus)
         'Last Modify Date: 26/05/2006
         '26/05/2005 - GS . DirIndex
         '**************************************************************
-    
         On Error GoTo LoadClientSetup_Err
-    
+
         Dim fHandle As Integer
-    
+
 100     fHandle = FreeFile
 102     Open DirIndex & "ao.dat" For Binary Access Read Lock Write As fHandle
 104     Get fHandle, , ClientSetup
 106     Close fHandle
-    
         Exit Sub
-
 LoadClientSetup_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "modGeneral.LoadClientSetup", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Sub CargarZonas()
@@ -877,22 +833,21 @@ Sub CargarZonas()
         On Error Resume Next
 
         Dim archivoC As String
-    
+
 100     archivoC = App.Path & "\..\Recursos\Dat\zonas.dat"
-    
+
 102     If Not FileExist(archivoC, vbArchive) Then
             'TODO : Si hay que reinstalar, porque no cierra???
 104         Call MsgBox("ERROR: no se ha podido cargar las zonas. Falta el archivo zonas.dat, reinstale el juego", vbCritical + vbOKOnly)
             Exit Sub
 
         End If
-    
+
         Dim i As Integer
 
         Dim e As Integer
 
 106     NumZonas = GetVar(archivoC, "Config", "Cantidad")
-    
 108     ReDim Zonas(1 To NumZonas)
 
 110     For i = 1 To NumZonas
@@ -925,10 +880,8 @@ Sub CargarZonas()
 160         For e = 1 To 5
 162             Zonas(i).Sonido(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Sonido" & e))
 164         Next e
-
 166     Next i
-    
+
 168     Call FrmMain.DibujarZonas 'Ver Reyarb
 
 End Sub
-

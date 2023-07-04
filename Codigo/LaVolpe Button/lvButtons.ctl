@@ -33,11 +33,9 @@ Option Explicit
 Option Compare Text
 
 ' LaVolpe Button (c) by LaVolpe oct/2005
-
 ' Note on use. The biggest question about this button control is its size.
 ' This control is NOT intended to be compiled into your application,
 ' it is intended to be compiled as a separate OCX and packaged with your app.
-
 ' This button control was inspired by Gonchuki's Chameleon Button v1.x. The
 ' 1st three versions of this control were based off of his control but
 ' eventually scrapped because of memory leaks, faulty logic and some buggy
@@ -46,10 +44,8 @@ Option Compare Text
 ' The ShadeColor and the Step calculations in DrawButtonBackground routines
 ' for XP colors are formulas found in Gonchuki's v1.x and credit goes to
 ' him & Ghuran Kartal for the formula.
-
 ' last update: 2003Sep12. Memory leak when creating fonts. The button fonts were created too
 '                                      early and subsequently overwritten without being deleted first.
-
 '/////// Public Events sent back to the parent container
 Public Event MouseDown(Button As Integer, Shift As Integer, X As Single, y As Single)
 
@@ -701,11 +697,10 @@ End Enum
 
 Public Property Let ButtonStyle(Style As BackStyleConstants)
 Attribute ButtonStyle.VB_Description = "Various operating system button styles"
-    
+
         On Error GoTo ButtonStyle_Err
 
         ' Sets the style of button to be displayed
-
 100     If Style < 0 Or Style > 7 Then Exit Property
 
         Dim lastStyle As Integer
@@ -719,38 +714,33 @@ Attribute ButtonStyle.VB_Description = "Various operating system button styles"
 110     GetGDIMetrics "BackColor"          ' cache base colors
 112     RedrawButton
 114     PropertyChanged "BackStyle"
-    
         Exit Property
-
 ButtonStyle_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ButtonStyle", Erl)
 
 118     Resume Next
-    
+
 End Property
 
 Public Property Get ButtonStyle() As BackStyleConstants
-    
-        On Error GoTo ButtonStyle_Err
-    
-100     ButtonStyle = myProps.bBackStyle
-    
-        Exit Property
 
+        On Error GoTo ButtonStyle_Err
+
+100     ButtonStyle = myProps.bBackStyle
+        Exit Property
 ButtonStyle_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ButtonStyle", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let Mode(nMode As ButtonModeConstants)
 Attribute Mode.VB_Description = "Command button, check box or option button mode"
-    
+
         On Error GoTo Mode_Err
 
         ' Sets the button function/mode
-
 100     If nMode < lv_CommandButton Or nMode > lv_OptionButton Then Exit Property
 102     If myProps.bMode = lv_OptionButton Then
 
@@ -768,29 +758,25 @@ Attribute Mode.VB_Description = "Command button, check box or option button mode
 112     myProps.bMode = nMode
 114     RedrawButton
 116     PropertyChanged "Mode"
-    
         Exit Property
-
 Mode_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Mode", Erl)
 
 120     Resume Next
-    
+
 End Property
 
 Public Property Get Mode() As ButtonModeConstants
-    
-        On Error GoTo Mode_Err
-    
-100     Mode = myProps.bMode
-    
-        Exit Property
 
+        On Error GoTo Mode_Err
+
+100     Mode = myProps.bMode
+        Exit Property
 Mode_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Mode", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let Caption(sCaption As String)
@@ -798,11 +784,10 @@ Attribute Caption.VB_Description = "The caption of the button. Double pipe (||) 
 Attribute Caption.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
 Attribute Caption.VB_UserMemId = -518
 Attribute Caption.VB_MemberFlags = "200"
-    
+
         On Error GoTo Caption_Err
 
         ' Sets the button caption & hot key for the control
-
         Dim i As Integer, j As Integer
 
         ' We look from right to left. VB uses this logic & so do I
@@ -826,39 +811,34 @@ Attribute Caption.VB_MemberFlags = "200"
 116     CalculateBoundingRects False                          ' recalculate button text/image bounding rects
 118     RedrawButton
 120     PropertyChanged "Caption"
-    
         Exit Property
-
 Caption_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Caption", Erl)
 
 124     Resume Next
-    
+
 End Property
 
 Public Property Get Caption() As String
-    
-        On Error GoTo Caption_Err
-    
-100     Caption = myProps.bCaption
-    
-        Exit Property
 
+        On Error GoTo Caption_Err
+
+100     Caption = myProps.bCaption
+        Exit Property
 Caption_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Caption", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let CaptionAlign(nAlign As AlignmentConstants)
 Attribute CaptionAlign.VB_Description = "Horizontal alignment of caption on the button."
 Attribute CaptionAlign.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
-    
+
         On Error GoTo CaptionAlign_Err
 
         ' Caption options: Left, Right or Center Justified
-
 100     If nAlign < vbLeftJustify Or nAlign > vbCenter Then Exit Property
 102     If myImage.Align > lv_RightOfCaption And nAlign < vbCenter And (myImage.SourceSize.X + myImage.SourceSize.y) > 0 Then
 
@@ -877,38 +857,33 @@ Attribute CaptionAlign.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
 110     CalculateBoundingRects False              ' recalculate text/image bounding rects
 112     RedrawButton
 114     PropertyChanged "CapAlign"
-    
         Exit Property
-
 CaptionAlign_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.CaptionAlign", Erl)
 
 118     Resume Next
-    
+
 End Property
 
 Public Property Get CaptionAlign() As AlignmentConstants
-    
-        On Error GoTo CaptionAlign_Err
-    
-100     CaptionAlign = myProps.bCaptionAlign
-    
-        Exit Property
 
+        On Error GoTo CaptionAlign_Err
+
+100     CaptionAlign = myProps.bCaptionAlign
+        Exit Property
 CaptionAlign_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.CaptionAlign", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let CaptionStyle(nStyle As CaptionEffectConstants)
 Attribute CaptionStyle.VB_Description = "Flat, Embossed or Engraved effects"
-    
+
         On Error GoTo CaptionStyle_Err
 
         ' Sets the style, raised/sunken or flat (default)
-
 100     If nStyle < lv_Default Or nStyle > lv_Raised Then Exit Property
 102     myProps.bCaptionStyle = nStyle
 104     PropertyChanged "CapStyle"
@@ -918,34 +893,31 @@ Attribute CaptionStyle.VB_Description = "Flat, Embossed or Engraved effects"
 110         RedrawButton
 
         End If
-    
-        Exit Property
 
+        Exit Property
 CaptionStyle_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.CaptionStyle", Erl)
 
 114     Resume Next
-    
+
 End Property
 
 Public Property Get CaptionStyle() As CaptionEffectConstants
-    
-        On Error GoTo CaptionStyle_Err
-    
-100     CaptionStyle = myProps.bCaptionStyle
-    
-        Exit Property
 
+        On Error GoTo CaptionStyle_Err
+
+100     CaptionStyle = myProps.bCaptionStyle
+        Exit Property
 CaptionStyle_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.CaptionStyle", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let CustomClick(nOpt As CustomCickConstants)
 Attribute CustomClick.VB_Description = "Custom shaped buttons only. Moves the button vs the traditional click effect."
-    
+
         On Error GoTo CustomClick_Err
 
 100     If nOpt < lv_cDefault Or nOpt > lv_cWest Then Exit Property
@@ -956,39 +928,34 @@ Attribute CustomClick.VB_Description = "Custom shaped buttons only. Moves the bu
 
 106     myProps.bCustomClick = nOpt
 108     PropertyChanged "CustomClick"
-    
         Exit Property
-
 CustomClick_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.CustomClick", Erl)
 
 112     Resume Next
-    
+
 End Property
 
 Public Property Get CustomClick() As CustomCickConstants
-    
-        On Error GoTo CustomClick_Err
-    
-100     CustomClick = myProps.bCustomClick
-    
-        Exit Property
 
+        On Error GoTo CustomClick_Err
+
+100     CustomClick = myProps.bCustomClick
+        Exit Property
 CustomClick_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.CustomClick", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let ButtonShape(nShape As ButtonStyleConstants)
 Attribute ButtonShape.VB_Description = "Rectangular or various diagonal shapes"
 Attribute ButtonShape.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
-    
+
         On Error GoTo ButtonShape_Err
 
         ' Sets the button's shape (rectangular, diagonal, or circular)
-
 100     If nShape < lv_Rectangular Or nShape > lv_Custom3DBorder Then Exit Property
 102     If nShape > lv_RoundFlat Then   ' custom shapes
 104         If Me.Picture Is Nothing Or myImage.type = CI_ICON Then
@@ -1014,34 +981,30 @@ Attribute ButtonShape.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
 122     myProps.bCaptionAlign = Me.CaptionAlign
 124     DelayDrawing False
 126     PropertyChanged "Shape"
-    
         Exit Property
-
 ButtonShape_Err:
 128     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ButtonShape", Erl)
 
 130     Resume Next
-    
+
 End Property
 
 Public Property Get ButtonShape() As ButtonStyleConstants
-    
-        On Error GoTo ButtonShape_Err
-    
-100     ButtonShape = myProps.bShape
-    
-        Exit Property
 
+        On Error GoTo ButtonShape_Err
+
+100     ButtonShape = myProps.bShape
+        Exit Property
 ButtonShape_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ButtonShape", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Set Picture(xPic As StdPicture)
 Attribute Picture.VB_Description = "The image used to display on the button."
-    
+
         On Error GoTo Picture_Err
 
         ' Sets the button image which to display
@@ -1072,38 +1035,33 @@ Attribute Picture.VB_Description = "The image used to display on the button."
         End If
 
 124     PropertyChanged "Image"
-    
         Exit Property
-
 Picture_Err:
 126     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Picture", Erl)
 
 128     Resume Next
-    
+
 End Property
 
 Public Property Get Picture() As StdPicture
-    
-        On Error GoTo Picture_Err
-    
-100     Set Picture = myImage.image
-    
-        Exit Property
 
+        On Error GoTo Picture_Err
+
+100     Set Picture = myImage.image
+        Exit Property
 Picture_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Picture", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let PictureAlign(ImgAlign As ImagePlacementConstants)
 Attribute PictureAlign.VB_Description = "Alignment of the button image in relation to the caption and/or button."
-    
+
         On Error GoTo PictureAlign_Err
 
         ' Image alignment options for button (6 different positions)
-
 100     If ImgAlign < lv_LeftEdge Or ImgAlign > lv_BottomCenter Then Exit Property
 102     myImage.Align = ImgAlign
 
@@ -1111,40 +1069,35 @@ Attribute PictureAlign.VB_Description = "Alignment of the button image in relati
 106     CalculateBoundingRects False             ' recalculate button's text/image bounding rects
 108     RedrawButton
 110     PropertyChanged "ImgAlign"
-    
         Exit Property
-
 PictureAlign_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.PictureAlign", Erl)
 
 114     Resume Next
-    
+
 End Property
 
 Public Property Get PictureAlign() As ImagePlacementConstants
-    
-        On Error GoTo PictureAlign_Err
-    
-100     PictureAlign = myImage.Align
-    
-        Exit Property
 
+        On Error GoTo PictureAlign_Err
+
+100     PictureAlign = myImage.Align
+        Exit Property
 PictureAlign_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.PictureAlign", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let Enabled(bEnabled As Boolean)
 Attribute Enabled.VB_Description = "Determines if events are fired for this button."
 Attribute Enabled.VB_ProcData.VB_Invoke_PropertyPut = ";Behavior"
 Attribute Enabled.VB_UserMemId = -514
-    
+
         On Error GoTo Enabled_Err
 
         ' Enables or disables the button
-
 100     If bEnabled = UserControl.Enabled Then Exit Property
 102     UserControl.Enabled = bEnabled
 
@@ -1160,39 +1113,34 @@ Attribute Enabled.VB_UserMemId = -514
         End If
 
 116     PropertyChanged "Enabled"
-    
         Exit Property
-
 Enabled_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Enabled", Erl)
 
 120     Resume Next
-    
+
 End Property
 
 Public Property Get Enabled() As Boolean
-    
-        On Error GoTo Enabled_Err
-    
-100     Enabled = UserControl.Enabled
-    
-        Exit Property
 
+        On Error GoTo Enabled_Err
+
+100     Enabled = UserControl.Enabled
+        Exit Property
 Enabled_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Enabled", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let ShowFocusRect(bShow As Boolean)
 Attribute ShowFocusRect.VB_Description = "Allows or prevents a focus rectangle from being displayed. In design mode, this may always be displayed for button set as Default."
 Attribute ShowFocusRect.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
-    
+
         On Error GoTo ShowFocusRect_Err
 
         ' Shows/hides the focus rectangle when button comes into focus
-
 100     myProps.bShowFocus = bShow
 
 102     If ((myProps.bStatus And 1) = 1) Then
@@ -1213,39 +1161,34 @@ Attribute ShowFocusRect.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
         End If
 
 114     PropertyChanged "Focus"
-    
         Exit Property
-
 ShowFocusRect_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ShowFocusRect", Erl)
 
 118     Resume Next
-    
+
 End Property
 
 Public Property Get ShowFocusRect() As Boolean
-    
-        On Error GoTo ShowFocusRect_Err
-    
-100     ShowFocusRect = myProps.bShowFocus
-    
-        Exit Property
 
+        On Error GoTo ShowFocusRect_Err
+
+100     ShowFocusRect = myProps.bShowFocus
+        Exit Property
 ShowFocusRect_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ShowFocusRect", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let Value(bValue As Boolean)
 Attribute Value.VB_Description = "Applicable to only check box or option button modes: True or False"
 Attribute Value.VB_UserMemId = 0
-    
+
         On Error GoTo value_Err
 
         ' For option button & check box modes
-
 100     If myProps.bMode = lv_CommandButton And bValue = True Then
 
             ' TRUE values for command buttons not allowed
@@ -1264,38 +1207,33 @@ Attribute Value.VB_UserMemId = 0
 108     If bValue And myProps.bMode = lv_OptionButton Then Call ToggleOptionButtons(0)
 110     RedrawButton
 112     PropertyChanged "Value"
-    
         Exit Property
-
 value_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.value", Erl)
 
 116     Resume Next
-    
+
 End Property
 
 Public Property Get Value() As Boolean
-    
-        On Error GoTo value_Err
-    
-100     Value = myProps.bValue
-    
-        Exit Property
 
+        On Error GoTo value_Err
+
+100     Value = myProps.bValue
+        Exit Property
 value_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.value", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let PictureSize(nSize As ImageSizeConstants)
 Attribute PictureSize.VB_Description = "Various sizes for images used on buttons. Last 2 options center image automatically."
-    
+
         On Error GoTo PictureSize_Err
 
         ' Sets up to 5 picture sizes
-
 100     If PictureSize < lv_16x16 Or PictureSize > lv_Fill_ScaleUpDown Then Exit Property
 102     If myProps.bShape > lv_RoundFlat Then
 104         If Not ambient.UserMode Then MsgBox "The picture size cannot be changed for Shaped buttons", vbInformation + vbOKOnly
@@ -1309,72 +1247,62 @@ Attribute PictureSize.VB_Description = "Various sizes for images used on buttons
 112     PropertyChanged "ImgSize"
 
 114     If myProps.bShape > lv_RoundFlat Then Call UserControl_Resize
-    
         Exit Property
-
 PictureSize_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.PictureSize", Erl)
 
 118     Resume Next
-    
+
 End Property
 
 Public Property Get PictureSize() As ImageSizeConstants
-    
+
         On Error GoTo PictureSize_Err
 
 100     If myImage.Size = 0 Then myImage.Size = 16
         ' parameters are 0,1,2,3,4 & 5, but we store them as 16,24,32,40, & 44
 102     PictureSize = Choose(myImage.Size / 8 - 1, lv_16x16, lv_24x24, lv_32x32, lv_Fill_Stretch, lv_Fill_ScaleUpDown)
-    
         Exit Property
-
 PictureSize_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.PictureSize", Erl)
 
 106     Resume Next
-    
+
 End Property
 
 Public Property Let MousePointer(nPointer As MousePointerConstants)
 Attribute MousePointer.VB_Description = "Various optional mouse pointers to use when mouse is over the button"
-    
+
         On Error GoTo MousePointer_Err
 
         ' Sets the mouse pointer for the button
-
 100     UserControl.MousePointer = nPointer
 102     PropertyChanged "mPointer"
-    
         Exit Property
-
 MousePointer_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.MousePointer", Erl)
 
 106     Resume Next
-    
+
 End Property
 
 Public Property Get MousePointer() As MousePointerConstants
-    
-        On Error GoTo MousePointer_Err
-    
-100     MousePointer = UserControl.MousePointer
-    
-        Exit Property
 
+        On Error GoTo MousePointer_Err
+
+100     MousePointer = UserControl.MousePointer
+        Exit Property
 MousePointer_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.MousePointer", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Set MouseIcon(nIcon As StdPicture)
 Attribute MouseIcon.VB_Description = "Icon or cursor used to display when mouse is over the button. MousePointer must be set to Custom."
 
         ' Sets the mouse icon for the button, MousePointer must be vbCustom
-
         On Error GoTo ShowPropertyError
 
 100     Set UserControl.MouseIcon = nIcon
@@ -1393,66 +1321,57 @@ ShowPropertyError:
 End Property
 
 Public Property Get MouseIcon() As StdPicture
-    
-        On Error GoTo MouseIcon_Err
-    
-100     Set MouseIcon = UserControl.MouseIcon
-    
-        Exit Property
 
+        On Error GoTo MouseIcon_Err
+
+100     Set MouseIcon = UserControl.MouseIcon
+        Exit Property
 MouseIcon_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.MouseIcon", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Set font(nFont As StdFont)
 Attribute font.VB_Description = "Font used to display the caption."
 Attribute font.VB_ProcData.VB_Invoke_PropertyPutRef = ";Font"
-    
+
         On Error GoTo font_Err
 
         ' Sets the control's font & also the logical font to use on off-screen DC
-
 100     Set UserControl.font = nFont
 102     GetGDIMetrics "Font"
 104     CalculateBoundingRects False          ' recalculate caption's text/image bounding rects
 106     RedrawButton
-
 108     PropertyChanged "Font"
-    
         Exit Property
-
 font_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.font", Erl)
 
 112     Resume Next
-    
+
 End Property
 
 Public Property Get font() As StdFont
-    
-        On Error GoTo font_Err
-    
-100     Set font = UserControl.font
-    
-        Exit Property
 
+        On Error GoTo font_Err
+
+100     Set font = UserControl.font
+        Exit Property
 font_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.font", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let FontStyle(nStyle As FontStyles)
 Attribute FontStyle.VB_Description = "Various font attributes that can be changed directly."
-    
+
         On Error GoTo FontStyle_Err
 
         ' Allows direct changes to font attributes
-
 100     With UserControl.font
 102         .bold = ((nStyle And lv_Bold) = lv_Bold)
 104         .italic = ((nStyle And lv_Italic) = lv_Italic)
@@ -1464,44 +1383,39 @@ Attribute FontStyle.VB_Description = "Various font attributes that can be change
 110     CalculateBoundingRects False
 112     PropertyChanged "Font"
 114     RedrawButton
-    
         Exit Property
-
 FontStyle_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.FontStyle", Erl)
 
 118     Resume Next
-    
+
 End Property
 
 Public Property Get FontStyle() As FontStyles
-    
+
         On Error GoTo FontStyle_Err
-    
+
         Dim nStyle As Integer
 
 100     nStyle = nStyle Or Abs(UserControl.font.bold) * 2
 102     nStyle = nStyle Or Abs(UserControl.font.italic) * 4
 104     nStyle = nStyle Or Abs(UserControl.font.Underline) * 8
 106     FontStyle = nStyle
-    
         Exit Property
-
 FontStyle_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.FontStyle", Erl)
 
 110     Resume Next
-    
+
 End Property
 
 Public Property Let ForeColor(nColor As OLE_COLOR)
 Attribute ForeColor.VB_Description = "The color of the caption's font ."
 Attribute ForeColor.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
-    
+
         On Error GoTo ForeColor_Err
 
         ' Sets the caption text color
-
 100     If nColor = UserControl.ForeColor Then Exit Property
 102     UserControl.ForeColor = nColor
 
@@ -1513,39 +1427,34 @@ Attribute ForeColor.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
 108     bNoRefresh = False
 110     RedrawButton
 112     PropertyChanged "cFore"
-    
         Exit Property
-
 ForeColor_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ForeColor", Erl)
 
 116     Resume Next
-    
+
 End Property
 
 Public Property Get ForeColor() As OLE_COLOR
-    
-        On Error GoTo ForeColor_Err
-    
-100     ForeColor = UserControl.ForeColor
-    
-        Exit Property
 
+        On Error GoTo ForeColor_Err
+
+100     ForeColor = UserControl.ForeColor
+        Exit Property
 ForeColor_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ForeColor", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let BackColor(nColor As OLE_COLOR)
 Attribute BackColor.VB_Description = "Button back color. See also ResetDefaultColors"
 Attribute BackColor.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
-    
+
         On Error GoTo BackColor_Err
 
         ' Sets the backcolor of the button
-
 100     curBackColor = nColor
 
 102     If myProps.bLockHover = lv_LockBackColorOnly Or myProps.bLockHover = lv_LockTextandBackColor Then
@@ -1561,40 +1470,35 @@ Attribute BackColor.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
 110     GetGDIMetrics "BackColor"
 112     RedrawButton
 114     PropertyChanged "cBack"
-    
         Exit Property
-
 BackColor_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.BackColor", Erl)
 
 118     Resume Next
-    
+
 End Property
 
 Public Property Get BackColor() As OLE_COLOR
-    
-        On Error GoTo BackColor_Err
-    
-100     BackColor = curBackColor
-    
-        Exit Property
 
+        On Error GoTo BackColor_Err
+
+100     BackColor = curBackColor
+        Exit Property
 BackColor_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.BackColor", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let GradientColor(nColor As OLE_COLOR)
 Attribute GradientColor.VB_Description = "Secondary color used for gradient shades. The BackColor property is the primary color."
-    
+
         On Error GoTo GradientColor_Err
 
         ' Sets the gradient color. Gradients are used this way...
         ' Shade from BackColor to GradientColor
         ' GradientMode must be set
-
 100     If (myProps.bLockHover = lv_LockTextandBackColor Or myProps.bLockHover = lv_LockBackColorOnly) And myProps.bGradient > lv_NoGradient Then
 102         myProps.bBackHover = nColor
 104         myProps.bBackHover = Me.HoverBackColor
@@ -1606,38 +1510,33 @@ Attribute GradientColor.VB_Description = "Secondary color used for gradient shad
 
 110     If myProps.bGradient Then RedrawButton
 112     PropertyChanged "cGradient"
-    
         Exit Property
-
 GradientColor_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.GradientColor", Erl)
 
 116     Resume Next
-    
+
 End Property
 
 Public Property Get GradientColor() As OLE_COLOR
-    
-        On Error GoTo GradientColor_Err
-    
-100     GradientColor = myProps.bGradientColor
-    
-        Exit Property
 
+        On Error GoTo GradientColor_Err
+
+100     GradientColor = myProps.bGradientColor
+        Exit Property
 GradientColor_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.GradientColor", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let GradientMode(nOpt As GradientConstants)
 Attribute GradientMode.VB_Description = "Various directions to draw the gradient shading."
-    
+
         On Error GoTo GradientMode_Err
 
         ' Sets the direction of gradient shading
-
 100     If nOpt < lv_NoGradient Or nOpt > lv_Bottom2Top Then Exit Property
 102     myProps.bGradient = nOpt
 
@@ -1656,40 +1555,35 @@ Attribute GradientMode.VB_Description = "Various directions to draw the gradient
 
 116     RedrawButton
 118     PropertyChanged "Gradient"
-    
         Exit Property
-
 GradientMode_Err:
 120     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.GradientMode", Erl)
 
 122     Resume Next
-    
+
 End Property
 
 Public Property Get GradientMode() As GradientConstants
-    
-        On Error GoTo GradientMode_Err
-    
-100     GradientMode = myProps.bGradient
-    
-        Exit Property
 
+        On Error GoTo GradientMode_Err
+
+100     GradientMode = myProps.bGradient
+        Exit Property
 GradientMode_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.GradientMode", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let ResetDefaultColors(nDefault As Boolean)
 Attribute ResetDefaultColors.VB_Description = "Resets button's back color and text color to Window's standard. The hover properties are also reset."
 Attribute ResetDefaultColors.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
-    
+
         On Error GoTo ResetDefaultColors_Err
 
         ' Resets the BackColor, ForeColor, GradientColor,
         ' HoverBackColor & HoverForeColor to defaults
-
 100     If ambient.UserMode Or nDefault = False Then Exit Property
 102     DelayDrawing True
 104     curBackColor = vbButtonFace
@@ -1702,35 +1596,31 @@ Attribute ResetDefaultColors.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
 118     DelayDrawing False
 120     PropertyChanged "cGradient"
 122     PropertyChanged "cBack"
-    
         Exit Property
-
 ResetDefaultColors_Err:
 124     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ResetDefaultColors", Erl)
 
 126     Resume Next
-    
+
 End Property
 
 Public Property Get ResetDefaultColors() As Boolean
-    
-        On Error GoTo ResetDefaultColors_Err
-    
-100     ResetDefaultColors = False
-    
-        Exit Property
 
+        On Error GoTo ResetDefaultColors_Err
+
+100     ResetDefaultColors = False
+        Exit Property
 ResetDefaultColors_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ResetDefaultColors", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let HoverColorLocks(nLock As HoverLockConstants)
 Attribute HoverColorLocks.VB_Description = "Can ensure the hover colors match the caption and back colors. Click for more options."
 Attribute HoverColorLocks.VB_ProcData.VB_Invoke_PropertyPut = ";Behavior"
-    
+
         On Error GoTo HoverColorLocks_Err
 
         ' Has two purposes.
@@ -1741,14 +1631,11 @@ Attribute HoverColorLocks.VB_ProcData.VB_Invoke_PropertyPut = ";Behavior"
         ' will force HoverBackColor to match. If gradients are used then
         ' it will force HoverBackColor to match GradientColor
         ' It will also force HoverForeColor to match ForeColor.
-
         ' After the locks have been set, manually changing the
         ' HoverForeColor, HoverBackColor will adjust/remove the lock
-
 100     myProps.bLockHover = nLock
 
 102     If myProps.bLockHover = lv_LockTextandBackColor Or myProps.bLockHover = lv_LockBackColorOnly Then
-
 104         If myProps.bGradient Then
 106             myProps.bBackHover = myProps.bGradientColor
             Else
@@ -1770,40 +1657,35 @@ Attribute HoverColorLocks.VB_ProcData.VB_Invoke_PropertyPut = ";Behavior"
 120     myProps.bForeHover = Me.HoverForeColor
 122     GetGDIMetrics "BackColor"
 124     PropertyChanged "LockHover"
-    
         Exit Property
-
 HoverColorLocks_Err:
 126     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.HoverColorLocks", Erl)
 
 128     Resume Next
-    
+
 End Property
 
 Public Property Get HoverColorLocks() As HoverLockConstants
-    
-        On Error GoTo HoverColorLocks_Err
-    
-100     HoverColorLocks = myProps.bLockHover
-    
-        Exit Property
 
+        On Error GoTo HoverColorLocks_Err
+
+100     HoverColorLocks = myProps.bLockHover
+        Exit Property
 HoverColorLocks_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.HoverColorLocks", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let HoverForeColor(nColor As OLE_COLOR)
 Attribute HoverForeColor.VB_Description = "Color of button caption's text when mouse is hovering over it. Affects the HoverLockColors property."
 Attribute HoverForeColor.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
-    
+
         On Error GoTo HoverForeColor_Err
 
         ' Changes the text color when mouse is over the button
         ' Changing this property will affect the type of HoverLock
-
 100     If myProps.bForeHover = nColor Then Exit Property
 102     myProps.bForeHover = nColor
 104     PropertyChanged "cFHover"
@@ -1821,40 +1703,35 @@ Attribute HoverForeColor.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
 
 114     myProps.bLockHover = Me.HoverColorLocks
 116     PropertyChanged "cFHover"
-    
         Exit Property
-
 HoverForeColor_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.HoverForeColor", Erl)
 
 120     Resume Next
-    
+
 End Property
 
 Public Property Get HoverForeColor() As OLE_COLOR
-    
-        On Error GoTo HoverForeColor_Err
-    
-100     HoverForeColor = myProps.bForeHover
-    
-        Exit Property
 
+        On Error GoTo HoverForeColor_Err
+
+100     HoverForeColor = myProps.bForeHover
+        Exit Property
 HoverForeColor_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.HoverForeColor", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Let HoverBackColor(nColor As OLE_COLOR)
 Attribute HoverBackColor.VB_Description = "Color of button background when mouse is hovering over it. Affects the HoverLockColors property."
 Attribute HoverBackColor.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
-    
+
         On Error GoTo HoverBackColor_Err
 
         ' Changes the backcolor when mouse is over the button
         ' Changing this property will affect the type of HoverLock
-
 100     If myProps.bBackHover = nColor Then Exit Property
 102     myProps.bBackHover = nColor
 
@@ -1872,85 +1749,73 @@ Attribute HoverBackColor.VB_ProcData.VB_Invoke_PropertyPut = ";Appearance"
 112     myProps.bLockHover = Me.HoverColorLocks
 114     GetGDIMetrics "BackColor"
 116     PropertyChanged "cBHover"
-    
         Exit Property
-
 HoverBackColor_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.HoverBackColor", Erl)
 
 120     Resume Next
-    
+
 End Property
 
 Public Property Get HoverBackColor() As OLE_COLOR
-    
-        On Error GoTo HoverBackColor_Err
-    
-100     HoverBackColor = myProps.bBackHover
-    
-        Exit Property
 
+        On Error GoTo HoverBackColor_Err
+
+100     HoverBackColor = myProps.bBackHover
+        Exit Property
 HoverBackColor_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.HoverBackColor", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Get hdc() As Long
-    
+
         On Error GoTo hdc_Err
 
         ' Makes the control's hDC availabe at runtime
-
 100     hdc = UserControl.hdc
-    
         Exit Property
-
 hdc_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.hdc", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 Public Property Get hWnd() As Long
-    
+
         On Error GoTo hWnd_Err
 
         ' Makes the control's hWnd available at runtime
-
 100     hWnd = UserControl.hWnd
-    
         Exit Property
-
 hWnd_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.hWnd", Erl)
 
 104     Resume Next
-    
+
 End Property
 
 ' //////////////////// GENERAL FUNCTIONS, PUBLIC \\\\\\\\\\\\\\\\\\\\\
 Public Sub Refresh()
-    
+
         On Error GoTo Refresh_Err
 
         ' Refreshes the button & can be called from any form/module
 100     bNoRefresh = False
 102     RedrawButton
-    
         Exit Sub
-
 Refresh_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.Refresh", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Public Sub DelayDrawing(bDelay As Boolean)
-    
+
         On Error GoTo DelayDrawing_Err
 
         ' Used to prevent redrawing button until all properties are set.
@@ -1959,25 +1824,22 @@ Public Sub DelayDrawing(bDelay As Boolean)
         ' attributes and then call it again with a FALSE property to update the
         ' button.   IMPORTANT: If called with a TRUE parameter you must
         ' also release it with a call and a FALSE parameter
-
         ' NOTE: this function will prevent flicker when several properties
         ' are being changed at once during run time. It is similar to
         ' the BeginPaint & EndPaint API functionality
 100     bNoRefresh = bDelay
 
 102     If bDelay = False Then Refresh
-    
         Exit Sub
-
 DelayDrawing_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DelayDrawing", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub RedrawButton()
-    
+
         On Error GoTo RedrawButton_Err
 
         ' ==================================================
@@ -2088,14 +1950,13 @@ Private Sub RedrawButton()
 186         UserControl.Refresh
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 RedrawButton_Err:
 188     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.RedrawButton", Erl)
 
 190     Resume Next
-    
+
 End Sub
 
 Private Function ToggleOptionButtons(nMode As Integer) As Boolean
@@ -2104,7 +1965,6 @@ Private Function ToggleOptionButtons(nMode As Integer) As Boolean
         ' It will 1) Toggle others to false when one is set to true
         '         2) Add or remove option buttons from a collection
         '         3) Query option buttons to see if one is set to true
-
         Dim i        As Integer, NrCtrls As Integer
 
         Dim myObjRef As Long, tgtObjRef As Long
@@ -2170,8 +2030,8 @@ Private Function ToggleOptionButtons(nMode As Integer) As Boolean
                 End If
 
 146         Case 2
-                ' See if any option buttons have True values
 
+                ' See if any option buttons have True values
 148             For i = 1 To NrCtrls
 150                 tgtObjRef = GetProp(CLng(Tag), "lv_Obj" & i)
 152                 CopyMemory optControl, tgtObjRef, &H4
@@ -2188,20 +2048,18 @@ Private Function ToggleOptionButtons(nMode As Integer) As Boolean
         End Select
 
         Exit Function
-
 OptionToggleError:
 162     Debug.Print "Err in OptionToggle: " & Err.Description
 
 End Function
 
 Friend Sub TimerUpdate(lvTimerID As Long)
-    
+
         On Error GoTo TimerUpdate_Err
 
         ' pretty good way to determine when cursor moves outside of any shape region
         ' especially useful for my diagonal/round buttons since they are not your typical
         ' rectangular shape.
-
         Dim mousePt As POINTAPI, cRect As RECT
 
 100     GetCursorPos mousePt
@@ -2217,25 +2075,23 @@ Friend Sub TimerUpdate(lvTimerID As Long)
 116         RedrawButton
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 TimerUpdate_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.TimerUpdate", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub CalculateBoundingRects(bNormalizeImage As Boolean)
-    
+
         On Error GoTo CalculateBoundingRects_Err
 
         ' Routine measures and places the rectangles to draw
         ' the caption and image on the control. The results
         ' are cached so this routine doesn't need to run
         ' every time the button is redrawn/painted
-
         Dim cRect     As RECT, tRect As RECT, iRect As RECT
 
         Dim imgOffset As RECT, bImgWidthAdj As Boolean, bImgHeightAdj As Boolean
@@ -2453,22 +2309,19 @@ Private Sub CalculateBoundingRects(bNormalizeImage As Boolean)
 306     myImage.iRect = iRect
 
 308     If bNormalizeImage Then NormalizeImage iRect.Right - iRect.Left, iRect.Bottom - iRect.Top, 0
-    
         Exit Sub
-
 CalculateBoundingRects_Err:
 310     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.CalculateBoundingRects", Erl)
 
 312     Resume Next
-    
+
 End Sub
 
 Private Sub GetSetOffDC(bSet As Boolean)
-    
+
         On Error GoTo GetSetOffDC_Err
 
         ' This sets up our off screen DC & pastes results onto our control.
-
 100     If bSet = True Then
 102         If ButtonDC.hdc = 0 Then
 104             ButtonDC.hdc = CreateCompatibleDC(UserControl.hdc)
@@ -2496,14 +2349,13 @@ Private Sub GetSetOffDC(bSet As Boolean)
 120         BitBlt UserControl.hdc, 0, 0, ScaleWidth, ScaleHeight, ButtonDC.hdc, 0, 0, vbSrcCopy
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 GetSetOffDC_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.GetSetOffDC", Erl)
 
 124     Resume Next
-    
+
 End Sub
 
 Private Sub DrawRect(m_hDC As Long, _
@@ -2515,22 +2367,19 @@ Private Sub DrawRect(m_hDC As Long, _
                      Optional pColor As Long = -1, _
                      Optional PenWidth As Long = 0, _
                      Optional PenStyle As Long = 0)
-    
+
         On Error GoTo DrawRect_Err
 
         ' Simple routine to draw a rectangle
-
 100     If pColor <> -1 Then SetButtonColors True, m_hDC, cObj_Pen, pColor, , PenWidth, , PenStyle
 102     SetButtonColors True, m_hDC, cObj_Brush, tColor, (pColor = -1)
 104     Call Rectangle(m_hDC, X1, Y1, X2, Y2)
-    
         Exit Sub
-
 DrawRect_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawRect", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub SetButtonColors(bSet As Boolean, _
@@ -2541,11 +2390,10 @@ Private Sub SetButtonColors(bSet As Boolean, _
                             Optional PenWidth As Long = 1, _
                             Optional bSwapPens As Boolean = False, _
                             Optional PenStyle As Long = 0)
-    
+
         On Error GoTo SetButtonColors_Err
 
         ' This is the basic routine that sets a DC's pen, brush or font color
-
         ' here we store the most recent "sets" so we can reset when needed
         Dim tBrush As Long, tPen As Long
 
@@ -2574,42 +2422,38 @@ Private Sub SetButtonColors(bSet As Boolean, _
 120         DeleteObject SelectObject(ButtonDC.hdc, ButtonDC.OldPen)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 SetButtonColors_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.SetButtonColors", Erl)
 
 124     Resume Next
-    
+
 End Sub
 
 Private Function ConvertColor(tColor As Long) As Long
-    
+
         On Error GoTo ConvertColor_Err
 
         ' Converts VB color constants to real color values
-
 100     If tColor < 0 Then
 102         ConvertColor = GetSysColor(tColor And &HFF&)
         Else
 104         ConvertColor = tColor
 
         End If
-    
-        Exit Function
 
+        Exit Function
 ConvertColor_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ConvertColor", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Private Sub CreateButtonRegion()
 
         ' this function creates the regions for the specific type of button style
-
         Dim rgnA          As Long, rgn2Use As Long, i As Long
 
         Dim lRatio        As Single, lEdge As Long, rEdge As Long, Wd As Long
@@ -2618,7 +2462,6 @@ Private Sub CreateButtonRegion()
 
 100     myProps.bSegPts.X = 0
 102     myProps.bSegPts.y = ScaleWidth
-
 104     SelectClipRgn ButtonDC.hdc, 0
 
 106     If ButtonDC.ClipRgn Then
@@ -2719,7 +2562,7 @@ Private Sub CreateButtonRegion()
                         End If
 
                 End Select
-  
+
 216         Case Else ' diagonals
                 ' here is my trick for ensuring a sharp edge on diagonal buttons.
                 ' Basically a bastardized carpenters formula for right angles
@@ -2813,8 +2656,7 @@ Private Sub CreateButtonRegion()
 300     If myProps.bSegPts.y = 0 Then myProps.bSegPts.y = ScaleWidth
 ExitRegionCreator:
         Exit Sub
-
-302 LopOffCorners1:                                 ' left side top/bottom corners (Java/Win3.x)
+302 LopOffCorners1:                                         ' left side top/bottom corners (Java/Win3.x)
 
 304     If myProps.bBackStyle = 3 Then
 306         rgnA = CreateRectRgn(0, ScaleHeight, 1, ScaleHeight - 1)
@@ -2829,7 +2671,7 @@ ExitRegionCreator:
 316     CombineRgn rgn2Use, rgn2Use, rgnA, RGN_DIFF
 318     DeleteObject rgnA
 320     Return
-322 LopOffCorners2:                                 ' right side top/bottom corners (Java/Win3.x)
+322 LopOffCorners2:                                         ' right side top/bottom corners (Java/Win3.x)
 
 324     If myProps.bBackStyle = 3 Then
 326         rgnA = CreateRectRgn(ScaleWidth, 0, ScaleWidth - 1, 1)
@@ -2844,7 +2686,7 @@ ExitRegionCreator:
 336     CombineRgn rgn2Use, rgn2Use, rgnA, RGN_DIFF
 338     DeleteObject rgnA
 340     Return
-342 LopOffCorners3:                                 ' left side top/bottom corners (XP/Mac)
+342 LopOffCorners3:                                         ' left side top/bottom corners (XP/Mac)
 344     ptTRI(0).X = 0
 346     ptTRI(0).y = 0
 348     ptTRI(1).X = 2
@@ -2864,7 +2706,7 @@ ExitRegionCreator:
 376     CombineRgn rgn2Use, rgn2Use, rgnA, RGN_DIFF
 378     DeleteObject rgnA
 380     Return
-382 LopOffCorners4:                                 ' right side top/bottom corners (XP/Mac)
+382 LopOffCorners4:                                         ' right side top/bottom corners (XP/Mac)
 384     ptTRI(0).X = ScaleWidth
 386     ptTRI(0).y = 0
 388     ptTRI(1).X = ScaleWidth - 2
@@ -2888,10 +2730,10 @@ ExitRegionCreator:
 End Sub
 
 Private Sub ScaleImage(SizeX As Long, SizeY As Long, ImgX As Long, ImgY As Long)
+
         ' helper function for resizing images to scale
-    
         On Error GoTo ScaleImage_Err
-    
+
         Dim Ratio(0 To 1) As Double
 
 100     Ratio(0) = SizeX / myImage.SourceSize.X
@@ -2901,36 +2743,32 @@ Private Sub ScaleImage(SizeX As Long, SizeY As Long, ImgX As Long, ImgY As Long)
 106     ImgX = myImage.SourceSize.X * Ratio(0)
 108     ImgY = myImage.SourceSize.y * Ratio(0)
 110     Erase Ratio
-    
         Exit Sub
-
 ScaleImage_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ScaleImage", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub NormalizeImage(newSizeX As Long, newSizeY As Long, rtnRgn As Long)
-    
+
         On Error GoTo NormalizeImage_Err
 
 100     If myImage.image Is Nothing Then Exit Sub
 102     If myImage.TransImage Then DeleteObject myImage.TransImage
 104     If myImage.type Then Exit Sub
+
         ' pain in the tush.
         ' In order to make a bitmap transparent, we need to decide which color will be the transparent color
         ' Well, the API CopyImage is used to resize images to fit the buttons. The downside is that this
         ' API has a habit of changing pixel colors very slightly. Even a single RGB value changed by a
         ' value of one can prevent the transparency routines from making the image transparent.
-
         ' This routine cleans up an image to help ensure it can be made transparent.
         ' Note: This routine is called each time a button is resized
         ' So even though this routine can be time consuming, it is called normally during IDE or initial form load.
-
         ' Last but not least, the routine also builds the non-rectangular regions for
         ' custom button shapes & returns the regions back to the CreateButtonRegion routine
-
         Dim cTrans   As Long, lImage As Long
 
         Dim valGreen As Long, valRed As Long, valBlue As Long
@@ -3029,14 +2867,12 @@ Private Sub NormalizeImage(newSizeX As Long, newSizeY As Long, rtnRgn As Long)
 190     DeleteDC newDC
 192     myImage.TransSize.X = newSizeX
 194     myImage.TransSize.y = newSizeY
-    
         Exit Sub
-
 NormalizeImage_Err:
 196     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.NormalizeImage", Erl)
 
 198     Resume Next
-    
+
 End Sub
 
 Private Sub DrawTransparentBitmap(lHDCdest As Long, _
@@ -3046,16 +2882,15 @@ Private Sub DrawTransparentBitmap(lHDCdest As Long, _
                                   Optional lMaskColor As Long = -1, _
                                   Optional lNewBmpCx As Long, _
                                   Optional lNewBmpCy As Long)
-    
+
         On Error GoTo DrawTransparentBitmap_Err
-    
+
         Const DSna = &H220326 '0x00220326
 
         ' =====================================================================
         ' A pretty good transparent bitmap maker I use in several projects
         ' Modified here to remove stuff I wont use (i.e., Flipping/Rotating images)
         ' =====================================================================
-
         Dim lMask2Use      As Long 'COLORREF
 
         Dim lBmMask        As Long, lBmAndMem As Long, lBmColor As Long
@@ -3069,17 +2904,15 @@ Private Sub DrawTransparentBitmap(lHDCdest As Long, _
         Dim lRatio(0 To 1) As Single
 
         Dim hPalOld        As Long, hPalMem As Long
-    
+
 100     lHDCscreen = GetDC(0&)
 102     lHDCsrc = CreateCompatibleDC(lHDCscreen)     'Create a temporary HDC compatible to the Destination HDC
 104     SelectObject lHDCsrc, lBMPsource             'Select the bitmap
-
 106     srcX = myImage.TransSize.X ' lNewBmpCx                  'Get width of bitmap
 108     srcY = myImage.TransSize.y ' lNewBmpCy                'Get height of bitmap
-        
+
 110     If bmpRect.Right = 0 Then bmpRect.Right = srcX Else srcX = bmpRect.Right - bmpRect.Left
 112     If bmpRect.Bottom = 0 Then bmpRect.Bottom = srcY Else srcY = bmpRect.Bottom - bmpRect.Top
-        
 114     If (destRect.Right) = 0 Then X = lNewBmpCx Else X = (destRect.Right - destRect.Left)
 116     If (destRect.Bottom) = 0 Then y = lNewBmpCy Else y = (destRect.Bottom - destRect.Top)
 118     If lNewBmpCx > X Or lNewBmpCy > y Then
@@ -3092,54 +2925,38 @@ Private Sub DrawTransparentBitmap(lHDCdest As Long, _
 130         Erase lRatio
 
         End If
-    
+
 132     lMask2Use = ConvertColor(GetPixel(lHDCsrc, 0, 0))
-    
         'Create some DCs & bitmaps
 134     lHDCMask = CreateCompatibleDC(lHDCscreen)
 136     lHDCMem = CreateCompatibleDC(lHDCscreen)
 138     lHDCcolor = CreateCompatibleDC(lHDCscreen)
-    
 140     lBmColor = CreateCompatibleBitmap(lHDCscreen, srcX, srcY)
 142     lBmAndMem = CreateCompatibleBitmap(lHDCscreen, X, y)
 144     lBmMask = CreateBitmap(srcX, srcY, 1&, 1&, ByVal 0&)
-    
 146     lBmColorOld = SelectObject(lHDCcolor, lBmColor)
 148     lBmMemOld = SelectObject(lHDCMem, lBmAndMem)
 150     lBmObjectOld = SelectObject(lHDCMask, lBmMask)
-    
 152     ReleaseDC 0&, lHDCscreen
-    
         ' ====================== Start working here ======================
-    
 154     SetMapMode lHDCMem, GetMapMode(lHDCdest)
 156     hPalMem = SelectPalette(lHDCMem, 0, True)
 158     RealizePalette lHDCMem
-    
 160     BitBlt lHDCMem, 0&, 0&, X, y, lHDCdest, destRect.Left, destRect.Top, vbSrcCopy
-    
 162     hPalOld = SelectPalette(lHDCcolor, 0, True)
 164     RealizePalette lHDCcolor
 166     SetBkColor lHDCcolor, GetBkColor(lHDCsrc)
 168     SetTextColor lHDCcolor, GetTextColor(lHDCsrc)
-    
 170     BitBlt lHDCcolor, 0&, 0&, srcX, srcY, lHDCsrc, bmpRect.Left, bmpRect.Top, vbSrcCopy
-    
 172     SetBkColor lHDCcolor, lMask2Use
 174     SetTextColor lHDCcolor, vbWhite
-    
 176     BitBlt lHDCMask, 0&, 0&, srcX, srcY, lHDCcolor, 0&, 0&, vbSrcCopy
-    
 178     SetTextColor lHDCcolor, vbBlack
 180     SetBkColor lHDCcolor, vbWhite
 182     BitBlt lHDCcolor, 0, 0, srcX, srcY, lHDCMask, 0, 0, DSna
-
 184     StretchBlt lHDCMem, 0, 0, lNewBmpCx, lNewBmpCy, lHDCMask, 0&, 0&, srcX, srcY, vbSrcAnd
-    
 186     StretchBlt lHDCMem, 0&, 0&, lNewBmpCx, lNewBmpCy, lHDCcolor, 0, 0, srcX, srcY, vbSrcPaint
-    
 188     BitBlt lHDCdest, destRect.Left, destRect.Top, X, y, lHDCMem, 0&, 0&, vbSrcCopy
-    
         'Delete memory bitmaps & DCs
 190     DeleteObject SelectObject(lHDCcolor, lBmColorOld)
 192     DeleteObject SelectObject(lHDCMask, lBmObjectOld)
@@ -3148,22 +2965,19 @@ Private Sub DrawTransparentBitmap(lHDCdest As Long, _
 198     DeleteDC lHDCMask
 200     DeleteDC lHDCcolor
 202     DeleteDC lHDCsrc
-    
         Exit Sub
-
 DrawTransparentBitmap_Err:
 204     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawTransparentBitmap", Erl)
 
 206     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButtonIcon(iRect As RECT)
-    
+
         On Error GoTo DrawButtonIcon_Err
 
         ' Routine will draw the button image
-
 100     If (myImage.SourceSize.X + myImage.SourceSize.y) = 0 Then Exit Sub
 102     If myImage.TransImage = 0 Then NormalizeImage iRect.Right - iRect.Left, iRect.Bottom - iRect.Top, 0
 
@@ -3179,7 +2993,7 @@ Private Sub DrawButtonIcon(iRect As RECT)
 108         If ((myProps.bStatus And 6) = 6) Then InflateRect iRect, -1, -1
 
         End If
-    
+
 110     imgWidth = iRect.Right - iRect.Left
 112     imgHeight = iRect.Bottom - iRect.Top
         ' destination rectangle for drawing on the DC
@@ -3196,7 +3010,7 @@ Private Sub DrawButtonIcon(iRect As RECT)
             Dim hOldBrush     As Long
 
             Dim hOldBackColor As Long, hbrShadow As Long, hbrHilite As Long
-    
+
             ' Create a temporary DC and bitmap to hold the image
 120         hMemDC = CreateCompatibleDC(ButtonDC.hdc)
 122         hBitmap = CreateCompatibleBitmap(ButtonDC.hdc, imgWidth, imgHeight)
@@ -3205,7 +3019,7 @@ Private Sub DrawButtonIcon(iRect As RECT)
 128         OffsetRect dRect, -dRect.Left, -dRect.Top
 
         End If
-    
+
 130     If myImage.type = CI_ICON Then
             '        ' draw icon directly onto the temporary DC
             '        ' for icons, we can draw directly on the destination DC
@@ -3215,13 +3029,12 @@ Private Sub DrawButtonIcon(iRect As RECT)
 134         DrawTransparentBitmap hMemDC, dRect, myImage.TransImage, rcImage, , imgWidth, imgHeight
 
         End If
-  
+
 136     If UserControl.Enabled = False Then
 138         hOldBackColor = SetBkColor(ButtonDC.hdc, vbWhite)
 140         hbrShadow = CreateSolidBrush(vbGray)
 142         hOldBrush = SelectObject(ButtonDC.hdc, hbrShadow)
 144         BitBlt ButtonDC.hdc, iRect.Left, iRect.Top, imgWidth, imgHeight, hMemDC, 0, 0, MAGICROP
-  
 146         SetBkColor ButtonDC.hdc, hOldBackColor
 148         SelectObject ButtonDC.hdc, hOldBrush
 150         SelectObject hMemDC, hOldBitmap
@@ -3230,14 +3043,13 @@ Private Sub DrawButtonIcon(iRect As RECT)
 156         DeleteDC hMemDC
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DrawButtonIcon_Err:
 158     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButtonIcon", Erl)
 
 160     Resume Next
-    
+
 End Sub
 
 Private Function ShadeColor(lColor As Long, _
@@ -3245,12 +3057,11 @@ Private Function ShadeColor(lColor As Long, _
                             lessBlue As Boolean, _
                             Optional bFocusRect As Boolean, _
                             Optional bInvert As Boolean) As Long
-    
+
         On Error GoTo ShadeColor_Err
 
         ' Basically supply a value between -255 and +255. Positive numbers make
         ' the passed color lighter and negative numbers make the color darker
-
         Dim valRGB(0 To 2) As Integer, i As Integer
 
 CalcNewColor:
@@ -3281,22 +3092,20 @@ CalcNewColor:
 130         GoTo CalcNewColor
 
         End If
-    
-        Exit Function
 
+        Exit Function
 ShadeColor_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.ShadeColor", Erl)
 
 134     Resume Next
-    
+
 End Function
 
 Private Sub GetGDIMetrics(sObject As String)
-    
+
         On Error GoTo GetGDIMetrics_Err
 
         ' This routine caches information we don't want to keep gathering every time a button is redrawn.
-
 100     Select Case sObject
 
             Case "Font"
@@ -3383,24 +3192,23 @@ Private Sub GetGDIMetrics(sObject As String)
                 End If
 
         End Select
-    
-        Exit Sub
 
+        Exit Sub
 GetGDIMetrics_Err:
 190     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.GetGDIMetrics", Erl)
 
 192     Resume Next
-    
+
 End Sub
 
 Private Function MoveButton() As Boolean
-    
+
         On Error GoTo MoveButton_Err
 
 100     If myProps.bCustomClick = 0 Or myProps.bMode > lv_CommandButton Then Exit Function
+
         ' optional function that will move a custom-shaped button in any direction
         ' vs attempting a typical click.
-
         Dim mRect As RECT, mPT As POINTAPI
 
 102     GetWindowRect UserControl.hWnd, mRect
@@ -3482,14 +3290,13 @@ Private Function MoveButton() As Boolean
             End If
 
         End If
-    
-        Exit Function
 
+        Exit Function
 MoveButton_Err:
 194     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.MoveButton", Erl)
 
 196     Resume Next
-    
+
 End Function
 
 Private Sub DrawButtonBackground(bColor As Long, _
@@ -3497,11 +3304,10 @@ Private Sub DrawButtonBackground(bColor As Long, _
                                  ActiveRegion As Integer, _
                                  Optional bGradientColor As Long = -1, _
                                  Optional bHoverColor As Long = -1)
-    
-        On Error GoTo DrawButtonBackground_Err
-                
-        ' Fill the button with the appropriate backcolor
 
+        On Error GoTo DrawButtonBackground_Err
+
+        ' Fill the button with the appropriate backcolor
 100     Call DrawCustomBorders(ActiveRegion)
 
 102     If ActiveRegion = 0 Then Exit Sub
@@ -3514,7 +3320,6 @@ Private Sub DrawButtonBackground(bColor As Long, _
 106     isDown = Abs((myProps.bStatus And 6) = 6)
 
 108     If isDown Then ActiveStatus = 2 Else ActiveStatus = focusOffset
-                            
 110     If bHoverColor < 0 Then bHoverColor = bColor
 112     If bTimerActive And (((myProps.bMode = lv_CommandButton And isDown = 0) Or (myProps.bValue = False And myProps.bMode > lv_CommandButton))) Then
 114         bColor2Use = bHoverColor
@@ -3546,29 +3351,27 @@ Private Sub DrawButtonBackground(bColor As Long, _
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DrawButtonBackground_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButtonBackground", Erl)
 
 138     Resume Next
-    
+
 End Sub
 
 Private Sub DrawCustomBorders(ActiveRegion As Integer)
+
         ' This routine gets more complicated as each new type of button is added
         ' With custom shapes & round shapes, we have to use clipping regions since
         ' the window shape is not rectangular. Without clipping regions, we end up
         ' drawing over the button borders. This entire routine is just to determine
         ' which clipping region will be used & drawing the border (if any)
-    
         On Error GoTo DrawCustomBorders_Err
 
         ' backstyle of 5 = Hover buttons. This type button also complicates things
         ' as it doesn't have a border until a mouse is over it & then loses its
         ' border when the mouse leaves
-
 100     If MoveButton Then
 102         ActiveRegion = 0
             Exit Sub
@@ -3666,25 +3469,23 @@ Private Sub DrawCustomBorders(ActiveRegion As Integer)
 190         If myProps.bValue = False And myProps.bBackStyle = 5 And bTimerActive = False Then SelectClipRgn ButtonDC.hdc, 0
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DrawCustomBorders_Err:
 192     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawCustomBorders", Erl)
 
 194     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButtonBorder(polyPts() As POINTAPI, _
                              polyColors() As Long, _
                              ActiveStatus As Integer, _
                              Optional OuterBorderStyle As Long = -1)
-    
+
         On Error GoTo DrawButtonBorder_Err
 
         ' This routine draws the border depending on the button style
-
         Dim i            As Integer, j As Integer, xColorRef As Integer
 
         Dim lBorderStyle As Long, lastColor As Long
@@ -3766,31 +3567,28 @@ Private Sub DrawButtonBorder(polyPts() As POINTAPI, _
 184         Polyline ButtonDC.hdc, polyPts(14), 2
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DrawButtonBorder_Err:
 186     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButtonBorder", Erl)
 
 188     Resume Next
-    
+
 End Sub
 
 Private Sub DrawFocusRectangle(fColor As Long, _
                                bSolid As Boolean, _
                                bOnText As Boolean, _
                                polyPts() As POINTAPI)
-    
+
         On Error GoTo DrawFocusRectangle_Err
 
         ' Draws focus rectangles for the button style & button mode
-
         Dim tRgn        As Long, hBrush As Long
 
         Dim focusOffset As Byte, bDownOffset As Byte
 
 100     If ((myProps.bStatus And 1) <> 1) = True Or myProps.bShape > lv_RoundFlat Then Exit Sub
-
 102     If myProps.bShape > lv_FullDiagonal Then
 104         If myProps.bBackStyle = 2 Then Exit Sub
 106         bOnText = True     ' round button
@@ -3882,25 +3680,23 @@ Private Sub DrawFocusRectangle(fColor As Long, _
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DrawFocusRectangle_Err:
 222     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawFocusRectangle", Erl)
 
 224     Resume Next
-    
+
 End Sub
 
 Private Sub DrawCaptionIcon(bColor As Long, _
                             Optional tColorDisabled As Long = -1, _
                             Optional bOffsetTextDown As Boolean = False, _
                             Optional bSingleDisableColor As Boolean = False)
-    
+
         On Error GoTo DrawCaptionIcon_Err
 
         ' Routine draws the caption & calls the DrawButtonIcon routine
-
         Dim tRect  As RECT, iRect As RECT
 
         Dim lColor As Long
@@ -3985,14 +3781,13 @@ Private Sub DrawCaptionIcon(bColor As Long, _
 172         DrawText ButtonDC.hdc, sCaption, Len(sCaption), tRect, DT_WORDBREAK Or Choose(myProps.bCaptionAlign + 1, DT_LEFT, DT_RIGHT, DT_CENTER)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DrawCaptionIcon_Err:
 174     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawCaptionIcon", Erl)
 
 176     Resume Next
-    
+
 End Sub
 
 Private Sub DrawGradient(ByVal Color1 As Long, ByVal Color2 As Long)
@@ -4009,7 +3804,6 @@ Private Sub DrawGradient(ByVal Color1 As Long, ByVal Color2 As Long)
         ' the gradient effect. If the size of the rectangle is greater than a
         ' quarter of the screen size, we'll step it up to 2 pixel rectangles
         ' to speed things up a bit
-
         On Error Resume Next
 
 100     mRect.Right = ScaleWidth
@@ -4061,9 +3855,9 @@ End Sub
 Private Sub LoadGradientColors(Colors() As Long, _
                                ByVal Color1 As Long, _
                                ByVal Color2 As Long)
-    
+
         On Error GoTo LoadGradientColors_Err
-    
+
         Dim i              As Integer, j As Integer
 
         Dim sBase(0 To 2)  As Single
@@ -4074,7 +3868,6 @@ Private Sub LoadGradientColors(Colors() As Long, _
 
         ' routine adds/removes colors between a range of two colors
         ' Used by the DrawGradient routine. A variation of the ShadeColor routine
-
 100     sBase(0) = (Color1 And &HFF)
 102     sBase(1) = (Color1 And &HFF00&) / 255&
 104     sBase(2) = (Color1 And &HFF0000) / &HFF00&
@@ -4096,26 +3889,21 @@ Private Sub LoadGradientColors(Colors() As Long, _
             Next
 128         Colors(j) = Int(sBase(0)) + 256& * Int(sBase(1)) + 65536 * Int(sBase(2))
         Next
-
 130     Erase sBase
 132     Erase xBase
 134     Erase lRatio
-    
         Exit Sub
-
 LoadGradientColors_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.LoadGradientColors", Erl)
 
 138     Resume Next
-    
+
 End Sub
 
 ' //////////////////// USER CONTROL EVENTS  \\\\\\\\\\\\\\\\\\\\\\\\
-
 Private Sub UserControl_AmbientChanged(PropertyName As String)
 
         ' something on the parent container changed
-
         On Error GoTo AbortCheck
 
 100     Select Case PropertyName
@@ -4146,49 +3934,43 @@ AbortCheck:
 End Sub
 
 Private Sub UserControl_AccessKeyPress(KeyAscii As Integer)
-    
+
         On Error GoTo UserControl_AccessKeyPress_Err
 
         ' This happens when hot key is pressed or button is default/cancel and
         ' Enter/Escape key is pressed. Basically, we need to fire a click event
-
 100     If (KeyAscii = 13 Or KeyAscii = 27) And myProps.bMode > lv_CommandButton Then Exit Sub
 102     If ((myProps.bStatus And 1) <> 1) And (KeyAscii <> 13 And KeyAscii <> 27) Then RedrawButton
         ' flag that needs to be set in order to fire a click event
 104     mButton = vbLeftButton
 106     Call UserControl_Click  ' now trigger a click event
-    
         Exit Sub
-
 UserControl_AccessKeyPress_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_AccessKeyPress", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_KeyPress(KeyAscii As Integer)
-        ' not used by me, but we'll send the event
-    
-        On Error GoTo UserControl_KeyPress_Err
-    
-100     RaiseEvent KeyPress(KeyAscii)
-    
-        Exit Sub
 
+        ' not used by me, but we'll send the event
+        On Error GoTo UserControl_KeyPress_Err
+
+100     RaiseEvent KeyPress(KeyAscii)
+        Exit Sub
 UserControl_KeyPress_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_KeyPress", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_KeyDown(KeyCode As Integer, Shift As Integer)
-    
+
         On Error GoTo UserControl_KeyDown_Err
 
         ' forward arrow keys as next/previous controls
-
 100     Select Case KeyCode
 
             Case vbKeyRight
@@ -4227,22 +4009,19 @@ Private Sub UserControl_KeyDown(KeyCode As Integer, Shift As Integer)
         End Select
 
 138     If KeyCode Then RaiseEvent KeyDown(KeyCode, Shift)
-    
         Exit Sub
-
 UserControl_KeyDown_Err:
 140     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_KeyDown", Erl)
 
 142     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_KeyUp(KeyCode As Integer, Shift As Integer)
-    
+
         On Error GoTo UserControl_KeyUp_Err
 
         ' Key up events.
-
 100     bKeyDown = False
 
 102     Select Case KeyCode
@@ -4278,25 +4057,23 @@ Private Sub UserControl_KeyUp(KeyCode As Integer, Shift As Integer)
 130             If KeyCode Then RaiseEvent KeyUp(KeyCode, Shift)
 
         End Select
-    
-        Exit Sub
 
+        Exit Sub
 UserControl_KeyUp_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_KeyUp", Erl)
 
 134     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_MouseDown(Button As Integer, _
                                   Shift As Integer, _
                                   X As Single, _
                                   y As Single)
-    
+
         On Error GoTo UserControl_MouseDown_Err
 
         ' Only allow left clicks to fire a click event
-
         ' key variable... this tells our mouse routines & the click event
         ' whether or not the left button is doing the clicking
 100     mButton = Button
@@ -4313,14 +4090,12 @@ Private Sub UserControl_MouseDown(Button As Integer, _
         End If
 
 114     RaiseEvent MouseDown(Button, Shift, X, y)
-    
         Exit Sub
-
 UserControl_MouseDown_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_MouseDown", Erl)
 
 118     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_MouseMove(Button As Integer, _
@@ -4329,11 +4104,11 @@ Private Sub UserControl_MouseMove(Button As Integer, _
                                   y As Single)
 
         ' Here we may fire 2 events: MouseMove & MouseOnButton
-
         On Error GoTo RaiseTheMouseEvent
 
         ' if we are already over the button, simply fire the MouseMove event
 100     If bTimerActive Then GoTo RaiseTheMouseEvent
+
         ' if we are outside of the mouse we fire the MouseMove event only.
         ' Note. We don't use SetCapture/ReleaseCapture, except in one special
         ' case, because it affects the actual control (not my button control)
@@ -4341,15 +4116,12 @@ Private Sub UserControl_MouseMove(Button As Integer, _
         ' be down on this button & the use drags mouse off of the button,
         ' we will continue to get mouse move events & will fire them accordingly;
         ' and this is the only appropriate exception for using SetCapture
-
         Dim mousePt As POINTAPI
 
 102     GetCursorPos mousePt
 
 104     If WindowFromPoint(mousePt.X, mousePt.y) <> UserControl.hWnd Then GoTo RaiseTheMouseEvent
-
         'If x < 0 Or y < 0 Or x > ScaleWidth Or y > ScaleHeight Then GoTo RaiseTheMouseEvent
-
         ' An improvement over most other button routines out there....
         ' A soft timer. No timer control needed. The trick is to get the timer
         ' to fire back to this instance of the button control. We do that by
@@ -4357,13 +4129,11 @@ Private Sub UserControl_MouseMove(Button As Integer, _
         ' the timer routine (see modLvTimer) gets an event, the hWnd is passed
         ' along & with that, the timer routine can retrieve the property we set.
         ' All this allows the timer routine to positively identify this instance.
-
 106     myProps.bStatus = myProps.bStatus Or 4      ' set a mouse hover state
 108     RaiseEvent MouseOnButton(True)              ' fire this event
         ' The MouseOnButton event allows users to change the properties of the
         ' button while the mouse is over it. For instance, you can supply a different
         ' image/font/etc & replace it when the mouse leaves the button area
-
 110     SetProp UserControl.hWnd, "lv_ClassID", ObjPtr(Me)
         ' the next line is used with expandability in mind. May use multiple timers in future upgrade
 112     SetProp UserControl.hWnd, "lv_TimerID", 237
@@ -4373,7 +4143,6 @@ Private Sub UserControl_MouseMove(Button As Integer, _
 
 120     If Button = vbLeftButton Then bKeyDown = True
 122     RedrawButton
-
 RaiseTheMouseEvent:
 124     RaiseEvent MouseMove(Button, Shift, X, y)
 
@@ -4383,12 +4152,11 @@ Private Sub UserControl_MouseUp(Button As Integer, _
                                 Shift As Integer, _
                                 X As Single, _
                                 y As Single)
-    
+
         On Error GoTo UserControl_MouseUp_Err
 
         ' The only tweak here is to trigger a fake click event if user
         ' double clicked on this button
-
 100     bKeyDown = False
 
 102     If Button = vbLeftButton Then
@@ -4403,23 +4171,20 @@ Private Sub UserControl_MouseUp(Button As Integer, _
 112     RaiseEvent MouseUp(Button, Shift, X, y)            ' fire event
         ' key flag. Update
 114     mButton = Button
-    
         Exit Sub
-
 UserControl_MouseUp_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_MouseUp", Erl)
 
 118     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_Click()
-    
+
         On Error GoTo UserControl_Click_Err
 
         ' Again, only allow left mouse button to fire click events. Keyboard
         ' actions may set the mButton variable to ensure event is fired
-
 100     If mButton = vbLeftButton Then
 102         If myProps.bMode > lv_CommandButton Then
 104             If myProps.bValue = True And myProps.bMode = lv_OptionButton Then Exit Sub
@@ -4430,24 +4195,22 @@ Private Sub UserControl_Click()
 108         RaiseEvent Click
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 UserControl_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_DblClick()
-    
+
         On Error GoTo UserControl_DblClick_Err
 
         ' Typical Window buttons do not have a double click event. Each
         ' double click event on a typical button is registered as 2 clicks
         ' with 2 sets of MouseDown & MouseUp events. We simulate that too
-
         Dim mousePt As POINTAPI
 
         ' another plus... other button routines out there may not pass the
@@ -4466,23 +4229,21 @@ Private Sub UserControl_DblClick()
 112         RaiseEvent MouseDown(vbLeftButton, 0, CSng(mousePt.X), CSng(mousePt.y))
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 UserControl_DblClick_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_DblClick", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_GotFocus()
-    
+
         On Error GoTo UserControl_GotFocus_Err
 
         ' If no option button in the group is set to True, then the first one that
         ' gets the focus is set to True by default
-
 100     If myProps.bMode = lv_OptionButton And myProps.bValue = False Then
 102         If ToggleOptionButtons(2) = False Then
 104             mButton = vbLeftButton
@@ -4491,30 +4252,27 @@ Private Sub UserControl_GotFocus()
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 UserControl_GotFocus_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_GotFocus", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_OLECompleteDrag(Effect As Long)
-        ' not used by me, but we'll send the event
-    
-        On Error GoTo UserControl_OLECompleteDrag_Err
-    
-100     RaiseEvent OLECompleteDrag(Effect)
-    
-        Exit Sub
 
+        ' not used by me, but we'll send the event
+        On Error GoTo UserControl_OLECompleteDrag_Err
+
+100     RaiseEvent OLECompleteDrag(Effect)
+        Exit Sub
 UserControl_OLECompleteDrag_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_OLECompleteDrag", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_OLEDragDrop(data As DataObject, _
@@ -4523,19 +4281,17 @@ Private Sub UserControl_OLEDragDrop(data As DataObject, _
                                     Shift As Integer, _
                                     X As Single, _
                                     y As Single)
-        ' not used by me, but we'll send the event
-    
-        On Error GoTo UserControl_OLEDragDrop_Err
-    
-100     RaiseEvent OLEDragDrop(data, Effect, Button, Shift, X, y)
-    
-        Exit Sub
 
+        ' not used by me, but we'll send the event
+        On Error GoTo UserControl_OLEDragDrop_Err
+
+100     RaiseEvent OLEDragDrop(data, Effect, Button, Shift, X, y)
+        Exit Sub
 UserControl_OLEDragDrop_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_OLEDragDrop", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_OLEDragOver(data As DataObject, _
@@ -4545,92 +4301,79 @@ Private Sub UserControl_OLEDragOver(data As DataObject, _
                                     X As Single, _
                                     y As Single, _
                                     State As Integer)
-        ' not used by me, but we'll send the event
-    
-        On Error GoTo UserControl_OLEDragOver_Err
-    
-100     RaiseEvent OLEDragOver(data, Effect, Button, Shift, X, y, State)
-    
-        Exit Sub
 
+        ' not used by me, but we'll send the event
+        On Error GoTo UserControl_OLEDragOver_Err
+
+100     RaiseEvent OLEDragOver(data, Effect, Button, Shift, X, y, State)
+        Exit Sub
 UserControl_OLEDragOver_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_OLEDragOver", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_OLEGiveFeedback(Effect As Long, DefaultCursors As Boolean)
-        ' not used by me, but we'll send the event
-    
-        On Error GoTo UserControl_OLEGiveFeedback_Err
-    
-100     RaiseEvent OLEGiveFeedback(Effect, DefaultCursors)
-    
-        Exit Sub
 
+        ' not used by me, but we'll send the event
+        On Error GoTo UserControl_OLEGiveFeedback_Err
+
+100     RaiseEvent OLEGiveFeedback(Effect, DefaultCursors)
+        Exit Sub
 UserControl_OLEGiveFeedback_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_OLEGiveFeedback", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_OLESetData(data As DataObject, DataFormat As Integer)
-        ' not used by me, but we'll send the event
-    
-        On Error GoTo UserControl_OLESetData_Err
-    
-100     RaiseEvent OLESetData(data, DataFormat)
-    
-        Exit Sub
 
+        ' not used by me, but we'll send the event
+        On Error GoTo UserControl_OLESetData_Err
+
+100     RaiseEvent OLESetData(data, DataFormat)
+        Exit Sub
 UserControl_OLESetData_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_OLESetData", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_OLEStartDrag(data As DataObject, AllowedEffects As Long)
-        ' not used by me, but we'll send the event
-    
-        On Error GoTo UserControl_OLEStartDrag_Err
-    
-100     RaiseEvent OLEStartDrag(data, AllowedEffects)
-    
-        Exit Sub
 
+        ' not used by me, but we'll send the event
+        On Error GoTo UserControl_OLEStartDrag_Err
+
+100     RaiseEvent OLEStartDrag(data, AllowedEffects)
+        Exit Sub
 UserControl_OLEStartDrag_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_OLEStartDrag", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_Paint()
-    
+
         On Error GoTo UserControl_Paint_Err
 
         ' this routine typically called by Windows when another window covering
         ' this button is removed, or when the parent is moved/minimized/etc.
-
 100     bNoRefresh = False
 102     RedrawButton
-    
         Exit Sub
-
 UserControl_Paint_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_Paint", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_InitProperties()
-
         ' Initial properties for a new button
-
 100     Tag = UserControl.ContainerHwnd
 
 102     With myProps
@@ -4661,9 +4404,7 @@ Private Sub UserControl_InitProperties()
 End Sub
 
 Private Sub UserControl_ReadProperties(PropBag As PropertyBag)
-
         ' Write properties
-
 100     Tag = UserControl.ContainerHwnd
 102     cParentBC = ConvertColor(ambient.BackColor)
 104     DelayDrawing True
@@ -4709,7 +4450,7 @@ Private Sub UserControl_ReadProperties(PropBag As PropertyBag)
 End Sub
 
 Private Sub UserControl_Show()
-    
+
         On Error GoTo UserControl_Show_Err
 
         ' interesting, NT won't send the DisplayAsDefault (while in IDE) until after the button is shown
@@ -4722,22 +4463,20 @@ Private Sub UserControl_Show()
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 UserControl_Show_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_Show", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_WriteProperties(PropBag As PropertyBag)
-    
+
         On Error GoTo UserControl_WriteProperties_Err
 
         ' Store Properties
-
 100     With PropBag
 102         .WriteProperty "Caption", myProps.bCaption, ""
 104         .WriteProperty "CapAlign", myProps.bCaptionAlign, 0
@@ -4768,23 +4507,21 @@ Private Sub UserControl_WriteProperties(PropBag As PropertyBag)
             End If
 
         End With
-    
-        Exit Sub
 
+        Exit Sub
 UserControl_WriteProperties_Err:
 150     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_WriteProperties", Erl)
 
 152     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_Resize()
-    
+
     On Error GoTo UserControl_Resize_Err
 
     ' since we are using a separate DC for drawing, we need to resize the
     ' bitmap in that DC each time the control resizes
-
     If ButtonDC.hdc Then
         DeleteObject SelectObject(ButtonDC.hdc, ButtonDC.OldBitmap)
         ButtonDC.OldBitmap = 0  ' this will force a new bitmap for existing DC
@@ -4799,19 +4536,18 @@ Private Sub UserControl_Resize()
         RedrawButton
 
     End If
-    
-    Exit Sub
 
+    Exit Sub
 UserControl_Resize_Err:
     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_Resize", Erl)
 
     Resume Next
-    
+
 End Sub
 
 Private Sub UserControl_Terminate()
+
     ' Button is ending, let's clean up
-    
     On Error GoTo UserControl_Terminate_Err
 
     ' should never happen that we have a timer left over; but just in case
@@ -4834,26 +4570,24 @@ Private Sub UserControl_Terminate()
 
     ' kill image used for transparencies when selected button pic is a bitmap
     If myImage.TransImage Then DeleteObject myImage.TransImage
-    
     Exit Sub
-
 UserControl_Terminate_Err:
     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.UserControl_Terminate", Erl)
 
     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButton_Win95(polyPts() As POINTAPI, _
                              polyColors() As Long, _
                              ActiveStatus As Integer, _
                              lastClipRgn As Integer)
+
         '==========================================================================
         ' If not used in your project, replace this entire routine from the
         ' Dim statements to the last line before the End Sub with
         ' a simple Exit Sub
         '==========================================================================
-    
         On Error GoTo DrawButton_Win95_Err
 
         Dim midShade As Long, darkShade As Long, liteShade As Long, backShade As Long
@@ -4870,7 +4604,6 @@ Private Sub DrawButton_Win95(polyPts() As POINTAPI, _
 106     DrawButtonBackground backShade, ActiveStatus, lastClipRgn, ConvertColor(myProps.bGradientColor), adjHoverColor
 
 108     If lastClipRgn = 0 Then Exit Sub
-
 110     If myProps.bMode > lv_CommandButton And UserControl.Enabled = False Then
 112         lColor = vbGray
         Else
@@ -4881,7 +4614,6 @@ Private Sub DrawButton_Win95(polyPts() As POINTAPI, _
 116     DrawCaptionIcon backShade, lColor, myProps.bValue = True, myProps.bMode > lv_CommandButton
 
 118     If myProps.bShape < lv_Round3D Then
-
 120         If (((myProps.bStatus And 6) = 6)) Then midShade = backShade Else midShade = RGB(233, 233, 233)
 122         darkShade = vbGray
 124         liteShade = vbWhite
@@ -4934,26 +4666,24 @@ Private Sub DrawButton_Win95(polyPts() As POINTAPI, _
         End If
 
 178     DrawFocusRectangle lColor, myProps.bValue, False, polyPts()
-    
         Exit Sub
-
 DrawButton_Win95_Err:
 180     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButton_Win95", Erl)
 
 182     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButton_Win31(polyPts() As POINTAPI, _
                              polyColors() As Long, _
                              ActiveStatus As Integer, _
                              lastClipRgn As Integer)
+
         '==========================================================================
         ' If not used in your project, replace this entire routine from the
         ' Dim statements to the last line before the End Sub with
         ' a simple Exit Sub
         '==========================================================================
-    
         On Error GoTo DrawButton_Win31_Err
 
         Dim backShade As Long, darkShade As Long, liteShade As Long
@@ -4970,7 +4700,6 @@ Private Sub DrawButton_Win31(polyPts() As POINTAPI, _
 106     DrawButtonBackground backShade, ActiveStatus, lastClipRgn, ConvertColor(myProps.bGradientColor), adjHoverColor
 
 108     If lastClipRgn = 0 Then Exit Sub
-
 110     If myProps.bMode > lv_CommandButton And UserControl.Enabled = False Then
 112         lColor = vbGray
         Else
@@ -4981,7 +4710,6 @@ Private Sub DrawButton_Win31(polyPts() As POINTAPI, _
 116     DrawCaptionIcon backShade, lColor, myProps.bValue = True, myProps.bMode > lv_CommandButton
 
 118     If myProps.bShape < lv_Round3D Then
-
 120         darkShade = vbGray
 122         liteShade = vbWhite
 
@@ -5016,7 +4744,6 @@ Private Sub DrawButton_Win31(polyPts() As POINTAPI, _
 156         For i = 9 To 12
 158             polyColors(i) = vbBlack
             Next
-    
 160         DrawButtonBorder polyPts(), polyColors(), ActiveStatus
 
         End If
@@ -5029,26 +4756,24 @@ Private Sub DrawButton_Win31(polyPts() As POINTAPI, _
         End If
 
 168     DrawFocusRectangle lColor, myProps.bValue, False, polyPts()
-    
         Exit Sub
-
 DrawButton_Win31_Err:
 170     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButton_Win31", Erl)
 
 172     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButton_WinXP(polyPts() As POINTAPI, _
                              polyColors() As Long, _
                              ActiveStatus As Integer, _
                              lastClipRgn As Integer)
+
         '==========================================================================
         ' If not used in your project, replace this entire routine from the
         ' Dim statements to the last line before the End Sub with
         ' a simple Exit Sub
         '==========================================================================
-    
         On Error GoTo DrawButton_WinXP_Err
 
         Dim backShade As Long, darkShade As Long, liteShade As Long, midShade As Long
@@ -5067,7 +4792,6 @@ Private Sub DrawButton_WinXP(polyPts() As POINTAPI, _
 
 108         backShade = lColor
         Else
-
 110         lColor = adjBackColorUp
 
 112         If ((myProps.bStatus And 6) = 6) And myProps.bGradient = lv_NoGradient Then
@@ -5099,11 +4823,9 @@ Private Sub DrawButton_WinXP(polyPts() As POINTAPI, _
 132     DrawButtonBackground backShade, ActiveStatus, lastClipRgn, lGradientColor, adjHoverColor
 
 134     If lastClipRgn = 0 Then Exit Sub
-    
 136     DrawCaptionIcon backShade, cDisabled, myProps.bValue = True, True
-    
-138     If myProps.bShape > lv_FullDiagonal Then 'And myProps.bShape < lv_CustomFlat Then
 
+138     If myProps.bShape > lv_FullDiagonal Then 'And myProps.bShape < lv_CustomFlat Then
 140         If ((myProps.bStatus And 1) = 1) And bTimerActive = False Then
 142             polyColors(12) = &HEF826B
             Else
@@ -5152,9 +4874,8 @@ Private Sub DrawButton_WinXP(polyPts() As POINTAPI, _
 186         For i = 9 To 12
 188             polyColors(i) = lColor
             Next
-    
 190         DrawButtonBorder polyPts(), polyColors(), ActiveStatus
-    
+
 192         If myProps.bSegPts.X = 0 Then
 194             SetPixel ButtonDC.hdc, 1, ScaleHeight - 2, lColor
 196             SetPixel ButtonDC.hdc, 1, 1, lColor
@@ -5168,26 +4889,25 @@ Private Sub DrawButton_WinXP(polyPts() As POINTAPI, _
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DrawButton_WinXP_Err:
 204     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButton_WinXP", Erl)
 
 206     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButton_Macintosh(polyPts() As POINTAPI, _
                                  polyColors() As Long, _
                                  ActiveStatus As Integer, _
                                  lastClipRgn As Integer)
+
         '==========================================================================
         ' If not used in your project, replace this entire routine from the
         ' Dim statements to the last line before the End Sub with
         ' a simple Exit Sub
         '==========================================================================
-    
         On Error GoTo DrawButton_Macintosh_Err
 
         Dim backShade      As Long, darkShade As Long, liteShade As Long, midShade As Long
@@ -5223,9 +4943,7 @@ Private Sub DrawButton_Macintosh(polyPts() As POINTAPI, _
 122     DrawButtonBackground backShade, ActiveStatus, lastClipRgn, lGradientColor, adjHoverColor
 
 124     If lastClipRgn = 0 Then Exit Sub
-
 126     If ((myProps.bStatus And 6) = 6 And myProps.bMode = lv_CommandButton) Or myProps.bValue = True Then
-
 128         If myProps.bValue = True And UserControl.Enabled = False Then
 130             lColor = ShadeColor(backShade, -&H20, True)
             Else
@@ -5256,9 +4974,7 @@ Private Sub DrawButton_Macintosh(polyPts() As POINTAPI, _
 148     DrawCaptionIcon backShade, lColor, myProps.bValue = True, myProps.bMode > lv_CommandButton
 
 150     If lFocusColor <> -1 Then myProps.bForeHover = lFocusColor
-
 152     If myProps.bShape < lv_Round3D Then
-    
 154         If (bKeyDown = True And myProps.bMode > lv_CommandButton) Or myProps.bValue = True Then
 156             If myProps.bValue Then ActiveStatus = 2 Else ActiveStatus = 0
 
@@ -5297,9 +5013,8 @@ Private Sub DrawButton_Macintosh(polyPts() As POINTAPI, _
 196         For i = 9 To 12
 198             polyColors(i) = vbBlack
             Next
-    
 200         DrawButtonBorder polyPts(), polyColors(), ActiveStatus
-    
+
 202         If myProps.bSegPts.X = 0 Then
 204             SetPixel ButtonDC.hdc, 3, 3, liteShade
 206             SetPixel ButtonDC.hdc, 1, ScaleHeight - 3, backShade
@@ -5317,7 +5032,7 @@ Private Sub DrawButton_Macintosh(polyPts() As POINTAPI, _
 224             SetPixel ButtonDC.hdc, ScaleWidth - 2, 1, 0
 
             End If
-    
+
         End If
 
 226     If (myProps.bShape = lv_RoundFlat And (bTimerActive = True Or ((myProps.bStatus And 6) = 6))) Or myProps.bShape > lv_RoundFlat Then
@@ -5328,26 +5043,24 @@ Private Sub DrawButton_Macintosh(polyPts() As POINTAPI, _
         End If
 
 232     DrawFocusRectangle lFocusColor, myProps.bValue, True, polyPts()
-    
         Exit Sub
-
 DrawButton_Macintosh_Err:
 234     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButton_Macintosh", Erl)
 
 236     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButton_Flat(polyPts() As POINTAPI, _
                             polyColors() As Long, _
                             ActiveStatus As Integer, _
                             lastClipRgn As Integer)
+
         '==========================================================================
         ' If not used in your project, replace this entire routine from the
         ' Dim statements to the last line before the End Sub with
         ' a simple Exit Sub
         '==========================================================================
-    
         On Error GoTo DrawButton_Flat_Err
 
         Dim darkShade As Long, liteShade As Long, backShade As Long
@@ -5364,7 +5077,6 @@ Private Sub DrawButton_Flat(polyPts() As POINTAPI, _
 106     DrawButtonBackground backShade, ActiveStatus, lastClipRgn, ConvertColor(myProps.bGradientColor), adjHoverColor
 
 108     If lastClipRgn = 0 Then Exit Sub
-
 110     If myProps.bMode > lv_CommandButton And UserControl.Enabled = False Then
 112         lColor = vbGray
         Else
@@ -5398,7 +5110,6 @@ Private Sub DrawButton_Flat(polyPts() As POINTAPI, _
 140         polyColors(10) = polyColors(9)
 142         polyColors(11) = Choose(ActiveStatus, darkShade, liteShade)
 144         polyColors(12) = polyColors(11)
-    
 146         DrawButtonBorder polyPts(), polyColors(), ActiveStatus
 
         End If
@@ -5411,26 +5122,24 @@ Private Sub DrawButton_Flat(polyPts() As POINTAPI, _
         End If
 
 154     DrawFocusRectangle lColor, myProps.bValue, False, polyPts()
-    
         Exit Sub
-
 DrawButton_Flat_Err:
 156     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButton_Flat", Erl)
 
 158     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButton_Hover(polyPts() As POINTAPI, _
                              polyColors() As Long, _
                              ActiveStatus As Integer, _
                              lastClipRgn As Integer)
+
         '==========================================================================
         ' If not used in your project, replace this entire routine from the
         ' Dim statements to the last line before the End Sub with
         ' a simple Exit Sub
         '==========================================================================
-    
         On Error GoTo DrawButton_Hover_Err
 
         Dim backShade As Long, i As Integer, lColor As Long, lFocusColor As Long
@@ -5447,7 +5156,6 @@ Private Sub DrawButton_Hover(polyPts() As POINTAPI, _
 108     DrawButtonBackground backShade, ActiveStatus, lastClipRgn, ConvertColor(myProps.bGradientColor), adjHoverColor
 
 110     If lastClipRgn = 0 Then Exit Sub
-
 112     If myProps.bMode > lv_CommandButton And UserControl.Enabled = False Then
 114         lColor = vbGray
         Else
@@ -5493,7 +5201,7 @@ Private Sub DrawButton_Hover(polyPts() As POINTAPI, _
                     Next
 
                 End If
-        
+
 162             DrawButtonBorder polyPts(), polyColors(), ActiveStatus, Abs(UserControl.ambient.UserMode = False) * 2
 
             End If
@@ -5508,26 +5216,24 @@ Private Sub DrawButton_Hover(polyPts() As POINTAPI, _
         End If
 
 170     DrawFocusRectangle lFocusColor, myProps.bValue, False, polyPts()
-    
         Exit Sub
-
 DrawButton_Hover_Err:
 172     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButton_Hover", Erl)
 
 174     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButton_Netscape(polyPts() As POINTAPI, _
                                 polyColors() As Long, _
                                 ActiveStatus As Integer, _
                                 lastClipRgn As Integer)
+
         '==========================================================================
         ' If not used in your project, replace this entire routine from the
         ' Dim statements to the last line before the End Sub with
         ' a simple Exit Sub
         '==========================================================================
-    
         On Error GoTo DrawButton_Netscape_Err
 
         Dim backShade As Long, darkShade As Long, liteShade As Long
@@ -5544,7 +5250,6 @@ Private Sub DrawButton_Netscape(polyPts() As POINTAPI, _
 106     DrawButtonBackground backShade, ActiveStatus, lastClipRgn, ConvertColor(myProps.bGradientColor), adjHoverColor
 
 108     If lastClipRgn = 0 Then Exit Sub
-
 110     If myProps.bMode > lv_CommandButton And UserControl.Enabled = False Then
 112         lColor = vbGray
         Else
@@ -5555,7 +5260,6 @@ Private Sub DrawButton_Netscape(polyPts() As POINTAPI, _
 116     DrawCaptionIcon backShade, lColor, myProps.bValue = True, myProps.bMode > lv_CommandButton
 
 118     If myProps.bShape < lv_Round3D Then
-    
 120         darkShade = vbGray
 122         liteShade = ShadeColor(&HDFDFDF, &H8, False)
 
@@ -5581,7 +5285,6 @@ Private Sub DrawButton_Netscape(polyPts() As POINTAPI, _
 148         polyColors(8) = polyColors(7)
 150         polyColors(11) = polyColors(7)
 152         polyColors(12) = polyColors(7)
-
 154         DrawButtonBorder polyPts(), polyColors(), ActiveStatus
 
         End If
@@ -5594,26 +5297,24 @@ Private Sub DrawButton_Netscape(polyPts() As POINTAPI, _
         End If
 
 162     DrawFocusRectangle lColor, myProps.bValue, False, polyPts()
-    
         Exit Sub
-
 DrawButton_Netscape_Err:
 164     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButton_Netscape", Erl)
 
 166     Resume Next
-    
+
 End Sub
 
 Private Sub DrawButton_Java(polyPts() As POINTAPI, _
                             polyColors() As Long, _
                             ActiveStatus As Integer, _
                             lastClipRgn As Integer)
+
         '==========================================================================
         ' If not used in your project, replace this entire routine from the
         ' Dim statements to the last line before the End Sub with
         ' a simple Exit Sub
         '==========================================================================
-    
         On Error GoTo DrawButton_Java_Err
 
         Dim backShade As Long, darkShade As Long, liteShade As Long
@@ -5633,13 +5334,10 @@ Private Sub DrawButton_Java(polyPts() As POINTAPI, _
 108     DrawButtonBackground backShade, ActiveStatus, lastClipRgn, ConvertColor(myProps.bGradientColor), adjHoverColor
 
 110     If lastClipRgn = 0 Then Exit Sub
-
 112     If UserControl.Enabled Then lColor = vbGray Else lColor = ShadeColor(vbGray, -&H10, False)
-
 114     DrawCaptionIcon backShade, lColor, , True
 
 116     If myProps.bShape < lv_Round3D Then
-    
 118         darkShade = ShadeColor(vbGray, -&H1A, False)
 120         liteShade = vbWhite
 
@@ -5672,7 +5370,6 @@ Private Sub DrawButton_Java(polyPts() As POINTAPI, _
 150         polyColors(10) = darkShade
 152         polyColors(11) = liteShade
 154         polyColors(12) = liteShade
-
 156         DrawButtonBorder polyPts(), polyColors(), ActiveStatus
 
         End If
@@ -5685,12 +5382,10 @@ Private Sub DrawButton_Java(polyPts() As POINTAPI, _
         End If
 
 164     DrawFocusRectangle &HCC9999, True, True, polyPts()
-    
         Exit Sub
-
 DrawButton_Java_Err:
 166     Call RegistrarError(Err.Number, Err.Description, "lvButtons_H.DrawButton_Java", Erl)
 
 168     Resume Next
-    
+
 End Sub

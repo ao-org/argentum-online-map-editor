@@ -161,12 +161,11 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Command1_Click()
-        'Superior
-    
-        On Error GoTo Command1_Click_Err
-    
-        'Call VerMapaTraslado
 
+        'Superior
+        On Error GoTo Command1_Click_Err
+
+        'Call VerMapaTraslado
 100     SeleccionIX = 1
 102     SeleccionFX = 100
 104     SeleccionIY = 11
@@ -174,21 +173,19 @@ Public Sub Command1_Click()
 108     Call CopiarSeleccion
 110     MapInfo.Changed = 1
 112     FrmMain.mnuGuardarMapa_Click
-    
         Exit Sub
-
 Command1_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "Form2.Command1_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Public Sub Command2_Click()
+
         'copiar izquierdo
-    
         On Error GoTo Command2_Click_Err
-    
+
 100     SeleccionIX = 14
 102     SeleccionFX = 27
 104     SeleccionIY = 1
@@ -196,21 +193,19 @@ Public Sub Command2_Click()
 108     Call CopiarSeleccion
 110     MapInfo.Changed = 1
 112     FrmMain.mnuGuardarMapa_Click
-    
         Exit Sub
-
 Command2_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "Form2.Command2_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Public Sub Command3_Click()
+
         'copiar derecho
-    
         On Error GoTo Command3_Click_Err
-    
+
 100     SeleccionIX = 75
 102     SeleccionFX = 87
 104     SeleccionIY = 1
@@ -218,21 +213,19 @@ Public Sub Command3_Click()
 108     Call CopiarSeleccion
 110     MapInfo.Changed = 1
 112     FrmMain.mnuGuardarMapa_Click
-    
         Exit Sub
-
 Command3_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "Form2.Command3_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Public Sub Command4_Click()
+
         'Copiar inferior ok!
-    
         On Error GoTo Command4_Click_Err
-    
+
 100     SeleccionIX = 1
 102     SeleccionFX = 100
 104     SeleccionIY = 81
@@ -240,18 +233,16 @@ Public Sub Command4_Click()
 108     Call CopiarSeleccion
 110     MapInfo.Changed = 1
 112     FrmMain.mnuGuardarMapa_Click
-    
         Exit Sub
-
 Command4_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "Form2.Command4_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Public Sub Command5_Click()
-    
+
         On Error GoTo Command5_Click_Err
 
         'Pegar Inferior OK!
@@ -260,7 +251,6 @@ Public Sub Command5_Click()
 104             Call modMapIO.NuevoMapa
 106             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaNorte.Caption) & ".csm"
 108             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-    
 110             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
@@ -274,19 +264,18 @@ Public Sub Command5_Click()
 124         Unload Me
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Command5_Click_Err:
 126     Call RegistrarError(Err.Number, Err.Description, "Form2.Command5_Click", Erl)
 
 128     Resume Next
-    
+
 End Sub
 
 Public Sub Command6_Click()
+
         'pegar superior
-    
         On Error GoTo Command6_Click_Err
 
 100     If lblMapaSur.Caption <> "Sur" Then
@@ -294,7 +283,6 @@ Public Sub Command6_Click()
 104             Call modMapIO.NuevoMapa
 106             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaSur.Caption) & ".csm"
 108             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-    
 110             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
@@ -308,18 +296,17 @@ Public Sub Command6_Click()
 124         Unload Me
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Command6_Click_Err:
 126     Call RegistrarError(Err.Number, Err.Description, "Form2.Command6_Click", Erl)
 
 128     Resume Next
-    
+
 End Sub
 
 Public Sub Command7_Click()
-    
+
         On Error GoTo Command7_Click_Err
 
         'pegar derecho OK!
@@ -328,7 +315,6 @@ Public Sub Command7_Click()
 104             Call modMapIO.NuevoMapa
 106             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaOeste.Caption) & ".csm"
 108             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-    
 110             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
@@ -342,18 +328,17 @@ Public Sub Command7_Click()
 124         Unload Me
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Command7_Click_Err:
 126     Call RegistrarError(Err.Number, Err.Description, "Form2.Command7_Click", Erl)
 
 128     Resume Next
-    
+
 End Sub
 
 Public Sub Command8_Click()
-    
+
         On Error GoTo Command8_Click_Err
 
         'pegar izquierdo OK!
@@ -362,7 +347,6 @@ Public Sub Command8_Click()
 104             Call modMapIO.NuevoMapa
 106             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(lblMapaEste.Caption) & ".csm"
 108             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-    
 110             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
@@ -376,24 +360,23 @@ Public Sub Command8_Click()
 124         Unload Me
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Command8_Click_Err:
 126     Call RegistrarError(Err.Number, Err.Description, "Form2.Command8_Click", Erl)
 
 128     Resume Next
-    
+
 End Sub
 
 Public Sub VerMapaTraslado()
-    
+
         On Error GoTo VerMapaTraslado_Err
-    
+
         Dim X As Integer
 
         Dim y As Integer
-    
+
         'Izquierda
 100     X = 13
 
@@ -408,7 +391,6 @@ Public Sub VerMapaTraslado()
             End If
 
         Next
-    
         'arriba
 108     y = 10
 
@@ -423,7 +405,6 @@ Public Sub VerMapaTraslado()
             End If
 
         Next
-    
         'Derecha
 116     X = 88
 
@@ -438,7 +419,6 @@ Public Sub VerMapaTraslado()
             End If
 
         Next
-    
         'Abajo
 124     y = 91
 
@@ -453,32 +433,28 @@ Public Sub VerMapaTraslado()
             End If
 
         Next
-    
         Exit Sub
-
 VerMapaTraslado_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "Form2.VerMapaTraslado", Erl)
 
 134     Resume Next
-    
+
 End Sub
 
 Private Sub Form_Load()
-    
+
         On Error GoTo Form_Load_Err
-    
+
 100     Call VerMapaTraslado
 
 102     If lblMapaSur.Caption = "Sur" Then Form2.Command4.Visible = False
 104     If lblMapaEste.Caption = "Este" Then Form2.Command3.Visible = False
 106     If lblMapaOeste.Caption = "Oeste" Then Form2.Command2.Visible = False
 108     If lblMapaOeste.Caption = "Norte" Then Form2.Command1.Visible = False
-    
         Exit Sub
-
 Form_Load_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "Form2.Form_Load", Erl)
 
 112     Resume Next
-    
+
 End Sub

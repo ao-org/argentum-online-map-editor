@@ -384,11 +384,11 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdDM_Click(Index As Integer)
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
-
         On Error Resume Next
 
 100     Select Case Index
@@ -410,30 +410,28 @@ Private Sub cmdDM_Click(Index As Integer)
 End Sub
 
 Private Sub Form_Deactivate()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo Form_Deactivate_Err
 
 100     Me.Hide
-    
         Exit Sub
-
 Form_Deactivate_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.Form_Deactivate", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo Form_QueryUnload_Err
 
 100     If UnloadMode <> 0 Then
@@ -441,18 +439,17 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
 104         Me.Hide
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Form_QueryUnload_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.Form_QueryUnload", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub DespMosaic_Click()
-    
+
         On Error GoTo DespMosaic_Click_Err
 
         '*************************************************
@@ -461,18 +458,16 @@ Private Sub DespMosaic_Click()
         '*************************************************
 100     If LenB(DMAncho.Text) = 0 Then DMAncho.Text = "0"
 102     If LenB(DMLargo.Text) = 0 Then DMLargo.Text = "0"
-    
         Exit Sub
-
 DespMosaic_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.DespMosaic_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mAncho_KeyPress(KeyAscii As Integer)
-    
+
         On Error GoTo mAncho_KeyPress_Err
 
         '*************************************************
@@ -481,18 +476,16 @@ Private Sub mAncho_KeyPress(KeyAscii As Integer)
         '*************************************************
         ' Impedir que se ingrese un valor no numerico
 100     If KeyAscii <> 8 And IsNumeric(Chr(KeyAscii)) = False Then KeyAscii = 0
-    
         Exit Sub
-
 mAncho_KeyPress_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.mAncho_KeyPress", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mLargo_KeyPress(KeyAscii As Integer)
-    
+
         On Error GoTo mLargo_KeyPress_Err
 
         '*************************************************
@@ -501,37 +494,33 @@ Private Sub mLargo_KeyPress(KeyAscii As Integer)
         '*************************************************
         ' Impedir que se ingrese un valor no numerico
 100     If KeyAscii <> 8 And IsNumeric(Chr(KeyAscii)) = False Then KeyAscii = 0
-    
         Exit Sub
-
 mLargo_KeyPress_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.mLargo_KeyPress", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub cmdAceptar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdAceptar_Click_Err
-    
-100     Me.Hide
-    
-        Exit Sub
 
+100     Me.Hide
+        Exit Sub
 cmdAceptar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.cmdAceptar_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub MOSAICO_Click()
-    
+
         On Error GoTo MOSAICO_Click_Err
 
         '*************************************************
@@ -540,12 +529,10 @@ Private Sub MOSAICO_Click()
         '*************************************************
 100     If LenB(mAncho.Text) = 0 Then mAncho.Text = "0"
 102     If LenB(mLargo.Text) = 0 Then mLargo.Text = "0"
-    
         Exit Sub
-
 MOSAICO_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.MOSAICO_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub

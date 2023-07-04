@@ -175,23 +175,16 @@ Private Type particle_group
     map_x As Integer
     map_y As Integer
     char_index As Long
-
     frame_counter As Single
     frame_speed As Single
-    
     stream_type As Byte
-
     particle_stream() As Particle
     particle_count As Long
-    
     grh_index_list() As Long
     grh_index_count As Long
-    
     alpha_blend As Boolean
-    
     alive_counter As Long
     never_die As Boolean
-    
     X1 As Integer
     X2 As Integer
     Y1 As Integer
@@ -217,11 +210,9 @@ Private Type particle_group
     move_y1 As Integer
     move_y2 As Integer
     rgb_list(0 To 3) As Long
-    
     'Added by Juan Martín Sotuyo Dodero
     speed As Single
     life_counter As Long
-    
     'Added by David Justus
     grh_resize As Boolean
     grh_resizex As Integer
@@ -268,18 +259,16 @@ Dim bump_map_supported    As Boolean
 Dim bump_map_powa         As Boolean
 
 'Sets a Grh animation to loop indefinitely.
-
 #Const HARDCODED = False 'True ' == MÁS FPS ^^
-
 Public Function change_day_effect(ByVal o_r As Long, _
                                   ByVal og As Long, _
                                   ByVal ob As Long, _
                                   ByVal r_ As Long, _
                                   ByVal g_ As Long, _
                                   ByVal b_ As Long) As Long
-    
+
         On Error GoTo change_day_effect_Err
-    
+
         Dim r As Long
 
         Dim g As Long
@@ -289,7 +278,7 @@ Public Function change_day_effect(ByVal o_r As Long, _
 100     r = o_r
 102     g = og
 104     b = ob
-    
+
 106     If o_r > r_ Then
 108         r = r - 1
 110     ElseIf o_r < r_ Then
@@ -326,18 +315,16 @@ Public Function change_day_effect(ByVal o_r As Long, _
         End If
 
 150     change_day_effect = ARGB(r, g, b, 255)
-    
         Exit Function
-
 change_day_effect_Err:
 152     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.change_day_effect", Erl)
 
 154     Resume Next
-    
+
 End Function
 
 Public Sub setup_ambient()
-    
+
         On Error GoTo setup_ambient_Err
 
         'Noche 87, 61, 43
@@ -427,25 +414,23 @@ Public Sub setup_ambient()
 250     luz_dia(24).r = 87
 252     luz_dia(24).g = 61
 254     luz_dia(24).b = 43
-    
         Exit Sub
-
 setup_ambient_Err:
 256     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.setup_ambient", Erl)
 
 258     Resume Next
-    
+
 End Sub
 
 Public Function GetElapsedTime() As Single
+
         '**************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 10/07/2002
         'Gets the time that past since the last call
         '**************************************************************
-    
         On Error GoTo GetElapsedTime_Err
-    
+
         Dim start_time    As Currency
 
         Static end_time   As Currency
@@ -457,23 +442,19 @@ Public Function GetElapsedTime() As Single
 102         QueryPerformanceFrequency timer_freq
 
         End If
-    
+
         'Get current time
 104     Call QueryPerformanceCounter(start_time)
-    
         'Calculate elapsed time
 106     GetElapsedTime = (start_time - end_time) / timer_freq * 1000
-    
         'Get next end time
 108     Call QueryPerformanceCounter(end_time)
-    
         Exit Function
-
 GetElapsedTime_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.GetElapsedTime", Erl)
 
 112     Resume Next
-    
+
 End Function
 
 Public Sub Text_Render(ByVal font As D3DXFont, _
@@ -485,21 +466,21 @@ Public Sub Text_Render(ByVal font As D3DXFont, _
                        ByVal color As Long, _
                        ByVal Format As Long, _
                        Optional ByVal shadow As Boolean = False)
+
         '*****************************************************
         '****** Coded by Menduz (lord.yo.wo@gmail.com) *******
         '*****************************************************
-    
         On Error GoTo Text_Render_Err
-    
+
         Dim TextRect   As RECT
 
         Dim ShadowRect As RECT
-    
+
 100     TextRect.Top = Top
 102     TextRect.Left = Left
 104     TextRect.Bottom = Top + Height
 106     TextRect.Right = Left + Width
-    
+
 108     If shadow Then
 110         ShadowRect.Top = Top - 1
 112         ShadowRect.Left = Left - 2
@@ -508,16 +489,14 @@ Public Sub Text_Render(ByVal font As D3DXFont, _
 118         D3DX.DrawText font, &HFF000000, Text, ShadowRect, Format
 
         End If
-    
-120     D3DX.DrawText font, color, Text, TextRect, Format
-    
-        Exit Sub
 
+120     D3DX.DrawText font, color, Text, TextRect, Format
+        Exit Sub
 Text_Render_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Text_Render", Erl)
 
 124     Resume Next
-    
+
 End Sub
 
 Public Sub Text_Render_ext(ByVal Text As String, _
@@ -528,7 +507,7 @@ Public Sub Text_Render_ext(ByVal Text As String, _
                            ByVal color As Long, _
                            Optional ByVal shadow As Boolean = False, _
                            Optional ByVal center As Boolean = False)
-    
+
         On Error GoTo Text_Render_ext_Err
 
 100     If center = True Then
@@ -537,14 +516,13 @@ Public Sub Text_Render_ext(ByVal Text As String, _
 104         Call Text_Render(font_list(1), Text, Top, Left, Width, Height, color, DT_TOP Or DT_LEFT, shadow)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Text_Render_ext_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Text_Render_ext", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub Font_Make(ByVal font_index As Long, _
@@ -552,7 +530,7 @@ Private Sub Font_Make(ByVal font_index As Long, _
                       ByVal bold As Boolean, _
                       ByVal italic As Boolean, _
                       ByVal Size As Long)
-    
+
         On Error GoTo Font_Make_Err
 
 100     If font_index > font_last Then
@@ -562,7 +540,7 @@ Private Sub Font_Make(ByVal font_index As Long, _
         End If
 
 106     font_count = font_count + 1
-    
+
         Dim font_desc As IFont
 
         Dim fnt       As New StdFont
@@ -571,17 +549,14 @@ Private Sub Font_Make(ByVal font_index As Long, _
 110     fnt.Size = Size
 112     fnt.bold = bold
 114     fnt.italic = italic
-    
 116     Set font_desc = fnt
 118     Set font_list(font_index) = D3DX.CreateFont(D3DDevice, font_desc.hFont)
-    
         Exit Sub
-
 Font_Make_Err:
 120     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Font_Make", Erl)
 
 122     Resume Next
-    
+
 End Sub
 
 Public Function Font_Create(ByVal Style As String, _
@@ -599,22 +574,20 @@ ErrorHandler:
 End Function
 
 Private Function Font_Next_Open() As Long
-    
-        On Error GoTo Font_Next_Open_Err
-    
-100     Font_Next_Open = font_last + 1
-    
-        Exit Function
 
+        On Error GoTo Font_Next_Open_Err
+
+100     Font_Next_Open = font_last + 1
+        Exit Function
 Font_Next_Open_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Font_Next_Open", Erl)
 
 104     Resume Next
-    
+
 End Function
 
 Private Function Font_Check(ByVal font_index As Long) As Boolean
-    
+
         On Error GoTo Font_Check_Err
 
         '*****************************************************
@@ -624,42 +597,39 @@ Private Function Font_Check(ByVal font_index As Long) As Boolean
 102         Font_Check = True
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Font_Check_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Font_Check", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Function MakeVector(ByVal X As Single, ByVal y As Single, ByVal Z As Single) As D3DVECTOR
+
         '*****************************************************
         '****** Coded by Menduz (lord.yo.wo@gmail.com) *******
         '*****************************************************
-    
         On Error GoTo MakeVector_Err
-    
+
 100     MakeVector.X = X
 102     MakeVector.y = y
 104     MakeVector.Z = Z
-    
         Exit Function
-
 MakeVector_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.MakeVector", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Sub Engine_Init()
+
         '*****************************************************
         '****** Coded by Menduz (lord.yo.wo@gmail.com) *******
         '*****************************************************
         'On Error GoTo ErrHandler:
-    
         On Error GoTo Engine_Init_Err
 
         Dim DispMode    As D3DDISPLAYMODE
@@ -669,16 +639,14 @@ Public Sub Engine_Init()
         Dim D3DWindow   As D3DPRESENT_PARAMETERS
 
         Dim ColorKeyVal As Long
-    
+
 100     Set SurfaceDB = New clsTexManager
-    
 102     Set dX = New DirectX8
 104     Set D3D = dX.Direct3DCreate()
 106     Set D3DX = New D3DX8
-    
 108     D3D.GetAdapterDisplayMode D3DADAPTER_DEFAULT, DispMode
 110     D3D.GetAdapterDisplayMode D3DADAPTER_DEFAULT, DispModeBK
-    
+
 112     With D3DWindow
 114         .Windowed = True
 116         .SwapEffect = D3DSWAPEFFECT_COPY
@@ -714,24 +682,19 @@ Public Sub Engine_Init()
         End If
 
 148     Set D3DDevice = D3D.CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, FrmMain.renderer.hWnd, D3DCREATE_SOFTWARE_VERTEXPROCESSING, D3DWindow)
-                                                            
 150     HalfWindowTileHeight = (FrmMain.renderer.ScaleHeight / 32) \ 2
 152     HalfWindowTileWidth = (FrmMain.renderer.ScaleWidth / 32) \ 2
-    
 154     TileBufferSize = 9
 156     TileBufferPixelOffsetX = (TileBufferSize - 1) * 32
 158     TileBufferPixelOffsetY = (TileBufferSize - 1) * 32
-    
 160     D3DDevice.SetVertexShader FVF
-    
         '//Transformed and lit vertices dont need lighting
         '   so we disable it...
 162     D3DDevice.SetRenderState D3DRS_LIGHTING, False
-    
 164     D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
 166     D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA
 168     D3DDevice.SetRenderState D3DRS_ALPHABLENDENABLE, True
-    
+
         Dim viewport As D3DVIEWPORT8
 
 170     viewport.Width = FrmMain.renderer.ScaleWidth
@@ -739,70 +702,55 @@ Public Sub Engine_Init()
 174     viewport.MinZ = 1
 176     viewport.MaxZ = -1
 178     D3DDevice.SetViewport viewport
-    
 180     Call SurfaceDB.Init(D3DX, D3DDevice, General_Get_Free_Ram_Bytes)
-
 182     engineBaseSpeed = 0.017
-    
 184     ReDim MapData(XMinMapSize To XMaxMapSize, YMinMapSize To YMaxMapSize) As MapBlock
-    
         'Set FPS value to 60 for startup
 186     FPS = 60
 188     FramesPerSecCounter = 60
-    
 190     ScrollPixelsPerFrameX = 8
 192     ScrollPixelsPerFrameY = 8
-    
 194     UserPos.X = 50
 196     UserPos.y = 50
-    
 198     MinXBorder = XMinMapSize + (FrmMain.renderer.ScaleWidth / 64)
 200     MaxXBorder = XMaxMapSize - (FrmMain.renderer.ScaleWidth / 64)
 202     MinYBorder = YMinMapSize + (FrmMain.renderer.ScaleHeight / 64)
 204     MaxYBorder = YMaxMapSize - (FrmMain.renderer.ScaleHeight / 64)
-    
 206     Font_Create "Tahoma", 8, True, 0
 208     Font_Create "Verdana", 8, False, 0
-    
 210     COLOR_WHITE(0) = -1
 212     COLOR_WHITE(1) = -1
 214     COLOR_WHITE(2) = -1
 216     COLOR_WHITE(3) = -1
-    
 218     bRunning = True
         Exit Sub
 ErrHandler:
 220     Debug.Print "Error Number Returned: " & Err.Number
 222     bRunning = False
-    
         Exit Sub
-
 Engine_Init_Err:
 224     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Engine_Init", Erl)
 
 226     Resume Next
-    
+
 End Sub
 
 Public Sub Engine_Deinit()
-    
+
         On Error GoTo Engine_Deinit_Err
-    
+
 100     Erase MapData
 102     Erase CharList
-
 104     Set D3DDevice = Nothing
 106     Set D3D = Nothing
 108     Set dX = Nothing
 110     End
-    
         Exit Sub
-
 Engine_Deinit_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Engine_Deinit", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Function CreateTLVertex(X As Single, _
@@ -813,12 +761,12 @@ Private Function CreateTLVertex(X As Single, _
                                 Specular As Long, _
                                 tu As Single, _
                                 tv As Single) As TLVERTEX
+
         '*****************************************************
         '****** Coded by Menduz (lord.yo.wo@gmail.com) *******
         '*****************************************************
-    
         On Error GoTo CreateTLVertex_Err
-    
+
 100     CreateTLVertex.X = X
 102     CreateTLVertex.y = y
 104     CreateTLVertex.Z = Z
@@ -827,18 +775,16 @@ Private Function CreateTLVertex(X As Single, _
 110     CreateTLVertex.Specular = Specular
 112     CreateTLVertex.tu = tu
 114     CreateTLVertex.tv = tv
-    
         Exit Function
-
 CreateTLVertex_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.CreateTLVertex", Erl)
 
 118     Resume Next
-    
+
 End Function
 
 Public Sub Engine_ActFPS()
-    
+
         On Error GoTo Engine_ActFPS_Err
 
 100     If GetTickCount - lFrameTimer > 1000 Then
@@ -847,18 +793,17 @@ Public Sub Engine_ActFPS()
 106         lFrameTimer = GetTickCount
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Engine_ActFPS_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Engine_ActFPS", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Function InMapBounds(ByVal X As Integer, ByVal y As Integer) As Boolean
-    
+
         On Error GoTo InMapBounds_Err
 
         '*****************************************************************
@@ -868,66 +813,58 @@ Function InMapBounds(ByVal X As Integer, ByVal y As Integer) As Boolean
             Exit Function
 
         End If
-    
-102     InMapBounds = True
-    
-        Exit Function
 
+102     InMapBounds = True
+        Exit Function
 InMapBounds_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.InMapBounds", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Public Sub Draw_GrhIndex(ByVal grh_index As Long, ByVal X As Integer, ByVal y As Integer)
-    
+
         On Error GoTo Draw_GrhIndex_Err
 
 100     If grh_index <= 0 Then Exit Sub
 
         Dim rgb_list(3) As Long
-    
+
 102     rgb_list(0) = D3DColorXRGB(255, 255, 255)
 104     rgb_list(1) = D3DColorXRGB(255, 255, 255)
 106     rgb_list(2) = D3DColorXRGB(255, 255, 255)
 108     rgb_list(3) = D3DColorXRGB(255, 255, 255)
-    
 110     Device_Box_Textured_Render grh_index, X, y, GrhData(grh_index).pixelWidth, GrhData(grh_index).pixelHeight, rgb_list, GrhData(grh_index).sX, GrhData(grh_index).sY
-    
         Exit Sub
-
 Draw_GrhIndex_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Draw_GrhIndex", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Public Sub Draw_GrhIndexColor(ByVal grh_index As Integer, _
                               ByVal X As Integer, _
                               ByVal y As Integer)
-    
+
         On Error GoTo Draw_GrhIndexColor_Err
 
 100     If grh_index <= 0 Then Exit Sub
 
         Dim rgb_list(3) As Long
-    
+
 102     rgb_list(0) = D3DColorXRGB(120, 120, 120)
 104     rgb_list(1) = D3DColorXRGB(255, 255, 255)
 106     rgb_list(2) = D3DColorXRGB(255, 255, 255)
 108     rgb_list(3) = D3DColorXRGB(255, 255, 255)
-    
 110     Device_Box_Textured_Render grh_index, X, y, GrhData(grh_index).pixelWidth, GrhData(grh_index).pixelHeight, rgb_list, GrhData(grh_index).sX, GrhData(grh_index).sY, True
-    
         Exit Sub
-
 Draw_GrhIndexColor_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Draw_GrhIndexColor", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub Draw_Grh(ByRef Grh As Grh, _
@@ -968,13 +905,13 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
             End If
 
         End If
-    
+
 120     If GrhData(Grh.grhindex).NumFrames = 0 Then
 122         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Hay un error en el grh " & Grh.grhindex & " (" & map_x & ", " & map_y & ")", 255, 100, 100, False, False, False)
             Exit Sub
 
         End If
-    
+
         'Figure out what frame to draw (always 1 if not animated)
 124     CurrentGrhIndex = GrhData(Grh.grhindex).Frames(Grh.FrameCounter)
 
@@ -983,7 +920,7 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
             Dim IX As Byte
 
             Dim IY As Byte
-    
+
 128         For IY = 1 To 100
 130             For IX = 1 To 100
 
@@ -1004,7 +941,7 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
 142                     MapData(IX, IY).Graphic(3).grhindex = 0
 
                     End If
-        
+
 144                 If MapData(IX, IY).Graphic(4).grhindex = Grh.grhindex Then
                         '    Debug.Print "El tile que falla es: " & ix & "-" & iy
 146                     MapData(IX, IY).Graphic(4).grhindex = 0
@@ -1031,32 +968,30 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
         End If
 
 162     Device_Box_Textured_Render CurrentGrhIndex, X, y, GrhData(CurrentGrhIndex).pixelWidth, GrhData(CurrentGrhIndex).pixelHeight, rgb_list, GrhData(CurrentGrhIndex).sX, GrhData(CurrentGrhIndex).sY, Alpha, angle
-        'exits:
 
+        'exits:
 End Sub
 
 Public Function Map_Base_Light_Get() As Long
+
         '**************************************************************
         'Author: Aaron Perkins - Modified by Augusto José Rando
         'Last Modify Date: 6/12/2005
         '
         '**************************************************************
-    
         On Error GoTo Map_Base_Light_Get_Err
-    
-100     Map_Base_Light_Get = map_base_light
-    
-        Exit Function
 
+100     Map_Base_Light_Get = map_base_light
+        Exit Function
 Map_Base_Light_Get_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Map_Base_Light_Get", Erl)
 
 104     Resume Next
-    
+
 End Function
 
 Public Function Map_Base_Light_Set(ByVal base_light As Long)
-    
+
         On Error GoTo Map_Base_Light_Set_Err
 
         '**************************************************************
@@ -1071,16 +1006,15 @@ Public Function Map_Base_Light_Set(ByVal base_light As Long)
 106             map_base_light = base_light
 
             End If
-        
-        End If
-    
-        Exit Function
 
+        End If
+
+        Exit Function
 Map_Base_Light_Set_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Map_Base_Light_Set", Erl)
 
 110     Resume Next
-    
+
 End Function
 
 Public Function Map_Fill(ByVal grh_index As Long, _
@@ -1088,33 +1022,31 @@ Public Function Map_Fill(ByVal grh_index As Long, _
                          Optional ByVal light_base_color As Long = -1, _
                          Optional ByVal alpha_blend As Boolean, _
                          Optional ByVal angle As Single) As Boolean
+
         '**************************************************************
         'Author: Aaron Perkins - Modified by Juan Martín Sotuyo Dodero
         'Last Modify Date: 1/04/2003
         '
         '**************************************************************
-    
         On Error GoTo Map_Fill_Err
-    
+
         Dim X As Integer
 
         Dim y As Integer
-    
+
         'Base light color
 100     If light_base_color <> -1 Then
 102         If Not Map_Base_Light_Set(light_base_color) Then Exit Function
 
         End If
-        
-104     Map_Fill = True
-    
-        Exit Function
 
+104     Map_Fill = True
+        Exit Function
 Map_Fill_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Map_Fill", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Sub Render()
@@ -1130,9 +1062,9 @@ Public Sub Render()
 
             ' Call modPaneles.VistaPreviaDeSup
         End If
-    
+
         Static RE As RECT
-    
+
 104     With RE
 106         .Left = 0
 108         .Top = 0
@@ -1142,7 +1074,6 @@ Public Sub Render()
         End With
 
 114     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0
-
 116     ShowNextFrame
 
 118     If bRefreshRadar = True Then
@@ -1153,15 +1084,10 @@ Public Sub Render()
 
 124     Text_Render font_list(1), "FPS: " & FPS, 10, 10, 70, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
 126     Text_Render font_list(1), SeleccionAncho & "," & SeleccionAlto, 30, 10, 70, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
-    
 128     Text_Render font_list(1), SeleccionFX - SeleccionIX + 1 & "," & SeleccionFY - SeleccionIY + 1, 40, 10, 70, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
-    
 130     Text_Render font_list(1), "Ultimo Click: X: " & UltimoClickX & " Y: " & UltimoClickY, 20, 10, 150, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
-
 132     D3DDevice.EndScene
-
 134     D3DDevice.Present RE, ByVal 0, 0, ByVal 0
-
 136     lFrameLimiter = GetTickCount
 138     FramesPerSecCounter = FramesPerSecCounter + 1
 140     timerElapsedTime = GetElapsedTime()
@@ -1170,33 +1096,31 @@ Public Sub Render()
 End Sub
 
 Sub ShowNextFrame()
-    
+
         On Error GoTo ShowNextFrame_Err
 
 100     Call RenderScreen(UserPos.X - AddtoUserPos.X, UserPos.y - AddtoUserPos.y, 0, 0)
-    
         Exit Sub
-
 ShowNextFrame_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.ShowNextFrame", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Sub RenderScreen(ByVal TileX As Integer, _
                  ByVal TileY As Integer, _
                  ByVal PixelOffsetX As Integer, _
                  ByVal PixelOffsetY As Integer)
+
         '**************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 8/14/2007
         'Last modified by: Juan Martín Sotuyo Dodero (Maraxus) ver ReyarB
         'Renders everything to the viewport
         '**************************************************************
-    
         On Error GoTo RenderScreen_Err
-    
+
         Dim y                As Integer     'Keeps track of where on map we are
 
         Dim X                As Integer     'Keeps track of where on map we are
@@ -1244,18 +1168,17 @@ Sub RenderScreen(ByVal TileX As Integer, _
         Dim TempChar         As char
 
         Dim i                As Integer
-    
+
         'Figure out Ends and Starts of screen
 100     screenminY = TileY - HalfWindowTileHeight
 102     screenmaxY = TileY + HalfWindowTileHeight
 104     screenminX = TileX - HalfWindowTileWidth
 106     screenmaxX = TileX + HalfWindowTileWidth
-    
 108     miny = screenminY - TileBufferSize
 110     maxy = screenmaxY + TileBufferSize
 112     minx = screenminX - TileBufferSize
 114     maxx = screenmaxX + TileBufferSize
-    
+
         'Make sure mins and maxs are allways in map bounds
         '******************************************************
         'Ultima modificacion 08/05/2020 por ReyarB
@@ -1265,17 +1188,16 @@ Sub RenderScreen(ByVal TileX As Integer, _
 120         miny = YMinMapSize
 
         End If
-    
+
 122     If maxy > YMaxMapSize Then maxy = YMaxMapSize
-    
 124     If minx < XMinMapSize Then
 126         minXOffset = XMinMapSize - minx
 128         minx = XMinMapSize
 
         End If
-    
+
 130     If maxx > XMaxMapSize Then maxx = XMaxMapSize
-    
+
         'If we can, we render around the view area to make it smoother ver ReyarB
 132     If screenminY > YMinMapSize Then
 134         screenminY = screenminY - 1
@@ -1284,9 +1206,8 @@ Sub RenderScreen(ByVal TileX As Integer, _
 
             'ScreenY = 1
         End If
-    
+
 138     If screenmaxY < YMaxMapSize Then screenmaxY = screenmaxY + 1
-    
 140     If screenminX > XMinMapSize Then
 142         screenminX = screenminX - 1
         Else
@@ -1294,9 +1215,8 @@ Sub RenderScreen(ByVal TileX As Integer, _
 
             'ScreenX = 1
         End If
-    
-146     If screenmaxX < XMaxMapSize Then screenmaxX = screenmaxX + 1
 
+146     If screenmaxX < XMaxMapSize Then screenmaxX = screenmaxX + 1
 148     If Val(FrmMain.cCapas.Text) >= 1 And (FrmMain.cCapas.Text) <= 4 Then
 150         bCapa = Val(FrmMain.cCapas.Text)
         Else
@@ -1307,7 +1227,6 @@ Sub RenderScreen(ByVal TileX As Integer, _
 154     GenerarVista 'Loopzer
 
 156     If screenmaxX > 100 Then screenmaxX = 100
-
 158     If screenminX < XMinMapSize Then
 160         ScreenX = XMinMapSize - screenminX
 162         screenminX = XMinMapSize
@@ -1321,23 +1240,17 @@ Sub RenderScreen(ByVal TileX As Integer, _
         End If
 
         'Draw floor layer
-    
 170     For y = screenminY To screenmaxY
-    
 172         For X = screenminX To screenmaxX
 
                 'Layer 1 **********************************
-            
 174             If VerCapa1 Then
-            
 176                 Call Draw_Grh(MapData(X, y).Graphic(1), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
 
                 End If
-                        
+
                 'Layer 2  **********************************
-
                 '******************************************
-
 178             ScreenX = ScreenX + 1
 
 180             If X > 100 Then Exit For
@@ -1348,16 +1261,14 @@ Sub RenderScreen(ByVal TileX As Integer, _
 186         ScreenY = ScreenY + 1
 
 188         If y > 99 Then Exit For
-
 190     Next y
-    
+
 192     ScreenY = minYOffset - TileBufferSize
-    
+
 194     For y = miny To maxy
 196         ScreenX = minXOffset - TileBufferSize
 
 198         For X = minx To maxx
-        
 200             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 202             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
@@ -1368,13 +1279,10 @@ Sub RenderScreen(ByVal TileX As Integer, _
 208                     Call Draw_Grh(MapData(X, y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, False, X, y)
 
                     End If
-                
-                    'If MapData(X, y).Graphic(6).grhindex <> 1 Then
-                            
-                    '    Call Draw_Grh(MapData(X, y).Graphic(6), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
-                        
-                    'End If
 
+                    'If MapData(X, y).Graphic(6).grhindex <> 1 Then
+                    '    Call Draw_Grh(MapData(X, y).Graphic(6), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
+                    'End If
                     'Object Layer **********************************
 210                 If .OBJInfo.objindex <> 0 And VerObjetos Then
 212                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
@@ -1382,24 +1290,19 @@ Sub RenderScreen(ByVal TileX As Integer, _
                     End If
 
                     '***********************************************
-                
                     'Char layer **********************************
-
 214                 If .CharIndex <> 0 And VerNpcs Then
-                
 216                     Call Char_Render(.CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
-          
+
                     End If
-                
+
                     'If MapData(X, Y).Graphic(7).grhindex <> 1 Then
-                            
                     'Call Draw_Grh(MapData(X, Y).Graphic(7), _
                      (ScreenX - 1) * 32 + PixelOffsetX, _
                      (ScreenY - 1) * 32 + PixelOffsetY, _
                      0, 1, MapData(X, Y).light_value, False, X, Y)
-                        
+
                     ' End If
-      
                     '************************************************
                 End With
 
@@ -1410,17 +1313,15 @@ Sub RenderScreen(ByVal TileX As Integer, _
 224     Next y
 
 226     ScreenY = minYOffset - 5
-    
 228     ScreenY = minYOffset - TileBufferSize
 
 230     For y = miny To maxy
 232         ScreenX = minXOffset - TileBufferSize
 
 234         For X = minx To maxx
-        
 236             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 238             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
-    
+
                 'Layer 3 *****************************************
 240             If MapData(X, y).Graphic(3).grhindex <> 0 And VerCapa3 Then
 242                 Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
@@ -1434,14 +1335,12 @@ Sub RenderScreen(ByVal TileX As Integer, _
 250     Next y
 
 252     ScreenY = minYOffset - 5
-    
 254     ScreenY = minYOffset - TileBufferSize
 
 256     For y = miny To maxy
 258         ScreenX = minXOffset - TileBufferSize
 
 260         For X = minx To maxx
-            
 262             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 264             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
@@ -1457,34 +1356,32 @@ Sub RenderScreen(ByVal TileX As Integer, _
 276     Next y
 
 278     ScreenY = minYOffset - 5
-    
+
         Dim TmpRGB(3) As Long
 
 280     TmpRGB(0) = D3DColorARGB(255, 255, 255, 255)
 282     TmpRGB(1) = TmpRGB(0)
 284     TmpRGB(2) = TmpRGB(0)
 286     TmpRGB(3) = TmpRGB(0)
-        
+
         Dim HeadingIt As Byte
-                    
+
 288     ScreenY = minYOffset - TileBufferSize
 
 290     For y = miny To maxy
 292         ScreenX = minXOffset - TileBufferSize
 
 294         For X = minx To maxx
-                    
 296             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 298             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
-                    
+
                 'Layer 4 *****************************************
 300             If MapData(X, y).Graphic(4).grhindex <> 0 And (FrmMain.mnuVerCapa4.Checked = True) Then
 302                 Call Draw_Grh(MapData(X, y).Graphic(4), ScreenX * 32 + PixelOffsetX, ScreenY * 32 + PixelOffsetY, 1, 1, MapData(X, y).light_value, AlphaTecho, X, y)
 
                 End If
- 
+
                 '************************************************
-            
 304             If VerBlockeados And MapData(X, y).Blocked > 0 Then
 306                 HeadingIt = 1
 
@@ -1502,7 +1399,7 @@ Sub RenderScreen(ByVal TileX As Integer, _
                     Next
 
                 End If
-            
+
 322             If MapData(X, y).TileExit.Map <> 0 And VerTranslados Then
 324                 Grh.grhindex = 3
 326                 Grh.FrameCounter = 1
@@ -1510,9 +1407,8 @@ Sub RenderScreen(ByVal TileX As Integer, _
 330                 Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), True, X, y)
 
                 End If
-            
-332             If VerTriggers Then
 
+332             If VerTriggers Then
 334                 If MapData(X, y).Trigger <> 0 Then
 
                         Dim cadena   As String
@@ -1525,7 +1421,7 @@ Sub RenderScreen(ByVal TileX As Integer, _
 
 336                     POSX = 0
 338                     cadena = str(MapData(X, y).Trigger)
-                    
+
 340                     For jj = 1 To Len(cadena)
 342                         caracter = mid(cadena, jj, 1)
 
@@ -1543,12 +1439,10 @@ Sub RenderScreen(ByVal TileX As Integer, _
                     End If
 
                 End If
-          
+
 358             If Seleccionando Then
-          
 360                 If X >= SeleccionIX And y >= SeleccionIY Then
 362                     If X <= SeleccionFX And y <= SeleccionFY Then
-                                         
 364                         Engine_Draw_Box PixelOffsetXTemp, PixelOffsetYTemp, 30, 30, D3DColorARGB(75, 0, 200, 100)
 
                         End If
@@ -1556,7 +1450,7 @@ Sub RenderScreen(ByVal TileX As Integer, _
                     End If
 
                 End If
-            
+
 366             For i = 1 To NumZonas
 
 368                 If Zonas(i).Mapa = MapaActual Then
@@ -1574,7 +1468,7 @@ Sub RenderScreen(ByVal TileX As Integer, _
 
 380         ScreenY = ScreenY + 1
 382     Next y
-    
+
 384     If FrmMain.cSeleccionarSuperficie.Value = True Then
 
             Dim mGrh As Grh
@@ -1593,16 +1487,14 @@ Sub RenderScreen(ByVal TileX As Integer, _
 394             dX = 0
 
             End If
-        
+
 396         If frmConfigSup.mAncho.Text = "0" Then frmConfigSup.mAncho.Text = "1"
 398         If frmConfigSup.mLargo.Text = "0" Then frmConfigSup.mLargo.Text = "1"
-
 400         If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
 402             aux = Val(FrmMain.cGrh.Text) + (((SobreY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((SobreX + dX) Mod frmConfigSup.mAncho.Text)
 404             mGrh.grhindex = aux
 406             InitGrh mGrh, aux
 408             Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
-            
             Else
 
 410             For X = 1 To frmConfigSup.mAncho.Text
@@ -1611,50 +1503,46 @@ Sub RenderScreen(ByVal TileX As Integer, _
 416                     mGrh.grhindex = aux
 418                     InitGrh mGrh, aux
 420                     Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13 + y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
-            
 422                 Next y
 424             Next X
 
             End If
-            
+
         End If
 
 426     ScreenY = minYOffset - 5
-              
 428     TmpRGB(0) = D3DColorARGB(254, 128, 128, 128)
 430     TmpRGB(1) = D3DColorARGB(255, 128, 128, 128)
 432     TmpRGB(2) = D3DColorARGB(255, 128, 128, 128)
 434     TmpRGB(3) = D3DColorARGB(255, 128, 128, 128)
-   
+
 436     If VerGrilla Then
 
             Dim A As Byte
 
             Dim b As Byte
-    
+
 438         For A = 0 To 35
 440             For b = 0 To 26
-
 442                 Call Draw_GrhIndex(2, 32 * A, 32 * b)
                     '
                     'Engine_Draw_Box 32 * A, 32 * b, 30, 30, D3DColorARGB(10, 255, 255, 255)
 444             Next b
 446         Next A
-        
+
         End If
-    
+
 448     If VerMarco Then
 450         Call Draw_GrhIndex(2476, 212, 128)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 RenderScreen_Err:
 452     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RenderScreen", Erl)
 
 454     Resume Next
-    
+
 End Sub
 
 Private Sub DrawBox(ByVal X As Long, _
@@ -1664,14 +1552,12 @@ Private Sub DrawBox(ByVal X As Long, _
                     ByVal color As Long)
 
         Dim Lines(7) As TLVERTEX
-    
+
 100     If X < 0 Then X = -1
 102     If y < 0 Then y = -1
-    
 104     If X > 2000 Or y > 2000 Then Exit Sub
 106     If X2 > 2000 Then X2 = 2000
 108     If Y2 > 2000 Then Y2 = 2000
-    
 110     Lines(0) = Geometry_Create_TLVertex(X, y, 0, 1, color, 0, 0, 0)
 112     Lines(1) = Geometry_Create_TLVertex(X2, y, 0, 1, color, 0, 0, 0)
 114     Lines(2) = Geometry_Create_TLVertex(X2, y, 0, 1, color, 0, 0, 0)
@@ -1680,61 +1566,53 @@ Private Sub DrawBox(ByVal X As Long, _
 120     Lines(5) = Geometry_Create_TLVertex(X, Y2, 0, 1, color, 0, 0, 0)
 122     Lines(6) = Geometry_Create_TLVertex(X, Y2, 0, 1, color, 0, 0, 0)
 124     Lines(7) = Geometry_Create_TLVertex(X, y, 0, 1, color, 0, 0, 0)
-    
 126     D3DDevice.SetTexture 0, Nothing
-    
 128     D3DDevice.DrawPrimitiveUP D3DPT_LINELIST, 4, Lines(0), Len(Lines(0))
 
 End Sub
 
 Private Function Convert_Tile_To_View_X(ByVal X As Integer) As Integer
+
         '**************************************************************
         'Author: Aaron Perkins - Modified by Juan Martín Sotuyo Dodero
         'Last Modify Date: 10/07/2002
         'Convert tile position into position in view area
         '**************************************************************
         'If engine_windowed Then
-    
         On Error GoTo Convert_Tile_To_View_X_Err
-    
-100     Convert_Tile_To_View_X = ((X - 1) * 32)
 
+100     Convert_Tile_To_View_X = ((X - 1) * 32)
         ' Else
         '  Convert_Tile_To_View_X = view_screen_left + ((x - 1) * base_tile_size)
         '  End If
-    
         Exit Function
-
 Convert_Tile_To_View_X_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Convert_Tile_To_View_X", Erl)
 
 104     Resume Next
-    
+
 End Function
 
 Private Function Convert_Tile_To_View_Y(ByVal y As Integer) As Integer
+
         '**************************************************************
         'Author: Aaron Perkins - Modified by Juan Martín Sotuyo Dodero
         'Last Modify Date: 10/07/2002
         'Convert tile position into position in view area
         '**************************************************************
         ' If engine_windowed Then
-    
         On Error GoTo Convert_Tile_To_View_Y_Err
-    
-100     Convert_Tile_To_View_Y = ((y - 1) * 32)
 
+100     Convert_Tile_To_View_Y = ((y - 1) * 32)
         'Else
         '   Convert_Tile_To_View_Y = view_screen_top + ((y - 1) * base_tile_size)
         'End If
-    
         Exit Function
-
 Convert_Tile_To_View_Y_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Convert_Tile_To_View_Y", Erl)
 
 104     Resume Next
-    
+
 End Function
 
 Private Function Geometry_Create_TLVertex(ByVal X As Single, _
@@ -1745,13 +1623,13 @@ Private Function Geometry_Create_TLVertex(ByVal X As Single, _
                                           ByVal Specular As Long, _
                                           tu As Single, _
                                           ByVal tv As Single) As TLVERTEX
+
         '**************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 10/07/2002
         '**************************************************************
-    
         On Error GoTo Geometry_Create_TLVertex_Err
-    
+
 100     Geometry_Create_TLVertex.X = X
 102     Geometry_Create_TLVertex.y = y
 104     Geometry_Create_TLVertex.Z = Z
@@ -1760,14 +1638,12 @@ Private Function Geometry_Create_TLVertex(ByVal X As Single, _
 110     Geometry_Create_TLVertex.Specular = Specular
 112     Geometry_Create_TLVertex.tu = tu
 114     Geometry_Create_TLVertex.tv = tv
-    
         Exit Function
-
 Geometry_Create_TLVertex_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Geometry_Create_TLVertex", Erl)
 
 118     Resume Next
-    
+
 End Function
 
 Private Function Geometry_Create_TLVertex2(X As Single, _
@@ -1780,10 +1656,10 @@ Private Function Geometry_Create_TLVertex2(X As Single, _
                                            tv1 As Single, _
                                            tu2 As Single, _
                                            tv2 As Single) As TLVERTEX2
+
         'mz
-    
         On Error GoTo Geometry_Create_TLVertex2_Err
-    
+
 100     Geometry_Create_TLVertex2.X = X
 102     Geometry_Create_TLVertex2.y = y
 104     Geometry_Create_TLVertex2.Z = Z
@@ -1794,14 +1670,12 @@ Private Function Geometry_Create_TLVertex2(X As Single, _
 114     Geometry_Create_TLVertex2.tv1 = tv1
 116     Geometry_Create_TLVertex2.tu2 = tu2
 118     Geometry_Create_TLVertex2.tv2 = tv2
-    
         Exit Function
-
 Geometry_Create_TLVertex2_Err:
 120     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Geometry_Create_TLVertex2", Erl)
 
 122     Resume Next
-    
+
 End Function
 
 Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
@@ -1811,6 +1685,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
                                 Optional ByRef Textures_Width As Long, _
                                 Optional ByRef Textures_Height As Long, _
                                 Optional ByVal angle As Single)
+
         '**************************************************************
         'Author: Aaron Perkins
         'Modified by Juan Martín Sotuyo Dodero
@@ -1824,9 +1699,8 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
         ' |        \|
         ' * v0      * v2
         '**************************************************************
-    
         On Error GoTo Geometry_Create_Box_Err
-    
+
         Dim x_center    As Single
 
         Dim y_center    As Single
@@ -1842,22 +1716,20 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
         Dim right_point As Single
 
         Dim temp        As Single
-    
+
 100     If angle > 0 Then
             'Center coordinates on screen of the square
 102         x_center = dest.Left + (dest.Right - dest.Left) / 2
 104         y_center = dest.Top + (dest.Bottom - dest.Top) / 2
-        
             'Calculate radius
 106         radius = Sqr((dest.Right - x_center) ^ 2 + (dest.Bottom - y_center) ^ 2)
-        
             'Calculate left and right points
 108         temp = (dest.Right - x_center) / radius
 110         right_point = Atn(temp / Sqr(-temp * temp + 1))
 112         left_point = PI - right_point
 
         End If
-    
+
         'Calculate screen coordinates of sprite, and only rotate if necessary
 114     If angle = 0 Then
 116         x_Cor = dest.Left
@@ -1867,7 +1739,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 122         y_Cor = y_center - Sin(-left_point - angle) * radius
 
         End If
-    
+
         '0 - Bottom left vertex
 124     If Textures_Width And Textures_Height Then
 126         verts(0) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(0), 0, src.Left / Textures_Width, (src.Bottom + 1) / Textures_Height)
@@ -1885,7 +1757,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 138         y_Cor = y_center - Sin(left_point - angle) * radius
 
         End If
-    
+
         '1 - Top left vertex
 140     If Textures_Width And Textures_Height Then
 142         verts(1) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(1), 0, src.Left / Textures_Width, src.Top / Textures_Height)
@@ -1903,7 +1775,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 154         y_Cor = y_center - Sin(-right_point - angle) * radius
 
         End If
-    
+
         '2 - Bottom right vertex
 156     If Textures_Width And Textures_Height Then
 158         verts(2) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(2), 0, (src.Right + 1) / Textures_Width, (src.Bottom + 1) / Textures_Height)
@@ -1921,7 +1793,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 170         y_Cor = y_center - Sin(right_point - angle) * radius
 
         End If
-    
+
         '3 - Top right vertex
 172     If Textures_Width And Textures_Height Then
 174         verts(3) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, (src.Right + 1) / Textures_Width, src.Top / Textures_Height)
@@ -1929,14 +1801,13 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 176         verts(3) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, 1, 1)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Geometry_Create_Box_Err:
 178     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Geometry_Create_Box", Erl)
 
 180     Resume Next
-    
+
 End Sub
 
 Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
@@ -1951,15 +1822,15 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
                                                Optional ByVal dest_height As Integer, _
                                                Optional ByVal alpha_blend As Boolean, _
                                                Optional ByVal angle As Single)
+
         '**************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 5/15/2003
         'Copies the Textures allowing resizing
         'Modified by Juan Martín Sotuyo Dodero
         '**************************************************************
-    
         On Error GoTo Device_Box_Textured_Render_Advance_Err
-    
+
         Static src_rect            As RECT
 
         Static dest_rect           As RECT
@@ -1976,7 +1847,7 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
 106     light_value(1) = rgb_list(1)
 108     light_value(2) = rgb_list(2)
 110     light_value(3) = rgb_list(3)
-        
+
         'If Not char_current_blind Then
         '    If (light_value(0) = 0) Then light_value(0) = 0
         '    If (light_value(1) = 0) Then light_value(1) = 0
@@ -1988,7 +1859,6 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
         'light_value(2) = &HFFFFFFFF 'blind_color
         'light_value(3) = &HFFFFFFFF 'blind_color
         'End If
-    
         'Set up the source rectangle
 112     With src_rect
 114         .Bottom = src_y + src_height
@@ -1997,7 +1867,7 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
 120         .Top = src_y
 
         End With
-        
+
         'Set up the destination rectangle
 122     With dest_rect
 124         .Bottom = dest_y + dest_height
@@ -2006,37 +1876,35 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
 130         .Top = dest_y
 
         End With
-    
+
         'Set up the TempVerts(3) vertices
 132     Geometry_Create_Box temp_verts(), dest_rect, src_rect, light_value(), d3dTextures.texwidth, d3dTextures.texheight, angle
-        
         'Set Textures
 134     D3DDevice.SetTexture 0, d3dTextures.texture
-    
+
 136     If alpha_blend Then
             'Set Rendering for alphablending
 138         D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_ONE
 140         D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_ONE
 
         End If
-    
+
         'Draw the triangles that make up our square Textures
 142     D3DDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, temp_verts(0), Len(temp_verts(0))
-    
+
 144     If alpha_blend Then
             'Set Rendering for colokeying
 146         D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
 148         D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Device_Box_Textured_Render_Advance_Err:
 150     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Device_Box_Textured_Render_Advance", Erl)
 
 152     Resume Next
-    
+
 End Sub
 
 Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
@@ -2049,14 +1917,14 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
                                       ByVal src_y As Integer, _
                                       Optional ByVal alpha_blend As Boolean, _
                                       Optional ByVal angle As Single)
+
         '**************************************************************
         'Author: Juan Martín Sotuyo Dodero
         'Last Modify Date: 2/12/2004
         'Just copies the Textures
         '**************************************************************
-    
         On Error GoTo Device_Box_Textured_Render_Err
-    
+
         Static src_rect            As RECT
 
         Static dest_rect           As RECT
@@ -2066,10 +1934,9 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
         Static d3dTextures         As D3D8Textures
 
         Static light_value(0 To 3) As Long
-    
+
 100     If grhindex = 0 Then Exit Sub
 102     Set d3dTextures.texture = SurfaceDB.GetTexture(GrhData(grhindex).FileNum, d3dTextures.texwidth, d3dTextures.texheight)
-
 104     light_value(0) = rgb_list(0)
 106     light_value(1) = rgb_list(1)
 108     light_value(2) = rgb_list(2)
@@ -2079,7 +1946,7 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
 114     If (light_value(1) = 0) Then light_value(1) = map_base_light
 116     If (light_value(2) = 0) Then light_value(2) = map_base_light
 118     If (light_value(3) = 0) Then light_value(3) = map_base_light
-        
+
         'Set up the source rectangle
 120     With src_rect
 122         .Bottom = src_y + src_height
@@ -2088,7 +1955,7 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
 128         .Top = src_y
 
         End With
-                
+
         'Set up the destination rectangle
 130     With dest_rect
 132         .Bottom = dest_y + src_height
@@ -2097,46 +1964,44 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
 138         .Top = dest_y
 
         End With
-    
+
         'Set up the TempVerts(3) vertices
 140     Geometry_Create_Box temp_verts(), dest_rect, src_rect, light_value(), d3dTextures.texwidth, d3dTextures.texheight, angle
-    
         'Set Textures
 142     D3DDevice.SetTexture 0, d3dTextures.texture
-    
+
 144     If alpha_blend Then
             'Set Rendering for alphablending
 146         D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_ONE
 148         D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_ONE
 
         End If
-    
+
         'Draw the triangles that make up our square Textures
 150     D3DDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, temp_verts(0), Len(temp_verts(0))
-    
+
 152     If alpha_blend Then
             'Set Rendering for colokeying
 154         D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
 156         D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Device_Box_Textured_Render_Err:
 158     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Device_Box_Textured_Render", Erl)
 
 160     Resume Next
-    
+
 End Sub
 
 Public Sub Engine_MoveScreen(ByVal nHeading As E_Heading)
+
         '******************************************
         'Starts the screen moving in a direction
         '******************************************
-    
         On Error GoTo Engine_MoveScreen_Err
-    
+
         Dim X  As Integer
 
         Dim y  As Integer
@@ -2144,30 +2009,29 @@ Public Sub Engine_MoveScreen(ByVal nHeading As E_Heading)
         Dim tX As Integer
 
         Dim tY As Integer
-    
+
         'Figure out which way to move
 100     Select Case nHeading
 
             Case E_Heading.NORTH
 102             y = -1
-        
+
 104         Case E_Heading.EAST
 106             X = 1
-        
+
 108         Case E_Heading.SOUTH
 110             y = 1
-        
+
 112         Case E_Heading.WEST
 114             X = -1
 
         End Select
-    
+
         'Fill temp pos
 116     tX = UserPos.X + X
 118     tY = UserPos.y + y
-    
+
         'Check to see if its out of bounds
-    
 120     If tX < MinXBorder Or tX > MaxXBorder Or tY < MinYBorder Or tY > MaxYBorder Then
             Exit Sub
         Else
@@ -2178,14 +2042,13 @@ Public Sub Engine_MoveScreen(ByVal nHeading As E_Heading)
 128         UserPos.y = tY
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Engine_MoveScreen_Err:
 130     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Engine_MoveScreen", Erl)
 
 132     Resume Next
-    
+
 End Sub
 
 Private Sub Char_Render(ByVal CharIndex As Long, _
@@ -2193,14 +2056,14 @@ Private Sub Char_Render(ByVal CharIndex As Long, _
                         ByVal PixelOffsetY As Integer, _
                         ByVal X As Byte, _
                         ByVal y As Byte)
+
         '***************************************************
         'Author: Juan Martín Sotuyo Dodero (Maraxus)
         'Last Modify Date: 12/03/04
         'Draw char's to screen without offcentering them
         '***************************************************
-    
         On Error GoTo Char_Render_Err
-    
+
         Dim Moved As Boolean
 
         Dim Pos   As Integer
@@ -2210,75 +2073,66 @@ Private Sub Char_Render(ByVal CharIndex As Long, _
         Dim color As Long
 
         Dim i     As Long
-    
+
 100     With CharList(CharIndex)
 
 102         If .Heading = 0 Then Exit Sub
-        
+
             'If done moving stop animation
 104         If Not Moved Then
-        
                 'Stop animations
 106             .Body.Walk(.Heading).Started = 0
 108             .Body.Walk(.Heading).FrameCounter = 1
-            
 110             .Escudo.ShieldWalk(.Heading).Started = 0
 112             .Escudo.ShieldWalk(.Heading).FrameCounter = 1
-            
 114             .Moving = False
 
             End If
 
 116         PixelOffsetX = PixelOffsetX + .MoveOffsetX
 118         PixelOffsetY = PixelOffsetY + .MoveOffsetY
-           
+
 120         If .Body.Walk(.Heading).grhindex Then
 
                 Dim colorz(3) As Long
 
                 'Draw Body
-                
 122             colorz(0) = MapData(X, y).light_value(0)
 124             colorz(1) = MapData(X, y).light_value(1)
 126             colorz(2) = MapData(X, y).light_value(2)
 128             colorz(3) = MapData(X, y).light_value(3)
-    
+
 130             If .Body.Walk(.Heading).grhindex Then
 132                 Call Draw_Grh(.Body.Walk(.Heading), PixelOffsetX, PixelOffsetY, 1, 1, MapData(X, y).light_value, False, X, y)
 
 134                 If .Head.Head(.Heading).grhindex Then Call Draw_Grh(.Head.Head(.Heading), PixelOffsetX + .Body.HeadOffset.X, PixelOffsetY + .Body.HeadOffset.y, 1, 0, MapData(X, y).light_value, False, X, y)
-
 136                 If .Casco.Head(.Heading).grhindex Then Call Draw_Grh(.Casco.Head(.Heading), PixelOffsetX + .Body.HeadOffset.X, PixelOffsetY + .Body.HeadOffset.y, 1, 0, MapData(X, y).light_value, False, X, y)
-
 138                 If .Arma.WeaponWalk(.Heading).grhindex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), PixelOffsetX, PixelOffsetY, 1, 1, MapData(X, y).light_value, False, X, y)
-
 140                 If .Escudo.ShieldWalk(.Heading).grhindex Then Call Draw_Grh(.Escudo.ShieldWalk(.Heading), PixelOffsetX, PixelOffsetY, 1, 1, MapData(X, y).light_value, False, X, y)
+
                     'Draw name over head
-            
                 End If
 
             End If
 
         End With
-    
-        Exit Sub
 
+        Exit Sub
 Char_Render_Err:
 142     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Char_Render", Erl)
 
 144     Resume Next
-    
+
 End Sub
 
 Public Sub Start()
-    
+
         On Error GoTo Start_Err
-    
+
 100     day_r_old = luz_dia(Hour(Time)).r
 102     day_g_old = luz_dia(Hour(Time)).g
 104     day_b_old = luz_dia(Hour(Time)).b
 106     base_light = ARGB(day_r_old, day_g_old, day_b_old, 255)
-    
 108     DoEvents
 110     vertList(0).X = 0
 112     vertList(0).y = 0
@@ -2304,7 +2158,7 @@ Public Sub Start()
 152     vertList(2).tv = 1
 154     vertList(3).tu = 1
 156     vertList(3).tv = 1
-    
+
         '    ColorBlanco = D3DColorRGBA(255, 255, 255, 255)
         '    ColorRojo = D3DColorRGBA(255, 0, 0, 255)
         '    ColorVerde = D3DColorRGBA(0, 255, 0, 255)
@@ -2312,7 +2166,6 @@ Public Sub Start()
         '    ColorNaranja = D3DColorRGBA(255, 165, 0, 255)
         '    ColorCian = D3DColorRGBA(0, 255, 255, 255)
         '    ColorAzul = D3DColorRGBA(0, 0, 255, 255)
-   
 158     Do While prgRun
 
 160         If FrmMain.WindowState <> vbMinimized And FrmMain.Visible = True Then
@@ -2324,42 +2177,40 @@ Public Sub Start()
             End If
 
 168         DoEvents
-            Rem Limitar FPS
 
+            Rem Limitar FPS
 170         While GetTickCount - lFrameLimiter < 10
 
 172             Sleep 5
             Wend
         Loop
 174     engine.Engine_Deinit
-    
         Exit Sub
-
 Start_Err:
 176     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Start", Erl)
 
 178     Resume Next
-    
+
 End Sub
 
 Public Sub SetCharacterFx(ByVal CharIndex As Integer, _
                           ByVal fX As Integer, _
                           ByVal Loops As Integer)
+
     '***************************************************
     'Author: Juan Martín Sotuyo Dodero (Maraxus)
     'Last Modify Date: 12/03/04
     'Sets an FX to the character.
     '***************************************************
-
 End Sub
 
 Public Sub Char_Move_by_Head(ByVal CharIndex As Integer, ByVal nHeading As E_Heading)
+
         '*****************************************************************
         'Starts the movement of a character in nHeading direction
         '*****************************************************************
-    
         On Error GoTo Char_Move_by_Head_Err
-    
+
         Dim addx As Integer
 
         Dim addy As Integer
@@ -2371,54 +2222,49 @@ Public Sub Char_Move_by_Head(ByVal CharIndex As Integer, ByVal nHeading As E_Hea
         Dim nX   As Integer
 
         Dim nY   As Integer
-    
+
 100     With CharList(CharIndex)
 102         X = .Pos.X
 104         y = .Pos.y
-        
+
             'Figure out which way to move
 106         Select Case nHeading
 
                 Case E_Heading.NORTH
 108                 addy = -1
-        
+
 110             Case E_Heading.EAST
 112                 addx = 1
-        
+
 114             Case E_Heading.SOUTH
 116                 addy = 1
-            
+
 118             Case E_Heading.WEST
 120                 addx = -1
 
             End Select
-        
+
 122         nX = X + addx
 124         nY = y + addy
-        
 126         MapData(nX, nY).CharIndex = CharIndex
 128         .Pos.X = nX
 130         .Pos.y = nY
 132         MapData(X, y).CharIndex = 0
-        
 134         .MoveOffsetX = -1 * (32 * addx)
 136         .MoveOffsetY = -1 * (32 * addy)
-        
 138         .Moving = 1
 140         .Heading = nHeading
-        
 142         .scrollDirectionX = addx
 144         .scrollDirectionY = addy
 
         End With
-    
-        Exit Sub
 
+        Exit Sub
 Char_Move_by_Head_Err:
 146     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Char_Move_by_Head", Erl)
 
 148     Resume Next
-    
+
 End Sub
 
 Public Sub Char_Move_by_Pos(ByVal CharIndex As Integer, _
@@ -2436,98 +2282,88 @@ Public Sub Char_Move_by_Pos(ByVal CharIndex As Integer, _
         Dim addy     As Integer
 
         Dim nHeading As E_Heading
-    
+
 100     With CharList(CharIndex)
 102         X = .Pos.X
 104         y = .Pos.y
-        
 106         MapData(X, y).CharIndex = 0
-        
 108         addx = nX - X
 110         addy = nY - y
-        
+
 112         If Sgn(addx) = 1 Then
 114             nHeading = E_Heading.EAST
 
             End If
-        
+
 116         If Sgn(addx) = -1 Then
 118             nHeading = E_Heading.WEST
 
             End If
-        
+
 120         If Sgn(addy) = -1 Then
 122             nHeading = E_Heading.NORTH
 
             End If
-        
+
 124         If Sgn(addy) = 1 Then
 126             nHeading = E_Heading.SOUTH
 
             End If
-        
+
 128         MapData(nX, nY).CharIndex = CharIndex
-        
 130         .Pos.X = nX
 132         .Pos.y = nY
-        
 134         .MoveOffsetX = -1 * (32 * addx)
 136         .MoveOffsetY = -1 * (32 * addy)
-        
 138         .Moving = 1
 140         .Heading = nHeading
-        
 142         .scrollDirectionX = Sgn(addx)
 144         .scrollDirectionY = Sgn(addy)
-        
-            'parche para que no medite cuando camina
 
+            'parche para que no medite cuando camina
         End With
-    
+
 End Sub
 
 Private Function EstaPCarea(ByVal CharIndex As Integer) As Boolean
-    
+
         On Error GoTo EstaPCarea_Err
 
 100     With CharList(CharIndex).Pos
 102         EstaPCarea = .X > UserPos.X - MinXBorder And .X < UserPos.X + MinXBorder And .y > UserPos.y - MinYBorder And .y < UserPos.y + MinYBorder
 
         End With
-    
-        Exit Function
 
+        Exit Function
 EstaPCarea_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.EstaPCarea", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Private Function Engine_FToDW(F As Single) As Long
+
         ' single > long
-    
         On Error GoTo Engine_FToDW_Err
-    
+
         Dim buf As D3DXBuffer
 
 100     Set buf = D3DX.CreateBuffer(4)
 102     D3DX.BufferSetData buf, 0, 4, 1, F
 104     D3DX.BufferGetData buf, 0, 4, 1, Engine_FToDW
-    
         Exit Function
-
 Engine_FToDW_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Engine_FToDW", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Private Function VectorToRGBA(Vec As D3DVECTOR, fHeight As Single) As Long
-    
+
         On Error GoTo VectorToRGBA_Err
-    
+
         Dim r As Integer, g As Integer, b As Integer, A As Integer
 
 100     r = 127 * Vec.X + 128
@@ -2535,18 +2371,16 @@ Private Function VectorToRGBA(Vec As D3DVECTOR, fHeight As Single) As Long
 104     b = 127 * Vec.Z + 128
 106     A = 255 * fHeight
 108     VectorToRGBA = D3DColorARGB(A, r, g, b)
-    
         Exit Function
-
 VectorToRGBA_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.VectorToRGBA", Erl)
 
 112     Resume Next
-    
+
 End Function
 
 Public Function Light_Remove(ByVal light_index As Long) As Boolean
-    
+
         On Error GoTo Light_Remove_Err
 
         '*****************************************************************
@@ -2560,19 +2394,18 @@ Public Function Light_Remove(ByVal light_index As Long) As Boolean
 104         Light_Remove = True
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Light_Remove_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Remove", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Function Light_Color_Value_Get(ByVal light_index As Long, _
                                       ByRef color_value As Long) As Boolean
-    
+
         On Error GoTo Light_Color_Value_Get_Err
 
         '*****************************************************************
@@ -2586,14 +2419,13 @@ Public Function Light_Color_Value_Get(ByVal light_index As Long, _
 104         Light_Color_Value_Get = True
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Light_Color_Value_Get_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Color_Value_Get", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Function Light_Create(ByVal map_x As Integer, _
@@ -2601,7 +2433,7 @@ Public Function Light_Create(ByVal map_x As Integer, _
                              Optional ByVal color_value As Long = &HFFFFFFFF, _
                              Optional ByVal range As Byte = 1, _
                              Optional ByVal id As Long) As Long
-    
+
         On Error GoTo Light_Create_Err
 
         '**************************************************************
@@ -2620,20 +2452,19 @@ Public Function Light_Create(ByVal map_x As Integer, _
 104         Light_Make Light_Create, map_x, map_y, color_value, range, id
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Light_Create_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Create", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Function Light_Move(ByVal light_index As Long, _
                            ByVal map_x As Integer, _
                            ByVal map_y As Integer) As Boolean
-    
+
         On Error GoTo Light_Move_Err
 
         '**************************************************************
@@ -2646,37 +2477,34 @@ Public Function Light_Move(ByVal light_index As Long, _
 
             'Make sure it's a legal move
 102         If InMapBounds(map_x, map_y) Then
-        
                 'Move it
 104             Light_Erase light_index
 106             light_list(light_index).map_x = map_x
 108             light_list(light_index).map_y = map_y
-    
 110             Light_Move = True
-            
+
             End If
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Light_Move_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Move", Erl)
 
 114     Resume Next
-    
+
 End Function
 
 Public Function Light_Move_By_Head(ByVal light_index As Long, _
                                    ByVal Heading As Byte) As Boolean
+
         '**************************************************************
         'Author: Juan Martín Sotuyo Dodero
         'Last Modify Date: 15/05/2002
         'Returns true if successful, else false
         '**************************************************************
-    
         On Error GoTo Light_Move_By_Head_Err
-    
+
         Dim map_x As Integer
 
         Dim map_y As Integer
@@ -2698,7 +2526,6 @@ Public Function Light_Move_By_Head(ByVal light_index As Long, _
 
         'Make sure it's a legal CharIndex
 104     If Light_Check(light_index) Then
-    
 106         map_x = light_list(light_index).map_x
 108         map_y = light_list(light_index).map_y
 
@@ -2706,43 +2533,39 @@ Public Function Light_Move_By_Head(ByVal light_index As Long, _
 
                 Case NORTH
 112                 addy = -1
-        
+
 114             Case EAST
 116                 addx = 1
-        
+
 118             Case SOUTH
 120                 addy = 1
-            
+
 122             Case WEST
 124                 addx = -1
 
             End Select
-        
+
 126         nX = map_x + addx
 128         nY = map_y + addy
-        
+
             'Make sure it's a legal move
 130         If InMapBounds(nX, nY) Then
-        
                 'Move it
 132             Light_Erase light_index
-
 134             light_list(light_index).map_x = nX
 136             light_list(light_index).map_y = nY
-    
 138             Light_Move_By_Head = True
-            
+
             End If
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Light_Move_By_Head_Err:
 140     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Move_By_Head", Erl)
 
 142     Resume Next
-    
+
 End Function
 
 Private Sub Light_Make(ByVal light_index As Long, _
@@ -2751,7 +2574,7 @@ Private Sub Light_Make(ByVal light_index As Long, _
                        ByVal rgb_value As Long, _
                        ByVal range As Long, _
                        Optional ByVal id As Long)
-    
+
         On Error GoTo Light_Make_Err
 
         '*****************************************************************
@@ -2767,27 +2590,23 @@ Private Sub Light_Make(ByVal light_index As Long, _
         End If
 
 106     light_count = light_count + 1
-    
         'Make active
 108     light_list(light_index).active = True
-    
 110     light_list(light_index).map_x = map_x
 112     light_list(light_index).map_y = map_y
 114     light_list(light_index).color = rgb_value
 116     light_list(light_index).range = range
 118     light_list(light_index).id = id
-    
         Exit Sub
-
 Light_Make_Err:
 120     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Make", Erl)
 
 122     Resume Next
-    
+
 End Sub
 
 Private Function Light_Check(ByVal light_index As Long) As Boolean
-    
+
         On Error GoTo Light_Check_Err
 
         '**************************************************************
@@ -2803,18 +2622,17 @@ Private Function Light_Check(ByVal light_index As Long) As Boolean
             End If
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Light_Check_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Check", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Sub Light_Render_All()
-    
+
         On Error GoTo Light_Render_All_Err
 
 100     LightA.LightRenderAll
@@ -2825,28 +2643,27 @@ Public Sub Light_Render_All()
         '
         '**************************************************************
         Dim loop_counter As Long
-            
+
 102     For loop_counter = 1 To light_count
-        
+
 104         If light_list(loop_counter).active Then
 106             Light_Render loop_counter
 
             End If
-    
-108     Next loop_counter
-    
-        Exit Sub
 
+108     Next loop_counter
+
+        Exit Sub
 Light_Render_All_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Render_All", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub Light_Render(ByVal light_index As Long)
+
         'menduz
-    
         On Error GoTo Light_Render_Err
 
         Dim min_x As Integer
@@ -2866,21 +2683,19 @@ Private Sub Light_Render(ByVal light_index As Long)
         Dim i     As Integer
 
         Dim color As Long
-    
+
         'Set up light borders
 100     min_x = light_list(light_index).map_x - light_list(light_index).range
 102     min_y = light_list(light_index).map_y - light_list(light_index).range
 104     max_x = light_list(light_index).map_x + light_list(light_index).range
 106     max_y = light_list(light_index).map_y + light_list(light_index).range
-    
         'Set color
 108     color = light_list(light_index).color
-    
 110     MapData(light_list(light_index).map_x, light_list(light_index).map_y).light_value(0) = color
 112     MapData(light_list(light_index).map_x, light_list(light_index).map_y).light_value(1) = color
 114     MapData(light_list(light_index).map_x, light_list(light_index).map_y).light_value(2) = color
 116     MapData(light_list(light_index).map_x, light_list(light_index).map_y).light_value(3) = color
-   
+
         'NE
 118     If InMapBounds(min_x, min_y) Then
 120         MapData(min_x, min_y).light_value(2) = color
@@ -2904,7 +2719,7 @@ Private Sub Light_Render(ByVal light_index As Long)
 132         MapData(min_x, max_y).light_value(3) = color
 
         End If
-    
+
         'Arrange borders
         'Upper border
 134     For X = min_x + 1 To max_x - 1
@@ -2916,7 +2731,7 @@ Private Sub Light_Render(ByVal light_index As Long)
             End If
 
 142     Next X
-    
+
         'Lower border
 144     For X = min_x + 1 To max_x - 1
 
@@ -2927,7 +2742,7 @@ Private Sub Light_Render(ByVal light_index As Long)
             End If
 
 152     Next X
-    
+
         'Left border
 154     For y = min_y + 1 To max_y - 1
 
@@ -2938,7 +2753,7 @@ Private Sub Light_Render(ByVal light_index As Long)
             End If
 
 162     Next y
-    
+
         'Right border
 164     For y = min_y + 1 To max_y - 1
 
@@ -2949,7 +2764,7 @@ Private Sub Light_Render(ByVal light_index As Long)
             End If
 
 172     Next y
-    
+
         'Set the inner part of the light
 174     For X = min_x + 1 To max_x - 1
 176         For y = min_y + 1 To max_y - 1
@@ -2964,14 +2779,13 @@ Private Sub Light_Render(ByVal light_index As Long)
 
 188         Next y
 190     Next X
-    
-        Exit Sub
 
+        Exit Sub
 Light_Render_Err:
 192     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Render", Erl)
 
 194     Resume Next
-    
+
 End Sub
 
 Private Function Light_Next_Open() As Long
@@ -2982,7 +2796,7 @@ Private Function Light_Next_Open() As Long
         '
         '*****************************************************************
         On Error GoTo ErrorHandler:
-    
+
 100     If light_last = 0 Then
 102         Light_Next_Open = 1
             Exit Function
@@ -2990,7 +2804,7 @@ Private Function Light_Next_Open() As Long
         End If
 
         Dim loopc As Long
-    
+
 104     loopc = 1
 
 106     Do Until light_list(loopc).active = False
@@ -3003,7 +2817,6 @@ Private Function Light_Next_Open() As Long
 
 112         loopc = loopc + 1
         Loop
-    
 114     Light_Next_Open = loopc
         Exit Function
 ErrorHandler:
@@ -3021,7 +2834,7 @@ Public Function Light_Find(ByVal id As Long) As Long
         On Error GoTo ErrorHandler:
 
         Dim loopc As Long
-    
+
 100     loopc = 1
 
 102     Do Until light_list(loopc).id = id
@@ -3034,7 +2847,6 @@ Public Function Light_Find(ByVal id As Long) As Long
 
 108         loopc = loopc + 1
         Loop
-    
 110     Light_Find = loopc
         Exit Function
 ErrorHandler:
@@ -3043,16 +2855,16 @@ ErrorHandler:
 End Function
 
 Public Function Light_Remove_All() As Boolean
+
         '*****************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 1/04/2003
         '
         '*****************************************************************
-    
         On Error GoTo Light_Remove_All_Err
-    
+
         Dim Index As Long
-    
+
 100     For Index = 1 To light_last
 
             'Make sure it's a legal index
@@ -3062,33 +2874,30 @@ Public Function Light_Remove_All() As Boolean
             End If
 
 106     Next Index
-    
-108     Light_Remove_All = True
-    
-        Exit Function
 
+108     Light_Remove_All = True
+        Exit Function
 Light_Remove_All_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Remove_All", Erl)
 
 112     Resume Next
-    
+
 End Function
 
 Private Sub Light_Destroy(ByVal light_index As Long)
+
         '**************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 10/07/2002
         '
         '**************************************************************
-    
         On Error GoTo Light_Destroy_Err
-    
+
         Dim temp As Light
-    
+
 100     Light_Erase light_index
-    
 102     light_list(light_index) = temp
-    
+
         'Update array size
 104     If light_index = light_last Then
 
@@ -3107,25 +2916,23 @@ Private Sub Light_Destroy(ByVal light_index As Long)
         End If
 
 116     light_count = light_count - 1
-    
         Exit Sub
-
 Light_Destroy_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Destroy", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub Light_Erase(ByVal light_index As Long)
+
         '***************************************'
         'Author: Juan Martín Sotuyo Dodero
         'Last modified: 3/31/2003
         'Correctly erases a light
         '***************************************'
-    
         On Error GoTo Light_Erase_Err
-    
+
         Dim min_x As Integer
 
         Dim min_y As Integer
@@ -3137,13 +2944,13 @@ Private Sub Light_Erase(ByVal light_index As Long)
         Dim X     As Integer
 
         Dim y     As Integer
-    
+
         'Set up light borders
 100     min_x = light_list(light_index).map_x - light_list(light_index).range
 102     min_y = light_list(light_index).map_y - light_list(light_index).range
 104     max_x = light_list(light_index).map_x + light_list(light_index).range
 106     max_y = light_list(light_index).map_y + light_list(light_index).range
-    
+
         'Arrange corners
         'NE
 108     If InMapBounds(min_x, min_y) Then
@@ -3168,7 +2975,7 @@ Private Sub Light_Erase(ByVal light_index As Long)
 122         MapData(min_x, max_y).light_value(3) = 0
 
         End If
-    
+
         'Arrange borders
         'Upper border
 124     For X = min_x + 1 To max_x - 1
@@ -3180,7 +2987,7 @@ Private Sub Light_Erase(ByVal light_index As Long)
             End If
 
 132     Next X
-    
+
         'Lower border
 134     For X = min_x + 1 To max_x - 1
 
@@ -3191,7 +2998,7 @@ Private Sub Light_Erase(ByVal light_index As Long)
             End If
 
 142     Next X
-    
+
         'Left border
 144     For y = min_y + 1 To max_y - 1
 
@@ -3202,7 +3009,7 @@ Private Sub Light_Erase(ByVal light_index As Long)
             End If
 
 152     Next y
-    
+
         'Right border
 154     For y = min_y + 1 To max_y - 1
 
@@ -3213,7 +3020,7 @@ Private Sub Light_Erase(ByVal light_index As Long)
             End If
 
 162     Next y
-    
+
         'Set the inner part of the light
 164     For X = min_x + 1 To max_x - 1
 166         For y = min_y + 1 To max_y - 1
@@ -3228,14 +3035,13 @@ Private Sub Light_Erase(ByVal light_index As Long)
 
 178         Next y
 180     Next X
-    
-        Exit Sub
 
+        Exit Sub
 Light_Erase_Err:
 182     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Light_Erase", Erl)
 
 184     Resume Next
-    
+
 End Sub
 
 Public Sub DrawInv()
@@ -3248,7 +3054,7 @@ Public Sub Draw_FilledBox(ByVal X As Integer, _
                           ByVal Height As Integer, _
                           color As Long, _
                           outlinecolor As Long)
-    
+
         On Error GoTo Draw_FilledBox_Err
 
         Static box_rect     As RECT
@@ -3262,17 +3068,16 @@ Public Sub Draw_FilledBox(ByVal X As Integer, _
         Static Vertex(3)    As TLVERTEX
 
         Static Vertex2(3)   As TLVERTEX
-    
+
 100     rgb_list(0) = color
 102     rgb_list(1) = color
 104     rgb_list(2) = color
 106     rgb_list(3) = color
-    
 108     rgb_list2(0) = outlinecolor
 110     rgb_list2(1) = outlinecolor
 112     rgb_list2(2) = outlinecolor
 114     rgb_list2(3) = outlinecolor
-    
+
 116     With box_rect
 118         .Bottom = y + Height
 120         .Left = X
@@ -3280,7 +3085,7 @@ Public Sub Draw_FilledBox(ByVal X As Integer, _
 124         .Top = y
 
         End With
-    
+
 126     With Outline
 128         .Bottom = y + Height + 2
 130         .Left = X - 2
@@ -3288,21 +3093,18 @@ Public Sub Draw_FilledBox(ByVal X As Integer, _
 134         .Top = y - 2
 
         End With
-    
+
 136     Geometry_Create_Box Vertex2(), Outline, Outline, rgb_list2(), 0, 0
 138     Geometry_Create_Box Vertex(), box_rect, box_rect, rgb_list(), 0, 0
-    
 140     D3DDevice.SetTexture 0, Nothing
 142     D3DDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, Vertex2(0), Len(Vertex2(0))
 144     D3DDevice.DrawPrimitiveUP D3DPT_TRIANGLESTRIP, 2, Vertex(0), Len(Vertex(0))
-    
         Exit Sub
-
 Draw_FilledBox_Err:
 146     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Draw_FilledBox", Erl)
 
 148     Resume Next
-    
+
 End Sub
 
 Private Sub Grh_Render_Advance(ByRef Grh As Grh, _
@@ -3327,7 +3129,7 @@ Private Sub Grh_Render_Advance(ByRef Grh As Grh, _
         Dim tile_height As Integer
 
         Dim grh_index   As Long
-    
+
         'Animation
 100     If Grh.Started Then
 102         Grh.FrameCounter = Grh.FrameCounter + (timerTicksPerFrame * Grh.speed)
@@ -3342,22 +3144,22 @@ Private Sub Grh_Render_Advance(ByRef Grh As Grh, _
             End If
 
         End If
-    
+
         'Figure out what frame to draw (always 1 if not animated)
 108     If Grh.FrameCounter = 0 Then Grh.FrameCounter = 1
 110     grh_index = GrhData(Grh.grhindex).Frames(Grh.FrameCounter)
-    
+
         'Center Grh over X, Y pos
 112     If GrhData(Grh.grhindex).TileWidth <> 1 Then
 114         screen_x = screen_x - Int(GrhData(Grh.grhindex).TileWidth * (32 \ 2)) + 32 \ 2
 
         End If
-    
+
 116     If GrhData(Grh.grhindex).TileHeight <> 1 Then
 118         screen_y = screen_y - Int(GrhData(Grh.grhindex).TileHeight * 32) + 32
 
         End If
-    
+
         'Draw it to device
 120     Device_Box_Textured_Render_Advance grh_index, screen_x, screen_y, GrhData(grh_index).pixelWidth, GrhData(grh_index).pixelHeight, rgb_list, GrhData(grh_index).sX, GrhData(grh_index).sY, Width, Height, alpha_blend, Grh.angle
 
@@ -3384,9 +3186,9 @@ Private Sub Grh_Render(ByRef Grh As Grh, _
         Dim tile_height As Integer
 
         Dim grh_index   As Long
-    
+
 100     If Grh.grhindex = 0 Then Exit Sub
-        
+
         'Animation
 102     If Grh.Started Then
 104         Grh.FrameCounter = Grh.FrameCounter + (timerTicksPerFrame * Grh.speed)
@@ -3409,7 +3211,7 @@ Private Sub Grh_Render(ByRef Grh As Grh, _
 
 116     If grh_index <= 0 Then Exit Sub
 118     If GrhData(grh_index).FileNum = 0 Then Exit Sub
-        
+
         'Modified by Augusto José Rando
         'Simplier function - according to basic ORE engine
 120     If h_centered Then
@@ -3419,7 +3221,7 @@ Private Sub Grh_Render(ByRef Grh As Grh, _
             End If
 
         End If
-    
+
 126     If v_centered Then
 128         If GrhData(Grh.grhindex).TileHeight <> 1 Then
 130             screen_y = screen_y - Int(GrhData(Grh.grhindex).TileHeight * 32) + 32
@@ -3427,14 +3229,14 @@ Private Sub Grh_Render(ByRef Grh As Grh, _
             End If
 
         End If
-    
+
         'Draw it to device
 132     Device_Box_Textured_Render grh_index, screen_x, screen_y, GrhData(grh_index).pixelWidth, GrhData(grh_index).pixelHeight, rgb_list(), GrhData(grh_index).sX, GrhData(grh_index).sY, alpha_blend, Grh.angle
 
 End Sub
 
 Private Function Grh_Check(ByVal grh_index As Long) As Boolean
-    
+
         On Error GoTo Grh_Check_Err
 
         '**************************************************************
@@ -3447,18 +3249,17 @@ Private Function Grh_Check(ByVal grh_index As Long) As Boolean
 102         Grh_Check = GrhData(grh_index).NumFrames
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Grh_Check_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Grh_Check", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Private Function Char_Check(ByVal char_index As Integer) As Boolean
-    
+
         On Error GoTo Char_Check_Err
 
         '**************************************************************
@@ -3471,14 +3272,13 @@ Private Function Char_Check(ByVal char_index As Integer) As Boolean
 102         Char_Check = (CharList(char_index).Heading > 0)
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Char_Check_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Char_Check", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Private Function Particle_Group_Next_Open() As Long
@@ -3491,13 +3291,13 @@ Private Function Particle_Group_Next_Open() As Long
         On Error GoTo ErrorHandler:
 
         Dim loopc As Long
-    
+
 100     If particle_group_last = 0 Then
 102         Particle_Group_Next_Open = 1
             Exit Function
 
         End If
-    
+
 104     loopc = 1
 
 106     Do Until particle_group_list(loopc).active = False
@@ -3510,7 +3310,6 @@ Private Function Particle_Group_Next_Open() As Long
 
 112         loopc = loopc + 1
         Loop
-    
 114     Particle_Group_Next_Open = loopc
         Exit Function
 ErrorHandler:
@@ -3519,7 +3318,7 @@ ErrorHandler:
 End Function
 
 Private Function Particle_Group_Check(ByVal particle_group_index As Long) As Boolean
-    
+
         On Error GoTo Particle_Group_Check_Err
 
         '**************************************************************
@@ -3535,14 +3334,13 @@ Private Function Particle_Group_Check(ByVal particle_group_index As Long) As Boo
             End If
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Particle_Group_Check_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Group_Check", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Function Particle_Group_Create(ByVal map_x As Integer, _
@@ -3570,6 +3368,7 @@ Public Function Particle_Group_Create(ByVal map_x As Integer, _
                                       Optional grav_strength As Long, _
                                       Optional bounce_strength As Long, _
                                       Optional ByVal X2 As Integer, Optional ByVal Y2 As Integer, Optional ByVal XMove As Boolean, Optional ByVal move_x1 As Integer, Optional ByVal move_x2 As Integer, Optional ByVal move_y1 As Integer, Optional ByVal move_y2 As Integer, Optional ByVal YMove As Boolean, Optional ByVal spin_speedH As Single, Optional ByVal spin As Boolean, Optional grh_resize As Boolean, Optional grh_resizex As Integer, Optional grh_resizey As Integer)
+
         '**************************************************************
         'Author: Aaron Perkins
         'Modified by: Ryan Cain (Onezero)
@@ -3578,9 +3377,8 @@ Public Function Particle_Group_Create(ByVal map_x As Integer, _
         'Modified by Juan Martín Sotuyo Dodero
         'Modified by Augusto José Rando
         '**************************************************************
-    
         On Error GoTo Particle_Group_Create_Err
-    
+
 100     If (map_x <> -1) And (map_y <> -1) Then
 102         If Map_Particle_Group_Get(map_x, map_y) = 0 Then
 104             Particle_Group_Create = Particle_Group_Next_Open
@@ -3593,18 +3391,17 @@ Public Function Particle_Group_Create(ByVal map_x As Integer, _
 110         Particle_Group_Make Particle_Group_Create, map_x, map_y, particle_count, stream_type, grh_index_list(), rgb_list(), alpha_blend, alive_counter, frame_speed, id, X1, Y1, angle, vecx1, vecx2, vecy1, vecy2, life1, life2, fric, spin_speedL, gravity, grav_strength, bounce_strength, X2, Y2, XMove, move_x1, move_x2, move_y1, move_y2, YMove, spin_speedH, spin, grh_resize, grh_resizex, grh_resizey
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Particle_Group_Create_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Group_Create", Erl)
 
 114     Resume Next
-    
+
 End Function
 
 Public Function Particle_Group_Remove(ByVal particle_group_index As Long) As Boolean
-    
+
         On Error GoTo Particle_Group_Remove_Err
 
         '*****************************************************************
@@ -3618,27 +3415,26 @@ Public Function Particle_Group_Remove(ByVal particle_group_index As Long) As Boo
 104         Particle_Group_Remove = True
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Particle_Group_Remove_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Group_Remove", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Function Particle_Group_Remove_All() As Boolean
+
         '*****************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 1/04/2003
         '
         '*****************************************************************
-    
         On Error GoTo Particle_Group_Remove_All_Err
-    
+
         Dim Index As Long
-    
+
 100     For Index = 1 To particle_group_last
 
             'Make sure it's a legal index
@@ -3648,16 +3444,14 @@ Public Function Particle_Group_Remove_All() As Boolean
             End If
 
 106     Next Index
-    
-108     Particle_Group_Remove_All = True
-    
-        Exit Function
 
+108     Particle_Group_Remove_All = True
+        Exit Function
 Particle_Group_Remove_All_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Group_Remove_All", Erl)
 
 112     Resume Next
-    
+
 End Function
 
 Public Function Particle_Group_Find(ByVal id As Long) As Long
@@ -3670,7 +3464,7 @@ Public Function Particle_Group_Find(ByVal id As Long) As Long
         On Error GoTo ErrorHandler:
 
         Dim loopc As Long
-    
+
 100     loopc = 1
 
 102     Do Until particle_group_list(loopc).id = id
@@ -3683,7 +3477,6 @@ Public Function Particle_Group_Find(ByVal id As Long) As Long
 
 108         loopc = loopc + 1
         Loop
-    
 110     Particle_Group_Find = loopc
         Exit Function
 ErrorHandler:
@@ -3692,19 +3485,19 @@ ErrorHandler:
 End Function
 
 Private Sub Particle_Group_Destroy(ByVal particle_group_index As Long)
+
         '**************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 10/07/2002
         '
         '**************************************************************
-    
         On Error GoTo Particle_Group_Destroy_Err
-    
+
         Dim temp As particle_group
-    
+
 100     MapData(particle_group_list(particle_group_index).map_x, particle_group_list(particle_group_index).map_y).particle_group = 0
 102     particle_group_list(particle_group_index) = temp
-    
+
         'Update array size
 104     If particle_group_index = particle_group_last Then
 
@@ -3723,14 +3516,12 @@ Private Sub Particle_Group_Destroy(ByVal particle_group_index As Long)
         End If
 
 116     particle_group_count = particle_group_count - 1
-    
         Exit Sub
-
 Particle_Group_Destroy_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Group_Destroy", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub Particle_Group_Make(ByVal particle_group_index As Long, _
@@ -3758,9 +3549,9 @@ Private Sub Particle_Group_Make(ByVal particle_group_index As Long, _
                                 Optional ByVal gravity As Boolean, _
                                 Optional grav_strength As Long, _
                                 Optional bounce_strength As Long, Optional ByVal X2 As Integer, Optional ByVal Y2 As Integer, Optional ByVal XMove As Boolean, Optional ByVal move_x1 As Integer, Optional ByVal move_x2 As Integer, Optional ByVal move_y1 As Integer, Optional ByVal move_y2 As Integer, Optional ByVal YMove As Boolean, Optional ByVal spin_speedH As Single, Optional ByVal spin As Boolean, Optional grh_resize As Boolean, Optional grh_resizex As Integer, Optional grh_resizey As Integer)
-    
+
         On Error GoTo Particle_Group_Make_Err
-                                
+
         '*****************************************************************
         'Author: Aaron Perkins
         'Modified by: Ryan Cain (Onezero)
@@ -3768,7 +3559,6 @@ Private Sub Particle_Group_Make(ByVal particle_group_index As Long, _
         'Makes a new particle effect
         'Modified by Juan Martín Sotuyo Dodero
         '*****************************************************************
-
         'Update array size
 100     If particle_group_index > particle_group_last Then
 102         particle_group_last = particle_group_index
@@ -3777,22 +3567,21 @@ Private Sub Particle_Group_Make(ByVal particle_group_index As Long, _
         End If
 
 106     particle_group_count = particle_group_count + 1
-    
         'Make active
 108     particle_group_list(particle_group_index).active = True
-    
+
         'Map pos
 110     If (map_x <> -1) And (map_y <> -1) Then
 112         particle_group_list(particle_group_index).map_x = map_x
 114         particle_group_list(particle_group_index).map_y = map_y
 
         End If
-    
+
         'Grh list
 116     ReDim particle_group_list(particle_group_index).grh_index_list(1 To UBound(grh_index_list))
 118     particle_group_list(particle_group_index).grh_index_list() = grh_index_list()
 120     particle_group_list(particle_group_index).grh_index_count = UBound(grh_index_list)
-    
+
         'Sets alive vars
 122     If alive_counter = -1 Then
 124         particle_group_list(particle_group_index).alive_counter = -1
@@ -3802,16 +3591,14 @@ Private Sub Particle_Group_Make(ByVal particle_group_index As Long, _
 130         particle_group_list(particle_group_index).never_die = False
 
         End If
-    
+
         'alpha blending
 132     particle_group_list(particle_group_index).alpha_blend = alpha_blend
-    
+
         'stream type
 134     If stream_type < 255 Then particle_group_list(particle_group_index).stream_type = stream_type
-    
         'speed
 136     particle_group_list(particle_group_index).frame_speed = frame_speed
-    
 138     particle_group_list(particle_group_index).X1 = X1
 140     particle_group_list(particle_group_index).Y1 = Y1
 142     particle_group_list(particle_group_index).X2 = X2
@@ -3836,42 +3623,37 @@ Private Sub Particle_Group_Make(ByVal particle_group_index As Long, _
 180     particle_group_list(particle_group_index).move_x2 = move_x2
 182     particle_group_list(particle_group_index).move_y1 = move_y1
 184     particle_group_list(particle_group_index).move_y2 = move_y2
-    
 186     particle_group_list(particle_group_index).rgb_list(0) = rgb_list(0)
 188     particle_group_list(particle_group_index).rgb_list(1) = rgb_list(1)
 190     particle_group_list(particle_group_index).rgb_list(2) = rgb_list(2)
 192     particle_group_list(particle_group_index).rgb_list(3) = rgb_list(3)
-    
 194     particle_group_list(particle_group_index).grh_resize = grh_resize
 196     particle_group_list(particle_group_index).grh_resizex = grh_resizex
 198     particle_group_list(particle_group_index).grh_resizey = grh_resizey
-    
         'handle
 200     particle_group_list(particle_group_index).id = id
-    
         'create particle stream
 202     particle_group_list(particle_group_index).particle_count = particle_count
 204     ReDim particle_group_list(particle_group_index).particle_stream(1 To particle_count)
-    
+
         'Escribo La particula en el mapdata(x,y).particle_group :P
 206     If (map_x <> -1) And (map_y <> -1) Then
 208         MapData(map_x, map_y).particle_group = particle_group_index
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Particle_Group_Make_Err:
 210     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Group_Make", Erl)
 
 212     Resume Next
-    
+
 End Sub
 
 Private Sub Particle_Group_Render(ByVal particle_group_index As Long, _
                                   ByVal screen_x As Integer, _
                                   ByVal screen_y As Integer)
-    
+
         On Error GoTo Particle_Group_Render_Err
 
         '*****************************************************************
@@ -3886,16 +3668,14 @@ Private Sub Particle_Group_Render(ByVal particle_group_index As Long, _
         Dim temp_rgb(0 To 3) As Long
 
         Dim no_move          As Boolean
-    
-        'Set colors
 
+        'Set colors
 100     temp_rgb(0) = particle_group_list(particle_group_index).rgb_list(0)
 102     temp_rgb(1) = particle_group_list(particle_group_index).rgb_list(1)
 104     temp_rgb(2) = particle_group_list(particle_group_index).rgb_list(2)
 106     temp_rgb(3) = particle_group_list(particle_group_index).rgb_list(3)
-    
+
 108     If particle_group_list(particle_group_index).alive_counter Then
-    
             'See if it is time to move a particle
 110         particle_group_list(particle_group_index).frame_counter = particle_group_list(particle_group_index).frame_counter + timerTicksPerFrame
 
@@ -3906,20 +3686,17 @@ Private Sub Particle_Group_Render(ByVal particle_group_index As Long, _
 118             no_move = True
 
             End If
-    
+
             'If it's still alive render all the particles inside
 120         For loopc = 1 To particle_group_list(particle_group_index).particle_count
-        
+
                 Dim i As Byte
 
                 '  Debug.Print particle_group_list(particle_group_index).grh_index_count
-       
                 ' For i = 1 To particle_group_list(particle_group_index).grh_index_count
                 'Debug.Print particle_group_list(particle_group_index).grh_index_list(i)
                 '   Next i
-
                 ' Debug.Print particle_group_list(particle_group_index).grh_index_list(RandomNumber2(1, particle_group_list(particle_group_index).grh_index_count))
-        
 122             Particle_Render particle_group_list(particle_group_index).particle_stream(loopc), _
                    screen_x, screen_y, _
                    particle_group_list(particle_group_index).grh_index_list(1), _
@@ -3937,9 +3714,8 @@ Private Sub Particle_Group_Render(ByVal particle_group_index As Long, _
                    particle_group_list(particle_group_index).move_y1, particle_group_list(particle_group_index).move_y2, _
                    particle_group_list(particle_group_index).YMove, particle_group_list(particle_group_index).spin_speedH, _
                    particle_group_list(particle_group_index).spin, particle_group_list(particle_group_index).grh_resize, particle_group_list(particle_group_index).grh_resizex, particle_group_list(particle_group_index).grh_resizey
-                            
 124         Next loopc
-        
+
 126         If no_move = False Then
 
                 'Update the group alive counter
@@ -3949,21 +3725,19 @@ Private Sub Particle_Group_Render(ByVal particle_group_index As Long, _
                 End If
 
             End If
-    
+
         Else
             'If it's dead destroy it
-   
 132         Particle_Group_Destroy particle_group_index
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Particle_Group_Render_Err:
 134     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Group_Render", Erl)
 
 136     Resume Next
-    
+
 End Sub
 
 Private Sub Particle_Render(ByRef temp_particle As Particle, _
@@ -3991,11 +3765,10 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
                             Optional ByVal Y2 As Integer, _
                             Optional ByVal XMove As Boolean, _
                             Optional ByVal move_x1 As Integer, Optional ByVal move_x2 As Integer, Optional ByVal move_y1 As Integer, Optional ByVal move_y2 As Integer, Optional ByVal YMove As Boolean, Optional ByVal spin_speedH As Single, Optional ByVal spin As Boolean, Optional grh_resize As Boolean, Optional grh_resizex As Integer, Optional grh_resizey As Integer)
-    
-        On Error GoTo Particle_Render_Err
-                           
-        '**************************************************************
 
+        On Error GoTo Particle_Render_Err
+
+        '**************************************************************
         'Author: Aaron Perkins
         'Modified by: Ryan Cain (Onezero)
         'Modified by: Juan Martín Sotuyo Dodero
@@ -4033,21 +3806,20 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
 132                 temp_particle.angle = 0
 
                 End If
-            
+
 134             If XMove = True Then temp_particle.vector_x = RandomNumber(move_x1, move_x2)
 136             If YMove = True Then temp_particle.vector_y = RandomNumber(move_y1, move_y2)
 
             End If
-        
+
             'Add in vector
 138         temp_particle.X = temp_particle.X + (temp_particle.vector_x \ temp_particle.friction)
 140         temp_particle.y = temp_particle.y + (temp_particle.vector_y \ temp_particle.friction)
-    
             'decrement counter
 142         temp_particle.alive_counter = temp_particle.alive_counter - 1
 
         End If
-    
+
 144     temp_particle.grh_resize = grh_resize
 146     temp_particle.grh_resizex = grh_resizex
 148     temp_particle.grh_resizey = grh_resizey
@@ -4066,18 +3838,17 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
 158         Grh_Render temp_particle.Grh, temp_particle.X + screen_x, temp_particle.y + screen_y, rgb_list(), True, True, alpha_blend
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Particle_Render_Err:
 160     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Render", Erl)
 
 162     Resume Next
-    
+
 End Sub
 
 Public Function Particle_Type_Get(ByVal particle_Index As Long) As Long
-    
+
         On Error GoTo Particle_Type_Get_Err
 
         '*****************************************************************
@@ -4089,19 +3860,18 @@ Public Function Particle_Type_Get(ByVal particle_Index As Long) As Long
 102         Particle_Type_Get = particle_group_list(particle_Index).stream_type
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Particle_Type_Get_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Particle_Type_Get", Erl)
 
 106     Resume Next
-    
+
 End Function
 
 Public Function Map_Particle_Group_Get(ByVal map_x As Integer, _
                                        ByVal map_y As Integer) As Long
-    
+
         On Error GoTo Map_Particle_Group_Get_Err
 
         '*****************************************************************
@@ -4115,14 +3885,13 @@ Public Function Map_Particle_Group_Get(ByVal map_x As Integer, _
 104         Map_Particle_Group_Get = 0
 
         End If
-    
-        Exit Function
 
+        Exit Function
 Map_Particle_Group_Get_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Map_Particle_Group_Get", Erl)
 
 108     Resume Next
-    
+
 End Function
 
 Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
@@ -4131,7 +3900,6 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
         'Author: Torres Patricio(Pato)
         'Last modified:12/03/11
         '*************************************************
-    
         Dim D3DWindow        As D3DPRESENT_PARAMETERS
 
         Dim y                As Long     'Keeps track of where on map we are
@@ -4156,14 +3924,12 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 106     viewport.MaxZ = -1
 108     D3DDevice.SetViewport viewport
 110     Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 0#, 0)
-    
 112     Call D3DDevice.BeginScene
-    
 114     DoEvents
 
 116     For y = 1 To 100
 118         For X = 1 To 100
-        
+
                 'Layer 1 **********************************
 120             If MapData(X, y).Graphic(1).grhindex <> 0 Then
 122                 Call Draw_Grh(MapData(X, y).Graphic(1), (X - 1) * 32 + TilePixelWidth - 35, (y - 1) * 32 + TilePixelHeight - 35, 0, 1, MapData(X, y).light_value())
@@ -4171,14 +3937,13 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                 End If
 
                 '******************************************
-        
 124         Next X
 126     Next y
-    
+
         'Draw floor layer 2
 128     For y = 1 To 100
 130         For X = 1 To 100
-        
+
                 'Layer 2 **********************************
 132             If (MapData(X, y).Graphic(2).grhindex <> 0) And VerCapa2 Then
 134                 Call Draw_Grh(MapData(X, y).Graphic(2), (X - 1) * 32 + TilePixelWidth - 35, (y - 1) * 32 + TilePixelHeight - 35, 1, 1, MapData(X, y).light_value())
@@ -4186,19 +3951,17 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                 End If
 
                 '******************************************
-        
 136         Next X
 138     Next y
 
         'Draw Transparent Layers
 140     For y = 1 To 100
 142         For X = 1 To 100
-                
 144             PixelOffsetXTemp = (X - 1) * 32 + TilePixelWidth
 146             PixelOffsetYTemp = (y - 1) * 32 + TilePixelHeight
-        
+
 148             With MapData(X, y)
-            
+
                     'Object Layer **********************************
 150                 If (.ObjGrh.grhindex <> 0) And VerObjetos Then
 152                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 1, MapData(X, y).light_value())
@@ -4206,7 +3969,6 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                     End If
 
                     '***********************************************
-            
                     'Layer 3 *****************************************
 154                 If (.Graphic(3).grhindex <> 0) And VerCapa3 Then
 156                     Call Draw_Grh(.Graphic(3), PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 1, MapData(X, y).light_value())
@@ -4214,28 +3976,25 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                     End If
 
                     '************************************************
-            
                 End With
 
 158         Next X
 160     Next y
-    
+
         'Draw layer 4
 162     For y = 1 To 100
 164         For X = 1 To 100
 
 166             With MapData(X, y)
-            
+
                     'Layer 4 **********************************
 168                 If (.Graphic(4).grhindex <> 0) And VerCapa4 Then
-                    
                         'Draw
 170                     Call Draw_Grh(.Graphic(4), (X - 1) * 32 + TilePixelWidth - 35, (y - 1) * 32 + TilePixelHeight - 35, 1, 1, MapData(X, y).light_value())
-                    
+
                     End If
 
                     '**********************************
-            
                 End With
 
 172         Next X
@@ -4248,18 +4007,16 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 180             With MapData(X, y)
 182                 PixelOffsetXTemp = (X - 1) * 32 + TilePixelWidth
 184                 PixelOffsetYTemp = (y - 1) * 32 + TilePixelHeight
-            
                     '**********************************
 186                 Grh.FrameCounter = 1
 188                 Grh.Started = 0
 
 190                 If (.TileExit.Map <> 0) And VerTranslados Then
 192                     Grh.grhindex = 3
-                
 194                     Call Draw_Grh(Grh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 0, MapData(X, y).light_value())
 
                     End If
-            
+
                     'Show blocked tiles
 196                 If (.Blocked = 1) And VerBlockeados Then
 198                     Grh.grhindex = 4
@@ -4268,7 +4025,6 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                     End If
 
                     '******************************************
-            
                 End With
 
 202         Next X
@@ -4277,7 +4033,7 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 206     ToWorldMap2 = True
 208     DoEvents
 210     Call D3DDevice.EndScene
-    
+
 212     With srcRect
 
 214         If ConBordes Then
@@ -4294,11 +4050,11 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
             End If
 
         End With
-    
+
 232     With destRect
 234         .Left = 0
 236         .Top = 0
-        
+
 238         If ConBordes Then
 240             .Right = 3200
 242             .Bottom = 3200
@@ -4309,11 +4065,10 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
             End If
 
         End With
-    
+
 248     If ConBordes Then
 250         FrmRender.picMap.Width = 800
 252         FrmRender.picMap.Height = 800
-
         Else
 
 254         If FrmRender.OptMapasMundo.Value = True Then
@@ -4335,59 +4090,55 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
             End If
 
         End If
-    
-272     Call D3DDevice.Present(srcRect, ByVal 0, FrmRender.picMap.hWnd, ByVal 0)
 
+272     Call D3DDevice.Present(srcRect, ByVal 0, FrmRender.picMap.hWnd, ByVal 0)
 274     viewport.Width = FrmMain.renderer.ScaleWidth
 276     viewport.Height = FrmMain.renderer.ScaleHeight
 278     viewport.MinZ = 1
 280     viewport.MaxZ = -1
 282     D3DDevice.SetViewport viewport
-    
         '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
         '''''''''''''''''''''''''''''Guardo la imagen''''''''''''''''''''''''''''
         '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 284     Call FrmRender.Capturar_Imagen(FrmRender.picMap, FrmRender.picMap)
-     
+
         'Si no existe la carpeta de MiniMapas, la hacemos.
 286     If Not FileExist(App.Path & "\Render\", vbDirectory) Then
 288         Call MkDir(App.Path & "\Render\")
 
         End If
-    
+
 290     If Not FileExist(App.Path & "\Mapas\", vbDirectory) Then
 292         Call MkDir(App.Path & "\Mapas\")
 
         End If
-    
+
 294     If Not FileExist(App.Path & "\Recursos\", vbDirectory) Then
 296         Call MkDir(App.Path & "\Recursos\")
 
         End If
-    
+
 298     If Not FileExist(App.Path & "\Recursos\minimapas\", vbDirectory) Then
 300         Call MkDir(App.Path & "\Recursos\minimapas\")
 
         End If
-    
+
 302     If FrmRender.OptMinimapasWE.Value = True Then
 304         SavePicture FrmRender.picMap.Picture, App.Path & "\Render\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
-    
+
 306     If FrmRender.OptMapasMundo.Value = True Then
 308         SavePicture FrmRender.picMap.Picture, App.Path & "\Mapas\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
-    
+
 310     If FrmRender.OptMinimapas100.Value = True Then
 312         SavePicture FrmRender.picMap.Picture, App.Path & "\recursos\minimapas\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
 
         '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-    
         Exit Sub
-    
-End Sub
 
+End Sub

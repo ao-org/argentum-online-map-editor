@@ -653,24 +653,22 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cCapas_Click()
-    
-        On Error GoTo cCapas_Click_Err
-    
-100     FrmMain.cCapas.ListIndex = cCapas.ListIndex
-    
-        Exit Sub
 
+        On Error GoTo cCapas_Click_Err
+
+100     FrmMain.cCapas.ListIndex = cCapas.ListIndex
+        Exit Sub
 cCapas_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.cCapas_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Combo1_Click()
-    
+
         On Error GoTo Combo1_Click_Err
-    
+
 100     List1.Clear
 
         Dim i As Long
@@ -683,20 +681,19 @@ Private Sub Combo1_Click()
             End If
 
 108     Next i
-    
-        Exit Sub
 
+        Exit Sub
 Combo1_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.Combo1_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub Command1_Click()
-    
+
         On Error GoTo Command1_Click_Err
-            
+
         Dim cantidad As Long
 
         Dim bloquear As Byte
@@ -713,7 +710,6 @@ Private Sub Command1_Click()
 
 102     If cantidad <= 0 Then Exit Sub
 104     bloquear = check1
-
 106     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
 
 108     For i = 1 To cantidad
@@ -721,7 +717,6 @@ Private Sub Command1_Click()
 112         y = RandomNumber(11, 90)
 
 114         If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
-
 116             MapData(X, y).Blocked = bloquear
 118             MapData(X, y).Graphic(cCapas).grhindex = 1
 120             InitGrh MapData(X, y).Graphic(cCapas), Ambientaciones(ReadField(2, List1.List(List1.ListIndex), Asc("#"))).grhindex
@@ -733,34 +728,30 @@ Private Sub Command1_Click()
 124     Next i
 
 126     MapInfo.Changed = 1
-    
         Exit Sub
-
 Command1_Click_Err:
 128     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.Command1_Click", Erl)
 
 130     Resume Next
-    
+
 End Sub
 
 Private Sub Form_Load()
-    
+
         On Error GoTo Form_Load_Err
-    
+
 100     Call LeerAmbientaciones
 102     Combo1.ListIndex = 0
-    
         Exit Sub
-
 Form_Load_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.Form_Load", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub List1_Click()
-    
+
         On Error GoTo List1_Click_Err
 
 100     If FrmMain.cSeleccionarSuperficie.Enabled = False Then
@@ -785,42 +776,37 @@ Private Sub List1_Click()
 126     modPaneles.VerFuncion 0, True
 128     FrmMain.cSeleccionarSuperficie.Value = True
 130     Call FrmMain.cSeleccionarSuperficie_Click
-    
         Exit Sub
-
 List1_Click_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.List1_Click", Erl)
 
 134     Resume Next
-    
+
 End Sub
 
 Private Sub List1_DblClick()
-    
+
         On Error GoTo List1_DblClick_Err
-    
+
         Dim Index As Long
 
 100     Call FrmMain.SelectPanel_Click(0)
 102     modPaneles.VerFuncion 0, True
 104     FrmMain.cSeleccionarSuperficie.Enabled = True
-
         'index = ReadField(1, List1.List(List1.ListIndex), Asc("-"))
         'FrmMain.cGrh.Text = Ambientaciones(index).grhindex
-    
         Exit Sub
-
 List1_DblClick_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.List1_DblClick", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub Option1_Click()
-    
+
         On Error GoTo Option1_Click_Err
-    
+
 100     tp1(0).Tag = "357"
 102     tp1(1).Tag = "366"
 104     tp1(2).Tag = "359"
@@ -830,7 +816,6 @@ Private Sub Option1_Click()
 112     tp1(6).Tag = "356"
 114     tp1(7).Tag = "367"
 116     tp1(8).Tag = "358"
-
 118     tp2(0).Tag = "364"
 120     tp2(1).Tag = "367"
 122     tp2(2).Tag = "361"
@@ -840,20 +825,18 @@ Private Sub Option1_Click()
 130     tp2(6).Tag = "363"
 132     tp2(7).Tag = "366"
 134     tp2(8).Tag = "360"
-    
         Exit Sub
-
 Option1_Click_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.Option1_Click", Erl)
 
 138     Resume Next
-    
+
 End Sub
 
 Private Sub Option2_Click()
-    
+
         On Error GoTo Option2_Click_Err
-    
+
 100     tp1(0).Tag = "369"
 102     tp1(1).Tag = "374"
 104     tp1(2).Tag = "371"
@@ -863,7 +846,6 @@ Private Sub Option2_Click()
 112     tp1(6).Tag = "368"
 114     tp1(7).Tag = "379"
 116     tp1(8).Tag = "370"
-
 118     tp2(0).Tag = "377"
 120     tp2(1).Tag = "379"
 122     tp2(2).Tag = "373"
@@ -873,20 +855,18 @@ Private Sub Option2_Click()
 130     tp2(6).Tag = "376"
 132     tp2(7).Tag = "374"
 134     tp2(8).Tag = "372"
-    
         Exit Sub
-
 Option2_Click_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.Option2_Click", Erl)
 
 138     Resume Next
-    
+
 End Sub
 
 Private Sub Option3_Click()
-    
+
         On Error GoTo Option3_Click_Err
-    
+
 100     tp1(0).Tag = "658"
 102     tp1(1).Tag = "667"
 104     tp1(2).Tag = "660"
@@ -896,7 +876,6 @@ Private Sub Option3_Click()
 112     tp1(6).Tag = "657"
 114     tp1(7).Tag = "668"
 116     tp1(8).Tag = "659"
-
 118     tp2(0).Tag = "665"
 120     tp2(1).Tag = "668"
 122     tp2(2).Tag = "662"
@@ -906,13 +885,10 @@ Private Sub Option3_Click()
 130     tp2(6).Tag = "664"
 132     tp2(7).Tag = "667"
 134     tp2(8).Tag = "661"
-    
         Exit Sub
-
 Option3_Click_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "AmbientacionesForm.Option3_Click", Erl)
 
 138     Resume Next
-    
-End Sub
 
+End Sub
