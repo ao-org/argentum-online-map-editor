@@ -834,7 +834,7 @@ Public Sub PegarSeleccionCapa2()
 126             DeSeleccionMap(X, y).OBJInfo.Amount = MapData(X + SobreX, y + SobreY).OBJInfo.Amount
 128             DeSeleccionMap(X, y).ObjGrh.grhindex = MapData(X + SobreX, y + SobreY).ObjGrh.grhindex
 130             DeSeleccionMap(X, y).Graphic(1).grhindex = MapData(X + SobreX, y + SobreY).Graphic(1).grhindex
-                '            DeSeleccionMap(X, y).Graphic(3).grhindex = MapData(X + SobreX, y + SobreY).Graphic(3).grhindex
+                'DeSeleccionMap(X, y).Graphic(3).grhindex = MapData(X + SobreX, y + SobreY).Graphic(3).grhindex
                 'DeSeleccionMap(X, Y).Graphic(4).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(4).grhindex
 132             DeSeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
 134             DeSeleccionMap(X, y).TileExit.X = MapData(X + SobreX, y + SobreY).TileExit.X
@@ -857,8 +857,8 @@ Public Sub PegarSeleccionCapa2()
 160             SeleccionMap(X, y).OBJInfo.Amount = MapData(X + SobreX, y + SobreY).OBJInfo.Amount
 162             SeleccionMap(X, y).ObjGrh.grhindex = MapData(X + SobreX, y + SobreY).ObjGrh.grhindex
 164             SeleccionMap(X, y).Graphic(1).grhindex = MapData(X + SobreX, y + SobreY).Graphic(1).grhindex
-                '            SeleccionMap(X, y).Graphic(3).grhindex = MapData(X + SobreX, y + SobreY).Graphic(3).grhindex
-                ' SeleccionMap(X, Y).Graphic(4).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(4).grhindex
+                'SeleccionMap(X, y).Graphic(3).grhindex = MapData(X + SobreX, y + SobreY).Graphic(3).grhindex
+                'SeleccionMap(X, Y).Graphic(4).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(4).grhindex
 166             MapData(X + SobreX, y + SobreY) = SeleccionMap(X, y)
 168             MapData(X + SobreX, y + SobreY).NPCIndex = 0
 170             MapData(X + SobreX, y + SobreY).Blocked = 0
@@ -1230,24 +1230,26 @@ Public Sub CopiarSeleccionCasa()
         'podria usar copy mem , pero por las dudas no XD
         On Error GoTo CopiarSeleccionCasa_Err
 
-100     SeleccionIX = 65
-102     SeleccionFX = 74
-104     SeleccionIY = 23
-106     SeleccionFY = 30
+        If FrmMain.OptElfos(0).Value = True Then
+            SeleccionIX = 36
+            SeleccionIY = 66
+            SeleccionFX = 45
+            SeleccionFY = 73
+        ElseIf FrmMain.OptElfos(1).Value = True Then
+            SeleccionIX = 17
+            SeleccionIY = 56
+            SeleccionFX = 30
+            SeleccionFY = 66
+        End If
 
         Dim X As Integer
 
         Dim y As Integer
 
-        'Debug.Print
 108     Seleccionando = False
 110     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
 112     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
-        '    Debug.Print SeleccionIX
-        '    Debug.Print SeleccionFX
-        '
-        '    Debug.Print SeleccionIY
-        '    Debug.Print SeleccionFY
+
 114     ReDim SeleccionMap(SeleccionAncho, SeleccionAlto) As MapBlock
 
 116     For X = 0 To SeleccionAncho - 1
@@ -1255,7 +1257,7 @@ Public Sub CopiarSeleccionCasa()
 120             SeleccionMap(X, y) = MapData(X + SeleccionIX, y + SeleccionIY)
             Next
         Next
-        'MapInfo.Changed = 1
+        MapInfo.Changed = 1
         Exit Sub
 CopiarSeleccionCasa_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.CopiarSeleccionCasa", Erl)
@@ -1282,10 +1284,6 @@ Public Sub CopiarSeleccion()
 100     Seleccionando = False
 102     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
 104     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
-106     Debug.Print SeleccionIX
-108     Debug.Print SeleccionFX
-110     Debug.Print SeleccionIY
-112     Debug.Print SeleccionFY
 
 114     If SeleccionFY = 0 And SeleccionIY = 0 And SeleccionFX = 0 And SeleccionIX = 0 Then Exit Sub
 116     ReDim SeleccionMap(SeleccionAncho, SeleccionAlto) As MapBlock
