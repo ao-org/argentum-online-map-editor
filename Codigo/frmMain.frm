@@ -17,6 +17,48 @@ Begin VB.Form FrmMain
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   1622
    Visible         =   0   'False
+   Begin VB.Frame FraCasas 
+      BackColor       =   &H80000000&
+      Caption         =   "Casas"
+      Height          =   375
+      Left            =   18975
+      TabIndex        =   196
+      Top             =   1125
+      Width           =   3015
+      Begin VB.OptionButton OptElfos 
+         BackColor       =   &H80000000&
+         Caption         =   "Elfos"
+         Height          =   190
+         Index           =   1
+         Left            =   2160
+         TabIndex        =   198
+         Top             =   120
+         Value           =   -1  'True
+         Width           =   735
+      End
+      Begin VB.OptionButton OptElfos 
+         BackColor       =   &H80000000&
+         Caption         =   "Nix"
+         Height          =   190
+         Index           =   0
+         Left            =   1200
+         TabIndex        =   197
+         Top             =   120
+         Width           =   735
+      End
+   End
+   Begin VB.PictureBox Picture4 
+      BackColor       =   &H8000000B&
+      Height          =   1095
+      Left            =   22680
+      Picture         =   "frmMain.frx":628A
+      ScaleHeight     =   1035
+      ScaleWidth      =   1035
+      TabIndex        =   195
+      TabStop         =   0   'False
+      Top             =   3360
+      Width           =   1095
+   End
    Begin VB.TextBox StatTxt 
       Alignment       =   2  'Center
       Appearance      =   0  'Flat
@@ -38,7 +80,7 @@ Begin VB.Form FrmMain
       ScrollBars      =   2  'Vertical
       TabIndex        =   5
       TabStop         =   0   'False
-      Text            =   "frmMain.frx":628A
+      Text            =   "frmMain.frx":92CE
       Top             =   6360
       Width           =   4395
    End
@@ -92,7 +134,7 @@ Begin VB.Form FrmMain
       Index           =   23
       Left            =   22320
       TabIndex        =   193
-      Top             =   2760
+      Top             =   2520
       Width           =   1815
       _ExtentX        =   3201
       _ExtentY        =   661
@@ -373,7 +415,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   3
          Left            =   600
-         Picture         =   "frmMain.frx":62CA
+         Picture         =   "frmMain.frx":930E
          Style           =   1  'Graphical
          TabIndex        =   147
          Top             =   720
@@ -392,7 +434,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   2
          Left            =   840
-         Picture         =   "frmMain.frx":65B1
+         Picture         =   "frmMain.frx":95F5
          Style           =   1  'Graphical
          TabIndex        =   146
          Top             =   480
@@ -411,7 +453,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   1
          Left            =   360
-         Picture         =   "frmMain.frx":68A0
+         Picture         =   "frmMain.frx":98E4
          Style           =   1  'Graphical
          TabIndex        =   145
          Top             =   480
@@ -430,7 +472,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   0
          Left            =   600
-         Picture         =   "frmMain.frx":6B90
+         Picture         =   "frmMain.frx":9BD4
          Style           =   1  'Graphical
          TabIndex        =   144
          Top             =   240
@@ -459,7 +501,7 @@ Begin VB.Form FrmMain
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         Image           =   "frmMain.frx":6E82
+         Image           =   "frmMain.frx":9EC6
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -485,7 +527,7 @@ Begin VB.Form FrmMain
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         Image           =   "frmMain.frx":7AD4
+         Image           =   "frmMain.frx":AB18
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -511,7 +553,7 @@ Begin VB.Form FrmMain
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         Image           =   "frmMain.frx":8726
+         Image           =   "frmMain.frx":B76A
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -537,7 +579,7 @@ Begin VB.Form FrmMain
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         Image           =   "frmMain.frx":9378
+         Image           =   "frmMain.frx":C3BC
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -649,7 +691,7 @@ Begin VB.Form FrmMain
          Index           =   8
          Left            =   240
          TabIndex        =   157
-         Top             =   3720
+         Top             =   3840
          Visible         =   0   'False
          Width           =   1815
          _ExtentX        =   3201
@@ -676,7 +718,7 @@ Begin VB.Form FrmMain
          Index           =   9
          Left            =   240
          TabIndex        =   158
-         Top             =   3000
+         Top             =   2760
          Width           =   1815
          _ExtentX        =   3201
          _ExtentY        =   661
@@ -702,7 +744,7 @@ Begin VB.Form FrmMain
          Index           =   10
          Left            =   240
          TabIndex        =   159
-         Top             =   3360
+         Top             =   3480
          Visible         =   0   'False
          Width           =   1815
          _ExtentX        =   3201
@@ -911,7 +953,7 @@ Begin VB.Form FrmMain
          Index           =   20
          Left            =   240
          TabIndex        =   170
-         Top             =   2280
+         Top             =   3120
          Visible         =   0   'False
          Width           =   1815
          _ExtentX        =   3201
@@ -935,7 +977,7 @@ Begin VB.Form FrmMain
       End
    End
    Begin VB.CheckBox Check6 
-      BackColor       =   &H00C0C0C0&
+      BackColor       =   &H80000000&
       Caption         =   "Techos transparentes"
       BeginProperty Font 
          Name            =   "Tahoma"
@@ -949,7 +991,7 @@ Begin VB.Form FrmMain
       Height          =   375
       Left            =   16440
       TabIndex        =   141
-      Top             =   1080
+      Top             =   1125
       Width           =   2415
    End
    Begin VB.PictureBox Picture1 
@@ -994,8 +1036,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      Enabled         =   -1  'True
-      TextRTF         =   $"frmMain.frx":9FCA
+      TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   8.25
@@ -1265,9 +1306,9 @@ Begin VB.Form FrmMain
             Strikethrough   =   0   'False
          EndProperty
          Height          =   330
-         ItemData        =   "frmMain.frx":A041
+         ItemData        =   "frmMain.frx":D085
          Left            =   840
-         List            =   "frmMain.frx":A04E
+         List            =   "frmMain.frx":D092
          TabIndex        =   129
          Top             =   3960
          Width           =   1095
@@ -1283,9 +1324,9 @@ Begin VB.Form FrmMain
             Strikethrough   =   0   'False
          EndProperty
          Height          =   330
-         ItemData        =   "frmMain.frx":A06A
+         ItemData        =   "frmMain.frx":D0AE
          Left            =   840
-         List            =   "frmMain.frx":A077
+         List            =   "frmMain.frx":D0BB
          TabIndex        =   128
          Top             =   4320
          Width           =   1095
@@ -1761,7 +1802,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":A094
+      Image           =   "frmMain.frx":D0D8
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1792,7 +1833,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":A65A
+      Image           =   "frmMain.frx":D69E
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1823,7 +1864,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":AB5B
+      Image           =   "frmMain.frx":DB9F
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1854,7 +1895,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":AF0F
+      Image           =   "frmMain.frx":DF53
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1884,7 +1925,7 @@ Begin VB.Form FrmMain
       Mode            =   1
       Value           =   0   'False
       ImgAlign        =   5
-      Image           =   "frmMain.frx":B290
+      Image           =   "frmMain.frx":E2D4
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1915,7 +1956,7 @@ Begin VB.Form FrmMain
       Mode            =   1
       Value           =   0   'False
       ImgAlign        =   5
-      Image           =   "frmMain.frx":E8F0
+      Image           =   "frmMain.frx":11934
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -2301,7 +2342,7 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H cQuitarFunc 
          Height          =   375
          Index           =   2
-         Left            =   240
+         Left            =   120
          TabIndex        =   62
          Top             =   3840
          Visible         =   0   'False
@@ -2448,9 +2489,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   1
-         ItemData        =   "frmMain.frx":11E36
+         ItemData        =   "frmMain.frx":14E7A
          Left            =   3360
-         List            =   "frmMain.frx":11E38
+         List            =   "frmMain.frx":14E7C
          TabIndex        =   73
          Text            =   "500"
          Top             =   3120
@@ -2543,9 +2584,9 @@ Begin VB.Form FrmMain
          EndProperty
          ForeColor       =   &H80000014&
          Height          =   330
-         ItemData        =   "frmMain.frx":11E3A
+         ItemData        =   "frmMain.frx":14E7E
          Left            =   1080
-         List            =   "frmMain.frx":11E4A
+         List            =   "frmMain.frx":14E8E
          TabIndex        =   1
          TabStop         =   0   'False
          Text            =   "1"
@@ -2568,9 +2609,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":11E5A
+         ItemData        =   "frmMain.frx":14E9E
          Left            =   840
-         List            =   "frmMain.frx":11E5C
+         List            =   "frmMain.frx":14EA0
          TabIndex        =   0
          Text            =   "1"
          Top             =   3120
@@ -2613,9 +2654,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   0
-         ItemData        =   "frmMain.frx":11E5E
+         ItemData        =   "frmMain.frx":14EA2
          Left            =   840
-         List            =   "frmMain.frx":11E60
+         List            =   "frmMain.frx":14EA4
          TabIndex        =   51
          Text            =   "1"
          Top             =   3120
@@ -2637,9 +2678,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   1
-         ItemData        =   "frmMain.frx":11E62
+         ItemData        =   "frmMain.frx":14EA6
          Left            =   840
-         List            =   "frmMain.frx":11E64
+         List            =   "frmMain.frx":14EA8
          TabIndex        =   70
          Text            =   "1"
          Top             =   3120
@@ -2681,9 +2722,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":11E66
+         ItemData        =   "frmMain.frx":14EAA
          Left            =   3360
-         List            =   "frmMain.frx":11E68
+         List            =   "frmMain.frx":14EAC
          TabIndex        =   60
          Text            =   "1"
          Top             =   3120
@@ -2704,9 +2745,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   2
-         ItemData        =   "frmMain.frx":11E6A
+         ItemData        =   "frmMain.frx":14EAE
          Left            =   4440
-         List            =   "frmMain.frx":11E6C
+         List            =   "frmMain.frx":14EB0
          Sorted          =   -1  'True
          TabIndex        =   72
          Tag             =   "-1"
@@ -2847,9 +2888,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   0
-         ItemData        =   "frmMain.frx":11E6E
+         ItemData        =   "frmMain.frx":14EB2
          Left            =   3360
-         List            =   "frmMain.frx":11E70
+         List            =   "frmMain.frx":14EB4
          TabIndex        =   50
          Text            =   "1"
          Top             =   3120
@@ -3086,9 +3127,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   0
-         ItemData        =   "frmMain.frx":11E72
+         ItemData        =   "frmMain.frx":14EB6
          Left            =   120
-         List            =   "frmMain.frx":11E74
+         List            =   "frmMain.frx":14EB8
          Sorted          =   -1  'True
          TabIndex        =   64
          Tag             =   "-1"
@@ -3110,9 +3151,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   3
-         ItemData        =   "frmMain.frx":11E76
+         ItemData        =   "frmMain.frx":14EBA
          Left            =   120
-         List            =   "frmMain.frx":11E78
+         List            =   "frmMain.frx":14EBC
          Sorted          =   -1  'True
          TabIndex        =   59
          Tag             =   "-1"
@@ -3134,9 +3175,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   1
-         ItemData        =   "frmMain.frx":11E7A
+         ItemData        =   "frmMain.frx":14EBE
          Left            =   120
-         List            =   "frmMain.frx":11E7C
+         List            =   "frmMain.frx":14EC0
          Sorted          =   -1  'True
          TabIndex        =   48
          Tag             =   "-1"
@@ -3158,9 +3199,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   3210
          Index           =   4
-         ItemData        =   "frmMain.frx":11E7E
+         ItemData        =   "frmMain.frx":14EC2
          Left            =   120
-         List            =   "frmMain.frx":11E80
+         List            =   "frmMain.frx":14EC4
          TabIndex        =   47
          Tag             =   "-1"
          Top             =   120
@@ -3699,7 +3740,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":11E82
+      Image           =   "frmMain.frx":14EC6
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3730,7 +3771,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":12236
+      Image           =   "frmMain.frx":1527A
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3761,7 +3802,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":125F5
+      Image           =   "frmMain.frx":15639
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3797,17 +3838,6 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       cBack           =   -2147483633
    End
-   Begin VB.Label Label15 
-      Alignment       =   2  'Center
-      BackColor       =   &H80000000&
-      Caption         =   "Label15"
-      Height          =   255
-      Left            =   5040
-      TabIndex        =   139
-      Top             =   720
-      Visible         =   0   'False
-      Width           =   855
-   End
    Begin VB.Label Label16 
       Alignment       =   2  'Center
       BackColor       =   &H80000000&
@@ -3826,6 +3856,17 @@ Begin VB.Form FrmMain
       TabIndex        =   138
       Top             =   120
       Width           =   1215
+   End
+   Begin VB.Label Label15 
+      Alignment       =   2  'Center
+      BackColor       =   &H80000000&
+      Caption         =   "Label15"
+      Height          =   255
+      Left            =   5040
+      TabIndex        =   139
+      Top             =   720
+      Visible         =   0   'False
+      Width           =   855
    End
    Begin VB.Label Label4 
       Caption         =   "Label1"
@@ -3903,7 +3944,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   12
-      Left            =   14340
+      Left            =   15420
       TabIndex        =   42
       Top             =   1080
       Visible         =   0   'False
@@ -3924,7 +3965,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   11
-      Left            =   13575
+      Left            =   14655
       TabIndex        =   41
       Top             =   1080
       Visible         =   0   'False
@@ -3945,7 +3986,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   1
-      Left            =   5925
+      Left            =   7005
       TabIndex        =   33
       Top             =   1080
       Visible         =   0   'False
@@ -3966,7 +4007,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   2
-      Left            =   6690
+      Left            =   7770
       TabIndex        =   32
       Top             =   1080
       Visible         =   0   'False
@@ -3987,7 +4028,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   3
-      Left            =   7455
+      Left            =   8535
       TabIndex        =   31
       Top             =   1080
       Visible         =   0   'False
@@ -4009,7 +4050,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   4
-      Left            =   8220
+      Left            =   9300
       TabIndex        =   30
       Top             =   1080
       Visible         =   0   'False
@@ -4030,7 +4071,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   5
-      Left            =   9000
+      Left            =   10080
       TabIndex        =   29
       Top             =   1080
       Visible         =   0   'False
@@ -4051,7 +4092,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   6
-      Left            =   9750
+      Left            =   10830
       TabIndex        =   28
       Top             =   1080
       Visible         =   0   'False
@@ -4072,7 +4113,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   7
-      Left            =   10515
+      Left            =   11595
       TabIndex        =   27
       Top             =   1080
       Visible         =   0   'False
@@ -4093,7 +4134,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   8
-      Left            =   11280
+      Left            =   12360
       TabIndex        =   26
       Top             =   1080
       Visible         =   0   'False
@@ -4114,7 +4155,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   9
-      Left            =   12045
+      Left            =   13125
       TabIndex        =   25
       Top             =   1080
       Visible         =   0   'False
@@ -4135,7 +4176,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   0
-      Left            =   5160
+      Left            =   6240
       TabIndex        =   24
       Top             =   1080
       Visible         =   0   'False
@@ -4156,7 +4197,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Index           =   10
-      Left            =   12810
+      Left            =   13890
       TabIndex        =   23
       Top             =   1080
       Visible         =   0   'False
@@ -4584,7 +4625,7 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-   
+
 '**************************************************************
 'This program is free software; you can redistribute it and/or modify
 'it under the terms of the GNU General Public License as published by
@@ -4655,13 +4696,13 @@ Private shlShell  As Shell32.Shell
 Private shlFolder As Shell32.Folder
 
 Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06 by GS
         '*************************************************
-    
         On Error GoTo PonerAlAzar_Err
-    
+
         Dim objindex As Long
 
         Dim NPCIndex As Long
@@ -4677,13 +4718,12 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
         Dim Leer    As New clsIniReader
 
 100     i = n
-
 102     modEdicion.Deshacer_Add "Aplicar " & IIf(T = 0, "Objetos", "NPCs") & " al Azar" ' Hago deshacer
 
 104     Do While i > 0
 106         X = CInt(RandomNumber(XMinMapSize, XMaxMapSize - 1))
 108         y = CInt(RandomNumber(YMinMapSize, YMaxMapSize - 1))
-    
+
 110         Select Case T
 
                 Case 0
@@ -4753,20 +4793,18 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
 176         DoEvents
         Loop
-    
         Exit Sub
-
 PonerAlAzar_Err:
 178     Call RegistrarError(Err.Number, Err.Description, "FrmMain.PonerAlAzar", Erl)
 
 180     Resume Next
-    
+
 End Sub
 
 Private Sub bloqqq_Click()
-    
+
         On Error GoTo bloqqq_Click_Err
-    
+
         Dim X As Byte
 
         Dim y As Byte
@@ -4785,18 +4823,16 @@ Private Sub bloqqq_Click()
                 ' MapData(X, y).OBJInfo.objindex = 0
                 ' MapData(X, y).Graphic(3).grhindex = 735
                 '  MapData(x, y).Graphic(3).grhindex = 738
-            
                 ' End If
 108         Next y
 110     Next X
-    
-        Exit Sub
 
+        Exit Sub
 bloqqq_Click_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.bloqqq_Click", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub abrirmapn_Click()
@@ -4824,73 +4860,63 @@ Private Sub abrirmapn_Click()
             Exit Sub
 
         End If
-    
+
         Exit Sub
-    
+
 End Sub
 
 Private Sub agua_Click()
-    
+
         On Error GoTo agua_Click_Err
-    
+
 100     cGrh.Text = DameGrhIndex(137)
-
 102     Call modPaneles.VistaPreviaDeSup
-    
         Exit Sub
-
 agua_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.agua_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub Ambientacones_Click()
-    
-        On Error GoTo Ambientacones_Click_Err
-    
-100     AmbientacionesForm.Show , FrmMain
-    
-        Exit Sub
 
+        On Error GoTo Ambientacones_Click_Err
+
+100     AmbientacionesForm.Show , FrmMain
+        Exit Sub
 Ambientacones_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Ambientacones_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub arbolazar_Click()
-    
-        On Error GoTo arbolazar_Click_Err
-    
-100     FrmArboles.Show
-    
-        Exit Sub
 
+        On Error GoTo arbolazar_Click_Err
+
+100     FrmArboles.Show
+        Exit Sub
 arbolazar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.arbolazar_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub arena_Click()
-    
+
         On Error GoTo arena_Click_Err
-    
+
 100     cGrh.Text = DameGrhIndex(245)
-
 102     Call modPaneles.VistaPreviaDeSup
-    
         Exit Sub
-
 arena_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.arena_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub Autoreparar_Click()
@@ -4902,18 +4928,17 @@ Private Sub Autoreparar_Click()
 End Sub
 
 Private Sub BloqAll_Click()
-    
+
         On Error GoTo BloqAll_Click_Err
-    
+
         Dim i As Integer
-    
+
 100     If maskBloqueo = &HF Then
 
 102         For i = 0 To 3
 104             chkBloqueo(i).Value = vbUnchecked
             Next
 106         maskBloqueo = 0
-
         Else
 
 108         For i = 0 To 3
@@ -4922,35 +4947,32 @@ Private Sub BloqAll_Click()
 112         maskBloqueo = &HF
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 BloqAll_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.BloqAll_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub BloquesOpen_Click()
-    
-        On Error GoTo BloquesOpen_Click_Err
-    
-100     Call CargarBloq
-    
-        Exit Sub
 
+        On Error GoTo BloquesOpen_Click_Err
+
+100     Call CargarBloq
+        Exit Sub
 BloquesOpen_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.BloquesOpen_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub blqspaciosvacios_Click()
-    
+
         On Error GoTo blqspaciosvacios_Click_Err
-    
+
         Dim X As Byte
 
         Dim y As Byte
@@ -4969,20 +4991,18 @@ Private Sub blqspaciosvacios_Click()
 110     Next y
 
 112     Call DibujarMiniMapa
-    
         Exit Sub
-
 blqspaciosvacios_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.blqspaciosvacios_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub borrarnegros_Click()
-    
+
         On Error GoTo borrarnegros_Click_Err
-    
+
         Dim X As Byte
 
         Dim y As Byte
@@ -4991,10 +5011,10 @@ Private Sub borrarnegros_Click()
 
 100     For y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
+
                 '***************************************************************************************************
                 'ReyarB Estos Grhs hay que pasarlos a BorrarNegros.ini. serian los Grh que estas demas en los mapas
                 '***************************************************************************************************
-        
 104             If MapData(X, y).Graphic(2).grhindex = 7284 Or MapData(X, y).Graphic(2).grhindex = 7303 Or MapData(X, y).Graphic(2).grhindex = 7304 _
                    Or MapData(X, y).Graphic(2).grhindex = 7308 Or MapData(X, y).Graphic(2).grhindex = 7310 Or MapData(X, y).Graphic(2).grhindex = 7315 Or MapData(X, y).Graphic(2).grhindex = 7316 _
                    Or MapData(X, y).Graphic(2).grhindex = 7306 Or MapData(X, y).Graphic(2).grhindex = 7328 Or MapData(X, y).Graphic(2).grhindex = 7327 Or MapData(X, y).Graphic(2).grhindex = 7357 _
@@ -5024,7 +5044,7 @@ Private Sub borrarnegros_Click()
 106                 MapData(X, y).Graphic(2).grhindex = 0
 
                 End If
-        
+
 108             If MapData(X, y).Graphic(1).grhindex = 0 Then
 110                 MapData(X, y).Graphic(1).grhindex = 1
 
@@ -5035,22 +5055,20 @@ Private Sub borrarnegros_Click()
 
 116     Call DibujarMiniMapa
 118     Call mnuGuardarMapa_Click
-    
         Exit Sub
-
 borrarnegros_Click_Err:
 120     Call RegistrarError(Err.Number, Err.Description, "FrmMain.borrarnegros_Click", Erl)
 
 122     Resume Next
-    
+
 End Sub
 
 Private Sub cAgregarFuncalAzar_Click(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cAgregarFuncalAzar_Click_Err
 
 100     If IsNumeric(cCantFunc(Index).Text) = False Or cCantFunc(Index).Text > 200 Then
@@ -5062,22 +5080,20 @@ Private Sub cAgregarFuncalAzar_Click(Index As Integer)
 104     cAgregarFuncalAzar(Index).Enabled = False
 106     Call PonerAlAzar(CInt(cCantFunc(Index).Text), 1 + (IIf(Index = 2, -1, Index)))
 108     cAgregarFuncalAzar(Index).Enabled = True
-    
         Exit Sub
-
 cAgregarFuncalAzar_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cAgregarFuncalAzar_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub cCantFunc_Change(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cCantFunc_Change_Err
 
 100     If Val(cCantFunc(Index)) < 1 Then
@@ -5089,18 +5105,17 @@ Private Sub cCantFunc_Change(Index As Integer)
 106         cCantFunc(Index).Text = 10000
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cCantFunc_Change_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cCantFunc_Change", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub cCapas_Change()
-    
+
         On Error GoTo cCapas_Change_Err
 
         '*************************************************
@@ -5118,18 +5133,16 @@ Private Sub cCapas_Change()
         End If
 
 108     cCapas.Tag = vbNullString
-    
         Exit Sub
-
 cCapas_Change_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cCapas_Change", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub cCapas_KeyPress(KeyAscii As Integer)
-    
+
         On Error GoTo cCapas_KeyPress_Err
 
         '*************************************************
@@ -5137,37 +5150,33 @@ Private Sub cCapas_KeyPress(KeyAscii As Integer)
         'Last modified: 20/05/06
         '*************************************************
 100     If IsNumeric(Chr(KeyAscii)) = False Then KeyAscii = 0
-    
         Exit Sub
-
 cCapas_KeyPress_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cCapas_KeyPress", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub cFiltro_GotFocus(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cFiltro_GotFocus_Err
-    
-100     HotKeysAllow = False
-    
-        Exit Sub
 
+100     HotKeysAllow = False
+        Exit Sub
 cFiltro_GotFocus_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cFiltro_GotFocus", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub cFiltro_KeyPress(Index As Integer, KeyAscii As Integer)
-    
+
         On Error GoTo cFiltro_KeyPress_Err
 
         '*************************************************
@@ -5178,41 +5187,38 @@ Private Sub cFiltro_KeyPress(Index As Integer, KeyAscii As Integer)
 102         Call Filtrar(Index)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cFiltro_KeyPress_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cFiltro_KeyPress", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub cFiltro_LostFocus(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cFiltro_LostFocus_Err
-    
-100     HotKeysAllow = True
-    
-        Exit Sub
 
+100     HotKeysAllow = True
+        Exit Sub
 cFiltro_LostFocus_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cFiltro_LostFocus", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub cGrh_KeyPress(KeyAscii As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-
         On Error GoTo Fallo
 
 100     If KeyAscii = 13 Then
@@ -5234,13 +5240,11 @@ Fallo:
 End Sub
 
 Private Sub Check1_Click()
-    
+
         On Error GoTo Check1_MouseUp_Err
-    
+
 100     If LoadingMap Then Exit Sub
-
 102     If MapDat.lluvia = 0 Then
-
 104         MapDat.lluvia = 1
 106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Lluvia en mapa activada.", 255, 255, 255, False, True, False)
         Else
@@ -5250,48 +5254,42 @@ Private Sub Check1_Click()
         End If
 
 112     MapInfo.Changed = 1
-    
         Exit Sub
-
 Check1_MouseUp_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check1_MouseUp", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub Check10_Click()
-    
-        On Error GoTo Check10_Click_Err
-    
-100     MiniMap_objetos = Not MiniMap_objetos
-    
-        Exit Sub
 
+        On Error GoTo Check10_Click_Err
+
+100     MiniMap_objetos = Not MiniMap_objetos
+        Exit Sub
 Check10_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check10_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Check11_Click()
-    
-        On Error GoTo Check11_Click_Err
-    
-100     MiniMap_Npcs = Not MiniMap_Npcs
-    
-        Exit Sub
 
+        On Error GoTo Check11_Click_Err
+
+100     MiniMap_Npcs = Not MiniMap_Npcs
+        Exit Sub
 Check11_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check11_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Check2_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
-    
+
         On Error GoTo Check2_MouseUp_Err
 
 100     If Nieba = 0 Then
@@ -5304,22 +5302,19 @@ Private Sub Check2_MouseUp(Button As Integer, Shift As Integer, X As Single, y A
         End If
 
 110     MapInfo.Changed = 1
-    
         Exit Sub
-
 Check2_MouseUp_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check2_MouseUp", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub Check3_Click()
-    
-        On Error GoTo Check3_MouseUp_Err
-    
-100     If LoadingMap Then Exit Sub
 
+        On Error GoTo Check3_MouseUp_Err
+
+100     If LoadingMap Then Exit Sub
 102     If ColorAmb <> 0 Then
 104         Picture3.Enabled = False
 106         Picture3.BackColor = vbBlack
@@ -5328,7 +5323,6 @@ Private Sub Check3_Click()
 112         engine.Map_Base_Light_Set &HFFFFFFFF
 114         LuzMapa.Text = 0
 116         LightA.LightRenderAll
-
         Else
 118         Picture3.Enabled = True
 120         Picture3.BackColor = &HFFFFFF
@@ -5339,23 +5333,22 @@ Private Sub Check3_Click()
 130         LightA.LightRenderAll
 
         End If
-    
+
 132     MapInfo.Changed = 1
         Exit Sub
-
 Check3_MouseUp_Err:
 134     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check3_MouseUp", Erl)
 
 136     Resume Next
-    
+
 End Sub
 
 Private Sub DiaNoche()
-    
+
         On Error GoTo DiaNoche_Err
 
 100     mnuVerParticulas_Click
-    
+
 102     If ColorAmb <> 0 Then
 104         Picture3.Enabled = False
 106         Picture3.BackColor = vbBlack
@@ -5364,7 +5357,6 @@ Private Sub DiaNoche()
 112         engine.Map_Base_Light_Set &HFFFFFFFF
 114         LuzMapa.Text = 0
 116         LightA.LightRenderAll
-
         Else
 118         Picture3.Enabled = True
 120         Picture3.BackColor = &HFFFFFF
@@ -5375,14 +5367,13 @@ Private Sub DiaNoche()
 130         LightA.LightRenderAll
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 DiaNoche_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "FrmMain.DiaNoche", Erl)
 
 134     Resume Next
-    
+
 End Sub
 
 Private Sub ListaParticulas_Click()
@@ -5397,10 +5388,9 @@ End Sub
 
 Private Sub LvBToolsHaracin_Click(Index As Integer)
 100     Radio = 1
-    
+
 102     If Radio = 0 Then Radio = 1
 104     If Radio >= 5 Then Radio = 5
-
 106     FrmRender.Show
 
 End Sub
@@ -5408,16 +5398,14 @@ End Sub
 Private Sub lvlMax_Change()
 
 100     If LoadingMap Then Exit Sub
-    
+
         Dim Value As Double
 
 102     Value = Val(lvlMax.Text)
-    
+
 104     If Value < 0 Then lvlMax.Text = "0"
 106     If Value > 255 Then lvlMax.Text = "255"
-
 108     MapDat.level = (MapDat.level And &HFFFF00FF) Or (Val(lvlMax.Text) * &H100)
-    
 110     MapInfo.Changed = 1
 
 End Sub
@@ -5425,16 +5413,14 @@ End Sub
 Private Sub lvlMin_Change()
 
 100     If LoadingMap Then Exit Sub
-    
+
         Dim Value As Double
 
 102     Value = Val(lvlMin.Text)
-    
+
 104     If Value < 0 Then lvlMin.Text = "0"
 106     If Value > 255 Then lvlMin.Text = "255"
-
 108     MapDat.level = (MapDat.level And &HFFFFFF00) Or Val(lvlMin.Text)
-    
 110     MapInfo.Changed = 1
 
 End Sub
@@ -5462,12 +5448,10 @@ End Sub
 Private Sub mnuVerMarco_Click()
 
         On Error GoTo mnuVerMarco_Click_Err
-    
+
 100     VerMarco = (VerMarco = False)
 102     mnuVerMarco.Checked = VerMarco
-    
         Exit Sub
-
 mnuVerMarco_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerMarco_Click", Erl)
 
@@ -5483,9 +5467,7 @@ End Sub
 Private Sub OutMap_Change()
 
 100     If LoadingMap Then Exit Sub
-    
 102     MapDat.salida = Val(OutMap.Text) & "-" & Val(OutX.Text) & "-" & Val(OutY.Text)
-    
 104     MapInfo.Changed = 1
 
 End Sub
@@ -5493,9 +5475,7 @@ End Sub
 Private Sub OutX_Change()
 
 100     If LoadingMap Then Exit Sub
-    
 102     MapDat.salida = Val(OutMap.Text) & "-" & Val(OutX.Text) & "-" & Val(OutY.Text)
-    
 104     MapInfo.Changed = 1
 
 End Sub
@@ -5503,9 +5483,7 @@ End Sub
 Private Sub OutY_Change()
 
 100     If LoadingMap Then Exit Sub
-    
 102     MapDat.salida = Val(OutMap.Text) & "-" & Val(OutX.Text) & "-" & Val(OutY.Text)
-    
 104     MapInfo.Changed = 1
 
 End Sub
@@ -5531,11 +5509,10 @@ Private Sub ProbarMidi_Click()
 End Sub
 
 Private Sub Seguro_Click()
-    
-        On Error GoTo Check4_MouseUp_Err
-    
-100     If LoadingMap Then Exit Sub
 
+        On Error GoTo Check4_MouseUp_Err
+
+100     If LoadingMap Then Exit Sub
 102     If MapDat.Seguro = 1 Then
 104         MapDat.Seguro = 0
 106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Mapa inseguro", 255, 255, 255, False, True, False)
@@ -5544,24 +5521,21 @@ Private Sub Seguro_Click()
 110         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Mapa seguro.", 255, 255, 255, False, True, False)
 
         End If
-    
-112     MapInfo.Changed = 1
-    
-        Exit Sub
 
+112     MapInfo.Changed = 1
+        Exit Sub
 Check4_MouseUp_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check4_MouseUp", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub BackUp_Click()
-    
-        On Error GoTo Check5_MouseUp_Err
-    
-100     If LoadingMap Then Exit Sub
 
+        On Error GoTo Check5_MouseUp_Err
+
+100     If LoadingMap Then Exit Sub
 102     If MapDat.backup_mode = 1 Then
 104         MapDat.backup_mode = 0
 106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Backup de mapa desactivado.", 255, 255, 255, False, True, False)
@@ -5570,37 +5544,33 @@ Private Sub BackUp_Click()
 110         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Backup de mapa activado.", 255, 255, 255, False, True, False)
 
         End If
-    
-112     MapInfo.Changed = 1
-    
-        Exit Sub
 
+112     MapInfo.Changed = 1
+        Exit Sub
 Check5_MouseUp_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check5_MouseUp", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub Check6_Click()
-    
-        On Error GoTo Check6_Click_Err
-    
-100     AlphaTecho = Not AlphaTecho
-    
-        Exit Sub
 
+        On Error GoTo Check6_Click_Err
+
+100     AlphaTecho = Not AlphaTecho
+        Exit Sub
 Check6_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check6_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Command14_Click()
-    
+
         On Error GoTo Command14_Click_Err
-    
+
         Dim y As Integer
 
         Dim X As Integer
@@ -5615,20 +5585,19 @@ Private Sub Command14_Click()
 
 108         Next X
 110     Next y
-    
-        Exit Sub
 
+        Exit Sub
 Command14_Click_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Command14_Click", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub Command15_Click()
-    
+
         On Error GoTo Command15_Click_Err
-    
+
         Dim y As Long
 
         Dim X As Long
@@ -5641,55 +5610,47 @@ Private Sub Command15_Click()
 104         Next X
 106     Next y
 
-        'modMapIO.GuardarMapa Dialog.FileName
 108     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-    
         Exit Sub
-
 Command15_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Command15_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub Command4_Click()
-    
+
         On Error GoTo Command4_Click_Err
-    
+
 100     SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
 102     Debug.Print Dialog.FileName
-        'modMapIO.GuardarMapa Dialog.FileName
 104     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-    
         Exit Sub
-
 Command4_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Command4_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub chkBloqueo_Click(Index As Integer)
-    
-        On Error GoTo chkBloqueo_Click_Err
-    
-100     maskBloqueo = maskBloqueo Xor 2 ^ Index
-    
-        Exit Sub
 
+        On Error GoTo chkBloqueo_Click_Err
+
+100     maskBloqueo = maskBloqueo Xor 2 ^ Index
+        Exit Sub
 chkBloqueo_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.chkBloqueo_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub cmdCovertitMap_Click()
-    
+
         On Error GoTo cmdCovertitMap_Click_Err
-    
+
 100     FormatoIAO = True
 
         Dim i As Integer
@@ -5702,31 +5663,29 @@ Private Sub cmdCovertitMap_Click()
 110             Call MapaV3_Cargar(App.Path & "\Conversor\Mapa" & i & ".map")
 112             FormatoIAO = True
 114             Call MapaV2_Guardar(App.Path & "\Conversor\Mapa" & i & ".csm")
-            
+
                 'Info.Caption = "Mapa" & i & " convertido correctamente!"
             End If
 
 116     Next i
-    
-        Exit Sub
 
+        Exit Sub
 cmdCovertitMap_Click_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cmdCovertitMap_Click", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub cmdDM_Click(Index As Integer)
-    
+
         On Error GoTo cmdDM_Click_Err
-    
+
 100     frmConfigSup.DespMosaic.Value = vbChecked
 
 102     Select Case Index
 
             Case 0 'A
-    
 104             frmConfigSup.DMLargo.Text = Val(frmConfigSup.DMLargo.Text) + 1
 
 106         Case 1 '<
@@ -5743,18 +5702,17 @@ Private Sub cmdDM_Click(Index As Integer)
 122             frmConfigSup.DMLargo.Text = 0
 
         End Select
-    
-        Exit Sub
 
+        Exit Sub
 cmdDM_Click_Err:
 124     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cmdDM_Click", Erl)
 
 126     Resume Next
-    
+
 End Sub
 
 Private Sub Remplazograficos()
-    
+
         On Error GoTo Remplazograficos_Err
 
         Dim y As Integer
@@ -5764,13 +5722,12 @@ Private Sub Remplazograficos()
         Dim c As Integer
 
         Dim D As Integer
-    
+
 100     For y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
                 '***************************************************************************
                 'ReyarB  comprobar bien antes de usar
                 '***************************************************************************
-    
                 ' If MapData(X, y).OBJInfo.objindex > 0 Then
                 '  If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 Then
                 '   If MapData(X, y).Graphic(3).grhindex = MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3).grhindex = 0
@@ -5779,25 +5736,19 @@ Private Sub Remplazograficos()
                 '   MapData(X, y).Blocked = 0
                 ' End If
                 '  End If
-        
                 '            If MapData(X, y).Graphic(c).grhindex = txtGRH.Text Then
                 '                MapData(X, y).Graphic(D).grhindex = TxtGrh2.Text
-            
                 '                'InitGrh MapData(X, y).Graphic(2), 0
                 '                MapData(X, y).Graphic(2).grhindex = TxtGrh.Text
                 '                InitGrh MapData(X, y).Graphic(2), TxtGrh2.Text
-            
                 '            End If
-        
                 '        If MapData(X, y).Graphic(3).grhindex = 12445 Then
                 '            MapData(X, y).Graphic(3).grhindex = 0
                 '            'InitGrh MapData(X, y).Graphic(2), 0
                 '            MapData(X, y).Graphic(2).grhindex = 12445
                 '            InitGrh MapData(X, y).Graphic(2), 12445
                 '        End If
-        
                 ' Dim num As Long
-        
                 ' For num = 943 To 950
                 '   If MapData(X, y).Graphic(3).grhindex = num Then
                 ' MapData(X, y).Graphic(3).grhindex = 0
@@ -5806,81 +5757,71 @@ Private Sub Remplazograficos()
                 ' InitGrh MapData(X, y).Graphic(2), num
                 ' End If
                 ' Next num
-        
 104         Next X
 106     Next y
-    
-        Exit Sub
 
+        Exit Sub
 Remplazograficos_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Remplazograficos", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub copyauto_Click()
-    
-        On Error GoTo copyauto_Click_Err
-    
-100     Form3.Show , FrmMain
-    
-        Exit Sub
 
+        On Error GoTo copyauto_Click_Err
+
+100     Form3.Show , FrmMain
+        Exit Sub
 copyauto_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.copyauto_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub copyborder_Click()
-    
-        On Error GoTo copyborder_Click_Err
-    
-100     Form2.Show , FrmMain
-    
-        Exit Sub
 
+        On Error GoTo copyborder_Click_Err
+
+100     Form2.Show , FrmMain
+        Exit Sub
 copyborder_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.copyborder_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub desptranslados_Click()
-    
-        On Error GoTo desptranslados_Click_Err
-    
-100     DesplazarTranslados.Show
-    
-        Exit Sub
 
+        On Error GoTo desptranslados_Click_Err
+
+100     DesplazarTranslados.Show
+        Exit Sub
 desptranslados_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.desptranslados_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Dibujarmini_Click()
-    
-        On Error GoTo Dibujarmini_Click_Err
-    
-100     Call DibujarMiniMapa
-    
-        Exit Sub
 
+        On Error GoTo Dibujarmini_Click_Err
+
+100     Call DibujarMiniMapa
+        Exit Sub
 Dibujarmini_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Dibujarmini_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
-    
+
         On Error GoTo Form_KeyDown_Err
 
         '    If KeyCode = vbKeySpace Then
@@ -5890,46 +5831,39 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '        End If
         '
         '    End If
-    
         Exit Sub
-
 Form_KeyDown_Err:
 100     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_KeyDown", Erl)
 
 102     Resume Next
-    
+
 End Sub
 
 Private Sub hielo_Click()
-    
+
         On Error GoTo hielo_Click_Err
-    
+
 100     cGrh.Text = DameGrhIndex(621)
-
 102     Call modPaneles.VistaPreviaDeSup
-    
         Exit Sub
-
 hielo_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.hielo_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub Label16_Click()
-    
-        On Error GoTo Label16_Click_Err
-    
-        ' Timer4.Enabled = True
-    
-        Exit Sub
 
+        On Error GoTo Label16_Click_Err
+
+        ' Timer4.Enabled = True
+        Exit Sub
 Label16_Click_Err:
 100     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Label16_Click", Erl)
 
 102     Resume Next
-    
+
 End Sub
 
 Private Sub LuzMapa_Change()
@@ -5938,7 +5872,7 @@ Private Sub LuzMapa_Change()
 End Sub
 
 Private Sub LvBOpcion_Click(Index As Integer)
-    
+
         On Error GoTo LvBOpcion_Click_Err
 
 100     Select Case Index
@@ -5946,7 +5880,7 @@ Private Sub LvBOpcion_Click(Index As Integer)
             Case 0
 102             cVerBloqueos.Value = (cVerBloqueos.Value = False)
 104             mnuVerBloqueos.Checked = cVerBloqueos.Value
-            
+
 106             If mnuVerBloqueos.Checked = False Then
 108                 LvBOpcion(0).BackColor = &H80000000
                 Else
@@ -5956,7 +5890,7 @@ Private Sub LvBOpcion_Click(Index As Integer)
 
 112         Case 1
 114             mnuVerTranslados.Checked = (mnuVerTranslados.Checked = False)
-            
+
 116             If mnuVerTranslados.Checked = False Then
 118                 LvBOpcion(1).BackColor = &H80000000
                 Else
@@ -5966,7 +5900,7 @@ Private Sub LvBOpcion_Click(Index As Integer)
 
 122         Case 2
 124             mnuVerObjetos.Checked = (mnuVerObjetos.Checked = False)
-            
+
 126             If mnuVerObjetos.Checked = False Then
 128                 LvBOpcion(2).BackColor = &H80000000
                 Else
@@ -5977,7 +5911,7 @@ Private Sub LvBOpcion_Click(Index As Integer)
 132         Case 3
 134             cVerTriggers.Value = (cVerTriggers.Value = False)
 136             mnuVerTriggers.Checked = cVerTriggers.Value
-            
+
 138             If mnuVerTriggers.Checked = False Then
 140                 LvBOpcion(3).BackColor = &H80000000
                 Else
@@ -5987,7 +5921,7 @@ Private Sub LvBOpcion_Click(Index As Integer)
 
 144         Case 4
 146             mnuVerCapa1.Checked = (mnuVerCapa1.Checked = False)
-            
+
 148             If mnuVerCapa1.Checked = False Then
 150                 LvBOpcion(4).BackColor = &H80000000
                 Else
@@ -5997,7 +5931,7 @@ Private Sub LvBOpcion_Click(Index As Integer)
 
 154         Case 5
 156             mnuVerCapa2.Checked = (mnuVerCapa2.Checked = False)
-            
+
 158             If mnuVerCapa2.Checked = False Then
 160                 LvBOpcion(5).BackColor = &H80000000
                 Else
@@ -6007,17 +5941,17 @@ Private Sub LvBOpcion_Click(Index As Integer)
 
 164         Case 6
 166             mnuVerCapa3.Checked = (mnuVerCapa3.Checked = False)
-            
+
 168             If mnuVerCapa3.Checked = False Then
 170                 LvBOpcion(6).BackColor = &H80000000
                 Else
 172                 LvBOpcion(6).BackColor = &H80FF80
 
                 End If
-                
+
 174         Case 7
 176             mnuVerCapa4.Checked = (mnuVerCapa4.Checked = False)
-            
+
 178             If mnuVerCapa4.Checked = False Then
 180                 LvBOpcion(7).BackColor = &H80000000
                 Else
@@ -6047,7 +5981,6 @@ Private Sub LvBOpcion_Click(Index As Integer)
 210             Call PegarEspejado("Sur") 'pego en el Sur
 212             Call CopiarEspejado(1, 100, 11, 22) 'Command1_Click copio para pegar al Norte
 214             Call PegarEspejado("Norte") 'pego en el norte
-            
 216             Call CopiarEspejado(75, 87, 1, 100) 'Command3_Click copio para pegar al Este
 218             Call PegarEspejado("Este") ' pego en el Este
                 'Este
@@ -6058,7 +5991,6 @@ Private Sub LvBOpcion_Click(Index As Integer)
 226             Call PegarEspejado("Norte") 'pego en el norte
 228             Call CopiarEspejado(1, 100, 81, 90) 'Command4_Click copia para pegar al Sur
 230             Call PegarEspejado("Sur") 'pego en el Sur
-                       
 232             Call CopiarEspejado(14, 27, 1, 100) 'Command2_Click copio para pegar en Oeste
 234             Call PegarEspejado("Oeste") 'pego en el Oeste
                 'Sur
@@ -6069,14 +6001,13 @@ Private Sub LvBOpcion_Click(Index As Integer)
 242             Call PegarEspejado("Este") ' pego en el Este
 244             Call CopiarEspejado(14, 27, 1, 100) 'Command2_Click copio para pegar en Oeste
 246             Call PegarEspejado("Oeste") 'pego en el Oeste
-            
 248             Call CopiarEspejado(1, 100, 11, 22) 'Command1_Click copio para pegar al Norte
 250             Call PegarEspejado("Norte") 'pego en el norte
-            
+
 252         Case 9
 254             Call frmOptimizar.cOptimizar_Click
 256             frmUnionAdyacente.Show
-    
+
 258         Case 10
 260             Form2.Show , FrmMain
 
@@ -6130,11 +6061,10 @@ Private Sub LvBOpcion_Click(Index As Integer)
 332             cVerBloqueos.Value = False
 334             cVerTriggers.Value = False
 336             mnuVerParticulas.Checked = True
-            
+
 338         Case 20
 340             cSeleccionarSuperficie = False
 342             cGrh = 0
-            
 344             Call InsertarBloque
 
 346         Case 21
@@ -6147,14 +6077,13 @@ Private Sub LvBOpcion_Click(Index As Integer)
 358             Call DiaNoche
 
         End Select
-    
-        Exit Sub
 
+        Exit Sub
 LvBOpcion_Click_Err:
 360     Call RegistrarError(Err.Number, Err.Description, "FrmMain.LvBOpcion_Click", Erl)
 
 362     Resume Next
-    
+
 End Sub
 
 Private Sub MapFlags_Click(Index As Integer)
@@ -6164,98 +6093,86 @@ Private Sub MapFlags_Click(Index As Integer)
             Dim Flag As Byte
 
 102         Flag = 2 ^ Index
-    
 104         MapDat.restrict_mode = Val(MapDat.restrict_mode) Xor Flag
-    
 106         MapInfo.Changed = 1
-        
+
         End If
 
 End Sub
 
 Private Sub MiniMap_Bloqueos_Click()
-    
+
         On Error GoTo MiniMap_Bloqueos_Click_Err
-    
+
 100     MiniMap_Bloqueos.Checked = (MiniMap_Bloqueos.Checked = False)
 102     MMiniMap_Bloqueos = Not MMiniMap_Bloqueos
 104     Call DibujarMiniMapa
-    
         Exit Sub
-
 MiniMap_Bloqueos_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MiniMap_Bloqueos_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub MiniMap_ndemapa_Click()
-    
+
         On Error GoTo MiniMap_ndemapa_Click_Err
-    
+
 100     MiniMap_ndemapa.Checked = (MiniMap_ndemapa.Checked = False)
 102     MMiniMap_Nombre = Not MMiniMap_Nombre
 104     Call DibujarMiniMapa
-    
         Exit Sub
-
 MiniMap_ndemapa_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MiniMap_ndemapa_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub MiniMap_Npcs_Click()
-    
+
         On Error GoTo MiniMap_Npcs_Click_Err
-    
+
 100     MiniMap_Npcs.Checked = (MiniMap_Npcs.Checked = False)
 102     MMiniMap_Npcs = Not MMiniMap_Npcs
 104     Call DibujarMiniMapa
-    
         Exit Sub
-
 MiniMap_Npcs_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MiniMap_Npcs_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub MiniMap_objetos_Click()
-    
+
         On Error GoTo MiniMap_objetos_Click_Err
-    
+
 100     MiniMap_objetos.Checked = (MiniMap_objetos.Checked = False)
 102     MMiniMap_objetos = Not MMiniMap_objetos
 104     Call DibujarMiniMapa
-    
         Exit Sub
-
 MiniMap_objetos_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MiniMap_objetos_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub MiniMap_particulas_Click()
-    
+
         On Error GoTo MiniMap_particulas_Click_Err
-    
+
 100     MiniMap_particulas.Checked = (MiniMap_particulas.Checked = False)
 102     MMiniMap_particulas = Not MMiniMap_particulas
 104     Call DibujarMiniMapa
-    
         Exit Sub
-
 MiniMap_particulas_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MiniMap_particulas_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub mnuAbrirMapaLong_Click()
@@ -6264,43 +6181,36 @@ Private Sub mnuAbrirMapaLong_Click()
         On Error GoTo ErrHandler
 
 102     FormatoIAO = False
-
 104     DeseaGuardarMapa Dialog.FileName
-
 106     ObtenerNombreArchivo False
 
 108     If Len(Dialog.FileName) < 3 Then Exit Sub
-
 110     If WalkMode = True Then
 112         Call modGeneral.ToggleWalkMode
 
         End If
-    
-114     Call modMapIO.NuevoMapa
 
+114     Call modMapIO.NuevoMapa
 116     modMapIO.AbrirMapa Dialog.FileName
 118     DoEvents
 120     mnuReAbrirMapa.Enabled = True
 122     EngineRun = True
-    
         Exit Sub
 ErrHandler:
 
 End Sub
 
 Private Sub mnuActualizarIndices_Click()
-    
-        On Error GoTo mnuActualizarIndices_Click_Err
-    
-100     frmActualizarIndices.Show , Me
-    
-        Exit Sub
 
+        On Error GoTo mnuActualizarIndices_Click_Err
+
+100     frmActualizarIndices.Show , Me
+        Exit Sub
 mnuActualizarIndices_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuActualizarIndices_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuEditarIndices_Click()
@@ -6313,13 +6223,18 @@ Private Sub mnuPegarCasa_Click()
         Dim Mapa    As Integer
 
         Dim MapaOld As String
-    
+
 100     MapaOld = Label16.Caption
-    
-102     Mapa = 169
+
+        If OptElfos(0).Value = True Then
+            Mapa = 7
+        ElseIf OptElfos(1).Value = True Then
+            Mapa = 592
+        End If
+
+102
 
 104     If Mapa <> 0 Then
-
 106         Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
 
 108         If FileExist(Dialog.FileName, vbArchive) = False Then Exit Sub
@@ -6331,17 +6246,15 @@ Private Sub mnuPegarCasa_Click()
         End If
 
 118     Call CopiarSeleccionCasa
-
 120     Dialog.FileName = PATH_Save & NameMap_Save & MapaOld & ".csm"
 122     modMapIO.AbrirMapa Dialog.FileName
-
 124     Call modEdicion.Deshacer_Add("Pegar Selección")
 126     Call PegarSeleccionCasa
 
 End Sub
 
 Private Sub niebla_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
-    
+
         On Error GoTo niebla_MouseUp_Err
 
 100     If nieblaV = 0 Then
@@ -6354,18 +6267,16 @@ Private Sub niebla_MouseUp(Button As Integer, Shift As Integer, X As Single, y A
         End If
 
 110     MapInfo.Changed = 1
-    
         Exit Sub
-
 niebla_MouseUp_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.niebla_MouseUp", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub cInsertarFunc_Click(Index As Integer)
-    
+
         On Error GoTo cInsertarFunc_Click_Err
 
         '*************************************************
@@ -6386,18 +6297,17 @@ Private Sub cInsertarFunc_Click(Index As Integer)
 116         Call modPaneles.EstSelectPanel((Index) + 3, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cInsertarFunc_Click_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cInsertarFunc_Click", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub cInsertarTrans_Click()
-    
+
         On Error GoTo cInsertarTrans_Click_Err
 
         '*************************************************
@@ -6412,18 +6322,17 @@ Private Sub cInsertarTrans_Click()
 108         Call modPaneles.EstSelectPanel(1, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cInsertarTrans_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cInsertarTrans_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub cInsertarTrigger_Click()
-    
+
         On Error GoTo cInsertarTrigger_Click_Err
 
         '*************************************************
@@ -6438,27 +6347,26 @@ Private Sub cInsertarTrigger_Click()
 108         Call modPaneles.EstSelectPanel(6, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cInsertarTrigger_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cInsertarTrigger_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Public Sub cmdInformacionDelMapa_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdInformacionDelMapa_Click_Err
 
 100     UserMap = Label16.Caption
 102     Call CargarZonas
-    
+
 104     If SeleccionIX > 0 And NumZonas > 0 Then
 106         AgregarZona = 3
 108         frmMapInfo.txtIrZona.Text = NumZonas + 1
@@ -6468,42 +6376,39 @@ Public Sub cmdInformacionDelMapa_Click()
 116         frmMapInfo.tZY2.Text = SeleccionFY
 
         End If
-    
+
 118     frmMapInfo.Show
 120     frmMapInfo.Visible = True
 122     MapaActual = FrmMain.Label16.Caption
         'Call frmMapInfo.cmdIraZona_Click
         Exit Sub
-
 cmdInformacionDelMapa_Click_Err:
 124     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cmdInformacionDelMapa_Click", Erl)
 
 126     Resume Next
-    
+
 End Sub
 
 Private Sub cmdQuitarFunciones_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cmdQuitarFunciones_Click_Err
-    
-100     Call mnuQuitarFunciones_Click
-    
-        Exit Sub
 
+100     Call mnuQuitarFunciones_Click
+        Exit Sub
 cmdQuitarFunciones_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cmdQuitarFunciones_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Command1_Click()
-        'Timer1.Enabled = True
 
+        'Timer1.Enabled = True
         On Error Resume Next
 
         Dim Folder As String
@@ -6514,11 +6419,10 @@ Private Sub Command1_Click()
         End If
 
 104     Set shlFolder = shlShell.BrowseForFolder(Me.hWnd, "Seleccione la carpeta de los mapas a convertir", 1)
-    
-106     If shlFolder Is Nothing Then Exit Sub
 
+106     If shlFolder Is Nothing Then Exit Sub
 108     FormatoIAO = True
-    
+
         Dim Mapa As Long
 
 110     For Mapa = 0 To shlFolder.Items.Count - 1
@@ -6526,93 +6430,84 @@ Private Sub Command1_Click()
 114         Call Load_Map_Data_CSM_Fast_ConBloqueosViejos(shlFolder.Self.Path & "\" & shlFolder.Items.Item(Mapa))
 116         Call Save_Map_Data(App.Path & "\Mapas Convertidos\" & shlFolder.Items.Item(Mapa))
         Next
-
 118     Set shlFolder = Nothing
 
 End Sub
 
 Private Sub Command3_Click()
-    
+
         On Error GoTo Command3_Click_Err
 
 100     Label1.Caption = MapData(90, 50).TileExit.Map ' & " Derecha" 'Derecha
 102     Label2.Caption = MapData(11, 50).TileExit.Map ' & " Izquierda" 'Izquierda
 104     Label3.Caption = MapData(50, 10).TileExit.Map '& " arriba" 'arriba
 106     Label4.Caption = MapData(50, 91).TileExit.Map ' & " Abajo" 'Abajo
-    
         Exit Sub
-
 Command3_Click_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Command3_Click", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub cUnionManual_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cUnionManual_Click_Err
-    
+
 100     cInsertarTrans.Value = (cUnionManual.Value = True)
 102     Call cInsertarTrans_Click
-    
         Exit Sub
-
 cUnionManual_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cUnionManual_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub cverBloqueos_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cverBloqueos_Click_Err
-    
-100     mnuVerBloqueos.Checked = cVerBloqueos.Value
-    
-        Exit Sub
 
+100     mnuVerBloqueos.Checked = cVerBloqueos.Value
+        Exit Sub
 cverBloqueos_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cverBloqueos_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub cverTriggers_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cverTriggers_Click_Err
-    
-100     mnuVerTriggers.Checked = cVerTriggers.Value
-    
-        Exit Sub
 
+100     mnuVerTriggers.Checked = cVerTriggers.Value
+        Exit Sub
 cverTriggers_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cverTriggers_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub cNumFunc_KeyPress(Index As Integer, KeyAscii As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cNumFunc_KeyPress_Err
 
 100     If KeyAscii = 13 Then
@@ -6631,50 +6526,47 @@ Private Sub cNumFunc_KeyPress(Index As Integer, KeyAscii As Integer)
 112         FrmMain.cNumFunc(Index).AddItem FrmMain.cNumFunc(Index).Text
             Exit Sub
 114     ElseIf KeyAscii = 8 Then
-    
 116     ElseIf IsNumeric(Chr(KeyAscii)) = False Then
 118         KeyAscii = 0
             Exit Sub
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cNumFunc_KeyPress_Err:
 120     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cNumFunc_KeyPress", Erl)
 
 122     Resume Next
-    
+
 End Sub
 
 Private Sub cNumFunc_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cNumFunc_KeyUp_Err
 
 100     If cNumFunc(Index).Text = vbNullString Then
 102         FrmMain.cNumFunc(Index).Text = IIf(Index = 1, 500, 1)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cNumFunc_KeyUp_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cNumFunc_KeyUp", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub cNumFunc_LostFocus(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cNumFunc_LostFocus_Err
 
 100     If Index = 0 Then
@@ -6698,24 +6590,23 @@ Private Sub cNumFunc_LostFocus(Index As Integer)
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cNumFunc_LostFocus_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cNumFunc_LostFocus", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub cInsertarBloqueo_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 29/05/06
         '*************************************************
-    
         On Error GoTo cInsertarBloqueo_Click_Err
-    
+
 100     cInsertarBloqueo.Tag = vbNullString
 
 102     If cInsertarBloqueo.Value = True Then
@@ -6726,24 +6617,23 @@ Private Sub cInsertarBloqueo_Click()
 110         Call modPaneles.EstSelectPanel(2, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cInsertarBloqueo_Click_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cInsertarBloqueo_Click", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub cQuitarBloqueo_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo cQuitarBloqueo_Click_Err
-    
+
 100     cInsertarBloqueo.Tag = vbNullString
 
 102     If cQuitarBloqueo.Value = True Then
@@ -6754,18 +6644,17 @@ Private Sub cQuitarBloqueo_Click()
 110         Call modPaneles.EstSelectPanel(2, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cQuitarBloqueo_Click_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cQuitarBloqueo_Click", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub cQuitarEnEstaCapa_Click()
-    
+
         On Error GoTo cQuitarEnEstaCapa_Click_Err
 
         '*************************************************
@@ -6788,18 +6677,17 @@ Private Sub cQuitarEnEstaCapa_Click()
 124         Call modPaneles.EstSelectPanel(0, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cQuitarEnEstaCapa_Click_Err:
 126     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cQuitarEnEstaCapa_Click", Erl)
 
 128     Resume Next
-    
+
 End Sub
 
 Private Sub cQuitarEnTodasLasCapas_Click()
-    
+
         On Error GoTo cQuitarEnTodasLasCapas_Click_Err
 
         '*************************************************
@@ -6824,18 +6712,17 @@ Private Sub cQuitarEnTodasLasCapas_Click()
 128         Call modPaneles.EstSelectPanel(0, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cQuitarEnTodasLasCapas_Click_Err:
 130     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cQuitarEnTodasLasCapas_Click", Erl)
 
 132     Resume Next
-    
+
 End Sub
 
 Private Sub cQuitarFunc_Click(Index As Integer)
-    
+
         On Error GoTo cQuitarFunc_Click_Err
 
         '*************************************************
@@ -6860,18 +6747,17 @@ Private Sub cQuitarFunc_Click(Index As Integer)
 128         Call modPaneles.EstSelectPanel((Index) + 3, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cQuitarFunc_Click_Err:
 130     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cQuitarFunc_Click", Erl)
 
 132     Resume Next
-    
+
 End Sub
 
 Private Sub cQuitarTrans_Click()
-    
+
         On Error GoTo cQuitarTrans_Click_Err
 
         '*************************************************
@@ -6900,18 +6786,17 @@ Private Sub cQuitarTrans_Click()
 136         Call modPaneles.EstSelectPanel(1, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cQuitarTrans_Click_Err:
 138     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cQuitarTrans_Click", Erl)
 
 140     Resume Next
-    
+
 End Sub
 
 Private Sub cQuitarTrigger_Click()
-    
+
         On Error GoTo cQuitarTrigger_Click_Err
 
         '*************************************************
@@ -6928,18 +6813,17 @@ Private Sub cQuitarTrigger_Click()
 112         Call modPaneles.EstSelectPanel(6, False)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cQuitarTrigger_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cQuitarTrigger_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Public Sub cSeleccionarSuperficie_Click()
-    
+
         On Error GoTo cSeleccionarSuperficie_Click_Err
 
         '*************************************************
@@ -6954,61 +6838,56 @@ Public Sub cSeleccionarSuperficie_Click()
 108         cQuitarEnTodasLasCapas.Enabled = True
 110         cQuitarEnEstaCapa.Enabled = True
 112         Call modPaneles.EstSelectPanel(0, False)
+
             'Clipboard.Clear 'ReyarB copy paste
-
         End If
-    
-        Exit Sub
 
+        Exit Sub
 cSeleccionarSuperficie_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cSeleccionarSuperficie_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub cUnionAuto_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         'Call MapPest_Click(4)
-    
         On Error GoTo cUnionAuto_Click_Err
-    
-100     frmUnionAdyacente.Show
-    
-        Exit Sub
 
+100     frmUnionAdyacente.Show
+        Exit Sub
 cUnionAuto_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cUnionAuto_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Form_Click()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
     '*************************************************
     'Me.SetFocus
-
 End Sub
 
 Private Sub Form_Load()
-    
-        On Error GoTo Form_Load_Err
-    
-100     Me.Caption = "WorldEditor DX8 Para AO20"
-    
-        Exit Sub
 
+        On Error GoTo Form_Load_Err
+
+100     Me.Caption = "WorldEditor DX8 Para AO20"
+        Exit Sub
 Form_Load_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_Load", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Form_Activate()
@@ -7045,7 +6924,7 @@ Private Sub Frame2_DragDrop(Source As Control, X As Single, y As Single)
 End Sub
 
 Private Sub insertarLuz_Click()
-    
+
         On Error GoTo insertarLuz_Click_Err
 
 100     If insertarLuz.Value = True Then
@@ -7054,68 +6933,64 @@ Private Sub insertarLuz_Click()
 104         QuitarLuz.Enabled = True
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 insertarLuz_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.insertarLuz_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub insertarParticula_Click()
-    
+
         On Error GoTo insertarParticula_Click_Err
-    
+
 100     modEdicion.Deshacer_Add "Insertar Particula" ' Hago deshacer
-    
+
 102     If insertarParticula.Value = True Then
 104         quitarparticula.Enabled = False
         Else
 106         quitarparticula.Enabled = True
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 insertarParticula_Click_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.insertarParticula_Click", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub insnpcrandom_Click()
-    
+
         On Error GoTo insnpcrandom_Click_Err
-    
+
         Dim cantidad As Byte
 
 100     cantidad = InputBox("Ingrese la cantidad de npcs ingresamos")
-    
         Exit Sub
-
 insnpcrandom_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.insnpcrandom_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub lListado_Click(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 29/05/06
         '*************************************************
-    
         On Error GoTo lListado_Click_Err
 
 100     If HotKeysAllow = False Then
 102         lListado(Index).Tag = lListado(Index).ListIndex
 
 104         Select Case Index
-    
+
                 Case 0
 106                 cGrh.Text = DameGrhIndex(ReadField(2, lListado(Index).Text, Asc("#")))
 
@@ -7147,17 +7022,18 @@ Private Sub lListado_Click(Index As Integer)
 
 122             Case 1
 124                 cNumFunc(0).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-126                 Call Grh_Render_To_Hdc(picture1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhindex, 0, 0, False)
+126                 Call Grh_Render_To_Hdc(Picture1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhindex, 0, 0, False)
 
 128             Case 2
 130                 cNumFunc(1).Text = ReadField(2, lListado(Index).Text, Asc("#"))
+132                 Call Grh_Render_To_Hdc(Picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
 
-132             Case 3
-134                 cNumFunc(2).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-136                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
+134             Case 3
+136                 cNumFunc(2).Text = ReadField(2, lListado(Index).Text, Asc("#"))
+138                 Call Grh_Render_To_Hdc(Picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
 
-138             Case 4
-140                 TriggerBox = FrmMain.lListado(4).ListIndex
+140             Case 4
+142                 TriggerBox = FrmMain.lListado(4).ListIndex
 
             End Select
 
@@ -7166,15 +7042,13 @@ Private Sub lListado_Click(Index As Integer)
             Rem lListado(index).ListIndex = lListado(index).Tag
         End If
 
-142     Call modPaneles.VistaPreviaDeSup
-    
+144     Call modPaneles.VistaPreviaDeSup
         Exit Sub
-
 lListado_Click_Err:
-144     Call RegistrarError(Err.Number, Err.Description, "FrmMain.lListado_Click", Erl)
+146     Call RegistrarError(Err.Number, Err.Description, "FrmMain.lListado_Click", Erl)
 
-146     Resume Next
-    
+148     Resume Next
+
 End Sub
 
 Private Sub lListado_MouseDown(Index As Integer, _
@@ -7182,7 +7056,7 @@ Private Sub lListado_MouseDown(Index As Integer, _
                                Shift As Integer, _
                                X As Single, _
                                y As Single)
-    
+
         On Error GoTo lListado_MouseDown_Err
 
         '*************************************************
@@ -7193,14 +7067,13 @@ Private Sub lListado_MouseDown(Index As Integer, _
 102         If lListado(3).ListIndex > -1 Then Me.PopupMenu mnuObjSc
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 lListado_MouseDown_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.lListado_MouseDown", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub lListado_MouseMove(Index As Integer, _
@@ -7208,37 +7081,33 @@ Private Sub lListado_MouseMove(Index As Integer, _
                                Shift As Integer, _
                                X As Single, _
                                y As Single)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 22/05/06
         '*************************************************
-    
         On Error GoTo lListado_MouseMove_Err
 
 100     HotKeysAllow = False
-    
         Exit Sub
-
 lListado_MouseMove_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.lListado_MouseMove", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub LuzColor_Click()
-    
-        On Error GoTo LuzColor_Click_Err
-    
-100     ColorLuz.Text = Selected_Color()
-    
-        Exit Sub
 
+        On Error GoTo LuzColor_Click_Err
+
+100     ColorLuz.Text = Selected_Color()
+        Exit Sub
 LuzColor_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.LuzColor_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Public Sub NextMap()
@@ -7247,11 +7116,11 @@ Public Sub NextMap()
 End Sub
 
 Private Sub MapPest_Click(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo MapPest_Click_Err
 
 100     If Index = 5 And Timer4.Enabled = True Then
@@ -7263,7 +7132,6 @@ Private Sub MapPest_Click(Index As Integer)
 106         Call WriteVar(arch, MapPest(4).Caption, "Arriba", CLng(MapData(50, 10).TileExit.Map))
 108         Call WriteVar(arch, MapPest(4).Caption, "Izquierda", CLng(MapData(13, 50).TileExit.Map))
 110         Call WriteVar(arch, MapPest(4).Caption, "Derecha", CLng(MapData(88, 50).TileExit.Map))
-    
 112         SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
 
 114         If MapPest(5).Visible = False Then
@@ -7278,7 +7146,6 @@ Private Sub MapPest_Click(Index As Integer)
         Dim Mapa As Integer
 
 120     Mapa = Index + NumMap_Save - 4
-
 122     MapaActual = Mapa
 124     Form3.Label5.Caption = MapaActual
 126     Label16.Caption = MapaActual
@@ -7299,54 +7166,46 @@ Private Sub MapPest_Click(Index As Integer)
 142     modMapIO.AbrirMapa Dialog.FileName
 144     EngineRun = True
         Exit Sub
-
         Exit Sub
-
 ErrHandler:
 146     MsgBox Err.Description
-    
         Exit Sub
-
 MapPest_Click_Err:
 148     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MapPest_Click", Erl)
 
 150     Resume Next
-    
+
 End Sub
 
 Private Sub MiniMap_MouseDown(Button As Integer, _
                               Shift As Integer, _
                               X As Single, _
                               y As Single)
-    
+
         On Error GoTo MiniMap_MouseDown_Err
-    
+
 100     UserPos.X = CByte(X)
 102     UserPos.y = CByte(y)
 104     bRefreshRadar = True
-    
         Exit Sub
-
 MiniMap_MouseDown_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MiniMap_MouseDown", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub minimapSave_Click()
-    
+
         On Error GoTo minimapSave_Click_Err
 
 100     SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
-    
         Exit Sub
-
 minimapSave_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.minimapSave_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuAbrirMapa_Click()
@@ -7359,92 +7218,83 @@ Private Sub mnuAbrirMapa_Click()
         On Error GoTo ErrHandler
 
 102     DeseaGuardarMapa Dialog.FileName
-
 104     ObtenerNombreArchivo False
 
 106     If Len(Dialog.FileName) < 3 Then Exit Sub
-
 108     If WalkMode = True Then
 110         Call modGeneral.ToggleWalkMode
 
         End If
-    
+
 112     Call modMapIO.NuevoMapa
 114     modMapIO.AbrirMapa Dialog.FileName
 116     DoEvents
 118     mnuReAbrirMapa.Enabled = True
 120     EngineRun = True
-    
         Exit Sub
 ErrHandler:
 
 End Sub
 
 Private Sub mnuacercade_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuacercade_Click_Err
-    
-100     frmAbout.Show
-    
-        Exit Sub
 
+100     frmAbout.Show
+        Exit Sub
 mnuacercade_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuacercade_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuAutoCapturarTranslados_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
-    
         On Error GoTo mnuAutoCapturarTranslados_Click_Err
-    
-100     mnuAutoCapturarTranslados.Checked = (mnuAutoCapturarTranslados.Checked = False)
-    
-        Exit Sub
 
+100     mnuAutoCapturarTranslados.Checked = (mnuAutoCapturarTranslados.Checked = False)
+        Exit Sub
 mnuAutoCapturarTranslados_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuAutoCapturarTranslados_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuAutoCapturarSuperficie_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
-    
         On Error GoTo mnuAutoCapturarSuperficie_Click_Err
-    
-100     mnuAutoCapturarSuperficie.Checked = (mnuAutoCapturarSuperficie.Checked = False)
-    
-        Exit Sub
 
+100     mnuAutoCapturarSuperficie.Checked = (mnuAutoCapturarSuperficie.Checked = False)
+        Exit Sub
 mnuAutoCapturarSuperficie_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuAutoCapturarSuperficie_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuAutoCompletarSuperficies_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuAutoCompletarSuperficies_Click_Err
-    
+
 100     mnuAutoCompletarSuperficies.Checked = (mnuAutoCompletarSuperficies.Checked = False)
 
 102     If mnuAutoCompletarSuperficies.Checked = False Then
@@ -7453,62 +7303,57 @@ Private Sub mnuAutoCompletarSuperficies_Click()
 106         FrmMain.LvBOpcion(18).Caption = "AutoCompletar"
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 mnuAutoCompletarSuperficies_Click_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuAutoCompletarSuperficies_Click", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub mnuAutoGuardarMapas_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuAutoGuardarMapas_Click_Err
-    
-100     frmAutoGuardarMapa.Show
-    
-        Exit Sub
 
+100     frmAutoGuardarMapa.Show
+        Exit Sub
 mnuAutoGuardarMapas_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuAutoGuardarMapas_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuAutoQuitarFunciones_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuAutoQuitarFunciones_Click_Err
-    
-100     mnuAutoQuitarFunciones.Checked = (mnuAutoQuitarFunciones.Checked = False)
-    
-        Exit Sub
 
+100     mnuAutoQuitarFunciones.Checked = (mnuAutoQuitarFunciones.Checked = False)
+        Exit Sub
 mnuAutoQuitarFunciones_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuAutoQuitarFunciones_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuBloquear_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuBloquear_Click_Err
-    
+
         Dim i As Byte
 
 100     For i = 0 To 6
@@ -7520,219 +7365,196 @@ Private Sub mnuBloquear_Click()
             End If
 
         Next
-
 108     modPaneles.VerFuncion 2, True
-    
         Exit Sub
-
 mnuBloquear_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuBloquear_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub mnuBloquearBordes_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuBloquearBordes_Click_Err
-    
-100     Call modEdicion.Bloquear_Bordes
-    
-        Exit Sub
 
+100     Call modEdicion.Bloquear_Bordes
+        Exit Sub
 mnuBloquearBordes_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuBloquearBordes_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuBloquearMapa_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuBloquearMapa_Click_Err
-    
-100     Call modEdicion.Bloqueo_Todo(&HF)
-    
-        Exit Sub
 
+100     Call modEdicion.Bloqueo_Todo(&HF)
+        Exit Sub
 mnuBloquearMapa_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuBloquearMapa_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuBloquearS_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-    
         On Error GoTo mnuBloquearS_Click_Err
-    
+
 100     Call modEdicion.Deshacer_Add("Bloquear Selección")
 102     Call BlockearSeleccion
-    
         Exit Sub
-
 mnuBloquearS_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuBloquearS_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuConfigAvanzada_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuConfigAvanzada_Click_Err
-    
-100     frmConfigSup.Show
-    
-        Exit Sub
 
+100     frmConfigSup.Show
+        Exit Sub
 mnuConfigAvanzada_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuConfigAvanzada_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuConfigObjTrans_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 29/05/06
         '*************************************************
-    
         On Error GoTo mnuConfigObjTrans_Click_Err
-    
-100     Cfg_TrOBJ = cNumFunc(2).Text
-    
-        Exit Sub
 
+100     Cfg_TrOBJ = cNumFunc(2).Text
+        Exit Sub
 mnuConfigObjTrans_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuConfigObjTrans_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuCopiar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-    
         On Error GoTo mnuCopiar_Click_Err
-    
-100     Call CopiarSeleccion
-    
-        Exit Sub
 
+100     Call CopiarSeleccion
+        Exit Sub
 mnuCopiar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuCopiar_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuCortar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-    
         On Error GoTo mnuCortar_Click_Err
-    
+
 100     Call modEdicion.Deshacer_Add("Cortar Selección")
 102     Call CortarSeleccion
-    
         Exit Sub
-
 mnuCortar_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuCortar_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuDeshacer_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 15/10/06
         '*************************************************
-    
         On Error GoTo mnuDeshacer_Click_Err
-    
-100     Call modEdicion.Deshacer_Recover
-    
-        Exit Sub
 
+100     Call modEdicion.Deshacer_Recover
+        Exit Sub
 mnuDeshacer_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuDeshacer_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuDeshacerPegado_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-    
         On Error GoTo mnuDeshacerPegado_Click_Err
-    
+
 100     Call modEdicion.Deshacer_Add("Deshacer Pegado de Selección")
 102     Call DePegar
-    
         Exit Sub
-
 mnuDeshacerPegado_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuDeshacerPegado_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuGRHaBMP_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-    
         On Error GoTo mnuGRHaBMP_Click_Err
-    
-100     frmGRHaBMP.Show
-    
-        Exit Sub
 
+100     frmGRHaBMP.Show
+        Exit Sub
 mnuGRHaBMP_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuGRHaBMP_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuGuardarcomoBMP_Click()
+
         '*************************************************
         'Author: Salvito
         'Last modified: 01/05/2008 - ^[GS]^
         '*************************************************
-    
         On Error GoTo mnuGuardarcomoBMP_Click_Err
-    
+
         Dim Ratio As Integer
 
 100     Ratio = CInt(Val(InputBox("En que escala queres Renderizar? Entre 1 y 20.", "Elegi Escala", "1")))
@@ -7741,80 +7563,73 @@ Private Sub mnuGuardarcomoBMP_Click()
 104     If Ratio >= 1 And Ratio <= 20 Then
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 mnuGuardarcomoBMP_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuGuardarcomoBMP_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub mnuGuardarcomoJPG_Click()
+
         '*************************************************
         'Author: Salvito
         'Last modified: 01/05/2008 - ^[GS]^
         '*************************************************
-    
         On Error GoTo mnuGuardarcomoJPG_Click_Err
-    
+
         Dim Ratio As Integer
 
 100     Ratio = CInt(Val(InputBox("En que escala queres Renderizar? Entre 1 y 20.", "Elegi Escala", "1")))
 
 102     If Ratio < 1 Then Ratio = 1
 104     If Ratio >= 1 And Ratio <= 20 Then
-  
-        End If
-    
-        Exit Sub
 
+        End If
+
+        Exit Sub
 mnuGuardarcomoJPG_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuGuardarcomoJPG_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Public Sub mnuGuardarMapa_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuGuardarMapa_Click_Err
-    
-100     SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
-        'modMapIO.GuardarMapa Dialog.FileName
-102     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-    
-        Exit Sub
 
+100     SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
+102     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
+        Exit Sub
 mnuGuardarMapa_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuGuardarMapa_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuGuardarMapaComo_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuGuardarMapaComo_Click_Err
-    
-100     modMapIO.GuardarMapa
-    
-        Exit Sub
 
+100     modMapIO.GuardarMapa
+        Exit Sub
 mnuGuardarMapaComo_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuGuardarMapaComo_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuGuardarUltimaConfig_Click()
@@ -7827,122 +7642,110 @@ Private Sub mnuGuardarUltimaConfig_Click()
 End Sub
 
 Private Sub mnuInfoMap_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuInfoMap_Click_Err
-    
+
 100     frmMapInfo.Show
 102     frmMapInfo.Visible = True
-    
         Exit Sub
-
 mnuInfoMap_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuInfoMap_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuInformes_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuInformes_Click_Err
-    
-100     frmInformes.Show
-    
-        Exit Sub
 
+100     frmInformes.Show
+        Exit Sub
 mnuInformes_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuInformes_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuInsertarSuperficieAlAzar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuInsertarSuperficieAlAzar_Click_Err
-    
-100     Call modEdicion.Superficie_Azar
-    
-        Exit Sub
 
+100     Call modEdicion.Superficie_Azar
+        Exit Sub
 mnuInsertarSuperficieAlAzar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuInsertarSuperficieAlAzar_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuInsertarSuperficieEnBordes_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuInsertarSuperficieEnBordes_Click_Err
-    
-100     Call modEdicion.Superficie_Bordes
-    
-        Exit Sub
 
+100     Call modEdicion.Superficie_Bordes
+        Exit Sub
 mnuInsertarSuperficieEnBordes_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuInsertarSuperficieEnBordes_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuInsertarSuperficieEnTodo_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuInsertarSuperficieEnTodo_Click_Err
-    
-100     Call modEdicion.Superficie_Todo
-    
-        Exit Sub
 
+100     Call modEdicion.Superficie_Todo
+        Exit Sub
 mnuInsertarSuperficieEnTodo_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuInsertarSuperficieEnTodo_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuInsertarTransladosAdyasentes_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuInsertarTransladosAdyasentes_Click_Err
-    
-100     frmUnionAdyacente.Show
-    
-        Exit Sub
 
+100     frmUnionAdyacente.Show
+        Exit Sub
 mnuInsertarTransladosAdyasentes_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuInsertarTransladosAdyasentes_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuManual_Click()
-    
+
         On Error GoTo mnuManual_Click_Err
 
         '*************************************************
@@ -7954,43 +7757,40 @@ Private Sub mnuManual_Click()
 104         DoEvents
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 mnuManual_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuManual_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub mnuModoCaminata_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
-    
         On Error GoTo mnuModoCaminata_Click_Err
-    
-100     ToggleWalkMode
-    
-        Exit Sub
 
+100     ToggleWalkMode
+        Exit Sub
 mnuModoCaminata_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuModoCaminata_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuNPCs_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuNPCs_Click_Err
-    
+
         Dim i As Byte
 
 100     For i = 0 To 6
@@ -8003,14 +7803,12 @@ Private Sub mnuNPCs_Click()
 
         Next
 108     modPaneles.VerFuncion 3, True
-    
         Exit Sub
-
 mnuNPCs_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuNPCs_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 'Private Sub mnuNPCsHostiles_Click()
@@ -8027,13 +7825,12 @@ End Sub
 'Next
 'modPaneles.VerFuncion 4, True
 'End Sub
-
 Private Sub mnuNuevoMapa_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuNuevoMapa_Click_Err
 
         Dim loopc As Integer
@@ -8043,7 +7840,6 @@ Private Sub mnuNuevoMapa_Click()
 102     For loopc = 0 To FrmMain.MapPest.Count
 104         FrmMain.MapPest(loopc).Visible = False
         Next
-
 106     FrmMain.Dialog.FileName = Empty
 
 108     If WalkMode = True Then
@@ -8052,26 +7848,23 @@ Private Sub mnuNuevoMapa_Click()
         End If
 
 112     Call modMapIO.NuevoMapa
-
 114     Call cmdInformacionDelMapa_Click
-    
         Exit Sub
-
 mnuNuevoMapa_Click_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuNuevoMapa_Click", Erl)
 
 118     Resume Next
-    
+
 End Sub
 
 Private Sub mnuObjetos_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuObjetos_Click_Err
-    
+
         Dim i As Byte
 
 100     For i = 0 To 6
@@ -8084,91 +7877,81 @@ Private Sub mnuObjetos_Click()
 
         Next
 108     modPaneles.VerFuncion 5, True
-    
         Exit Sub
-
 mnuObjetos_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuObjetos_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub mnuOptimizar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 22/09/06
         '*************************************************
-    
         On Error GoTo mnuOptimizar_Click_Err
-    
-100     frmOptimizar.Show
-    
-        Exit Sub
 
+100     frmOptimizar.Show
+        Exit Sub
 mnuOptimizar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuOptimizar_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuPegar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-    
         On Error GoTo mnuPegar_Click_Err
-    
+
 100     Call modEdicion.Deshacer_Add("Pegar Selección")
 102     Call PegarSeleccion
-    
         Exit Sub
-
 mnuPegar_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuPegar_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQBloquear_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQBloquear_Click_Err
-    
-100     modPaneles.VerFuncion 2, False
-    
-        Exit Sub
 
+100     modPaneles.VerFuncion 2, False
+        Exit Sub
 mnuQBloquear_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQBloquear_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQNPCs_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQNPCs_Click_Err
-    
-100     modPaneles.VerFuncion 3, False
-    
-        Exit Sub
 
+100     modPaneles.VerFuncion 3, False
+        Exit Sub
 mnuQNPCs_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQNPCs_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 'Private Sub mnuQNPCsHostiles_Click()
@@ -8178,108 +7961,97 @@ End Sub
 '*************************************************
 'modPaneles.VerFuncion 4, False
 'End Sub
-
 Private Sub mnuQObjetos_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQObjetos_Click_Err
-    
-100     modPaneles.VerFuncion 5, False
-    
-        Exit Sub
 
+100     modPaneles.VerFuncion 5, False
+        Exit Sub
 mnuQObjetos_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQObjetos_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQSuperficie_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQSuperficie_Click_Err
-    
-100     modPaneles.VerFuncion 0, False
-    
-        Exit Sub
 
+100     modPaneles.VerFuncion 0, False
+        Exit Sub
 mnuQSuperficie_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQSuperficie_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQTranslados_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQTranslados_Click_Err
-    
-100     modPaneles.VerFuncion 1, False
-    
-        Exit Sub
 
+100     modPaneles.VerFuncion 1, False
+        Exit Sub
 mnuQTranslados_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQTranslados_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQTriggers_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQTriggers_Click_Err
-    
-100     modPaneles.VerFuncion 6, False
-    
-        Exit Sub
 
+100     modPaneles.VerFuncion 6, False
+        Exit Sub
 mnuQTriggers_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQTriggers_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQuitarBloqueos_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQuitarBloqueos_Click_Err
-    
-100     Call modEdicion.Bloqueo_Todo(0)
-    
-        Exit Sub
 
+100     Call modEdicion.Bloqueo_Todo(0)
+        Exit Sub
 mnuQuitarBloqueos_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarBloqueos_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQuitarFunciones_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQuitarFunciones_Click_Err
 
         ' Superficies
@@ -8289,19 +8061,16 @@ Private Sub mnuQuitarFunciones_Click()
 106     Call cQuitarEnEstaCapa_Click
 108     cQuitarEnTodasLasCapas.Value = False
 110     Call cQuitarEnTodasLasCapas_Click
-
         ' Translados
 112     cQuitarTrans.Value = False
 114     Call cQuitarTrans_Click
 116     cInsertarTrans.Value = False
 118     Call cInsertarTrans_Click
-
         ' Bloqueos
 120     cQuitarBloqueo.Value = False
 122     Call cQuitarBloqueo_Click
 124     cInsertarBloqueo.Value = False
 126     Call cInsertarBloqueo_Click
-
         ' Otras funciones
 128     cInsertarFunc(0).Value = False
 130     Call cInsertarFunc_Click(0)
@@ -8315,51 +8084,44 @@ Private Sub mnuQuitarFunciones_Click()
 146     Call cQuitarFunc_Click(1)
 148     cQuitarFunc(2).Value = False
 150     Call cQuitarFunc_Click(2)
-
         ' Triggers
 152     cInsertarTrigger.Value = False
 154     Call cInsertarTrigger_Click
 156     cQuitarTrigger.Value = False
 158     Call cQuitarTrigger_Click
-
         ' particulas
 160     insertarParticula.Value = False
 162     Call insertarParticula_Click
 164     quitarparticula.Value = False
 166     Call quitarparticula_Click
-
         ' Luces
 168     insertarLuz.Value = False
 170     Call insertarLuz_Click
 172     QuitarLuz.Value = False
 174     Call QuitarLuz_Click
-    
         Exit Sub
-
 mnuQuitarFunciones_Click_Err:
 176     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarFunciones_Click", Erl)
 
 178     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQuitarNPCs_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQuitarNPCs_Click_Err
-    
-100     Call modEdicion.Quitar_NPCs(False)
-    
-        Exit Sub
 
+100     Call modEdicion.Quitar_NPCs(False)
+        Exit Sub
 mnuQuitarNPCs_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarNPCs_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 'Private Sub mnuQuitarNPCsHostiles_Click()
@@ -8369,119 +8131,106 @@ End Sub
 '*************************************************
 'Call modEdicion.Quitar_NPCs(True)
 'End Sub
-
 Private Sub mnuQuitarObjetos_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQuitarObjetos_Click_Err
-    
-100     Call modEdicion.Quitar_Objetos
-    
-        Exit Sub
 
+100     Call modEdicion.Quitar_Objetos
+        Exit Sub
 mnuQuitarObjetos_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarObjetos_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQuitarSuperficieBordes_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQuitarSuperficieBordes_Click_Err
-    
-100     Call modEdicion.Quitar_Bordes
-    
-        Exit Sub
 
+100     Call modEdicion.Quitar_Bordes
+        Exit Sub
 mnuQuitarSuperficieBordes_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarSuperficieBordes_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQuitarSuperficieDeCapa_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQuitarSuperficieDeCapa_Click_Err
-    
-100     Call modEdicion.Quitar_Capa(cCapas.Text)
-    
-        Exit Sub
 
+100     Call modEdicion.Quitar_Capa(cCapas.Text)
+        Exit Sub
 mnuQuitarSuperficieDeCapa_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarSuperficieDeCapa_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQuitarTODO_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQuitarTODO_Click_Err
-    
-100     Call modEdicion.Borrar_Mapa
-    
-        Exit Sub
 
+100     Call modEdicion.Borrar_Mapa
+        Exit Sub
 mnuQuitarTODO_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarTODO_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQuitarTranslados_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 16/10/06
         '*************************************************
-    
         On Error GoTo mnuQuitarTranslados_Click_Err
-    
-100     Call modEdicion.Quitar_Translados
-    
-        Exit Sub
 
+100     Call modEdicion.Quitar_Translados
+        Exit Sub
 mnuQuitarTranslados_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarTranslados_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuQuitarTriggers_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuQuitarTriggers_Click_Err
-    
-100     Call modEdicion.Quitar_Triggers
-    
-        Exit Sub
 
+100     Call modEdicion.Quitar_Triggers
+        Exit Sub
 mnuQuitarTriggers_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuQuitarTriggers_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuReAbrirMapa_Click()
@@ -8495,7 +8244,6 @@ Private Sub mnuReAbrirMapa_Click()
 100     If FileExist(Dialog.FileName, vbArchive) = False Then Exit Sub
 102     If MapInfo.Changed = 1 Then
 104         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-                'modMapIO.GuardarMapa Dialog.FileName
 106             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
             End If
@@ -8513,54 +8261,49 @@ ErrHandler:
 End Sub
 
 Private Sub mnuRealizarOperacion_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
-    
         On Error GoTo mnuRealizarOperacion_Click_Err
 
 100     Call modEdicion.Deshacer_Add("Realizar Operación en Selección")
 102     mnuAutoCompletarSuperficies.Checked = False
-
 104     Call AccionSeleccion
-    
         Exit Sub
-
 mnuRealizarOperacion_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuRealizarOperacion_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub mnuSalir_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuSalir_Click_Err
-    
-100     Unload Me
-    
-        Exit Sub
 
+100     Unload Me
+        Exit Sub
 mnuSalir_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuSalir_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuSuperficie_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuSuperficie_Click_Err
-    
+
         Dim i As Byte
 
 100     For i = 0 To 6
@@ -8573,24 +8316,22 @@ Private Sub mnuSuperficie_Click()
 
         Next
 108     modPaneles.VerFuncion 0, True
-    
         Exit Sub
-
 mnuSuperficie_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuSuperficie_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub mnuTranslados_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuTranslados_Click_Err
-    
+
         Dim i As Byte
 
 100     For i = 0 To 6
@@ -8603,24 +8344,22 @@ Private Sub mnuTranslados_Click()
 
         Next
 108     modPaneles.VerFuncion 1, True
-    
         Exit Sub
-
 mnuTranslados_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuTranslados_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub mnuTriggers_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuTriggers_Click_Err
-    
+
         Dim i As Byte
 
 100     For i = 0 To 6
@@ -8633,278 +8372,248 @@ Private Sub mnuTriggers_Click()
 
         Next
 108     modPaneles.VerFuncion 6, True
-    
         Exit Sub
-
 mnuTriggers_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuTriggers_Click", Erl)
 
 112     Resume Next
-    
+
 End Sub
 
 Private Sub mnuUtilizarDeshacer_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 16/10/06
         '*************************************************
-    
         On Error GoTo mnuUtilizarDeshacer_Click_Err
-    
-100     mnuUtilizarDeshacer.Checked = (mnuUtilizarDeshacer.Checked = False)
-    
-        Exit Sub
 
+100     mnuUtilizarDeshacer.Checked = (mnuUtilizarDeshacer.Checked = False)
+        Exit Sub
 mnuUtilizarDeshacer_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuUtilizarDeshacer_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerAutomatico_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuVerAutomatico_Click_Err
-    
-100     mnuVerAutomatico.Checked = (mnuVerAutomatico.Checked = False)
-    
-        Exit Sub
 
+100     mnuVerAutomatico.Checked = (mnuVerAutomatico.Checked = False)
+        Exit Sub
 mnuVerAutomatico_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerAutomatico_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerBloqueos_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuVerBloqueos_Click_Err
-    
+
 100     cVerBloqueos.Value = (cVerBloqueos.Value = False)
 102     mnuVerBloqueos.Checked = cVerBloqueos.Value
-    
         Exit Sub
-
 mnuVerBloqueos_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerBloqueos_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerCapa1_Click()
-    
-        On Error GoTo mnuVerCapa1_Click_Err
-    
-100     mnuVerCapa1.Checked = (mnuVerCapa1.Checked = False)
-    
-        Exit Sub
 
+        On Error GoTo mnuVerCapa1_Click_Err
+
+100     mnuVerCapa1.Checked = (mnuVerCapa1.Checked = False)
+        Exit Sub
 mnuVerCapa1_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa1_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerCapa2_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuVerCapa2_Click_Err
-    
-100     mnuVerCapa2.Checked = (mnuVerCapa2.Checked = False)
-    
-        Exit Sub
 
+100     mnuVerCapa2.Checked = (mnuVerCapa2.Checked = False)
+        Exit Sub
 mnuVerCapa2_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa2_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerCapa3_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuVerCapa3_Click_Err
-    
-100     mnuVerCapa3.Checked = (mnuVerCapa3.Checked = False)
-    
-        Exit Sub
 
+100     mnuVerCapa3.Checked = (mnuVerCapa3.Checked = False)
+        Exit Sub
 mnuVerCapa3_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa3_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerCapa4_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuVerCapa4_Click_Err
-    
-100     mnuVerCapa4.Checked = (mnuVerCapa4.Checked = False)
-    
-        Exit Sub
 
+100     mnuVerCapa4.Checked = (mnuVerCapa4.Checked = False)
+        Exit Sub
 mnuVerCapa4_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa4_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerGrilla_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 24/11/08
         '*************************************************
-    
         On Error GoTo mnuVerGrilla_Click_Err
-   
+
 100     VerGrilla = (VerGrilla = False)
 102     mnuVerGrilla.Checked = VerGrilla
-    
         Exit Sub
-
 mnuVerGrilla_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerGrilla_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerLuces_Click()
-    
-        On Error GoTo mnuVerLuces_Click_Err
-    
-100     mnuVerLuces.Checked = (mnuVerLuces.Checked = False)
-    
-        Exit Sub
 
+        On Error GoTo mnuVerLuces_Click_Err
+
+100     mnuVerLuces.Checked = (mnuVerLuces.Checked = False)
+        Exit Sub
 mnuVerLuces_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerLuces_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerNPCs_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 26/05/06
         '*************************************************
-    
         On Error GoTo mnuVerNPCs_Click_Err
-    
-100     mnuVerNPCs.Checked = (mnuVerNPCs.Checked = False)
-    
-        Exit Sub
 
+100     mnuVerNPCs.Checked = (mnuVerNPCs.Checked = False)
+        Exit Sub
 mnuVerNPCs_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerNPCs_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerObjetos_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 26/05/06
         '*************************************************
-    
         On Error GoTo mnuVerObjetos_Click_Err
-    
-100     mnuVerObjetos.Checked = (mnuVerObjetos.Checked = False)
-    
-        Exit Sub
 
+100     mnuVerObjetos.Checked = (mnuVerObjetos.Checked = False)
+        Exit Sub
 mnuVerObjetos_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerObjetos_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Public Sub mnuVerParticulas_Click()
-    
+
         On Error GoTo mnuVerParticulas_Click_Err
 
 100     mnuVerParticulas.Checked = (mnuVerParticulas.Checked = False)
-    
         Exit Sub
-
 mnuVerParticulas_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerParticulas_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerTranslados_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 26/05/06
         '*************************************************
-    
         On Error GoTo mnuVerTranslados_Click_Err
-    
-100     mnuVerTranslados.Checked = (mnuVerTranslados.Checked = False)
-    
-        Exit Sub
 
+100     mnuVerTranslados.Checked = (mnuVerTranslados.Checked = False)
+        Exit Sub
 mnuVerTranslados_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerTranslados_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub mnuVerTriggers_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-    
         On Error GoTo mnuVerTriggers_Click_Err
-    
+
 100     cVerTriggers.Value = (cVerTriggers.Value = False)
 102     mnuVerTriggers.Checked = cVerTriggers.Value
-    
         Exit Sub
-
 mnuVerTriggers_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerTriggers_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub picRadar_MouseDown(Button As Integer, _
                                Shift As Integer, _
                                X As Single, _
                                y As Single)
-    
+
         On Error GoTo picRadar_MouseDown_Err
 
         '*************************************************
@@ -8918,50 +8627,45 @@ Private Sub picRadar_MouseDown(Button As Integer, _
 108     UserPos.X = X
 110     UserPos.y = y
 112     bRefreshRadar = True
-    
         Exit Sub
-
 picRadar_MouseDown_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.picRadar_MouseDown", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub picRadar_MouseMove(Button As Integer, _
                                Shift As Integer, _
                                X As Single, _
                                y As Single)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
-    
         On Error GoTo picRadar_MouseMove_Err
-    
+
 100     MiRadarX = X
 102     MiRadarY = y
-    
         Exit Sub
-
 picRadar_MouseMove_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.picRadar_MouseMove", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 24/11/08
         '*************************************************
-    
         On Error GoTo Form_QueryUnload_Err
 
         ' Guardar configuración
         Rem WriteVar IniPath & "WorldEditor.ini", "CONFIGURACION", "GuardarConfig", IIf(FrmMain.mnuGuardarUltimaConfig.Checked = True, "1", "0")
-
 100     WriteVar IniPath & "WorldEditor.ini", "PATH", "UltimoMapa", Dialog.FileName
 102     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "ControlAutomatico", IIf(FrmMain.mnuVerAutomatico.Checked = True, "1", "0")
 104     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa2", IIf(FrmMain.mnuVerCapa2.Checked = True, "1", "0")
@@ -8986,20 +8690,19 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
 138         Cancel = 1
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 Form_QueryUnload_Err:
 140     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_QueryUnload", Erl)
 
 142     Resume Next
-    
+
 End Sub
 
 Private Sub Npcalazarpormapa_Click()
-    
+
         On Error GoTo Npcalazarpormapa_Click_Err
-    
+
         Dim NPCIndex As Long
 
         Dim X        As Byte
@@ -9017,15 +8720,13 @@ Private Sub Npcalazarpormapa_Click()
 104     For i = 1 To CLng(tmp)
 106         X = RandomNumber(15, 87)
 108         y = RandomNumber(15, 87)
-            
-110         If (MapData(X, y).Blocked And &HF) <> &HF Then
 
+110         If (MapData(X, y).Blocked And &HF) <> &HF Then
 112             NPCIndex = FrmMain.cNumFunc(0).Text
-                
+
 114             If NPCIndex <> MapData(X, y).NPCIndex Then
 116                 modEdicion.Deshacer_Add "Insertar NPC" ' Hago deshacer
 118                 MapInfo.Changed = 1 'Set changed flag
-             
 120                 Call MakeChar(NextOpenChar(), NpcData(NPCIndex).Body, NpcData(NPCIndex).Head, NpcData(NPCIndex).Heading, X, y)
 122                 MapData(X, y).NPCIndex = NPCIndex
 
@@ -9034,18 +8735,17 @@ Private Sub Npcalazarpormapa_Click()
             End If
 
 124     Next i
-    
-        Exit Sub
 
+        Exit Sub
 Npcalazarpormapa_Click_Err:
 126     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Npcalazarpormapa_Click", Erl)
 
 128     Resume Next
-    
+
 End Sub
 
 Private Sub objalazar_Click()
-    
+
         On Error GoTo objalazar_Click_Err
 
         Dim cantidad As Long
@@ -9073,34 +8773,29 @@ Private Sub objalazar_Click()
 114         y = RandomNumber(8, 93)
 
 116         If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
-            
 118             MapInfo.Changed = 1 'Set changed flag
-                
 120             MapData(X, y).Blocked = bloquear * &HF
-        
 122             InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
 124             MapData(X, y).OBJInfo.objindex = objeto
 126             MapData(X, y).OBJInfo.Amount = 1
 
             End If
-            
+
 128     Next i
 
 130     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Se agregaron " & cantidad & " " & ObjData(objeto).Name & " al mapa.", 255, 255, 255, False, True, False)
-    
         Exit Sub
-
 objalazar_Click_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "FrmMain.objalazar_Click", Erl)
 
 134     Resume Next
-    
+
 End Sub
 
 Private Sub Objeto_Click()
-    
+
         On Error GoTo Objeto_Click_Err
-    
+
         Dim y As Integer
 
         Dim X As Integer
@@ -9114,102 +8809,88 @@ Private Sub Objeto_Click()
                 ' End If
 104         Next X
 106     Next y
-    
-        Exit Sub
 
+        Exit Sub
 Objeto_Click_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Objeto_Click", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub openminimap_Click()
-    
+
         On Error GoTo openminimap_Click_Err
 
         Dim ret As Long
 
 100     ret = ShellExecute(Me.hWnd, "Open", App.Path & "\recursos\index.htm", "", "", 1)
-
         Exit Sub
-
 openminimap_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.openminimap_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub pasto_Click()
-    
+
         On Error GoTo pasto_Click_Err
-    
+
 100     cGrh.Text = DameGrhIndex(0)
-
 102     Call modPaneles.VistaPreviaDeSup
-    
         Exit Sub
-
 pasto_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.pasto_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub Picture3_Click()
-    
+
         On Error GoTo Picture3_Click_Err
-    
+
 100     If ColorAmb = 0 Then Exit Sub
-    
 102     ColorAmb = Selected_Color()
 104     LuzMapa = ColorAmb
-    
+
         Dim BackC As Long
-    
+
         Dim r, g, b As Byte
 
 106     r = (LuzMapa And 16711680) / 65536
 108     g = (LuzMapa And 65280) / 256
 110     b = LuzMapa And 255
-    
 112     BackC = RGB(r, g, b)
-    
 114     Picture3.BackColor = BackC
 116     LuzMapa.Text = Hex(LuzMapa)
-
 118     engine.Map_Base_Light_Set ColorAmb
 120     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Luz de mapa aceptada. Luz: " & ColorAmb & ".", 255, 255, 255, False, True, False)
 122     MapInfo.Changed = 1
-    
         Exit Sub
-
 Picture3_Click_Err:
 124     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Picture3_Click", Erl)
 
 126     Resume Next
-    
+
 End Sub
 
 Private Sub ProbarAmbiental_Click()
-    
-        On Error GoTo ProbarAmbiental_Click_Err
-    
-100     WavAmbiental.Show
-    
-        Exit Sub
 
+        On Error GoTo ProbarAmbiental_Click_Err
+
+100     WavAmbiental.Show
+        Exit Sub
 ProbarAmbiental_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ProbarAmbiental_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub QuitarLuz_Click()
-    
+
         On Error GoTo QuitarLuz_Click_Err
 
 100     If QuitarLuz.Value = True Then
@@ -9218,18 +8899,17 @@ Private Sub QuitarLuz_Click()
 104         insertarLuz.Enabled = True
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 QuitarLuz_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.QuitarLuz_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub quitarparticula_Click()
-    
+
         On Error GoTo quitarparticula_Click_Err
 
 100     If quitarparticula.Value = True Then
@@ -9238,39 +8918,35 @@ Private Sub quitarparticula_Click()
 104         insertarParticula.Enabled = True
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 quitarparticula_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.quitarparticula_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub render_mapa_Click()
-    
+
         On Error GoTo render_mapa_Click_Err
-    
+
         'Radio = Val(InputBox("Escriba la escala de 1 a 5 en la que generemos su mapa", "la escala se multiplica x 32")) 'ver ReyarB
 100     Radio = 1
-    
+
 102     If Radio = 0 Then Radio = 1
 104     If Radio >= 5 Then Radio = 5
-
 106     FrmRender.Show
-    
         Exit Sub
-
 render_mapa_Click_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.render_mapa_Click", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub renderer_Click()
-    
+
         On Error GoTo renderer_Click_Err
 
 100     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
@@ -9290,49 +8966,45 @@ Private Sub renderer_Click()
             End If
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 renderer_Click_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "FrmMain.renderer_Click", Erl)
 
 124     Resume Next
-    
+
 End Sub
 
 Private Sub renderer_DblClick()
-    
+
         On Error GoTo renderer_DblClick_Err
-    
+
         Dim tX As Integer
 
         Dim tY As Integer
 
 100     If Not MapaCargado Then Exit Sub
-
 102     If SobreX > 0 And SobreY > 0 Then
 104         DobleClick Val(SobreX), Val(SobreY)
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 renderer_DblClick_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.renderer_DblClick", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub renderer_MouseDown(Button As Integer, _
                                Shift As Integer, _
                                X As Single, _
                                y As Single)
-    
+
         On Error GoTo renderer_MouseDown_Err
 
 100     If Not MapaCargado Then Exit Sub
-
 102     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
 
         'If Shift = 1 And Button = 2 Then PegarSeleccion tX, tY: Exit Sub
@@ -9346,113 +9018,110 @@ Private Sub renderer_MouseDown(Button As Integer, _
 116         cmdInformacionDelMapa.Caption = "Información de Zonas"
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 renderer_MouseDown_Err:
 118     Call RegistrarError(Err.Number, Err.Description, "FrmMain.renderer_MouseDown", Erl)
 
 120     Resume Next
-    
+
 End Sub
 
 Private Sub renderer_MouseMove(Button As Integer, _
                                Shift As Integer, _
                                X As Single, _
                                y As Single)
-    
+
         On Error GoTo renderer_MouseMove_Err
 
         Dim papelera As String
-        
-      If Clipboard.GetText() <> "" Then
-        papelera = Clipboard.GetText()
-      End If
-        
-102     If papelera <> FrmMain.cGrh.Text And papelera > "" Then
-    
-104         FrmMain.cCapas.Text = "3"
-106         frmConfigSup.MOSAICO.Value = vbUnchecked
-108         frmConfigSup.mAncho.Text = "0"
-110         frmConfigSup.mLargo.Text = "0"
-112         FrmMain.cGrh.Text = Clipboard.GetText()
-            
-114         If IsNumeric(FrmMain.cGrh.Text) Then
-116             Call fPreviewGrh(FrmMain.cGrh.Text)
-            End If
 
-118         Call VistaPreviaDeSup
-            If Clipboard.GetText() <> "" Then
-120             Clipboard.Clear
-            End If
-122         Debug.Print "portapapeles="; Clipboard.GetText()
-        
+100     If Clipboard.GetText() <> "" Then
+102         papelera = Clipboard.GetText()
+
         End If
 
-124     MouseX = X
-126     MouseY = y
-    
+104     If papelera <> FrmMain.cGrh.Text And papelera > "" Then
+106         FrmMain.cCapas.Text = "3"
+108         frmConfigSup.MOSAICO.Value = vbUnchecked
+110         frmConfigSup.mAncho.Text = "0"
+112         frmConfigSup.mLargo.Text = "0"
+114         FrmMain.cGrh.Text = Clipboard.GetText()
+
+116         If IsNumeric(FrmMain.cGrh.Text) Then
+118             Call fPreviewGrh(FrmMain.cGrh.Text)
+
+            End If
+
+120         Call VistaPreviaDeSup
+
+122         If Clipboard.GetText() <> "" Then
+124             Clipboard.Clear
+
+            End If
+
+126         Debug.Print "portapapeles="; Clipboard.GetText()
+
+        End If
+
+128     MouseX = X
+130     MouseY = y
+
         'Make sure map is loaded
-128     If Not MapaCargado Then Exit Sub
-130     HotKeysAllow = True
-    
-132     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
-    
-134     POSX.Caption = "X: " & tX & " - Y: " & tY
+132     If Not MapaCargado Then Exit Sub
+134     HotKeysAllow = True
+136     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
+138     POSX.Caption = "X: " & tX & " - Y: " & tY
 
-136     If tX < 14 Or tY < 11 Or tX > 87 Or tY > 90 Then
-138         POSX.ForeColor = vbRed
+140     If tX < 14 Or tY < 11 Or tX > 87 Or tY > 90 Then
+142         POSX.ForeColor = vbRed
         Else
-140         POSX.ForeColor = vbWhite
+144         POSX.ForeColor = vbWhite
 
         End If
 
-142     If Shift = 1 And Button = 1 Then
-144         Seleccionando = True
-146         SeleccionFX = tX '+ TileX
-148         SeleccionFY = tY '+ TileY
+146     If Shift = 1 And Button = 1 Then
+148         Seleccionando = True
+150         SeleccionFX = tX '+ TileX
+152         SeleccionFY = tY '+ TileY
         Else
 
-150         If tX = 0 Then Exit Sub
-152         If tY = 0 Then Exit Sub
-154         If tX = LastX And tY = LastY Then Exit Sub
-        
-156         ClickEdit Button, tX, tY
-        
-158         LastX = tX
-160         LastY = tY
+154         If tX = 0 Then Exit Sub
+156         If tY = 0 Then Exit Sub
+158         If tX = LastX And tY = LastY Then Exit Sub
+160         ClickEdit Button, tX, tY
+162         LastX = tX
+164         LastY = tY
 
         End If
-    
+
         Exit Sub
-
 renderer_MouseMove_Err:
-162     Call RegistrarError(Err.Number, Err.Description, "FrmMain.renderer_MouseMove", Erl)
+166     Call RegistrarError(Err.Number, Err.Description, "FrmMain.renderer_MouseMove", Erl)
 
-164     Resume Next
-    
+168     Resume Next
+
 End Sub
 
 Private Sub SaveAllMiniMap_Click()
-    
+
         On Error GoTo SaveAllMiniMap_Click_Err
 
 100     If MsgBox("Esta funcion generara todos los minimap de nuevo. ¿Esta seguro que desea continuar?", vbExclamation + vbYesNo) = vbYes Then
 102         Timer4.Enabled = True
 
         End If
-    
-        Exit Sub
 
+        Exit Sub
 SaveAllMiniMap_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SaveAllMiniMap_Click", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Public Sub SelectPanel_Click(Index As Integer)
-    
+
         On Error GoTo SelectPanel_Click_Err
 
         '*************************************************
@@ -9472,31 +9141,26 @@ Public Sub SelectPanel_Click(Index As Integer)
         Next
 
 108     If mnuAutoQuitarFunciones.Checked = True Then Call mnuQuitarFunciones_Click
-
 110     Call VerFuncion(Index, SelectPanel(Index).Value)
-
         Exit Sub
-
 SelectPanel_Click_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SelectPanel_Click", Erl)
 
 114     Resume Next
-    
+
 End Sub
 
 Private Sub Stopminimap_Click()
-    
-        On Error GoTo Stopminimap_Click_Err
-    
-100     Timer4.Enabled = False
-    
-        Exit Sub
 
+        On Error GoTo Stopminimap_Click_Err
+
+100     Timer4.Enabled = False
+        Exit Sub
 Stopminimap_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Stopminimap_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Private Sub Text3_Change()
@@ -9512,7 +9176,7 @@ Private Sub TiggerEspecial_Click()
 End Sub
 
 Private Sub TimAutoGuardarMapa_Timer()
-    
+
     On Error GoTo TimAutoGuardarMapa_Timer_Err
 
     '*************************************************
@@ -9524,7 +9188,6 @@ Private Sub TimAutoGuardarMapa_Timer()
 
         If bAutoGuardarMapaCount >= bAutoGuardarMapa Then
             If MapInfo.Changed = 1 Then ' Solo guardo si el mapa esta modificado
-                'modMapIO.GuardarMapa Dialog.FileName
                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
             End If
@@ -9534,14 +9197,13 @@ Private Sub TimAutoGuardarMapa_Timer()
         End If
 
     End If
-    
-    Exit Sub
 
+    Exit Sub
 TimAutoGuardarMapa_Timer_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmMain.TimAutoGuardarMapa_Timer", Erl)
 
     Resume Next
-    
+
 End Sub
 
 Public Sub ObtenerNombreArchivo(ByVal Guardar As Boolean)
@@ -9580,39 +9242,34 @@ Public Sub ObtenerNombreArchivo(ByVal Guardar As Boolean)
 End Sub
 
 Private Sub Timer1_Timer()
-    
-    On Error GoTo Timer1_Timer_Err
-    
-    Call MapPest_Click(5)
-    'modMapIO.GuardarMapa Dialog.FileName
-    Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-    
-    Exit Sub
 
+    On Error GoTo Timer1_Timer_Err
+
+    Call MapPest_Click(5)
+    Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
+    Exit Sub
 Timer1_Timer_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Timer1_Timer", Erl)
 
     Resume Next
-    
+
 End Sub
 
 Private Sub Timer2_Timer()
-    
+
     On Error GoTo Timer2_Timer_Err
 
     If engine.bRunning Then engine.Engine_ActFPS
-    
     Exit Sub
-
 Timer2_Timer_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Timer2_Timer", Erl)
 
     Resume Next
-    
+
 End Sub
 
 Private Sub Timer4_Timer()
-    
+
     On Error GoTo Timer4_Timer_Err
 
     'Call Command2_Click
@@ -9621,30 +9278,24 @@ Private Sub Timer4_Timer()
     'Call DesplazarTranslados.Command1_Click
     'Call frmOptimizar.cOptimizar_Click
     'Call borrarnegros_Click
-
-    'modMapIO.GuardarMapa Dialog.FileName
     'Call Form3.HacerTranslados
-    'modMapIO.GuardarMapa Dialog.FileName
     ' SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
     'Call mnuGuardarMapa_Click
     'Call Command2_Click
-    'modMapIO.GuardarMapa Dialog.FileName
     Timer4.Interval = 1
     Call MapPest_Click(5)
-    
     Exit Sub
-
 Timer4_Timer_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Timer4_Timer", Erl)
 
     Resume Next
-    
+
 End Sub
 
 Private Sub Todas_las_luces_Click()
-    
+
         On Error GoTo Todas_las_luces_Click_Err
-    
+
         Dim X As Byte
 
         Dim y As Byte
@@ -9653,27 +9304,24 @@ Private Sub Todas_las_luces_Click()
 
 100     For X = 1 To 100
 102         For y = 1 To 100
-
 104             MapData(X, y).luz.Rango = 0
 106         Next y
 108     Next X
 
 110     engine.Light_Remove_All
 112     MapInfo.Changed = 1
-    
         Exit Sub
-
 Todas_las_luces_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Todas_las_luces_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub Todas_las_Particulas_Click()
-    
+
         On Error GoTo Todas_las_Particulas_Click_Err
-    
+
         Dim X As Byte
 
         Dim y As Byte
@@ -9688,155 +9336,136 @@ Private Sub Todas_las_Particulas_Click()
 
 110     engine.Particle_Group_Remove_All
 112     MapInfo.Changed = 1
-    
         Exit Sub
-
 Todas_las_Particulas_Click_Err:
 114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Todas_las_Particulas_Click", Erl)
 
 116     Resume Next
-    
+
 End Sub
 
 Private Sub txtMapTerreno_Click()
-    
+
         On Error GoTo txtMapTerreno_Click_Err
-    
+
 100     MapDat.terrain = txtMapTerreno
 102     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Terreno de mapa cambiada a: " & MapDat.terrain, 255, 255, 255, False, True, False)
 104     MapInfo.Changed = 1
-    
         Exit Sub
-
 txtMapTerreno_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.txtMapTerreno_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub txtMapZona_Click()
-    
+
         On Error GoTo txtMapZona_Click_Err
-    
+
 100     MapDat.zone = txtMapZona
 102     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Zona de mapa cambiada a: " & MapDat.zone, 255, 255, 255, False, True, False)
 104     MapInfo.Changed = 1
-    
         Exit Sub
-
 txtMapZona_Click_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.txtMapZona_Click", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub TxtMidi_Change()
-    
+
         On Error GoTo TxtMidi_Change_Err
 
 100     If Not IsNumeric(TxtMidi) Then Exit Sub
 102     MidiMusic = CInt(TxtMidi)
 104     MapDat.music_numberLow = MidiMusic
 106     MapInfo.Changed = 1
-    
         Exit Sub
-
 TxtMidi_Change_Err:
 108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.TxtMidi_Change", Erl)
 
 110     Resume Next
-    
+
 End Sub
 
 Private Sub TxtMp3_Change()
-    
+
         On Error GoTo TxtMp3_Change_Err
 
 100     If Not IsNumeric(TxtMp3) Then Exit Sub
 102     Mp3Music = CInt(TxtMp3)
 104     MapInfo.Changed = 1
-    
         Exit Sub
-
 TxtMp3_Change_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.TxtMp3_Change", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub txtnamemapa_Change()
-    
+
         On Error GoTo txtnamemapa_Change_Err
-    
+
 100     MapDat.map_name = txtnamemapa
 102     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Nombre de mapa cambiado a:  " & MapDat.map_name, 255, 255, 255, False, True, False)
 104     MapInfo.Changed = 1
-    
         Exit Sub
-
 txtnamemapa_Change_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.txtnamemapa_Change", Erl)
 
 108     Resume Next
-    
+
 End Sub
 
 Private Sub TxtWav_Change()
-    
+
         On Error GoTo TxtWav_Change_Err
-    
+
 100     Ambiente = TxtWav
 102     MapInfo.Changed = 1
-    
         Exit Sub
-
 TxtWav_Change_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.TxtWav_Change", Erl)
 
 106     Resume Next
-    
+
 End Sub
 
 Private Sub vergraficoslistado_Click()
-    
-        On Error GoTo vergraficoslistado_Click_Err
-    
-100     Form1.Show , FrmMain
-    
-        Exit Sub
 
+        On Error GoTo vergraficoslistado_Click_Err
+
+100     Form1.Show , FrmMain
+        Exit Sub
 vergraficoslistado_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.vergraficoslistado_Click", Erl)
 
 104     Resume Next
-    
+
 End Sub
 
 Public Function CopiarEspejado(ByVal IX As Integer, _
                                ByVal fX As Integer, _
                                ByVal IY As Integer, _
                                ByVal fY As Integer)
-
 100     SeleccionIX = IX
 102     SeleccionFX = fX
 104     SeleccionIY = IY
 106     SeleccionFY = fY
 108     Call CopiarSeleccion
 110     MapInfo.Changed = 1
-        'modMapIO.GuardarMapa Dialog.FileName
 112     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-    
+
 End Function
 
 Public Function PegarEspejado(ByVal Direccion As String)
-
 100     Call Form2.VerMapaTraslado
 
 102     Select Case Direccion
-    
+
             Case "Norte"
 
 104             If Form2.lblMapaNorte.Caption <> "Norte" Then
@@ -9853,7 +9482,7 @@ Public Function PegarEspejado(ByVal Direccion As String)
 
                 Else
                     Exit Function
-            
+
                 End If
 
 122         Case "Sur"
@@ -9872,7 +9501,7 @@ Public Function PegarEspejado(ByVal Direccion As String)
 
                 Else
                     Exit Function
-        
+
                 End If
 
 142         Case "Este"
@@ -9891,7 +9520,7 @@ Public Function PegarEspejado(ByVal Direccion As String)
 
                 Else
                     Exit Function
-    
+
                 End If
 
 162         Case "Oeste"
@@ -9907,21 +9536,20 @@ Public Function PegarEspejado(ByVal Direccion As String)
 180                     UserPos.X = 83
 
                     End If
-        
+
                 Else
                     Exit Function
-        
+
                 End If
 
         End Select
 
 182     Debug.Print Form2.lblMapaSur.Caption
 184     Debug.Print FrmMain.Dialog.FileName
-        
 186     Call PegarSeleccion
 188     Call modEdicion.Bloquear_Bordes
 190     MapInfo.Changed = 1
-    
+
 End Function
 
 Sub DibujarAreas()
@@ -9969,13 +9597,12 @@ End Sub
 Sub CerrarProceso(ByVal nombreVentana As String)
 
         Dim hWnd As Long
-    
+
 100     hWnd = FindWindow(vbNullString, nombreVentana) ' Busca la ventana del proceso
-    
+
 102     If hWnd <> 0 Then
 104         SendMessage hWnd, WM_CLOSE, 0, 0 ' Cierra la ventana del proceso
 
         End If
 
 End Sub
-
