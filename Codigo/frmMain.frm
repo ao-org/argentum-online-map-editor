@@ -21,30 +21,40 @@ Begin VB.Form FrmMain
       BackColor       =   &H80000000&
       Caption         =   "Casas"
       Height          =   375
-      Left            =   18975
+      Left            =   18615
       TabIndex        =   196
       Top             =   1125
-      Width           =   3015
-      Begin VB.OptionButton OptElfos 
+      Width           =   3375
+      Begin VB.OptionButton OptArghal 
+         BackColor       =   &H80000000&
+         Caption         =   "Arghal"
+         Height          =   190
+         Index           =   2
+         Left            =   2400
+         TabIndex        =   199
+         Top             =   120
+         Width           =   975
+      End
+      Begin VB.OptionButton OptArghal 
          BackColor       =   &H80000000&
          Caption         =   "Elfos"
          Height          =   190
          Index           =   1
-         Left            =   2160
+         Left            =   720
          TabIndex        =   198
          Top             =   120
          Value           =   -1  'True
          Width           =   735
       End
-      Begin VB.OptionButton OptElfos 
+      Begin VB.OptionButton OptArghal 
          BackColor       =   &H80000000&
          Caption         =   "Nix"
          Height          =   190
          Index           =   0
-         Left            =   1200
+         Left            =   1680
          TabIndex        =   197
          Top             =   120
-         Width           =   735
+         Width           =   615
       End
    End
    Begin VB.PictureBox Picture4 
@@ -992,7 +1002,7 @@ Begin VB.Form FrmMain
       Left            =   16440
       TabIndex        =   141
       Top             =   1125
-      Width           =   2415
+      Width           =   2175
    End
    Begin VB.PictureBox Picture1 
       Appearance      =   0  'Flat
@@ -6226,10 +6236,12 @@ Private Sub mnuPegarCasa_Click()
 
 100     MapaOld = Label16.Caption
 
-        If OptElfos(0).Value = True Then
+        If OptArghal(0).Value = True Then
             Mapa = 7
-        ElseIf OptElfos(1).Value = True Then
+        ElseIf OptArghal(1).Value = True Then
             Mapa = 592
+        ElseIf OptArghal(2).Value = True Then
+            Mapa = 151
         End If
 
 102

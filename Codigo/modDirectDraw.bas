@@ -1230,16 +1230,21 @@ Public Sub CopiarSeleccionCasa()
         'podria usar copy mem , pero por las dudas no XD
         On Error GoTo CopiarSeleccionCasa_Err
 
-        If FrmMain.OptElfos(0).Value = True Then
+        If FrmMain.OptArghal(0).Value = True Then
             SeleccionIX = 36
             SeleccionIY = 66
             SeleccionFX = 45
             SeleccionFY = 73
-        ElseIf FrmMain.OptElfos(1).Value = True Then
+        ElseIf FrmMain.OptArghal(1).Value = True Then
             SeleccionIX = 17
             SeleccionIY = 56
             SeleccionFX = 30
             SeleccionFY = 66
+        ElseIf FrmMain.OptArghal(2).Value = True Then
+            SeleccionIX = 72
+            SeleccionIY = 66
+            SeleccionFX = 83
+            SeleccionFY = 74
         End If
 
         Dim X As Integer
