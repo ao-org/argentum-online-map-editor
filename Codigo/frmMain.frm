@@ -1046,6 +1046,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -9048,10 +9049,9 @@ Private Sub renderer_MouseMove(Button As Integer, _
 
         Dim papelera As String
 
-100     If Clipboard.GetText() <> "" Then
-102         papelera = Clipboard.GetText()
-
-        End If
+            If Clipboard.GetText() <> "" And IsNumeric(Clipboard.GetText()) Then
+                papelera = Clipboard.GetText()
+            End If
 
 104     If papelera <> FrmMain.cGrh.Text And papelera > "" Then
 106         FrmMain.cCapas.Text = "3"
