@@ -1942,27 +1942,14 @@ Private Sub SaveAllErrores_Timer()
             '**************************************************************************************************
             'Busqueda de GRHs
             '**************************************************************************************************
+            Dim capa As Byte
+            
             If FrmRender.chkBuscarGrafico.Value = 1 Then
-                If MapData(X, y).Graphic(1).grhindex = txtBuscoGrafico.Text And chkCapa1.Value = 1 Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & "  se encuentra en : " & X & ", " & y & " y en Capa 1"
-
-                End If
-
-                If MapData(X, y).Graphic(2).grhindex = txtBuscoGrafico.Text And chkCapa2.Value = 1 Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & "  se encuentra en : " & X & ", " & y & " y en Capa 2"
-
-                End If
-
-                If MapData(X, y).Graphic(3).grhindex = txtBuscoGrafico.Text And chkCapa3.Value = 1 Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & "  se encuentra en : " & X & ", " & y & " y en Capa 3"
-
-                End If
-
-                If MapData(X, y).Graphic(4).grhindex = txtBuscoGrafico.Text And chkCapa4.Value = 1 Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & "  se encuentra en : " & X & ", " & y & " y en Capa 4"
-
-                End If
-
+                For capa = 1 To 4
+                    If MapData(X, y).Graphic(capa).grhindex = txtBuscoGrafico.Text And Controls("chkCapa" & capa).Value = 1 Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & " se encuentra en: " & X & ", " & y & " y en Capa " & capa
+                    End If
+                Next capa
             End If
 
             '******************************************************************************************
