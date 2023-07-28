@@ -1,127 +1,131 @@
-mapa1 ::: Sotano de casas 748
-mapa1 ::: Sotano de casas 601
-mapa1 ::: Sotano de casas 602
-mapa1 ::: Sotano de casas 603
-mapa1 ::: Sotano de casas 600
-mapa7 ::: Sotano de casas 0
-mapa32 ::: Sotano de casas 623
-mapa32 ::: Sotano de casas 624
-mapa32 ::: Sotano de casas 635
-mapa32 ::: Sotano de casas 634
-mapa32 ::: Sotano de casas 633
-mapa32 ::: Sotano de casas 625
-mapa32 ::: Sotano de casas 632
-mapa32 ::: Sotano de casas 626
-mapa32 ::: Sotano de casas 631
-mapa32 ::: Sotano de casas 629
-mapa32 ::: Sotano de casas 627
-mapa32 ::: Sotano de casas 628
-mapa32 ::: Sotano de casas 630
-mapa34 ::: Sotano de casas 645
-mapa34 ::: Sotano de casas 644
-mapa34 ::: Sotano de casas 643
-mapa34 ::: Sotano de casas 642
-mapa34 ::: Sotano de casas 641
-mapa34 ::: Sotano de casas 640
-mapa34 ::: Sotano de casas 639
-mapa34 ::: Sotano de casas 638
-mapa34 ::: Sotano de casas 637
-mapa59 ::: Sotano de casas 682
-mapa59 ::: Sotano de casas 681
-mapa59 ::: Sotano de casas 680
-mapa59 ::: Sotano de casas 683
-mapa60 ::: Sotano de casas 671
-mapa60 ::: Sotano de casas 670
-mapa60 ::: Sotano de casas 673
-mapa60 ::: Sotano de casas 672
-mapa60 ::: Sotano de casas 674
-mapa60 ::: Sotano de casas 675
-mapa61 ::: Sotano de casas 668
-mapa61 ::: Sotano de casas 669
-mapa64 ::: Sotano de casas 651
-mapa64 ::: Sotano de casas 650
-mapa64 ::: Sotano de casas 649
-mapa64 ::: Sotano de casas 648
-mapa64 ::: Sotano de casas 647
-mapa64 ::: Sotano de casas 646
-mapa78 ::: Sotano de casas 636
-mapa78 ::: Sotano de casas 0
-mapa78 ::: Sotano de casas 749
-mapa93 ::: Sotano de casas 686
-mapa93 ::: Sotano de casas 687
-mapa93 ::: Sotano de casas 685
-mapa93 ::: Sotano de casas 688
-mapa150 ::: Sotano de casas 659
-mapa150 ::: Sotano de casas 658
-mapa150 ::: Sotano de casas 657
-mapa150 ::: Sotano de casas 656
-mapa150 ::: Sotano de casas 655
-mapa150 ::: Sotano de casas 747
-mapa150 ::: Sotano de casas 654
-mapa159 ::: Sotano de casas 679
-mapa159 ::: Sotano de casas 678
-mapa159 ::: Sotano de casas 677
-mapa159 ::: Sotano de casas 676
-mapa195 ::: Sotano de casas 697
-mapa196 ::: Sotano de casas 684
-mapa219 ::: Sotano de casas 700
-mapa219 ::: Sotano de casas 699
-mapa219 ::: Sotano de casas 698
-mapa219 ::: Sotano de casas 696
-mapa219 ::: Sotano de casas 695
-mapa220 ::: Sotano de casas 694
-mapa220 ::: Sotano de casas 693
-mapa220 ::: Sotano de casas 692
-mapa220 ::: Sotano de casas 691
-mapa220 ::: Sotano de casas 690
-mapa220 ::: Sotano de casas 689
-mapa246 ::: Sotano de casas 652
-mapa257 ::: Sotano de casas 653
-mapa271 ::: Sotano de casas 0
-mapa271 ::: Sotano de casas 0
-mapa271 ::: Sotano de casas 0
-mapa271 ::: Sotano de casas 0
-mapa271 ::: Sotano de casas 0
-mapa271 ::: Sotano de casas 0
-mapa426 ::: Sotano de casas 667
-mapa426 ::: Sotano de casas 666
-mapa426 ::: Sotano de casas 665
-mapa426 ::: Sotano de casas 664
-mapa427 ::: Sotano de casas 661
-mapa427 ::: Sotano de casas 660
-mapa427 ::: Sotano de casas 663
-mapa427 ::: Sotano de casas 662
-mapa558 ::: Sotano de casas 622
-mapa558 ::: Sotano de casas 621
-mapa558 ::: Sotano de casas 620
-mapa558 ::: Sotano de casas 619
-mapa558 ::: Sotano de casas 618
-mapa558 ::: Sotano de casas 617
-mapa558 ::: Sotano de casas 616
-mapa558 ::: Sotano de casas 615
-mapa558 ::: Sotano de casas 613
-mapa558 ::: Sotano de casas 612
-mapa558 ::: Sotano de casas 611
-mapa558 ::: Sotano de casas 610
-mapa558 ::: Sotano de casas 609
-mapa558 ::: Sotano de casas 608
-mapa558 ::: Sotano de casas 607
-mapa558 ::: Sotano de casas 606
-mapa558 ::: Sotano de casas 605
-mapa558 ::: Sotano de casas 604
-mapa561 ::: Sotano de casas 614
-mapa569 ::: Sotano de casas 0
-mapa569 ::: Sotano de casas 0
-mapa569 ::: Sotano de casas 0
-mapa590 ::: Sotano de casas 0
-mapa590 ::: Sotano de casas 0
-mapa590 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
-mapa592 ::: Sotano de casas 0
+mapa7	  Sotano de casas	0
+mapa78	  Sotano de casas	0
+mapa1	  Sotano de casas	600
+mapa1	  Sotano de casas	601
+mapa1	  Sotano de casas	602
+mapa1	  Sotano de casas	603
+mapa558	  Sotano de casas	604
+mapa558	  Sotano de casas	605
+mapa558	  Sotano de casas	606
+mapa558	  Sotano de casas	607
+mapa558	  Sotano de casas	608
+mapa558	  Sotano de casas	609
+mapa558	  Sotano de casas	610
+mapa558	  Sotano de casas	611
+mapa558	  Sotano de casas	612
+mapa558	  Sotano de casas	613
+mapa561	  Sotano de casas	614
+mapa558	  Sotano de casas	615
+mapa558	  Sotano de casas	616
+mapa558	  Sotano de casas	617
+mapa558	  Sotano de casas	618
+mapa558	  Sotano de casas	619
+mapa558	  Sotano de casas	620
+mapa558	  Sotano de casas	621
+mapa558	  Sotano de casas	622
+mapa32	  Sotano de casas	623
+mapa32	  Sotano de casas	624
+mapa32	  Sotano de casas	625
+mapa32	  Sotano de casas	626
+mapa32	  Sotano de casas	627
+mapa32	  Sotano de casas	628
+mapa32	  Sotano de casas	629
+mapa32	  Sotano de casas	630
+mapa32	  Sotano de casas	631
+mapa32	  Sotano de casas	632
+mapa32	  Sotano de casas	633
+mapa32	  Sotano de casas	634
+mapa32	  Sotano de casas	635
+mapa78	  Sotano de casas	636
+mapa34	  Sotano de casas	637
+mapa34	  Sotano de casas	638
+mapa34	  Sotano de casas	639
+mapa34	  Sotano de casas	640
+mapa34	  Sotano de casas	641
+mapa34	  Sotano de casas	642
+mapa34	  Sotano de casas	643
+mapa34	  Sotano de casas	644
+mapa34	  Sotano de casas	645
+mapa64	  Sotano de casas	646
+mapa64	  Sotano de casas	647
+mapa64	  Sotano de casas	648
+mapa64	  Sotano de casas	649
+mapa64	  Sotano de casas	650
+mapa64	  Sotano de casas	651
+mapa246	  Sotano de casas	652
+mapa257	  Sotano de casas	653
+mapa150	  Sotano de casas	654
+mapa150	  Sotano de casas	655
+mapa150	  Sotano de casas	656
+mapa150	  Sotano de casas	657
+mapa150	  Sotano de casas	658
+mapa150	  Sotano de casas	659
+mapa427	  Sotano de casas	660
+mapa427	  Sotano de casas	661
+mapa427	  Sotano de casas	662
+mapa427	  Sotano de casas	663
+mapa426	  Sotano de casas	664
+mapa426	  Sotano de casas	665
+mapa426	  Sotano de casas	666
+mapa426	  Sotano de casas	667
+mapa61	  Sotano de casas	668
+mapa61	  Sotano de casas	669
+mapa60	  Sotano de casas	670
+mapa60	  Sotano de casas	671
+mapa60	  Sotano de casas	672
+mapa60	  Sotano de casas	673
+mapa60	  Sotano de casas	674
+mapa60	  Sotano de casas	675
+mapa159	  Sotano de casas	676
+mapa159	  Sotano de casas	677
+mapa159	  Sotano de casas	678
+mapa159	  Sotano de casas	679
+mapa59	  Sotano de casas	680
+mapa59	  Sotano de casas	681
+mapa59	  Sotano de casas	682
+mapa59	  Sotano de casas	683
+mapa196	  Sotano de casas	684
+mapa93	  Sotano de casas	685
+mapa93	  Sotano de casas	686
+mapa93	  Sotano de casas	687
+mapa93	  Sotano de casas	688
+mapa220	  Sotano de casas	689
+mapa220	  Sotano de casas	690
+mapa220	  Sotano de casas	691
+mapa220	  Sotano de casas	692
+mapa220	  Sotano de casas	693
+mapa220	  Sotano de casas	694
+mapa219	  Sotano de casas	695
+mapa219	  Sotano de casas	696
+mapa195	  Sotano de casas	697
+mapa219	  Sotano de casas	698
+mapa219	  Sotano de casas	699
+mapa219	  Sotano de casas	700
+mapa78	  Sotano de casas	701
+mapa211	  Sotano de casas	702
+mapa211	  Sotano de casas	703
+mapa211	  Sotano de casas	704
+mapa590	  Sotano de casas	705
+mapa590	  Sotano de casas	706
+mapa590	  Sotano de casas	707
+mapa271	  Sotano de casas	708
+mapa271	  Sotano de casas	709
+mapa271	  Sotano de casas	710
+mapa271	  Sotano de casas	711
+mapa271	  Sotano de casas	712
+mapa271	  Sotano de casas	713
+mapa592	  Sotano de casas	714
+mapa592	  Sotano de casas	715
+mapa592	  Sotano de casas	716
+mapa592	  Sotano de casas	717
+mapa592	  Sotano de casas	718
+mapa592	  Sotano de casas	719
+mapa592	  Sotano de casas	720
+mapa592	  Sotano de casas	721
+mapa592	  Sotano de casas	722
+mapa569	  Sotano de casas	723
+mapa569	  Sotano de casas	724
+mapa569	  Sotano de casas	725
+mapa150	  Sotano de casas	747
+mapa1	  Sotano de casas	748
+mapa78	  Sotano de casas	749
