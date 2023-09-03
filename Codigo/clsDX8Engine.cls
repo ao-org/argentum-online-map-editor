@@ -1490,6 +1490,8 @@ Sub RenderScreen(ByVal TileX As Integer, _
 
 396         If frmConfigSup.mAncho.Text = "0" Then frmConfigSup.mAncho.Text = "1"
 398         If frmConfigSup.mLargo.Text = "0" Then frmConfigSup.mLargo.Text = "1"
+            If frmConfigSup.mAncho.Text = "" Then frmConfigSup.mAncho.Text = "1"
+            If frmConfigSup.mLargo.Text = "" Then frmConfigSup.mLargo.Text = "1"
 400         If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
 402             aux = Val(FrmMain.cGrh.Text) + (((SobreY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((SobreX + dX) Mod frmConfigSup.mAncho.Text)
 404             mGrh.grhindex = aux
