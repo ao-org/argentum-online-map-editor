@@ -156,7 +156,7 @@ End Type
 Private Type tMapDat
 
     map_name As String
-    backup_mode As Byte
+    InviCata_mode As Byte
     restrict_mode As String
     music_numberHi As Long
     music_numberLow As Long
@@ -938,7 +938,7 @@ Sub establecerVariables()
 104     MapDat.nieve = Nieba
 106     MapDat.niebla = nieblaV
 108     MapDat.map_name = MapDat.map_name
-110     MapDat.backup_mode = MapDat.backup_mode
+110     MapDat.InviCata_mode = MapDat.InviCata_mode
 112     MapDat.restrict_mode = MapDat.restrict_mode
 114     MapDat.music_numberLow = MidiMusic
 116     MapDat.music_numberHi = Mp3Music
@@ -962,7 +962,7 @@ Sub CargarVariables()
 104     Nieba = MapDat.nieve
 106     nieblaV = MapDat.niebla
 108     MapInfo.Name = MapDat.map_name
-110     MapInfo.BackUp = MapDat.backup_mode
+110     MapInfo.invicata = MapDat.InviCata_mode
 112     MapInfo.Restringir = MapDat.restrict_mode
 114     MidiMusic = MapDat.music_numberLow
 116     Mp3Music = MapDat.music_numberHi
@@ -1031,7 +1031,7 @@ Sub CompletarForms()
         ' MsgBox "Mapa seguro"
         ' End If
 142     FrmMain.Seguro.Value = MapDat.Seguro
-144     FrmMain.BackUp.Value = MapDat.backup_mode
+144     FrmMain.invicata.Value = MapDat.InviCata_mode
 
         ' Dim Rojo As Byte, Verde As Byte, Azul As Byte &HFFFFFF
         'Call Obtener_RGB(ColorAmb, Rojo, Verde, Azul)
