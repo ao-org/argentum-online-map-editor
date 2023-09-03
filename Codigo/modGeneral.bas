@@ -508,7 +508,7 @@ Public Sub Main()
 108     ColorAmb = 0 'Luz Base por defecto
 110     FormatoIAO = True
 
-112     If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.PICTURE1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
+112     If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
 114     frmCargando.verX = "v" & App.Major & "." & App.Minor & "." & App.Revision
 116     frmCargando.Show
 118     frmCargando.SetFocus
@@ -860,28 +860,29 @@ Sub CargarZonas()
 124         Zonas(i).Terreno = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "Terreno")))
 126         Zonas(i).Segura = CByte(GetVar(archivoC, "Zona" & CStr(i), "Segura"))
 128         Zonas(i).MagiaSinEfecto = CByte(GetVar(archivoC, "Zona" & CStr(i), "MagiaSinEfecto"))
-130         Zonas(i).InviSinEfecto = CByte(GetVar(archivoC, "Zona" & CStr(i), "InviSinEfecto"))
-132         Zonas(i).TieneNpcInvocacion = CByte(GetVar(archivoC, "Zona" & CStr(i), "TieneNpcInvocacion"))
-134         Zonas(i).niebla = CByte(GetVar(archivoC, "Zona" & CStr(i), "Niebla"))
-136         Zonas(i).NieblaR = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaR"))
-138         Zonas(i).NieblaG = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaG"))
-140         Zonas(i).NieblaB = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaB"))
-142         Zonas(i).Restringir = GetVar(archivoC, "Zona" & CStr(i), "Restringir")
-144         Zonas(i).NivelMaximo = GetVar(archivoC, "Zona" & CStr(i), "NivelMaximo")
-146         Zonas(i).NivelMinimo = GetVar(archivoC, "Zona" & CStr(i), "NivelMinimo")
-148         Zonas(i).ResuSinEfecto = GetVar(archivoC, "Zona" & CStr(i), "ResuSinEfecto")
-150         Zonas(i).OcultarNombre = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "OcultarNombre")))
-152         Zonas(i).Musica = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "Musica")))
 
-154         For e = 1 To 5
-156             Zonas(i).Musicas(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Musica" & e))
-158         Next e
+132         Zonas(i).InviSinEfecto = CByte(GetVar(archivoC, "Zona" & CStr(i), "InviSinEfecto"))
+134         Zonas(i).TieneNpcInvocacion = CByte(GetVar(archivoC, "Zona" & CStr(i), "TieneNpcInvocacion"))
+136         Zonas(i).niebla = CByte(GetVar(archivoC, "Zona" & CStr(i), "Niebla"))
+138         Zonas(i).NieblaR = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaR"))
+140         Zonas(i).NieblaG = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaG"))
+142         Zonas(i).NieblaB = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaB"))
+144         Zonas(i).Restringir = GetVar(archivoC, "Zona" & CStr(i), "Restringir")
+146         Zonas(i).NivelMaximo = GetVar(archivoC, "Zona" & CStr(i), "NivelMaximo")
+148         Zonas(i).NivelMinimo = GetVar(archivoC, "Zona" & CStr(i), "NivelMinimo")
+150         Zonas(i).ResuSinEfecto = GetVar(archivoC, "Zona" & CStr(i), "ResuSinEfecto")
+152         Zonas(i).OcultarNombre = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "OcultarNombre")))
+154         Zonas(i).Musica = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "Musica")))
 
-160         For e = 1 To 5
-162             Zonas(i).Sonido(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Sonido" & e))
-164         Next e
-166     Next i
+156         For e = 1 To 5
+158             Zonas(i).Musicas(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Musica" & e))
+160         Next e
 
-168     Call FrmMain.DibujarZonas 'Ver Reyarb
+162         For e = 1 To 5
+164             Zonas(i).Sonido(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Sonido" & e))
+166         Next e
+168     Next i
+
+170     Call FrmMain.DibujarZonas 'Ver Reyarb
 
 End Sub
