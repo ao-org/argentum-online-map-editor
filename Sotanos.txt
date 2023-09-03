@@ -1,5 +1,3 @@
-mapa7	  Sotano de casas	0
-mapa78	  Sotano de casas	0
 mapa1	  Sotano de casas	600
 mapa1	  Sotano de casas	601
 mapa1	  Sotano de casas	602
