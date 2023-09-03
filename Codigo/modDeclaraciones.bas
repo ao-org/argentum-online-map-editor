@@ -290,7 +290,7 @@ Type SupData
     Width As Byte
     Height As Byte
     Block As Boolean
-    Capa As Byte
+    capa As Byte
 
 End Type
 
@@ -364,7 +364,7 @@ Public Type MapInfo
     Terreno As String
     Zona As String
     Restringir As String
-    BackUp As Byte
+    invicata As Byte
     Changed As Byte ' flag for WorldEditor
     Light As String
 
