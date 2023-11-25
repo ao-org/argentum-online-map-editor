@@ -3,34 +3,34 @@ Begin VB.Form FrmRender
    Appearance      =   0  'Flat
    BackColor       =   &H80000016&
    BorderStyle     =   4  'Fixed ToolWindow
-   ClientHeight    =   10155
-   ClientLeft      =   8460
-   ClientTop       =   3210
-   ClientWidth     =   12390
+   ClientHeight    =   15315
+   ClientLeft      =   3525
+   ClientTop       =   315
+   ClientWidth     =   18960
    LinkTopic       =   "Form4"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   677
+   ScaleHeight     =   1021
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   826
+   ScaleWidth      =   1264
    Visible         =   0   'False
    Begin VB.OptionButton OptVerError 
       BackColor       =   &H80000016&
       Caption         =   "Ver error en Info de mapas"
       Height          =   255
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   43
-      Top             =   2760
+      Top             =   3120
       Width           =   3015
    End
    Begin VB.OptionButton OptInformarSonidos 
       BackColor       =   &H80000016&
       Caption         =   "Informar Sonidos de los mapas"
       Height          =   255
-      Left            =   9240
+      Left            =   15720
       MaskColor       =   &H80000004&
       TabIndex        =   42
-      Top             =   2400
+      Top             =   2760
       Width           =   3015
    End
    Begin VB.CheckBox chkQuitarNPCs 
@@ -55,9 +55,9 @@ Begin VB.Form FrmRender
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   22
-      Top             =   1920
+      Top             =   2280
       Width           =   3045
    End
    Begin VB.Timer SaveallMapaFix 
@@ -70,27 +70,27 @@ Begin VB.Form FrmRender
       BackColor       =   &H80000016&
       Caption         =   "Minimapas 100*100"
       Height          =   195
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   21
-      Top             =   4320
+      Top             =   4680
       Width           =   2055
    End
    Begin VB.OptionButton OptMapasMundo 
       BackColor       =   &H80000016&
       Caption         =   "Mapas Grandes"
       Height          =   255
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   20
-      Top             =   3960
+      Top             =   4320
       Width           =   1575
    End
    Begin VB.OptionButton OptMinimapasWE 
       BackColor       =   &H80000016&
       Caption         =   "Mapa Mundo WE"
       Height          =   255
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   19
-      Top             =   3600
+      Top             =   3960
       Value           =   -1  'True
       Width           =   1575
    End
@@ -131,9 +131,9 @@ Begin VB.Form FrmRender
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   16
-      Top             =   1080
+      Top             =   1440
       Width           =   3045
    End
    Begin VB.CheckBox chkArreglarTodo 
@@ -158,9 +158,9 @@ Begin VB.Form FrmRender
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   13
-      Top             =   600
+      Top             =   960
       Width           =   3045
    End
    Begin VB.CheckBox chkCasas 
@@ -263,9 +263,9 @@ Begin VB.Form FrmRender
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   4
-      Top             =   120
+      Top             =   480
       Width           =   3045
    End
    Begin VB.Timer SaveAllErrores 
@@ -292,10 +292,10 @@ Begin VB.Form FrmRender
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   3
-      Top             =   4680
-      Width           =   3015
+      Top             =   5040
+      Width           =   3045
    End
    Begin VB.CommandButton Command2 
       Caption         =   "Render sin bordes"
@@ -309,10 +309,10 @@ Begin VB.Form FrmRender
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   2
-      Top             =   5640
-      Width           =   3015
+      Top             =   6000
+      Width           =   3045
    End
    Begin VB.CommandButton cmdAceptar 
       Caption         =   "Render"
@@ -326,10 +326,10 @@ Begin VB.Form FrmRender
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   1
-      Top             =   6120
-      Width           =   3015
+      Top             =   6480
+      Width           =   3045
    End
    Begin VB.CommandButton Command1 
       Caption         =   "Salir"
@@ -343,9 +343,9 @@ Begin VB.Form FrmRender
          Strikethrough   =   0   'False
       EndProperty
       Height          =   360
-      Left            =   9240
+      Left            =   15720
       TabIndex        =   0
-      Top             =   6600
+      Top             =   6960
       Width           =   3045
    End
    Begin VB.CheckBox chkGraficosDe 
@@ -377,12 +377,12 @@ Begin VB.Form FrmRender
       Height          =   11520
       Left            =   120
       ScaleHeight     =   768
-      ScaleMode       =   3  'Pixel
-      ScaleWidth      =   600
+      ScaleMode       =   0  'User
+      ScaleWidth      =   840.205
       TabIndex        =   18
       TabStop         =   0   'False
       Top             =   480
-      Width           =   9000
+      Width           =   15360
       Begin VB.CheckBox chkRemplazobloqdegrh 
          BackColor       =   &H80000016&
          Caption         =   "Remplazo bloque de 4x4"
@@ -396,27 +396,27 @@ Begin VB.Form FrmRender
             Strikethrough   =   0   'False
          EndProperty
          Height          =   255
-         Left            =   5040
+         Left            =   4920
          TabIndex        =   41
-         Top             =   3600
+         Top             =   2640
          Visible         =   0   'False
          Width           =   3615
       End
       Begin VB.TextBox Primergrhnuevo 
          Height          =   285
-         Left            =   7080
+         Left            =   6960
          TabIndex        =   40
          Text            =   "0"
-         Top             =   4560
+         Top             =   3600
          Visible         =   0   'False
          Width           =   1335
       End
       Begin VB.TextBox txtPrimergrh 
          Height          =   285
-         Left            =   7080
+         Left            =   6960
          TabIndex        =   38
          Text            =   "0"
-         Top             =   4080
+         Top             =   3120
          Visible         =   0   'False
          Width           =   1335
       End
@@ -484,9 +484,9 @@ Begin VB.Form FrmRender
          BackStyle       =   0  'Transparent
          Caption         =   "Remplazar por "
          Height          =   195
-         Left            =   5760
+         Left            =   5640
          TabIndex        =   39
-         Top             =   4560
+         Top             =   3600
          Visible         =   0   'False
          Width           =   1065
       End
@@ -495,9 +495,9 @@ Begin VB.Form FrmRender
          BackStyle       =   0  'Transparent
          Caption         =   "Primer GRH a remplazar"
          Height          =   195
-         Left            =   5040
+         Left            =   4920
          TabIndex        =   37
-         Top             =   4080
+         Top             =   3120
          Visible         =   0   'False
          Width           =   1695
       End
@@ -2629,9 +2629,45 @@ Public Sub SaveallMapaFix_Timer()
         End If
 
     End If
-
-    '    If FrmMain.BackUp.Value = 1 Then
-    '        FrmMain.BackUp.Value = 0
+    
+'    If FrmMain.Label16.Caption >= 600 And FrmMain.Label16.Caption <= 749 Then
+''        Debug.Print "Es un sotano"; FrmMain.MapPest(4).Caption
+''        '  pongo luz a la arena del sotano
+''                 With MapData(40, 80).luz
+''                     .Rango = 102
+''                     .color = 16777215
+''                End With
+''
+''                With MapData(48, 80).luz
+''                     .Rango = 102
+''                     .color = 16777215
+''                End With
+''
+''                With MapData(35, 57).luz
+''                     .Rango = 106
+''                     .color = 16777215
+''                End With
+'           MapData(36, 75).Graphic(4).grhindex = 0
+''           MapData(59, 59).particle_Index = 303
+''           MapData(52, 50).particle_Index = 303
+''           MapData(62, 50).particle_Index = 303
+''           MapData(36, 75).Graphic(4).grhindex = 0
+''
+''           MapData(17, 21).Blocked = 15
+''           MapData(17, 22).Blocked = 15
+'           MapData(36, 75).Blocked = 4
+''
+''         ' Cambio Traslados
+'         MapData(36, 75).TileExit.Map = -1
+'         MapData(36, 75).TileExit.X = 1
+'         MapData(36, 75).TileExit.y = 1
+'
+'        MapInfo.Changed = 1
+'    End If
+    
+    
+    '    If FrmMain.InviCata.Value = 1 Then
+    '        FrmMain.InviCata.Value = 0
     '        Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Saco el Back up de mapa."
     '        MapInfo.Changed = 1
     '    End If
@@ -2888,10 +2924,10 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 104         If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
 106         If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
 108         If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
-110         If (MapData(X, y).Blocked <> 1 + iz) Then
+110         If (MapData(X, y).Blocked <> 1 + iz) And Not MapData(X, y).Blocked = 15 Then
 112             MapData(X, y).Blocked = 1 + iz
 114             MapInfo.Changed = 1
-116             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+116             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Grafico: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
 
             End If
 
@@ -2901,7 +2937,7 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 122         If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
 124         If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
 126         If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-128             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+128             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Grafico: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
 130             MapData(X, y + 1).Blocked = 4 + iz
 132             MapInfo.Changed = 1
 
@@ -2913,8 +2949,8 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 136         If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
 138         If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
 140         If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
-142         If (MapData(X, y).Blocked <> 1 + iz) Then
-144             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
+142         If (MapData(X, y).Blocked <> 1 + iz) And Not MapData(X, y).Blocked = 15 Then
+144             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Grafico: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
             End If
 
@@ -2923,8 +2959,8 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 148         If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
 150         If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
 152         If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
-154         If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-156             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
+154         If (MapData(X, y + 1).Blocked <> 4 + iz) And Not MapData(X, y + 1).Blocked = 15 Then
+156             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Grafico: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
             End If
 

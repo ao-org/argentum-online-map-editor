@@ -1046,7 +1046,6 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -1271,9 +1270,9 @@ Begin VB.Form FrmMain
          Top             =   4680
          Width           =   975
       End
-      Begin VB.CheckBox BackUp 
+      Begin VB.CheckBox invicata 
          BackColor       =   &H80000000&
-         Caption         =   "Backup"
+         Caption         =   "InviCata"
          BeginProperty Font 
             Name            =   "Arial"
             Size            =   8.25
@@ -1287,7 +1286,7 @@ Begin VB.Form FrmMain
          Left            =   1200
          TabIndex        =   134
          Top             =   4680
-         Width           =   855
+         Width           =   890
       End
       Begin VB.TextBox txtnamemapa 
          Alignment       =   2  'Center
@@ -5252,7 +5251,7 @@ End Sub
 
 Private Sub Check1_Click()
 
-        On Error GoTo Check1_MouseUp_Err
+        On Error GoTo Check1_Click_Err
 
 100     If LoadingMap Then Exit Sub
 102     If MapDat.lluvia = 0 Then
@@ -5266,8 +5265,8 @@ Private Sub Check1_Click()
 
 112     MapInfo.Changed = 1
         Exit Sub
-Check1_MouseUp_Err:
-114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check1_MouseUp", Erl)
+Check1_Click_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Check1_Click", Erl)
 
 116     Resume Next
 
@@ -5385,6 +5384,27 @@ DiaNoche_Err:
 
 134     Resume Next
 
+End Sub
+
+Private Sub chkInviCata_Click()
+        On Error GoTo chkInviCata_Click_Err
+
+100     If LoadingMap Then Exit Sub
+102     If MapDat.lluvia = 0 Then
+104         MapDat.lluvia = 1
+106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Invi Catas activado.", 255, 255, 255, False, True, False)
+        Else
+108         MapDat.lluvia = 0
+110         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Invi Catas desactivado.", 255, 255, 255, False, True, False)
+
+        End If
+
+112     MapInfo.Changed = 1
+        Exit Sub
+chkInviCata_Click_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.chkInviCata_Click", Erl)
+
+116     Resume Next
 End Sub
 
 Private Sub ListaParticulas_Click()
@@ -5542,17 +5562,17 @@ Check4_MouseUp_Err:
 
 End Sub
 
-Private Sub BackUp_Click()
+Private Sub invicata_Click()
 
         On Error GoTo Check5_MouseUp_Err
 
 100     If LoadingMap Then Exit Sub
-102     If MapDat.backup_mode = 1 Then
-104         MapDat.backup_mode = 0
-106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Backup de mapa desactivado.", 255, 255, 255, False, True, False)
+102     If MapDat.InviCata_mode = 1 Then
+104         MapDat.InviCata_mode = 0
+106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "InviCata de mapa desactivado.", 255, 255, 255, False, True, False)
         Else
-108         MapDat.backup_mode = 1
-110         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Backup de mapa activado.", 255, 255, 255, False, True, False)
+108         MapDat.InviCata_mode = 1
+110         Call AddtoRichTextBox(FrmMain.RichTextBox1, "InviCata de mapa activado.", 255, 255, 255, False, True, False)
 
         End If
 
@@ -7137,14 +7157,35 @@ Private Sub MapPest_Click(Index As Integer)
         On Error GoTo MapPest_Click_Err
 
 100     If Index = 5 And Timer4.Enabled = True Then
-
+            Dim e As Byte
             Dim arch As String
-
+            e = 2
 102         arch = App.Path & "\..\Recursos\MiniMap\translados.ini"
-104         Call WriteVar(arch, MapPest(4).Caption, "Abajo", CLng(MapData(50, 91).TileExit.Map))
-106         Call WriteVar(arch, MapPest(4).Caption, "Arriba", CLng(MapData(50, 10).TileExit.Map))
-108         Call WriteVar(arch, MapPest(4).Caption, "Izquierda", CLng(MapData(13, 50).TileExit.Map))
-110         Call WriteVar(arch, MapPest(4).Caption, "Derecha", CLng(MapData(88, 50).TileExit.Map))
+
+            If MapData(50, 91).TileExit.Map = 0 Then
+                e = 2
+                Call WriteVar(arch, MapPest(4).Caption, "Abajo", CLng(MapData(50 + e, 91).TileExit.Map))
+            Else
+104             Call WriteVar(arch, MapPest(4).Caption, "Abajo", CLng(MapData(50, 91).TileExit.Map))
+            End If
+            If MapData(50, 10).TileExit.Map = 0 Then
+                Call WriteVar(arch, MapPest(4).Caption, "Arriba", CLng(MapData(50 + e, 10).TileExit.Map))
+            Else
+                Call WriteVar(arch, MapPest(4).Caption, "Arriba", CLng(MapData(50, 10).TileExit.Map))
+            End If
+            
+            If CLng(MapData(13, 50).TileExit.Map) = 0 Then
+                Call WriteVar(arch, MapPest(4).Caption, "Izquierda", CLng(MapData(13, 50 + e).TileExit.Map))
+            Else
+                Call WriteVar(arch, MapPest(4).Caption, "Izquierda", CLng(MapData(13, 50).TileExit.Map))
+            End If
+
+108         If CLng(MapData(88, 50).TileExit.Map) = 0 Then
+                Call WriteVar(arch, MapPest(4).Caption, "Derecha", CLng(MapData(88, 50 + e).TileExit.Map))
+            Else
+                Call WriteVar(arch, MapPest(4).Caption, "Derecha", CLng(MapData(88, 50).TileExit.Map))
+            End If
+110
 112         SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
 
 114         If MapPest(5).Visible = False Then
@@ -9054,7 +9095,7 @@ Private Sub renderer_MouseMove(Button As Integer, _
             End If
 
 104     If papelera <> FrmMain.cGrh.Text And papelera > "" Then
-106         FrmMain.cCapas.Text = "3"
+106         'FrmMain.cCapas.Text = "3"
 108         frmConfigSup.MOSAICO.Value = vbUnchecked
 110         frmConfigSup.mAncho.Text = "0"
 112         frmConfigSup.mLargo.Text = "0"
@@ -9304,7 +9345,7 @@ Timer4_Timer_Err:
 
 End Sub
 
-Private Sub Todas_las_luces_Click()
+Public Sub Todas_las_luces_Click()
 
         On Error GoTo Todas_las_luces_Click_Err
 
@@ -9330,7 +9371,7 @@ Todas_las_luces_Click_Err:
 
 End Sub
 
-Private Sub Todas_las_Particulas_Click()
+Public Sub Todas_las_Particulas_Click()
 
         On Error GoTo Todas_las_Particulas_Click_Err
 
