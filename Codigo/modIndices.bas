@@ -542,6 +542,7 @@ Public Sub CargarIndicesOBJ()
 136             ObjData(Obj).GrhSecundario = Val(Leer.GetValue("OBJ" & Obj, "GrhSec"))
 138             ObjData(Obj).Cerrada = Val(Leer.GetValue("OBJ" & Obj, "Cerrada"))
 140             ObjData(Obj).Subtipo = Val(Leer.GetValue("OBJ" & Obj, "Subtipo"))
+                ObjData(Obj).clave = Val(Leer.GetValue("OBJ" & Obj, "Clave"))
 142             FrmMain.lListado(3).AddItem ObjData(Obj).Name & " - #" & Obj
 
             End If
@@ -836,6 +837,14 @@ Public Sub CargarIndicesNPC()
 122         NpcData(NPC).Body = Val(Leer.GetValue("NPC" & NPC, "Body"))
 124         NpcData(NPC).Head = Val(Leer.GetValue("NPC" & NPC, "Head"))
 126         NpcData(NPC).Heading = Val(Leer.GetValue("NPC" & NPC, "Heading"))
+            NpcData(NPC).GiveExp = Val(Leer.GetValue("NPC" & NPC, "GiveExp"))
+            NpcData(NPC).GiveGld = Val(Leer.GetValue("NPC" & NPC, "GiveGld"))
+            NpcData(NPC).MinHP = Val(Leer.GetValue("NPC" & NPC, "MinHP"))
+            NpcData(NPC).MaxHP = Val(Leer.GetValue("NPC" & NPC, "MaxHP"))
+            NpcData(NPC).MaxHIT = Val(Leer.GetValue("NPC" & NPC, "MaxHIT"))
+            NpcData(NPC).MinHIT = Val(Leer.GetValue("NPC" & NPC, "MinHIT"))
+            NpcData(NPC).PoderAtaque = Val(Leer.GetValue("NPC" & NPC, "PoderAtaque"))
+            NpcData(NPC).PoderEvasion = Val(Leer.GetValue("NPC" & NPC, "PoderEvasion"))
 
 128         If LenB(NpcData(NPC).Name) <> 0 Then FrmMain.lListado(1).AddItem NpcData(NPC).Name & " - #" & NPC
         Next

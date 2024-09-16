@@ -17,11 +17,9 @@ Option Explicit
 Public bRunning As Boolean
 
 Private Const FVF = D3DFVF_XYZRHW Or D3DFVF_TEX1 Or D3DFVF_DIFFUSE Or D3DFVF_SPECULAR
-
 Private Const FVF2 = D3DFVF_XYZRHW Or D3DFVF_DIFFUSE Or D3DFVF_SPECULAR Or D3DFVF_TEX2
 
 Dim font_count      As Long
-
 Dim font_last       As Long
 
 Private font_list() As D3DXFont
@@ -41,71 +39,45 @@ Public Enum FontAlignment
 End Enum
 
 Dim texture      As Direct3DTexture8
-
 Dim TransTexture As Direct3DTexture8
 
-Private Declare Function QueryPerformanceFrequency _
-                Lib "kernel32" (lpFrequency As Currency) As Long
-
-Private Declare Function QueryPerformanceCounter _
-                Lib "kernel32" (lpPerformanceCount As Currency) As Long
+Private Declare Function QueryPerformanceFrequency Lib "kernel32" (lpFrequency As Currency) As Long
+Private Declare Function QueryPerformanceCounter Lib "kernel32" (lpPerformanceCount As Currency) As Long
 
 Public FPS                     As Integer
-
 Private FramesPerSecCounter    As Integer
-
 Private timerElapsedTime       As Single
-
 Private timerTicksPerFrame     As Double
 
 Public engineBaseSpeed         As Single
-
 Private lFrameTimer            As Long
-
 Private lFrameLimiter          As Long
-
 Private ScrollPixelsPerFrameX  As Byte
-
 Private ScrollPixelsPerFrameY  As Byte
 
 Private TileBufferPixelOffsetX As Integer
-
 Private TileBufferPixelOffsetY As Integer
 
 Private MainViewTop            As Integer
-
 Private MainViewLeft           As Integer
-
 Private MainDestRect           As RECT
-
 Private MainViewRect           As RECT
-
 Private BackBufferRect         As RECT
 
 Private MainViewWidth          As Integer
-
 Private MainViewHeight         As Integer
 
 Private MouseTileX             As Byte
-
 Private MouseTileY             As Byte
-
 Private RLluvia(7)             As RECT  'RECT de la lluvia
-
 Private iFrameIndex            As Byte  'Frame actual de la LL
-
 Private llTick                 As Long  'Contador
-
 Private LTLluvia(4)            As Integer
-
 Private WindowTileWidth        As Integer
-
 Private WindowTileHeight       As Integer
 
 Private HalfWindowTileWidth    As Integer
-
 Private HalfWindowTileHeight   As Integer
-
 Private Const GrhFogata        As Integer = 1521
 
 Private Type Light
@@ -121,9 +93,7 @@ End Type
 
 'Light list
 Dim light_list() As Light
-
 Dim light_count  As Long
-
 Dim light_last   As Long
 
 Private Type Particle
@@ -175,16 +145,23 @@ Private Type particle_group
     map_x As Integer
     map_y As Integer
     char_index As Long
+
     frame_counter As Single
     frame_speed As Single
+    
     stream_type As Byte
+
     particle_stream() As Particle
     particle_count As Long
+    
     grh_index_list() As Long
     grh_index_count As Long
+    
     alpha_blend As Boolean
+    
     alive_counter As Long
     never_die As Boolean
+    
     X1 As Integer
     X2 As Integer
     Y1 As Integer
@@ -210,9 +187,11 @@ Private Type particle_group
     move_y1 As Integer
     move_y2 As Integer
     rgb_list(0 To 3) As Long
+    
     'Added by Juan Martín Sotuyo Dodero
     speed As Single
     life_counter As Long
+    
     'Added by David Justus
     grh_resize As Boolean
     grh_resizex As Integer
@@ -222,42 +201,27 @@ End Type
 
 'Particle system
 Dim particle_group_list() As particle_group
-
 Dim particle_group_count  As Long
-
 Dim particle_group_last   As Long
 
 'Loaded Particle groups list
 Dim StreamData()          As particle_group
-
 Dim TotalStreams          As Long
 
 Dim valoreBlur            As Long
-
 Dim dimeTex               As Long
-
 Dim tex                   As Direct3DTexture8
-
 Dim D3DbackBuffer         As Direct3DSurface8
-
 Dim zTarget               As Direct3DSurface8
-
 Dim stencil               As Direct3DSurface8
-
 Dim superTex              As Direct3DSurface8
-
 Dim blur                  As Boolean
-
 Public blur_factor        As Byte
 
 Dim bump_map_texture      As Direct3DTexture8
-
 Dim bump_map_texture_ex   As Direct3DTexture8
-
 Dim bump_map_supported    As Boolean
-
 Dim bump_map_powa         As Boolean
-
 'Sets a Grh animation to loop indefinitely.
 #Const HARDCODED = False 'True ' == MÁS FPS ^^
 Public Function change_day_effect(ByVal o_r As Long, _
@@ -4067,8 +4031,8 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
         End With
 
 248     If ConBordes Then
-250         FrmRender.picMap.Width = 800
-252         FrmRender.picMap.Height = 800
+250         FrmRender.picMap.Width = 1024
+252         FrmRender.picMap.Height = 1024 - 32
         Else
 
 254         If FrmRender.OptMapasMundo.Value = True Then

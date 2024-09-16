@@ -33,9 +33,11 @@ Option Explicit
 Option Compare Text
 
 ' LaVolpe Button (c) by LaVolpe oct/2005
+
 ' Note on use. The biggest question about this button control is its size.
 ' This control is NOT intended to be compiled into your application,
 ' it is intended to be compiled as a separate OCX and packaged with your app.
+
 ' This button control was inspired by Gonchuki's Chameleon Button v1.x. The
 ' 1st three versions of this control were based off of his control but
 ' eventually scrapped because of memory leaks, faulty logic and some buggy
@@ -44,83 +46,40 @@ Option Compare Text
 ' The ShadeColor and the Step calculations in DrawButtonBackground routines
 ' for XP colors are formulas found in Gonchuki's v1.x and credit goes to
 ' him & Ghuran Kartal for the formula.
+
 ' last update: 2003Sep12. Memory leak when creating fonts. The button fonts were created too
 '                                      early and subsequently overwritten without being deleted first.
+
 '/////// Public Events sent back to the parent container
 Public Event MouseDown(Button As Integer, Shift As Integer, X As Single, y As Single)
-
 Public Event MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
-
 Public Event MouseMove(Button As Integer, Shift As Integer, X As Single, y As Single)
-
 Public Event KeyDown(KeyCode As Integer, Shift As Integer)
-
 Public Event KeyPress(KeyAscii As Integer)
-
 Public Event KeyUp(KeyCode As Integer, Shift As Integer)
-
 Public Event MouseOnButton(OnButton As Boolean)
-
 Public Event Click()
 Attribute Click.VB_MemberFlags = "200"
-
 Public Event DoubleClick(Button As Integer)   ' added benefit
-
 Public Event OLECompleteDrag(Effect As Long)
-
-Public Event OLEDragDrop(data As DataObject, _
-                         Effect As Long, _
-                         Button As Integer, _
-                         Shift As Integer, _
-                         X As Single, _
-                         y As Single)
-
-Public Event OLEDragOver(data As DataObject, _
-                         Effect As Long, _
-                         Button As Integer, _
-                         Shift As Integer, _
-                         X As Single, _
-                         y As Single, _
-                         State As Integer)
-
+Public Event OLEDragDrop(data As DataObject, Effect As Long, Button As Integer, Shift As Integer, X As Single, y As Single)
+Public Event OLEDragOver(data As DataObject, Effect As Long, Button As Integer, Shift As Integer, X As Single, y As Single, State As Integer)
 Public Event OLEGiveFeedback(Effect As Long, DefaultCursors As Boolean)
-
 Public Event OLESetData(data As DataObject, DataFormat As Integer)
-
 Public Event OLEStartDrag(data As DataObject, AllowedEffects As Long)
 
 ' GDI32 Function Calls
 ' =====================================================================
 ' DC manipulation
 Private Declare Function CreateCompatibleDC Lib "gdi32" (ByVal hdc As Long) As Long
-
 Private Declare Function DeleteDC Lib "gdi32" (ByVal hdc As Long) As Long
-
 Private Declare Function DeleteObject Lib "gdi32" (ByVal hObject As Long) As Integer
-
 Private Declare Function GetMapMode Lib "gdi32" (ByVal hdc As Long) As Long
-
-Private Declare Function GetGDIObject _
-                Lib "gdi32" _
-                Alias "GetObjectA" (ByVal hObject As Long, _
-                                    ByVal nCount As Long, _
-                                    lpObject As Any) As Long
-
-Private Declare Function SelectObject _
-                Lib "gdi32" (ByVal hdc As Long, _
-                             ByVal hObject As Long) As Long
-
-Private Declare Function SetMapMode _
-                Lib "gdi32" (ByVal hdc As Long, _
-                             ByVal nMapMode As Long) As Long
-
+Private Declare Function GetGDIObject Lib "gdi32" Alias "GetObjectA" (ByVal hObject As Long, ByVal nCount As Long, lpObject As Any) As Long
+Private Declare Function SelectObject Lib "gdi32" (ByVal hdc As Long, ByVal hObject As Long) As Long
+Private Declare Function SetMapMode Lib "gdi32" (ByVal hdc As Long, ByVal nMapMode As Long) As Long
 ' Region Forming functions
-Private Declare Function CombineRgn _
-                Lib "gdi32" (ByVal hDestRgn As Long, _
-                             ByVal hSrcRgn1 As Long, _
-                             ByVal hSrcRgn2 As Long, _
-                             ByVal nCombineMode As Long) As Long
-
+Private Declare Function CombineRgn Lib "gdi32" (ByVal hDestRgn As Long, ByVal hSrcRgn1 As Long, ByVal hSrcRgn2 As Long, ByVal nCombineMode As Long) As Long
 Private Const RGN_DIFF = 4
 
 Private Declare Function CreateEllipticRgn _
@@ -525,52 +484,30 @@ End Type
 ' Standard CONSTANTS as Constants or Enumerators
 ' =====================================================================
 Private Const WHITENESS = &HFF0062
-
 Private Const CI_BITMAP = &H0
-
 Private Const CI_ICON = &H1
-
 Private Const WM_KEYDOWN As Long = &H100
-
 ' //////////// Custom Colors \\\\\\\\\\\\\\\\\
 Private Const vbGray = 8421504
-
 ' //////////// DrawText API Constants \\\\\\\\\\\\\\
 Private Const DT_CALCRECT = &H400
-
 Private Const DT_CENTER = &H1
-
 Private Const DT_LEFT = &H0
-
 Private Const DT_RIGHT = &H2
-
 Private Const DT_WORDBREAK = &H10
-
 ' ///////////////// PROJECT-WIDE VARIABLES \\\\\\\\\\\\\\
 Private ButtonDC       As ButtonDCInfo       ' menu DC for drawing menu items
-
 Private myProps        As ButtonProperties    ' cached button properties
-
 Private myImage        As ImageProperties     ' cached image properties
-
 Private bNoRefresh     As Boolean          ' flag to prevent drawing when multiple properties are changing
-
 Private curBackColor   As Long           ' control's back color
-
 Private adjBackColorUp As Long         ' cached backcolor in UP state
-
 Private adjBackColorDn As Long         ' cached backcolor in DOWN state
-
 Private adjHoverColor  As Long          ' cached hover backcolor
-
 Private mButton        As Integer             ' used to prevent right click firing a click event
-
 Private bTimerActive   As Boolean        ' indication mouse is over a button
-
 Private cParentBC      As Long              ' parent control's back color
-
 Private cCheckBox      As Long              ' cached color for checkbox
-
 Private bKeyDown       As Boolean            ' used to properly display checkboxes
 
 ' Custom CONSTANTS as Constants or Enumerators

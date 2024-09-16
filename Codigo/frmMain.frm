@@ -1046,6 +1046,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -1074,6 +1075,52 @@ Begin VB.Form FrmMain
       TabIndex        =   107
       Top             =   6480
       Width           =   2175
+      Begin VB.CommandButton cmdNombreAuto 
+         Caption         =   "AutoName"
+         Height          =   300
+         Left            =   1150
+         TabIndex        =   202
+         Top             =   6720
+         Width           =   900
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Patreon"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   8
+         Left            =   1200
+         TabIndex        =   201
+         Top             =   5400
+         Width           =   1215
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Solo grupos"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   7
+         Left            =   120
+         TabIndex        =   200
+         Top             =   6120
+         Width           =   1935
+      End
       Begin VB.CheckBox MapFlags 
          BackColor       =   &H80000000&
          Caption         =   "Sin mascotas/invocar"
@@ -1099,7 +1146,7 @@ Begin VB.Form FrmMain
          Left            =   1080
          TabIndex        =   189
          Text            =   "0"
-         Top             =   7155
+         Top             =   7200
          Width           =   495
       End
       Begin VB.TextBox OutX 
@@ -1108,7 +1155,7 @@ Begin VB.Form FrmMain
          Left            =   600
          TabIndex        =   188
          Text            =   "0"
-         Top             =   7155
+         Top             =   7200
          Width           =   495
       End
       Begin VB.TextBox OutMap 
@@ -1117,7 +1164,7 @@ Begin VB.Form FrmMain
          Left            =   120
          TabIndex        =   187
          Text            =   "0"
-         Top             =   7155
+         Top             =   7200
          Width           =   495
       End
       Begin VB.TextBox lvlMax 
@@ -1126,7 +1173,7 @@ Begin VB.Form FrmMain
          Left            =   600
          TabIndex        =   184
          Text            =   "0"
-         Top             =   6600
+         Top             =   6700
          Width           =   495
       End
       Begin VB.TextBox lvlMin 
@@ -1135,12 +1182,12 @@ Begin VB.Form FrmMain
          Left            =   120
          TabIndex        =   183
          Text            =   "0"
-         Top             =   6600
+         Top             =   6700
          Width           =   495
       End
       Begin VB.CheckBox MapFlags 
          BackColor       =   &H80000000&
-         Caption         =   "Solo para clanes"
+         Caption         =   "Solo clan"
          BeginProperty Font 
             Name            =   "Arial"
             Size            =   8.25
@@ -1154,8 +1201,8 @@ Begin VB.Form FrmMain
          Index           =   5
          Left            =   120
          TabIndex        =   182
-         Top             =   5640
-         Width           =   1815
+         Top             =   5400
+         Width           =   1215
       End
       Begin VB.CheckBox MapFlags 
          BackColor       =   &H80000000&
@@ -1173,7 +1220,7 @@ Begin VB.Form FrmMain
          Index           =   4
          Left            =   120
          TabIndex        =   181
-         Top             =   5400
+         Top             =   5640
          Width           =   1815
       End
       Begin VB.CheckBox MapFlags 
@@ -1506,7 +1553,7 @@ Begin VB.Form FrmMain
             Left            =   960
             TabIndex        =   114
             Top             =   1440
-            Width           =   975
+            Width           =   855
          End
          Begin VB.TextBox TxtWav 
             Alignment       =   2  'Center
@@ -1674,7 +1721,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Left            =   120
          TabIndex        =   186
-         Top             =   6960
+         Top             =   7000
          Width           =   1215
       End
       Begin VB.Label Lbl_maplvl 
@@ -1692,7 +1739,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Left            =   120
          TabIndex        =   185
-         Top             =   6150
+         Top             =   6500
          Width           =   1815
       End
       Begin VB.Label Label12 
@@ -4867,6 +4914,7 @@ Private Sub abrirmapn_Click()
 116         DoEvents
 118         modMapIO.AbrirMapa Dialog.FileName
 120         EngineRun = True
+            Call cmdNombreAuto_Click
             Exit Sub
 
         End If
@@ -5168,6 +5216,10 @@ cCapas_KeyPress_Err:
 
 End Sub
 
+Private Sub cFiltro_Change(Index As Integer)
+    Call Filtrar(Index)
+End Sub
+
 Private Sub cFiltro_GotFocus(Index As Integer)
 
         '*************************************************
@@ -5406,6 +5458,61 @@ chkInviCata_Click_Err:
 
 116     Resume Next
 End Sub
+
+Private Sub cmdNombreAuto_Click()
+    Dim numeroMapa As String
+    Dim NombreMapa As String
+    
+    ' Obtener el número de mapa desde el control de texto
+    numeroMapa = Label16.Caption
+    
+    ' Llamar a la función para obtener el nombre del mapa
+    NombreMapa = ObtenerNombreMapa(numeroMapa)
+    
+    ' Mostrar el nombre del mapa en el control de texto FrmMain.txtnamemapa
+    If txtnamemapa.Text <> NombreMapa Then
+        txtnamemapa.Text = NombreMapa
+        MapInfo.Changed = 1
+    End If
+
+End Sub
+Private Sub txtMapa_Change()
+
+End Sub
+
+
+Function ObtenerNombreMapa(numeroMapa As String) As String
+    Dim rutaArchivo As String
+    Dim Linea As String
+    Dim partes() As String
+    Dim NombreMapa As String
+    
+    ' Obtener la ruta del archivo basada en la ubicación de la aplicación
+    rutaArchivo = App.Path & "\..\Recursos\init\NameMapa.dat"
+    
+    ' Abrir el archivo para lectura
+    Open rutaArchivo For Input As #1
+    
+    ' Leer el archivo línea por línea
+    Do Until EOF(1)
+        Line Input #1, Linea
+        
+        ' Buscar la línea que empieza con "mapa" & numeroMapa & "="
+        If Left(Linea, Len("mapa" & numeroMapa & "=")) = "mapa" & numeroMapa & "=" Then
+            ' Separar la línea en partes usando el signo igual (=) como delimitador
+            partes = Split(Linea, "=")
+            ' El nombre del mapa es la segunda parte después del igual
+            NombreMapa = partes(1)
+            Exit Do
+        End If
+    Loop
+    
+    ' Cerrar el archivo
+    Close #1
+    
+    ' Devolver el nombre del mapa encontrado
+    ObtenerNombreMapa = NombreMapa
+End Function
 
 Private Sub ListaParticulas_Click()
 100     FrmMain.numerodeparticula.Text = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
@@ -5655,7 +5762,7 @@ Private Sub Command4_Click()
         On Error GoTo Command4_Click_Err
 
 100     SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
-102     Debug.Print Dialog.FileName
+'102     Debug.Print Dialog.FileName
 104     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
         Exit Sub
 Command4_Click_Err:
@@ -6044,7 +6151,6 @@ Private Sub LvBOpcion_Click(Index As Integer)
 
 262         Case 11
 264             abrirmapn_Click
-
 266         Case 12
 
 268             If LvBOpcion(12).Caption = "Visor GRHs" Then
@@ -6121,7 +6227,7 @@ Private Sub MapFlags_Click(Index As Integer)
 
 100     If Not LoadingMap Then
 
-            Dim Flag As Byte
+            Dim Flag As Integer
 
 102         Flag = 2 ^ Index
 104         MapDat.restrict_mode = Val(MapDat.restrict_mode) Xor Flag
@@ -7055,15 +7161,15 @@ Private Sub lListado_Click(Index As Integer)
 
 122             Case 1
 124                 cNumFunc(0).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-126                 Call Grh_Render_To_Hdc(Picture1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhindex, 0, 0, False)
+126                 Call Grh_Render_To_Hdc(picture1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhindex, 0, 0, False)
 
 128             Case 2
 130                 cNumFunc(1).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-132                 Call Grh_Render_To_Hdc(Picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
+132                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
 
 134             Case 3
 136                 cNumFunc(2).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-138                 Call Grh_Render_To_Hdc(Picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
+138                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
 
 140             Case 4
 142                 TriggerBox = FrmMain.lListado(4).ListIndex
@@ -7201,6 +7307,7 @@ Private Sub MapPest_Click(Index As Integer)
 
 120     Mapa = Index + NumMap_Save - 4
 122     MapaActual = Mapa
+        Call cmdNombreAuto_Click
 124     Form3.Label5.Caption = MapaActual
 126     Label16.Caption = MapaActual
 
@@ -7658,7 +7765,7 @@ Public Sub mnuGuardarMapa_Click()
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo mnuGuardarMapa_Click_Err
-
+        Call modEdicion.Bloquear_Bordes
 100     SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
 102     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
         Exit Sub
@@ -9113,7 +9220,7 @@ Private Sub renderer_MouseMove(Button As Integer, _
 
             End If
 
-126         Debug.Print "portapapeles="; Clipboard.GetText()
+'126         Debug.Print "portapapeles="; Clipboard.GetText()
 
         End If
 
@@ -9597,8 +9704,8 @@ Public Function PegarEspejado(ByVal Direccion As String)
 
         End Select
 
-182     Debug.Print Form2.lblMapaSur.Caption
-184     Debug.Print FrmMain.Dialog.FileName
+'182     Debug.Print Form2.lblMapaSur.Caption
+'184     Debug.Print FrmMain.Dialog.FileName
 186     Call PegarSeleccion
 188     Call modEdicion.Bloquear_Bordes
 190     MapInfo.Changed = 1

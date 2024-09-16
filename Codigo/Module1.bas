@@ -64,11 +64,11 @@ Public Sub DibujarMiniMapa()
 
         On Error Resume Next
 
-102     Debug.Print FrmMain.MapPest(4).Caption
+'102     Debug.Print FrmMain.MapPest(4).Caption
 104     mimapa = FrmMain.MapPest(4).Caption & ".bmp"
-106     Debug.Print FrmMain.MiniMap.image
-108     Debug.Print FrmMain.MiniMap.Picture
-110     Debug.Print mimapa
+'106     Debug.Print FrmMain.MiniMap.image
+'108     Debug.Print FrmMain.MiniMap.Picture
+'110     Debug.Print mimapa
 112     FrmMain.MiniMap.Picture = LoadPicture(App.Path & "\Recursos\minimapas\" & mimapa)
 
 114     For map_y = 1 To 100

@@ -145,8 +145,8 @@ Private Sub List1_Click()
 
 100     HotKeysAllow = False
 102     DesdeBloq = False
-104     picture1.BackColor = vbBlack
-106     picture1.Refresh
+104     Picture1.BackColor = vbBlack
+106     Picture1.Refresh
 
         '    grafico = Grh(List1.ListIndex + 1)
 108     If Grh(List1.ListIndex) < 0 Then
@@ -167,7 +167,7 @@ Private Sub List1_Click()
 
         Dim Tem As Long
 
-118     Debug.Print grafico
+'118     Debug.Print grafico
 
 120     If grafico = 0 Then Exit Sub
 122     RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
@@ -179,7 +179,7 @@ Private Sub List1_Click()
 
 126     For i = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
 128         For j = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
-130             Call Grh_Render_To_HdcPNG(FrmBloques.picture1, (grafico), j * 32 - 32, i * 32 - 32, False)
+130             Call Grh_Render_To_HdcPNG(FrmBloques.Picture1, (grafico), j * 32 - 32, i * 32 - 32, False)
 
 132             If Cont < CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1)))) * CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1)))) Then Cont = Cont + 1
 134             grafico = grafico + 1

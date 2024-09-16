@@ -74,16 +74,24 @@ Begin VB.Form frmRemplazo
          TabIndex        =   40
          Top             =   600
          Width           =   1335
-         _extentx        =   2355
-         _extenty        =   661
-         caption         =   "Remplazar"
-         capalign        =   2
-         backstyle       =   2
-         cgradient       =   0
-         font            =   "frmRemplazo.frx":C044
-         mode            =   0
-         value           =   0   'False
-         cback           =   -2147483633
+         _ExtentX        =   2355
+         _ExtentY        =   661
+         Caption         =   "Remplazar"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
       End
       Begin VB.Label lblDeCapa 
          AutoSize        =   -1  'True
@@ -121,10 +129,11 @@ Begin VB.Form frmRemplazo
    Begin VB.CheckBox ReportOnly 
       Caption         =   "Solo Informame"
       Height          =   255
-      Left            =   4800
+      Left            =   4680
       TabIndex        =   38
-      Top             =   2760
+      Top             =   4560
       Value           =   1  'Checked
+      Visible         =   0   'False
       Width           =   1935
    End
    Begin VB.Frame FraTriggerS 
@@ -165,16 +174,24 @@ Begin VB.Form frmRemplazo
          TabIndex        =   31
          Top             =   600
          Width           =   1335
-         _extentx        =   2355
-         _extenty        =   661
-         caption         =   "Remplazar"
-         capalign        =   2
-         backstyle       =   2
-         cgradient       =   0
-         font            =   "frmRemplazo.frx":C06C
-         mode            =   0
-         value           =   0   'False
-         cback           =   -2147483633
+         _ExtentX        =   2355
+         _ExtentY        =   661
+         Caption         =   "Remplazar"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
       End
       Begin VB.Label lblTriggerS 
          AutoSize        =   -1  'True
@@ -210,23 +227,23 @@ Begin VB.Form frmRemplazo
    Begin VB.Timer IterateMaps 
       Enabled         =   0   'False
       Interval        =   1
-      Left            =   8280
-      Top             =   2040
+      Left            =   6120
+      Top             =   3480
    End
    Begin VB.CheckBox AllMaps 
-      Caption         =   "Buscar en todos los mapas"
+      Caption         =   "Todos los mapas"
       Height          =   375
-      Left            =   4800
+      Left            =   4680
       TabIndex        =   29
-      Top             =   2160
-      Width           =   2415
+      Top             =   4080
+      Width           =   1575
    End
    Begin VB.Frame Frame1 
       Caption         =   "Triggers"
       Height          =   855
       Left            =   4680
       TabIndex        =   22
-      Top             =   1080
+      Top             =   1560
       Width           =   4095
       Begin VB.TextBox TriggerReplaceFrom 
          Alignment       =   2  'Center
@@ -253,16 +270,24 @@ Begin VB.Form frmRemplazo
          TabIndex        =   25
          Top             =   360
          Width           =   1335
-         _extentx        =   2355
-         _extenty        =   661
-         caption         =   "Remplazar"
-         capalign        =   2
-         backstyle       =   2
-         cgradient       =   0
-         font            =   "frmRemplazo.frx":C094
-         mode            =   0
-         value           =   0   'False
-         cback           =   -2147483633
+         _ExtentX        =   2355
+         _ExtentY        =   661
+         Caption         =   "Remplazar"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
       End
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
@@ -299,7 +324,7 @@ Begin VB.Form frmRemplazo
          Height          =   285
          Left            =   1800
          TabIndex        =   18
-         Text            =   "1"
+         Text            =   "0"
          Top             =   330
          Width           =   735
       End
@@ -308,7 +333,7 @@ Begin VB.Form frmRemplazo
          Height          =   285
          Left            =   720
          TabIndex        =   17
-         Text            =   "1"
+         Text            =   "0"
          Top             =   330
          Width           =   735
       End
@@ -319,16 +344,24 @@ Begin VB.Form frmRemplazo
          TabIndex        =   19
          Top             =   360
          Width           =   1335
-         _extentx        =   2355
-         _extenty        =   661
-         caption         =   "Remplazar"
-         capalign        =   2
-         backstyle       =   2
-         cgradient       =   0
-         font            =   "frmRemplazo.frx":C0BC
-         mode            =   0
-         value           =   0   'False
-         cback           =   -2147483633
+         _ExtentX        =   2355
+         _ExtentY        =   661
+         Caption         =   "Remplazar"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
       End
       Begin VB.Label lblX 
          AutoSize        =   -1  'True
@@ -355,28 +388,45 @@ Begin VB.Form frmRemplazo
    End
    Begin VB.Frame FraObjetos 
       Caption         =   "Objetos"
-      Height          =   855
+      Height          =   1335
       Index           =   1
       Left            =   4680
       TabIndex        =   10
       Top             =   120
       Width           =   4095
+      Begin VB.OptionButton OptRemplazarGrafico 
+         Caption         =   "Remplazar X Grafico"
+         Height          =   255
+         Left            =   1800
+         TabIndex        =   49
+         Top             =   480
+         Width           =   1935
+      End
+      Begin VB.OptionButton OptRemplazarObjeto 
+         Caption         =   "Remplazar X Objeto"
+         Height          =   195
+         Left            =   1800
+         TabIndex        =   48
+         Top             =   240
+         Value           =   -1  'True
+         Width           =   1815
+      End
       Begin VB.TextBox ObjReplaceFrom 
          Alignment       =   2  'Center
          Height          =   285
-         Left            =   720
+         Left            =   840
          TabIndex        =   12
-         Text            =   "1"
+         Text            =   "0"
          Top             =   330
          Width           =   735
       End
       Begin VB.TextBox ObjReplaceTo 
          Alignment       =   2  'Center
          Height          =   285
-         Left            =   1800
+         Left            =   840
          TabIndex        =   11
-         Text            =   "1"
-         Top             =   330
+         Text            =   "0"
+         Top             =   840
          Width           =   735
       End
       Begin WorldEditor.lvButtons_H Reemplazar 
@@ -384,18 +434,26 @@ Begin VB.Form frmRemplazo
          Index           =   1
          Left            =   2640
          TabIndex        =   13
-         Top             =   360
+         Top             =   840
          Width           =   1335
-         _extentx        =   2355
-         _extenty        =   661
-         caption         =   "Remplazar"
-         capalign        =   2
-         backstyle       =   2
-         cgradient       =   0
-         font            =   "frmRemplazo.frx":C0E4
-         mode            =   0
-         value           =   0   'False
-         cback           =   -2147483633
+         _ExtentX        =   2355
+         _ExtentY        =   661
+         Caption         =   "Remplazar"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
       End
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
@@ -411,13 +469,13 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblX 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "X"
+         Caption         =   "X Objeto"
          Height          =   195
          Index           =   1
-         Left            =   1560
+         Left            =   120
          TabIndex        =   14
-         Top             =   360
-         Width           =   90
+         Top             =   840
+         Width           =   630
       End
    End
    Begin VB.Frame FraObjetos 
@@ -479,16 +537,24 @@ Begin VB.Form frmRemplazo
          TabIndex        =   5
          Top             =   840
          Width           =   1335
-         _extentx        =   2355
-         _extenty        =   661
-         caption         =   "Remplazar"
-         capalign        =   2
-         backstyle       =   2
-         cgradient       =   0
-         font            =   "frmRemplazo.frx":C10C
-         mode            =   0
-         value           =   0   'False
-         cback           =   -2147483633
+         _ExtentX        =   2355
+         _ExtentY        =   661
+         Caption         =   "Remplazar"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
       End
       Begin VB.Label lblX 
          AutoSize        =   -1  'True
@@ -635,6 +701,7 @@ Private Sub IterateMaps_Timer()
 
     If Not FrmMain.MapPest(5).Visible Then
         IterateMaps.Enabled = False
+        Call ConvertirInformeAExcel
         Exit Sub
 
     End If
@@ -666,7 +733,15 @@ End Sub
 Private Sub Reemplazar_Click(Index As Integer)
 
         Dim changeabletext As String
-
+        Dim informeFilePath As String
+        
+        informeFilePath = App.Path & "\..\AO20WEReyarB\Informes.txt"
+        ' Verificar si el archivo existe
+        If Dir(informeFilePath) <> "" Then
+            ' Si existe, eliminar el archivo
+            Kill informeFilePath
+        End If
+        
 100     If AllMaps.Value = vbChecked Then
 102         If ReportOnly.Value = 0 Then
 104             changeabletext = " remplazar "
@@ -696,9 +771,116 @@ Private Sub Reemplazar_Click(Index As Integer)
 
         Else
 124         Call ReplaceOnMap(Index)
-
+            Call ConvertirInformeAExcel
         End If
+        
 
+        
+End Sub
+Private Sub ConvertirInformeAExcel()
+    Dim informeFilePath As String
+    Dim csvFilePath As String
+    Dim informeFileNum As Integer
+    Dim csvFileNum As Integer
+    Dim linea As String
+    Dim columnas() As String
+    Dim encabezado As String
+    Dim i As Integer
+    
+    ' Definir la ruta del archivo de informe y el archivo CSV
+    informeFilePath = App.Path & "\..\AO20WEReyarB\Informes.txt"
+    csvFilePath = App.Path & "\..\AO20WEReyarB\Informes.csv"
+    
+    ' Verificar si el archivo de informe existe
+    If Dir(informeFilePath) = "" Then
+        MsgBox "No se encontró el archivo Informes.txt.", vbExclamation, "Error"
+        Exit Sub
+    End If
+    
+    ' Eliminar el archivo CSV si ya existe
+    If Dir(csvFilePath) <> "" Then
+        Kill csvFilePath
+    End If
+    
+    ' Abrir el archivo de informe para lectura
+    informeFileNum = FreeFile
+    Open informeFilePath For Input As #informeFileNum
+    
+    ' Crear y abrir el archivo CSV para escritura
+    csvFileNum = FreeFile
+    Open csvFilePath For Output As #csvFileNum
+    
+    ' Escribir el encabezado en el archivo CSV
+      encabezado = "Mapa, Posición X,Posición Y, NPC, Exp/HP,Factor, Valores, Exp/Oro,Factor, Valores, Nombre del NPC, Resultado"
+  
+    Print #csvFileNum, encabezado
+    
+    ' Leer el archivo de informe línea por línea
+    Do While Not EOF(informeFileNum)
+        Line Input #informeFileNum, linea
+        
+        ' Separar la línea por ";"
+        columnas = Split(linea, ";")
+        
+        ' Recorrer las columnas y escribirlas en el CSV, separadas por comas
+        For i = LBound(columnas) To UBound(columnas)
+            If i = UBound(columnas) Then
+                ' Si es la última columna, no agregar la coma al final
+                Print #csvFileNum, columnas(i);
+            Else
+                ' Agregar la coma entre columnas
+                Print #csvFileNum, columnas(i) & ",";
+            End If
+        Next i
+        
+        ' Agregar una nueva línea en el archivo CSV
+        Print #csvFileNum,
+        
+    Loop
+    
+    ' Cerrar ambos archivos
+    Close #informeFileNum
+    Close #csvFileNum
+    
+    ' Llamar a la función para abrir y agregar filtros en Excel
+    AbrirCSVConFiltros csvFilePath
+    
+    MsgBox "Informe convertido a CSV correctamente y abierto en Excel con filtros.", vbInformation, "Proceso completado"
+End Sub
+
+Private Sub AbrirCSVConFiltros(csvFilePath As String)
+    Dim xlApp As Object
+    Dim xlBook As Object
+    Dim xlSheet As Object
+    
+    ' Crear una nueva instancia de Excel
+    Set xlApp = CreateObject("Excel.Application")
+    
+    ' Hacer visible la instancia de Excel
+    xlApp.Visible = True
+    
+    ' Abrir el archivo CSV en Excel
+    Set xlBook = xlApp.Workbooks.Open(csvFilePath)
+    
+    ' Seleccionar la primera hoja de cálculo
+    Set xlSheet = xlBook.Sheets(1)
+    
+    ' Agregar filtros a las columnas (1:7 cubre desde la columna A hasta G, ajustar si es necesario)
+    xlSheet.Rows("1:1").AutoFilter
+    
+    ' Guardar el archivo como un archivo de Excel (.xlsx)
+    xlBook.SaveAs Replace(csvFilePath, ".csv", ".xlsx"), 51 ' 51 es el código para XLSX
+    
+    ' Cerrar el libro de Excel
+    xlBook.Close SaveChanges:=True
+    
+    ' Cerrar la aplicación de Excel
+'    xlApp.Quit
+    
+    ' Liberar los objetos
+    Set xlSheet = Nothing
+    Set xlBook = Nothing
+    Set xlApp = Nothing
 End Sub
 
 Private Sub SameGrh_Click()
@@ -740,8 +922,14 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
 
         ' Obtener la ruta del archivo de informe
 104     informeFilePath = App.Path & "\..\AO20WEReyarB\Informes.txt"
+        ' Verificar si el archivo existe
+'106     If Dir(informeFilePath) <> "" Then
+'            ' Si existe, eliminar el archivo
+'            Kill informeFilePath
+'        End If
+
         ' Abrir el archivo de informe para escritura
-106     informeFileNum = FreeFile
+        informeFileNum = FreeFile
 108     Open informeFilePath For Append As informeFileNum
 
 110     Select Case Index
@@ -754,43 +942,45 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
 
 116             LayerFrom = Val(FromLayer.Text)
 118             LayerTo = Val(UpLayer.Text)
+                
+                For LayerFrom = 1 To 4 'Busco en todas las capas
 
-120             For y = YMinMapSize To YMaxMapSize
-122                 For X = XMinMapSize To XMaxMapSize
-
-124                     With MapData(X, y)
-
-126                         If .Graphic(LayerFrom).grhindex = ValueFrom Then
-128                             If ReportOnly.Value = 0 Then
-130                                 .Graphic(LayerFrom).grhindex = 0
-132                                 Call InitGrh(.Graphic(LayerTo), ValueTo)
-
-134                                 If ValueTo = 0 Then
-136                                     .Blocked = 16
-138                                     MapInfo.Changed = 1
-
+120                 For y = YMinMapSize To YMaxMapSize
+122                     For X = XMinMapSize To XMaxMapSize
+    
+124                         With MapData(X, y)
+    
+126                             If .Graphic(LayerFrom).grhindex = ValueFrom Then
+128                                 If ReportOnly.Value = 0 Then
+130                                     .Graphic(LayerFrom).grhindex = 0
+132                                     Call InitGrh(.Graphic(LayerTo), ValueTo)
+    
+134                                     If ValueTo = 0 Then
+136                                         .Blocked = 15
+138                                         MapInfo.Changed = 1
+    
+                                        End If
+                                        MapInfo.Changed = 1
+140                                     Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", cambio de capa al grafico = " & ValueFrom
+                                    Else
+                                        ' Escribir información en el archivo de informe
+142                                     Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Grafico buscado = " & ValueFrom
+    
+                                        ' crear un archivo de texto llamado informe si no existe
+144                                     If Dir(informeFilePath) = "" Then
+146                                         FileCopy App.Path & "\..\AO20WEReyarB\Informes.txt", informeFilePath
+    
+                                        End If
+    
                                     End If
-
-140                                 Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", cambio de capa al grafico = " & ValueFrom
-                                Else
-                                    ' Escribir información en el archivo de informe
-142                                 Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Grafico buscado = " & ValueFrom
-
-                                    ' crear un archivo de texto llamado informe si no existe
-144                                 If Dir(informeFilePath) = "" Then
-146                                     FileCopy App.Path & "\..\AO20WEReyarB\Informes.txt", informeFilePath
-
-                                    End If
-
+    
                                 End If
-
-                            End If
-
-                        End With
-
-148                 Next X
-150             Next y
-
+    
+                            End With
+    
+148                     Next X
+150                 Next y
+                Next LayerFrom
                 ' Cerrar el archivo de informe
 152             Close informeFileNum
 
@@ -803,12 +993,24 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
 
 164                     With MapData(X, y)
 
-166                         If .OBJInfo.objindex = ValueFrom Then
+166                         If .OBJInfo.objindex = ValueFrom And .OBJInfo.objindex > 0 Then
 168                             If ReportOnly.Value = 0 Then
 170                                 If ValueTo <> 0 Then
 172                                     .Graphic(3).grhindex = 0
-174                                     Call InitGrh(.ObjGrh, ObjData(ValueTo).grhindex)
-176                                     Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y= " & y & ", Se remplaza el Objeto = " & ValueFrom & " por el "; ValueTo
+                                            If OptRemplazarObjeto.Value = True Then
+                                                Call InitGrh(.ObjGrh, ObjData(ValueTo).grhindex)
+                                                Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y= " & y & ", Se remplaza el Objeto = " & ValueFrom & " por el "; ValueTo
+                                            ElseIf OptRemplazarGrafico.Value = True Then
+                                                 .Graphic(3).grhindex = 0
+                                                 .ObjGrh.grhindex = 0
+                                                 .OBJInfo.objindex = 0
+                                                 MapInfo.Changed = 1
+                                                Call InitGrh(.Graphic(3), ValueTo)
+                                                Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y= " & y & ", Se remplaza el Grafico = " & ValueFrom & " por el "; ValueTo
+                                            ElseIf OptRemplazarGrafico.Value = True Then
+                                            End If
+174
+176
                                     Else
 178                                     .Graphic(3).grhindex = 0
 180                                     .ObjGrh.grhindex = 0
@@ -816,9 +1018,10 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
 184                                     Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y= " & y & ", Se quito el Objeto = " & ValueFrom
 
                                     End If
-
-186                                 .OBJInfo.objindex = ValueTo
-188                                 MapInfo.Changed = 1
+                                    If OptRemplazarObjeto.Value = True Then
+186                                     .OBJInfo.objindex = ValueTo
+188                                     MapInfo.Changed = 1
+                                    End If
                                 Else
                                     ' Escribir información en el archivo de informe
 190                                 Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Objeto buscado = " & ValueFrom
@@ -828,6 +1031,15 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
 194                                     FileCopy App.Path & "\..\AO20WEReyarB\Informes.txt", informeFilePath
 
                                     End If
+
+                                End If
+                                
+                                ElseIf .OBJInfo.objindex > 0 Then
+                                ' Escribir información en el archivo de informe
+                                 Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & " Y=" & y & "; Obj: " & MapData(X, y).OBJInfo.objindex & " ; ObjType= " & ObjData(MapData(X, y).OBJInfo.objindex).ObjType & "; Nombre:" & ObjData(MapData(X, y).OBJInfo.objindex).Name & " ; Cant.:" & MapData(X, y).OBJInfo.Amount
+                                    ' crear un archivo de texto llamado informe si no existe
+                                 If Dir(informeFilePath) = "" Then
+                                     FileCopy App.Path & "\..\AO20WEReyarB\Informes.txt", informeFilePath
 
                                 End If
 
@@ -864,8 +1076,9 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
 228                                 Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", NPC " & ValueFrom & " remplazado por " & ValueTo
                                 Else
                                     ' Escribir información en el archivo de informe
-230                                 Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", NPC buscado = " & ValueFrom
-
+                                    If ValueTo <> 0 Then
+230                                     Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", NPC buscado = " & ValueFrom
+                                    End If
                                     ' crear un archivo de texto llamado informe si no existe
 232                                 If Dir(informeFilePath) = "" Then
 234                                     FileCopy App.Path & "\..\AO20WEReyarB\Informes.txt", informeFilePath
@@ -873,7 +1086,65 @@ Private Sub ReplaceOnMap(ByVal Index As Integer)
                                     End If
 
                                 End If
+                                
+                                ElseIf .NPCIndex > 0 Then
+                                ' Escribir información en el archivo de informeNpcData
+                                Dim valorOroExp As Double
 
+                                ' Verificar si MaxHP es mayor que 0 para evitar división por cero
+                                If NpcData(MapData(X, y).NPCIndex).GiveGld > 0 And NpcData(MapData(X, y).NPCIndex).GiveExp > 0 Then
+
+                                    valorOroExp = NpcData(MapData(X, y).NPCIndex).GiveGld / NpcData(MapData(X, y).NPCIndex).GiveExp
+                                Else
+                                        valorOroExp = 0
+                                End If
+                                
+                                Dim valorExpHP As Double
+
+                                ' Verificar si MaxHP es mayor que 0 para evitar división por cero
+                                If NpcData(MapData(X, y).NPCIndex).MaxHP > 0 And NpcData(MapData(X, y).NPCIndex).GiveExp > 0 Then
+
+                                    valorExpHP = NpcData(MapData(X, y).NPCIndex).GiveExp / NpcData(MapData(X, y).NPCIndex).MaxHP
+                                Else
+                                        valorExpHP = 0
+                                End If
+
+                                ' Usar Select Case para manejar diferentes valores de valorExpHP y valorOroExp
+                                Select Case True
+                                    Case valorExpHP > 1.3 Or valorOroExp > 3
+                                        ' Mensaje si valorExpHP es mayor que 1.3 o valorOroExp es mayor que 3
+                                        Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).NPCIndex & " ; " & "EXP/HP ; " & Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).MaxHP & "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).GiveGld & "); " & NpcData(MapData(X, y).NPCIndex).Name & " ; ¡Valores del NPC muy altos!"
+                                    
+                                    Case (valorExpHP >= 1 And valorExpHP <= 1.3) And valorOroExp > 0
+                                        ' Mensaje si valorExpHP es menor o igual que 1.3 y valorOroExp es mayor que 0
+                                        Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).NPCIndex & " ; " & "EXP/HP ; " & Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).MaxHP & "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).GiveGld & "); " & NpcData(MapData(X, y).NPCIndex).Name & " ; NPCs no deberían dar oro."
+                                    
+                                    Case (valorExpHP > 0 And valorExpHP <= 0.99) And valorOroExp < 0.9
+                                        ' Mensaje si valorExpHP es mayor que 0 y valorOroExp es menor que 0.9
+                                        Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).NPCIndex & " ; " & "EXP/HP ; " & Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).MaxHP & "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).GiveGld & "); " & NpcData(MapData(X, y).NPCIndex).Name & " ; El NPC está bien."
+                                    
+                                    Case (NpcData(MapData(X, y).NPCIndex).MaxHP = 0 And NpcData(MapData(X, y).NPCIndex).GiveExp > 0) And NpcData(MapData(X, y).NPCIndex).GiveGld = 0
+                                        ' Mensaje si valorExpHP es 0 y GiveExp es mayor que 0 pero no da oro
+                                         Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).NPCIndex & " ; " & "EXP/HP ; " & Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).MaxHP & "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).GiveGld & "); " & NpcData(MapData(X, y).NPCIndex).Name & " ; El NPC no tiene HP y da Experiencia "
+                                    
+                                    Case (NpcData(MapData(X, y).NPCIndex).MaxHP = 0 And NpcData(MapData(X, y).NPCIndex).GiveExp > 0) And NpcData(MapData(X, y).NPCIndex).GiveGld > 0
+                                        ' Mensaje si valorExpHP es 0 y GiveExp es mayor que 0 pero da Oro
+                                        Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).NPCIndex & " ; " & "EXP/HP ; " & Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).MaxHP & "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).GiveGld & "); " & NpcData(MapData(X, y).NPCIndex).Name & " ; El NPC no tiene HP da exp y Oro"
+                                    
+                                    Case (NpcData(MapData(X, y).NPCIndex).MaxHP > 0 And NpcData(MapData(X, y).NPCIndex).GiveExp = 0) And NpcData(MapData(X, y).NPCIndex).GiveGld > 0
+                                        ' Mensaje si valorExpHP es 0 y GiveExp es mayor que 0 pero da Oro
+                                        Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).NPCIndex & " ; " & "EXP/HP ; " & Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).MaxHP & "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).GiveGld & "); " & NpcData(MapData(X, y).NPCIndex).Name & " ; El NPC Solo da Oro - Ver que no supere el 10% de su vida"
+                                                     
+                                    Case Else
+                                        ' Mensaje para cualquier otro caso que no esté contemplado
+                                        Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).NPCIndex & " ; " & "EXP/HP ; " & Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).MaxHP & "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).NPCIndex).GiveExp & "/" & NpcData(MapData(X, y).NPCIndex).GiveGld & "); " & NpcData(MapData(X, y).NPCIndex).Name & " ; NPC no calificado."
+                                End Select
+
+                                ' crear un archivo de texto llamado informe si no existe
+                                 If Dir(informeFilePath) = "" Then
+                                     FileCopy App.Path & "\..\AO20WEReyarB\Informes.txt", informeFilePath
+
+                                End If
                             End If
 
                         End With

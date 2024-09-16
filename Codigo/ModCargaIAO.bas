@@ -911,6 +911,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 
         Dim hechizo As Integer
 
+'          Ya no modifica el WE NameMapa.dat
 294     If FileExist(App.Path & "\..\Recursos\init\NameMapa.dat", vbNormal) Then
 
             Dim arch As String
@@ -987,7 +988,7 @@ Sub CompletarForms()
 104     FrmMain.TxtMp3 = Mp3Music
 106     FrmMain.TxtWav = Ambiente
 108     FrmMain.ColorLuz = ColorAmb
-110     FrmMain.check1.Value = IIf((MapDat.lluvia = 1), 1, 0)
+110     FrmMain.Check1.Value = IIf((MapDat.lluvia = 1), 1, 0)
 112     FrmMain.Check2.Value = IIf((Nieba = 1), 1, 0)
 114     FrmMain.niebla = IIf((nieblaV = 1), 1, 0)
 116     FrmMain.LuzMapa = ColorAmb
@@ -1009,11 +1010,11 @@ Sub CompletarForms()
         End If
 
         ' Usamos los flags
-        Dim FLAGS As Byte
+        Dim FLAGS As Integer
 
 128     FLAGS = Val(MapDat.restrict_mode)
 
-        Dim i As Byte
+        Dim i As Integer
 
 130     For i = FrmMain.MapFlags.LBound To FrmMain.MapFlags.UBound
 

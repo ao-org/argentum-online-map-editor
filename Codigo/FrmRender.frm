@@ -3,24 +3,90 @@ Begin VB.Form FrmRender
    Appearance      =   0  'Flat
    BackColor       =   &H80000016&
    BorderStyle     =   4  'Fixed ToolWindow
-   ClientHeight    =   15315
+   ClientHeight    =   12120
    ClientLeft      =   3525
    ClientTop       =   315
    ClientWidth     =   18960
    LinkTopic       =   "Form4"
    MaxButton       =   0   'False
    MinButton       =   0   'False
-   ScaleHeight     =   1021
+   ScaleHeight     =   808
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   1264
    Visible         =   0   'False
+   Begin VB.Timer ListadoObjetos 
+      Enabled         =   0   'False
+      Left            =   9960
+      Top             =   120
+   End
+   Begin VB.CommandButton cmdListadoObj 
+      Caption         =   "Listado de Objetos"
+      BeginProperty Font 
+         Name            =   "Arial"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   360
+      Left            =   15720
+      TabIndex        =   49
+      Top             =   1920
+      Width           =   3045
+   End
+   Begin VB.CommandButton cmdGrhSinUso 
+      Caption         =   "GrhSinUso"
+      BeginProperty Font 
+         Name            =   "Arial"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   360
+      Left            =   15720
+      TabIndex        =   48
+      Top             =   8520
+      Width           =   3045
+   End
+   Begin VB.OptionButton InfoTrasladoSotano 
+      BackColor       =   &H80000016&
+      Caption         =   "Informe de traslados de sotanos"
+      Height          =   255
+      Left            =   15840
+      TabIndex        =   47
+      Top             =   8160
+      Width           =   2775
+   End
+   Begin VB.OptionButton InfoClaves 
+      BackColor       =   &H80000016&
+      Caption         =   "Inforrme de Claves de llaves"
+      Height          =   255
+      Left            =   15840
+      TabIndex        =   46
+      Top             =   7680
+      Width           =   2655
+   End
+   Begin VB.CheckBox chkDesdeActual 
+      BackColor       =   &H80000016&
+      Caption         =   "Desde actual"
+      Height          =   255
+      Left            =   15720
+      TabIndex        =   45
+      Top             =   5040
+      Width           =   2175
+   End
    Begin VB.OptionButton OptVerError 
       BackColor       =   &H80000016&
       Caption         =   "Ver error en Info de mapas"
       Height          =   255
       Left            =   15720
       TabIndex        =   43
-      Top             =   3120
+      Top             =   3240
       Width           =   3015
    End
    Begin VB.OptionButton OptInformarSonidos 
@@ -30,7 +96,7 @@ Begin VB.Form FrmRender
       Left            =   15720
       MaskColor       =   &H80000004&
       TabIndex        =   42
-      Top             =   2760
+      Top             =   2880
       Width           =   3015
    End
    Begin VB.CheckBox chkQuitarNPCs 
@@ -57,7 +123,7 @@ Begin VB.Form FrmRender
       Height          =   360
       Left            =   15720
       TabIndex        =   22
-      Top             =   2280
+      Top             =   2400
       Width           =   3045
    End
    Begin VB.Timer SaveallMapaFix 
@@ -116,7 +182,7 @@ Begin VB.Form FrmRender
    Begin VB.Timer ListadoNPCs 
       Enabled         =   0   'False
       Interval        =   10
-      Left            =   3480
+      Left            =   3600
       Top             =   0
    End
    Begin VB.CommandButton cmdListadoDe 
@@ -249,6 +315,7 @@ Begin VB.Form FrmRender
       Left            =   5280
       TabIndex        =   5
       Top             =   0
+      Visible         =   0   'False
       Width           =   1575
    End
    Begin VB.CommandButton cmdBuscarErrores 
@@ -294,7 +361,7 @@ Begin VB.Form FrmRender
       Height          =   360
       Left            =   15720
       TabIndex        =   3
-      Top             =   5040
+      Top             =   5400
       Width           =   3045
    End
    Begin VB.CommandButton Command2 
@@ -383,6 +450,16 @@ Begin VB.Form FrmRender
       TabStop         =   0   'False
       Top             =   480
       Width           =   15360
+      Begin VB.CheckBox chkRemplazoCostas 
+         BackColor       =   &H80000016&
+         Caption         =   "Remplazo de Costas. OJO"" NO TIENE REVERTIR"""
+         Height          =   195
+         Left            =   120
+         TabIndex        =   44
+         Top             =   2040
+         Visible         =   0   'False
+         Width           =   4455
+      End
       Begin VB.CheckBox chkRemplazobloqdegrh 
          BackColor       =   &H80000016&
          Caption         =   "Remplazo bloque de 4x4"
@@ -686,7 +763,7 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 118         If IsNumeric(Trim(numberStrings(i))) Then
 120             numbers(i) = CLng(Trim(numberStrings(i)))
             Else
-122             Debug.Print "Valor problemático en el índice " & i & ": " & numberStrings(i)
+'122             Debug.Print "Valor problemático en el índice " & i & ": " & numberStrings(i)
 
             End If
 
@@ -885,6 +962,7 @@ Private Sub chkReparar_Click()
 148             chkBloqueosSin.Visible = False
 150             chkArboles.Visible = False
 152             chkQuitarNPCs.Visible = False
+                chkRemplazoCostas = False
 154             chkLuzFalor.Visible = False
 156             chkNPCsSin.Visible = False
 158             chkPuertas.Visible = False
@@ -896,6 +974,7 @@ Private Sub chkReparar_Click()
 170             cmdBuscarErrores.Caption = "Buscar Errores"
 172             cmdArbolesFix.Caption = "Informar error del mapa"
 174             chkBloqueosSin.Value = False
+                chkRemplazoCostas.Value = False
 176             chkArboles.Value = False
 178             chkNPCsSin.Value = False
 180             chkPuertas.Value = False
@@ -906,6 +985,7 @@ Private Sub chkReparar_Click()
 190             chkQuitarNPCs.Value = 0
 192             chkArreglarTodo.Value = 0
 194             chkBloqueosSin.Value = 0
+                chkRemplazoCostas.Value = 0
 196             chkArboles.Value = 0
 198             chkLuzFalor.Value = 0
 200             chkNPCsSin.Value = 0
@@ -945,6 +1025,7 @@ Private Sub chkReparar_Click()
 262             cmdBuscarErrores.Caption = "Reparar Errores"
 264             cmdArbolesFix.Caption = "Informar error del mapa"
 266             chkBloqueosSin.Visible = True
+                chkRemplazoCostas.Visible = True
 268             chkNPCsSin.Visible = True
 270             chkPuertas.Visible = True
 272             chkCarteles.Visible = True
@@ -1136,6 +1217,185 @@ Private Sub cmdBuscarErrores_Click()
 
 End Sub
 
+Private Sub ProcesarMapa(mapaNombre As String)
+    ' Construir la ruta completa del archivo del mapa
+    Dim rutaMapa As String
+    rutaMapa = App.Path & "\..\Recursos\Mapas\mapa" & mapaNombre & ".csm"
+
+    ' Llamar a la función MapaV2_Cargar para cargar los datos del mapa
+    MapaV2_Cargar rutaMapa
+
+    ' Crear una lista para almacenar los grhIndex en uso
+    Static grhEnUso As String
+    Dim grhIndices As New Collection
+    Dim grhIndexdata As Long
+    Dim X As Integer
+    Dim y As Integer
+    Dim i As Integer
+
+    ' Iterar sobre la matriz MapData para encontrar los gráficos en uso
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            For i = 1 To 4
+                grhIndexdata = MapData(X, y).Graphic(i).grhindex
+                If grhIndexdata > 0 Then
+                    ' Agregar el grhIndex a la colección si no está presente
+                    On Error Resume Next
+                    grhIndices.Add grhIndexdata, CStr(grhIndexdata)
+                    On Error GoTo 0
+                End If
+            Next i
+        Next X
+    Next y
+
+    ' Ordenar los grhIndices numéricamente
+    Dim sortedGrhIndices() As Long
+    ReDim sortedGrhIndices(grhIndices.Count - 1)
+    Dim Index As Integer
+    For Index = 1 To grhIndices.Count
+        sortedGrhIndices(Index - 1) = grhIndices(Index)
+    Next Index
+    Call QuickSort(sortedGrhIndices, LBound(sortedGrhIndices), UBound(sortedGrhIndices))
+
+    ' Convertir la colección ordenada a una cadena
+    grhEnUso = ""
+    For Index = LBound(sortedGrhIndices) To UBound(sortedGrhIndices)
+        grhEnUso = grhEnUso & "Grh" & sortedGrhIndices(Index) & "=" & vbCrLf
+    Next Index
+
+    ' Mostrar la lista de grhIndex en uso en un cuadro de mensaje
+    If grhEnUso <> "" Then
+        'MsgBox "Índices Grh en uso en el mapa:" & vbCrLf & grhEnUso
+    Else
+        MsgBox "No se encontraron gráficos en uso en el mapa."
+    End If
+
+    ' Guardar los grhIndex en uso en un archivo temporal
+    Dim rutaTempGrhEnUso As String
+    rutaTempGrhEnUso = App.Path & "\..\Recursos\init\temp_grh_en_uso.txt"
+    Open rutaTempGrhEnUso For Output As #1
+    Print #1, grhEnUso
+    Close #1
+
+    'MsgBox "Se ha creado el archivo temporal temp_grh_en_uso.txt con los índices Grh en uso."
+
+    ' Preguntar al usuario si desea eliminar los gráficos no utilizados
+    Dim eliminarGrafico As VbMsgBoxResult
+    eliminarGrafico = MsgBox("¿Desea eliminar los gráficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar gráficos no utilizados")
+
+    If eliminarGrafico = vbYes Then
+        ' Leer el contenido del archivo temporal
+        Dim contenidoTemp As String
+        Open rutaTempGrhEnUso For Input As #1
+        contenidoTemp = Input(LOF(1), #1)
+        Close #1
+
+        ' Filtrar el contenido de graficos.txt para eliminar los gráficos que no están en uso en este mapa
+        Dim rutaGraficos As String
+        rutaGraficos = App.Path & "\..\Recursos\init\graficos.txt"
+        Dim contenido As String
+        On Error Resume Next
+        Open rutaGraficos For Input As #1
+        If Err <> 0 Then
+            MsgBox "Error al abrir el archivo graficos.txt"
+            Exit Sub
+        End If
+        contenido = Input(LOF(1), #1)
+        Close #1
+
+        ' Verificar si se ha producido un error al leer el archivo graficos.txt
+        If Err <> 0 Then
+            MsgBox "Error al leer el archivo graficos.txt"
+            Exit Sub
+        End If
+
+        ' Filtrar el contenido de graficos.txt para eliminar los gráficos que no están en uso en este mapa
+        Dim lineas() As String
+        Dim encontrado As Boolean
+        Dim lineaTemp As Variant ' Cambiada a Variant
+        Dim clave As Variant ' Nueva variable
+
+        If Len(contenido) > 0 Then
+            lineas = Split(contenido, vbCrLf)
+            Dim nuevoContenido As String
+
+            For Each lineaTemp In lineas ' Cambiada a Variant
+                encontrado = False
+                If Trim(lineaTemp) <> "" Then
+                    Dim prefijoLinea As String
+                    prefijoLinea = Left(lineaTemp, InStr(lineaTemp, "=") - 1)
+
+                    For Each clave In Split(contenidoTemp, vbCrLf)
+                        Dim prefijoClave As String
+                        prefijoClave = Left(clave, InStr(clave, "=") - 1)
+
+                        If Trim(prefijoLinea) = Trim(prefijoClave) Then
+                            encontrado = True
+                            Exit For
+                        End If
+                    Next clave
+
+                    If Not encontrado Then
+                        nuevoContenido = nuevoContenido & lineaTemp & vbCrLf
+                    End If
+                End If
+            Next lineaTemp
+
+            ' Escribir el contenido actualizado de vuelta al archivo graficos.txt
+            Open rutaGraficos For Output As #1
+            Print #1, nuevoContenido
+            Close #1
+        End If
+    
+    End If
+
+    'MsgBox "Proceso completado."
+End Sub
+
+Private Sub cmdGrhSinUso_Click()
+    Dim mapaNumero As Integer
+    Dim mapaMaximo As Integer
+    mapaNumero = CInt(FrmMain.Label16.Caption)
+    mapaMaximo = 845 ' Definir el número máximo de mapas a procesar
+
+    Do While mapaNumero <= mapaMaximo
+        Call ProcesarMapa(CStr(mapaNumero))
+        mapaNumero = mapaNumero + 1
+    Loop
+
+    MsgBox "Se han procesado todos los mapas."
+End Sub
+
+' Función QuickSort para ordenar el array numéricamente
+Private Sub QuickSort(arr() As Long, low As Long, high As Long)
+    Dim pivot As Long, tmp As Long
+    Dim i As Long, j As Long
+
+    If low < high Then
+        pivot = arr((low + high) \ 2)
+        i = low
+        j = high
+        Do While i <= j
+            Do While arr(i) < pivot
+                i = i + 1
+            Loop
+            Do While arr(j) > pivot
+                j = j - 1
+            Loop
+            If i <= j Then
+                tmp = arr(i)
+                arr(i) = arr(j)
+                arr(j) = tmp
+                i = i + 1
+                j = j - 1
+            End If
+        Loop
+        Call QuickSort(arr, low, j)
+        Call QuickSort(arr, i, high)
+    End If
+End Sub
+
+
 Private Sub cmdListadoDe_Click()
 
         Dim FileName As String
@@ -1163,6 +1423,8 @@ Private Sub cmdListadoDe_Click()
 120     Open App.Path & "\ListadoNPCs.txt" For Append As #handle
 
 End Sub
+
+
 
 Private Sub cmdVerErrores_Click()
 100     Shell "C:\WINDOWS\System32\notepad.exe " & App.Path & "\errores.txt", vbNormalFocus
@@ -1198,7 +1460,12 @@ Public Sub Command3_Click()
 
         'FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
 106     If chkSoloMapa.Value = 0 Then
-108         FileName = PATH_Save & NameMap_Save & "1.csm"
+            If chkDesdeActual.Value = 1 Then
+                FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
+            Else
+                FileName = PATH_Save & NameMap_Save & "1.csm"
+            End If
+108
         Else
 110         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
 
@@ -1295,6 +1562,7 @@ Public Function IsBlock(ByVal X As Integer, ByVal y As Integer) As Boolean
 
         'IsBlock = (MapData(X, y).Blocked And &HF) = &HF
 End Function
+
 
 Private Sub SaveAll_Timer()
     Call engine.MapCapture(False, False)
@@ -1399,6 +1667,380 @@ Private Sub SaveAllErrores_Timer()
     validGrhIndex5 = numbers5
 
     '******************************************************
+    If chkRemplazoCostas.Value = 1 Then
+    
+100     For y = YMinMapSize To YMaxMapSize
+102         For X = XMinMapSize To XMaxMapSize
+
+                'Remplazo de costas Pasto
+                
+                Select Case MapData(X, y).Graphic(2).grhindex
+                    Case 7312
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(2).grhindex = 85313
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapInfo.Changed = 1
+                    Case 7305
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(2).grhindex = 85314
+                        MapData(X, y).Graphic(1).grhindex = 6334
+                        MapInfo.Changed = 1
+                    Case 7299
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(2).grhindex = 85315
+                        MapData(X, y).Graphic(1).grhindex = 6334
+                        MapInfo.Changed = 1
+                    Case 7318
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(2).grhindex = 85312
+                        MapData(X, y).Graphic(1).grhindex = 6334
+                        MapInfo.Changed = 1
+                    Case 7285
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X + 1, y).Graphic(2).grhindex = 0
+                        MapData(X + 1, y).Graphic(1).grhindex = 6334
+                        MapData(X, y - 1).Graphic(2).grhindex = 0
+                        MapData(X, y - 1).Graphic(1).grhindex = 6334
+                        MapData(X, y).Graphic(2).grhindex = 85309
+                        MapInfo.Changed = 1
+                    Case 7294
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X - 1, y).Graphic(1).grhindex = 6333
+                        MapData(X - 1, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6334
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y - 1).Graphic(1).grhindex = 6333
+                        MapData(X, y - 1).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(2).grhindex = 85311
+                        MapInfo.Changed = 1
+                    Case 7287
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X + 1, y).Graphic(1).grhindex = 6334
+                        MapData(X + 1, y).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(1).grhindex = 6334
+                        MapData(X, y + 1).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(2).grhindex = 85308
+                        MapInfo.Changed = 1
+                    Case 7296
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(1).grhindex = 6333
+                        MapData(X, y + 1).Graphic(2).grhindex = 0
+                        MapData(X - 1, y).Graphic(1).grhindex = 6333
+                        MapData(X - 1, y).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(2).grhindex = 85310
+                        MapInfo.Changed = 1
+                    Case 7323
+                        If MapData(X, y).Graphic(2).grhindex = 7323 And MapData(X + 1, y).Graphic(2).grhindex = 7324 Then
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 6333
+                            MapData(X + 1, y).Graphic(2).grhindex = 0
+                            MapData(X + 1, y).Graphic(1).grhindex = 6334
+                            MapData(X + 1, y + 1).Graphic(2).grhindex = 85306
+                            MapInfo.Changed = 1
+                        Else
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 6333
+                            MapData(X, y + 1).Graphic(2).grhindex = 85358
+                            MapInfo.Changed = 1
+                        End If
+                    Case 7329
+                        If MapData(X, y).Graphic(2).grhindex = 7329 And MapData(X + 1, y).Graphic(2).grhindex = 7330 Then
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 6333
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X + 1, y).Graphic(1).grhindex = 6334
+                            MapData(X + 1, y).Graphic(2).grhindex = 85307
+                            MapInfo.Changed = 1
+                        Else
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 6333
+                            MapData(X, y).Graphic(2).grhindex = 85359
+                            MapInfo.Changed = 1
+                        End If
+                    Case 7307
+                        If MapData(X, y).Graphic(2).grhindex = 7307 And MapData(X, y + 1).Graphic(2).grhindex = 7309 Then
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 6333
+                            MapData(X, y + 1).Graphic(2).grhindex = 0
+                            MapData(X, y + 1).Graphic(1).grhindex = 6334
+                            MapData(X, y + 1).Graphic(2).grhindex = 85305
+                            MapInfo.Changed = 1
+                        Else
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 6333
+                            MapData(X, y).Graphic(2).grhindex = 85357
+                            MapInfo.Changed = 1
+                        End If
+                    Case 7320
+                        If MapData(X, y).Graphic(2).grhindex = 7320 And MapData(X, y + 1).Graphic(2).grhindex = 7322 Then
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 6333
+                            MapData(X, y + 1).Graphic(2).grhindex = 0
+                            MapData(X, y + 1).Graphic(1).grhindex = 6333
+                            MapData(X, y + 1).Graphic(2).grhindex = 85304
+                            MapInfo.Changed = 1
+                        Else
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 6333
+                            MapData(X, y).Graphic(2).grhindex = 85356
+                            MapInfo.Changed = 1
+                        End If
+                        
+                    Case 7296
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapInfo.Changed = 1
+                    Case 7289
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapInfo.Changed = 1
+                    Case 7321
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapInfo.Changed = 1
+                    Case 7309
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 85357
+                        MapInfo.Changed = 1
+                    Case 7330
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 85359
+                        MapInfo.Changed = 1
+                    Case 7324
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y + 1).Graphic(2).grhindex = 85358
+                        MapInfo.Changed = 1
+                    Case 7322
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 85356
+                        MapInfo.Changed = 1
+                    Case 7288
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y + 1).Graphic(2).grhindex = 85358
+                        MapInfo.Changed = 1
+                    Case 7286
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 85359
+                        MapInfo.Changed = 1
+                    Case 7283
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 85357
+                        MapInfo.Changed = 1
+                    Case 7295
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y + 1).Graphic(2).grhindex = 85358
+                        MapInfo.Changed = 1
+                    
+                    Case 7293
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 85359
+                        MapInfo.Changed = 1
+                '******************************************************************************
+                '***************costa arena animada
+
+                    Case 7364
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(2).grhindex = 85489
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapInfo.Changed = 1
+                    Case 7353
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(2).grhindex = 85490
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapInfo.Changed = 1
+                    Case 7347
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(2).grhindex = 85491
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapInfo.Changed = 1
+                    Case 7370
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(2).grhindex = 85488
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapInfo.Changed = 1
+                    '*********************************************
+                    Case 7333
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X + 1, y).Graphic(2).grhindex = 0
+                        MapData(X + 1, y).Graphic(1).grhindex = 7705
+                        MapData(X, y - 1).Graphic(2).grhindex = 0
+                        MapData(X, y - 1).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 85485
+                        MapInfo.Changed = 1
+                    Case 7342
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X - 1, y).Graphic(1).grhindex = 7705
+                        MapData(X - 1, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y - 1).Graphic(1).grhindex = 7705
+                        MapData(X, y - 1).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(2).grhindex = 85487
+                        MapInfo.Changed = 1
+                    Case 7335
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X + 1, y).Graphic(1).grhindex = 7705
+                        MapData(X + 1, y).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(1).grhindex = 7705
+                        MapData(X, y + 1).Graphic(2).grhindex = 0
+                        MapData(X, y + 1).Graphic(2).grhindex = 85484
+                        MapInfo.Changed = 1
+                    Case 7346
+                        MapData(X, y).Graphic(1).grhindex = 6333
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y - 1).Graphic(1).grhindex = 6333
+                        MapData(X, y - 1).Graphic(2).grhindex = 0
+                        MapData(X - 1, y - 1).Graphic(1).grhindex = 6333
+                        MapData(X - 1, y - 1).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(2).grhindex = 85486
+                        MapInfo.Changed = 1
+                    '*********************************************************************
+                    
+                    Case 7355
+                        If MapData(X, y).Graphic(2).grhindex = 7355 And MapData(X + 1, y).Graphic(2).grhindex = 7356 Then
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 7705
+                            MapData(X + 1, y).Graphic(2).grhindex = 0
+                            MapData(X + 1, y).Graphic(1).grhindex = 7705
+                            MapData(X + 1, y + 1).Graphic(2).grhindex = 85482
+                            MapInfo.Changed = 1
+                        Else
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 7705
+                            MapData(X, y + 1).Graphic(2).grhindex = 85534
+                            MapInfo.Changed = 1
+                        End If
+                    Case 7377
+                        If MapData(X, y).Graphic(2).grhindex = 7377 And MapData(X + 1, y).Graphic(2).grhindex = 7378 Then
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 7705
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X + 1, y).Graphic(1).grhindex = 6334
+                            MapData(X + 1, y).Graphic(2).grhindex = 85483
+                            MapInfo.Changed = 1
+                        Else
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 7705
+                            MapData(X, y).Graphic(2).grhindex = 85535
+                            MapInfo.Changed = 1
+                        End If
+                    Case 7359
+                        If MapData(X, y).Graphic(2).grhindex = 7359 And MapData(X, y + 1).Graphic(2).grhindex = 7361 Then
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 7705
+                            MapData(X, y + 1).Graphic(2).grhindex = 0
+                            MapData(X, y + 1).Graphic(1).grhindex = 7705
+                            MapData(X, y + 1).Graphic(2).grhindex = 85481
+                            MapInfo.Changed = 1
+                        Else
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 7705
+                            MapData(X, y).Graphic(2).grhindex = 85533
+                            MapInfo.Changed = 1
+                        End If
+                    Case 7372
+                        If MapData(X, y).Graphic(2).grhindex = 7372 And MapData(X, y + 1).Graphic(2).grhindex = 7374 Then
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 7705
+                            MapData(X, y + 1).Graphic(2).grhindex = 0
+                            MapData(X, y + 1).Graphic(1).grhindex = 7705
+                            MapData(X, y + 1).Graphic(2).grhindex = 85480
+                            MapInfo.Changed = 1
+                        Else
+                            MapData(X, y).Graphic(2).grhindex = 0
+                            MapData(X, y).Graphic(1).grhindex = 7705
+                            MapData(X, y).Graphic(2).grhindex = 85532
+                            MapInfo.Changed = 1
+                        End If
+'**************************************************************************************************************
+                    Case 7331
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 85533
+                        MapInfo.Changed = 1
+                    Case 7378
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 85535
+                        MapInfo.Changed = 1
+                    Case 7336
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y + 1).Graphic(2).grhindex = 85534
+                        MapInfo.Changed = 1
+                    Case 7343
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y + 1).Graphic(2).grhindex = 85534
+                        MapInfo.Changed = 1
+                    Case 7361
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 85533
+                        MapInfo.Changed = 1
+                    Case 7340
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 85532
+                        MapInfo.Changed = 1
+                    Case 7374
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 85532
+                        MapInfo.Changed = 1
+                    Case 7334
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y).Graphic(2).grhindex = 85535
+                        MapInfo.Changed = 1
+                    Case 7356
+                        MapData(X, y).Graphic(2).grhindex = 0
+                        MapData(X, y).Graphic(1).grhindex = 7705
+                        MapData(X, y + 1).Graphic(2).grhindex = 85534
+                        MapInfo.Changed = 1
+'                    Case 7286
+'                        MapData(X, y).Graphic(2).grhindex = 0
+'                        MapData(X, y).Graphic(1).grhindex = 7705
+'                        MapData(X, y).Graphic(2).grhindex = 85359
+'                        MapInfo.Changed = 1
+
+                    
+                    
+                    
+                    
+                End Select
+                
+                
+'*******************************************************************************
+
+                If MapData(X, y).Graphic(2).grhindex = 85306 Or MapData(X, y).Graphic(2).grhindex = 85534 Or MapData(X, y).Graphic(2).grhindex = 85313 Or MapData(X, y).Graphic(2).grhindex = 85358 Or MapData(X, y).Graphic(2).grhindex = 85315 Or MapData(X, y).Graphic(2).grhindex = 85489 Or MapData(X, y).Graphic(2).grhindex = 85482 Or MapData(X, y).Graphic(2).grhindex = 85491 Then
+                    If MapData(X, y).Trigger = 11 Then
+'                        Debug.Print "ya tiene nado"
+                    Else
+                        MapData(X, y).Trigger = 18
+                    End If
+                    MapInfo.Changed = 1
+                End If
+
+            Next X
+        Next y
+    End If
     '*****************************************************************************************************
     '*****************************************************************************************************
     'Grhs y Objetos en el mapa
@@ -1470,17 +2112,17 @@ Private Sub SaveAllErrores_Timer()
 
                 If IndexOf(validGrhIndexTriple, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0 Then
                     If MapData(X, y).Blocked <> 15 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Falta bloqueo en eñ grafico." & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Falta bloqueo en el grafico." & MapData(X, y).Graphic(3).grhindex
 
                     End If
 
                     If MapData(X - 1, y).Blocked <> 15 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y & " :::: Falta bloqueo en eñ grafico." & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X - 1 & ", " & y & " :::: Falta bloqueo en el grafico." & MapData(X, y).Graphic(3).grhindex
 
                     End If
 
                     If MapData(X + 1, y).Blocked <> 15 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: Falta bloqueo en eñ grafico." & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: Falta bloqueo en el grafico." & MapData(X, y).Graphic(3).grhindex
 
                     End If
 
@@ -1488,7 +2130,7 @@ Private Sub SaveAllErrores_Timer()
 
                 If IndexOf(validGrhIndexDoble, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0 Then
                     If MapData(X, y).Blocked <> 15 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Falta bloqueo en eñ grafico." & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Falta bloqueo en el grafico." & MapData(X, y).Graphic(3).grhindex
 
                     End If
 
@@ -1496,7 +2138,7 @@ Private Sub SaveAllErrores_Timer()
 
                 If IndexOf(validGrhIndex, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0 Then
                     If MapData(X, y).Blocked <> 15 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Falta bloqueo en eñ grafico." & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Falta bloqueo en el grafico." & MapData(X, y).Graphic(3).grhindex
 
                     End If
 
@@ -1514,6 +2156,15 @@ Private Sub SaveAllErrores_Timer()
             '**********************************************************************************************************************
             'Bloqueos Triple Doble y comun
             '**********************************************************************************************************************
+            '**********************************************************************************************************************
+            'Puertas Comunes
+            '**********************************************************************************************************************
+            If MapData(X, y).OBJInfo.objindex Then
+                If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 6 And InfoClaves.Value = True Then
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " ," & "Clave ," & ObjData(MapData(X, y).OBJInfo.objindex).clave & ", " & ObjData(MapData(X, y).OBJInfo.objindex).Name
+                End If
+            End If
+            
             '**********************************************************************************************************************
             'Puertas Comunes
             '**********************************************************************************************************************
@@ -1600,21 +2251,21 @@ Private Sub SaveAllErrores_Timer()
                                 End If
 
                                 If MapData(X - 1, y).Blocked <> 0 Then
-                                    MapData(X - 1, y).Blocked = 16
+                                    MapData(X - 1, y).Blocked = 0
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: BLOQUEO 16"
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If MapData(X - 1, y + 1).Blocked <> 0 Then
-                                    MapData(X - 1, y + 1).Blocked = 16
+                                    MapData(X - 1, y + 1).Blocked = 0
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: BLOQUEO 16"
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If MapData(X, y + 1).Blocked <> 0 Then
-                                    MapData(X, y + 1).Blocked = 16
+                                    MapData(X, y + 1).Blocked = 0
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: BLOQUEO 16"
                                     MapInfo.Changed = 1
 
@@ -1876,19 +2527,21 @@ Private Sub SaveAllErrores_Timer()
             ' Árbol con con doble grafico
             '******************************************************************************************
             If MapData(X, y).OBJInfo.objindex Then
-                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And (MapData(X, y).Graphic(3).grhindex > 0)) Then
+                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And _
+                    MapData(X, y).Graphic(3).grhindex > 0 And _
+                    MapData(X, y).Graphic(3).grhindex <> 55633 And _
+                    MapData(X, y).Graphic(3).grhindex <> 55627) Then
+
                     If FrmRender.chkArboles.Value = 1 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Saco Árbol con doble Grafico :" & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Saco Árbol con doble Gráfico :" & MapData(X, y).Graphic(3).grhindex
                         MapData(X, y).Graphic(3).grhindex = 0
                         MapInfo.Changed = 1
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol con doble Grafico " & MapData(X, y).Graphic(3).grhindex
-
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol con doble Gráfico " & MapData(X, y).Graphic(3).grhindex
                     End If
-
                 End If
-
             End If
+
 
             '******************************************************************************************
             ' saco bloq Especifico busqueda especial y consultas
@@ -1898,9 +2551,6 @@ Private Sub SaveAllErrores_Timer()
                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: BLOQUEO 16"
                     MapData(X, y).Blocked = 0
                     MapInfo.Changed = 1
-                Else
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: BLOQUEO 16"
-
                 End If
 
             End If
@@ -1942,14 +2592,14 @@ Private Sub SaveAllErrores_Timer()
             '**************************************************************************************************
             'Busqueda de GRHs
             '**************************************************************************************************
-            Dim capa As Byte
+            Dim Capa As Byte
             
             If FrmRender.chkBuscarGrafico.Value = 1 Then
-                For capa = 1 To 4
-                    If MapData(X, y).Graphic(capa).grhindex = txtBuscoGrafico.Text And Controls("chkCapa" & capa).Value = 1 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & " se encuentra en: " & X & ", " & y & " y en Capa " & capa
+                For Capa = 1 To 4
+                    If MapData(X, y).Graphic(Capa).grhindex = txtBuscoGrafico.Text And Controls("chkCapa" & Capa).Value = 1 Then
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & " se encuentra en: " & X & ", " & y & " y en Capa " & Capa
                     End If
-                Next capa
+                Next Capa
             End If
 
             '******************************************************************************************
@@ -2573,13 +3223,9 @@ Public Sub ListadoNpcs_Timer()
 
     For y = YMinMapSize + BordeY To YMaxMapSize - BordeY
         For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
-
-            '            If MapData(X, y).NPCIndex >= 700 And MapData(X, y).NPCIndex <= 720 Then
-            '                Print #handle, FrmMain.MapPest(4).Caption & ";Posición;" & X & ", " & y & ";NPC Nº; " & MapData(X, y).NPCIndex & "; Nombre; " & NpcData(MapData(X, y).NPCIndex).Name
-            '            End If
+           
             If MapData(X, y).NPCIndex > 0 Then
-                Print #handle, FrmMain.MapPest(4).Caption & ";Posición; " & X & "," & y & "; NPC Nº; " & MapData(X, y).NPCIndex & "; Nombre; " & NpcData(MapData(X, y).NPCIndex).Name
-
+                Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";Posición; " & X & "," & y & "; NPC Nº; " & MapData(X, y).NPCIndex & "; Nombre; " & NpcData(MapData(X, y).NPCIndex).Name
             End If
 
             'End If
@@ -2629,38 +3275,54 @@ Public Sub SaveallMapaFix_Timer()
         End If
 
     End If
-    
-'    If FrmMain.Label16.Caption >= 600 And FrmMain.Label16.Caption <= 749 Then
-''        Debug.Print "Es un sotano"; FrmMain.MapPest(4).Caption
-''        '  pongo luz a la arena del sotano
-''                 With MapData(40, 80).luz
-''                     .Rango = 102
-''                     .color = 16777215
-''                End With
-''
-''                With MapData(48, 80).luz
-''                     .Rango = 102
-''                     .color = 16777215
-''                End With
-''
-''                With MapData(35, 57).luz
-''                     .Rango = 106
-''                     .color = 16777215
-''                End With
+'   Sotanos
+
+'    If FrmMain.Label16.Caption >= 600 And FrmMain.Label16.Caption <= 749 Then ' Sotamos
+'        Debug.Print "Es un sotano"; FrmMain.MapPest(4).Caption
+'        '  pongo luz a la arena del sotano
+'                 With MapData(40, 80).luz
+'                     .Rango = 102
+'                     .color = 16777215
+'                End With
+'
+'                With MapData(48, 80).luz
+'                     .Rango = 102
+'                     .color = 16777215
+'                End With
+'
+'                With MapData(35, 57).luz
+'                     .Rango = 106
+'                     .color = 16777215
+'                End With
+'            MapData(30, 25).NPCIndex = 692
+'            MapData(77, 25).NPCIndex = 692
+'            MapData(77, 69).NPCIndex = 692
+'            MapData(30, 69).NPCIndex = 692
+'
+'            MapData(39, 11).NPCIndex = 596
+'            MapData(86, 11).NPCIndex = 596
+'            MapData(86, 55).NPCIndex = 596
+'            MapData(40, 55).NPCIndex = 596
+'
+'            MapData(30, 36).NPCIndex = 650
+'            MapData(77, 36).NPCIndex = 650
+'            MapData(77, 80).NPCIndex = 650
+'            MapData(30, 80).NPCIndex = 650
+            
 '           MapData(36, 75).Graphic(4).grhindex = 0
-''           MapData(59, 59).particle_Index = 303
-''           MapData(52, 50).particle_Index = 303
-''           MapData(62, 50).particle_Index = 303
-''           MapData(36, 75).Graphic(4).grhindex = 0
-''
-''           MapData(17, 21).Blocked = 15
-''           MapData(17, 22).Blocked = 15
+'           MapData(59, 59).particle_Index = 303
+'           MapData(52, 50).particle_Index = 303
+'           MapData(62, 50).particle_Index = 303
+'           MapData(36, 75).Graphic(4).grhindex = 0
+'
+'           MapData(17, 21).Blocked = 15
+'           MapData(17, 22).Blocked = 15
 '           MapData(36, 75).Blocked = 4
-''
-''         ' Cambio Traslados
-'         MapData(36, 75).TileExit.Map = -1
-'         MapData(36, 75).TileExit.X = 1
-'         MapData(36, 75).TileExit.y = 1
+'
+'         ' Cambio Traslados
+'            MapData(36, 75).TileExit.Map = -1
+'            MapData(36, 75).TileExit.X = 1
+'            MapData(36, 75).TileExit.y = 1
 '
 '        MapInfo.Changed = 1
 '    End If
@@ -2675,6 +3337,8 @@ Public Sub SaveallMapaFix_Timer()
     '    If FrmMain.Seguro = 1 Then
     '        Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Mapas Seguros donde se permite /Sum a usuarios."
     '    End If
+    
+    
     If OptVerError.Value = True Then
         If FrmMain.txtnamemapa.Text = "" Then
             Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa no tiene Nombre."
@@ -2970,9 +3634,15 @@ End Sub
 
 Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
-100     For y = YMinMapSize To YMaxMapSize
-102         For X = XMinMapSize To XMaxMapSize
 
+     For y = YMinMapSize To YMaxMapSize
+         For X = XMinMapSize To XMaxMapSize
+                
+'                If MapData(X, y).Graphic(2).grhindex = 7287 Or MapData(X, y).Graphic(2).grhindex = 7288 Or MapData(X, y).Graphic(2).grhindex = 7289 Then
+'                    MapData(X, y).Graphic(2).grhindex = 0
+'                    MapInfo.Changed = 1
+'                End If
+                
                 '           **********************************************************************
                 '             pongo grafico doble a arboles
                 '            If MapData(X, y).OBJInfo.objindex Then
@@ -2989,6 +3659,8 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
                 '            End If
                 '            ********************************************************************
                 'Remplaso Bloques  4*4
+                
+                
 104             If FrmRender.chkRemplazobloqdegrh.Value = 1 Then
 
                     Dim igraf            As Integer
@@ -3004,7 +3676,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
 112                     If MapData(X, y).Graphic(1).grhindex = (PrimerGraficoOLD + igraf) Then
 114                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición camino : " & X & ", " & y & " ; " & MapData(X, y).Graphic(1).grhindex
-116                         Debug.Print igraf
+'116                         Debug.Print igraf
 118                         MapData(X, y).Graphic(1).grhindex = 0
 120                         MapData(X, y).Graphic(3).grhindex = (PrimerGraficoNEW + igraf)
 122                         MapInfo.Changed = 1
@@ -3017,7 +3689,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
                 ' ** Quitar NPCs, Objetos y Translados en los Bordes Exteriores
 126             If (X < 12 Or X > 88 Or y < 10 Or y > 91) Then
-128                 If FrmRender.chkQuitarNPCs.Value = 1 Then
+'128                 If FrmRender.chkQuitarNPCs.Value = 1 Then
 
                         'Quitar NPCs
 130                     If MapData(X, y).NPCIndex > 0 Then
@@ -3050,24 +3722,24 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
                         End If
 
-                    Else
+'                    Else
 
-160                     If MapData(X, y).NPCIndex > 0 Then
-162                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del NPC: " & X + 1 & ", " & y & " :::: NPC fuera del Mapa." & MapData(X, y).NPCIndex
+'160                     If MapData(X, y).NPCIndex > 0 Then
+'162                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del NPC: " & X + 1 & ", " & y & " :::: NPC fuera del Mapa." & MapData(X, y).NPCIndex
+'
+'                        End If
+'
+'164                     If MapData(X, y).TileExit.Map > 0 Then
+'166                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a : & MapData(X, Y).TileExit.Map & ", " & MapData(X, Y).TileExit.X & ", " & MapData(X, Y).TileExit.Y"
+'
+'                        End If
+'
+'168                     If MapData(X, y).Trigger > 0 Then
+'170                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Trigger fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger
+'
+'                        End If
 
-                        End If
-
-164                     If MapData(X, y).TileExit.Map > 0 Then
-166                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a : & MapData(X, Y).TileExit.Map & ", " & MapData(X, Y).TileExit.X & ", " & MapData(X, Y).TileExit.Y"
-
-                        End If
-
-168                     If MapData(X, y).Trigger > 0 Then
-170                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Trigger fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger
-
-                        End If
-
-                    End If
+'                    End If
 
                 End If
 

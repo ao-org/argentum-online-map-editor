@@ -148,7 +148,7 @@ Public Sub CargarBloq()
 122         TILESX(i) = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "TILESX" & i))
 124         TILESY(i) = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "TILESY" & i))
 126         LAYER(i) = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "LAYER" & i))
-128         Debug.Print TILESX(i)
+'128         Debug.Print TILESX(i)
 130         FrmBloques.Combo1.AddItem tipo(i)
 132     Next i
 

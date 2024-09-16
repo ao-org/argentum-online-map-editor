@@ -19,6 +19,7 @@ Attribute VB_Exposed = False
 ' Designed and implemented by Juan Martin Sotuyo Dodero (Maraxus)
 ' (juansotuyo@gmail.com)
 '**************************************************************
+
 '**************************************************************************
 'This program is free software; you can redistribute it and/or modify
 'it under the terms of the Affero General Public License;
@@ -32,6 +33,7 @@ Attribute VB_Exposed = False
 'You should have received a copy of the Affero General Public License
 'along with this program; if not, you can find it at http://www.affero.org/oagpl.html
 '**************************************************************************
+
 ''
 'Loads a complete INI file into memory and sorts it's data and keys for faster searches.
 'It is MUCH faster than GetPrivateProfileStringA if you search for several values within a file, otherwise stick to the API.
@@ -41,6 +43,7 @@ Attribute VB_Exposed = False
 ' @author Juan Martin Sotuyo Dodero (Maraxus) juansotuyo@gmail.com
 ' @version 1.1.0
 ' @date 20060501
+
 '01/05/2006 - Juan Martin Sotuyo Dodero (Maraxus) - (juansotuyo@gmail.com)
 '   - First Release
 '
@@ -51,6 +54,7 @@ Attribute VB_Exposed = False
 '   - Add:  AddNode method to add a main node.
 '           AddKey method to add key into the refered main node.
 '           DumpFile method to dump the data into a file.
+
 Option Explicit
 Option Base 0
 
@@ -61,6 +65,7 @@ Option Base 0
 ' @param    value String containing the value of the INI entry.
 ' @see      MainNode
 '
+
 Private Type ChildNode
 
     key As String
@@ -76,6 +81,7 @@ End Type
 'It's the key used when searching for a main section of the INI data.
 ' @param    values Array of ChildNodes, each containing a value entry along with it's key.
 ' @param    numValues Number of entrys in the main node.
+
 Private Type MainNode
 
     Name As String
@@ -94,6 +100,7 @@ Private MainNodes  As Long
 
 ''
 'Default constructor. Does nothing.
+
 Private Sub Class_Initialize()
 
     '**************************************************************
@@ -106,9 +113,11 @@ End Sub
 ''
 'Destroy every array and deallocates al memory.
 '
-Private Sub Class_Terminate()
 
+Private Sub Class_Terminate()
+    
     On Error GoTo Class_Terminate_Err
+    
 
     '**************************************************************
     'Author: Juan Martin Sotuyo Dodero
@@ -116,25 +125,27 @@ Private Sub Class_Terminate()
     '
     '**************************************************************
     Dim i As Long
-
+    
     'Clean up
     If MainNodes Then
 
         For i = 1 To MainNodes - 1
             Erase fileData(i).values
         Next i
-
+        
         Erase fileData
 
     End If
-
+    
     MainNodes = 0
+
+    
     Exit Sub
+
 Class_Terminate_Err:
     Call RegistrarError(Err.Number, Err.Description, "clsIniManager.Class_Terminate", Erl)
-
     Resume Next
-
+    
 End Sub
 
 ''
@@ -142,9 +153,11 @@ End Sub
 '
 ' @param    file Complete path of the INI file to be loaded.
 ' @see      GetValue
-Public Sub Initialize(ByVal File As String)
 
-        On Error GoTo Initialize_Err
+Public Sub Initialize(ByVal File As String)
+    
+    On Error GoTo Initialize_Err
+    
 
         '**************************************************************
         'Author: Juan Martin Sotuyo Dodero

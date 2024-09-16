@@ -290,7 +290,7 @@ Type SupData
     Width As Byte
     Height As Byte
     Block As Boolean
-    capa As Byte
+    Capa As Byte
 
 End Type
 
@@ -304,7 +304,15 @@ Public Type NpcData
     Body As Integer
     Head As Integer
     Heading As Byte
-
+    GiveExp As Long
+    GiveGld As Long
+    MinHP As Long
+    MaxHP As Integer
+    MaxHIT As Integer
+    MinHIT As Integer
+    PoderAtaque As Integer
+    PoderEvasion As Integer
+    
 End Type
 
 Public NumNPCs   As Long
@@ -325,8 +333,9 @@ Public Type ObjData
     Texto As String
     Cerrada As Byte
     Subtipo As Byte
-
+    clave As Integer
 End Type
+
 
 Public NumOBJs     As Long
 

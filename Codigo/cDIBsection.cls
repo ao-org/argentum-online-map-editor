@@ -74,11 +74,8 @@ Private Type BITMAPINFO
 End Type
 
 Private Declare Function CreateCompatibleDC Lib "gdi32" (ByVal hdc As Long) As Long
-
 Private Declare Function GetDC Lib "user32" (ByVal hWnd As Long) As Long
-
 Private Declare Function GetDesktopWindow Lib "user32" () As Long
-
 ' Note - this is not the declare in the API viewer - modify lplpVoid to be
 ' Byref so we get the pointer back:
 Private Declare Function CreateDIBSection _
