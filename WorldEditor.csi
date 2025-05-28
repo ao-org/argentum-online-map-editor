@@ -1,10 +1,10 @@
 [History]
-1=#P0#=mb	#P1#=ReplaceOnMap	#P2#=WorldEditor/frmRemplazo/ReplaceOnMap	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20240916090219	#P7#=0	#P8#=131	.
-2=#P0#=mb	#P1#=Reemplazar_Click	#P2#=WorldEditor/frmRemplazo/Reemplazar_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20240916090154	#P7#=0	#P8#=41	.
-3=#P0#=mb	#P1#=CargarIndicesOBJ	#P2#=WorldEditor/modIndices/CargarIndicesOBJ	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20240916070046	#P7#=0	#P8#=31	.
-4=#P0#=mb	#P1#=ConvertirInformeAExcel	#P2#=WorldEditor/frmRemplazo/ConvertirInformeAExcel	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20240916090416	#P7#=0	#P8#=0	.
+1=#P0#=mb	#P1#=ConvertirInformeAExcel	#P2#=WorldEditor/frmRemplazo/ConvertirInformeAExcel	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20240916090416	#P7#=0	#P8#=0	.
+2=#P0#=mb	#P1#=IterateMaps_Timer	#P2#=WorldEditor/frmRemplazo/IterateMaps_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20240916090314	#P7#=0	#P8#=13	.
+3=#P0#=mb	#P1#=ReplaceOnMap	#P2#=WorldEditor/frmRemplazo/ReplaceOnMap	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20240916090219	#P7#=0	#P8#=131	.
+4=#P0#=mb	#P1#=Reemplazar_Click	#P2#=WorldEditor/frmRemplazo/Reemplazar_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20240916090154	#P7#=0	#P8#=41	.
 5=#P0#=mb	#P1#=AbrirCSVConFiltros	#P2#=WorldEditor/frmRemplazo/AbrirCSVConFiltros	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20240916072005	#P7#=0	#P8#=18	.
-6=#P0#=mb	#P1#=IterateMaps_Timer	#P2#=WorldEditor/frmRemplazo/IterateMaps_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20240916090314	#P7#=0	#P8#=13	.
+6=#P0#=mb	#P1#=CargarIndicesOBJ	#P2#=WorldEditor/modIndices/CargarIndicesOBJ	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20240916070046	#P7#=0	#P8#=31	.
 7=#P0#=mb	#P1#=SaveAllErrores_Timer	#P2#=WorldEditor/FrmRender/SaveAllErrores_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20240912180250	#P7#=0	#P8#=958	.
 8=#P0#=mb	#P1#=CargarIndicesNPC	#P2#=WorldEditor/modIndices/CargarIndicesNPC	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20240911094515	#P7#=0	#P8#=37	.
 9=#P0#=mb	#P1#=ListadoNpcs_Timer	#P2#=WorldEditor/FrmRender/ListadoNpcs_Timer	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20240911080848	#P7#=0	#P8#=8	.
