@@ -307,9 +307,9 @@ Public Type NpcData
     GiveExp As Long
     GiveGld As Long
     MinHP As Long
-    MaxHP As Integer
-    MaxHIT As Integer
-    MinHIT As Integer
+    MaxHP As Long
+    MaxHIT As Long
+    MinHIT As Long
     PoderAtaque As Integer
     PoderEvasion As Integer
     
