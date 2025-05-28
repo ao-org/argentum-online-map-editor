@@ -315,7 +315,6 @@ Begin VB.Form FrmRender
       Left            =   5280
       TabIndex        =   5
       Top             =   0
-      Visible         =   0   'False
       Width           =   1575
    End
    Begin VB.CommandButton cmdBuscarErrores 
@@ -1132,88 +1131,123 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
 End Sub
 
 Private Sub cmdArbolesFix_Click()
+    On Error GoTo ErrorHandler
 
-100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
-104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-            Else
-                Exit Sub
-
-            End If
-
-        End If
-
-        Dim FileName As String
-
-106     If chkSoloMapa.Value = 0 Then
-108         FileName = PATH_Save & NameMap_Save & "1.csm"
+    ' Comprobar si el mapa ha sido modificado
+    If MapInfo.Changed = 1 Then
+        If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+            ' Guardar los cambios
+            Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
         Else
-110         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
-
-        End If
-
-112     If FileExist(FileName, vbArchive) = False Then
-114         Unload Me
-116         MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+            ' Salir si no se desea guardar
             Exit Sub
-
         End If
+    End If
 
-        'FrmRender.Height = 2900
-118     FrmRender.Top = 2900
-120     Call AbrirMapa(FileName)
-122     SaveallMapaFix.Enabled = True
-124     handle = FreeFile
+    ' Definir el nombre del archivo del mapa
+    Dim FileName As String
+    If chkSoloMapa.Value = 0 Then
+        FileName = PATH_Save & NameMap_Save & "1.csm"
+    Else
+        FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
+    End If
 
-126     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
-128         Kill (App.Path & "\errores.txt")
+    ' Comprobar si el archivo existe
+    If Not FileExist(FileName, vbArchive) Then
+        ' Si el archivo no existe, mostrar un mensaje y salir
+        Unload Me
+        MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+        Exit Sub
+    End If
 
-        End If
+    ' Mover FrmRender
+    FrmRender.Top = 2900
 
-130     Open App.Path & "\errores.txt" For Append As #handle
+    ' Abrir el mapa
+    Call AbrirMapa(FileName)
 
+    ' Habilitar la opción para guardar el mapa
+    SaveallMapaFix.Enabled = True
+
+    ' Inicializar el manejador de archivos
+    handle = FreeFile
+
+    ' Eliminar el archivo de errores si existe
+    If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
+        Kill (App.Path & "\errores.txt")
+    End If
+
+    ' Abrir el archivo de errores para agregar texto
+    Open App.Path & "\errores.txt" For Append As #handle
+
+    Exit Sub
+
+ErrorHandler:
+    ' Capturar cualquier error y mostrar un mensaje
+    MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+    ' Asegurarse de cerrar el archivo si se ha abierto
+    If handle > 0 Then Close #handle
 End Sub
 
 Private Sub cmdBuscarErrores_Click()
 
-100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
-104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-            Else
-                Exit Sub
+    On Error GoTo ErrorHandler
 
-            End If
-
-        End If
-
-        Dim FileName As String
-
-106     If chkSoloMapa.Value = 0 Then
-108         FileName = PATH_Save & NameMap_Save & "1.csm"
+    ' Comprobar si el mapa ha sido modificado
+    If MapInfo.Changed = 1 Then
+        If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+            ' Guardar los cambios
+            Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
         Else
-110         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
-
-        End If
-
-112     If FileExist(FileName, vbArchive) = False Then
-114         Unload Me
-116         MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+            ' Salir si no se desea guardar
             Exit Sub
-
         End If
+    End If
 
-        'FrmRender.Height = 2900
-118     FrmRender.Top = 2900
-120     Call AbrirMapa(FileName)
-122     SaveAllErrores.Enabled = True
-124     handle = FreeFile
+    ' Definir el nombre del archivo del mapa
+    Dim FileName As String
+    If chkSoloMapa.Value = 0 Then
+        FileName = PATH_Save & NameMap_Save & "1.csm"
+    Else
+        FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
+    End If
 
-126     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
-128         Kill (App.Path & "\errores.txt")
+    ' Comprobar si el archivo existe
+    If Not FileExist(FileName, vbArchive) Then
+        ' Si el archivo no existe, mostrar un mensaje y salir
+        Unload Me
+        MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+        Exit Sub
+    End If
 
-        End If
+    ' Mover FrmRender
+    FrmRender.Top = 2900
 
-130     Open App.Path & "\errores.txt" For Append As #handle
+    ' Abrir el mapa
+    Call AbrirMapa(FileName)
+
+    ' Habilitar la opción para guardar el mapa
+    SaveAllErrores.Enabled = True
+
+    ' Inicializar el manejador de archivos
+    handle = FreeFile
+
+    ' Eliminar el archivo de errores si existe
+    If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
+        Kill (App.Path & "\errores.txt")
+    End If
+
+    ' Abrir el archivo de errores para agregar texto
+    Open App.Path & "\errores.txt" For Append As #handle
+
+    ' Salir sin errores
+    Exit Sub
+
+ErrorHandler:
+    ' Capturar cualquier error y mostrar un mensaje
+    MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+    ' Asegurarse de cerrar el archivo si se ha abierto
+    If handle > 0 Then Close #handle
 
 End Sub
 
