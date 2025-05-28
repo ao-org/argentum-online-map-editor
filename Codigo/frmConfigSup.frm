@@ -384,6 +384,7 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdDM_Click(Index As Integer)
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
@@ -409,11 +410,13 @@ Private Sub cmdDM_Click(Index As Integer)
 End Sub
 
 Private Sub Form_Deactivate()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Form_Deactivate_Err
+
 100     Me.Hide
         Exit Sub
 Form_Deactivate_Err:
@@ -424,6 +427,7 @@ Form_Deactivate_Err:
 End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -445,6 +449,7 @@ Form_QueryUnload_Err:
 End Sub
 
 Private Sub DespMosaic_Click()
+
         On Error GoTo DespMosaic_Click_Err
 
         '*************************************************
@@ -462,6 +467,7 @@ DespMosaic_Click_Err:
 End Sub
 
 Private Sub mAncho_KeyPress(KeyAscii As Integer)
+
         On Error GoTo mAncho_KeyPress_Err
 
         '*************************************************
@@ -479,6 +485,7 @@ mAncho_KeyPress_Err:
 End Sub
 
 Private Sub mLargo_KeyPress(KeyAscii As Integer)
+
         On Error GoTo mLargo_KeyPress_Err
 
         '*************************************************
@@ -496,11 +503,13 @@ mLargo_KeyPress_Err:
 End Sub
 
 Private Sub cmdAceptar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdAceptar_Click_Err
+
 100     Me.Hide
         Exit Sub
 cmdAceptar_Click_Err:
@@ -511,6 +520,7 @@ cmdAceptar_Click_Err:
 End Sub
 
 Private Sub MOSAICO_Click()
+
         On Error GoTo MOSAICO_Click_Err
 
         '*************************************************

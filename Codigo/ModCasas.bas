@@ -8,28 +8,36 @@ Public Sub FixCasas(ByVal X As Integer, _
                     ByVal Sur As Integer, _
                     ByVal Este As Integer, _
                     ByVal Oeste As Integer)
+
         Dim BordeX As Integer, BordeY As Integer
+
         Dim iz     As Integer
+
         Dim de     As Integer
+
         Dim ar     As Integer
+
         Dim ab     As Integer
+
 100     BordeX = 11
 102     BordeY = 8
-        '        Dim grhIndex As Integer
-        '        grhIndex = MapData(X, y).Graphic(3).grhIndex
+'        Dim grhIndex As Integer
+'        grhIndex = MapData(X, y).Graphic(3).grhIndex
 
+104
+        If (MapData(X, y).Graphic(3).grhindex >= 12747 And MapData(X, y).Graphic(3).grhindex <= 12750) Or (MapData(X, y).Graphic(3).grhindex >= 5624 And MapData(X, y).Graphic(3).grhindex <= 5627) Or (MapData(X, y).Graphic(3).grhindex >= 50815 And MapData(X, y).Graphic(3).grhindex <= 50876) Or (MapData(X, y).Graphic(3).grhindex >= 47629 And MapData(X, y).Graphic(3).grhindex <= 47692) Or _
+            MapData(X, y).Graphic(3).grhindex = 12286 Or MapData(X, y).Graphic(3).grhindex = 4602 Or MapData(X, y).Graphic(3).grhindex = 4603 Or MapData(X, y).Graphic(3).grhindex = 49546 Or MapData(X, y).Graphic(3).grhindex = 28223 Or _
+            MapData(X, y).Graphic(3).grhindex = 2093 Or MapData(X, y).Graphic(3).grhindex = 2460 Or MapData(X, y).Graphic(3).grhindex = 2407 Or MapData(X, y).Graphic(3).grhindex = 2408 Or MapData(X, y).Graphic(3).grhindex = 12213 Or MapData(X, y).Graphic(3).grhindex = 12137 Or _
+            MapData(X, y).Graphic(3).grhindex = 9217 Or MapData(X, y).Graphic(3).grhindex = 9218 Or MapData(X, y).Graphic(3).grhindex = 49550 Or _
+            MapData(X, y).Graphic(3).grhindex = 28085 Or MapData(X, y).Graphic(3).grhindex = 49549 Or MapData(X, y).Graphic(3).grhindex = 12198 Or _
+            MapData(X, y).Graphic(3).grhindex = 12199 Or MapData(X, y).Graphic(3).grhindex = 12122 Or MapData(X, y).Graphic(3).grhindex = 12123 Or _
+            MapData(X, y).Graphic(3).grhindex = 49547 Or MapData(X, y).Graphic(3).grhindex = 9206 Or MapData(X, y).Graphic(3).grhindex = 12120 Or _
+            MapData(X, y).Graphic(3).grhindex = 12196 Or MapData(X, y).Graphic(3).grhindex = 9205 Or MapData(X, y).Graphic(3).grhindex = 12213 Or _
+            MapData(X, y).Graphic(3).grhindex = 12137 Then
 
-104     If (MapData(X, y).Graphic(3).grhindex >= 12747 And MapData(X, y).Graphic(3).grhindex <= 12750) Or (MapData(X, y).Graphic(3).grhindex >= 5624 And MapData(X, y).Graphic(3).grhindex <= 5627) Or (MapData(X, y).Graphic(3).grhindex >= 50815 And MapData(X, y).Graphic(3).grhindex <= 50876) Or (MapData(X, y).Graphic(3).grhindex >= 47629 And MapData(X, y).Graphic(3).grhindex <= 47692) Or _
-           MapData(X, y).Graphic(3).grhindex = 12286 Or MapData(X, y).Graphic(3).grhindex = 4602 Or MapData(X, y).Graphic(3).grhindex = 4603 Or MapData(X, y).Graphic(3).grhindex = 49546 Or MapData(X, y).Graphic(3).grhindex = 28223 Or _
-           MapData(X, y).Graphic(3).grhindex = 2093 Or MapData(X, y).Graphic(3).grhindex = 2460 Or MapData(X, y).Graphic(3).grhindex = 2407 Or MapData(X, y).Graphic(3).grhindex = 2408 Or MapData(X, y).Graphic(3).grhindex = 12213 Or MapData(X, y).Graphic(3).grhindex = 12137 Or _
-           MapData(X, y).Graphic(3).grhindex = 9217 Or MapData(X, y).Graphic(3).grhindex = 9218 Or MapData(X, y).Graphic(3).grhindex = 49550 Or _
-           MapData(X, y).Graphic(3).grhindex = 28085 Or MapData(X, y).Graphic(3).grhindex = 49549 Or MapData(X, y).Graphic(3).grhindex = 12198 Or _
-           MapData(X, y).Graphic(3).grhindex = 12199 Or MapData(X, y).Graphic(3).grhindex = 12122 Or MapData(X, y).Graphic(3).grhindex = 12123 Or _
-           MapData(X, y).Graphic(3).grhindex = 49547 Or MapData(X, y).Graphic(3).grhindex = 9206 Or MapData(X, y).Graphic(3).grhindex = 12120 Or _
-           MapData(X, y).Graphic(3).grhindex = 12196 Or MapData(X, y).Graphic(3).grhindex = 9205 Or MapData(X, y).Graphic(3).grhindex = 12213 Or _
-           MapData(X, y).Graphic(3).grhindex = 12137 Then
             ' agregar particulas
             Dim Costado As Integer
+
             Dim i       As Integer
 
             '***************************************************************************************
@@ -252,7 +260,9 @@ Public Sub FixCasas(ByVal X As Integer, _
             'Bloqeos casas Frente   49547 9206 12120 12196
             '*******************************************************************************************
 346         If MapData(X, y).Graphic(3).grhindex = 49547 Or MapData(X, y).Graphic(3).grhindex = 9206 Or MapData(X, y).Graphic(3).grhindex = 12120 Or MapData(X, y).Graphic(3).grhindex = 12196 Then
+
                 Dim BloqAbajo As Integer
+
 348             i = 0
 
 350             If FrmRender.chkCasas.Value = 1 Then
@@ -502,23 +512,25 @@ Public Sub FixCasas(ByVal X As Integer, _
 
 594     If MapData(X, y).Graphic(2).grhindex = 14294 Then
 
-            '            Print #handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, y).TileExit.Map
+'            Print #handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, y).TileExit.Map
 596         If FrmRender.chkCasas = 1 Then 'ReyarB Casas Escalera
-                ''                MapData(X - 1, y - 2).Graphic(3).grhindex = 0
-                ''                MapData(X - 1, y - 3).Graphic(3).grhindex = 0
-                '                MapData(X - 2, y - 1).Graphic(3).grhindex = 29258
-                ''                MapData(X - 1, y).Blocked = 0
-                ''                MapData(X - 1, y - 1).Blocked = 0
-                ''                MapData(X - 1, y - 2).Blocked = 0
-                ''                MapData(X - 1, y - 3).Blocked = 0
-                ''                If MapData(X - 1, y - 4).Blocked = 3 Then
-                ''                    MapData(X - 1, y - 4).Blocked = 2
-                ''                End If
-                '                MapData(X - 2, y - 1).Blocked = 15
-                '
-                '                MapData(X - 1, y).TileExit.Map = MapData(X, y).TileExit.Map
-                '                MapData(X - 1, y).TileExit.X = MapData(X, y).TileExit.X - 1
-                '                MapData(X - 1, y).TileExit.y = MapData(X, y).TileExit.y
+
+''                MapData(X - 1, y - 2).Graphic(3).grhindex = 0
+''                MapData(X - 1, y - 3).Graphic(3).grhindex = 0
+'                MapData(X - 2, y - 1).Graphic(3).grhindex = 29258
+''                MapData(X - 1, y).Blocked = 0
+''                MapData(X - 1, y - 1).Blocked = 0
+''                MapData(X - 1, y - 2).Blocked = 0
+''                MapData(X - 1, y - 3).Blocked = 0
+''                If MapData(X - 1, y - 4).Blocked = 3 Then
+''                    MapData(X - 1, y - 4).Blocked = 2
+''                End If
+'                MapData(X - 2, y - 1).Blocked = 15
+'
+'                MapData(X - 1, y).TileExit.Map = MapData(X, y).TileExit.Map
+'                MapData(X - 1, y).TileExit.X = MapData(X, y).TileExit.X - 1
+'                MapData(X - 1, y).TileExit.y = MapData(X, y).TileExit.y
+
 598             MapData(X + 1, y).Blocked = 2
 600             MapData(X + 1, y - 1).Blocked = 2
 602             MapData(X + 1, y - 2).Blocked = 2
@@ -531,16 +543,15 @@ Public Sub FixCasas(ByVal X As Integer, _
 616             MapData(X - 1, y - 1).Blocked = 2
 618             MapData(X - 1, y - 2).Blocked = 2
 620             MapData(X - 1, y - 3).Blocked = 2
+622
 
-622             MapInfo.Changed = 1
+                
+                MapInfo.Changed = 1
             Else
-
                 'informe de traslados de sotanos
-624             If FrmRender.InfoTrasladoSotano.Value = True Then
-626                 Print #handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, y).TileExit.Map & " X=" & MapData(X - 1, y).TileExit.X & " X=" & MapData(X - 1, y).TileExit.y
-
+                If FrmRender.InfoTrasladoSotano.Value = True Then
+                    Print #handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, y).TileExit.Map & " X=" & MapData(X - 1, y).TileExit.X & " X=" & MapData(X - 1, y).TileExit.y
                 End If
-
             End If
 
         End If

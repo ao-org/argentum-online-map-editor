@@ -122,12 +122,15 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Optimizar()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 16/10/06
         '*************************************************
         On Error GoTo Optimizar_Err
+
         Dim y As Integer
+
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -247,11 +250,13 @@ Optimizar_Err:
 End Sub
 
 Private Sub cCancelar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 22/09/06
         '*************************************************
         On Error GoTo cCancelar_Click_Err
+
 100     Unload Me
         Exit Sub
 cCancelar_Click_Err:
@@ -262,11 +267,13 @@ cCancelar_Click_Err:
 End Sub
 
 Public Sub cOptimizar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 22/09/06
         '*************************************************
         On Error GoTo cOptimizar_Click_Err
+
 100     Call Optimizar
 102     MapInfo.Changed = 1
         Exit Sub

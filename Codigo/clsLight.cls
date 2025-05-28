@@ -14,6 +14,7 @@ Attribute VB_Exposed = False
 Option Base 0
 
 Private Type tLight
+
     RGBcolor As D3DCOLORVALUE
     active As Boolean
     map_x As Byte
@@ -23,6 +24,7 @@ Private Type tLight
 End Type
 
 Private light_list() As tLight
+
 Private NumLights    As Integer
 
 Public Function Create_Light_To_Map(ByVal map_x As Byte, _
@@ -31,7 +33,9 @@ Public Function Create_Light_To_Map(ByVal map_x As Byte, _
                                     Optional ByVal red As Byte = 255, _
                                     Optional ByVal green = 255, _
                                     Optional ByVal blue As Byte = 255)
+
         On Error GoTo Create_Light_To_Map_Err
+
 100     NumLights = NumLights + 1
 102     ReDim Preserve light_list(1 To NumLights) As tLight
         'Le damos color
@@ -57,7 +61,9 @@ Create_Light_To_Map_Err:
 End Function
 
 Public Function Delete_Light_To_Map(ByVal X As Byte, ByVal y As Byte)
+
         On Error GoTo Delete_Light_To_Map_Err
+
         Dim i As Long
 
 100     For i = 1 To NumLights
@@ -79,13 +85,21 @@ Delete_Light_To_Map_Err:
 End Function
 
 Public Function Delete_Light_To_Index(ByVal light_index As Byte)
+
         On Error Resume Next
+
         Dim min_x As Long
+
         Dim min_y As Long
+
         Dim max_x As Long
+
         Dim max_y As Long
+
         Dim Ya    As Integer
+
         Dim Xa    As Integer
+
 100     light_list(light_index).active = False
 102     NumLights = NumLights - 1
 104     min_x = light_list(light_index).map_x - light_list(light_index).range
@@ -124,12 +138,19 @@ Private Function LightCalculate(ByVal cRadio As Integer, _
                                 TileLight As Long, _
                                 LightColor As D3DCOLORVALUE, _
                                 AmbientColor As D3DCOLORVALUE) As Long
+
         On Error GoTo LightCalculate_Err
+
         Dim XDist        As Single
+
         Dim YDist        As Single
+
         Dim VertexDist   As Single
+
         Dim pRadio       As Integer
+
         Dim CurrentColor As D3DCOLORVALUE
+
 100     pRadio = cRadio * 32
 102     XDist = LightX + 16 - XCoord
 104     YDist = LightY + 16 - YCoord
@@ -153,27 +174,44 @@ LightCalculate_Err:
 End Function
  
 Private Sub LightRender(ByVal light_index As Integer)
+
         On Error Resume Next
 
 100     If light_index = 0 Then Exit Sub
 102     If light_list(light_index).active = False Then Exit Sub
+
         Dim min_x        As Integer
+
         Dim min_y        As Integer
+
         Dim max_x        As Integer
+
         Dim max_y        As Integer
+
         Dim color        As Long
+
         Dim Ya           As Integer
+
         Dim Xa           As Integer
+
         Dim TileLight    As D3DCOLORVALUE
+
         Dim AmbientColor As D3DCOLORVALUE
+
         Dim LightColor   As D3DCOLORVALUE
+
         Dim XCoord       As Integer
+
         Dim YCoord       As Integer
+
         Dim Ambiental    As Long
+
 104     Ambiental = ColorAmb
 
 106     If Ambiental = 0 Then Ambiental = -1
+
         Dim r, g, b As Byte
+
 108     b = (Ambiental And 16711680) / 65536
 110     g = (Ambiental And 65280) / 256
 112     r = Ambiental And 255
@@ -183,58 +221,58 @@ Private Sub LightRender(ByVal light_index As Integer)
 120     AmbientColor.A = 255
 122     LightColor = light_list(light_index).RGBcolor
 
-124     If light_list(light_index).range > light_list(light_index).map_x Then
+        If light_list(light_index).range > light_list(light_index).map_x Then
             ' Imprimir el error en la ventana de depuraci?n
-126         Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
+            Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
             ' Ajustar el valor de range
-128         light_list(light_index).range = light_list(light_index).map_x
-
+            light_list(light_index).range = light_list(light_index).map_x
         End If
 
-130     If light_list(light_index).range > light_list(light_index).map_y Then
+        If light_list(light_index).range > light_list(light_index).map_y Then
             ' Imprimir el error en la ventana de depuraci?n
-132         Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
+            Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
             ' Ajustar el valor de range
-134         light_list(light_index).range = light_list(light_index).map_y
-
+            light_list(light_index).range = light_list(light_index).map_y
         End If
 
-136     min_x = light_list(light_index).map_x - light_list(light_index).range
-138     max_x = light_list(light_index).map_x + light_list(light_index).range
-140     min_y = light_list(light_index).map_y - light_list(light_index).range
-142     max_y = light_list(light_index).map_y + light_list(light_index).range
+124     min_x = light_list(light_index).map_x - light_list(light_index).range
+126     max_x = light_list(light_index).map_x + light_list(light_index).range
+128     min_y = light_list(light_index).map_y - light_list(light_index).range
+130     max_y = light_list(light_index).map_y + light_list(light_index).range
 
-144     If min_x <= 0 Then min_x = 1
-146     If max_x > 100 Then min_x = 100
-148     If min_y <= 0 Then min_y = 1
-150     If max_y > 100 Then max_y = 100
+132     If min_x <= 0 Then min_x = 1
+134     If max_x > 100 Then min_x = 100
+136     If min_y <= 0 Then min_y = 1
+138     If max_y > 100 Then max_y = 100
 
-152     For Ya = min_y To max_y
-154         For Xa = min_x To max_x
+140     For Ya = min_y To max_y
+142         For Xa = min_x To max_x
 
-156             If InMapBounds(Xa, Ya) Then
+144             If InMapBounds(Xa, Ya) Then
+146                 XCoord = Xa * 32
+148                 YCoord = Ya * 32
+150                 MapData(Xa, Ya).light_value(1) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(1), LightColor, AmbientColor)
+152                 XCoord = Xa * 32 + 32
+154                 YCoord = Ya * 32
+156                 MapData(Xa, Ya).light_value(3) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(3), LightColor, AmbientColor)
 158                 XCoord = Xa * 32
-160                 YCoord = Ya * 32
-162                 MapData(Xa, Ya).light_value(1) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(1), LightColor, AmbientColor)
+160                 YCoord = Ya * 32 + 32
+162                 MapData(Xa, Ya).light_value(0) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(0), LightColor, AmbientColor)
 164                 XCoord = Xa * 32 + 32
-166                 YCoord = Ya * 32
-168                 MapData(Xa, Ya).light_value(3) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(3), LightColor, AmbientColor)
-170                 XCoord = Xa * 32
-172                 YCoord = Ya * 32 + 32
-174                 MapData(Xa, Ya).light_value(0) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(0), LightColor, AmbientColor)
-176                 XCoord = Xa * 32 + 32
-178                 YCoord = Ya * 32 + 32
-180                 MapData(Xa, Ya).light_value(2) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(2), LightColor, AmbientColor)
+166                 YCoord = Ya * 32 + 32
+168                 MapData(Xa, Ya).light_value(2) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(2), LightColor, AmbientColor)
 
                 End If
 
-182         Next Xa
-184     Next Ya
+170         Next Xa
+172     Next Ya
 
 End Sub
 
 Public Sub LightRenderAll()
+
         On Error GoTo LightRenderAll_Err
+
         Dim i As Long
 
 100     For i = 1 To NumLights
@@ -250,7 +288,9 @@ LightRenderAll_Err:
 End Sub
 
 Public Function Delete_All_LigthRound()
+
         On Error GoTo Delete_All_LigthRound_Err
+
         Dim i As Long
 
 100     For i = 1 To NumLights

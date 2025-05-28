@@ -1028,12 +1028,15 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub Aplicar_Click(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Aplicar_Click_Err
+
         Dim i As Byte
+
 100     cmdAplicar.Enabled = False
 
 102     For i = 0 To 3
@@ -1049,12 +1052,15 @@ Aplicar_Click_Err:
 End Sub
 
 Private Sub cmdAplicar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
+
         Dim y As Integer
+
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -1173,11 +1179,13 @@ Private Sub cmdAplicar_Click()
 End Sub
 
 Private Sub cmdCancelar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdCancelar_Click_Err
+
 100     Unload Me
         Exit Sub
 cmdCancelar_Click_Err:
@@ -1188,11 +1196,13 @@ cmdCancelar_Click_Err:
 End Sub
 
 Private Sub cmdDefault_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdDefault_Click_Err
+
 100     Me.PopupMenu mnuDefault
         Exit Sub
 cmdDefault_Click_Err:
@@ -1206,13 +1216,17 @@ End Sub
 '   Lee los Translados existentes en lugares claves en el Mapa
 '
 Private Sub LeerMapaExit()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
+
         Dim X As Integer
+
         Dim y As Integer
+
         ' ARRIBA
 100     Mapa(0).Text = 0
 102     y = PosLim(1).Text
@@ -1273,11 +1287,13 @@ Private Sub LeerMapaExit()
 End Sub
 
 Private Sub Form_Load()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Form_Load_Err
+
 100     Call mnuBasica_Click
 102     frmUnionAdyacente.lblMapaAct.Caption = FrmMain.Label16.Caption
         Exit Sub
@@ -1289,11 +1305,13 @@ Form_Load_Err:
 End Sub
 
 Private Sub Mapa_Change(Index As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Mapa_Change_Err
+
 100     Aplicar(Index).Value = 1
         Exit Sub
 Mapa_Change_Err:
@@ -1304,6 +1322,7 @@ Mapa_Change_Err:
 End Sub
 
 Private Sub Mapa_KeyPress(Index As Integer, KeyAscii As Integer)
+
         On Error GoTo Mapa_KeyPress_Err
 
         '*************************************************
@@ -1325,6 +1344,7 @@ Mapa_KeyPress_Err:
 End Sub
 
 Private Sub Mapa_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
+
         On Error GoTo Mapa_KeyUp_Err
 
         '*************************************************
@@ -1342,11 +1362,13 @@ Mapa_KeyUp_Err:
 End Sub
 
 Private Sub mnuBasica_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo mnuBasica_Click_Err
+
 100     Call LeerMapaExit
         Exit Sub
 mnuBasica_Click_Err:
@@ -1357,11 +1379,13 @@ mnuBasica_Click_Err:
 End Sub
 
 Private Sub mnuLegal_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 02/10/06
         '*************************************************
         On Error GoTo mnuLegal_Click_Err
+
 100     PosLim(0).Text = MaxYBorder
 102     PosLim(1).Text = MinYBorder
 104     PosLim(2).Text = MaxXBorder
@@ -1380,11 +1404,13 @@ mnuLegal_Click_Err:
 End Sub
 
 Private Sub mnuUlla_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo mnuUlla_Click_Err
+
 100     PosLim(0).Text = 94
 102     PosLim(1).Text = 7
 104     PosLim(2).Text = 92
@@ -1403,6 +1429,7 @@ mnuUlla_Click_Err:
 End Sub
 
 Private Sub PosLim_KeyPress(Index As Integer, KeyAscii As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -1424,6 +1451,7 @@ PosLim_KeyPress_Err:
 End Sub
 
 Private Sub PosLim_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 26/05/06
@@ -1433,8 +1461,11 @@ Private Sub PosLim_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
 100     If LenB(PosLim(Index).Text) = 0 Then PosLim(Index).Text = 1
 102     If PosLim(Index).Text > 99 Then PosLim(Index) = 99
 104     If PosLim(Index).Text < 1 Then PosLim(Index) = 1
+
         Dim y As Integer
+
         Dim X As Integer
+
         ' ARRIBA
 106     y = PosLim(1).Text
 

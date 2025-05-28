@@ -28,6 +28,7 @@ Attribute VB_Name = "modGameIni"
 Option Explicit
 
 Public Type tCabecera 'Cabecera de los con
+
     Desc As String * 255
     CRC As Long
     MagicWord As Long
@@ -35,6 +36,7 @@ Public Type tCabecera 'Cabecera de los con
 End Type
 
 Public Type tGameIni
+
     Puerto As Long
     Musica As Integer
     fX As Byte
@@ -55,11 +57,13 @@ Public MiCabecera    As tCabecera
 Public Config_Inicio As tGameIni
 
 Public Sub IniciarCabecera(ByRef Cabecera As tCabecera)
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo IniciarCabecera_Err
+
 100     Cabecera.Desc = "Argentum Online by Noland Studios. Copyright Noland-Studios 2001, pablomarquez@noland-studios.com.ar"
 102     Cabecera.CRC = Rnd * 100
 104     Cabecera.MagicWord = Rnd * 10
@@ -72,13 +76,17 @@ IniciarCabecera_Err:
 End Sub
 
 Public Function LeerGameIni() As tGameIni
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo LeerGameIni_Err
+
         Dim n       As Integer
+
         Dim GameIni As tGameIni
+
 100     n = FreeFile
 102     Open DirIndex & "Inicio.con" For Binary As #n
 104     Get #n, , MiCabecera
@@ -94,12 +102,15 @@ LeerGameIni_Err:
 End Function
 
 Public Sub EscribirGameIni(ByRef GameIniConfiguration As tGameIni)
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo EscribirGameIni_Err
+
         Dim n As Integer
+
 100     n = FreeFile
 102     Open DirIndex & "Inicio.con" For Binary As #n
 104     Put #n, , MiCabecera

@@ -244,11 +244,13 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdOK_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdOK_Click_Err
+
 100     Unload Me
         Exit Sub
 cmdOK_Click_Err:
@@ -259,11 +261,13 @@ cmdOK_Click_Err:
 End Sub
 
 Private Sub Form_Load()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Form_Load_Err
+
 100     Me.Caption = "Acerca de " & App.Title
 102     lblVersion.Caption = "Versión " & App.Major & "." & App.Minor & "." & App.Revision
 104     lblTitle.Caption = App.Title

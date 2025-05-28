@@ -161,8 +161,10 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Command1_Click()
+
         'Superior
         On Error GoTo Command1_Click_Err
+
         'Call VerMapaTraslado
 100     SeleccionIX = 1
 102     SeleccionFX = 100
@@ -180,8 +182,10 @@ Command1_Click_Err:
 End Sub
 
 Public Sub Command2_Click()
+
         'copiar izquierdo
         On Error GoTo Command2_Click_Err
+
 100     SeleccionIX = 14
 102     SeleccionFX = 27
 104     SeleccionIY = 1
@@ -198,8 +202,10 @@ Command2_Click_Err:
 End Sub
 
 Public Sub Command3_Click()
+
         'copiar derecho
         On Error GoTo Command3_Click_Err
+
 100     SeleccionIX = 75
 102     SeleccionFX = 87
 104     SeleccionIY = 1
@@ -216,8 +222,10 @@ Command3_Click_Err:
 End Sub
 
 Public Sub Command4_Click()
+
         'Copiar inferior ok!
         On Error GoTo Command4_Click_Err
+
 100     SeleccionIX = 1
 102     SeleccionFX = 100
 104     SeleccionIY = 81
@@ -234,6 +242,7 @@ Command4_Click_Err:
 End Sub
 
 Public Sub Command5_Click()
+
         On Error GoTo Command5_Click_Err
 
         'Pegar Inferior OK!
@@ -265,6 +274,7 @@ Command5_Click_Err:
 End Sub
 
 Public Sub Command6_Click()
+
         'pegar superior
         On Error GoTo Command6_Click_Err
 
@@ -296,6 +306,7 @@ Command6_Click_Err:
 End Sub
 
 Public Sub Command7_Click()
+
         On Error GoTo Command7_Click_Err
 
         'pegar derecho OK!
@@ -327,6 +338,7 @@ Command7_Click_Err:
 End Sub
 
 Public Sub Command8_Click()
+
         On Error GoTo Command8_Click_Err
 
         'pegar izquierdo OK!
@@ -358,9 +370,13 @@ Command8_Click_Err:
 End Sub
 
 Public Sub VerMapaTraslado()
+
         On Error GoTo VerMapaTraslado_Err
+
         Dim X As Integer
+
         Dim y As Integer
+
         'Izquierda
 100     X = 13
 
@@ -426,7 +442,9 @@ VerMapaTraslado_Err:
 End Sub
 
 Private Sub Form_Load()
+
         On Error GoTo Form_Load_Err
+
 100     Call VerMapaTraslado
 
 102     If lblMapaSur.Caption = "Sur" Then Form2.Command4.Visible = False

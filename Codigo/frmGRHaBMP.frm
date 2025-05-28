@@ -125,11 +125,13 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdCerrar_Click()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
         On Error GoTo cmdCerrar_Click_Err
+
 100     Unload Me
         Exit Sub
 cmdCerrar_Click_Err:
@@ -140,11 +142,13 @@ cmdCerrar_Click_Err:
 End Sub
 
 Private Sub Form_Load()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
         On Error GoTo Form_Load_Err
+
 100     Me.Icon = FrmMain.Icon
         Exit Sub
 Form_Load_Err:
@@ -155,6 +159,7 @@ Form_Load_Err:
 End Sub
 
 Private Sub txtGrh_Change()
+
         On Error GoTo txtGRH_Change_Err
 
         '*************************************************
@@ -177,6 +182,7 @@ txtGRH_Change_Err:
 End Sub
 
 Private Sub txtGRH_KeyPress(KeyAscii As Integer)
+
         On Error GoTo txtGRH_KeyPress_Err
 
         '*************************************************

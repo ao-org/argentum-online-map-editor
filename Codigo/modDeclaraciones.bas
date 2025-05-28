@@ -64,8 +64,11 @@ Public Ambiente              As String
 Public AmbienteNoche         As Integer
 
 Public ColorAmb              As Long
+
 Public Const MSGMod          As String = " há sido modificado." & vbCrLf & "Si no lo guardas perderas todos los cambios ¿Deseas guardarlo?"
+
 Public Const MSGDang         As String = "CUIDADO! Este comando puede arruinar el mapa." & vbCrLf & "¿Estas seguro que desea continuar?"
+
 Public Const ENDL            As String * 2 = vbCrLf
 
 '[Loopzer]
@@ -176,6 +179,7 @@ Public ClienteHeight         As Integer
 Public ClienteWidth          As Integer
 
 Public Type tSetupMods
+
     bDinamic    As Boolean
     byMemory    As Byte
     bUseVideo   As Boolean
@@ -198,6 +202,7 @@ Public MiRadarY      As Integer
 Public bRefreshRadar As Boolean
 
 Public Type GrhData
+
     sX As Integer
     sY As Integer
     FileNum As Long
@@ -214,6 +219,7 @@ Public Type GrhData
 End Type
 
 Public Type Position
+
     X As Integer
     y As Integer
 
@@ -221,6 +227,7 @@ End Type
 
 'apunta a una estructura grhdata y mantiene la animacion
 Public Type Grh
+
     grhindex As Long
     FrameCounter As Single
     speed As Single
@@ -231,6 +238,7 @@ Public Type Grh
 End Type
 
 Public Enum E_Heading
+
     NORTH = 1
     EAST = 2
     SOUTH = 3
@@ -248,6 +256,7 @@ Public ShieldAnimData() As ShieldAnimData
 Public CascoAnimData()  As HeadData
 
 Public Type BodyData
+
     Walk(E_Heading.NORTH To E_Heading.WEST) As Grh
     HeadOffset As Position
 
@@ -255,6 +264,7 @@ End Type
 
 'Lista de cabezas
 Public Type HeadData
+
     Head(E_Heading.NORTH To E_Heading.WEST) As Grh
 
 End Type
@@ -289,6 +299,7 @@ Public MaxSup    As Integer
 Public SupData() As SupData
 
 Public Type NpcData
+
     Name As String
     Body As Integer
     Head As Integer
@@ -301,7 +312,7 @@ Public Type NpcData
     MinHIT As Long
     PoderAtaque As Integer
     PoderEvasion As Integer
-
+    
 End Type
 
 Public NumNPCs   As Long
@@ -310,6 +321,7 @@ Public NumNPCs   As Long
 Public NpcData() As NpcData
 
 Public Type ObjData
+
     Name As String 'Nombre del obj
     ObjType As Integer 'Tipo enum que determina cuales son las caract del obj
     grhindex As Long ' Indice del grafico que representa el obj
@@ -318,12 +330,12 @@ Public Type ObjData
     Ropaje As Integer 'Indice del grafico del ropaje
     WeaponAnim As Integer ' Apunta a una anim de armas
     ShieldAnim As Integer ' Apunta a una anim de escudo
-    texto As String
+    Texto As String
     Cerrada As Byte
     Subtipo As Byte
     clave As Integer
-
 End Type
+
 
 Public NumOBJs     As Long
 
@@ -349,6 +361,7 @@ Public dLastWalk   As Double
 
 'Hold info about each map
 Public Type MapInfo
+
     Music As String
     Name As String
     MapVersion As Integer
@@ -367,6 +380,7 @@ Public Type MapInfo
 End Type
 
 Private Type tZona
+
     Nombre As String
     Mapa As Integer
     X1 As Integer
@@ -381,7 +395,7 @@ Private Type tZona
     Musica As Integer
     Terreno As Byte
     Musicas(1 To 5) As Byte
-    sonido(1 To 5) As Byte
+    Sonido(1 To 5) As Byte
     niebla As Integer
     NieblaR As Integer
     NieblaG As Integer
@@ -394,12 +408,14 @@ Private Type tZona
 End Type
 
 Private Type tNpcs
+
     NPCIndex As Integer
     cantidad As Integer
 
 End Type
 
 Private Type tArea
+
     Mapa As Byte
     X1 As Integer
     Y1 As Integer
@@ -421,18 +437,23 @@ Public NumZonas          As Integer
 Public NumAreas          As Integer
 
 Public SelZona           As Integer
+
 '********** CONSTANTS ***********
 'Heading Constants
 'Map sizes in tiles
 Public Const XMaxMapSize As Byte = 100
+
 Public Const XMinMapSize As Byte = 1
+
 Public Const YMaxMapSize As Byte = 100
+
 Public Const YMinMapSize As Byte = 1
 
 '********** TYPES ***********
 'Holds a local position
 'Holds a world position
 Public Type WorldPos
+
     Map As Integer
     X As Integer
     y As Integer
@@ -449,11 +470,13 @@ Public StreamData()      As Stream
 
 'Lista de cabezas
 Public Type tIndiceCabeza
+
     Head(1 To 4) As Long
 
 End Type
 
 Public Type tIndiceCuerpo
+
     Body(1 To 4) As Long
     HeadOffsetX As Integer
     HeadOffsetY As Integer
@@ -462,6 +485,7 @@ End Type
 
 'Hold info about a character
 Public Type char
+
     active As Byte
     Heading As E_Heading
     Pos As Position
@@ -492,12 +516,14 @@ End Type
 
 'Holds info about a object
 Public Type Obj
+
     objindex As Integer
     Amount As Integer
 
 End Type
 
 Public Type Light
+
     Rango As Integer
     color As Long
 
@@ -505,6 +531,7 @@ End Type
 
 'Holds info about each tile position
 Public Type MapBlock
+
     Graphic(1 To 8) As Grh
     CharIndex As Integer
     ObjGrh As Grh
@@ -534,8 +561,10 @@ Public MaxXBorder                                                               
 Public MinYBorder                                                                                 As Byte
 
 Public MaxYBorder                                                                                 As Byte
+
 'Object Constants
 Public Const MAX_INVENORY_OBJS                                                                    As Integer = 10000
+
 ' Deshacer
 Public Const maxDeshacer                                                                          As Integer = 30
 
@@ -714,6 +743,7 @@ Public TotalStreams As Integer
 
 'RGB Type
 Public Type RGB
+
     r As Long
     g As Long
     b As Long
@@ -721,6 +751,7 @@ Public Type RGB
 End Type
 
 Public Type Stream
+
     Name As String
     NumOfParticles As Long
     NumGrhs As Long

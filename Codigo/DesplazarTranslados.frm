@@ -201,8 +201,11 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Public Sub Command1_Click()
+
         On Error GoTo Command1_Click_Err
+
         Dim X As Byte
+
         Dim y As Byte
 
 100     For X = 13 To 87

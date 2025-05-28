@@ -147,6 +147,7 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Private Sub Botones_Click(Index As Integer)
+
         On Error GoTo Botones_Click_Err
 
 100     Select Case Index

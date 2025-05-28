@@ -15,15 +15,20 @@ Public Declare Function SetPixel _
 Public Function General_Field_Read(ByVal field_pos As Long, _
                                    ByVal Text As String, _
                                    ByVal delimiter As String) As String
+
         '*****************************************************************
         'Author: Juan Martín Sotuyo Dodero
         'Last Modify Date: 11/15/2004
         'Gets a field from a delimited string
         '*****************************************************************
         On Error GoTo General_Field_Read_Err
+
         Dim i          As Long
+
         Dim LastPos    As Long
+
         Dim CurrentPos As Long
+
 100     LastPos = 0
 102     CurrentPos = 0
 
@@ -50,19 +55,24 @@ End Function
 Public Sub DibujarMiniMapa()
 
 100     If Working Then Exit Sub
-        Dim map_x   As Long, map_y As Long
-        Dim termine As Boolean
-        Dim mimapa  As String
-        On Error Resume Next
-        '102     Debug.Print FrmMain.MapPest(4).Caption
-102     mimapa = FrmMain.MapPest(4).Caption & ".bmp"
-        '106     Debug.Print FrmMain.MiniMap.image
-        '108     Debug.Print FrmMain.MiniMap.Picture
-        '110     Debug.Print mimapa
-104     FrmMain.MiniMap.Picture = LoadPicture(App.Path & "\Recursos\minimapas\" & mimapa)
 
-106     For map_y = 1 To 100
-108         For map_x = 1 To 100
+        Dim map_x   As Long, map_y As Long
+
+        Dim termine As Boolean
+
+        Dim mimapa  As String
+
+        On Error Resume Next
+
+'102     Debug.Print FrmMain.MapPest(4).Caption
+104     mimapa = FrmMain.MapPest(4).Caption & ".bmp"
+'106     Debug.Print FrmMain.MiniMap.image
+'108     Debug.Print FrmMain.MiniMap.Picture
+'110     Debug.Print mimapa
+112     FrmMain.MiniMap.Picture = LoadPicture(App.Path & "\Recursos\minimapas\" & mimapa)
+
+114     For map_y = 1 To 100
+116         For map_x = 1 To 100
 
                 '
                 '            If MMiniMap_capa1 Then
@@ -97,33 +107,33 @@ Public Sub DibujarMiniMapa()
                 '
                 '            End If
                 '
-110             If MMiniMap_Npcs Then
-112                 If MapData(map_x, map_y).NPCIndex > 0 Then
-114                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbYellow
+118             If MMiniMap_Npcs Then
+120                 If MapData(map_x, map_y).NPCIndex > 0 Then
+122                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbYellow
 
                     End If
 
                 End If
 
-116             If MMiniMap_objetos Then
-118                 If MapData(map_x, map_y).OBJInfo.objindex > 0 Then
-120                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).ObjGrh.grhindex).MiniMap_color
+124             If MMiniMap_objetos Then
+126                 If MapData(map_x, map_y).OBJInfo.objindex > 0 Then
+128                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).ObjGrh.grhindex).MiniMap_color
 
                     End If
 
                 End If
 
-122             If MMiniMap_Bloqueos Then
-124                 If MapData(map_x, map_y).Blocked > 0 Then
-126                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbRed
+130             If MMiniMap_Bloqueos Then
+132                 If MapData(map_x, map_y).Blocked > 0 Then
+134                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbRed
 
                     End If
 
                 End If
 
-128             If MMiniMap_particulas Then
-130                 If MapData(map_x, map_y).particle_Index > 0 Then
-132                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbWhite
+136             If MMiniMap_particulas Then
+138                 If MapData(map_x, map_y).particle_Index > 0 Then
+140                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbWhite
 
                     End If
 
@@ -137,15 +147,16 @@ Public Sub DibujarMiniMapa()
                 '
                 '            End If
                 '
-134         Next map_x
-136     Next map_y
+142         Next map_x
+144     Next map_y
 
-138     FrmMain.MiniMap.Refresh
-140     DibujarMiniMapaParaMAPA
+146     FrmMain.MiniMap.Refresh
+148     DibujarMiniMapaParaMAPA
 
 End Sub
 
 Public Function General_Field_Count(ByVal Text As String, ByVal delimiter As Byte) As Long
+
         On Error GoTo General_Field_Count_Err
 
         '*****************************************************************
@@ -160,7 +171,9 @@ Public Function General_Field_Count(ByVal Text As String, ByVal delimiter As Byt
         End If
 
         Dim i        As Long
+
         Dim FieldNum As Long
+
 102     FieldNum = 0
 
 104     For i = 1 To Len(Text)
@@ -185,10 +198,13 @@ Public Function General_Particle_Create(ByVal ParticulaInd As Long, _
                                         ByVal X As Integer, _
                                         ByVal y As Integer, _
                                         Optional ByVal particle_life As Long = 0) As Long
+
         On Error GoTo General_Particle_Create_Err
 
 100     If ParticulaInd <= 0 Then Exit Function
+
         Dim rgb_list(0 To 3) As Long
+
 102     rgb_list(0) = RGB(StreamData(ParticulaInd).colortint(0).r, StreamData(ParticulaInd).colortint(0).g, StreamData(ParticulaInd).colortint(0).b)
 104     rgb_list(1) = RGB(StreamData(ParticulaInd).colortint(1).r, StreamData(ParticulaInd).colortint(1).g, StreamData(ParticulaInd).colortint(1).b)
 106     rgb_list(2) = RGB(StreamData(ParticulaInd).colortint(2).r, StreamData(ParticulaInd).colortint(2).g, StreamData(ParticulaInd).colortint(2).b)
@@ -209,6 +225,7 @@ General_Particle_Create_Err:
 End Function
 
 Public Sub CargarParticulasBinary()
+
         '*************************************
         'Coded by OneZero (onezero_ss@hotmail.com)
         'Last Modified: 6/4/03
@@ -216,16 +233,26 @@ Public Sub CargarParticulasBinary()
         'Edited by Juan Martín Sotuyo Dodero to add speed and life
         '*************************************
         On Error GoTo CargarParticulasBinary_Err
+
         Dim loopc      As Long
+
         Dim i          As Long
+
         Dim GrhListing As String
+
         Dim TempSet    As String
+
         Dim ColorSet   As Long
+
         Dim temp       As Integer
+
         Dim handle     As Integer
+
         'Open files
 100     handle = FreeFile()
+
         Dim StreamFile As String
+
         #If Compresion = 1 Then
 
 102         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ind", Windows_Temp_Dir, False) Then
@@ -238,7 +265,9 @@ Public Sub CargarParticulasBinary()
         #Else
 110         StreamFile = App.Path & "\..\Recursos\init\particles.ind"
         #End If
+
         Dim n As Integer
+
 112     n = FreeFile()
 114     Open StreamFile For Binary Access Read As #n
         'num de cabezas
@@ -294,6 +323,7 @@ CargarParticulasBinary_Err:
 End Sub
 
 Public Sub CargarParticulas()
+
         '*************************************
         'Coded by OneZero (onezero_ss@hotmail.com)
         'Last Modified: 6/4/03
@@ -301,13 +331,21 @@ Public Sub CargarParticulas()
         'Edited by Juan Martín Sotuyo Dodero to add speed and life
         '*************************************
         On Error GoTo CargarParticulas_Err
+
         Dim loopc      As Long
+
         Dim i          As Long
+
         Dim GrhListing As String
+
         Dim TempSet    As String
+
         Dim ColorSet   As Long
+
         Dim temp       As Integer
+
         Dim StreamFile As String
+
         #If Compresion = 1 Then
 
 100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ini", Windows_Temp_Dir, False) Then

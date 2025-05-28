@@ -37,6 +37,7 @@ Attribute VB_Name = "modCompression"
 '   - First Release
 '*****************************************************************
 Option Explicit
+
 Private Declare Function GetDiskFreeSpace _
                 Lib "kernel32" _
                 Alias "GetDiskFreeSpaceExA" (ByVal lpRootPathName As String, _
@@ -47,6 +48,7 @@ Private Declare Function GetDiskFreeSpace _
 'This structure will describe our binary file's
 'size and number of contained files
 Public Type FILEHEADER
+
     lngFileSize As Long                 'How big is this file? (Used to check integrity)
     intNumFiles As Integer              'How many files are inside?
 
@@ -55,6 +57,7 @@ End Type
 'This structure will describe each file contained
 'in our binary file
 Public Type INFOHEADER
+
     lngFileStart As Long            'Where does the chunk start?
     lngFileSize As Long             'How big is this chunk of stored data?
     strFileName As String * 32      'What's the name of the file this data came from?
@@ -63,6 +66,7 @@ Public Type INFOHEADER
 End Type
 
 Public Enum resource_file_type
+
     Graphics
     Midi
     MP3
@@ -75,20 +79,30 @@ Public Enum resource_file_type
 End Enum
 
 Private Const GRAPHIC_PATH   As String = "\Graficos\"
+
 Private Const MIDI_PATH      As String = "\Midi\"
+
 Private Const MP3_PATH       As String = "\Mp3\"
+
 Private Const WAV_PATH       As String = "\Wav\"
+
 Private Const INTERFACE_PATH As String = "\Interface\"
+
 Private Const SCRIPT_PATH    As String = "\Init\"
+
 Private Const PATCH_PATH     As String = "\Patches\"
+
 Private Const OUTPUT_PATH    As String = "\Output\"
+
 Private Const MAP_PATH       As String = "\Mapas\"
+
 Private Declare Function Compress _
                 Lib "zlib.dll" _
                 Alias "compress" (dest As Any, _
                                   destLen As Any, _
                                   src As Any, _
                                   ByVal srcLen As Long) As Long
+
 Private Declare Function UnCompress _
                 Lib "zlib.dll" _
                 Alias "uncompress" (dest As Any, _
@@ -97,16 +111,22 @@ Private Declare Function UnCompress _
                                     ByVal srcLen As Long) As Long
 
 Private Sub Compress_Data(ByRef data() As Byte)
+
         '*****************************************************************
         'Author: Juan Martín Dotuyo Dodero
         'Last Modify Date: 10/13/2004
         'Compresses binary data avoiding data loses
         '*****************************************************************
         On Error GoTo Compress_Data_Err
+
         Dim Dimensions As Long
+
         Dim DimBuffer  As Long
+
         Dim BufTemp()  As Byte
+
         Dim loopc      As Long
+
 100     Dimensions = UBound(data) + 1
         ' The worst case scenario, compressed info is 1.06 times the original - see zlib's doc for more info.
 102     DimBuffer = Dimensions * 1.06
@@ -126,13 +146,16 @@ Compress_Data_Err:
 End Sub
 
 Private Sub Decompress_Data(ByRef data() As Byte, ByVal OrigSize As Long)
+
         '*****************************************************************
         'Author: Juan Martín Dotuyo Dodero
         'Last Modify Date: 10/13/2004
         'Decompresses binary data
         '*****************************************************************
         On Error GoTo Decompress_Data_Err
+
         Dim BufTemp() As Byte
+
 100     ReDim BufTemp(OrigSize - 1)
 102     Call UnCompress(BufTemp(0), OrigSize, data(0), UBound(data) + 1)
 104     ReDim data(OrigSize - 1)
@@ -149,20 +172,30 @@ End Sub
 Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
                                   ByVal resource_path As String, _
                                   Optional ByVal UseOutputFolder As Boolean = False) As Boolean
+
         '*****************************************************************
         'Author: Juan Martín Dotuyo Dodero
         'Last Modify Date: 10/13/2004
         'Extracts all files from a resource file
         '*****************************************************************
         On Error GoTo Extract_All_Files_Err
+
         Dim loopc          As Long
+
         Dim SourceFilePath As String
+
         Dim OutputFilePath As String
+
         Dim SourceFile     As Integer
+
         Dim SourceData()   As Byte
+
         Dim FileHead       As FILEHEADER
+
         Dim InfoHead()     As INFOHEADER
+
         Dim handle         As Integer
+
         'Set up the error handler
 100     On Local Error GoTo ErrHandler
 
@@ -317,38 +350,65 @@ End Function
 
 Public Function Extract_Patch(ByVal resource_path As String, _
                               ByVal file_name As String) As Boolean
+
         '*****************************************************************
         'Author: Juan Martín Dotuyo Dodero
         'Last Modify Date: 10/13/2004
         'Comrpesses all files to a resource file
         '*****************************************************************
         On Error GoTo Extract_Patch_Err
+
         Dim loopc           As Long
+
         Dim LoopC2          As Long
+
         Dim LoopC3          As Long
+
         Dim OutputFile      As Integer
+
         Dim UpdatedFile     As Integer
+
         Dim SourceFilePath  As String
+
         Dim SourceFile      As Integer
+
         Dim SourceData()    As Byte
+
         Dim ResFileHead     As FILEHEADER
+
         Dim ResInfoHead()   As INFOHEADER
+
         Dim UpdatedInfoHead As INFOHEADER
+
         Dim FileHead        As FILEHEADER
+
         Dim InfoHead()      As INFOHEADER
+
         Dim RequiredSpace   As Currency
+
         Dim FileExtension   As String
+
         Dim DataOffset      As Long
+
         Dim OutputFilePath  As String
+
         'Done flags
         Dim bmp_done        As Boolean
+
         Dim wav_done        As Boolean
+
         Dim mid_done        As Boolean
+
         Dim mp3_done        As Boolean
+
         Dim exe_done        As Boolean
+
         Dim gui_done        As Boolean
+
         Dim ind_done        As Boolean
+
         Dim dat_done        As Boolean
+
         '************************************************************************************************
         'This is similar to Extract, but has some small differences to make sure what is being updated
         '************************************************************************************************
@@ -617,24 +677,38 @@ End Function
 Public Function Compress_Files(ByVal file_type As resource_file_type, _
                                ByVal resource_path As String, _
                                ByVal dest_path As String) As Boolean
+
         '*****************************************************************
         'Author: Juan Martín Dotuyo Dodero
         'Last Modify Date: 10/13/2004
         'Comrpesses all files to a resource file
         '*****************************************************************
         On Error GoTo Compress_Files_Err
+
         Dim SourceFilePath      As String
+
         Dim SourceFileExtension As String
+
         Dim OutputFilePath      As String
+
         Dim SourceFile          As Long
+
         Dim OutputFile          As Long
+
         Dim SourceFileName      As String
+
         Dim SourceData()        As Byte
+
         Dim FileHead            As FILEHEADER
+
         Dim InfoHead()          As INFOHEADER
+
         Dim FileNames()         As String
+
         Dim lngFileStart        As Long
+
         Dim loopc               As Long
+
         'Set up the error handler
 100     On Local Error GoTo ErrHandler
 
@@ -787,17 +861,24 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
                              ByVal file_name As String, _
                              ByVal OutputFilePath As String, _
                              Optional ByVal UseOutputFolder As Boolean = False) As Boolean
+
         '*****************************************************************
         'Author: Juan Martín Dotuyo Dodero
         'Last Modify Date: 10/13/2004
         'Extracts all files from a resource file
         '*****************************************************************
         On Error GoTo Extract_File_Err
+
         Dim loopc          As Long
+
         Dim SourceFilePath As String
+
         Dim SourceData()   As Byte
+
         Dim InfoHead       As INFOHEADER
+
         Dim handle         As Integer
+
         'Set up the error handler
 100     On Local Error GoTo ErrHandler
 
@@ -924,14 +1005,18 @@ Extract_File_Err:
 End Function
 
 Public Sub Delete_File(ByVal file_path As String)
+
         '*****************************************************************
         'Author: Juan Martín Dotuyo Dodero
         'Last Modify Date: 3/03/2005
         'Deletes a resource files
         '*****************************************************************
         Dim handle As Integer
+
         Dim data() As Byte
+
         On Error GoTo Error_Handler
+
         'We open the file to delete
 100     handle = FreeFile
 102     Open file_path For Binary Access Write Lock Read As handle
@@ -950,17 +1035,24 @@ End Sub
 
 Private Function File_Find(ByVal resource_file_path As String, _
                            ByVal file_name As String) As INFOHEADER
+
         '**************************************************************
         'Author: Juan Martín Sotuyo Dodero
         'Last Modify Date: 5/04/2005
         'Looks for a compressed file in a resource file. Uses binary search ;)
         '**************************************************************
         On Error GoTo ErrHandler
+
         Dim max          As Integer  'Max index
+
         Dim min          As Integer  'Min index
+
         Dim mid          As Integer  'Middle index
+
         Dim file_handler As Integer
+
         Dim file_head    As FILEHEADER
+
         Dim info_head    As INFOHEADER
 
         'Fill file name with spaces for compatibility
@@ -1014,16 +1106,22 @@ ErrHandler:
 End Function
 
 Public Function General_Drive_Get_Free_Bytes(ByVal DriveName As String) As Currency
+
         '**************************************************************
         'Author: Juan Martín Sotuyo Dodero
         'Last Modify Date: 6/07/2004
         '
         '**************************************************************
         On Error GoTo General_Drive_Get_Free_Bytes_Err
+
         Dim retval As Long
+
         Dim FB     As Currency
+
         Dim BT     As Currency
+
         Dim FBT    As Currency
+
 100     retval = GetDiskFreeSpace(Left(DriveName, 2), FB, BT, FBT)
 102     General_Drive_Get_Free_Bytes = FB * 10000 'convert result to actual size in bytes
         Exit Function
@@ -1037,41 +1135,46 @@ End Function
 Public Sub General_Quick_Sort(ByRef SortArray As Variant, _
                               ByVal First As Long, _
                               ByVal Last As Long)
+
         '**************************************************************
         'Author: juan Martín Sotuyo Dodero
         'Last Modify Date: 3/03/2005
         'Good old QuickSort algorithm :)
         '**************************************************************
         On Error GoTo General_Quick_Sort_Err
-        Dim low            As Long, high As Long
+
+        Dim Low            As Long, High As Long
+
         Dim temp           As Variant
+
         Dim List_Separator As Variant
-100     low = First
-102     high = Last
+
+100     Low = First
+102     High = Last
 104     List_Separator = SortArray((First + Last) / 2)
 
-106     Do While (low <= high)
-108         Do While SortArray(low) < List_Separator
-110             low = low + 1
+106     Do While (Low <= High)
+108         Do While SortArray(Low) < List_Separator
+110             Low = Low + 1
             Loop
 
-112         Do While SortArray(high) > List_Separator
-114             high = high - 1
+112         Do While SortArray(High) > List_Separator
+114             High = High - 1
             Loop
 
-116         If low <= high Then
-118             temp = SortArray(low)
-120             SortArray(low) = SortArray(high)
-122             SortArray(high) = temp
-124             low = low + 1
-126             high = high - 1
+116         If Low <= High Then
+118             temp = SortArray(Low)
+120             SortArray(Low) = SortArray(High)
+122             SortArray(High) = temp
+124             Low = Low + 1
+126             High = High - 1
 
             End If
 
         Loop
 
-128     If First < high Then General_Quick_Sort SortArray, First, high
-130     If low < Last Then General_Quick_Sort SortArray, low, Last
+128     If First < High Then General_Quick_Sort SortArray, First, High
+130     If Low < Last Then General_Quick_Sort SortArray, Low, Last
         Exit Sub
 General_Quick_Sort_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "modCompression.General_Quick_Sort", Erl)
@@ -1081,6 +1184,7 @@ General_Quick_Sort_Err:
 End Sub
 
 Public Function General_Load_Picture_From_Resource(ByVal picture_file_name As String) As IPicture
+
         '**************************************************************
         'Author: Augusto José Rando
         'Last Modify Date: 6/11/2005

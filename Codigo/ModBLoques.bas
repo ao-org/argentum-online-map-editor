@@ -31,6 +31,7 @@ Public RenderGrh   As Long
 Public RenderLayer As Byte
 
 Public Sub InsertarBloque()
+
         On Error GoTo InsertarBloque_Err
 
 100     If FrmBloques.List1.ListIndex + 1 > 0 Then
@@ -51,10 +52,15 @@ InsertarBloque_Err:
 End Sub
 
 Public Sub PonerGrh()
+
         On Error GoTo PonerGrh_Err
+
         Dim j    As Integer, i As Integer, grafico As Integer, GrhX As Integer, GrhY As Integer, SumaX As Integer
+
         Dim Cont As Integer
+
         Dim grha As Long
+
 100     grha = RenderGrh
 102     Sobre = RenderGrh
 104     GrhY = GrhData(grha).pixelHeight / 32
@@ -120,12 +126,16 @@ PonerGrh_Err:
 End Sub
  
 Public Sub CargarBloq()
+
         On Error GoTo CargarBloq_Err
+
 100     FrmBloques.List1.Clear
 102     FrmBloques.Combo1.Clear
         ' frmbloques.combo1.AddItem A
 104     NTIPOS = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "NTIPOS"))
+
         Dim i As Integer
+
 106     ReDim tipo(NTIPOS) As String
 108     ReDim NRO(NTIPOS) As Byte
 110     ReDim TILESX(NTIPOS) As Byte
@@ -138,26 +148,31 @@ Public Sub CargarBloq()
 122         TILESX(i) = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "TILESX" & i))
 124         TILESY(i) = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "TILESY" & i))
 126         LAYER(i) = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "LAYER" & i))
-            '128         Debug.Print TILESX(i)
-128         FrmBloques.Combo1.AddItem tipo(i)
-130     Next i
+'128         Debug.Print TILESX(i)
+130         FrmBloques.Combo1.AddItem tipo(i)
+132     Next i
 
-132     FrmBloques.Show , FrmMain
+134     FrmBloques.Show , FrmMain
         Exit Sub
         Exit Sub
 CargarBloq_Err:
-134     Call RegistrarError(Err.Number, Err.Description, "ModBLoques.CargarBloq", Erl)
+136     Call RegistrarError(Err.Number, Err.Description, "ModBLoques.CargarBloq", Erl)
 
-136     Resume Next
+138     Resume Next
 
 End Sub
 
 Public Sub CargarTipo(ByVal Indice As Byte)
+
         On Error GoTo CargarTipo_Err
+
         Dim NITEMS As Byte
+
 100     FrmBloques.List1.Clear
 102     NITEMS = Val(GetVar(App.Path & "\bloq_database.txt", tipo(Indice), "NITEMS"))
+
         Dim i As Integer
+
 104     ReDim Nombre(NITEMS) As String
 106     ReDim Grh(NITEMS) As Long
 108     ReDim TIPOOK(NITEMS) As Byte

@@ -27,6 +27,7 @@ Attribute VB_Name = "modMapIO"
 ' @version 0.1.15
 ' @date 20060602
 Option Explicit
+
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
 ''
@@ -35,13 +36,17 @@ Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 ' @param FileName Especifica el path del archivo
 ' @return   Nos devuelve el tamaño
 Public Function FileSize(ByVal FileName As String) As Long
+
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo FalloFile
+
         Dim nFileNum  As Integer
+
         Dim lFileSize As Long
+
 100     nFileNum = FreeFile
 102     Open FileName For Input As nFileNum
 104     lFileSize = LOF(nFileNum)
@@ -61,6 +66,7 @@ End Function
 ' @return   Nos devuelve verdadero o falso
 Public Function FileExist(ByVal File As String, _
                           ByVal FileType As VbFileAttribute) As Boolean
+
         On Error GoTo FileExist_Err
 
         '*************************************************
@@ -87,6 +93,7 @@ End Function
 '
 ' @param Path Especifica el path del mapa
 Public Sub AbrirMapa(ByVal Path As String)
+
         On Error GoTo AbrirMapa_Err
 
         '*************************************************
@@ -118,6 +125,7 @@ Public Sub GuardarMapa(Optional Path As String)
         'Last modified: 01/11/08
         '*************************************************
 100     FrmMain.Dialog.CancelError = True
+
         On Error GoTo ErrHandler
 
 102     If LenB(Path) = 0 Then
@@ -138,6 +146,7 @@ End Sub
 '
 ' @param Path Especifica si existiera un path donde guardar el mapa
 Public Sub DeseaGuardarMapa(Optional Path As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -165,14 +174,19 @@ End Sub
 ' Limpia todo el mapa a uno nuevo
 '
 Public Sub NuevoMapa()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 21/05/06
         '*************************************************
         On Error Resume Next
+
         Dim loopc As Integer
+
         Dim y     As Integer
+
         Dim X     As Integer
+
 100     bAutoGuardarMapaCount = 0
         'frmMain.mnuUtirialNuevoFormato.Checked = True
 102     FrmMain.mnuReAbrirMapa.Enabled = False
@@ -221,38 +235,47 @@ Public Sub NuevoMapa()
 158     MapInfo.Music = 0
 160     MapInfo.PK = 0
 162     MapInfo.MagiaSinEfecto = 0
-164     MapInfo.InviSinEfecto = 0
-166     MapInfo.ResuSinEfecto = 0
-168     MapInfo.Terreno = "BOSQUE"
-170     MapInfo.Zona = "CAMPO"
-172     MapInfo.Restringir = "No"
-174     MapInfo.NoEncriptarMP = 0
-176     Call MapInfo_Actualizar
-178     Call DibujarMiniMapa
-180     bRefreshRadar = True ' Radar
+
+166     MapInfo.InviSinEfecto = 0
+168     MapInfo.ResuSinEfecto = 0
+170     MapInfo.Terreno = "BOSQUE"
+172     MapInfo.Zona = "CAMPO"
+174     MapInfo.Restringir = "No"
+176     MapInfo.NoEncriptarMP = 0
+178     Call MapInfo_Actualizar
+180     Call DibujarMiniMapa
+182     bRefreshRadar = True ' Radar
         'Set changed flag
-182     MapInfo.Changed = 0
-184     FrmMain.MousePointer = 0
+184     MapInfo.Changed = 0
+186     FrmMain.MousePointer = 0
         ' Vacio deshacer
-186     modEdicion.Deshacer_Clear
-188     MapaCargado = True
-190     EngineRun = True
+188     modEdicion.Deshacer_Clear
+190     MapaCargado = True
+192     EngineRun = True
 
         'FrmMain.SetFocus
 End Sub
 
 Public Sub MapaV2_Guardar(ByVal SaveAs As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo ErrorSave
+
         Dim FreeFileMap As Long
+
         Dim FreeFileInf As Long
+
         Dim loopc       As Long
+
         Dim TempInt     As Integer
+
         Dim y           As Long
+
         Dim X           As Long
+
         Dim ByFlags     As Byte
 
 100     If FormatoIAO Then
@@ -396,20 +419,33 @@ End Sub
 '
 ' @param Map Especifica el Path del mapa
 Public Sub MapaV3_Cargar(ByVal Map As String)
+
         '<EhHeader>
         On Error GoTo MapaV3_Cargar_Err
+
         '</EhHeader>
         Dim loopc       As Integer
+
         Dim TempInt     As Integer
+
         Dim Body        As Integer
+
         Dim Head        As Integer
+
         Dim Heading     As Byte
+
         Dim y           As Integer
+
         Dim X           As Integer
+
         Dim i           As Byte
+
         Dim ByFlags     As Byte
+
         Dim FreeFileMap As Long
+
         Dim FreeFileInf As Long
+
 100     DoEvents
         'Change mouse icon
 102     FrmMain.MousePointer = 11
@@ -572,6 +608,7 @@ MapaV3_Cargar_Err:
 End Sub
 
 Public Sub MapaV2_Cargar(ByVal Map As String)
+
         '****************************************************************************
         'Author ^[GS]^
         'Last modified 200506
@@ -580,7 +617,9 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 
 100     If FormatoIAO Then
 102         Load_Map_Data_CSM (Map)
+
             Dim ObtenerMapa As String
+
 104         ObtenerMapa = FrmMain.MapPest(4).Caption
 106         FrmMain.Label16.Caption = ReadField(3, ObtenerMapa, Asc("a"))
             Exit Sub
@@ -588,15 +627,25 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
         End If
 
         Dim loopc       As Integer
+
         Dim TempInt     As Integer
+
         Dim Body        As Integer
+
         Dim Head        As Integer
+
         Dim Heading     As Byte
+
         Dim y           As Integer
+
         Dim X           As Integer
+
         Dim ByFlags     As Byte
+
         Dim FreeFileMap As Long
+
         Dim FreeFileInf As Long
+
 108     DoEvents
         'Change mouse icon
 110     FrmMain.MousePointer = 11
@@ -789,9 +838,9 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 304     FrmMain.TxtMp3.Text = Mp3Music
 
 306     If Llueve Then
-308         FrmMain.check1.Value = 1
+308         FrmMain.Check1.Value = 1
         Else
-310         FrmMain.check1.Value = 0
+310         FrmMain.Check1.Value = 0
 
         End If
 
@@ -823,6 +872,7 @@ End Sub
 '
 ' @param Archivo Especifica el Path del archivo .DAT
 Public Sub MapInfo_Guardar(ByVal Archivo As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
@@ -837,27 +887,28 @@ Public Sub MapInfo_Guardar(ByVal Archivo As String)
 104     Call WriteVar(Archivo, MapTitulo, "Name", MapInfo.Name)
 106     Call WriteVar(Archivo, MapTitulo, "MusicNum", MapInfo.Music)
 108     Call WriteVar(Archivo, MapTitulo, "MagiaSinefecto", Val(MapInfo.MagiaSinEfecto))
-110     Call WriteVar(Archivo, MapTitulo, "InviSinEfecto", Val(MapInfo.InviSinEfecto))
-112     Call WriteVar(Archivo, MapTitulo, "ResuSinEfecto", Val(MapInfo.ResuSinEfecto))
-114     Call WriteVar(Archivo, MapTitulo, "NoEncriptarMP", Val(MapInfo.NoEncriptarMP))
-116     Call WriteVar(Archivo, MapTitulo, "Light", MapInfo.Light)
-118     Call WriteVar(Archivo, MapTitulo, "Terreno", MapInfo.Terreno)
-120     Call WriteVar(Archivo, MapTitulo, "Zona", MapInfo.Zona)
-122     Call WriteVar(Archivo, MapTitulo, "Restringir", MapInfo.Restringir)
-124     Call WriteVar(Archivo, MapTitulo, "KeepInviOnAttack", str(MapInfo.invicata))
 
-126     If MapInfo.PK Then
-128         Call WriteVar(Archivo, MapTitulo, "Pk", "0")
+112     Call WriteVar(Archivo, MapTitulo, "InviSinEfecto", Val(MapInfo.InviSinEfecto))
+114     Call WriteVar(Archivo, MapTitulo, "ResuSinEfecto", Val(MapInfo.ResuSinEfecto))
+116     Call WriteVar(Archivo, MapTitulo, "NoEncriptarMP", Val(MapInfo.NoEncriptarMP))
+118     Call WriteVar(Archivo, MapTitulo, "Light", MapInfo.Light)
+120     Call WriteVar(Archivo, MapTitulo, "Terreno", MapInfo.Terreno)
+122     Call WriteVar(Archivo, MapTitulo, "Zona", MapInfo.Zona)
+124     Call WriteVar(Archivo, MapTitulo, "Restringir", MapInfo.Restringir)
+126     Call WriteVar(Archivo, MapTitulo, "KeepInviOnAttack", str(MapInfo.invicata))
+
+128     If MapInfo.PK Then
+130         Call WriteVar(Archivo, MapTitulo, "Pk", "0")
         Else
-130         Call WriteVar(Archivo, MapTitulo, "Pk", "1")
+132         Call WriteVar(Archivo, MapTitulo, "Pk", "1")
 
         End If
 
         Exit Sub
 MapInfo_Guardar_Err:
-132     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapInfo_Guardar", Erl)
+134     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapInfo_Guardar", Erl)
 
-134     Resume Next
+136     Resume Next
 
 End Sub
 
@@ -866,14 +917,19 @@ End Sub
 '
 ' @param Archivo Especifica el Path del archivo .DAT
 Public Sub MapInfo_Cargar(ByVal Archivo As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 02/06/06
         '*************************************************
         On Error Resume Next
+
         Dim Leer  As New clsIniReader
+
         Dim loopc As Integer
+
         Dim Path  As String
+
 100     MapTitulo = Empty
 102     Leer.Initialize Archivo
 
@@ -891,31 +947,32 @@ Public Sub MapInfo_Cargar(ByVal Archivo As String)
 114     MapInfo.Name = Leer.GetValue(MapTitulo, "Name")
 116     MapInfo.Music = Leer.GetValue(MapTitulo, "MusicNum")
 118     MapInfo.MagiaSinEfecto = Val(Leer.GetValue(MapTitulo, "MagiaSinEfecto"))
-120     MapInfo.InviSinEfecto = Val(Leer.GetValue(MapTitulo, "InviSinEfecto"))
-122     MapInfo.ResuSinEfecto = Val(Leer.GetValue(MapTitulo, "ResuSinEfecto"))
-124     MapInfo.NoEncriptarMP = Val(Leer.GetValue(MapTitulo, "NoEncriptarMP"))
-126     MapInfo.Light = Leer.GetValue(MapTitulo, "Light")
 
-128     If Val(Leer.GetValue(MapTitulo, "Pk")) = 0 Then
-130         MapInfo.PK = True
+122     MapInfo.InviSinEfecto = Val(Leer.GetValue(MapTitulo, "InviSinEfecto"))
+124     MapInfo.ResuSinEfecto = Val(Leer.GetValue(MapTitulo, "ResuSinEfecto"))
+126     MapInfo.NoEncriptarMP = Val(Leer.GetValue(MapTitulo, "NoEncriptarMP"))
+128     MapInfo.Light = Leer.GetValue(MapTitulo, "Light")
+
+130     If Val(Leer.GetValue(MapTitulo, "Pk")) = 0 Then
+132         MapInfo.PK = True
         Else
-132         MapInfo.PK = False
+134         MapInfo.PK = False
 
         End If
 
-134     MapInfo.Terreno = Leer.GetValue(MapTitulo, "Terreno")
-136     MapInfo.Zona = Leer.GetValue(MapTitulo, "Zona")
-138     MapInfo.Restringir = Leer.GetValue(MapTitulo, "Restringir")
-140     MapInfo.invicata = Val(Leer.GetValue(MapTitulo, "KeepInviOnAttack"))
+136     MapInfo.Terreno = Leer.GetValue(MapTitulo, "Terreno")
+138     MapInfo.Zona = Leer.GetValue(MapTitulo, "Zona")
+140     MapInfo.Restringir = Leer.GetValue(MapTitulo, "Restringir")
+142     MapInfo.invicata = Val(Leer.GetValue(MapTitulo, "KeepInviOnAttack"))
         'FORMATO IAO
-142     MapDat.map_name = MapInfo.Name
-144     MapDat.InviCata_mode = MapInfo.invicata
-146     MapDat.restrict_mode = MapInfo.Restringir
-148     MapDat.music_numberLow = MapInfo.Music
-150     MapDat.zone = MapInfo.Zona
-152     MapDat.terrain = MapInfo.Terreno
-154     MidiMusic = MapDat.music_numberLow
-156     Call MapInfo_Actualizar
+144     MapDat.map_name = MapInfo.Name
+146     MapDat.InviCata_mode = MapInfo.invicata
+148     MapDat.restrict_mode = MapInfo.Restringir
+150     MapDat.music_numberLow = MapInfo.Music
+152     MapDat.zone = MapInfo.Zona
+154     MapDat.terrain = MapInfo.Terreno
+156     MidiMusic = MapDat.music_numberLow
+158     Call MapInfo_Actualizar
 
 End Sub
 
@@ -923,11 +980,13 @@ End Sub
 ' Actualiza el formulario de MapInfo
 '
 Public Sub MapInfo_Actualizar()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 02/06/06
         '*************************************************
         On Error Resume Next
+
         ' Mostrar en Formularios
 100     frmMapInfo.txtMapNombre.Text = MapInfo.Name
 102     frmMapInfo.txtMapMusica.Text = MapInfo.Music
@@ -935,11 +994,12 @@ Public Sub MapInfo_Actualizar()
 106     frmMapInfo.txtMapZona.Text = MapInfo.Zona
 108     frmMapInfo.chkMapInvicata.Value = MapInfo.invicata
 110     frmMapInfo.chkMapMagiaSinEfecto.Value = MapInfo.MagiaSinEfecto
-112     frmMapInfo.chkMapInviSinEfecto.Value = MapInfo.InviSinEfecto
-114     frmMapInfo.chkMapResuSinEfecto.Value = MapInfo.ResuSinEfecto
-116     frmMapInfo.chkMapNoEncriptarMP.Value = MapInfo.NoEncriptarMP
-118     frmMapInfo.chkMapPK.Value = MapInfo.PK
-120     frmMapInfo.txtMapVersion = MapInfo.MapVersion
+
+114     frmMapInfo.chkMapInviSinEfecto.Value = MapInfo.InviSinEfecto
+116     frmMapInfo.chkMapResuSinEfecto.Value = MapInfo.ResuSinEfecto
+118     frmMapInfo.chkMapNoEncriptarMP.Value = MapInfo.NoEncriptarMP
+120     frmMapInfo.chkMapPK.Value = MapInfo.PK
+122     frmMapInfo.txtMapVersion = MapInfo.MapVersion
 
 End Sub
 
@@ -948,11 +1008,13 @@ End Sub
 '
 ' @param Map Especifica path del mapa
 Public Sub Pestañas(ByVal Map As String)
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
         On Error GoTo Pestañas_Err
+
         Dim loopc As Integer
 
 100     If FormatoIAO Then
@@ -1037,3 +1099,6 @@ Pestañas_Err:
 160     Resume Next
 
 End Sub
+
+
+

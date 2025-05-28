@@ -29,6 +29,7 @@ Attribute VB_Name = "modIndices"
 Option Explicit
 
 Private Type tMoldeCuerpo
+
     X As Long
     y As Long
     Width As Long
@@ -39,17 +40,27 @@ Private Type tMoldeCuerpo
 End Type
 
 Private MoldesBodies()        As tMoldeCuerpo
+
 Private BodiesHeading(1 To 4) As E_Heading
 
 Public Sub CargarIndicesDeGraficos()
+
         On Error GoTo hErr
+
         Dim FileHandle     As Integer
+
         Dim Grh            As Long
+
         Dim Frame          As Long
+
         Dim SeparadorClave As String
+
         Dim SeparadorGrh   As String
+
         Dim CurrentLine    As String
+
         Dim Fields()       As String
+
         ' Guardo el separador en una variable asi no lo busco en cada bucle.
 100     SeparadorClave = "="
 102     SeparadorGrh = "-"
@@ -208,6 +219,7 @@ hErr:
         #Else
 226         Open App.Path & "\..\Recursos\init\minimap.bin" For Binary Access Read As #FileHandle
         #End If
+
         Dim Count As Long
 
 228     For Count = 1 To MaxGrhs
@@ -231,12 +243,19 @@ End Sub
 ' Carga los indices de Graficos
 '
 Public Sub CargarIndicesDeGraficosIND()
+
         On Error GoTo ErrorHandler
+
         Dim Grh         As Long
+
         Dim Frame       As Long
+
         Dim grhCount    As Long
+
         Dim handle      As Integer
+
         Dim fileVersion As Long
+
         'Open files
 100     handle = FreeFile()
         #If Compresion = 1 Then
@@ -258,7 +277,9 @@ Public Sub CargarIndicesDeGraficosIND()
         'Resize arrays
 116     ReDim GrhData(1 To grhCount) As GrhData
 118     MaxGrhs = grhCount
+
         Dim fin As Boolean
+
 120     fin = False
 
 122     While Not EOF(handle) And fin = False
@@ -346,6 +367,7 @@ Public Sub CargarIndicesDeGraficosIND()
         #Else
 208         Open App.Path & "\..\Recursos\init\minimap.bin" For Binary Access Read As #handle
         #End If
+
         Dim Count As Long
 
 210     For Count = 1 To MaxGrhs
@@ -372,7 +394,9 @@ Sub CargarMoldes()
 102     BodiesHeading(2) = E_Heading.NORTH
 104     BodiesHeading(3) = E_Heading.WEST
 106     BodiesHeading(4) = E_Heading.EAST
+
         Dim Loader As clsIniManager
+
 108     Set Loader = New clsIniManager
         #If Compresion = 1 Then
 
@@ -386,9 +410,12 @@ Sub CargarMoldes()
         #Else
 118         Call Loader.Initialize(App.Path & "\..\Recursos\init\moldes.ini")
         #End If
+
         Dim NumMoldes As Integer
+
 120     NumMoldes = Val(Loader.GetValue("INIT", "Moldes"))
 122     ReDim MoldesBodies(1 To NumMoldes)
+
         Dim i As Integer, MoldeKey As String
 
 124     For i = 1 To NumMoldes
@@ -419,12 +446,15 @@ End Sub
 ' Carga los indices de Superficie
 '
 Public Sub CargarIndicesSuperficie()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 29/05/06
         '*************************************************
         On Error GoTo ErrorHandler
+
         Dim FileDir As String
+
         #If Compresion = 1 Then
 
 100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "indices.ini", Windows_Temp_Dir, False) Then
@@ -437,8 +467,11 @@ Public Sub CargarIndicesSuperficie()
         #Else
 108         FileDir = App.Path & "\..\Recursos\init\indices.ini"
         #End If
+
         Dim Leer As New clsIniReader
+
         Dim i    As Long
+
 110     Leer.Initialize FileDir
 112     MaxSup = Leer.GetValue("INIT", "Referencias")
 114     ReDim SupData(MaxSup) As SupData
@@ -472,6 +505,7 @@ End Sub
 ' Carga los indices de Objetos
 '
 Public Sub CargarIndicesOBJ()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -485,7 +519,9 @@ Public Sub CargarIndicesOBJ()
         End If
 
         Dim Obj  As Integer
+
         Dim Leer As New clsIniReader
+
 106     Call Leer.Initialize(App.Path & "\..\Recursos\dat\OBJ.dat")
 108     FrmMain.lListado(3).Clear
 110     NumOBJs = Val(Leer.GetValue("INIT", "NumOBJs"))
@@ -502,20 +538,20 @@ Public Sub CargarIndicesOBJ()
 128             ObjData(Obj).Ropaje = Val(Leer.GetValue("OBJ" & Obj, "NumRopaje"))
 130             ObjData(Obj).Info = Leer.GetValue("OBJ" & Obj, "Info")
 132             ObjData(Obj).WeaponAnim = Val(Leer.GetValue("OBJ" & Obj, "Anim"))
-134             ObjData(Obj).texto = Leer.GetValue("OBJ" & Obj, "Texto")
+134             ObjData(Obj).Texto = Leer.GetValue("OBJ" & Obj, "Texto")
 136             ObjData(Obj).GrhSecundario = Val(Leer.GetValue("OBJ" & Obj, "GrhSec"))
 138             ObjData(Obj).Cerrada = Val(Leer.GetValue("OBJ" & Obj, "Cerrada"))
 140             ObjData(Obj).Subtipo = Val(Leer.GetValue("OBJ" & Obj, "Subtipo"))
-142             ObjData(Obj).clave = Val(Leer.GetValue("OBJ" & Obj, "Clave"))
-144             FrmMain.lListado(3).AddItem ObjData(Obj).Name & " - #" & Obj
+                ObjData(Obj).clave = Val(Leer.GetValue("OBJ" & Obj, "Clave"))
+142             FrmMain.lListado(3).AddItem ObjData(Obj).Name & " - #" & Obj
 
             End If
 
-146     Next Obj
+144     Next Obj
 
         Exit Sub
 Fallo:
-148     MsgBox "Error al intentar cargar el Objteto " & Obj & " de OBJ.dat en " & DirDats & vbCrLf & "Err: " & Err.Number & " - " & Err.Description, vbCritical + vbOKOnly
+146     MsgBox "Error al intentar cargar el Objteto " & Obj & " de OBJ.dat en " & DirDats & vbCrLf & "Err: " & Err.Number & " - " & Err.Description, vbCritical + vbOKOnly
 
 End Sub
 
@@ -523,12 +559,15 @@ End Sub
 ' Carga los indices de Triggers
 '
 Public Sub CargarIndicesTriggers()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
         On Error GoTo Fallo
+
         Dim FileDir As String
+
         #If Compresion = 1 Then
 
 100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "triggers.ini", Windows_Temp_Dir, False) Then
@@ -541,9 +580,13 @@ Public Sub CargarIndicesTriggers()
         #Else
 108         FileDir = App.Path & "\..\Recursos\init\triggers.ini"
         #End If
+
         Dim NumT As Integer
+
         Dim T    As Integer
+
         Dim Leer As New clsIniReader
+
 110     Call Leer.Initialize(FileDir)
 112     FrmMain.lListado(4).Clear
 114     NumT = Val(Leer.GetValue("INIT", "NumTriggers"))
@@ -565,20 +608,35 @@ End Sub
 ' Carga los indices de Cuerpos
 '
 Public Sub CargarIndicesDeCuerpos()
+
         On Error GoTo CargarIndicesDeCuerpos_Err
+
         Dim Loader     As clsIniManager
+
         Dim i          As Long
+
         Dim j          As Byte
+
         Dim k          As Integer
+
         Dim Heading    As Byte
+
         Dim BodyKey    As String
+
         Dim Std        As Byte
+
         Dim NumCuerpos As Integer
+
         Dim LastGrh    As Long
+
         Dim AnimStart  As Long
+
         Dim X          As Long
+
         Dim y          As Long
+
         Dim FileNum    As Long
+
 100     Set Loader = New clsIniManager
         #If Compresion = 1 Then
 
@@ -682,11 +740,17 @@ End Sub
 ' Carga los indices de Cabezas
 '
 Public Sub CargarIndicesDeCabezas()
+
         On Error GoTo CargarIndicesDeCabezas_Err
+
         Dim n            As Integer
+
         Dim i            As Long
+
         Dim Numheads     As Integer
+
         Dim Miscabezas() As tIndiceCabeza
+
 100     n = FreeFile()
         #If Compresion = 1 Then
 
@@ -737,6 +801,7 @@ End Sub
 ' Carga los indices de NPCs
 '
 Public Sub CargarIndicesNPC()
+
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 26/05/06
@@ -755,8 +820,11 @@ Public Sub CargarIndicesNPC()
         '    End
         'End If
         Dim Trabajando As String
+
         Dim NPC        As Integer
+
         Dim Leer       As New clsIniReader
+
 106     FrmMain.lListado(1).Clear
 108     FrmMain.lListado(2).Clear
 110     Call Leer.Initialize(App.Path & "\..\Recursos\dat\" & "\NPCs.dat")
@@ -769,19 +837,19 @@ Public Sub CargarIndicesNPC()
 122         NpcData(NPC).Body = Val(Leer.GetValue("NPC" & NPC, "Body"))
 124         NpcData(NPC).Head = Val(Leer.GetValue("NPC" & NPC, "Head"))
 126         NpcData(NPC).Heading = Val(Leer.GetValue("NPC" & NPC, "Heading"))
-128         NpcData(NPC).GiveExp = Val(Leer.GetValue("NPC" & NPC, "GiveExp"))
-130         NpcData(NPC).GiveGld = Val(Leer.GetValue("NPC" & NPC, "GiveGld"))
-132         NpcData(NPC).MinHP = Val(Leer.GetValue("NPC" & NPC, "MinHP"))
-134         NpcData(NPC).MaxHP = Val(Leer.GetValue("NPC" & NPC, "MaxHP"))
-136         NpcData(NPC).MaxHIT = Val(Leer.GetValue("NPC" & NPC, "MaxHIT"))
-138         NpcData(NPC).MinHIT = Val(Leer.GetValue("NPC" & NPC, "MinHIT"))
-140         NpcData(NPC).PoderAtaque = Val(Leer.GetValue("NPC" & NPC, "PoderAtaque"))
-142         NpcData(NPC).PoderEvasion = Val(Leer.GetValue("NPC" & NPC, "PoderEvasion"))
+            NpcData(NPC).GiveExp = Val(Leer.GetValue("NPC" & NPC, "GiveExp"))
+            NpcData(NPC).GiveGld = Val(Leer.GetValue("NPC" & NPC, "GiveGld"))
+            NpcData(NPC).MinHP = Val(Leer.GetValue("NPC" & NPC, "MinHP"))
+            NpcData(NPC).MaxHP = Val(Leer.GetValue("NPC" & NPC, "MaxHP"))
+            NpcData(NPC).MaxHIT = Val(Leer.GetValue("NPC" & NPC, "MaxHIT"))
+            NpcData(NPC).MinHIT = Val(Leer.GetValue("NPC" & NPC, "MinHIT"))
+            NpcData(NPC).PoderAtaque = Val(Leer.GetValue("NPC" & NPC, "PoderAtaque"))
+            NpcData(NPC).PoderEvasion = Val(Leer.GetValue("NPC" & NPC, "PoderEvasion"))
 
-144         If LenB(NpcData(NPC).Name) <> 0 Then FrmMain.lListado(1).AddItem NpcData(NPC).Name & " - #" & NPC
+128         If LenB(NpcData(NPC).Name) <> 0 Then FrmMain.lListado(1).AddItem NpcData(NPC).Name & " - #" & NPC
         Next
         Exit Sub
 Fallo:
-146     MsgBox "Error al intentar cargar el NPC " & NPC & " de " & Trabajando & " en " & DirDats & vbCrLf & "Err: " & Err.Number & " - " & Err.Description, vbCritical + vbOKOnly
+130     MsgBox "Error al intentar cargar el NPC " & NPC & " de " & Trabajando & " en " & DirDats & vbCrLf & "Err: " & Err.Number & " - " & Err.Description, vbCritical + vbOKOnly
 
 End Sub

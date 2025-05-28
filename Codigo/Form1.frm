@@ -49,9 +49,13 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Private Sub Form_Load()
+
         On Error GoTo Form_Load_Err
+
         Dim lR As Long
+
 100     lR = SetTopMostWindow(Form1.hWnd, True)
+
         Dim i As Long
 
 102     For i = 1 To MaxGrh
@@ -69,9 +73,11 @@ Form_Load_Err:
 End Sub
 
 Private Sub ListGraficosind_Click()
+
         On Error GoTo ListGraficosind_Click_Err
-100     Picture1.Refresh
-102     Call Grh_Render_To_Hdc(Form1.Picture1, str$(ListGraficosind.ListIndex And &HFFFF&) + 1, 0, 0, False)
+
+100     picture1.Refresh
+102     Call Grh_Render_To_Hdc(Form1.picture1, str$(ListGraficosind.ListIndex And &HFFFF&) + 1, 0, 0, False)
 104     frmConfigSup.MOSAICO.Value = vbUnchecked
 106     frmConfigSup.mAncho.Text = "0"
 108     frmConfigSup.mLargo.Text = "0"
@@ -85,7 +91,9 @@ ListGraficosind_Click_Err:
 End Sub
 
 Private Sub ListGraficosind_DblClick()
+
         On Error GoTo ListGraficosind_DblClick_Err
+
 100     FrmMain.cGrh.Text = str$(ListGraficosind.ListIndex And &HFFFF&) + 1
         Exit Sub
 ListGraficosind_DblClick_Err:
