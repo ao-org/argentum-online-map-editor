@@ -220,6 +220,21 @@ Private Sub LightRender(ByVal light_index As Integer)
 118     AmbientColor.b = b
 120     AmbientColor.A = 255
 122     LightColor = light_list(light_index).RGBcolor
+
+        If light_list(light_index).range > light_list(light_index).map_x Then
+            ' Imprimir el error en la ventana de depuraci?n
+            Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
+            ' Ajustar el valor de range
+            light_list(light_index).range = light_list(light_index).map_x
+        End If
+
+        If light_list(light_index).range > light_list(light_index).map_y Then
+            ' Imprimir el error en la ventana de depuraci?n
+            Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
+            ' Ajustar el valor de range
+            light_list(light_index).range = light_list(light_index).map_y
+        End If
+
 124     min_x = light_list(light_index).map_x - light_list(light_index).range
 126     max_x = light_list(light_index).map_x + light_list(light_index).range
 128     min_y = light_list(light_index).map_y - light_list(light_index).range
