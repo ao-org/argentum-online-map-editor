@@ -28,7 +28,6 @@ Attribute VB_Name = "modGeneral"
 Option Explicit
 
 Public Type typDevMODE
-
     dmDeviceName       As String * 32
     dmSpecVersion      As Integer
     dmDriverVersion    As Integer
@@ -68,25 +67,15 @@ Public Declare Function ChangeDisplaySettings _
                Lib "user32" _
                Alias "ChangeDisplaySettingsA" (lptypDevMode As Any, _
                                                ByVal dwFlags As Long) As Long
-
 Public Const CCDEVICENAME = 32
-
 Public Const CCFORMNAME = 32
-
 Public Const DM_BITSPERPEL = &H40000
-
 Public Const DM_PELSWIDTH = &H80000
-
 Public Const DM_DISPLAYFREQUENCY = &H400000
-
 Public Const DM_PELSHEIGHT = &H100000
-
 Public Const CDS_UPDATEREGISTRY = &H1
-
 Public Const CDS_TEST = &H4
-
 Public Const DISP_CHANGE_SUCCESSFUL = 0
-
 Public Const DISP_CHANGE_RESTART = 1
 
 Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
@@ -95,7 +84,6 @@ Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
 ' Realiza acciones de desplasamiento segun las teclas que hallamos precionado
 '
 Public Sub CheckKeys()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
@@ -184,23 +172,16 @@ CheckKeys_Err:
 End Sub
 
 Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) As String
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo ReadField_Err
-
         Dim i         As Integer
-
         Dim LastPos   As Integer
-
         Dim CurChar   As String * 1
-
         Dim FieldNum  As Integer
-
         Dim Seperator As String
-
 100     Seperator = Chr(SepASCII)
 102     LastPos = 0
 104     FieldNum = 0
@@ -244,13 +225,11 @@ End Function
 ' @param Path Especifica el path con el que se trabajara
 ' @return   Nos devuelve el path completado
 Private Function autoCompletaPath(ByVal Path As String) As String
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 22/05/06
         '*************************************************
         On Error GoTo autoCompletaPath_Err
-
 100     Path = Replace(Path, "/", "\")
 
 102     If Left(Path, 1) = "\" Then
@@ -278,17 +257,13 @@ End Function
 ' Carga la configuracion del WorldEditor de WorldEditor.ini
 '
 Private Sub CargarMapIni()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 24/11/08
         '*************************************************
         On Error GoTo Fallo
-
         Dim tStr As String
-
         Dim Leer As New clsIniReader
-
 100     IniPath = App.Path & "\"
 
 102     If FileExist(IniPath & "WorldEditor.ini", vbArchive) = False Then
@@ -425,11 +400,8 @@ Fallo:
 End Sub
 
 Public Function TomarBPP() As Integer
-
         On Error GoTo TomarBPP_Err
-
         Dim ModoDeVideo As typDevMODE
-
 100     Call EnumDisplaySettings(0, -1, ModoDeVideo)
 102     TomarBPP = CInt(ModoDeVideo.dmBitsPerPel)
         Exit Function
@@ -441,18 +413,13 @@ TomarBPP_Err:
 End Function
 
 Public Sub CambioDeVideo()
-
         '*************************************************
         'Author: Loopzer
         '*************************************************
         On Error GoTo CambioDeVideo_Err
-
         Exit Sub
-
         Dim ModoDeVideo As typDevMODE
-
         Dim r           As Long
-
 100     Call EnumDisplaySettings(0, -1, ModoDeVideo)
 
 102     If ModoDeVideo.dmPelsWidth < 1024 Or ModoDeVideo.dmPelsHeight < 768 Then
@@ -487,28 +454,22 @@ CambioDeVideo_Err:
 End Sub
 
 Public Sub Main()
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 25/11/08 - GS
         '*************************************************
         On Error Resume Next
-
 100     CambioDeVideo
-
         Dim OffsetCounterX As Integer
-
         Dim OffsetCounterY As Integer
-
         Dim Chkflag        As Integer
-
 102     Windows_Temp_Dir = General_Get_Temp_Dir
 104     Call CargarMapIni
 106     Call IniciarCabecera(MiCabecera)
 108     ColorAmb = 0 'Luz Base por defecto
 110     FormatoIAO = True
 
-112     If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
+112     If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.Picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
 114     frmCargando.verX = "v" & App.Major & "." & App.Minor & "." & App.Revision
 116     frmCargando.Show
 118     frmCargando.SetFocus
@@ -603,7 +564,6 @@ Public Sub Main()
         End If
 
 260     LiberarDirectSound
-
         Dim F
 
 262     For Each F In Forms
@@ -615,21 +575,15 @@ Public Sub Main()
 End Sub
 
 Public Function GetVar(File As String, Main As String, var As String) As String
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo GetVar_Err
-
         Dim L        As Integer
-
         Dim char     As String
-
         Dim sSpaces  As String ' This will hold the input that the program will retrieve
-
         Dim szReturn As String ' This will be the defaul value if the string is not found
-
 100     szReturn = vbNullString
 102     sSpaces = Space(5000) ' This tells the computer how long the longest string can be. If you want, you can change the number 75 to any number you wish
 104     GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), File
@@ -644,13 +598,11 @@ GetVar_Err:
 End Function
 
 Public Sub WriteVar(File As String, Main As String, var As String, Value As String)
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo WriteVar_Err
-
 100     writeprivateprofilestring Main, var, Value, File
         Exit Sub
 WriteVar_Err:
@@ -661,7 +613,6 @@ WriteVar_Err:
 End Sub
 
 Public Sub ToggleWalkMode()
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 28/05/06 - GS
@@ -700,7 +651,6 @@ fin:
 End Sub
 
 Public Sub FixCoasts(ByVal grhindex As Long, ByVal X As Integer, ByVal y As Integer)
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
@@ -718,13 +668,11 @@ End Sub
 
 Public Function RandomNumber(ByVal LowerBound As Variant, _
                              ByVal UpperBound As Variant) As Single
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo RandomNumber_Err
-
 100     Randomize Timer
 102     RandomNumber = (UpperBound - LowerBound + 1) * Rnd + LowerBound
         Exit Function
@@ -737,13 +685,11 @@ End Function
 
 Public Function RandomNumber2(ByVal LowerBound As Variant, _
                               ByVal UpperBound As Variant) As Long
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo RandomNumber2_Err
-
 100     Randomize Timer
 102     RandomNumber2 = (UpperBound - LowerBound + 1) * Rnd + LowerBound
         Exit Function
@@ -758,15 +704,12 @@ End Function
 ' Actualiza todos los Chars en el mapa
 '
 Public Sub RefreshAllChars()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
         On Error Resume Next
-
         Dim loopc As Integer
-
 100     FrmMain.ApuntadorRadar.Move UserPos.X - 12, UserPos.y - 10
 102     bRefreshRadar = False
 
@@ -778,7 +721,6 @@ End Sub
 ' @param Trabajando Indica el path del mapa con el que se esta trabajando
 ' @param Editado Indica si el mapa esta editado
 Public Sub CaptionWorldEditor(ByVal Trabajando As String, ByVal Editado As Boolean)
-
         On Error GoTo CaptionWorldEditor_Err
 
         '*************************************************
@@ -806,16 +748,13 @@ CaptionWorldEditor_Err:
 End Sub
 
 Private Sub LoadClientSetup()
-
         '**************************************************************
         'Author: Juan Martín Sotuyo Dodero (Maraxus)
         'Last Modify Date: 26/05/2006
         '26/05/2005 - GS . DirIndex
         '**************************************************************
         On Error GoTo LoadClientSetup_Err
-
         Dim fHandle As Integer
-
 100     fHandle = FreeFile
 102     Open DirIndex & "ao.dat" For Binary Access Read Lock Write As fHandle
 104     Get fHandle, , ClientSetup
@@ -829,11 +768,8 @@ LoadClientSetup_Err:
 End Sub
 
 Sub CargarZonas()
-
         On Error Resume Next
-
         Dim archivoC As String
-
 100     archivoC = App.Path & "\..\Recursos\Dat\zonas.dat"
 
 102     If Not FileExist(archivoC, vbArchive) Then
@@ -844,9 +780,7 @@ Sub CargarZonas()
         End If
 
         Dim i As Integer
-
         Dim e As Integer
-
 106     NumZonas = GetVar(archivoC, "Config", "Cantidad")
 108     ReDim Zonas(1 To NumZonas)
 
@@ -860,29 +794,28 @@ Sub CargarZonas()
 124         Zonas(i).Terreno = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "Terreno")))
 126         Zonas(i).Segura = CByte(GetVar(archivoC, "Zona" & CStr(i), "Segura"))
 128         Zonas(i).MagiaSinEfecto = CByte(GetVar(archivoC, "Zona" & CStr(i), "MagiaSinEfecto"))
+130         Zonas(i).InviSinEfecto = CByte(GetVar(archivoC, "Zona" & CStr(i), "InviSinEfecto"))
+132         Zonas(i).TieneNpcInvocacion = CByte(GetVar(archivoC, "Zona" & CStr(i), "TieneNpcInvocacion"))
+134         Zonas(i).niebla = CByte(GetVar(archivoC, "Zona" & CStr(i), "Niebla"))
+136         Zonas(i).NieblaR = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaR"))
+138         Zonas(i).NieblaG = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaG"))
+140         Zonas(i).NieblaB = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaB"))
+142         Zonas(i).Restringir = GetVar(archivoC, "Zona" & CStr(i), "Restringir")
+144         Zonas(i).NivelMaximo = GetVar(archivoC, "Zona" & CStr(i), "NivelMaximo")
+146         Zonas(i).NivelMinimo = GetVar(archivoC, "Zona" & CStr(i), "NivelMinimo")
+148         Zonas(i).ResuSinEfecto = GetVar(archivoC, "Zona" & CStr(i), "ResuSinEfecto")
+150         Zonas(i).OcultarNombre = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "OcultarNombre")))
+152         Zonas(i).Musica = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "Musica")))
 
-132         Zonas(i).InviSinEfecto = CByte(GetVar(archivoC, "Zona" & CStr(i), "InviSinEfecto"))
-134         Zonas(i).TieneNpcInvocacion = CByte(GetVar(archivoC, "Zona" & CStr(i), "TieneNpcInvocacion"))
-136         Zonas(i).niebla = CByte(GetVar(archivoC, "Zona" & CStr(i), "Niebla"))
-138         Zonas(i).NieblaR = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaR"))
-140         Zonas(i).NieblaG = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaG"))
-142         Zonas(i).NieblaB = CByte(GetVar(archivoC, "Zona" & CStr(i), "NieblaB"))
-144         Zonas(i).Restringir = GetVar(archivoC, "Zona" & CStr(i), "Restringir")
-146         Zonas(i).NivelMaximo = GetVar(archivoC, "Zona" & CStr(i), "NivelMaximo")
-148         Zonas(i).NivelMinimo = GetVar(archivoC, "Zona" & CStr(i), "NivelMinimo")
-150         Zonas(i).ResuSinEfecto = GetVar(archivoC, "Zona" & CStr(i), "ResuSinEfecto")
-152         Zonas(i).OcultarNombre = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "OcultarNombre")))
-154         Zonas(i).Musica = CByte(Val(GetVar(archivoC, "Zona" & CStr(i), "Musica")))
+154         For e = 1 To 5
+156             Zonas(i).Musicas(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Musica" & e))
+158         Next e
 
-156         For e = 1 To 5
-158             Zonas(i).Musicas(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Musica" & e))
-160         Next e
+160         For e = 1 To 5
+162             Zonas(i).sonido(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Sonido" & e))
+164         Next e
+166     Next i
 
-162         For e = 1 To 5
-164             Zonas(i).Sonido(e) = Val(GetVar(archivoC, "Zona" & CStr(i), "Sonido" & e))
-166         Next e
-168     Next i
-
-170     Call FrmMain.DibujarZonas 'Ver Reyarb
+168     Call FrmMain.DibujarZonas 'Ver Reyarb
 
 End Sub

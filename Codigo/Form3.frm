@@ -131,10 +131,8 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Command1_Click()
-
         'FrmMain.Timer4.Enabled = True
         On Error GoTo Command1_Click_Err
-
 100     FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
 102     FrmMain.mnuGuardarMapa_Click
 104     Label5.Caption = MapaActual
@@ -149,11 +147,8 @@ Command1_Click_Err:
 End Sub
 
 Public Sub LogError(Desc As String)
-
         On Error GoTo ErrHandler
-
         Dim nfile As Integer
-
 100     nfile = FreeFile ' obtenemos un canal
 102     Open App.Path & "\logs\errores.log" For Append Shared As #nfile
 104     Print #nfile, Date & " " & Time & " " & Desc
@@ -164,15 +159,10 @@ ErrHandler:
 End Sub
 
 Public Sub HacerTranslados()
-
         On Error GoTo HacerTranslados_Err
-
 100     Label5.Caption = MapaActual
-
         Dim X As Integer
-
         Dim y As Integer
-
         'Izquierda
 102     X = 13
 
@@ -558,26 +548,21 @@ Public Sub HacerTranslados()
 
         End If
 
-'448     Debug.Print "TERMINADO"
-450     Unload Me
+        '448     Debug.Print "TERMINADO"
+448     Unload Me
         Exit Sub
 HacerTranslados_Err:
-452     Call RegistrarError(Err.Number, Err.Description, "Form3.HacerTranslados", Erl)
+450     Call RegistrarError(Err.Number, Err.Description, "Form3.HacerTranslados", Erl)
 
-454     Resume Next
+452     Resume Next
 
 End Sub
 
 Private Sub Form_Load()
-
         On Error GoTo Form_Load_Err
-
         Dim X           As Integer
-
         Dim y           As Integer
-
         Dim ObtenerMapa As String
-
 100     ObtenerMapa = FrmMain.MapPest(4).Caption
 102     Label5.Caption = ReadField(3, ObtenerMapa, Asc("a"))
 104     X = 13

@@ -74,13 +74,11 @@ Attribute VB_Exposed = False
 '**************************************************************
 
 Private Sub Form_Deactivate()
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Form_Deactivate_Err
-
 100     Me.Visible = False
         Exit Sub
 Form_Deactivate_Err:

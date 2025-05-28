@@ -33,7 +33,6 @@ Option Explicit
 ' @param Numero Especifica en numero de funcion
 ' @param Activado Especifica si esta o no activado
 Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
-
         On Error GoTo EstSelectPanel_Err
 
         '*************************************************
@@ -132,7 +131,6 @@ End Sub
 Public Sub VerFuncion(ByVal Numero As Byte, _
                       ByVal Ver As Boolean, _
                       Optional Normal As Boolean)
-
         On Error GoTo VerFuncion_Err
 
         '*************************************************
@@ -185,7 +183,6 @@ Public Sub VerFuncion(ByVal Numero As Byte, _
 164             FrmMain.cQuitarBloqueo.Visible = Ver
 166             FrmMain.cInsertarBloqueo.Visible = Ver
 168             FrmMain.cVerBloqueos.Visible = Ver
-
                 Dim i As Integer
 
 170             For i = 0 To 3
@@ -285,21 +282,15 @@ End Sub
 '
 ' @param Numero Indica la funcion a Filtrar
 Public Sub Filtrar(ByVal Numero As Byte)
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 26/05/06
         '*************************************************
         On Error GoTo Filtrar_Err
-
         Dim vMaximo As Integer
-
         Dim vDatos  As String
-
         Dim NumI    As Integer
-
         Dim i       As Integer
-
         Dim j       As Integer
 
 100     If FrmMain.cFiltro(Numero).ListCount > 5 Then
@@ -372,13 +363,11 @@ Filtrar_Err:
 End Sub
 
 Public Function DameGrhIndex(ByVal GrhIn As Long) As Long
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo DameGrhIndex_Err
-
 100     DameGrhIndex = SupData(GrhIn).Grh
 
 102     If SupData(GrhIn).Width > 0 Then
@@ -401,7 +390,6 @@ DameGrhIndex_Err:
 End Function
 
 Public Sub fPreviewGrh(ByVal GrhIn As Long)
-
         '*************************************************
         'Author: Unkwown
         'Last modified: 22/05/06
@@ -436,23 +424,18 @@ End Sub
 ' Indica la accion de mostrar Vista Previa de la Superficie seleccionada
 '
 Public Sub VistaPreviaDeSup()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 26/05/06
         '*************************************************
         On Error Resume Next
-
         Dim SR  As RECT, DR As RECT
-
         Dim aux As Long
-
         Dim Tem As Long
-
         Dim w   As Long, h As Long
 
 100     If CurrentGrh.grhindex = 0 Then Exit Sub
-102     frmGrafico.ShowPic = frmGrafico.PICTURE1
+102     frmGrafico.ShowPic = frmGrafico.Picture1
 
 104     If frmConfigSup.MOSAICO = vbUnchecked Then
 106         DR.Left = 0
@@ -472,13 +455,9 @@ Public Sub VistaPreviaDeSup()
 130         aux = Val(FrmMain.cGrh.Text) + (((1 + 1) Mod h) * w) + ((1 + 1) Mod w)
 132         Call Grh_Render_To_Hdc(FrmMain.PreviewGrh, (aux), 0, 0, False)
         Else
-
             Dim X    As Integer, y As Integer, j As Integer, i As Integer
-
             Dim ww   As Integer, hh As Integer
-
             Dim Cont As Integer
-
 134         hh = Val(frmConfigSup.mLargo)
 136         ww = Val(frmConfigSup.mAncho)
 138         Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0)

@@ -278,13 +278,11 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdCerrar_Click()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdCerrar_Click_Err
-
 100     Unload Me
         Exit Sub
 cmdCerrar_Click_Err:
@@ -298,15 +296,12 @@ End Sub
 '   Genera el informe de Objetos
 '
 Private Sub ActalizarObjetos()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -333,15 +328,12 @@ End Sub
 '   Genera el informe de NPCs
 '
 Private Sub ActalizarNPCs()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -370,15 +362,12 @@ Private Sub ActalizarNPCs()
 End Sub
 
 Private Sub ActalizarCapa2()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -402,15 +391,12 @@ Private Sub ActalizarCapa2()
 End Sub
 
 Private Sub ActalizarCapa1()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -434,15 +420,12 @@ Private Sub ActalizarCapa1()
 End Sub
 
 Private Sub ActalizarCapa3()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -466,15 +449,12 @@ Private Sub ActalizarCapa3()
 End Sub
 
 Private Sub ActalizarCapa4()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -501,15 +481,12 @@ End Sub
 '   Genera el informe de Translados
 '
 Private Sub ActalizarTranslados()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -543,13 +520,11 @@ Private Sub ActalizarTranslados()
 End Sub
 
 Private Sub cmdNPCs_Click()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdNPCs_Click_Err
-
 100     Call ActalizarNPCs
         Exit Sub
 cmdNPCs_Click_Err:
@@ -560,13 +535,11 @@ cmdNPCs_Click_Err:
 End Sub
 
 Private Sub cmdObjetos_Click()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdObjetos_Click_Err
-
 100     Call ActalizarObjetos
         Exit Sub
 cmdObjetos_Click_Err:
@@ -577,13 +550,11 @@ cmdObjetos_Click_Err:
 End Sub
 
 Private Sub cmdTranslados_Click()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdTranslados_Click_Err
-
 100     Call ActalizarTranslados
         Exit Sub
 cmdTranslados_Click_Err:
@@ -594,9 +565,7 @@ cmdTranslados_Click_Err:
 End Sub
 
 Private Sub lvButtons_H1_Click()
-
         On Error GoTo lvButtons_H1_Click_Err
-
 100     Call ActalizarCapa2
         Exit Sub
 lvButtons_H1_Click_Err:
@@ -607,9 +576,7 @@ lvButtons_H1_Click_Err:
 End Sub
 
 Private Sub lvButtons_H2_Click()
-
         On Error GoTo lvButtons_H2_Click_Err
-
 100     Call ActalizarCapa1
         Exit Sub
 lvButtons_H2_Click_Err:
@@ -620,9 +587,7 @@ lvButtons_H2_Click_Err:
 End Sub
 
 Private Sub lvButtons_H3_Click()
-
         On Error GoTo lvButtons_H3_Click_Err
-
 100     Call ActalizarCapa3
         Exit Sub
 lvButtons_H3_Click_Err:
@@ -633,9 +598,7 @@ lvButtons_H3_Click_Err:
 End Sub
 
 Private Sub lvButtons_H4_Click()
-
         On Error GoTo lvButtons_H4_Click_Err
-
 100     Call ActalizarCapa4
         Exit Sub
 lvButtons_H4_Click_Err:

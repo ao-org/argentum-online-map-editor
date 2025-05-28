@@ -32,9 +32,7 @@ Public Sub IniciarDirectSound()
         'Last modified: 20/05/06
         '*************************************************
 100     Err.Clear
-
         On Error GoTo fin
-
         '<----------------Direct Music--------------->
 102     Set Perf = DirectX.DirectMusicPerformanceCreate()
 104     Call Perf.Init(Nothing, 0)

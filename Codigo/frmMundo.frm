@@ -243,23 +243,18 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
 Private Const TILE_SIZE = 27
 
 Public Sub cmdCommand1_Click()
-
         Dim precarga As Picture
-
         Dim Pos_x    As Integer
-
         Dim Pos_y    As Integer
-
         'de donde saco los mapas?
         Dim i        As Integer
 
 100     For i = 1 To Mundo(MundoSeleccionado).Alto * Mundo(MundoSeleccionado).Ancho
 102         Set precarga = LoadPicture(App.Path & "\render\mapa" & Mundo(MundoSeleccionado).MapIndice(i) & ".bmp")
-104         PICTURE1.PaintPicture precarga, Pos_x, Pos_y
+104         Picture1.PaintPicture precarga, Pos_x, Pos_y
 106         Pos_x = Pos_x + TILE_SIZE
 
 108         If i Mod Mundo(MundoSeleccionado).Ancho = 0 Then
@@ -273,10 +268,8 @@ Public Sub cmdCommand1_Click()
 End Sub
 
 Private Sub cmdExportarPlano_Click()
-
         Dim Imagen As IPictureDisp
-
-100     Set Imagen = PICTURE1.image
+100     Set Imagen = Picture1.image
 102     SavePicture Imagen, App.Path & "\recursos\exportacion\mapa" & MundoSeleccionado & ".bmp"
 104     SavePicture Imagen, App.Path & "\..\Recursos\interface\mapa" & MundoSeleccionado & ".bmp"
 106     MsgBox ("Se han guardado los cambios.")
@@ -285,13 +278,9 @@ Private Sub cmdExportarPlano_Click()
 End Sub
 
 Private Sub cmdGrabarWorldData_Click()
-
         Dim i       As Integer
-
         Dim j       As Byte
-
         Dim Manager As clsIniManager
-
 100     Set Manager = New clsIniManager
 102     Call Manager.Initialize(MapFile)
 104     Call Manager.ChangeValue("INIT", "TotalWorlds", TotalWorlds)
@@ -316,22 +305,22 @@ Private Sub Combo1_Click()
 100     MundoSeleccionado = FrmMundo.Combo1.ListIndex + 1
 102     FrmMundo.txtancho = Mundo(MundoSeleccionado).Ancho
 104     FrmMundo.txtalto = Mundo(MundoSeleccionado).Alto
-106     PICTURE1.BackColor = vbBlack
+106     Picture1.BackColor = vbBlack
         'picture1.Refresh
-108     PICTURE1.ScaleMode = 3
-110     PICTURE1.Height = Mundo(MundoSeleccionado).Alto * TILE_SIZE
-112     PICTURE1.Width = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
+108     Picture1.ScaleMode = 3
+110     Picture1.Height = Mundo(MundoSeleccionado).Alto * TILE_SIZE
+112     Picture1.Width = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
 114     FrmMundo.cmdCommand1_Click
 
 End Sub
 
 Private Sub Form_Load()
 100     Call CargarWorldData
-102     PICTURE1.ScaleMode = 3
-104     PICTURE1.Height = Mundo(MundoSeleccionado).Alto * TILE_SIZE
-106     PICTURE1.Width = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
-108     PICTURE1.ScaleHeight = Mundo(MundoSeleccionado).Alto * TILE_SIZE
-110     PICTURE1.ScaleWidth = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
+102     Picture1.ScaleMode = 3
+104     Picture1.Height = Mundo(MundoSeleccionado).Alto * TILE_SIZE
+106     Picture1.Width = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
+108     Picture1.ScaleHeight = Mundo(MundoSeleccionado).Alto * TILE_SIZE
+110     Picture1.ScaleWidth = Mundo(MundoSeleccionado).Ancho * TILE_SIZE
 
 End Sub
 
@@ -358,13 +347,9 @@ Private Sub Picture1_MouseDown(Button As Integer, _
                                X As Single, _
                                y As Single)
 100     lblAllies.Visible = True
-
         Dim POSX As Integer
-
         Dim PosY As Integer
-
         Dim Mapa As Integer
-
 102     MouseBoton = Button
 104     MouseShift = Shift
         ' Para obtener las coordenadas (x, y) del "slot" divido la posición del cursor

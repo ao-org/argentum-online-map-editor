@@ -187,7 +187,6 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdAceptar_Click()
-
         On Error GoTo cmdAceptar_Click_Err
 
         '*************************************************
@@ -217,13 +216,11 @@ cmdAceptar_Click_Err:
 End Sub
 
 Private Sub cmdCerrar_Click()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdCerrar_Click_Err
-
 100     Unload Me
         Exit Sub
 cmdCerrar_Click_Err:
@@ -234,13 +231,11 @@ cmdCerrar_Click_Err:
 End Sub
 
 Private Sub cmdDetener_Click()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo cmdDetener_Click_Err
-
 100     FrmMain.TimAutoGuardarMapa.Enabled = False
 102     FrmMain.mnuAutoGuardarMapas.Checked = False
 104     Unload Me
@@ -253,13 +248,11 @@ cmdDetener_Click_Err:
 End Sub
 
 Private Sub Form_Load()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Form_Load_Err
-
 100     cmbMinutos.Text = bAutoGuardarMapa
         Exit Sub
 Form_Load_Err:

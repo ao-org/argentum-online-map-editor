@@ -243,21 +243,13 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Private Sub cmdAgregar_Click()
-
         Dim iniFilePath   As String
-
         Dim grhNumber     As Long
-
         Dim fileContent   As String
-
         Dim newContent    As String
-
         Dim fileNumber    As Integer
-
         Dim Index         As Long
-
         Dim agregarNumero As Boolean
-
 100     iniFilePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
 102     grhNumber = txtGrh3bloq.Text
 
@@ -310,21 +302,13 @@ Private Sub cmdAgregar_Click()
 End Sub
 
 Private Sub cmdAgregarGHR_Click()
-
         Dim iniFilePath   As String
-
         Dim grhNumber     As Long
-
         Dim fileContent   As String
-
         Dim newContent    As String
-
         Dim fileNumber    As Integer
-
         Dim Index         As Long
-
         Dim agregarNumero As Boolean
-
 100     iniFilePath = App.Path & "\..\AO20WEReyarB\BloqEnXY.ini"
 102     grhNumber = TxtAgregar.Text
 
@@ -382,15 +366,10 @@ Private Sub cmdCerrar_Click()
 End Sub
 
 Private Sub CmdEliminar_Click()
-
         Dim filePath    As String
-
         Dim searchValue As String
-
         Dim fileContent As String
-
         Dim newValue    As String
-
         ' Obtener la ruta del archivo
 100     filePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
         ' Obtener el valor a buscar y eliminar
@@ -422,15 +401,10 @@ Private Sub CmdEliminar_Click()
 End Sub
 
 Private Sub cmdEliminarGRH_Click()
-
         Dim filePath    As String
-
         Dim searchValue As String
-
         Dim fileContent As String
-
         Dim newValue    As String
-
         ' Obtener la ruta del archivo
 100     filePath = App.Path & "\..\AO20WEReyarB\BloqEnXY.ini"
         ' Obtener el valor a buscar y eliminar

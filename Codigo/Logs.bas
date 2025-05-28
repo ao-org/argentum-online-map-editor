@@ -2,7 +2,6 @@ Attribute VB_Name = "Logs"
 Option Explicit
 
 Private Type UltimoError
-
     Componente As String
     Contador As Byte
     ErrorCode As Long
@@ -14,8 +13,7 @@ Private HistorialError As UltimoError
 Public Sub RegistrarError(ByVal Numero As Long, _
                           ByVal Descripcion As String, _
                           ByVal Componente As String, _
-                          Optional ByVal Linea As Integer)
-
+                          Optional ByVal linea As Integer)
         '**********************************************************
         'Author: Jopi
         'Guarda una descripcion detallada del error en Errores.log
@@ -39,13 +37,12 @@ Public Sub RegistrarError(ByVal Numero As Long, _
 
         'Registramos el error en Errores.log
 112     Dim File As Integer: File = FreeFile
-
 114     Open App.Path & "\logs\Errores.log" For Append As #File
 116     Print #File, "Error: " & Numero
 118     Print #File, "Descripcion: " & Descripcion
 
-120     If LenB(Linea) <> 0 Then
-122         Print #File, "Linea: " & Linea
+120     If LenB(linea) <> 0 Then
+122         Print #File, "Linea: " & linea
 
         End If
 
@@ -53,10 +50,10 @@ Public Sub RegistrarError(ByVal Numero As Long, _
 126     Print #File, "Fecha y Hora: " & Date$ & "-" & Time$
 128     Print #File, vbNullString
 130     Close #File
-'132     Debug.Print "Error: " & Numero & vbNewLine & "Descripcion: " & Descripcion & vbNewLine & "Componente: " & Componente & vbNewLine & "Fecha y Hora: " & Date$ & "-" & Time$ & vbNewLine
+        '132     Debug.Print "Error: " & Numero & vbNewLine & "Descripcion: " & Descripcion & vbNewLine & "Componente: " & Componente & vbNewLine & "Fecha y Hora: " & Date$ & "-" & Time$ & vbNewLine
         Exit Sub
 EH:
-134     Close #File
-'136     Debug.Print "Error: " & Numero & vbNewLine & "Descripcion: " & Descripcion & vbNewLine & "Componente: " & Componente & vbNewLine & "Fecha y Hora: " & Date$ & "-" & Time$ & vbNewLine
+132     Close #File
 
+        '136     Debug.Print "Error: " & Numero & vbNewLine & "Descripcion: " & Descripcion & vbNewLine & "Componente: " & Componente & vbNewLine & "Fecha y Hora: " & Date$ & "-" & Time$ & vbNewLine
 End Sub

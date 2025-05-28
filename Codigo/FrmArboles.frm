@@ -135,11 +135,8 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub Form_Load()
-
         On Error GoTo Form_Load_Err
-
         Dim lR As Long
-
 100     lR = SetTopMostWindow(FrmArboles.hWnd, True)
         Exit Sub
 Form_Load_Err:
@@ -150,40 +147,24 @@ Form_Load_Err:
 End Sub
 
 Private Sub Insertar_Click()
-
         On Error GoTo Insertar_Click_Err
-
         Dim cantidad As Long
-
         Dim bloquear As Byte
-
         Dim objeto   As Long
-
         Dim X        As Byte
-
         Dim y        As Byte
-
         Dim i        As Long
-
         Dim BuscarX  As Byte
-
         Dim BuscarY  As Byte
-
         Dim poner    As Boolean
-
 100     cantidad = Text1.Text
 
 102     If cantidad <= 0 Then Exit Sub
 104     bloquear = check1
-
         Dim minx As Byte
-
         Dim maxx As Byte
-
         Dim miny As Byte
-
         Dim maxy As Byte
-
 106     maxy = 8
 108     miny = 8
 110     minx = 8

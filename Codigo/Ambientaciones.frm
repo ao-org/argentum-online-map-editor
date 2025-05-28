@@ -653,9 +653,7 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cCapas_Click()
-
         On Error GoTo cCapas_Click_Err
-
 100     FrmMain.cCapas.ListIndex = cCapas.ListIndex
         Exit Sub
 cCapas_Click_Err:
@@ -666,11 +664,8 @@ cCapas_Click_Err:
 End Sub
 
 Private Sub Combo1_Click()
-
         On Error GoTo Combo1_Click_Err
-
 100     List1.Clear
-
         Dim i As Long
 
 102     For i = 1 To AmbientacionesTotal
@@ -691,21 +686,13 @@ Combo1_Click_Err:
 End Sub
 
 Private Sub Command1_Click()
-
         On Error GoTo Command1_Click_Err
-
         Dim cantidad As Long
-
         Dim bloquear As Byte
-
         Dim objeto   As Long
-
         Dim X        As Byte
-
         Dim y        As Byte
-
         Dim i        As Long
-
 100     cantidad = Text1.Text
 
 102     If cantidad <= 0 Then Exit Sub
@@ -737,9 +724,7 @@ Command1_Click_Err:
 End Sub
 
 Private Sub Form_Load()
-
         On Error GoTo Form_Load_Err
-
 100     Call LeerAmbientaciones
 102     Combo1.ListIndex = 0
         Exit Sub
@@ -751,7 +736,6 @@ Form_Load_Err:
 End Sub
 
 Private Sub List1_Click()
-
         On Error GoTo List1_Click_Err
 
 100     If FrmMain.cSeleccionarSuperficie.Enabled = False Then
@@ -762,11 +746,9 @@ Private Sub List1_Click()
         End If
 
 108     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
-
         Dim Index As Long
-
 110     Index = ReadField(2, List1.List(List1.ListIndex), Asc("#"))
-112     Call Grh_Render_To_HdcPNG(AmbientacionesForm.picture1, Ambientaciones(Index).grhindex, 0, 0, False)
+112     Call Grh_Render_To_HdcPNG(AmbientacionesForm.Picture1, Ambientaciones(Index).grhindex, 0, 0, False)
 114     frmConfigSup.MOSAICO.Value = vbUnchecked
 116     frmConfigSup.mAncho.Text = "0"
 118     frmConfigSup.mLargo.Text = "0"
@@ -785,11 +767,8 @@ List1_Click_Err:
 End Sub
 
 Private Sub List1_DblClick()
-
         On Error GoTo List1_DblClick_Err
-
         Dim Index As Long
-
 100     Call FrmMain.SelectPanel_Click(0)
 102     modPaneles.VerFuncion 0, True
 104     FrmMain.cSeleccionarSuperficie.Enabled = True
@@ -804,9 +783,7 @@ List1_DblClick_Err:
 End Sub
 
 Private Sub Option1_Click()
-
         On Error GoTo Option1_Click_Err
-
 100     tp1(0).Tag = "357"
 102     tp1(1).Tag = "366"
 104     tp1(2).Tag = "359"
@@ -834,9 +811,7 @@ Option1_Click_Err:
 End Sub
 
 Private Sub Option2_Click()
-
         On Error GoTo Option2_Click_Err
-
 100     tp1(0).Tag = "369"
 102     tp1(1).Tag = "374"
 104     tp1(2).Tag = "371"
@@ -864,9 +839,7 @@ Option2_Click_Err:
 End Sub
 
 Private Sub Option3_Click()
-
         On Error GoTo Option3_Click_Err
-
 100     tp1(0).Tag = "658"
 102     tp1(1).Tag = "667"
 104     tp1(2).Tag = "660"

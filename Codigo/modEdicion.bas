@@ -68,14 +68,12 @@ Public Sub General_Var_Write(ByVal File As String, _
                              ByVal Main As String, _
                              ByVal var As String, _
                              ByVal Value As String)
-
         '*****************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 10/07/2002
         'Writes a var to a text file
         '*****************************************************************
         On Error GoTo General_Var_Write_Err
-
 100     writeprivateprofilestring Main, var, Value, File
         Exit Sub
 General_Var_Write_Err:
@@ -88,22 +86,16 @@ End Sub
 Public Function General_Var_Get(ByVal File As String, _
                                 ByVal Main As String, _
                                 ByVal var As String) As String
-
         '*****************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 10/07/2002
         'Get a var to from a text file
         '*****************************************************************
         On Error GoTo General_Var_Get_Err
-
         Dim L        As Long
-
         Dim char     As String
-
         Dim sSpaces  As String 'Input that the program will retrieve
-
         Dim szReturn As String 'Default value if the string is not found
-
 100     szReturn = ""
 102     sSpaces = Space$(5000)
 104     GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), File
@@ -121,13 +113,11 @@ End Function
 ' Vacia el Deshacer
 '
 Public Sub Deshacer_Clear()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 15/10/06
         '*************************************************
         On Error GoTo Deshacer_Clear_Err
-
         Dim i As Integer
 
         ' Vacio todos los campos afectados
@@ -148,7 +138,6 @@ End Sub
 ' Agrega un Deshacer
 '
 Public Sub Deshacer_Add(ByVal Desc As String)
-
         On Error GoTo Deshacer_Add_Err
 
         '*************************************************
@@ -156,11 +145,8 @@ Public Sub Deshacer_Add(ByVal Desc As String)
         'Last modified: 16/10/06
         '*************************************************
 100     If FrmMain.mnuUtilizarDeshacer.Checked = False Then Exit Sub
-
         Dim i As Integer
-
         Dim F As Integer
-
         Dim j As Integer
 
         ' Desplazo todos los deshacer uno hacia atras
@@ -195,23 +181,16 @@ End Sub
 ' Deshacer un paso del Deshacer
 '
 Public Sub Deshacer_Recover()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 15/10/06
         '*************************************************
         On Error GoTo Deshacer_Recover_Err
-
         Dim i       As Integer
-
         Dim F       As Integer
-
         Dim j       As Integer
-
         Dim Body    As Integer
-
         Dim Head    As Integer
-
         Dim Heading As Byte
 
 100     If MapData_Deshacer_Info(1).Libre = False Then
@@ -284,7 +263,6 @@ End Sub
 '
 ' @return   Nos devuelve si acepta o no el cambio
 Private Function EditWarning() As Boolean
-
         On Error GoTo EditWarning_Err
 
         '*************************************************
@@ -310,15 +288,12 @@ End Function
 ' Bloquea los Bordes del Mapa
 '
 Public Sub Bloquear_Bordes()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Bloquear_Bordes_Err
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -337,35 +312,33 @@ Public Sub Bloquear_Bordes()
 114                 MapInfo.Changed = 1
 
                 End If
-                
-                Call ModificarMapa(X, y)
 
-
-116         Next X
-118     Next y
+116             Call ModificarMapa(X, y)
+118         Next X
+120     Next y
 
         ' Bloqueo las 4 esquinitas ReyarB
-120     If MapData(13, 10).TileExit.Map = 0 Then
-122         MapData(13, 10).Blocked = &HF
-124         MapInfo.Changed = 1
+122     If MapData(13, 10).TileExit.Map = 0 Then
+124         MapData(13, 10).Blocked = &HF
+126         MapInfo.Changed = 1
 
         End If
 
-126     If MapData(13, 91).TileExit.Map = 0 Then
-128         MapData(13, 91).Blocked = &HF
-130         MapInfo.Changed = 1
+128     If MapData(13, 91).TileExit.Map = 0 Then
+130         MapData(13, 91).Blocked = &HF
+132         MapInfo.Changed = 1
 
         End If
 
-132     If MapData(88, 10).TileExit.Map = 0 Then
-134         MapData(88, 10).Blocked = &HF
-136         MapInfo.Changed = 1
+134     If MapData(88, 10).TileExit.Map = 0 Then
+136         MapData(88, 10).Blocked = &HF
+138         MapInfo.Changed = 1
 
         End If
 
-138     If MapData(88, 91).TileExit.Map = 0 Then
-140         MapData(88, 91).Blocked = &HF
-142         MapInfo.Changed = 1
+140     If MapData(88, 91).TileExit.Map = 0 Then
+142         MapData(88, 91).Blocked = &HF
+144         MapInfo.Changed = 1
 
         End If
 
@@ -384,479 +357,392 @@ Public Sub Bloquear_Bordes()
         '    MapData(88, 91).TileExit.Map = 0
         '    MapData(88, 91).TileExit.X = 0
         '    MapData(88, 91).TileExit.y = 0
-144     Call DibujarMiniMapa
+146     Call DibujarMiniMapa
         'Set changed flag
         Exit Sub
 Bloquear_Bordes_Err:
-146     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Bloquear_Bordes", Erl)
+148     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Bloquear_Bordes", Erl)
 
-148     Resume Next
+150     Resume Next
 
 End Sub
+
 Sub ModificarMapa(X As Integer, y As Integer)
-    Select Case MapData(X, y).Graphic(2).grhindex
-        Case 7278
-            If MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y).Trigger <> 18 Then
-                MapData(X, y).Graphic(1).grhindex = 1505
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X, y).Trigger = 18
-                MapInfo.Changed = 1
-            End If
 
-        Case 7265
-            If MapData(X - 2, y - 1).Graphic(1).grhindex <> 7704 Or _
-                MapData(X - 1, y - 1).Graphic(1).grhindex <> 7704 Or _
-                MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-                MapData(X + 1, y - 1).Graphic(1).grhindex <> 7704 Or _
-                MapData(X - 2, y).Graphic(1).grhindex <> 1505 Or _
-                MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or _
-                MapData(X, y).Graphic(1).grhindex <> 1505 Or _
-                MapData(X + 1, y).Graphic(1).grhindex <> 1505 Or _
-                MapData(X, y).Trigger <> 18 Then
-                    
-                MapData(X - 2, y - 1).Graphic(1).grhindex = 7704
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 7704
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 7704
-                MapData(X - 2, y).Graphic(1).grhindex = 1505
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 1505
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y).Trigger = 18
-                MapInfo.Changed = 1
-            
-            End If
+100     Select Case MapData(X, y).Graphic(2).grhindex
 
-        Case 7275
-            If MapData(X - 1, y - 1).Graphic(1).grhindex <> 7704 Or _
-                MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-                MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or _
-                MapData(X, y).Graphic(1).grhindex <> 7704 Then
-                
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 7704
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapInfo.Changed = 1
-            End If
-        Case 7277
-            If MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Then
-        
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y - 1).Graphic(1).grhindex = 1505
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapInfo.Changed = 1
-            End If
-        
-        Case 7276
-            If MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Then
-        
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X - 1, y).Graphic(1).grhindex = 7704
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapInfo.Changed = 1
-            End If
-        
-        Case 7251
-            If MapData(X - 1, y - 3).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y - 2).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y - 3).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y - 2).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Then
-        
-                MapData(X - 1, y - 3).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 2).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y - 3).Graphic(1).grhindex = 7704
-                MapData(X, y - 2).Graphic(1).grhindex = 7704
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapInfo.Changed = 1
-            End If
-        
-        Case 7272
-            If MapData(X - 2, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 2, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 7704 Then
-        
-                MapData(X - 2, y - 1).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y - 1).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X - 2, y).Graphic(1).grhindex = 7704
-                MapData(X - 1, y).Graphic(1).grhindex = 7704
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapData(X + 1, y).Graphic(1).grhindex = 7704
-                MapInfo.Changed = 1
-            End If
-        
-        Case 85483
-            If MapData(X - 2, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 2, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 7704 Then
-        
-                MapData(X - 2, y - 1).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y - 1).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X - 2, y).Graphic(1).grhindex = 7704
-                MapData(X - 1, y).Graphic(1).grhindex = 7704
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapData(X + 1, y).Graphic(1).grhindex = 7704
-                MapInfo.Changed = 1
-            End If
-        
-        Case 7274
-            If MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 7704 Then
-        
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapData(X + 1, y).Graphic(1).grhindex = 7704
-                MapInfo.Changed = 1
-            End If
-        
-        Case 7279
-            If MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
-        
-                MapData(X, y - 1).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapInfo.Changed = 1
-            End If
-        
-        Case 7280
-            If MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Trigger <> 18 Then
-        
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 1505
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y).Trigger = 18
-                MapInfo.Changed = 1
-            End If
-        
-        Case 7273
-            If MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
-        
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 7704
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapInfo.Changed = 1
-            End If
-        
-        Case 7258
-            If MapData(X, y - 3).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y - 2).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y - 3).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 2).Graphic(1).grhindex <> 1517 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
-        
-                MapData(X, y - 3).Graphic(1).grhindex = 7704
-                MapData(X, y - 2).Graphic(1).grhindex = 7704
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapData(X + 1, y - 3).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 2).Graphic(1).grhindex = 1517
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapInfo.Changed = 1
-            End If
-            
-        Case 85480
-            If MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y - 1).Graphic(1).grhindex <> 1517 Or _
-               MapData(X, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 7704 Then
-        
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1517
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapInfo.Changed = 1
-            End If
-            
-        Case 85482
-            If MapData(X, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 1517 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X - 1, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y).Trigger <> 18 Then
-        
-                MapData(X, y).Graphic(1).grhindex = 1505
-                MapData(X - 1, y).Graphic(1).grhindex = 1517
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 7704
-                MapData(X, y).Trigger = 18
-                MapInfo.Changed = 1
-            End If
-            
-        Case 85481
-            If MapData(X, y).Graphic(1).grhindex <> 7704 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1517 Then
-        
-                MapData(X, y).Graphic(1).grhindex = 7704
-                MapData(X, y - 1).Graphic(1).grhindex = 7704
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1517
-                MapInfo.Changed = 1
-            End If
+            Case 7278
 
-        Case 26161
-            If MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1517 Or MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X, y).Trigger <> 18 Then
-                MapData(X, y).Graphic(1).grhindex = 1505
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1517
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X, y).Trigger = 18
-                MapInfo.Changed = 1
-            End If
+102             If MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y).Trigger <> 18 Then
+104                 MapData(X, y).Graphic(1).grhindex = 1505
+106                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+108                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
+110                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+112                 MapData(X, y).Trigger = 18
+114                 MapInfo.Changed = 1
 
-        Case 22329
-            If MapData(X - 2, y - 1).Graphic(1).grhindex <> 21346 Or _
-                MapData(X - 1, y - 1).Graphic(1).grhindex <> 21346 Or _
-                MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or _
-                MapData(X + 1, y - 1).Graphic(1).grhindex <> 21346 Or _
-                MapData(X - 2, y).Graphic(1).grhindex <> 1505 Or _
-                MapData(X - 1, y).Graphic(1).grhindex <> 1517 Or _
-                MapData(X, y).Graphic(1).grhindex <> 1505 Or _
-                MapData(X + 1, y).Graphic(1).grhindex <> 1517 Or _
-                MapData(X, y).Trigger <> 18 Then
-                    
-                MapData(X - 2, y - 1).Graphic(1).grhindex = 21346
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 21346
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 21346
-                MapData(X - 2, y).Graphic(1).grhindex = 1505
-                MapData(X - 1, y).Graphic(1).grhindex = 1517
-                MapData(X, y).Graphic(1).grhindex = 1505
-                MapData(X + 1, y).Graphic(1).grhindex = 1517
-                MapData(X, y).Trigger = 18
-                MapInfo.Changed = 1
-            
-            End If
+                End If
 
-        Case 22277
-            If MapData(X - 1, y - 1).Graphic(1).grhindex <> 21346 Or _
-                MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or _
-                MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or _
-                MapData(X, y).Graphic(1).grhindex <> 21346 Then
-                
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 21346
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapInfo.Changed = 1
-            End If
-        Case 22278
-            If MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 1517 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Graphic(1).grhindex <> 21346 Then
-        
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y - 1).Graphic(1).grhindex = 1517
-                MapData(X - 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapInfo.Changed = 1
-            End If
-        
-        Case 26150
-            If MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 21346 Then
-               MapData(X, y).Graphic(1).grhindex = 26150
-               
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X - 1, y).Graphic(1).grhindex = 21346
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapInfo.Changed = 1
-            End If
-        
-        Case 22274
-            If MapData(X - 1, y - 3).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y - 2).Graphic(1).grhindex <> 1517 Or _
-               MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 1517 Or _
-               MapData(X, y - 3).Graphic(1).grhindex <> 21346 Or _
-               MapData(X, y - 2).Graphic(1).grhindex <> 21346 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or _
-               MapData(X, y).Graphic(1).grhindex <> 21346 Then
-        
-                MapData(X - 1, y - 3).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 2).Graphic(1).grhindex = 1517
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X - 1, y).Graphic(1).grhindex = 1517
-                MapData(X, y - 3).Graphic(1).grhindex = 21346
-                MapData(X, y - 2).Graphic(1).grhindex = 21346
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapInfo.Changed = 1
-            End If
-        
-        Case 22330
-            If MapData(X - 2, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X - 1, y - 1).Graphic(1).grhindex <> 1517 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1517 Or _
-               MapData(X - 2, y).Graphic(1).grhindex <> 21346 Or _
-               MapData(X - 1, y).Graphic(1).grhindex <> 21346 Or _
-               MapData(X, y).Graphic(1).grhindex <> 21346 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 21346 Then
-        
-                MapData(X - 2, y - 1).Graphic(1).grhindex = 1505
-                MapData(X - 1, y - 1).Graphic(1).grhindex = 1517
-                MapData(X, y - 1).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1517
-                MapData(X - 2, y).Graphic(1).grhindex = 21346
-                MapData(X - 1, y).Graphic(1).grhindex = 21346
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapData(X + 1, y).Graphic(1).grhindex = 21346
-                MapInfo.Changed = 1
-            End If
-                
-        Case 22619
-            If MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Graphic(1).grhindex <> 21346 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 21346 Then
-        
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapData(X + 1, y).Graphic(1).grhindex = 21346
-                MapInfo.Changed = 1
-            End If
-        
-        Case 22279
-            If MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Graphic(1).grhindex <> 21346 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
-        
-                MapData(X, y - 1).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapInfo.Changed = 1
-            End If
-        
-        Case 26180
-            If MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X, y).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
-        
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X, y).Graphic(1).grhindex = 1505
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapData(X, y).Trigger = 18
-                MapInfo.Changed = 1
-            End If
-        
-        Case 22276
-            If MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 21346 Or _
-               MapData(X, y).Graphic(1).grhindex <> 21346 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
-        
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 21346
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapInfo.Changed = 1
-            End If
-        
-        Case 22275
-            If MapData(X, y - 3).Graphic(1).grhindex <> 21346 Or _
-               MapData(X, y - 2).Graphic(1).grhindex <> 21346 Or _
-               MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or _
-               MapData(X, y).Graphic(1).grhindex <> 21346 Or _
-               MapData(X + 1, y - 3).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 2).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or _
-               MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
-        
-                MapData(X, y - 3).Graphic(1).grhindex = 21346
-                MapData(X, y - 2).Graphic(1).grhindex = 21346
-                MapData(X, y - 1).Graphic(1).grhindex = 21346
-                MapData(X, y).Graphic(1).grhindex = 21346
-                MapData(X + 1, y - 3).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 2).Graphic(1).grhindex = 1505
-                MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
-                MapData(X + 1, y).Graphic(1).grhindex = 1505
-                MapInfo.Changed = 1
-            End If
-            
-            ' Modificaciones para otros valores de grhindex
-            ' Agrega aquí las modificaciones correspondientes para cada valor de grhindex
-        Case Else
-            ' No se realizan modificaciones para otros valores de grhindex
-    End Select
+116         Case 7265
+
+118             If MapData(X - 2, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X - 2, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Or MapData(X, y).Trigger <> 18 Then
+120                 MapData(X - 2, y - 1).Graphic(1).grhindex = 7704
+122                 MapData(X - 1, y - 1).Graphic(1).grhindex = 7704
+124                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+126                 MapData(X + 1, y - 1).Graphic(1).grhindex = 7704
+128                 MapData(X - 2, y).Graphic(1).grhindex = 1505
+130                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+132                 MapData(X, y).Graphic(1).grhindex = 1505
+134                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+136                 MapData(X, y).Trigger = 18
+138                 MapInfo.Changed = 1
+
+                End If
+
+140         Case 7275
+
+142             If MapData(X - 1, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 7704 Then
+144                 MapData(X - 1, y - 1).Graphic(1).grhindex = 7704
+146                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+148                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+150                 MapData(X, y).Graphic(1).grhindex = 7704
+152                 MapInfo.Changed = 1
+
+                End If
+
+154         Case 7277
+
+156             If MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 7704 Then
+158                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
+160                 MapData(X, y - 1).Graphic(1).grhindex = 1505
+162                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+164                 MapData(X, y).Graphic(1).grhindex = 7704
+166                 MapInfo.Changed = 1
+
+                End If
+
+168         Case 7276
+
+170             If MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X - 1, y).Graphic(1).grhindex <> 7704 Or MapData(X, y).Graphic(1).grhindex <> 7704 Then
+172                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
+174                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+176                 MapData(X - 1, y).Graphic(1).grhindex = 7704
+178                 MapData(X, y).Graphic(1).grhindex = 7704
+180                 MapInfo.Changed = 1
+
+                End If
+
+182         Case 7251
+
+184             If MapData(X - 1, y - 3).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 2).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X, y - 3).Graphic(1).grhindex <> 7704 Or MapData(X, y - 2).Graphic(1).grhindex <> 7704 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y).Graphic(1).grhindex <> 7704 Then
+186                 MapData(X - 1, y - 3).Graphic(1).grhindex = 1505
+188                 MapData(X - 1, y - 2).Graphic(1).grhindex = 1505
+190                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
+192                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+194                 MapData(X, y - 3).Graphic(1).grhindex = 7704
+196                 MapData(X, y - 2).Graphic(1).grhindex = 7704
+198                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+200                 MapData(X, y).Graphic(1).grhindex = 7704
+202                 MapInfo.Changed = 1
+
+                End If
+
+204         Case 7272
+
+206             If MapData(X - 2, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X - 2, y).Graphic(1).grhindex <> 7704 Or MapData(X - 1, y).Graphic(1).grhindex <> 7704 Or MapData(X, y).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y).Graphic(1).grhindex <> 7704 Then
+208                 MapData(X - 2, y - 1).Graphic(1).grhindex = 1505
+210                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
+212                 MapData(X, y - 1).Graphic(1).grhindex = 1505
+214                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+216                 MapData(X - 2, y).Graphic(1).grhindex = 7704
+218                 MapData(X - 1, y).Graphic(1).grhindex = 7704
+220                 MapData(X, y).Graphic(1).grhindex = 7704
+222                 MapData(X + 1, y).Graphic(1).grhindex = 7704
+224                 MapInfo.Changed = 1
+
+                End If
+
+226         Case 85483
+
+228             If MapData(X - 2, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X - 2, y).Graphic(1).grhindex <> 7704 Or MapData(X - 1, y).Graphic(1).grhindex <> 7704 Or MapData(X, y).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y).Graphic(1).grhindex <> 7704 Then
+230                 MapData(X - 2, y - 1).Graphic(1).grhindex = 1505
+232                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
+234                 MapData(X, y - 1).Graphic(1).grhindex = 1505
+236                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+238                 MapData(X - 2, y).Graphic(1).grhindex = 7704
+240                 MapData(X - 1, y).Graphic(1).grhindex = 7704
+242                 MapData(X, y).Graphic(1).grhindex = 7704
+244                 MapData(X + 1, y).Graphic(1).grhindex = 7704
+246                 MapInfo.Changed = 1
+
+                End If
+
+248         Case 7274
+
+250             If MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y).Graphic(1).grhindex <> 7704 Then
+252                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+254                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+256                 MapData(X, y).Graphic(1).grhindex = 7704
+258                 MapData(X + 1, y).Graphic(1).grhindex = 7704
+260                 MapInfo.Changed = 1
+
+                End If
+
+262         Case 7279
+
+264             If MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
+266                 MapData(X, y - 1).Graphic(1).grhindex = 1505
+268                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+270                 MapData(X, y).Graphic(1).grhindex = 7704
+272                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+274                 MapInfo.Changed = 1
+
+                End If
+
+276         Case 7280
+
+278             If MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Or MapData(X, y).Trigger <> 18 Then
+280                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+282                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+284                 MapData(X, y).Graphic(1).grhindex = 1505
+286                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+288                 MapData(X, y).Trigger = 18
+290                 MapInfo.Changed = 1
+
+                End If
+
+292         Case 7273
+
+294             If MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
+296                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+298                 MapData(X + 1, y - 1).Graphic(1).grhindex = 7704
+300                 MapData(X, y).Graphic(1).grhindex = 7704
+302                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+304                 MapInfo.Changed = 1
+
+                End If
+
+306         Case 7258
+
+308             If MapData(X, y - 3).Graphic(1).grhindex <> 7704 Or MapData(X, y - 2).Graphic(1).grhindex <> 7704 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y - 3).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 2).Graphic(1).grhindex <> 1517 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
+310                 MapData(X, y - 3).Graphic(1).grhindex = 7704
+312                 MapData(X, y - 2).Graphic(1).grhindex = 7704
+314                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+316                 MapData(X, y).Graphic(1).grhindex = 7704
+318                 MapData(X + 1, y - 3).Graphic(1).grhindex = 1505
+320                 MapData(X + 1, y - 2).Graphic(1).grhindex = 1517
+322                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+324                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+326                 MapInfo.Changed = 1
+
+                End If
+
+328         Case 85480
+
+330             If MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1517 Or MapData(X, y).Graphic(1).grhindex <> 7704 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Then
+332                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+334                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1517
+336                 MapData(X, y).Graphic(1).grhindex = 7704
+338                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+340                 MapInfo.Changed = 1
+
+                End If
+
+342         Case 85482
+
+344             If MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1517 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y).Trigger <> 18 Then
+346                 MapData(X, y).Graphic(1).grhindex = 1505
+348                 MapData(X - 1, y).Graphic(1).grhindex = 1517
+350                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+352                 MapData(X - 1, y - 1).Graphic(1).grhindex = 7704
+354                 MapData(X, y).Trigger = 18
+356                 MapInfo.Changed = 1
+
+                End If
+
+358         Case 85481
+
+360             If MapData(X, y).Graphic(1).grhindex <> 7704 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1517 Then
+362                 MapData(X, y).Graphic(1).grhindex = 7704
+364                 MapData(X, y - 1).Graphic(1).grhindex = 7704
+366                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+368                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1517
+370                 MapInfo.Changed = 1
+
+                End If
+
+372         Case 26161
+
+374             If MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1517 Or MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X, y).Trigger <> 18 Then
+376                 MapData(X, y).Graphic(1).grhindex = 1505
+378                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+380                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1517
+382                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+384                 MapData(X, y).Trigger = 18
+386                 MapInfo.Changed = 1
+
+                End If
+
+388         Case 22329
+
+390             If MapData(X - 2, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X - 2, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1517 Or MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y).Graphic(1).grhindex <> 1517 Or MapData(X, y).Trigger <> 18 Then
+392                 MapData(X - 2, y - 1).Graphic(1).grhindex = 21346
+394                 MapData(X - 1, y - 1).Graphic(1).grhindex = 21346
+396                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+398                 MapData(X + 1, y - 1).Graphic(1).grhindex = 21346
+400                 MapData(X - 2, y).Graphic(1).grhindex = 1505
+402                 MapData(X - 1, y).Graphic(1).grhindex = 1517
+404                 MapData(X, y).Graphic(1).grhindex = 1505
+406                 MapData(X + 1, y).Graphic(1).grhindex = 1517
+408                 MapData(X, y).Trigger = 18
+410                 MapInfo.Changed = 1
+
+                End If
+
+412         Case 22277
+
+414             If MapData(X - 1, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 21346 Then
+416                 MapData(X - 1, y - 1).Graphic(1).grhindex = 21346
+418                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+420                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+422                 MapData(X, y).Graphic(1).grhindex = 21346
+424                 MapInfo.Changed = 1
+
+                End If
+
+426         Case 22278
+
+428             If MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 1517 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 21346 Then
+430                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
+432                 MapData(X, y - 1).Graphic(1).grhindex = 1517
+434                 MapData(X - 1, y).Graphic(1).grhindex = 1505
+436                 MapData(X, y).Graphic(1).grhindex = 21346
+438                 MapInfo.Changed = 1
+
+                End If
+
+440         Case 26150
+
+442             If MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X - 1, y).Graphic(1).grhindex <> 21346 Then
+444                 MapData(X, y).Graphic(1).grhindex = 26150
+446                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+448                 MapData(X - 1, y).Graphic(1).grhindex = 21346
+450                 MapData(X, y).Graphic(1).grhindex = 21346
+452                 MapInfo.Changed = 1
+
+                End If
+
+454         Case 22274
+
+456             If MapData(X - 1, y - 3).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 2).Graphic(1).grhindex <> 1517 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1517 Or MapData(X, y - 3).Graphic(1).grhindex <> 21346 Or MapData(X, y - 2).Graphic(1).grhindex <> 21346 Or MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X, y).Graphic(1).grhindex <> 21346 Then
+458                 MapData(X - 1, y - 3).Graphic(1).grhindex = 1505
+460                 MapData(X - 1, y - 2).Graphic(1).grhindex = 1517
+462                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1505
+464                 MapData(X - 1, y).Graphic(1).grhindex = 1517
+466                 MapData(X, y - 3).Graphic(1).grhindex = 21346
+468                 MapData(X, y - 2).Graphic(1).grhindex = 21346
+470                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+472                 MapData(X, y).Graphic(1).grhindex = 21346
+474                 MapInfo.Changed = 1
+
+                End If
+
+476         Case 22330
+
+478             If MapData(X - 2, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1517 Or MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1517 Or MapData(X - 2, y).Graphic(1).grhindex <> 21346 Or MapData(X - 1, y).Graphic(1).grhindex <> 21346 Or MapData(X, y).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y).Graphic(1).grhindex <> 21346 Then
+480                 MapData(X - 2, y - 1).Graphic(1).grhindex = 1505
+482                 MapData(X - 1, y - 1).Graphic(1).grhindex = 1517
+484                 MapData(X, y - 1).Graphic(1).grhindex = 1505
+486                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1517
+488                 MapData(X - 2, y).Graphic(1).grhindex = 21346
+490                 MapData(X - 1, y).Graphic(1).grhindex = 21346
+492                 MapData(X, y).Graphic(1).grhindex = 21346
+494                 MapData(X + 1, y).Graphic(1).grhindex = 21346
+496                 MapInfo.Changed = 1
+
+                End If
+
+498         Case 22619
+
+500             If MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y).Graphic(1).grhindex <> 21346 Then
+502                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+504                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+506                 MapData(X, y).Graphic(1).grhindex = 21346
+508                 MapData(X + 1, y).Graphic(1).grhindex = 21346
+510                 MapInfo.Changed = 1
+
+                End If
+
+512         Case 22279
+
+514             If MapData(X, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
+516                 MapData(X, y - 1).Graphic(1).grhindex = 1505
+518                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+520                 MapData(X, y).Graphic(1).grhindex = 21346
+522                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+524                 MapInfo.Changed = 1
+
+                End If
+
+526         Case 26180
+
+528             If MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
+530                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+532                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+534                 MapData(X, y).Graphic(1).grhindex = 1505
+536                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+538                 MapData(X, y).Trigger = 18
+540                 MapInfo.Changed = 1
+
+                End If
+
+542         Case 22276
+
+544             If MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X, y).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
+546                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+548                 MapData(X + 1, y - 1).Graphic(1).grhindex = 21346
+550                 MapData(X, y).Graphic(1).grhindex = 21346
+552                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+554                 MapInfo.Changed = 1
+
+                End If
+
+556         Case 22275
+
+558             If MapData(X, y - 3).Graphic(1).grhindex <> 21346 Or MapData(X, y - 2).Graphic(1).grhindex <> 21346 Or MapData(X, y - 1).Graphic(1).grhindex <> 21346 Or MapData(X, y).Graphic(1).grhindex <> 21346 Or MapData(X + 1, y - 3).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 2).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X + 1, y).Graphic(1).grhindex <> 1505 Then
+560                 MapData(X, y - 3).Graphic(1).grhindex = 21346
+562                 MapData(X, y - 2).Graphic(1).grhindex = 21346
+564                 MapData(X, y - 1).Graphic(1).grhindex = 21346
+566                 MapData(X, y).Graphic(1).grhindex = 21346
+568                 MapData(X + 1, y - 3).Graphic(1).grhindex = 1505
+570                 MapData(X + 1, y - 2).Graphic(1).grhindex = 1505
+572                 MapData(X + 1, y - 1).Graphic(1).grhindex = 1505
+574                 MapData(X + 1, y).Graphic(1).grhindex = 1505
+576                 MapInfo.Changed = 1
+
+                End If
+
+                ' Modificaciones para otros valores de grhindex
+                ' Agrega aquí las modificaciones correspondientes para cada valor de grhindex
+578         Case Else
+
+                ' No se realizan modificaciones para otros valores de grhindex
+        End Select
+
 End Sub
 
 ''
 ' Coloca la superficie seleccionada al azar en el mapa
 '
 Public Sub Superficie_Azar()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error Resume Next
-
         Dim y       As Integer
-
         Dim X       As Integer
-
         Dim Cuantos As Integer
-
         Dim k       As Integer
 
 100     If Not MapaCargado Then
@@ -874,11 +760,8 @@ Public Sub Superficie_Azar()
 112             y = RandomNumber(10, 90)
 
 114             If frmConfigSup.MOSAICO.Value = vbChecked Then
-
                     Dim aux As Long
-
                     Dim dy  As Integer
-
                     Dim dX  As Integer
 
 116                 If frmConfigSup.DespMosaic.Value = vbChecked Then
@@ -903,9 +786,7 @@ Public Sub Superficie_Azar()
 136                     MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
 138                     InitGrh MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)), aux
                     Else
-
                         Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
-
 140                     tXX = X
 142                     tYY = y
 144                     desptile = 0
@@ -948,15 +829,12 @@ End Sub
 ' Coloca la superficie seleccionada en todos los bordes
 '
 Public Sub Superficie_Bordes()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Superficie_Bordes_Err
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -971,9 +849,7 @@ Public Sub Superficie_Bordes()
 
 108             If X < MinXBorder Or X > MaxXBorder Or y < MinYBorder Or y > MaxYBorder Then
 110                 If frmConfigSup.MOSAICO.Value = vbChecked Then
-
                         Dim aux As Long
-
 112                     aux = Val(FrmMain.cGrh.Text) + ((y Mod frmConfigSup.mLargo) * frmConfigSup.mAncho) + (X Mod frmConfigSup.mAncho)
 
 114                     If FrmMain.cInsertarBloqueo.Value = True Then
@@ -1037,15 +913,12 @@ End Sub
 ' Coloca la misma superficie seleccionada en todo el mapa
 '
 Public Sub Superficie_Todo()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Superficie_Todo_Err
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -1059,9 +932,7 @@ Public Sub Superficie_Todo()
 106         For X = XMinMapSize To XMaxMapSize
 
 108             If frmConfigSup.MOSAICO.Value = vbChecked Then
-
                     Dim aux As Long
-
 110                 aux = Val(FrmMain.cGrh.Text) + ((y Mod frmConfigSup.mLargo) * frmConfigSup.mAncho) + (X Mod frmConfigSup.mAncho)
 112                 MapData(X, y).Graphic(Val(FrmMain.cCapas.Text)).grhindex = aux
                     'Setup GRH
@@ -1092,15 +963,12 @@ End Sub
 '
 ' @param Valor Especifica el estado de Bloqueo que se asignara
 Public Sub Bloqueo_Todo(ByVal Valor As Byte)
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Bloqueo_Todo_Err
-
         Dim y As Integer
-
         Dim X As Integer
 
 100     If Not MapaCargado Then
@@ -1130,7 +998,6 @@ End Sub
 ' Borra todo el Mapa menos los Triggers
 '
 Public Sub Borrar_Mapa()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -1138,9 +1005,7 @@ Public Sub Borrar_Mapa()
         On Error GoTo Borrar_Mapa_Err
 
 100     If EditWarning Then Exit Sub
-
         Dim y As Integer
-
         Dim X As Integer
 
 102     If Not MapaCargado Then
@@ -1175,31 +1040,32 @@ Public Sub Borrar_Mapa()
 134             MapData(X, y).OBJInfo.Amount = 0
 136             MapData(X, y).ObjGrh.grhindex = 0
                 'Clear exits
-                
                 Dim BordeX As Integer, BordeY As Integer
-                BordeX = 12
-                BordeY = 9
-                If (y > YMinMapSize + BordeY And y < YMaxMapSize - BordeY) And (X > XMinMapSize + BordeX And X < XMaxMapSize - BordeX) Then
-138                 MapData(X, y).TileExit.Map = 0
-140                 MapData(X, y).TileExit.X = 0
-142                 MapData(X, y).TileExit.y = 0
-144                 InitGrh MapData(X, y).Graphic(1), 1
+138             BordeX = 12
+140             BordeY = 9
+
+142             If (y > YMinMapSize + BordeY And y < YMaxMapSize - BordeY) And (X > XMinMapSize + BordeX And X < XMaxMapSize - BordeX) Then
+144                 MapData(X, y).TileExit.Map = 0
+146                 MapData(X, y).TileExit.X = 0
+148                 MapData(X, y).TileExit.y = 0
+150                 InitGrh MapData(X, y).Graphic(1), 1
+
                 End If
-                
-146             MapData(X, y).luz.Rango = 0
-148             MapData(X, y).particle_Index = 0
-150             MapData(X, y).particle_group = 0
-152             MapData(X, y).Trigger = 0
-154         Next X
-156     Next y
+
+152             MapData(X, y).luz.Rango = 0
+154             MapData(X, y).particle_Index = 0
+156             MapData(X, y).particle_group = 0
+158             MapData(X, y).Trigger = 0
+160         Next X
+162     Next y
 
         'Set changed flag
-158     MapInfo.Changed = 1
+164     MapInfo.Changed = 1
         Exit Sub
 Borrar_Mapa_Err:
-160     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Borrar_Mapa", Erl)
+166     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Borrar_Mapa", Erl)
 
-162     Resume Next
+168     Resume Next
 
 End Sub
 
@@ -1208,17 +1074,13 @@ End Sub
 '
 ' @param Hostiles Indica si elimita solo hostiles o solo npcs no hostiles
 Public Sub Quitar_NPCs(ByVal Hostiles As Boolean)
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo Quitar_NPCs_Err
-
 100     modEdicion.Deshacer_Add "Quitar todos los NPCs" & IIf(Hostiles = True, " Hostiles", "") ' Hago deshacer
-
         Dim y As Integer
-
         Dim X As Integer
 
 102     For y = YMinMapSize To YMaxMapSize
@@ -1248,7 +1110,6 @@ End Sub
 ' Elimita todos los Objetos del mapa
 '
 Public Sub Quitar_Objetos()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -1257,9 +1118,7 @@ Public Sub Quitar_Objetos()
 
 100     If EditWarning Then Exit Sub
 102     modEdicion.Deshacer_Add "Quitar todos los Objetos" ' Hago deshacer
-
         Dim y As Integer
-
         Dim X As Integer
 
 104     For y = YMinMapSize To YMaxMapSize
@@ -1289,7 +1148,6 @@ End Sub
 ' Elimina todos los Triggers del mapa
 '
 Public Sub Quitar_Triggers()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -1298,9 +1156,7 @@ Public Sub Quitar_Triggers()
 
 100     If EditWarning Then Exit Sub
 102     modEdicion.Deshacer_Add "Quitar todos los Triggers" ' Hago deshacer
-
         Dim y As Integer
-
         Dim X As Integer
 
 104     For y = YMinMapSize To YMaxMapSize
@@ -1328,7 +1184,6 @@ End Sub
 ' Elimita todos los translados del mapa
 '
 Public Sub Quitar_Translados()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 16/10/06
@@ -1337,9 +1192,7 @@ Public Sub Quitar_Translados()
 
 100     If EditWarning Then Exit Sub
 102     modEdicion.Deshacer_Add "Quitar todos los Translados" ' Hago deshacer
-
         Dim y As Integer
-
         Dim X As Integer
 
 104     For y = YMinMapSize To YMaxMapSize
@@ -1369,7 +1222,6 @@ End Sub
 ' Elimita todo lo que se encuentre en los bordes del mapa
 '
 Public Sub Quitar_Bordes()
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -1377,12 +1229,10 @@ Public Sub Quitar_Bordes()
         On Error GoTo Quitar_Bordes_Err
 
 100     If EditWarning Then Exit Sub
-
         '*****************************************************************
         'Clears a border in a room with current GRH
         '*****************************************************************
         Dim y As Integer
-
         Dim X As Integer
 
 102     If Not MapaCargado Then
@@ -1438,7 +1288,6 @@ End Sub
 '
 ' @param Capa Especifica la capa
 Public Sub Quitar_Capa(ByVal Capa As Byte)
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
@@ -1446,12 +1295,10 @@ Public Sub Quitar_Capa(ByVal Capa As Byte)
         On Error GoTo Quitar_Capa_Err
 
 100     If EditWarning Then Exit Sub
-
         '*****************************************************************
         'Clears one layer
         '*****************************************************************
         Dim y As Integer
-
         Dim X As Integer
 
 102     If Not MapaCargado Then
@@ -1490,23 +1337,19 @@ End Sub
 ' @param tX Especifica la posicion X en el mapa
 ' @param tY Espeficica la posicion Y en el mapa
 Sub DobleClick(tX As Integer, tY As Integer)
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
         '*************************************************
         ' Selecciones
         On Error GoTo DobleClick_Err
-
 100     Seleccionando = False ' GS
 102     SeleccionIX = 0
 104     SeleccionIY = 0
 106     SeleccionFX = 0
 108     SeleccionFY = 0
-
         ' Translados
         Dim tTrans As WorldPos
-
 110     tTrans = MapData(tX, tY).TileExit
 
 112     If tTrans.Map > 0 Then
@@ -1539,7 +1382,6 @@ Sub DobleClick(tX As Integer, tY As Integer)
             End If
 
         Else
-
             'Para Harthaos
             Dim i As Integer
 
@@ -1586,25 +1428,17 @@ Sub ClickEdit(Button As Integer, _
               tX As Byte, _
               tY As Byte, _
               Optional ByVal Deshacer As Boolean = True)
-
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
         On Error GoTo ClickEdit_Err
-
         Dim loopc    As Integer
-
         Dim NPCIndex As Integer
-
         Dim objindex As Integer
-
         Dim Head     As Integer
-
         Dim Body     As Integer
-
         Dim Heading  As Byte
-
         Dim GHRVisor As Long
 
 100     If tY < 1 Or tY > 100 Then Exit Sub
@@ -1749,11 +1583,8 @@ Sub ClickEdit(Button As Integer, _
             '************** Place grh
 234         If FrmMain.cSeleccionarSuperficie.Value = True Then
 236             If frmConfigSup.MOSAICO.Value = vbChecked Then
-
                     Dim aux As Long
-
                     Dim dy  As Integer
-
                     Dim dX  As Integer
 
 238                 If frmConfigSup.DespMosaic.Value = vbChecked Then
@@ -1780,9 +1611,7 @@ Sub ClickEdit(Button As Integer, _
 
 262                     If Deshacer Then modEdicion.Deshacer_Add "Insertar Auto-Completar Superficie' Hago deshacer"
 264                     MapInfo.Changed = 1 'Set changed flag
-
                         Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
-
 266                     tXX = tX
 268                     tYY = tY
 270                     desptile = 0
@@ -1955,8 +1784,8 @@ Sub ClickEdit(Button As Integer, _
 460                 MapInfo.Changed = 1 'Set changed flag
 462                 MapData(tX, tY).NPCIndex = 0
 464                 Call EraseChar(MapData(tX, tY).CharIndex)
-'466                 Debug.Print "QUITAR NPC"
 
+                    '466                 Debug.Print "QUITAR NPC"
                     ' Call EraseChar(MapData(X, Y).CharIndex)
                     '  MapData(X, Y).NPCIndex = 0
                 End If
@@ -1964,22 +1793,22 @@ Sub ClickEdit(Button As Integer, _
             End If
 
             ' ***************** Control de Funcion de Objetos *****************
-468         If FrmMain.cInsertarFunc(2).Value = True Then ' Insertar Objeto
-470             If FrmMain.cNumFunc(2).Text > 0 Then
-472                 objindex = FrmMain.cNumFunc(2).Text
+466         If FrmMain.cInsertarFunc(2).Value = True Then ' Insertar Objeto
+468             If FrmMain.cNumFunc(2).Text > 0 Then
+470                 objindex = FrmMain.cNumFunc(2).Text
 
-474                 If MapData(tX, tY).OBJInfo.objindex <> objindex Or MapData(tX, tY).OBJInfo.Amount <> Val(FrmMain.cCantFunc(2).Text) Then
-476                     If Deshacer Then modEdicion.Deshacer_Add "Insertar Objeto" ' Hago deshacer
-478                     MapInfo.Changed = 1 'Set changed flag
-480                     InitGrh MapData(tX, tY).ObjGrh, ObjData(objindex).grhindex
-482                     MapData(tX, tY).OBJInfo.objindex = objindex
-484                     MapData(tX, tY).OBJInfo.Amount = Val(FrmMain.cCantFunc(2).Text)
+472                 If MapData(tX, tY).OBJInfo.objindex <> objindex Or MapData(tX, tY).OBJInfo.Amount <> Val(FrmMain.cCantFunc(2).Text) Then
+474                     If Deshacer Then modEdicion.Deshacer_Add "Insertar Objeto" ' Hago deshacer
+476                     MapInfo.Changed = 1 'Set changed flag
+478                     InitGrh MapData(tX, tY).ObjGrh, ObjData(objindex).grhindex
+480                     MapData(tX, tY).OBJInfo.objindex = objindex
+482                     MapData(tX, tY).OBJInfo.Amount = Val(FrmMain.cCantFunc(2).Text)
 
-486                     Select Case ObjData(objindex).ObjType
+484                     Select Case ObjData(objindex).ObjType
 
                             Case 4, 8, 10, 22 ' Arboles, Carteles, Foros, Yacimientos
-488                             MapData(tX, tY).Graphic(3) = MapData(tX, tY).ObjGrh
-490                             MapData(tX, tY).Blocked = &HF
+486                             MapData(tX, tY).Graphic(3) = MapData(tX, tY).ObjGrh
+488                             MapData(tX, tY).Blocked = &HF
 
                         End Select
 
@@ -1987,110 +1816,103 @@ Sub ClickEdit(Button As Integer, _
 
                 End If
 
-492         ElseIf FrmMain.cQuitarFunc(2).Value = True Then ' Quitar Objeto
+490         ElseIf FrmMain.cQuitarFunc(2).Value = True Then ' Quitar Objeto
 
-494             If MapData(tX, tY).OBJInfo.objindex <> 0 Or MapData(tX, tY).OBJInfo.Amount <> 0 Then
-496                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Objeto" ' Hago deshacer
-498                 MapInfo.Changed = 1 'Set changed flag
+492             If MapData(tX, tY).OBJInfo.objindex <> 0 Or MapData(tX, tY).OBJInfo.Amount <> 0 Then
+494                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Objeto" ' Hago deshacer
+496                 MapInfo.Changed = 1 'Set changed flag
 
-500                 If MapData(tX, tY).Graphic(3).grhindex = MapData(tX, tY).ObjGrh.grhindex Then MapData(tX, tY).Graphic(3).grhindex = 0
-502                 MapData(tX, tY).ObjGrh.grhindex = 0
-504                 MapData(tX, tY).OBJInfo.objindex = 0
-506                 MapData(tX, tY).OBJInfo.Amount = 0
-508                 MapData(tX, tY).Blocked = 0
+498                 If MapData(tX, tY).Graphic(3).grhindex = MapData(tX, tY).ObjGrh.grhindex Then MapData(tX, tY).Graphic(3).grhindex = 0
+500                 MapData(tX, tY).ObjGrh.grhindex = 0
+502                 MapData(tX, tY).OBJInfo.objindex = 0
+504                 MapData(tX, tY).OBJInfo.Amount = 0
+506                 MapData(tX, tY).Blocked = 0
 
                 End If
 
             End If
 
             ' ***************** Control de Funcion de Triggers *****************
-510         If FrmMain.cInsertarTrigger.Value = True Then ' Insertar Trigger
-512             If TriggerBox < 10 Then
-514                 TriggerBox = FrmMain.lListado(4).ListIndex
+508         If FrmMain.cInsertarTrigger.Value = True Then ' Insertar Trigger
+510             If TriggerBox < 10 Then
+512                 TriggerBox = FrmMain.lListado(4).ListIndex
 
                 End If
 
-516             If MapData(tX, tY).Trigger <> TriggerBox Then
-518                 If Deshacer Then modEdicion.Deshacer_Add "Insertar Trigger" ' Hago deshacer
-520                 MapInfo.Changed = 1 'Set changed flag
-522                 MapData(tX, tY).Trigger = TriggerBox
+514             If MapData(tX, tY).Trigger <> TriggerBox Then
+516                 If Deshacer Then modEdicion.Deshacer_Add "Insertar Trigger" ' Hago deshacer
+518                 MapInfo.Changed = 1 'Set changed flag
+520                 MapData(tX, tY).Trigger = TriggerBox
 
                 End If
 
-524         ElseIf FrmMain.cQuitarTrigger.Value = True Then ' Quitar Trigger
+522         ElseIf FrmMain.cQuitarTrigger.Value = True Then ' Quitar Trigger
 
-526             If MapData(tX, tY).Trigger <> 0 Then
-528                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Trigger" ' Hago deshacer
-530                 MapInfo.Changed = 1 'Set changed flag
-532                 MapData(tX, tY).Trigger = 0
+524             If MapData(tX, tY).Trigger <> 0 Then
+526                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Trigger" ' Hago deshacer
+528                 MapInfo.Changed = 1 'Set changed flag
+530                 MapData(tX, tY).Trigger = 0
 
                 End If
 
             End If
 
-534         If FrmMain.insertarParticula.Value = True Then
-
+532         If FrmMain.insertarParticula.Value = True Then
                 Dim particulaindex As Integer
-
-536             particulaindex = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
-538             FrmMain.numerodeparticula.Text = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
-540             General_Particle_Create CLng(particulaindex), tX, tY
-542             MapData(tX, tY).particle_Index = CLng(particulaindex)
-544             MapInfo.Changed = 1
-
-            End If
-
-546         If FrmMain.quitarparticula.Value = True Then
-548             MapData(tX, tY).particle_group = 0
-550             MapData(tX, tY).particle_Index = 0
-552             MapInfo.Changed = 1
+534             particulaindex = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
+536             FrmMain.numerodeparticula.Text = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
+538             General_Particle_Create CLng(particulaindex), tX, tY
+540             MapData(tX, tY).particle_Index = CLng(particulaindex)
+542             MapInfo.Changed = 1
 
             End If
 
-554         If FrmMain.insertarLuz.Value = True Then
-556             MapData(tX, tY).luz.Rango = FrmMain.RangoLuz
-558             MapData(tX, tY).luz.color = CLng(FrmMain.ColorLuz)
+544         If FrmMain.quitarparticula.Value = True Then
+546             MapData(tX, tY).particle_group = 0
+548             MapData(tX, tY).particle_Index = 0
+550             MapInfo.Changed = 1
 
-560             If MapData(tX, tY).luz.Rango < 100 Then
-562                 engine.Light_Create tX, tY, CLng(FrmMain.ColorLuz), FrmMain.RangoLuz, tX & tY
-564                 engine.Light_Render_All
+            End If
+
+552         If FrmMain.insertarLuz.Value = True Then
+554             MapData(tX, tY).luz.Rango = FrmMain.RangoLuz
+556             MapData(tX, tY).luz.color = CLng(FrmMain.ColorLuz)
+
+558             If MapData(tX, tY).luz.Rango < 100 Then
+560                 engine.Light_Create tX, tY, CLng(FrmMain.ColorLuz), FrmMain.RangoLuz, tX & tY
+562                 engine.Light_Render_All
                 Else
-
                     Dim r, g, b As Byte
-
-566                 b = (CLng(FrmMain.ColorLuz) And 16711680) / 65536
-568                 g = (CLng(FrmMain.ColorLuz) And 65280) / 256
-570                 r = CLng(FrmMain.ColorLuz) And 255
-572                 LightA.Create_Light_To_Map tX, tY, FrmMain.RangoLuz - 99, b, g, r
-574                 LightA.LightRenderAll
+564                 b = (CLng(FrmMain.ColorLuz) And 16711680) / 65536
+566                 g = (CLng(FrmMain.ColorLuz) And 65280) / 256
+568                 r = CLng(FrmMain.ColorLuz) And 255
+570                 LightA.Create_Light_To_Map tX, tY, FrmMain.RangoLuz - 99, b, g, r
+572                 LightA.LightRenderAll
 
                 End If
 
-576             MapInfo.Changed = 1
+574             MapInfo.Changed = 1
 
             End If
 
-578         If FrmMain.QuitarLuz.Value = True Then
-
+576         If FrmMain.QuitarLuz.Value = True Then
                 Dim rangoS As Byte
-
-580             rangoS = MapData(tX, tY).luz.Rango = 0
-582             MapData(tX, tY).luz.Rango = 0
-584             MapData(tX, tY).luz.color = 0
-586             MapInfo.Changed = 1
-
+578             rangoS = MapData(tX, tY).luz.Rango = 0
+580             MapData(tX, tY).luz.Rango = 0
+582             MapData(tX, tY).luz.color = 0
+584             MapInfo.Changed = 1
                 Dim id As Integer
 
-588             If rangoS < 100 Then
-590                 id = engine.Light_Find(tX & tY)
-592                 engine.Light_Remove id
-594                 engine.Light_Render_All
+586             If rangoS < 100 Then
+588                 id = engine.Light_Find(tX & tY)
+590                 engine.Light_Remove id
+592                 engine.Light_Render_All
                 Else
-596                 LightA.Delete_Light_To_Map tX, tY
+594                 LightA.Delete_Light_To_Map tX, tY
 
                 End If
 
-598             MapInfo.Changed = 1
+596             MapInfo.Changed = 1
 
             End If
 
@@ -2099,24 +1921,18 @@ Sub ClickEdit(Button As Integer, _
         Rem 'Call DibujarMiniMapa
         Exit Sub
 ClickEdit_Err:
-600     Call RegistrarError(Err.Number, Err.Description, "modEdicion.ClickEdit", Erl)
+598     Call RegistrarError(Err.Number, Err.Description, "modEdicion.ClickEdit", Erl)
 
-602     Resume Next
+600     Resume Next
 
 End Sub
 
 Public Function Selected_Color()
-
         On Error GoTo Selected_Color_Err
-
         Dim c   As Long
-
         Dim r   As Integer ' Red component value   (0 to 255)
-
         Dim g   As Integer ' Green component value (0 to 255)
-
         Dim b   As Integer ' Blue component value  (0 to 255)
-
         Dim Out As String  ' Function output string
 
         ' Setup the color selection palette dialog.

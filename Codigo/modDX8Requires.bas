@@ -6,7 +6,6 @@ Public vertList(3) As TLVERTEX
 Public SurfaceDB   As clsTexManager
 
 Public Type D3D8Textures
-
     texture As Direct3DTexture8
     texwidth As Long
     texheight As Long
@@ -22,7 +21,6 @@ Public D3DDevice As Direct3DDevice8
 Public D3DX      As D3DX8
 
 Public Type TLVERTEX
-
     X As Single
     y As Single
     Z As Single
@@ -35,7 +33,6 @@ Public Type TLVERTEX
 End Type
 
 Public Type TLVERTEX2
-
     X As Single
     y As Single
     Z As Single
@@ -71,7 +68,6 @@ Public luz_dia(0 To 24) As luzxhora '¬¬ la hora 24 dura 1 minuto entre las 24 y 
 
 'JOJOJO
 Public engine           As New clsDX8Engine
-
 'JOJOJO
 'To get free bytes in drive
 Private Declare Function GetDiskFreeSpace _
@@ -80,12 +76,10 @@ Private Declare Function GetDiskFreeSpace _
                                              FreeBytesToCaller As Currency, _
                                              BytesTotal As Currency, _
                                              FreeBytesTotal As Currency) As Long
-
 'To get free bytes in RAM
 Private pUdtMemStatus As MEMORYSTATUS
 
 Private Type MEMORYSTATUS
-
     dwLength As Long
     dwMemoryLoad As Long
     dwTotalPhys As Long
@@ -100,11 +94,8 @@ End Type
 Private Declare Sub GlobalMemoryStatus Lib "kernel32" (lpBuffer As MEMORYSTATUS)
 
 Public Function General_Bytes_To_Megabytes(Bytes As Double) As Double
-
         On Error GoTo General_Bytes_To_Megabytes_Err
-
         Dim dblAns As Double
-
 100     dblAns = (Bytes / 1024) / 1024
 102     General_Bytes_To_Megabytes = Format(dblAns, "###,###,##0.00")
         Exit Function
@@ -116,12 +107,9 @@ General_Bytes_To_Megabytes_Err:
 End Function
 
 Public Function General_Get_Free_Ram() As Double
-
         'Return Value in Megabytes
         On Error GoTo General_Get_Free_Ram_Err
-
         Dim dblAns As Double
-
 100     GlobalMemoryStatus pUdtMemStatus
 102     dblAns = pUdtMemStatus.dwAvailPhys
 104     General_Get_Free_Ram = General_Bytes_To_Megabytes(dblAns)
@@ -134,9 +122,7 @@ General_Get_Free_Ram_Err:
 End Function
 
 Public Function General_Get_Free_Ram_Bytes() As Long
-
         On Error GoTo General_Get_Free_Ram_Bytes_Err
-
 100     GlobalMemoryStatus pUdtMemStatus
 102     General_Get_Free_Ram_Bytes = pUdtMemStatus.dwAvailPhys
         Exit Function
@@ -151,9 +137,7 @@ Public Function ARGB(ByVal r As Long, _
                      ByVal g As Long, _
                      ByVal b As Long, _
                      ByVal A As Long) As Long
-
         On Error GoTo ARGB_Err
-
         Dim c As Long
 
 100     If A > 127 Then
