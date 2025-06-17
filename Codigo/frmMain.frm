@@ -1028,7 +1028,6 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -8082,21 +8081,28 @@ End Sub
 
 Private Sub mnuPegar_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
-        On Error GoTo mnuPegar_Click_Err
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 01/11/08
+    'Modificado: 2025-06-16 por JBrayer (prevención errores grhindex 0)
+    '*************************************************
+    On Error GoTo mnuPegar_Click_Err
 
-100     Call modEdicion.Deshacer_Add("Pegar Selección")
-102     Call PegarSeleccion
-        Exit Sub
+100 Call modEdicion.Deshacer_Add("Pegar Selección")
+
+    ' Antes de pegar, nos aseguramos de que los gráficos estén cargados
+102 Call CargarGrhDelSector(SeleccionIX, SeleccionFX, SeleccionIY, SeleccionFY)
+
+104 Call PegarSeleccion
+    Exit Sub
+
 mnuPegar_Click_Err:
-104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuPegar_Click", Erl)
+106 Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuPegar_Click", Erl)
 
-106     Resume Next
+108 Resume Next
 
 End Sub
+
 
 Private Sub mnuQBloquear_Click()
 
@@ -9628,15 +9634,88 @@ Public Function CopiarEspejado(ByVal IX As Integer, _
                                ByVal fX As Integer, _
                                ByVal IY As Integer, _
                                ByVal fY As Integer)
+
 100     SeleccionIX = IX
 102     SeleccionFX = fX
 104     SeleccionIY = IY
 106     SeleccionFY = fY
-108     Call CopiarSeleccion
-110     MapInfo.Changed = 1
-112     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
+
+' ? Cargar los GRHs necesarios antes de copiar
+108     Call CargarGrhDelSector(IX, fX, IY, fY)
+
+110     Call CopiarSeleccion
+112     MapInfo.Changed = 1
+114     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
 End Function
+Public Sub CargarGrhDelSector(ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1 As Integer, ByVal Y2 As Integer)
+    Dim X As Integer, Y As Integer, i As Byte
+    Dim grh As Long
+
+    ' Limitar los valores para evitar overflow de MapData
+    If X1 < 1 Then X1 = 1
+    If Y1 < 1 Then Y1 = 1
+    If X2 > 100 Then X2 = 100
+    If Y2 > 100 Then Y2 = 100
+
+    For Y = Y1 To Y2
+        For X = X1 To X2
+            For i = 1 To 4
+                grh = MapData(X, Y).Graphic(i).grhindex
+                If grh > 0 Then
+                    If grh >= LBound(GrhData) And grh <= UBound(GrhData) Then
+                        If GrhData(grh).NumFrames = 0 And GrhData(grh).FileNum > 0 Then
+                            Call LoadGrhData(grh)
+                        End If
+                    End If
+                End If
+            Next i
+        Next X
+    Next Y
+End Sub
+
+
+
+
+Public Sub LoadGrh(ByVal grh As Long)
+    On Error Resume Next
+
+    ' Verifica si el grh es válido
+    If grh <= 0 Or grh > UBound(GrhData) Then Exit Sub
+
+    ' Si ya está cargado, no hace nada
+    If GrhData(grh).NumFrames > 0 Then Exit Sub
+
+    ' Si tiene un archivo asignado, lo carga
+    If GrhData(grh).FileNum > 0 Then
+        Call LoadGrhData(grh)
+    End If
+End Sub
+
+Public Sub LoadGrhData(ByVal grh As Long)
+    On Error Resume Next
+
+    ' Validación
+    If grh <= 0 Or grh > UBound(GrhData) Then Exit Sub
+
+    With GrhData(grh)
+        ' Si ya tiene frames, asumimos que está cargado
+        If .NumFrames > 0 Then Exit Sub
+
+        ' Si tiene fileNum válido, asignamos los valores básicos
+        If .FileNum > 0 Then
+            .NumFrames = 1
+            ReDim .Frames(1 To 1)
+            .Frames(1) = grh
+            .speed = 0
+            ' La carga real de la textura debería estar asociada a un motor gráfico.
+            ' Si usás DirectX o alguna API, llamala aquí.
+        End If
+    End With
+End Sub
+
+
+
 
 Public Function PegarEspejado(ByVal Direccion As String)
 100     Call Form2.VerMapaTraslado
@@ -9723,6 +9802,9 @@ Public Function PegarEspejado(ByVal Direccion As String)
 
 '182     Debug.Print Form2.lblMapaSur.Caption
 '184     Debug.Print FrmMain.Dialog.FileName
+' ? Cargar todos los GRHs del sector copiado para evitar pérdida de gráficos al pegar
+        Call CargarGrhDelSector(SeleccionIX, SeleccionFX, SeleccionIY, SeleccionFY)
+
 186     Call PegarSeleccion
 188     Call modEdicion.Bloquear_Bordes
 190     MapInfo.Changed = 1

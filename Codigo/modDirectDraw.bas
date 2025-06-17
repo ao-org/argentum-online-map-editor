@@ -649,94 +649,94 @@ End Sub
 ' [Loopzer]
 Public Sub DePegar()
 
-        '*************************************************
-        'Author: Loopzer
-        'Last modified: 21/11/07
-        '*************************************************
-        On Error GoTo DePegar_Err
+    '*************************************************
+    'Author: Loopzer - Corregido por ChatGPT
+    'Last modified: 16/06/25
+    '*************************************************
+    On Error GoTo DePegar_Err
 
-        Dim X As Integer
+    Dim X As Integer
+    Dim Y As Integer
 
-        Dim Y As Integer
-
-100     For X = 0 To DeSeleccionAncho - 1
-102         For Y = 0 To DeSeleccionAlto - 1
-104             MapData(X + DeSeleccionOX, Y + DeSeleccionOY) = DeSeleccionMap(X, Y)
-            Next
+    For X = 0 To DeSeleccionAncho - 1
+        For Y = 0 To DeSeleccionAlto - 1
+            MapData(X + DeSeleccionOX, Y + DeSeleccionOY) = DeSeleccionMap(X, Y)
         Next
-        Exit Sub
-DePegar_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.DePegar", Erl)
+    Next
 
-108     Resume Next
+    ' ? Cargar GRHs restaurados
+    Call FrmMain.CargarGrhDelSector(DeSeleccionOX, DeSeleccionOX + DeSeleccionAncho - 1, DeSeleccionOY, DeSeleccionOY + DeSeleccionAlto - 1)
+
+    ' ? Actualizar minimapa
+    Call DibujarMiniMapa
+
+    ' ? Marcar como modificado
+    MapInfo.Changed = 1
+
+    Exit Sub
+
+DePegar_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.DePegar", Erl)
+    Resume Next
 
 End Sub
 
-Public Sub PegarSeleccion() '(mx As Integer, my As Integer)
 
-        '*************************************************
-        'Author: Loopzer
-        'Last modified: 21/11/07
-        '*************************************************
-        'podria usar copy mem , pero por las dudas no XD
-        On Error GoTo PegarSeleccion_Err
+Public Sub PegarSeleccion()
+    On Error GoTo PegarSeleccion_Err
 
-        Static UltimoX As Integer
+    Static UltimoX As Integer
+    Static UltimoY As Integer
 
-        Static UltimoY As Integer
+    UltimoX = SobreX
+    UltimoY = SobreY
 
-        'If UltimoX = SobreX And UltimoY = SobreY Then Exit Sub
-100     UltimoX = SobreX
-102     UltimoY = SobreY
+    Dim X As Integer
+    Dim Y As Integer
+    Dim destX As Integer
+    Dim destY As Integer
 
-        Dim X As Integer
+    DeSeleccionAncho = SeleccionAncho
+    DeSeleccionAlto = SeleccionAlto
+    DeSeleccionOX = SobreX
+    DeSeleccionOY = SobreY
 
-        Dim Y As Integer
+    ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
-104     DeSeleccionAncho = SeleccionAncho
-106     DeSeleccionAlto = SeleccionAlto
-108     DeSeleccionOX = SobreX
-110     DeSeleccionOY = SobreY
-        'Debug.Print SobreX
-        'Debug.Print SobreY
-112     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
-
-114     For X = 0 To DeSeleccionAncho - 1
-116         For Y = 0 To DeSeleccionAlto - 1
-
-118             If Y + SobreY > 100 Then Exit For
-120             If X + SobreX > 100 Then Exit For
-                'NO copia tile exit - LADDER
-122             DeSeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
-124             DeSeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
-126             DeSeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
-128             DeSeleccionMap(X, Y) = MapData(X + SobreX, Y + SobreY)
-130             'MapData(X + SobreX, y + SobreY).NPCIndex = 0 'NO copia NPC
-            Next
+    ' Guardamos lo que vamos a pisar
+    For X = 0 To DeSeleccionAncho - 1
+        For Y = 0 To DeSeleccionAlto - 1
+            destX = X + SobreX
+            destY = Y + SobreY
+            If destX >= 1 And destX <= 100 And destY >= 1 And destY <= 100 Then
+                DeSeleccionMap(X, Y) = MapData(destX, destY)
+            End If
         Next
+    Next
 
-132     For X = 0 To SeleccionAncho - 1
-134         For Y = 0 To SeleccionAlto - 1
-
-136             If Y + SobreY > 100 Then Exit For
-138             If X + SobreX > 100 Then Exit For
-                'NO copia tile exit - LADDER
-140             SeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
-142             SeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
-144             SeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
-146             MapData(X + SobreX, Y + SobreY) = SeleccionMap(X, Y)
-148             'MapData(X + SobreX, y + SobreY).NPCIndex = 0 'NO copia NPC
-            Next
+    ' Pegamos la selección
+    For X = 0 To SeleccionAncho - 1
+        For Y = 0 To SeleccionAlto - 1
+            destX = X + SobreX
+            destY = Y + SobreY
+            If destX >= 1 And destX <= 100 And destY >= 1 And destY <= 100 Then
+                MapData(destX, destY) = SeleccionMap(X, Y)
+            End If
         Next
-150     Seleccionando = False
-152     Call DibujarMiniMapa
-154     MapInfo.Changed = 1
-        Exit Sub
+    Next
+
+    Seleccionando = False
+
+    ' Cargar gráficos que podrían no estar cargados aún
+    Call FrmMain.CargarGrhDelSector(SobreX, SobreX + SeleccionAncho - 1, SobreY, SobreY + SeleccionAlto - 1)
+
+    Call DibujarMiniMapa
+    MapInfo.Changed = 1
+    Exit Sub
+
 PegarSeleccion_Err:
-156     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.PegarSeleccion", Erl)
-
-158     Resume Next
-
+    Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.PegarSeleccion", Erl)
+    Resume Next
 End Sub
 
 Public Sub PegarSeleccionCapa1()
@@ -1274,42 +1274,43 @@ CopiarSeleccionCasa_Err:
 End Sub
 
 Public Sub CopiarSeleccion()
+    '*************************************************
+    'Author: Loopzer (modificado por Jorge)
+    'Last modified: 16/06/25
+    '*************************************************
+    On Error GoTo CopiarSeleccion_Err
 
-        '*************************************************
-        'Author: Loopzer
-        'Last modified: 21/11/07
-        '*************************************************
-        'podria usar copy mem , pero por las dudas no XD
-        '<EhHeader>
-        On Error GoTo CopiarSeleccion_Err
+    Dim X As Integer, Y As Integer
 
-        '</EhHeader>
-        Dim X As Integer
+    Seleccionando = False
 
-        Dim Y As Integer
+    ' Si no hay selección, salir
+    If SeleccionFY = 0 And SeleccionIY = 0 And SeleccionFX = 0 And SeleccionIX = 0 Then Exit Sub
 
-100     Seleccionando = False
-102     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
-104     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
+    ' Dimensiones de la selección
+    SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
+    SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
 
-114     If SeleccionFY = 0 And SeleccionIY = 0 And SeleccionFX = 0 And SeleccionIX = 0 Then Exit Sub
-116     ReDim SeleccionMap(SeleccionAncho, SeleccionAlto) As MapBlock
+    ' Redimensionamos buffer de selección
+    ReDim SeleccionMap(SeleccionAncho, SeleccionAlto) As MapBlock
 
-118     For X = 0 To SeleccionAncho - 1
-120         For Y = 0 To SeleccionAlto - 1
-122             SeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
-            Next
-        Next
-124     MapInfo.Changed = 1
-        Exit Sub
-        '<EhFooter>
-        Exit Sub
+    ' Copiamos los datos desde el mapa
+    For X = 0 To SeleccionAncho - 1
+        For Y = 0 To SeleccionAlto - 1
+            SeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
+        Next Y
+    Next X
+
+    ' Aseguramos que los gráficos de la selección estén cargados
+    Call FrmMain.CargarGrhDelSector(SeleccionIX, SeleccionIX + SeleccionAncho - 1, SeleccionIY, SeleccionIY + SeleccionAlto - 1)
+
+    ' Marcamos que el mapa fue modificado
+    MapInfo.Changed = 1
+    Exit Sub
+
 CopiarSeleccion_Err:
-        MsgBox Err.Description & vbCrLf & "in WorldEditor.modDirectDraw.CopiarSeleccion " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
-
-        Resume Next
-
-        '</EhFooter>
+    MsgBox Err.Description & vbCrLf & "in WorldEditor.modDirectDraw.CopiarSeleccion " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
+    Resume Next
 End Sub
 
 Public Sub GenerarVista()

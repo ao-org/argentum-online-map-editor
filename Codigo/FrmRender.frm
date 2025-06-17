@@ -2746,6 +2746,32 @@ Private Sub SaveAllErrores_Timer()
 
                 End If
 
+
+                '******************************************************************************************
+                ' Tronco de Árbol con con doble Bloqueo X,Y X-1,Y
+                '******************************************************************************************
+                
+                If MapData(X, y).Graphic(3).grhindex = 12579 Or MapData(X, y).Graphic(3).grhindex = 12395 Then
+                    If FrmRender.chkArboles.Value = 1 Then
+                        If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
+                            MapData(X, y).Blocked = 2
+                            MapData(X - 1, y).Blocked = 8
+                            MapInfo.Changed = 1
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
+
+                        End If
+
+                    Else
+                        If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
+
+                        End If
+
+                    End If
+
+                End If
+
+               
                 '*******************************************************************************************************
                 ' Objetos para bloquear en el X,Y lugar
                 '*******************************************************************************************************

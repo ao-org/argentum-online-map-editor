@@ -394,7 +394,12 @@ Bloquear_Bordes_Err:
 
 End Sub
 Sub ModificarMapa(X As Integer, y As Integer)
+
+    If X < 2 Or X > 96 Or Y < 2 Or Y > 96 Then Exit Sub
+
+    
     Select Case MapData(X, y).Graphic(2).grhindex
+        
         Case 7278
             If MapData(X, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y).Graphic(1).grhindex <> 1505 Or MapData(X - 1, y - 1).Graphic(1).grhindex <> 1505 Or MapData(X, y - 1).Graphic(1).grhindex <> 7704 Or MapData(X, y).Trigger <> 18 Then
                 MapData(X, y).Graphic(1).grhindex = 1505
