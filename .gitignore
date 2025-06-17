@@ -1,4 +1,3 @@
-
 *.rar
 Codigo/ModCasas.bas
 Codigo/FixMapas.bas
@@ -17,3 +16,7 @@ Codigo/modBloqEspecial.bas
 WorldEditor.vbw
 WorldEditor.vbw
 WorldEditor.vbw
+/Mapas
+/Render
+*.exe
+ListadoNPCs.txt
