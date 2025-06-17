@@ -46,32 +46,33 @@ Public HeadData()     As HeadData
 
 Public COLOR_WHITE(3) As Long
 
-''
-' modDirectDraw
-'
-' @remarks Funciones de DirectDraw y Visualizacion
-' @author unkwown
-' @version 0.0.20
-' @date 20061015
 Sub ConvertCPtoTP(ByVal viewPortX As Integer, _
                   ByVal viewPortY As Integer, _
                   ByRef tX As Byte, _
                   ByRef tY As Byte)
 
-        '******************************************
-        'Converts where the mouse is in the main window to a tile position. MUST be called eveytime the mouse moves.
-        '******************************************
-        On Error Resume Next
+    '******************************************
+    'Converts where the mouse is in the main window to a tile position. MUST be called every time the mouse moves.
+    '******************************************
+    On Error Resume Next
 
-        '    If UserPos.X = 0 Then Exit Sub
-        '    If UserPos.y = 0 Then Exit Sub
-100     tX = UserPos.X + viewPortX \ 32 - FrmMain.renderer.ScaleWidth \ 64
-102     tY = UserPos.Y + viewPortY \ 32 - FrmMain.renderer.ScaleHeight \ 64
-104     tX = tX - 1
+    Dim tempX As Long
+    Dim tempY As Long
 
-        '    Debug.Print "X=" & tX
-        '    Debug.Print "Y=" & tY
+    tempX = UserPos.X + viewPortX \ 32 - FrmMain.renderer.ScaleWidth \ 64
+    tempY = UserPos.y + viewPortY \ 32 - FrmMain.renderer.ScaleHeight \ 64
+    tempX = tempX - 1
+
+    ' Asegurar que esté dentro del rango 0-255
+    If tempX < 0 Then tempX = 0
+    If tempX > 255 Then tempX = 255
+    If tempY < 0 Then tempY = 0
+    If tempY > 255 Then tempY = 255
+
+    tX = CByte(tempX)
+    tY = CByte(tempY)
 End Sub
+
 
 Sub ConvertCPtoTPa(StartPixelLeft As Integer, _
                    StartPixelTop As Integer, _

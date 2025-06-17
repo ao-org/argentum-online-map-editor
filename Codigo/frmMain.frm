@@ -21,17 +21,17 @@ Begin VB.Form FrmMain
       BackColor       =   &H80000000&
       Caption         =   "Casas"
       Height          =   375
-      Left            =   18615
-      TabIndex        =   196
-      Top             =   1125
-      Width           =   3375
+      Left            =   18720
+      TabIndex        =   195
+      Top             =   1080
+      Width           =   3255
       Begin VB.OptionButton OptArghal 
          BackColor       =   &H80000000&
          Caption         =   "Arghal"
          Height          =   190
          Index           =   2
          Left            =   2400
-         TabIndex        =   199
+         TabIndex        =   198
          Top             =   120
          Width           =   975
       End
@@ -41,7 +41,7 @@ Begin VB.Form FrmMain
          Height          =   190
          Index           =   1
          Left            =   720
-         TabIndex        =   198
+         TabIndex        =   197
          Top             =   120
          Value           =   -1  'True
          Width           =   735
@@ -52,7 +52,7 @@ Begin VB.Form FrmMain
          Height          =   190
          Index           =   0
          Left            =   1680
-         TabIndex        =   197
+         TabIndex        =   196
          Top             =   120
          Width           =   615
       End
@@ -64,7 +64,7 @@ Begin VB.Form FrmMain
       Picture         =   "frmMain.frx":628A
       ScaleHeight     =   1035
       ScaleWidth      =   1035
-      TabIndex        =   195
+      TabIndex        =   194
       TabStop         =   0   'False
       Top             =   3360
       Width           =   1095
@@ -143,7 +143,7 @@ Begin VB.Form FrmMain
       Height          =   375
       Index           =   23
       Left            =   22320
-      TabIndex        =   193
+      TabIndex        =   192
       Top             =   2520
       Width           =   1815
       _ExtentX        =   3201
@@ -175,7 +175,7 @@ Begin VB.Form FrmMain
       ScaleHeight     =   865
       ScaleMode       =   3  'Pixel
       ScaleWidth      =   1145
-      TabIndex        =   190
+      TabIndex        =   189
       Top             =   1560
       Width           =   17175
    End
@@ -183,7 +183,7 @@ Begin VB.Form FrmMain
       Caption         =   "X"
       Height          =   255
       Left            =   2040
-      TabIndex        =   176
+      TabIndex        =   175
       Top             =   5040
       Visible         =   0   'False
       Width           =   255
@@ -194,7 +194,7 @@ Begin VB.Form FrmMain
       Height          =   255
       Index           =   2
       Left            =   2040
-      TabIndex        =   175
+      TabIndex        =   174
       Top             =   4680
       Value           =   1  'Checked
       Visible         =   0   'False
@@ -207,7 +207,7 @@ Begin VB.Form FrmMain
       Height          =   255
       Index           =   1
       Left            =   1440
-      TabIndex        =   174
+      TabIndex        =   173
       Top             =   5040
       Value           =   1  'Checked
       Visible         =   0   'False
@@ -219,7 +219,7 @@ Begin VB.Form FrmMain
       Height          =   255
       Index           =   0
       Left            =   2040
-      TabIndex        =   173
+      TabIndex        =   172
       Top             =   5400
       Value           =   1  'Checked
       Visible         =   0   'False
@@ -231,7 +231,7 @@ Begin VB.Form FrmMain
       Height          =   255
       Index           =   3
       Left            =   2400
-      TabIndex        =   172
+      TabIndex        =   171
       Top             =   5040
       Value           =   1  'Checked
       Visible         =   0   'False
@@ -242,14 +242,14 @@ Begin VB.Form FrmMain
       Caption         =   "Opción Grh"
       Height          =   1095
       Left            =   16320
-      TabIndex        =   167
+      TabIndex        =   166
       Top             =   0
       Width           =   5655
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   18
          Left            =   120
-         TabIndex        =   168
+         TabIndex        =   167
          Top             =   240
          Width           =   1815
          _ExtentX        =   3201
@@ -275,7 +275,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   19
          Left            =   120
-         TabIndex        =   169
+         TabIndex        =   168
          Top             =   600
          Width           =   1815
          _ExtentX        =   3201
@@ -301,7 +301,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   21
          Left            =   2040
-         TabIndex        =   171
+         TabIndex        =   170
          Top             =   600
          Width           =   1695
          _ExtentX        =   2990
@@ -327,7 +327,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   22
          Left            =   2040
-         TabIndex        =   191
+         TabIndex        =   190
          Top             =   240
          Width           =   3495
          _ExtentX        =   6165
@@ -353,7 +353,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   23
          Left            =   3720
-         TabIndex        =   194
+         TabIndex        =   193
          Top             =   600
          Width           =   1815
          _ExtentX        =   3201
@@ -390,7 +390,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   6375
       Left            =   22080
-      TabIndex        =   143
+      TabIndex        =   142
       Top             =   120
       Width           =   2175
       Begin VB.CommandButton cmdDM 
@@ -408,7 +408,7 @@ Begin VB.Form FrmMain
          Index           =   4
          Left            =   600
          Style           =   1  'Graphical
-         TabIndex        =   148
+         TabIndex        =   147
          Top             =   480
          Width           =   240
       End
@@ -427,7 +427,7 @@ Begin VB.Form FrmMain
          Left            =   600
          Picture         =   "frmMain.frx":930E
          Style           =   1  'Graphical
-         TabIndex        =   147
+         TabIndex        =   146
          Top             =   720
          Width           =   240
       End
@@ -446,7 +446,7 @@ Begin VB.Form FrmMain
          Left            =   840
          Picture         =   "frmMain.frx":95F5
          Style           =   1  'Graphical
-         TabIndex        =   146
+         TabIndex        =   145
          Top             =   480
          Width           =   240
       End
@@ -465,7 +465,7 @@ Begin VB.Form FrmMain
          Left            =   360
          Picture         =   "frmMain.frx":98E4
          Style           =   1  'Graphical
-         TabIndex        =   145
+         TabIndex        =   144
          Top             =   480
          Width           =   240
       End
@@ -484,7 +484,7 @@ Begin VB.Form FrmMain
          Left            =   600
          Picture         =   "frmMain.frx":9BD4
          Style           =   1  'Graphical
-         TabIndex        =   144
+         TabIndex        =   143
          Top             =   240
          Width           =   240
       End
@@ -492,7 +492,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   0
          Left            =   240
-         TabIndex        =   149
+         TabIndex        =   148
          Top             =   1080
          Width           =   375
          _ExtentX        =   661
@@ -518,7 +518,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   1
          Left            =   720
-         TabIndex        =   150
+         TabIndex        =   149
          Top             =   1080
          Width           =   375
          _ExtentX        =   661
@@ -544,7 +544,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   2
          Left            =   240
-         TabIndex        =   151
+         TabIndex        =   150
          Top             =   1440
          Width           =   375
          _ExtentX        =   661
@@ -570,7 +570,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   3
          Left            =   720
-         TabIndex        =   152
+         TabIndex        =   151
          Top             =   1440
          Width           =   375
          _ExtentX        =   661
@@ -596,7 +596,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   4
          Left            =   1200
-         TabIndex        =   153
+         TabIndex        =   152
          Top             =   1080
          Width           =   375
          _ExtentX        =   661
@@ -622,7 +622,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   5
          Left            =   1680
-         TabIndex        =   154
+         TabIndex        =   153
          Top             =   1080
          Width           =   375
          _ExtentX        =   661
@@ -648,7 +648,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   6
          Left            =   1200
-         TabIndex        =   155
+         TabIndex        =   154
          Top             =   1440
          Width           =   375
          _ExtentX        =   661
@@ -674,7 +674,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   7
          Left            =   1680
-         TabIndex        =   156
+         TabIndex        =   155
          Top             =   1440
          Width           =   375
          _ExtentX        =   661
@@ -700,7 +700,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   8
          Left            =   240
-         TabIndex        =   157
+         TabIndex        =   156
          Top             =   3840
          Visible         =   0   'False
          Width           =   1815
@@ -727,7 +727,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   9
          Left            =   240
-         TabIndex        =   158
+         TabIndex        =   157
          Top             =   2760
          Width           =   1815
          _ExtentX        =   3201
@@ -753,7 +753,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   10
          Left            =   240
-         TabIndex        =   159
+         TabIndex        =   158
          Top             =   3480
          Visible         =   0   'False
          Width           =   1815
@@ -780,7 +780,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   11
          Left            =   1200
-         TabIndex        =   160
+         TabIndex        =   159
          Top             =   240
          Width           =   855
          _ExtentX        =   1508
@@ -806,7 +806,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   12
          Left            =   240
-         TabIndex        =   161
+         TabIndex        =   160
          Top             =   1920
          Width           =   1815
          _ExtentX        =   3201
@@ -832,7 +832,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   13
          Left            =   240
-         TabIndex        =   162
+         TabIndex        =   161
          Top             =   4440
          Width           =   1815
          _ExtentX        =   3201
@@ -858,7 +858,7 @@ Begin VB.Form FrmMain
          Height          =   855
          Index           =   14
          Left            =   240
-         TabIndex        =   163
+         TabIndex        =   162
          Top             =   4920
          Width           =   855
          _ExtentX        =   1508
@@ -884,7 +884,7 @@ Begin VB.Form FrmMain
          Height          =   855
          Index           =   15
          Left            =   1200
-         TabIndex        =   164
+         TabIndex        =   163
          Top             =   4920
          Width           =   855
          _ExtentX        =   1508
@@ -910,7 +910,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   16
          Left            =   240
-         TabIndex        =   165
+         TabIndex        =   164
          Top             =   5880
          Width           =   1815
          _ExtentX        =   3201
@@ -936,7 +936,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   17
          Left            =   1200
-         TabIndex        =   166
+         TabIndex        =   165
          Top             =   600
          Width           =   855
          _ExtentX        =   1508
@@ -962,7 +962,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   20
          Left            =   240
-         TabIndex        =   170
+         TabIndex        =   169
          Top             =   3120
          Visible         =   0   'False
          Width           =   1815
@@ -985,24 +985,6 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-   End
-   Begin VB.CheckBox Check6 
-      BackColor       =   &H80000000&
-      Caption         =   "Techos transparentes"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
-      Left            =   16440
-      TabIndex        =   141
-      Top             =   1125
-      Width           =   2175
    End
    Begin VB.PictureBox Picture1 
       Appearance      =   0  'Flat
@@ -1079,7 +1061,7 @@ Begin VB.Form FrmMain
          Caption         =   "AutoName"
          Height          =   300
          Left            =   1150
-         TabIndex        =   202
+         TabIndex        =   201
          Top             =   6720
          Width           =   900
       End
@@ -1098,7 +1080,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   8
          Left            =   1200
-         TabIndex        =   201
+         TabIndex        =   200
          Top             =   5400
          Width           =   1215
       End
@@ -1117,7 +1099,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   7
          Left            =   120
-         TabIndex        =   200
+         TabIndex        =   199
          Top             =   6120
          Width           =   1935
       End
@@ -1136,7 +1118,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   6
          Left            =   120
-         TabIndex        =   192
+         TabIndex        =   191
          Top             =   5880
          Width           =   1935
       End
@@ -1144,7 +1126,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   1080
-         TabIndex        =   189
+         TabIndex        =   188
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -1153,7 +1135,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   600
-         TabIndex        =   188
+         TabIndex        =   187
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -1162,7 +1144,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   120
-         TabIndex        =   187
+         TabIndex        =   186
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -1171,7 +1153,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   600
-         TabIndex        =   184
+         TabIndex        =   183
          Text            =   "0"
          Top             =   6700
          Width           =   495
@@ -1180,7 +1162,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   120
-         TabIndex        =   183
+         TabIndex        =   182
          Text            =   "0"
          Top             =   6700
          Width           =   495
@@ -1200,7 +1182,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   5
          Left            =   120
-         TabIndex        =   182
+         TabIndex        =   181
          Top             =   5400
          Width           =   1215
       End
@@ -1219,7 +1201,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   4
          Left            =   120
-         TabIndex        =   181
+         TabIndex        =   180
          Top             =   5640
          Width           =   1815
       End
@@ -1238,7 +1220,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   3
          Left            =   1200
-         TabIndex        =   180
+         TabIndex        =   179
          Top             =   5160
          Width           =   855
       End
@@ -1257,7 +1239,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   2
          Left            =   1200
-         TabIndex        =   179
+         TabIndex        =   178
          Top             =   4920
          Width           =   825
       End
@@ -1276,7 +1258,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   0
          Left            =   120
-         TabIndex        =   178
+         TabIndex        =   177
          Top             =   4920
          Width           =   1095
       End
@@ -1295,7 +1277,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   1
          Left            =   120
-         TabIndex        =   177
+         TabIndex        =   176
          Top             =   5160
          Width           =   1095
       End
@@ -1720,7 +1702,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   255
          Left            =   120
-         TabIndex        =   186
+         TabIndex        =   185
          Top             =   7000
          Width           =   1215
       End
@@ -1738,7 +1720,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   375
          Left            =   120
-         TabIndex        =   185
+         TabIndex        =   184
          Top             =   6500
          Width           =   1815
       End
@@ -1991,7 +1973,7 @@ Begin VB.Form FrmMain
       Index           =   0
       Left            =   6240
       TabIndex        =   35
-      Top             =   0
+      Top             =   30
       Width           =   900
       _ExtentX        =   1588
       _ExtentY        =   1826
@@ -3430,7 +3412,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   495
          Left            =   360
-         TabIndex        =   142
+         TabIndex        =   141
          Top             =   3120
          Visible         =   0   'False
          Width           =   3135
@@ -3806,7 +3788,7 @@ Begin VB.Form FrmMain
       Index           =   7
       Left            =   12000
       TabIndex        =   89
-      Top             =   0
+      Top             =   30
       Width           =   900
       _ExtentX        =   1588
       _ExtentY        =   1826
@@ -3894,6 +3876,16 @@ Begin VB.Form FrmMain
       Mode            =   0
       Value           =   0   'False
       cBack           =   -2147483633
+   End
+   Begin VB.Label lblHUD 
+      AutoSize        =   -1  'True
+      BackStyle       =   0  'Transparent
+      Caption         =   "memoria"
+      Height          =   435
+      Left            =   16440
+      TabIndex        =   202
+      Top             =   1080
+      Width           =   2145
    End
    Begin VB.Label Label16 
       Alignment       =   2  'Center
@@ -4752,6 +4744,9 @@ Private shlShell  As Shell32.Shell
 
 Private shlFolder As Shell32.Folder
 
+
+
+
 Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
         '*************************************************
@@ -5486,33 +5481,55 @@ Function ObtenerNombreMapa(numeroMapa As String) As String
     Dim Linea As String
     Dim partes() As String
     Dim NombreMapa As String
-    
-    ' Obtener la ruta del archivo basada en la ubicación de la aplicación
+    Dim FF As Integer
+
     rutaArchivo = App.Path & "\..\Recursos\init\NameMapa.dat"
     
-    ' Abrir el archivo para lectura
-    Open rutaArchivo For Input As #1
+    ' Verificar que el archivo exista
+    If Dir(rutaArchivo) = "" Then
+        ObtenerNombreMapa = "Desconocido"
+        Exit Function
+    End If
+
+    ' Obtener número de archivo libre
+    FF = FreeFile
     
+    ' Abrir el archivo para lectura
+    Open rutaArchivo For Input As #FF
+
     ' Leer el archivo línea por línea
-    Do Until EOF(1)
-        Line Input #1, Linea
-        
-        ' Buscar la línea que empieza con "mapa" & numeroMapa & "="
+    Do Until EOF(FF)
+        Line Input #FF, linea
         If Left(Linea, Len("mapa" & numeroMapa & "=")) = "mapa" & numeroMapa & "=" Then
-            ' Separar la línea en partes usando el signo igual (=) como delimitador
             partes = Split(Linea, "=")
-            ' El nombre del mapa es la segunda parte después del igual
-            NombreMapa = partes(1)
+            If UBound(partes) >= 1 Then
+                NombreMapa = partes(1)
+            Else
+                NombreMapa = "Sin nombre"
+            End If
             Exit Do
         End If
     Loop
-    
+
     ' Cerrar el archivo
-    Close #1
-    
-    ' Devolver el nombre del mapa encontrado
+    Close #FF
+
+    ' Devolver el resultado
     ObtenerNombreMapa = NombreMapa
 End Function
+
+Function FileOpen(FileNum As Integer) As Boolean
+    On Error Resume Next
+    Dim dummy As String
+    Input #FileNum, dummy
+    If Err.Number <> 0 Then
+        Err.Clear
+        FileOpen = False
+    Else
+        FileOpen = True
+    End If
+End Function
+
 
 Private Sub ListaParticulas_Click()
 100     FrmMain.numerodeparticula.Text = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))

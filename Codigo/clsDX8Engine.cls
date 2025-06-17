@@ -3983,7 +3983,7 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 
                     'Show blocked tiles
 196                 If (.Blocked = 1) And VerBlockeados Then
-198                     Grh.grhindex = 4
+198                     Grh.grhindex = 2
 200                     Call Draw_Grh(Grh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 0, MapData(X, y).light_value())
 
                     End If
