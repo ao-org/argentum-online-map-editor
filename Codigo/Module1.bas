@@ -5,7 +5,7 @@ Option Explicit
 Public AlphaTecho As Boolean
 
 Public TriggerBox As Byte
-
+Private Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
 Public Declare Function SetPixel _
                Lib "gdi32" (ByVal hdc As Long, _
                             ByVal X As Long, _
@@ -430,6 +430,7 @@ End Sub
 
 Public Sub DibujarMiniMapaParaMAPA()
 
+  
     '    Dim map_x   As Long, map_y As Long
     '    Dim termine As Boolean
     '
@@ -522,3 +523,100 @@ Public Sub DibujarMiniMapaParaMAPA()
     '
     '    FrmMain.MiniMapas2.Refresh
 End Sub
+
+Public Sub ConvertirTodosLosMapas()
+    If Not PythonDisponible() Then
+        Dim r As VbMsgBoxResult
+        r = MsgBox("? Python no está instalado o no está en el PATH. ¿Deseás abrir el sitio oficial para descargarlo?", vbYesNo + vbQuestion, "Instalar Python")
+        If r = vbYes Then
+            Shell "cmd /c start https://www.python.org/downloads/", vbNormalFocus
+            MsgBox "Descargá e instalá Python, y luego volvé a ejecutar esta acción.", vbInformation
+        End If
+        Exit Sub
+    End If
+
+    If Not ScriptExiste() Then
+        MsgBox "?? El script 'convertir_mapas.py' no se encuentra en la carpeta del programa.", vbExclamation
+        Exit Sub
+    End If
+
+    If Not PillowDisponible() Then
+        Dim respuesta As VbMsgBoxResult
+        respuesta = MsgBox("?? El módulo 'Pillow' de Python no está instalado. ¿Deseás instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
+
+        If respuesta = vbYes Then
+            InstalarPillow
+            If Not PillowDisponible() Then
+                MsgBox "? Falló la instalación de Pillow. Intentá hacerlo manualmente con: pip install pillow", vbCritical
+                Exit Sub
+            End If
+        Else
+            MsgBox "? El proceso no puede continuar sin Pillow.", vbExclamation
+            Exit Sub
+        End If
+    End If
+
+    ' === Ejecutar script para todo el rango 1 a 750 ===
+    Dim cmd As String
+    cmd = "python """ & App.Path & "\convertir_mapas.py"" 1 750"
+    Shell cmd, vbNormalFocus
+End Sub
+
+' === Verifica si Python está en el PATH correctamente ===
+Public Function PythonDisponible() As Boolean
+    Dim objShell As Object
+    Dim resultado As Integer
+    Dim tempFile As String
+
+    tempFile = Environ("TEMP") & "\pycheck.txt"
+
+    On Error Resume Next
+    Set objShell = CreateObject("WScript.Shell")
+    resultado = objShell.Run("cmd /c python --version > """ & tempFile & """", 0, True)
+    On Error GoTo 0
+
+    If Dir(tempFile) <> "" Then
+        Dim f As Integer
+        Dim contenido As String
+        f = FreeFile
+        Open tempFile For Input As #f
+        Line Input #f, contenido
+        Close #f
+        Kill tempFile
+
+        PythonDisponible = (InStr(LCase(contenido), "python") > 0)
+    Else
+        PythonDisponible = False
+    End If
+End Function
+
+' === Verifica si el script convertir_mapas.py está presente ===
+Public Function ScriptExiste() As Boolean
+    ScriptExiste = (Dir(App.Path & "\convertir_mapas.py") <> "")
+End Function
+
+' === Verifica si Pillow está instalado ===
+Public Function PillowDisponible() As Boolean
+    Dim objShell As Object
+    Set objShell = CreateObject("WScript.Shell")
+
+    On Error Resume Next
+    objShell.Run "cmd /c python -c ""import PIL""", 0, True
+    PillowDisponible = (Err.Number = 0)
+    On Error GoTo 0
+End Function
+
+' === Instala Pillow usando pip ===
+Public Sub InstalarPillow()
+    Dim objShell As Object
+    Set objShell = CreateObject("WScript.Shell")
+
+    On Error Resume Next
+    objShell.Run "cmd /c pip install pillow", 1, True
+    On Error GoTo 0
+End Sub
+
+
+
+
+

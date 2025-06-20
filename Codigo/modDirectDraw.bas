@@ -175,35 +175,40 @@ Sub MakeChar(ByVal CharIndex As Integer, _
 End Sub
 
 Sub EraseChar(CharIndex As Integer)
-
-        On Error GoTo EraseChar_Err
+    On Error GoTo EraseChar_Err
 
 100     CharList(CharIndex).active = 0
 
         'Update lastchar
 102     If CharIndex = LastChar Then
-
 104         Do Until CharList(LastChar).active = 1
 106             LastChar = LastChar - 1
-
 108             If LastChar = 0 Then Exit Do
             Loop
-
         End If
 
-110     MapData(CharList(CharIndex).Pos.X, CharList(CharIndex).Pos.Y).CharIndex = 0
+        ' Validar que X y Y estén en el rango permitido
+110     Dim cx As Integer, cy As Integer
+112     cx = CharList(CharIndex).Pos.X
+114     cy = CharList(CharIndex).Pos.y
+
+116     If cx >= 1 And cx <= 100 And cy >= 1 And cy <= 100 Then
+118         MapData(cx, cy).CharIndex = 0
+        End If
+
         'Remove char's dialog
-112     Call ResetCharInfo(CharIndex)
+120     Call ResetCharInfo(CharIndex)
         'Update NumChars
-114     NumChars = NumChars - 1
-116     bRefreshRadar = True
+122     NumChars = NumChars - 1
+124     bRefreshRadar = True
         Exit Sub
+
 EraseChar_Err:
-118     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.EraseChar", Erl)
-
-120     Resume Next
-
+126     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.EraseChar", Erl)
+128     Resume Next
 End Sub
+
+
 
 Sub ResetCharInfo(ByVal CharIndex As Integer)
 
@@ -646,41 +651,27 @@ Grh_Render_To_HdcSinBorrar_Err:
 
 End Sub
 
-' [Loopzer]
 Public Sub DePegar()
-
-    '*************************************************
-    'Author: Loopzer - Corregido por ChatGPT
-    'Last modified: 16/06/25
-    '*************************************************
     On Error GoTo DePegar_Err
-
-    Dim X As Integer
-    Dim Y As Integer
+    Dim X As Integer, y As Integer
 
     For X = 0 To DeSeleccionAncho - 1
         For Y = 0 To DeSeleccionAlto - 1
-            MapData(X + DeSeleccionOX, Y + DeSeleccionOY) = DeSeleccionMap(X, Y)
+            If X + DeSeleccionOX > 100 Or y + DeSeleccionOY > 100 Then Exit For
+
+            Dim bloque As MapBlock
+            bloque = DeSeleccionMap(X, y)
+            bloque.TileExit = MapData(X + DeSeleccionOX, y + DeSeleccionOY).TileExit
+            MapData(X + DeSeleccionOX, y + DeSeleccionOY) = bloque
         Next
     Next
-
-    ' ? Cargar GRHs restaurados
-    Call FrmMain.CargarGrhDelSector(DeSeleccionOX, DeSeleccionOX + DeSeleccionAncho - 1, DeSeleccionOY, DeSeleccionOY + DeSeleccionAlto - 1)
-
-    ' ? Actualizar minimapa
-    Call DibujarMiniMapa
-
-    ' ? Marcar como modificado
-    MapInfo.Changed = 1
 
     Exit Sub
 
 DePegar_Err:
     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.DePegar", Erl)
     Resume Next
-
 End Sub
-
 
 Public Sub PegarSeleccion()
     On Error GoTo PegarSeleccion_Err
@@ -691,10 +682,7 @@ Public Sub PegarSeleccion()
     UltimoX = SobreX
     UltimoY = SobreY
 
-    Dim X As Integer
-    Dim Y As Integer
-    Dim destX As Integer
-    Dim destY As Integer
+    Dim X As Integer, y As Integer
 
     DeSeleccionAncho = SeleccionAncho
     DeSeleccionAlto = SeleccionAlto
@@ -703,33 +691,28 @@ Public Sub PegarSeleccion()
 
     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
-    ' Guardamos lo que vamos a pisar
     For X = 0 To DeSeleccionAncho - 1
         For Y = 0 To DeSeleccionAlto - 1
-            destX = X + SobreX
-            destY = Y + SobreY
-            If destX >= 1 And destX <= 100 And destY >= 1 And destY <= 100 Then
-                DeSeleccionMap(X, Y) = MapData(destX, destY)
-            End If
+            If y + SobreY > 100 Then Exit For
+            If X + SobreX > 100 Then Exit For
+            DeSeleccionMap(X, y) = MapData(X + SobreX, y + SobreY)
         Next
     Next
 
-    ' Pegamos la selección
     For X = 0 To SeleccionAncho - 1
         For Y = 0 To SeleccionAlto - 1
-            destX = X + SobreX
-            destY = Y + SobreY
-            If destX >= 1 And destX <= 100 And destY >= 1 And destY <= 100 Then
-                MapData(destX, destY) = SeleccionMap(X, Y)
-            End If
+            If y + SobreY > 100 Then Exit For
+            If X + SobreX > 100 Then Exit For
+
+            ' Preservar traslados (TileExit)
+            Dim bloque As MapBlock
+            bloque = SeleccionMap(X, y)
+            bloque.TileExit = MapData(X + SobreX, y + SobreY).TileExit
+            MapData(X + SobreX, y + SobreY) = bloque
         Next
     Next
 
     Seleccionando = False
-
-    ' Cargar gráficos que podrían no estar cargados aún
-    Call FrmMain.CargarGrhDelSector(SobreX, SobreX + SeleccionAncho - 1, SobreY, SobreY + SeleccionAlto - 1)
-
     Call DibujarMiniMapa
     MapInfo.Changed = 1
     Exit Sub
@@ -1300,12 +1283,11 @@ Public Sub CopiarSeleccion()
             SeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
         Next Y
     Next X
+        'MapInfo.Changed = 1
 
     ' Aseguramos que los gráficos de la selección estén cargados
     Call FrmMain.CargarGrhDelSector(SeleccionIX, SeleccionIX + SeleccionAncho - 1, SeleccionIY, SeleccionIY + SeleccionAlto - 1)
 
-    ' Marcamos que el mapa fue modificado
-    MapInfo.Changed = 1
     Exit Sub
 
 CopiarSeleccion_Err:

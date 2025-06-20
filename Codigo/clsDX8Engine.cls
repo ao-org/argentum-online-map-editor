@@ -870,11 +870,32 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
 
         End If
 
-120     If GrhData(Grh.grhindex).NumFrames = 0 Then
-122         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Hay un error en el grh " & Grh.grhindex & " (" & map_x & ", " & map_y & ")", 255, 100, 100, False, False, False)
+        If GrhData(Grh.grhindex).NumFrames = 0 Then
+            Call AddtoRichTextBox(FrmMain.RichTextBox1, "Hay un error en el grh " & Grh.grhindex & " (" & map_x & ", " & map_y & ")", 255, 100, 100, False, False, False)
+        
+            On Error Resume Next
+            Dim ff As Integer
+            ff = FreeFile
+            Open App.Path & "\GraficosFaltantes.txt" For Append As #ff
+                Print #ff, "Mapa: " & FrmMain.MapPest(4).Caption & " - GRH " & Grh.grhindex & " faltante en (" & map_x & ", " & map_y & ")"
+            Close #ff
+            On Error GoTo 0
+        
+            If FrmRender.chkReparar.Value = 1 Then
+                Dim g As Byte
+                For g = 1 To 4
+                    If MapData(map_x, map_y).Graphic(g).grhindex = Grh.grhindex Then
+                        MapData(map_x, map_y).Graphic(g).grhindex = 0
+                        MapInfo.Changed = 1
+                    End If
+                Next g
+            End If
+        
             Exit Sub
-
         End If
+
+
+
 
         'Figure out what frame to draw (always 1 if not animated)
 124     CurrentGrhIndex = GrhData(Grh.grhindex).Frames(Grh.FrameCounter)

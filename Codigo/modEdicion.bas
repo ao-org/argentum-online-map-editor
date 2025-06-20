@@ -1516,9 +1516,8 @@ Sub DobleClick(tX As Integer, tY As Integer)
 
 112     If tTrans.Map > 0 Then
 114         If MapInfo.Changed = 1 Then
-116             If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
+116             If MsgBox("Quieres cambiar de mapa? El " & FrmMain.MapPest(4).Caption & MSGMod, vbExclamation + vbYesNo) = vbYes Then
 118                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
                 End If
 
             End If

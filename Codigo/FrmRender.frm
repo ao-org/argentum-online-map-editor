@@ -143,12 +143,13 @@ Begin VB.Form FrmRender
    End
    Begin VB.OptionButton OptMapasMundo 
       BackColor       =   &H80000016&
-      Caption         =   "Mapas Grandes"
+      Caption         =   "Generar mapas Grandes"
       Height          =   255
       Left            =   9360
       TabIndex        =   20
-      Top             =   4320
-      Width           =   1575
+      Top             =   3960
+      Value           =   -1  'True
+      Width           =   2895
    End
    Begin VB.OptionButton OptMinimapasWE 
       BackColor       =   &H80000016&
@@ -156,8 +157,7 @@ Begin VB.Form FrmRender
       Height          =   255
       Left            =   9360
       TabIndex        =   19
-      Top             =   3960
-      Value           =   -1  'True
+      Top             =   4320
       Width           =   1575
    End
    Begin VB.CheckBox chkSoloMapa 
@@ -377,11 +377,11 @@ Begin VB.Form FrmRender
       Height          =   360
       Left            =   9360
       TabIndex        =   2
-      Top             =   6000
+      Top             =   5880
       Width           =   3045
    End
    Begin VB.CommandButton cmdAceptar 
-      Caption         =   "Render"
+      Caption         =   "Mini Mapas General"
       BeginProperty Font 
          Name            =   "Arial"
          Size            =   9.75
@@ -394,7 +394,7 @@ Begin VB.Form FrmRender
       Height          =   360
       Left            =   9360
       TabIndex        =   1
-      Top             =   6480
+      Top             =   7200
       Width           =   3045
    End
    Begin VB.CommandButton Command1 
@@ -777,6 +777,7 @@ End Function
 Private Sub chkArreglarTodo_Click()
     Dim activar As Boolean
     activar = (chkArreglarTodo.Value = 1)
+    
     chkGraficosDe.Value = IIf(activar, 1, 0)
     chkBloqueosSin.Value = IIf(activar, 1, 0)
     chkArboles.Value = IIf(activar, 1, 0)
@@ -787,15 +788,15 @@ Private Sub chkArreglarTodo_Click()
     chkCasas.Value = IIf(activar, 1, 0)
     chkLuzFalor.Value = IIf(activar, 1, 0)
     chkQuitarNPCs.Value = IIf(activar, 1, 0)
-    chkRemplazoCostas.Value = IIf(activar, 1, 0)
+    ' chkRemplazoCostas.Value se deja sin modificar (manual)
+
     If activar Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
-
     End If
-
 End Sub
+
 
 Private Sub chkArboles_Click()
 100     If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
@@ -953,7 +954,7 @@ End Sub
 
 Private Sub cmdAceptar_Click()
         On Error GoTo cmdAceptar_Click_Err
-100     Call engine.MapCapture(False, True)
+            Call ConvertirTodosLosMapas
         Exit Sub
 cmdAceptar_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmRender.cmdAceptar_Click", Erl)
@@ -2751,25 +2752,23 @@ Private Sub SaveAllErrores_Timer()
                 ' Tronco de Árbol con con doble Bloqueo X,Y X-1,Y
                 '******************************************************************************************
                 
-                If MapData(X, y).Graphic(3).grhindex = 12579 Or MapData(X, y).Graphic(3).grhindex = 12395 Then
-                    If FrmRender.chkArboles.Value = 1 Then
-                        If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
-                            MapData(X, y).Blocked = 2
-                            MapData(X - 1, y).Blocked = 8
-                            MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
-
+                If X >= 14 And X < 87 And y >= 11 And y <= 90 Then
+                    If MapData(X, y).Graphic(3).grhindex = 12579 Or MapData(X, y).Graphic(3).grhindex = 12395 Then
+                        If FrmRender.chkArboles.Value = 1 Then
+                            If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
+                                MapData(X, y).Blocked = 2
+                                MapData(X - 1, y).Blocked = 8
+                                MapInfo.Changed = 1
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
+                            End If
+                        Else
+                            If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
+                            End If
                         End If
-
-                    Else
-                        If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
-
-                        End If
-
                     End If
-
                 End If
+
 
                
                 '*******************************************************************************************************

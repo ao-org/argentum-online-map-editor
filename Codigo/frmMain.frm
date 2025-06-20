@@ -4756,7 +4756,7 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
         Dim objindex As Long
 
-        Dim NPCIndex As Long
+        Dim npcIndex As Long
 
         Dim X, y, i
 
@@ -4812,12 +4812,12 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 140                     i = i - 1
 
 142                     If cNumFunc(T - 1).Text > 0 Then
-144                         NPCIndex = cNumFunc(T - 1).Text
-146                         Body = NpcData(NPCIndex).Body
-148                         Head = NpcData(NPCIndex).Head
-150                         Heading = NpcData(NPCIndex).Heading
+144                         npcIndex = cNumFunc(T - 1).Text
+146                         Body = NpcData(npcIndex).Body
+148                         Head = NpcData(npcIndex).Head
+150                         Heading = NpcData(npcIndex).Heading
 152                         Call MakeChar(NextOpenChar(), Body, Head, Heading, CInt(X), CInt(y))
-154                         MapData(X, y).NPCIndex = NPCIndex
+154                         MapData(X, y).npcIndex = npcIndex
 
                         End If
 
@@ -4829,12 +4829,12 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 160                     i = i - 1
 
 162                     If cNumFunc(T - 1).Text >= 0 Then
-164                         NPCIndex = cNumFunc(T - 1).Text
-166                         Body = NpcData(NPCIndex).Body
-168                         Head = NpcData(NPCIndex).Head
-170                         Heading = NpcData(NPCIndex).Heading
+164                         npcIndex = cNumFunc(T - 1).Text
+166                         Body = NpcData(npcIndex).Body
+168                         Head = NpcData(npcIndex).Head
+170                         Heading = NpcData(npcIndex).Heading
 172                         Call MakeChar(NextOpenChar(), Body, Head, Heading, CInt(X), CInt(y))
-174                         MapData(X, y).NPCIndex = NPCIndex
+174                         MapData(X, y).npcIndex = npcIndex
 
                         End If
 
@@ -5477,10 +5477,10 @@ End Sub
 
 Function ObtenerNombreMapa(numeroMapa As String) As String
     Dim rutaArchivo As String
-    Dim Linea As String
+    Dim linea As String
     Dim partes() As String
     Dim NombreMapa As String
-    Dim FF As Integer
+    Dim ff As Integer
 
     rutaArchivo = App.Path & "\..\Recursos\init\NameMapa.dat"
     
@@ -5491,16 +5491,16 @@ Function ObtenerNombreMapa(numeroMapa As String) As String
     End If
 
     ' Obtener número de archivo libre
-    FF = FreeFile
+    ff = FreeFile
     
     ' Abrir el archivo para lectura
-    Open rutaArchivo For Input As #FF
+    Open rutaArchivo For Input As #ff
 
     ' Leer el archivo línea por línea
-    Do Until EOF(FF)
-        Line Input #FF, linea
-        If Left(Linea, Len("mapa" & numeroMapa & "=")) = "mapa" & numeroMapa & "=" Then
-            partes = Split(Linea, "=")
+    Do Until EOF(ff)
+        Line Input #ff, linea
+        If Left(linea, Len("mapa" & numeroMapa & "=")) = "mapa" & numeroMapa & "=" Then
+            partes = Split(linea, "=")
             If UBound(partes) >= 1 Then
                 NombreMapa = partes(1)
             Else
@@ -5511,7 +5511,7 @@ Function ObtenerNombreMapa(numeroMapa As String) As String
     Loop
 
     ' Cerrar el archivo
-    Close #FF
+    Close #ff
 
     ' Devolver el resultado
     ObtenerNombreMapa = NombreMapa
@@ -6533,7 +6533,7 @@ Public Sub cmdInformacionDelMapa_Click()
         End If
 
 118     frmMapInfo.Show
-120     frmMapInfo.Visible = True
+120     frmMapInfo.visible = True
 122     MapaActual = FrmMain.Label16.Caption
         'Call frmMapInfo.cmdIraZona_Click
         Exit Sub
@@ -7310,7 +7310,7 @@ Private Sub MapPest_Click(Index As Integer)
 110
 112         SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
 
-114         If MapPest(5).Visible = False Then
+114         If MapPest(5).visible = False Then
 116             Timer4.Enabled = False
 118             Call AddtoRichTextBox(FrmMain.RichTextBox1, "Generacion de minimapas finalizada.", 255, 255, 255, False, True, False)
                 Exit Sub
@@ -7330,7 +7330,6 @@ Private Sub MapPest_Click(Index As Integer)
 128     If MapInfo.Changed = 1 Then
 130         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
 132             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
             End If
 
         End If
@@ -7827,7 +7826,7 @@ Private Sub mnuInfoMap_Click()
         On Error GoTo mnuInfoMap_Click_Err
 
 100     frmMapInfo.Show
-102     frmMapInfo.Visible = True
+102     frmMapInfo.visible = True
         Exit Sub
 mnuInfoMap_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuInfoMap_Click", Erl)
@@ -8015,7 +8014,7 @@ Private Sub mnuNuevoMapa_Click()
 100     DeseaGuardarMapa Dialog.FileName
 
 102     For loopc = 0 To FrmMain.MapPest.Count
-104         FrmMain.MapPest(loopc).Visible = False
+104         FrmMain.MapPest(loopc).visible = False
         Next
 106     FrmMain.Dialog.FileName = Empty
 
@@ -8887,7 +8886,7 @@ Private Sub Npcalazarpormapa_Click()
 
         On Error GoTo Npcalazarpormapa_Click_Err
 
-        Dim NPCIndex As Long
+        Dim npcIndex As Long
 
         Dim X        As Byte
 
@@ -8906,13 +8905,13 @@ Private Sub Npcalazarpormapa_Click()
 108         y = RandomNumber(15, 87)
 
 110         If (MapData(X, y).Blocked And &HF) <> &HF Then
-112             NPCIndex = FrmMain.cNumFunc(0).Text
+112             npcIndex = FrmMain.cNumFunc(0).Text
 
-114             If NPCIndex <> MapData(X, y).NPCIndex Then
+114             If npcIndex <> MapData(X, y).npcIndex Then
 116                 modEdicion.Deshacer_Add "Insertar NPC" ' Hago deshacer
 118                 MapInfo.Changed = 1 'Set changed flag
-120                 Call MakeChar(NextOpenChar(), NpcData(NPCIndex).Body, NpcData(NPCIndex).Head, NpcData(NPCIndex).Heading, X, y)
-122                 MapData(X, y).NPCIndex = NPCIndex
+120                 Call MakeChar(NextOpenChar(), NpcData(npcIndex).Body, NpcData(npcIndex).Head, NpcData(npcIndex).Heading, X, y)
+122                 MapData(X, y).npcIndex = npcIndex
 
                 End If
 
@@ -9644,13 +9643,22 @@ Public Function CopiarEspejado(ByVal IX As Integer, _
 108     Call CargarGrhDelSector(IX, fX, IY, fY)
 
 110     Call CopiarSeleccion
-112     MapInfo.Changed = 1
-114     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
+            If MapInfo.Changed = 1 Then
+                If MsgBox("El " & FrmMain.MapPest(4).Caption & MSGMod, vbExclamation + vbYesNo) = vbYes Then
+                    Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
+                Else
+                    MapInfo.Changed = 0
+                    modMapIO.AbrirMapa FrmMain.Dialog.FileName
+                    Call CopiarEspejado(IX, fX, IY, fY)
+                End If
+                
+            End If
+
 
 End Function
 Public Sub CargarGrhDelSector(ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1 As Integer, ByVal Y2 As Integer)
-    Dim X As Integer, Y As Integer, i As Byte
-    Dim grh As Long
+    Dim X As Integer, y As Integer, i As Byte
+    Dim Grh As Long
 
     ' Limitar los valores para evitar overflow de MapData
     If X1 < 1 Then X1 = 1
@@ -9658,47 +9666,47 @@ Public Sub CargarGrhDelSector(ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1
     If X2 > 100 Then X2 = 100
     If Y2 > 100 Then Y2 = 100
 
-    For Y = Y1 To Y2
+    For y = Y1 To Y2
         For X = X1 To X2
             For i = 1 To 4
-                grh = MapData(X, Y).Graphic(i).grhindex
-                If grh > 0 Then
-                    If grh >= LBound(GrhData) And grh <= UBound(GrhData) Then
-                        If GrhData(grh).NumFrames = 0 And GrhData(grh).FileNum > 0 Then
-                            Call LoadGrhData(grh)
+                Grh = MapData(X, y).Graphic(i).grhindex
+                If Grh > 0 Then
+                    If Grh >= LBound(GrhData) And Grh <= UBound(GrhData) Then
+                        If GrhData(Grh).NumFrames = 0 And GrhData(Grh).FileNum > 0 Then
+                            Call LoadGrhData(Grh)
                         End If
                     End If
                 End If
             Next i
         Next X
-    Next Y
+    Next y
 End Sub
 
 
 
 
-Public Sub LoadGrh(ByVal grh As Long)
+Public Sub LoadGrh(ByVal Grh As Long)
     On Error Resume Next
 
     ' Verifica si el grh es válido
-    If grh <= 0 Or grh > UBound(GrhData) Then Exit Sub
+    If Grh <= 0 Or Grh > UBound(GrhData) Then Exit Sub
 
     ' Si ya está cargado, no hace nada
-    If GrhData(grh).NumFrames > 0 Then Exit Sub
+    If GrhData(Grh).NumFrames > 0 Then Exit Sub
 
     ' Si tiene un archivo asignado, lo carga
-    If GrhData(grh).FileNum > 0 Then
-        Call LoadGrhData(grh)
+    If GrhData(Grh).FileNum > 0 Then
+        Call LoadGrhData(Grh)
     End If
 End Sub
 
-Public Sub LoadGrhData(ByVal grh As Long)
+Public Sub LoadGrhData(ByVal Grh As Long)
     On Error Resume Next
 
     ' Validación
-    If grh <= 0 Or grh > UBound(GrhData) Then Exit Sub
+    If Grh <= 0 Or Grh > UBound(GrhData) Then Exit Sub
 
-    With GrhData(grh)
+    With GrhData(Grh)
         ' Si ya tiene frames, asumimos que está cargado
         If .NumFrames > 0 Then Exit Sub
 
@@ -9706,7 +9714,7 @@ Public Sub LoadGrhData(ByVal grh As Long)
         If .FileNum > 0 Then
             .NumFrames = 1
             ReDim .Frames(1 To 1)
-            .Frames(1) = grh
+            .Frames(1) = Grh
             .speed = 0
             ' La carga real de la textura debería estar asociada a un motor gráfico.
             ' Si usás DirectX o alguna API, llamala aquí.
@@ -9718,7 +9726,20 @@ End Sub
 
 
 Public Function PegarEspejado(ByVal Direccion As String)
+    Dim MapaOriginal As Long
+    Dim Respuesta As VbMsgBoxResult
+
 100     Call Form2.VerMapaTraslado
+
+    If MapInfo.Changed = 1 Then
+        Respuesta = MsgBox("El mapa actual tiene cambios. ¿Deseás guardarlo antes de continuar?", vbYesNoCancel + vbQuestion, "Guardar mapa")
+        If Respuesta = vbYes Then
+            Call GuardarMapa
+            MapInfo.Changed = 0
+        ElseIf Respuesta = vbCancel Then
+            Exit Function
+        End If
+    End If
 
 102     Select Case Direccion
 
@@ -9807,8 +9828,10 @@ Public Function PegarEspejado(ByVal Direccion As String)
 
 186     Call PegarSeleccion
 188     Call modEdicion.Bloquear_Bordes
-190     MapInfo.Changed = 1
-
+190     'MapInfo.Changed = 1
+Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
+    MapInfo.Changed = 0
+    
 End Function
 
 Sub DibujarAreas()
