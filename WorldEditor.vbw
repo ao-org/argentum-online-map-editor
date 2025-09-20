@@ -1,4 +1,4 @@
-FrmMain = 50, 50, 1436, 540, , 25, 25, 1415, 541, C
+FrmMain = 50, 50, 1436, 540, Z, 25, 25, 1415, 541, C
 modGeneral = 100, 100, 1498, 704, 
 modDeclaraciones = 50, 50, 1436, 540, 
 modDirectDraw = 75, 75, 1461, 565, 
@@ -51,7 +51,7 @@ clsLight = 25, 25, 1423, 629,
 frmActualizarIndices = 0, 0, 0, 0, C, 150, 150, 1536, 640, C
 Logs = 0, 0, 0, 0, C
 clsIniManager = 0, 0, 0, 0, C
-frmRemplazo = 225, 225, 1611, 715, Z, 175, 175, 1561, 665, C
+frmRemplazo = 225, 225, 1611, 715, , 175, 175, 1561, 665, C
 FrmMundo = 0, 0, 0, 0, C, 200, 200, 1586, 690, C
 ModCodigo = 0, 0, 0, 0, C
 ModUtilidades = 0, 0, 0, 0, C

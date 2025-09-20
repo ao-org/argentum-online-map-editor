@@ -19,7 +19,6 @@ Begin VB.Form AutoReparacion
          AutoSize        =   -1  'True
          Height          =   1980
          Left            =   2400
-         Picture         =   "AutoReparacion.frx":0000
          ScaleHeight     =   1920
          ScaleWidth      =   1920
          TabIndex        =   13
@@ -90,7 +89,6 @@ Begin VB.Form AutoReparacion
          AutoSize        =   -1  'True
          Height          =   1980
          Left            =   2400
-         Picture         =   "AutoReparacion.frx":C044
          ScaleHeight     =   1920
          ScaleWidth      =   1920
          TabIndex        =   14
