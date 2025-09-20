@@ -208,7 +208,7 @@ Begin VB.Form AutoReparacion
       Top             =   5640
       Width           =   1575
    End
-   Begin VB.Label LvlCorresponde 
+   Begin VB.Label LvlCorresponde
       Caption         =   "Ese GRH corresponde al Grafico"
       Height          =   255
       Left            =   2400
@@ -216,9 +216,27 @@ Begin VB.Form AutoReparacion
       Top             =   5280
       Width           =   2415
    End
-   Begin VB.Label LblGRH 
+   Begin VB.Label lblBloqueoInfo
+      BackStyle       =   0  'Transparent
+      Caption         =   "Bloqueos registrados: -"
+      BeginProperty Font
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   615
+      Left            =   120
+      TabIndex        =   15
+      Top             =   5880
+      Width           =   4575
+   End
+   Begin VB.Label LblGRH
       Caption         =   "Nro de grh a bucar en los grafico"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "MS Sans Serif"
          Size            =   9.75
          Charset         =   0
@@ -242,135 +260,79 @@ Attribute VB_Exposed = False
 
 Private Sub cmdAgregar_Click()
 
-        Dim iniFilePath   As String
+        On Error GoTo cmdAgregar_Click_Err
 
-        Dim grhNumber     As Long
+        Dim grhNumber As Long
 
-        Dim fileContent   As String
+100     grhNumber = Val(txtGrh3bloq.Text)
 
-        Dim newContent    As String
-
-        Dim fileNumber    As Integer
-
-        Dim Index         As Long
-
-        Dim agregarNumero As Boolean
-
-100     iniFilePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
-102     grhNumber = txtGrh3bloq.Text
-
-        ' Verificar si el archivo INI existe
-104     If Dir(iniFilePath) <> "" Then
-            ' Leer el contenido del archivo INI
-106         fileNumber = FreeFile
-108         Open iniFilePath For Input As #fileNumber
-110         fileContent = Input$(LOF(fileNumber), fileNumber)
-112         Close #fileNumber
-            ' Verificar si el número ya existe en el archivo
-114         Index = InStr(1, fileContent, "Valores=")
-
-116         If Index > 0 Then
-
-                ' Verificar si el número ya existe en la línea "Valores="
-118             If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
-120                 MsgBox "El número ya existe en el archivo BloqEnXYEspeciales."
-                    Exit Sub
-                Else
-                    ' Pedir confirmación para agregar el número
-122                 agregarNumero = MsgBox("El número no existe en el archivo BloqEnXYEspeciales. ¿Deseas agregarlo?", vbYesNo) = vbYes
-
-124                 If agregarNumero Then
-                        ' Construir el nuevo contenido con el número agregado
-126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
-                        ' Abrir el archivo INI para escritura y sobrescribir su contenido
-128                     fileNumber = FreeFile
-130                     Open iniFilePath For Output As #fileNumber
-132                     Print #fileNumber, newContent
-134                     Close #fileNumber
-136                     MsgBox "Se agregó el número al archivo INI."
-
-                    End If
-
-                End If
-
-            Else
-138             MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
-
-            End If
-
-        Else
-140         MsgBox "El archivo INI no existe."
+102     If grhNumber < 1 Then
+104         MsgBox "Ingresa un número de GRH válido.", vbInformation
+            Exit Sub
 
         End If
 
-142     Unload Me
+106     If BloqueoPertenece(grhNumber, BloqueoTipoTriple) Then
+108         MsgBox "El número ya existe en el archivo BloqEnXYEspeciales."
+            Exit Sub
+
+        End If
+
+110     If MsgBox("El número no existe en el archivo BloqEnXYEspeciales. ¿Deseas agregarlo?", vbYesNo) = vbYes Then
+112         If BloqueoRegistrar(grhNumber, BloqueoTipoTriple, True) Then
+114             MsgBox "Se agregó el número al archivo INI."
+
+            End If
+
+        End If
+
+116     Call ActualizarBloqueoResumen(grhNumber)
+
+118     Unload Me
+        Exit Sub
+cmdAgregar_Click_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.cmdAgregar_Click", Erl)
+
+122     Resume Next
 
 End Sub
 
 Private Sub cmdAgregarGHR_Click()
 
-        Dim iniFilePath   As String
+        On Error GoTo cmdAgregarGHR_Click_Err
 
-        Dim grhNumber     As Long
+        Dim grhNumber As Long
 
-        Dim fileContent   As String
+100     grhNumber = Val(TxtAgregar.Text)
 
-        Dim newContent    As String
-
-        Dim fileNumber    As Integer
-
-        Dim Index         As Long
-
-        Dim agregarNumero As Boolean
-
-100     iniFilePath = App.Path & "\..\AO20WEReyarB\BloqEnXY.ini"
-102     grhNumber = TxtAgregar.Text
-
-        ' Verificar si el archivo INI existe
-104     If Dir(iniFilePath) <> "" Then
-            ' Leer el contenido del archivo INI
-106         fileNumber = FreeFile
-108         Open iniFilePath For Input As #fileNumber
-110         fileContent = Input$(LOF(fileNumber), fileNumber)
-112         Close #fileNumber
-            ' Verificar si el número ya existe en el archivo
-114         Index = InStr(1, fileContent, "Valores=")
-
-116         If Index > 0 Then
-
-                ' Verificar si el número ya existe en la línea "Valores="
-118             If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
-120                 MsgBox "El número " & TxtAgregar.Text & " ya existe en el archivo BloqEnXY.ini."
-                    Exit Sub
-                Else
-                    ' Pedir confirmación para agregar el número
-122                 agregarNumero = MsgBox("El número " & TxtAgregar.Text & " no existe en el archivo BloqEnXY.ini. ¿Deseas agregarlo?", vbYesNo) = vbYes
-
-124                 If agregarNumero Then
-                        ' Construir el nuevo contenido con el número agregado
-126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
-                        ' Abrir el archivo INI para escritura y sobrescribir su contenido
-128                     fileNumber = FreeFile
-130                     Open iniFilePath For Output As #fileNumber
-132                     Print #fileNumber, newContent
-134                     Close #fileNumber
-136                     MsgBox "Se agregó el número al archivo INI."
-
-                    End If
-
-                End If
-
-            Else
-138             MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
-
-            End If
-
-        Else
-140         MsgBox "El archivo INI no existe."
+102     If grhNumber < 1 Then
+104         MsgBox "Ingresa un número de GRH válido.", vbInformation
+            Exit Sub
 
         End If
 
-142     Unload Me
+106     If BloqueoPertenece(grhNumber, BloqueoTipoSimple) Then
+108         MsgBox "El número " & TxtAgregar.Text & " ya existe en el archivo BloqEnXY.ini."
+            Exit Sub
+
+        End If
+
+110     If MsgBox("El número " & TxtAgregar.Text & " no existe en el archivo BloqEnXY.ini. ¿Deseas agregarlo?", vbYesNo) = vbYes Then
+112         If BloqueoRegistrar(grhNumber, BloqueoTipoSimple, True) Then
+114             MsgBox "Se agregó el número al archivo INI."
+
+            End If
+
+        End If
+
+116     Call ActualizarBloqueoResumen(grhNumber)
+
+118     Unload Me
+        Exit Sub
+cmdAgregarGHR_Click_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.cmdAgregarGHR_Click", Erl)
+
+122     Resume Next
 
 End Sub
 
@@ -381,67 +343,76 @@ End Sub
 
 Private Sub CmdEliminar_Click()
 
-        Dim filePath    As String
+        On Error GoTo CmdEliminar_Click_Err
 
-        Dim searchValue As String
+        Dim grhNumber As Long
 
-        Dim fileContent As String
+100     grhNumber = Val(txtGrh3bloq.Text)
 
-        Dim newValue    As String
-
-        ' Obtener la ruta del archivo
-100     filePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
-        ' Obtener el valor a buscar y eliminar
-102     searchValue = TxtAgregar.Text
-        ' Leer el contenido del archivo
-104     Open filePath For Input As #1
-106     fileContent = Input$(LOF(1), #1)
-108     Close #1
-        ' Buscar el valor en el contenido del archivo
-110     newValue = Replace(fileContent, searchValue & ",", "")
-
-        ' Verificar si el valor fue encontrado
-112     If newValue = fileContent Then
-114         MsgBox "El valor " & searchValue & " no se encontró en el archivo en BloqEnXYEspeciales.", vbInformation
-        Else
-
-            ' Mostrar confirmación y guardar los cambios
-116         If MsgBox("Se encontró el valor " & searchValue & " en BloqEnXYEspeciales. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
-118             Open filePath For Output As #1
-120             Print #1, newValue
-122             Close #1
-
-            End If
+102     If grhNumber < 1 Then
+104         MsgBox "Ingresa un número de GRH válido.", vbInformation
+            Exit Sub
 
         End If
 
-124     Unload Me
+106     If Not BloqueoPertenece(grhNumber, BloqueoTipoTriple) Then
+108         MsgBox "El valor " & grhNumber & " no se encontró en el archivo en BloqEnXYEspeciales.", vbInformation
+            Exit Sub
+
+        End If
+
+110     If MsgBox("Se encontró el valor " & grhNumber & " en BloqEnXYEspeciales. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
+112         Call BloqueoEliminar(grhNumber, BloqueoTipoTriple, True)
+
+        End If
+
+114     Call ActualizarBloqueoResumen(grhNumber)
+
+116     Unload Me
+        Exit Sub
+CmdEliminar_Click_Err:
+118     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.CmdEliminar_Click", Erl)
+
+120     Resume Next
 
 End Sub
 
 Private Sub cmdEliminarGRH_Click()
 
-        Dim filePath    As String
+        On Error GoTo cmdEliminarGRH_Click_Err
 
-        Dim searchValue As String
+        Dim grhNumber As Long
 
-        Dim fileContent As String
+100     grhNumber = Val(TxtAgregar.Text)
 
-        Dim newValue    As String
+102     If grhNumber < 1 Then
+104         MsgBox "Ingresa un número de GRH válido.", vbInformation
+            Exit Sub
 
-        ' Obtener la ruta del archivo
-100     filePath = App.Path & "\..\AO20WEReyarB\BloqEnXY.ini"
-        ' Obtener el valor a buscar y eliminar
-102     searchValue = TxtAgregar.Text
-        ' Leer el contenido del archivo
-104     Open filePath For Input As #1
-106     fileContent = Input$(LOF(1), #1)
-108     Close #1
-        ' Buscar el valor en el contenido del archivo
-110     newValue = Replace(fileContent, searchValue & ",", "")
+        End If
 
-        ' Verificar si el valor fue encontrado
-112     If newValue = fileContent Then
+106     If Not BloqueoPertenece(grhNumber, BloqueoTipoSimple) Then
+108         MsgBox "El valor " & TxtAgregar.Text & " no se encontró en el archivo BloqEnXY.ini.", vbInformation
+            Exit Sub
+
+        End If
+
+110     If MsgBox("Se encontró el valor " & TxtAgregar.Text & " en BloqEnXY.ini. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
+112         Call BloqueoEliminar(grhNumber, BloqueoTipoSimple, True)
+
+        End If
+
+114     Call ActualizarBloqueoResumen(grhNumber)
+
+116     Unload Me
+        Exit Sub
+cmdEliminarGRH_Click_Err:
+118     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.cmdEliminarGRH_Click", Erl)
+
+120     Resume Next
+
+End Sub
+
 Private Sub Form_Load()
 
         On Error GoTo Form_Load_Err
@@ -474,11 +445,53 @@ Public Sub ActualizarPreviewBloq()
         On Error GoTo ActualizarPreviewBloq_Err
 
 100     Call RenderBloqPreview(TxtAgregar.Text)
+102     Call ActualizarBloqueoResumen
         Exit Sub
 ActualizarPreviewBloq_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.ActualizarPreviewBloq", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.ActualizarPreviewBloq", Erl)
 
-104     Resume Next
+106     Resume Next
+
+End Sub
+
+Private Sub ActualizarBloqueoResumen(Optional ByVal grhNumber As Long = 0)
+
+        On Error GoTo ActualizarBloqueoResumen_Err
+
+        Dim numeroObjetivo As Long
+
+100     If grhNumber < 1 Then
+102         If IsNumeric(TxtAgregar.Text) Then
+104             numeroObjetivo = CLng(TxtAgregar.Text)
+            Else
+106             numeroObjetivo = 0
+
+        Else
+108         numeroObjetivo = grhNumber
+
+        End If
+
+110     If numeroObjetivo < 1 Then
+112         lblBloqueoInfo.Caption = "Bloqueos registrados: -"
+            Exit Sub
+
+        End If
+
+        Dim descripcion As String
+
+114     descripcion = BloqueoDescripcion(numeroObjetivo)
+
+116     If LenB(descripcion) = 0 Then
+118         lblBloqueoInfo.Caption = "Bloqueos registrados: ninguno."
+        Else
+120         lblBloqueoInfo.Caption = "Bloqueos registrados: " & descripcion
+
+        End If
+        Exit Sub
+ActualizarBloqueoResumen_Err:
+122     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.ActualizarBloqueoResumen", Erl)
+
+124     Resume Next
 
 End Sub
 
@@ -569,21 +582,6 @@ ClearBloq1Preview_Err:
 126     Resume Next
 
 End Sub
-114         MsgBox "El valor " & TxtAgregar.Text & " no se encontró en el archivo BloqEnXY.ini.", vbInformation
-        Else
-
-            ' Mostrar confirmación y guardar los cambios
-116         If MsgBox("Se encontró el valor " & TxtAgregar.Text & " en BloqEnXY.ini. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
-118             Open filePath For Output As #1
-120             Print #1, newValue
-122             Close #1
-
-            End If
-
-        End If
-
-124     Unload Me
-
 End Sub
 
 Private Sub TxtNroGRH_Change()

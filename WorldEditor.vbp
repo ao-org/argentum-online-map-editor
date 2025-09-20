@@ -68,6 +68,7 @@ Form=Codigo\AutoReparacion.frm
 Module=ModCasas; Codigo\ModCasas.bas
 Module=ModParticulas; Codigo\ModParticulas.bas
 Module=modBloqEspecial; Codigo\modBloqEspecial.bas
+Module=modBloqueoCache; Codigo\modBloqueoCache.bas
 IconForm="FrmMain"
 Startup="Sub Main"
 HelpFile=""
