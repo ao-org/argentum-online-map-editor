@@ -268,35 +268,35 @@ Private Sub cmdAgregar_Click()
 108         Open iniFilePath For Input As #fileNumber
 110         fileContent = Input$(LOF(fileNumber), fileNumber)
 112         Close #fileNumber
-            ' Verificar si el número ya existe en el archivo
+            ' Verificar si el nÃºmero ya existe en el archivo
 114         Index = InStr(1, fileContent, "Valores=")
 
 116         If Index > 0 Then
 
-                ' Verificar si el número ya existe en la línea "Valores="
+                ' Verificar si el nÃºmero ya existe en la lÃ­nea "Valores="
 118             If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
-120                 MsgBox "El número ya existe en el archivo BloqEnXYEspeciales."
+120                 MsgBox "El nÃºmero ya existe en el archivo BloqEnXYEspeciales."
                     Exit Sub
                 Else
-                    ' Pedir confirmación para agregar el número
-122                 agregarNumero = MsgBox("El número no existe en el archivo BloqEnXYEspeciales. ¿Deseas agregarlo?", vbYesNo) = vbYes
+                    ' Pedir confirmaciÃ³n para agregar el nÃºmero
+122                 agregarNumero = MsgBox("El nÃºmero no existe en el archivo BloqEnXYEspeciales. Â¿Deseas agregarlo?", vbYesNo) = vbYes
 
 124                 If agregarNumero Then
-                        ' Construir el nuevo contenido con el número agregado
+                        ' Construir el nuevo contenido con el nÃºmero agregado
 126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
                         ' Abrir el archivo INI para escritura y sobrescribir su contenido
 128                     fileNumber = FreeFile
 130                     Open iniFilePath For Output As #fileNumber
 132                     Print #fileNumber, newContent
 134                     Close #fileNumber
-136                     MsgBox "Se agregó el número al archivo INI."
+136                     MsgBox "Se agregÃ³ el nÃºmero al archivo INI."
 
                     End If
 
                 End If
 
             Else
-138             MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
+138             MsgBox "No se encontrÃ³ la lÃ­nea 'Valores=' en el archivo INI."
 
             End If
 
@@ -335,35 +335,35 @@ Private Sub cmdAgregarGHR_Click()
 108         Open iniFilePath For Input As #fileNumber
 110         fileContent = Input$(LOF(fileNumber), fileNumber)
 112         Close #fileNumber
-            ' Verificar si el número ya existe en el archivo
+            ' Verificar si el nÃºmero ya existe en el archivo
 114         Index = InStr(1, fileContent, "Valores=")
 
 116         If Index > 0 Then
 
-                ' Verificar si el número ya existe en la línea "Valores="
+                ' Verificar si el nÃºmero ya existe en la lÃ­nea "Valores="
 118             If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
-120                 MsgBox "El número " & TxtAgregar.Text & " ya existe en el archivo BloqEnXY.ini."
+120                 MsgBox "El nÃºmero " & TxtAgregar.Text & " ya existe en el archivo BloqEnXY.ini."
                     Exit Sub
                 Else
-                    ' Pedir confirmación para agregar el número
-122                 agregarNumero = MsgBox("El número " & TxtAgregar.Text & " no existe en el archivo BloqEnXY.ini. ¿Deseas agregarlo?", vbYesNo) = vbYes
+                    ' Pedir confirmaciÃ³n para agregar el nÃºmero
+122                 agregarNumero = MsgBox("El nÃºmero " & TxtAgregar.Text & " no existe en el archivo BloqEnXY.ini. Â¿Deseas agregarlo?", vbYesNo) = vbYes
 
 124                 If agregarNumero Then
-                        ' Construir el nuevo contenido con el número agregado
+                        ' Construir el nuevo contenido con el nÃºmero agregado
 126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
                         ' Abrir el archivo INI para escritura y sobrescribir su contenido
 128                     fileNumber = FreeFile
 130                     Open iniFilePath For Output As #fileNumber
 132                     Print #fileNumber, newContent
 134                     Close #fileNumber
-136                     MsgBox "Se agregó el número al archivo INI."
+136                     MsgBox "Se agregÃ³ el nÃºmero al archivo INI."
 
                     End If
 
                 End If
 
             Else
-138             MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
+138             MsgBox "No se encontrÃ³ la lÃ­nea 'Valores=' en el archivo INI."
 
             End If
 
@@ -404,11 +404,11 @@ Private Sub CmdEliminar_Click()
 
         ' Verificar si el valor fue encontrado
 112     If newValue = fileContent Then
-114         MsgBox "El valor " & searchValue & " no se encontró en el archivo en BloqEnXYEspeciales.", vbInformation
+114         MsgBox "El valor " & searchValue & " no se encontrÃ³ en el archivo en BloqEnXYEspeciales.", vbInformation
         Else
 
-            ' Mostrar confirmación y guardar los cambios
-116         If MsgBox("Se encontró el valor " & searchValue & " en BloqEnXYEspeciales. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
+            ' Mostrar confirmaciÃ³n y guardar los cambios
+116         If MsgBox("Se encontrÃ³ el valor " & searchValue & " en BloqEnXYEspeciales. Â¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
 118             Open filePath For Output As #1
 120             Print #1, newValue
 122             Close #1
@@ -444,11 +444,138 @@ Private Sub cmdEliminarGRH_Click()
 
         ' Verificar si el valor fue encontrado
 112     If newValue = fileContent Then
-114         MsgBox "El valor " & TxtAgregar.Text & " no se encontró en el archivo BloqEnXY.ini.", vbInformation
+Private Sub Form_Load()
+
+        On Error GoTo Form_Load_Err
+
+100     Call ActualizarPreviewBloq
+        Exit Sub
+Form_Load_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.Form_Load", Erl)
+
+104     Resume Next
+
+End Sub
+
+Private Sub TxtAgregar_Change()
+
+        On Error GoTo TxtAgregar_Change_Err
+
+100     Call ActualizarPreviewBloq
+        Exit Sub
+TxtAgregar_Change_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.TxtAgregar_Change", Erl)
+
+104     Resume Next
+
+End Sub
+
+
+Public Sub ActualizarPreviewBloq()
+
+        On Error GoTo ActualizarPreviewBloq_Err
+
+100     Call RenderBloqPreview(TxtAgregar.Text)
+        Exit Sub
+ActualizarPreviewBloq_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.ActualizarPreviewBloq", Erl)
+
+104     Resume Next
+
+End Sub
+
+Private Sub RenderBloqPreview(ByVal grhText As String)
+
+        On Error GoTo RenderBloqPreview_Err
+
+        Dim candidate As Double
+
+        Dim grhNumber As Long
+
+100     grhText = Trim$(grhText)
+
+102     If LenB(grhText) = 0 Then
+104         Call ClearBloq1Preview
+            Exit Sub
+
+        End If
+
+106     If IsNumeric(grhText) = False Then
+108         Call ClearBloq1Preview
+            Exit Sub
+
+        End If
+
+110     candidate = Val(grhText)
+
+112     If candidate <> Fix(candidate) Then
+114         Call ClearBloq1Preview
+            Exit Sub
+
+        End If
+
+116     If candidate < 1# Then
+118         Call ClearBloq1Preview
+            Exit Sub
+
+        End If
+
+120     If candidate > MaxGrhs Then
+122         Call ClearBloq1Preview
+            Exit Sub
+
+        End If
+
+124     grhNumber = CLng(candidate)
+
+126     Call Grh_Render_To_Hdc(bloq1, grhNumber, 0, 0, False)
+        Exit Sub
+RenderBloqPreview_Err:
+128     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.RenderBloqPreview", Erl)
+
+130     Call ClearBloq1Preview
+
+132     Resume Next
+
+End Sub
+
+Private Sub ClearBloq1Preview()
+
+        On Error GoTo ClearBloq1Preview_Err
+
+        Dim Picture As RECT
+
+100     If D3DDevice Is Nothing Then
+102         bloq1.Cls
+104         bloq1.Refresh
+            Exit Sub
+
+        End If
+
+106     With Picture
+108         .Left = 0
+110         .Top = 0
+112         .Bottom = bloq1.ScaleHeight
+114         .Right = bloq1.ScaleWidth
+
+        End With
+
+116     Call D3DDevice.BeginScene
+118     Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0)
+120     Call D3DDevice.EndScene
+122     Call D3DDevice.Present(Picture, ByVal 0, bloq1.hWnd, ByVal 0)
+        Exit Sub
+ClearBloq1Preview_Err:
+124     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.ClearBloq1Preview", Erl)
+
+126     Resume Next
+
+End Sub
+114         MsgBox "El valor " & TxtAgregar.Text & " no se encontrÃ³ en el archivo BloqEnXY.ini.", vbInformation
         Else
 
-            ' Mostrar confirmación y guardar los cambios
-116         If MsgBox("Se encontró el valor " & TxtAgregar.Text & " en BloqEnXY.ini. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
+            ' Mostrar confirmaciÃ³n y guardar los cambios
+116         If MsgBox("Se encontrÃ³ el valor " & TxtAgregar.Text & " en BloqEnXY.ini. Â¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
 118             Open filePath For Output As #1
 120             Print #1, newValue
 122             Close #1
