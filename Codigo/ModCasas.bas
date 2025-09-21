@@ -543,7 +543,7 @@ Public Sub FixCasas(ByVal X As Integer, _
 616             MapData(X - 1, y - 1).Blocked = 2
 618             MapData(X - 1, y - 2).Blocked = 2
 620             MapData(X - 1, y - 3).Blocked = 2
-622
+622             MapData(X, y).Blocked = 9
 
                 
                 MapInfo.Changed = 1

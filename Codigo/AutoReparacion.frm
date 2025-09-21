@@ -258,7 +258,7 @@ Private Sub cmdAgregar_Click()
 
         Dim agregarNumero As Boolean
 
-100     iniFilePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
+100     iniFilePath = App.Path & "\..\WE2024\BloqEnXYEspeciales.ini"
 102     grhNumber = txtGrh3bloq.Text
 
         ' Verificar si el archivo INI existe
@@ -325,7 +325,7 @@ Private Sub cmdAgregarGHR_Click()
 
         Dim agregarNumero As Boolean
 
-100     iniFilePath = App.Path & "\..\AO20WEReyarB\BloqEnXY.ini"
+100     iniFilePath = App.Path & "\..\WE2024\BloqEnXY.ini"
 102     grhNumber = TxtAgregar.Text
 
         ' Verificar si el archivo INI existe
@@ -392,7 +392,7 @@ Private Sub CmdEliminar_Click()
         Dim newValue    As String
 
         ' Obtener la ruta del archivo
-100     filePath = App.Path & "\..\AO20WEReyarB\BloqEnXYEspeciales.ini"
+100     filePath = App.Path & "\..\WE2024\BloqEnXYEspeciales.ini"
         ' Obtener el valor a buscar y eliminar
 102     searchValue = TxtAgregar.Text
         ' Leer el contenido del archivo
@@ -432,7 +432,7 @@ Private Sub cmdEliminarGRH_Click()
         Dim newValue    As String
 
         ' Obtener la ruta del archivo
-100     filePath = App.Path & "\..\AO20WEReyarB\BloqEnXY.ini"
+100     filePath = App.Path & "\..\WE2024\BloqEnXY.ini"
         ' Obtener el valor a buscar y eliminar
 102     searchValue = TxtAgregar.Text
         ' Leer el contenido del archivo
