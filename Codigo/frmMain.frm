@@ -1028,6 +1028,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -9350,12 +9351,21 @@ Private Sub Text3_Change()
 End Sub
 
 Private Sub TiggerEspecial_Click()
-
-        On Error Resume Next
-
-100     TriggerBox = InputBox("Ingrese el numero de trigger a usar.")
-
+    Dim s As String
+    Dim n As Long
+    
+    s = InputBox("Ingrese el número de trigger a usar.")
+    n = Val(s)
+    
+    If s = "" Then
+        MsgBox "Cancelado"
+    ElseIf n = 0 And s <> "0" Then
+        MsgBox "Entrada inválida"
+    Else
+        MsgBox "Trigger elegido: " & n
+    End If
 End Sub
+
 
 Private Sub TimAutoGuardarMapa_Timer()
 
