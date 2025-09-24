@@ -5986,16 +5986,18 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '        End If
         '
         '    End If
-100     If (Shift And vbCtrlMask) <> 0 Then
-102         Select Case KeyCode
-104             Case vbKeyC
-106                 If cSeleccionarSuperficie.Enabled = True Then
-108                     cSeleccionarSuperficie.Value = (cSeleccionarSuperficie.Value = False)
-110                     Call cSeleccionarSuperficie_Click
-112                     KeyCode = 0
-114                 End If
-116         End Select
-118     End If
+
+        If (Shift And vbCtrlMask) <> 0 And (Shift And vbShiftMask) <> 0 Then
+            Select Case KeyCode
+                Case vbKeyS
+                    If cSeleccionarSuperficie.Enabled = True Then
+                        cSeleccionarSuperficie.Value = (cSeleccionarSuperficie.Value = False)
+                        Call cSeleccionarSuperficie_Click
+                        KeyCode = 0
+                    End If
+            End Select
+        End If
+
         Exit Sub
 Form_KeyDown_Err:
 100     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_KeyDown", Erl)
