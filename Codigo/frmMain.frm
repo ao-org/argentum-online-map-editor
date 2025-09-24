@@ -5986,6 +5986,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '        End If
         '
         '    End If
+
         If (Shift And vbCtrlMask) <> 0 And (Shift And vbShiftMask) <> 0 Then
             Select Case KeyCode
                 Case vbKeyS
@@ -5996,6 +5997,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                     End If
             End Select
         End If
+
         Exit Sub
 Form_KeyDown_Err:
 100     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_KeyDown", Erl)
