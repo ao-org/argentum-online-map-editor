@@ -239,7 +239,7 @@ Begin VB.Form FrmMain
    End
    Begin VB.Frame Frame1 
       BackColor       =   &H80000000&
-      Caption         =   "Opción Grh"
+      Caption         =   "OpciÃ³n Grh"
       Height          =   1095
       Left            =   16320
       TabIndex        =   166
@@ -1042,7 +1042,7 @@ Begin VB.Form FrmMain
    End
    Begin VB.Frame Frame2 
       BackColor       =   &H80000000&
-      Caption         =   "Información del Mapa"
+      Caption         =   "InformaciÃ³n del Mapa"
       BeginProperty Font 
          Name            =   "Verdana"
          Size            =   8.25
@@ -3860,7 +3860,7 @@ Begin VB.Form FrmMain
       Width           =   2295
       _ExtentX        =   4048
       _ExtentY        =   661
-      Caption         =   "&Información del Mapa"
+      Caption         =   "&InformaciÃ³n del Mapa"
       CapAlign        =   2
       BackStyle       =   2
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -4288,17 +4288,17 @@ Begin VB.Form FrmMain
       End
    End
    Begin VB.Menu mnuEdicion 
-      Caption         =   "&Edición"
+      Caption         =   "&EdiciÃ³n"
       Begin VB.Menu mnuCortar 
-         Caption         =   "C&ortar Selección"
+         Caption         =   "C&ortar SelecciÃ³n"
          Shortcut        =   ^X
       End
       Begin VB.Menu mnuCopiar 
-         Caption         =   "&Copiar Selección"
+         Caption         =   "&Copiar SelecciÃ³n"
          Shortcut        =   ^C
       End
       Begin VB.Menu mnuPegar 
-         Caption         =   "&Pegar Selección"
+         Caption         =   "&Pegar SelecciÃ³n"
          Shortcut        =   ^V
       End
       Begin VB.Menu mnuPegarCasa 
@@ -4306,15 +4306,15 @@ Begin VB.Form FrmMain
          Shortcut        =   ^H
       End
       Begin VB.Menu mnuBloquearS 
-         Caption         =   "&Bloquear Selección"
+         Caption         =   "&Bloquear SelecciÃ³n"
          Shortcut        =   ^B
       End
       Begin VB.Menu mnuRealizarOperacion 
-         Caption         =   "&Realizar Operación en Selección"
+         Caption         =   "&Realizar OperaciÃ³n en SelecciÃ³n"
          Shortcut        =   ^D
       End
       Begin VB.Menu mnuDeshacerPegado 
-         Caption         =   "Deshacer P&egado de Selección"
+         Caption         =   "Deshacer P&egado de SelecciÃ³n"
          Shortcut        =   ^S
       End
       Begin VB.Menu mnuLineEdicion0 
@@ -4329,7 +4329,7 @@ Begin VB.Form FrmMain
          Checked         =   -1  'True
       End
       Begin VB.Menu mnuInfoMap 
-         Caption         =   "&Información del Mapa"
+         Caption         =   "&InformaciÃ³n del Mapa"
       End
       Begin VB.Menu mnuLineEdicion1 
          Caption         =   "-"
@@ -4421,15 +4421,15 @@ Begin VB.Form FrmMain
          Caption         =   "Auto-Completar &Superficies"
       End
       Begin VB.Menu mnuAutoCapturarSuperficie 
-         Caption         =   "Auto-C&apturar información de la Superficie"
+         Caption         =   "Auto-C&apturar informaciÃ³n de la Superficie"
          Checked         =   -1  'True
       End
       Begin VB.Menu mnuAutoCapturarTranslados 
-         Caption         =   "Auto-&Capturar información de los Translados"
+         Caption         =   "Auto-&Capturar informaciÃ³n de los Translados"
          Checked         =   -1  'True
       End
       Begin VB.Menu mnuAutoGuardarMapas 
-         Caption         =   "Configuración de Auto-&Guardar Mapas"
+         Caption         =   "ConfiguraciÃ³n de Auto-&Guardar Mapas"
       End
    End
    Begin VB.Menu mnuVer 
@@ -4561,7 +4561,7 @@ Begin VB.Form FrmMain
          Caption         =   "Editar Indices.ini"
       End
       Begin VB.Menu mnuActualizarIndices 
-         Caption         =   "Actualizar índices..."
+         Caption         =   "Actualizar Ã­ndices..."
       End
    End
    Begin VB.Menu mnuObjSc 
@@ -4589,7 +4589,7 @@ Begin VB.Form FrmMain
          Caption         =   "Borrar bordes negros"
       End
       Begin VB.Menu abrirmapn 
-         Caption         =   "Abrir mapa N°"
+         Caption         =   "Abrir mapa NÂ°"
       End
       Begin VB.Menu vergraficoslistado 
          Caption         =   "Ver Graficos"
@@ -4638,7 +4638,7 @@ Begin VB.Form FrmMain
          Caption         =   "Particulas"
       End
       Begin VB.Menu MiniMap_ndemapa 
-         Caption         =   "N° de mapa"
+         Caption         =   "NÂ° de mapa"
       End
       Begin VB.Menu Dibujarmini 
          Caption         =   "Dibujar"
@@ -5458,10 +5458,10 @@ Private Sub cmdNombreAuto_Click()
     Dim numeroMapa As String
     Dim NombreMapa As String
     
-    ' Obtener el número de mapa desde el control de texto
+    ' Obtener el nÃºmero de mapa desde el control de texto
     numeroMapa = Label16.Caption
     
-    ' Llamar a la función para obtener el nombre del mapa
+    ' Llamar a la funciÃ³n para obtener el nombre del mapa
     NombreMapa = ObtenerNombreMapa(numeroMapa)
     
     ' Mostrar el nombre del mapa en el control de texto FrmMain.txtnamemapa
@@ -5491,13 +5491,13 @@ Function ObtenerNombreMapa(numeroMapa As String) As String
         Exit Function
     End If
 
-    ' Obtener número de archivo libre
+    ' Obtener nÃºmero de archivo libre
     ff = FreeFile
     
     ' Abrir el archivo para lectura
     Open rutaArchivo For Input As #ff
 
-    ' Leer el archivo línea por línea
+    ' Leer el archivo lÃ­nea por lÃ­nea
     Do Until EOF(ff)
         Line Input #ff, linea
         If Left(linea, Len("mapa" & numeroMapa & "=")) = "mapa" & numeroMapa & "=" Then
@@ -5986,6 +5986,16 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '        End If
         '
         '    End If
+100     If (Shift And vbCtrlMask) <> 0 Then
+102         Select Case KeyCode
+104             Case vbKeyC
+106                 If cSeleccionarSuperficie.Enabled = True Then
+108                     cSeleccionarSuperficie.Value = (cSeleccionarSuperficie.Value = False)
+110                     Call cSeleccionarSuperficie_Click
+112                     KeyCode = 0
+114                 End If
+116         End Select
+118     End If
         Exit Sub
 Form_KeyDown_Err:
 100     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_KeyDown", Erl)
@@ -6404,7 +6414,7 @@ Private Sub mnuPegarCasa_Click()
 118     Call CopiarSeleccionCasa
 120     Dialog.FileName = PATH_Save & NameMap_Save & MapaOld & ".csm"
 122     modMapIO.AbrirMapa Dialog.FileName
-124     Call modEdicion.Deshacer_Add("Pegar Selección")
+124     Call modEdicion.Deshacer_Add("Pegar SelecciÃ³n")
 126     Call PegarSeleccionCasa
 
 End Sub
@@ -7048,7 +7058,7 @@ End Sub
 
 Private Sub Form_Activate()
 
-    '    ' Código a ejecutar al terminar de cargar el formulario
+    '    ' CÃ³digo a ejecutar al terminar de cargar el formulario
     '    Dim Leer As New clsIniManager
     '
     '
@@ -7593,7 +7603,7 @@ Private Sub mnuBloquearS_Click()
         '*************************************************
         On Error GoTo mnuBloquearS_Click_Err
 
-100     Call modEdicion.Deshacer_Add("Bloquear Selección")
+100     Call modEdicion.Deshacer_Add("Bloquear SelecciÃ³n")
 102     Call BlockearSeleccion
         Exit Sub
 mnuBloquearS_Click_Err:
@@ -7662,7 +7672,7 @@ Private Sub mnuCortar_Click()
         '*************************************************
         On Error GoTo mnuCortar_Click_Err
 
-100     Call modEdicion.Deshacer_Add("Cortar Selección")
+100     Call modEdicion.Deshacer_Add("Cortar SelecciÃ³n")
 102     Call CortarSeleccion
         Exit Sub
 mnuCortar_Click_Err:
@@ -7697,7 +7707,7 @@ Private Sub mnuDeshacerPegado_Click()
         '*************************************************
         On Error GoTo mnuDeshacerPegado_Click_Err
 
-100     Call modEdicion.Deshacer_Add("Deshacer Pegado de Selección")
+100     Call modEdicion.Deshacer_Add("Deshacer Pegado de SelecciÃ³n")
 102     Call DePegar
         Exit Sub
 mnuDeshacerPegado_Click_Err:
@@ -8084,13 +8094,13 @@ Private Sub mnuPegar_Click()
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 01/11/08
-    'Modificado: 2025-06-16 por JBrayer (prevención errores grhindex 0)
+    'Modificado: 2025-06-16 por JBrayer (prevenciÃ³n errores grhindex 0)
     '*************************************************
     On Error GoTo mnuPegar_Click_Err
 
-100 Call modEdicion.Deshacer_Add("Pegar Selección")
+100 Call modEdicion.Deshacer_Add("Pegar SelecciÃ³n")
 
-    ' Antes de pegar, nos aseguramos de que los gráficos estén cargados
+    ' Antes de pegar, nos aseguramos de que los grÃ¡ficos estÃ©n cargados
 102 Call CargarGrhDelSector(SeleccionIX, SeleccionFX, SeleccionIY, SeleccionFY)
 
 104 Call PegarSeleccion
@@ -8452,7 +8462,7 @@ Private Sub mnuRealizarOperacion_Click()
         '*************************************************
         On Error GoTo mnuRealizarOperacion_Click_Err
 
-100     Call modEdicion.Deshacer_Add("Realizar Operación en Selección")
+100     Call modEdicion.Deshacer_Add("Realizar OperaciÃ³n en SelecciÃ³n")
 102     mnuAutoCompletarSuperficies.Checked = False
 104     Call AccionSeleccion
         Exit Sub
@@ -8848,7 +8858,7 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
         '*************************************************
         On Error GoTo Form_QueryUnload_Err
 
-        ' Guardar configuración
+        ' Guardar configuraciÃ³n
         Rem WriteVar IniPath & "WorldEditor.ini", "CONFIGURACION", "GuardarConfig", IIf(FrmMain.mnuGuardarUltimaConfig.Checked = True, "1", "0")
 100     WriteVar IniPath & "WorldEditor.ini", "PATH", "UltimoMapa", Dialog.FileName
 102     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "ControlAutomatico", IIf(FrmMain.mnuVerAutomatico.Checked = True, "1", "0")
@@ -8897,7 +8907,7 @@ Private Sub Npcalazarpormapa_Click()
 
         Dim i        As Byte
 
-100     tmp = InputBox("¿Cuantos npcs?", "Ingresar npcs al azar por todo el mapa.")
+100     tmp = InputBox("Â¿Cuantos npcs?", "Ingresar npcs al azar por todo el mapa.")
 
 102     If tmp = "" Then Exit Sub
 
@@ -8947,7 +8957,7 @@ Private Sub objalazar_Click()
 100     cantidad = InputBox("Ingrese la cantidad de objetos a mapear")
 
 102     If cantidad <= 0 Then Exit Sub
-104     bloquear = InputBox("¿Desea bloquear los obejtos? (1= SI | 0 = NO")
+104     bloquear = InputBox("Â¿Desea bloquear los obejtos? (1= SI | 0 = NO")
 
 106     If bloquear > 1 Then Exit Sub
 108     objeto = FrmMain.cNumFunc(2).Text
@@ -9199,7 +9209,7 @@ Private Sub renderer_MouseDown(Button As Integer, _
 112         cmdInformacionDelMapa.Caption = "Crear Nueva Zona"
         Else
 114         ClickEdit Button, tX, tY
-116         cmdInformacionDelMapa.Caption = "Información de Zonas"
+116         cmdInformacionDelMapa.Caption = "InformaciÃ³n de Zonas"
 
         End If
 
@@ -9290,7 +9300,7 @@ Private Sub SaveAllMiniMap_Click()
 
         On Error GoTo SaveAllMiniMap_Click_Err
 
-100     If MsgBox("Esta funcion generara todos los minimap de nuevo. ¿Esta seguro que desea continuar?", vbExclamation + vbYesNo) = vbYes Then
+100     If MsgBox("Esta funcion generara todos los minimap de nuevo. Â¿Esta seguro que desea continuar?", vbExclamation + vbYesNo) = vbYes Then
 102         Timer4.Enabled = True
 
         End If
@@ -9354,13 +9364,13 @@ Private Sub TiggerEspecial_Click()
     Dim s As String
     Dim n As Long
     
-    s = InputBox("Ingrese el número de trigger a usar.")
+    s = InputBox("Ingrese el nÃºmero de trigger a usar.")
     n = Val(s)
     
     If s = "" Then
         MsgBox "Cancelado"
     ElseIf n = 0 And s <> "0" Then
-        MsgBox "Entrada inválida"
+        MsgBox "Entrada invÃ¡lida"
     Else
         MsgBox "Trigger elegido: " & n
     End If
@@ -9698,10 +9708,10 @@ End Sub
 Public Sub LoadGrh(ByVal Grh As Long)
     On Error Resume Next
 
-    ' Verifica si el grh es válido
+    ' Verifica si el grh es vÃ¡lido
     If Grh <= 0 Or Grh > UBound(GrhData) Then Exit Sub
 
-    ' Si ya está cargado, no hace nada
+    ' Si ya estÃ¡ cargado, no hace nada
     If GrhData(Grh).NumFrames > 0 Then Exit Sub
 
     ' Si tiene un archivo asignado, lo carga
@@ -9713,21 +9723,21 @@ End Sub
 Public Sub LoadGrhData(ByVal Grh As Long)
     On Error Resume Next
 
-    ' Validación
+    ' ValidaciÃ³n
     If Grh <= 0 Or Grh > UBound(GrhData) Then Exit Sub
 
     With GrhData(Grh)
-        ' Si ya tiene frames, asumimos que está cargado
+        ' Si ya tiene frames, asumimos que estÃ¡ cargado
         If .NumFrames > 0 Then Exit Sub
 
-        ' Si tiene fileNum válido, asignamos los valores básicos
+        ' Si tiene fileNum vÃ¡lido, asignamos los valores bÃ¡sicos
         If .FileNum > 0 Then
             .NumFrames = 1
             ReDim .Frames(1 To 1)
             .Frames(1) = Grh
             .speed = 0
-            ' La carga real de la textura debería estar asociada a un motor gráfico.
-            ' Si usás DirectX o alguna API, llamala aquí.
+            ' La carga real de la textura deberÃ­a estar asociada a un motor grÃ¡fico.
+            ' Si usÃ¡s DirectX o alguna API, llamala aquÃ­.
         End If
     End With
 End Sub
@@ -9742,7 +9752,7 @@ Public Function PegarEspejado(ByVal Direccion As String)
 100     Call Form2.VerMapaTraslado
 
     If MapInfo.Changed = 1 Then
-        Respuesta = MsgBox("El mapa actual tiene cambios. ¿Deseás guardarlo antes de continuar?", vbYesNoCancel + vbQuestion, "Guardar mapa")
+        Respuesta = MsgBox("El mapa actual tiene cambios. Â¿DeseÃ¡s guardarlo antes de continuar?", vbYesNoCancel + vbQuestion, "Guardar mapa")
         If Respuesta = vbYes Then
             Call GuardarMapa
             MapInfo.Changed = 0
@@ -9833,7 +9843,7 @@ Public Function PegarEspejado(ByVal Direccion As String)
 
 '182     Debug.Print Form2.lblMapaSur.Caption
 '184     Debug.Print FrmMain.Dialog.FileName
-' ? Cargar todos los GRHs del sector copiado para evitar pérdida de gráficos al pegar
+' ? Cargar todos los GRHs del sector copiado para evitar pÃ©rdida de grÃ¡ficos al pegar
         Call CargarGrhDelSector(SeleccionIX, SeleccionFX, SeleccionIY, SeleccionFY)
 
 186     Call PegarSeleccion
