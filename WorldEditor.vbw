@@ -1,4 +1,4 @@
-FrmMain = 50, 50, 1436, 540, Z, 25, 25, 1415, 541, C
+FrmMain = 50, 50, 1436, 540, , 25, 25, 1415, 541, C
 modGeneral = 100, 100, 1498, 704, 
 modDeclaraciones = 50, 50, 1436, 540, 
 modDirectDraw = 75, 75, 1461, 565, 
@@ -56,7 +56,7 @@ FrmMundo = 0, 0, 0, 0, C, 200, 200, 1586, 690, C
 ModCodigo = 0, 0, 0, 0, C
 ModUtilidades = 0, 0, 0, 0, C
 FixMapas = 200, 200, 1586, 690, 
-AutoReparacion = 225, 225, 1559, 731, , 225, 225, 1611, 715, C
+AutoReparacion = 225, 225, 1559, 731, Z, 225, 225, 1611, 715, C
 ModCasas = 0, 0, 0, 0, C
 ModParticulas = 0, 0, 0, 0, C
 modBloqEspecial = 0, 0, 0, 0, C

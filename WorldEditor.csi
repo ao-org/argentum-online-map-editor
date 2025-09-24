@@ -1,5 +1,5 @@
 [History]
-1=#P0#=mb	#P1#=cmdAgregar_Click	#P2#=WorldEditor/AutoReparacion/cmdAgregar_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20250922095955	#P7#=0	#P8#=-1	.
+1=#P0#=mb	#P1#=cmdAgregar_Click	#P2#=WorldEditor/AutoReparacion/cmdAgregar_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20250924095258	#P7#=0	#P8#=-1	.
 2=#P0#=mb	#P1#=FixPuertas	#P2#=WorldEditor/FixMapas/FixPuertas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20250921141029	#P7#=0	#P8#=15	.
 3=#P0#=mb	#P1#=Puertatipo2	#P2#=WorldEditor/FrmRender/Puertatipo2	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20250528084812	#P7#=0	#P8#=4	.
 4=#P0#=mb	#P1#=FloresPlantas	#P2#=WorldEditor/FrmRender/FloresPlantas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20250528084443	#P7#=0	#P8#=-1	.
