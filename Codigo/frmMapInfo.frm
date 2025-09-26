@@ -1488,31 +1488,25 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub btnMidi_Click(Index As Integer)
+    Dim ret As Integer
+    Dim Num As Integer
+    Num = Val(frmMapInfo.tMusica(Index).Text)
+    If IsPlaying Then
+        ret = mciSendString("close mus", 0&, 0, 0)
+        IsPlaying = False
+    Else
+        ret = mciSendString("open " & """" & App.Path & "\..\Recursos\midi\" & Num & ".mid" & """" & " type sequencer alias mus", 0&, 0, 0)
+        ret = mciSendString("play mus", 0&, 0, 0)
+        IsPlaying = True
 
-        Dim ret As Integer
-
-        Dim Num As Integer
-
-100     Num = Val(frmMapInfo.tMusica(Index).Text)
-
-102     If IsPlaying Then
-104         ret = mciSendString("close mus", 0&, 0, 0)
-106         IsPlaying = False
-        Else
-108         ret = mciSendString("open " & """" & App.Path & "\..\Recursos\midi\" & Num & ".mid" & """" & " type sequencer alias mus", 0&, 0, 0)
-110         ret = mciSendString("play mus", 0&, 0, 0)
-112         IsPlaying = True
-
-        End If
+    End If
 
 End Sub
 
 Private Sub btnMidip_Click(Index As Integer)
-
-        Dim ret As Integer
-
-100     ret = mciSendString("close mus", 0&, 0, 0)
-102     IsPlaying = False
+    Dim ret As Integer
+    ret = mciSendString("close mus", 0&, 0, 0)
+    IsPlaying = False
 
 End Sub
 
@@ -1536,53 +1530,53 @@ Private Sub btnwav_Click(Index As Integer)
 End Sub
 
 Private Sub chkMapInvicata_LostFocus()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.invicata = chkMapInvicata.Value
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.invicata = chkMapInvicata.Value
 
-        'MapInfo.Changed = 1
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub chkMapMagiaSinEfecto_LostFocus()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.MagiaSinEfecto = chkMapMagiaSinEfecto.Value
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.MagiaSinEfecto = chkMapMagiaSinEfecto.Value
 
-        'MapInfo.Changed = 1
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub chkMapInviSinEfecto_LostFocus()
-        '*************************************************
-        'Author:
-        'Last modified:
-        '*************************************************
-100     MapInfo.InviSinEfecto = chkMapInviSinEfecto.Value
+    '*************************************************
+    'Author:
+    'Last modified:
+    '*************************************************
+    MapInfo.InviSinEfecto = chkMapInviSinEfecto.Value
 
-        'MapInfo.Changed = 1
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub chkMapResuSinEfecto_LostFocus()
-        '*************************************************
-        'Author:
-        'Last modified:
-        '*************************************************
-100     MapInfo.ResuSinEfecto = chkMapResuSinEfecto.Value
+    '*************************************************
+    'Author:
+    'Last modified:
+    '*************************************************
+    MapInfo.ResuSinEfecto = chkMapResuSinEfecto.Value
 
-        'MapInfo.Changed = 1
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub chkMapNoEncriptarMP_LostFocus()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.NoEncriptarMP = chkMapNoEncriptarMP.Value
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.NoEncriptarMP = chkMapNoEncriptarMP.Value
 
-        'MapInfo.Changed = 1
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub chkMapPK_LostFocus()
@@ -1602,482 +1596,434 @@ Private Sub chkTieneNpcInvocacion_Click()
 End Sub
 
 Private Sub cmdCerrar_Click()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     Me.Hide
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    Me.Hide
 
 End Sub
 
 Public Sub cmdIraZona_Click()
+    Dim i As Integer
+    Dim e As Integer
+    Seleccionando = False
+    SeleccionIX = False
+    If txtIrZona.Text > NumZonas Then
+        txtIrZona.Text = NumZonas
+        Exit Sub
+    Else
+        i = txtIrZona.Text
 
-        Dim i As Integer
+    End If
 
-        Dim e As Integer
+    frmMapInfo.txtMapNombre.Text = Zonas(i).Nombre
+    frmMapInfo.txtMapZona.ListIndex = Zonas(i).Terreno
+    frmMapInfo.Check4.Value = IIf(Zonas(i).Segura, vbChecked, vbUnchecked)
+    frmMapInfo.chkMapMagiaSinEfecto.Value = IIf(Zonas(i).MagiaSinEfecto, vbChecked, vbUnchecked)
+    frmMapInfo.chkMapInviSinEfecto.Value = IIf(Zonas(i).InviSinEfecto, vbChecked, vbUnchecked)
+    frmMapInfo.chkTieneNpcInvocacion.Value = IIf(Zonas(i).TieneNpcInvocacion, vbChecked, vbUnchecked)
+    frmMapInfo.chkOcultarNombre.Value = IIf(Zonas(i).OcultarNombre, vbChecked, vbUnchecked)
+    frmMapInfo.txtMapRestringir.Text = Zonas(i).Restringir
+    frmMapInfo.txtMapNivelMaximo.Text = Zonas(i).NivelMaximo
+    frmMapInfo.txtMapNivelMinimo.Text = Zonas(i).NivelMinimo
+    frmMapInfo.txtMapMusica.Text = Zonas(i).Musica
+    frmMapInfo.txtMapMusica.Text = Zonas(i).Musica
 
-100     Seleccionando = False
-102     SeleccionIX = False
+    For e = 1 To 5
+        tMusica(e - 1).Text = Zonas(i).Musicas(e)
+    Next e
 
-104     If txtIrZona.Text > NumZonas Then
-106         txtIrZona.Text = NumZonas
-            Exit Sub
-        Else
-108         i = txtIrZona.Text
+    For e = 1 To 5
+        frmMapInfo.tMusica(e - 1).Text = Zonas(i).Musicas(e)
+    Next e
 
-        End If
+    For e = 1 To 5
+        frmMapInfo.tSonidos(e - 1).Text = Zonas(i).Sonido(e)
+    Next e
 
-110     frmMapInfo.txtMapNombre.Text = Zonas(i).Nombre
-112     frmMapInfo.txtMapZona.ListIndex = Zonas(i).Terreno
-114     frmMapInfo.Check4.Value = IIf(Zonas(i).Segura, vbChecked, vbUnchecked)
-116     frmMapInfo.chkMapMagiaSinEfecto.Value = IIf(Zonas(i).MagiaSinEfecto, vbChecked, vbUnchecked)
-
-120     frmMapInfo.chkMapInviSinEfecto.Value = IIf(Zonas(i).InviSinEfecto, vbChecked, vbUnchecked)
-122     frmMapInfo.chkTieneNpcInvocacion.Value = IIf(Zonas(i).TieneNpcInvocacion, vbChecked, vbUnchecked)
-124     frmMapInfo.chkOcultarNombre.Value = IIf(Zonas(i).OcultarNombre, vbChecked, vbUnchecked)
-126     frmMapInfo.txtMapRestringir.Text = Zonas(i).Restringir
-128     frmMapInfo.txtMapNivelMaximo.Text = Zonas(i).NivelMaximo
-130     frmMapInfo.txtMapNivelMinimo.Text = Zonas(i).NivelMinimo
-132     frmMapInfo.txtMapMusica.Text = Zonas(i).Musica
-134     frmMapInfo.txtMapMusica.Text = Zonas(i).Musica
-
-136     For e = 1 To 5
-138         tMusica(e - 1).Text = Zonas(i).Musicas(e)
-140     Next e
-
-142     For e = 1 To 5
-144         frmMapInfo.tMusica(e - 1).Text = Zonas(i).Musicas(e)
-146     Next e
-
-148     For e = 1 To 5
-150         frmMapInfo.tSonidos(e - 1).Text = Zonas(i).Sonido(e)
-152     Next e
-
-154     frmMapInfo.tZX1.Text = Zonas(i).X1
-156     frmMapInfo.tZY1.Text = Zonas(i).Y1
-158     frmMapInfo.tZX2.Text = Zonas(i).X2
-160     frmMapInfo.tZY2.Text = Zonas(i).Y2
-162     frmMapInfo.tNumZona.Caption = "Zona N°: " & i
-164     frmMapInfo.txtNiebla.Text = Zonas(i).niebla
-166     frmMapInfo.TxtR.Text = Zonas(i).NieblaR
-168     frmMapInfo.TxtG.Text = Zonas(i).NieblaG
-170     frmMapInfo.TxtB.Text = Zonas(i).NieblaB
-        'ReyarB Info Mapa
-172     txtMapNombre.Text = Zonas(i).Nombre
-174     Check4.Value = IIf(Zonas(i).Segura, vbChecked, vbUnchecked)
-176     frmMapInfo.chkMapMagiaSinEfecto.Value = IIf(Zonas(i).MagiaSinEfecto, vbChecked, vbUnchecked)
-
-180     frmMapInfo.chkMapInviSinEfecto.Value = IIf(Zonas(i).InviSinEfecto, vbChecked, vbUnchecked)
-182     frmMapInfo.chkTieneNpcInvocacion.Value = IIf(Zonas(i).TieneNpcInvocacion, vbChecked, vbUnchecked)
-184     chkOcultarNombre.Value = IIf(Zonas(i).OcultarNombre, vbChecked, vbUnchecked)
-186     tZX1.Text = Zonas(i).X1
-188     tZY1.Text = Zonas(i).Y1
-190     tZX2.Text = Zonas(i).X2
-192     tZY2.Text = Zonas(i).Y2
-194     tNumZona.Caption = "Zona N°: " & i
-
-        ' ir al mapa
-        Dim Mapa As Integer
-
-196     Mapa = Zonas(i).Mapa
-
-198     If Mapa <> 0 Then
-200         If MapInfo.Changed = 1 Then
-202             If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-                    'modMapIO.GuardarMapa Dialog.FileName
-204                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-                End If
+    frmMapInfo.tZX1.Text = Zonas(i).X1
+    frmMapInfo.tZY1.Text = Zonas(i).Y1
+    frmMapInfo.tZX2.Text = Zonas(i).X2
+    frmMapInfo.tZY2.Text = Zonas(i).Y2
+    frmMapInfo.tNumZona.Caption = "Zona N°: " & i
+    frmMapInfo.txtNiebla.Text = Zonas(i).niebla
+    frmMapInfo.TxtR.Text = Zonas(i).NieblaR
+    frmMapInfo.TxtG.Text = Zonas(i).NieblaG
+    frmMapInfo.TxtB.Text = Zonas(i).NieblaB
+    'ReyarB Info Mapa
+    txtMapNombre.Text = Zonas(i).Nombre
+    Check4.Value = IIf(Zonas(i).Segura, vbChecked, vbUnchecked)
+    frmMapInfo.chkMapMagiaSinEfecto.Value = IIf(Zonas(i).MagiaSinEfecto, vbChecked, vbUnchecked)
+    frmMapInfo.chkMapInviSinEfecto.Value = IIf(Zonas(i).InviSinEfecto, vbChecked, vbUnchecked)
+    frmMapInfo.chkTieneNpcInvocacion.Value = IIf(Zonas(i).TieneNpcInvocacion, vbChecked, vbUnchecked)
+    chkOcultarNombre.Value = IIf(Zonas(i).OcultarNombre, vbChecked, vbUnchecked)
+    tZX1.Text = Zonas(i).X1
+    tZY1.Text = Zonas(i).Y1
+    tZX2.Text = Zonas(i).X2
+    tZY2.Text = Zonas(i).Y2
+    tNumZona.Caption = "Zona N°: " & i
+    ' ir al mapa
+    Dim Mapa As Integer
+    Mapa = Zonas(i).Mapa
+    If Mapa <> 0 Then
+        If MapInfo.Changed = 1 Then
+            If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
+                'modMapIO.GuardarMapa Dialog.FileName
+                Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
 
             End If
 
-206         FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
-
-208         If FileExist(FrmMain.Dialog.FileName, vbArchive) = False Then Exit Sub
-210         Call modMapIO.NuevoMapa
-212         DoEvents
-214         modMapIO.AbrirMapa FrmMain.Dialog.FileName
-
-            '       Exit Sub
         End If
 
-216     Call FrmMain.cmdInformacionDelMapa_Click
+        FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
+        If FileExist(FrmMain.Dialog.FileName, vbArchive) = False Then Exit Sub
+        Call modMapIO.NuevoMapa
+        DoEvents
+        modMapIO.AbrirMapa FrmMain.Dialog.FileName
+
+        '       Exit Sub
+    End If
+
+    Call FrmMain.cmdInformacionDelMapa_Click
 
 End Sub
 
 Private Sub cmdMusica_Click()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     frmMusica.Show
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    frmMusica.Show
 
 End Sub
 
 Private Sub Command1_Click()
+    Dim ret As Integer
+    Dim Num As Integer
+    frmMapInfo.tMusica(0) = frmMapInfo.tMusica(0) - 1
+    Num = frmMapInfo.tMusica(0)
+    If IsPlaying Then
+        ret = mciSendString("close mus", 0&, 0, 0)
+        IsPlaying = False
+        ret = mciSendString("open " & """" & App.Path & "\..\Recursos\Midi\" & Num & ".mid" & """" & " type sequencer alias mus", 0&, 0, 0)
+        ret = mciSendString("play mus", 0&, 0, 0)
+        IsPlaying = True
 
-        Dim ret As Integer
-
-        Dim Num As Integer
-
-100     frmMapInfo.tMusica(0) = frmMapInfo.tMusica(0) - 1
-102     Num = frmMapInfo.tMusica(0)
-
-104     If IsPlaying Then
-106         ret = mciSendString("close mus", 0&, 0, 0)
-108         IsPlaying = False
-110         ret = mciSendString("open " & """" & App.Path & "\..\Recursos\Midi\" & Num & ".mid" & """" & " type sequencer alias mus", 0&, 0, 0)
-112         ret = mciSendString("play mus", 0&, 0, 0)
-114         IsPlaying = True
-
-        End If
+    End If
 
 End Sub
 
 Private Sub Command2_Click()
+    Dim ret As Integer
+    Dim Num As Integer
+    frmMapInfo.tMusica(0) = frmMapInfo.tMusica(0) + 1
+    Num = frmMapInfo.tMusica(0)
+    If IsPlaying Then
+        ret = mciSendString("close mus", 0&, 0, 0)
+        IsPlaying = False
+        ret = mciSendString("open " & """" & App.Path & "\..\Recursos\Midi\" & Num & ".mid" & """" & " type sequencer alias mus", 0&, 0, 0)
+        ret = mciSendString("play mus", 0&, 0, 0)
+        IsPlaying = True
 
-        Dim ret As Integer
-
-        Dim Num As Integer
-
-100     frmMapInfo.tMusica(0) = frmMapInfo.tMusica(0) + 1
-102     Num = frmMapInfo.tMusica(0)
-
-104     If IsPlaying Then
-106         ret = mciSendString("close mus", 0&, 0, 0)
-108         IsPlaying = False
-110         ret = mciSendString("open " & """" & App.Path & "\..\Recursos\Midi\" & Num & ".mid" & """" & " type sequencer alias mus", 0&, 0, 0)
-112         ret = mciSendString("play mus", 0&, 0, 0)
-114         IsPlaying = True
-
-        End If
+    End If
 
 End Sub
 
 Private Sub Command24_Click()
-100     AgregarZona = 0
-102     SelZona = 1
+    AgregarZona = 0
+    SelZona = 1
+    Dim i As Integer
 
-        Dim i As Integer
+    For i = 0 To 4
+        tMusica(i).Text = "0"
+    Next i
 
-104     For i = 0 To 4
-106         tMusica(i).Text = "0"
-108     Next i
-
-110     txtMapNombre.Text = ""
-112     Check4.Value = vbUnchecked
-114     CargarZonas
+    txtMapNombre.Text = ""
+    Check4.Value = vbUnchecked
+    CargarZonas
 
 End Sub
 
 Private Sub Command25_Click()
-        'Call mnuQuitarFunciones_Click
-100     SelZona = 0
-102     AgregarZona = 1
-104     ZonaR.Left = 0
-106     ZonaR.Top = 0
-108     ZonaR.Right = 0
-110     ZonaR.Bottom = 0
-112     Me.Hide
+    'Call mnuQuitarFunciones_Click
+    SelZona = 0
+    AgregarZona = 1
+    ZonaR.Left = 0
+    ZonaR.Top = 0
+    ZonaR.Right = 0
+    ZonaR.Bottom = 0
+    Me.Hide
 
 End Sub
 
 Private Sub Command26_Click()
+    Dim i As Integer
+    SelZona = txtIrZona.Text
+    If AgregarZona = 3 Then
+        NumZonas = NumZonas + 1
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Config", "Cantidad", CStr(NumZonas))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Nombre", frmMapInfo.txtMapNombre.Text)
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Mapa", CStr(UserMap))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Terreno", CStr(frmMapInfo.txtMapZona.ListIndex))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "X1", frmMapInfo.tZX1.Text)
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Y1", frmMapInfo.tZY1.Text)
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "X2", frmMapInfo.tZX2.Text)
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Y2", frmMapInfo.tZY2.Text)
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Segura", IIf(frmMapInfo.Check4.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "MagiaSinEfecto", IIf(frmMapInfo.chkMapMagiaSinEfecto.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "InviSinEfecto", IIf(frmMapInfo.chkMapInviSinEfecto.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "TieneNpcInvocacion", IIf(frmMapInfo.chkTieneNpcInvocacion.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "ResuSinEfecto", IIf(frmMapInfo.chkMapResuSinEfecto.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Niebla", CStr(frmMapInfo.txtNiebla.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NieblaR", CStr(frmMapInfo.TxtR.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NieblaG", CStr(frmMapInfo.TxtG.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NieblaB", CStr(frmMapInfo.TxtB.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Restringir", CStr(frmMapInfo.txtMapRestringir.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NivelMaximo", CStr(frmMapInfo.txtMapNivelMaximo.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NivelMinimo", CStr(frmMapInfo.txtMapNivelMinimo.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Musica", CStr(frmMapInfo.txtMapMusica.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "OcultarNombre", IIf(frmMapInfo.chkOcultarNombre.Value = vbChecked, 1, 0))
 
-        Dim i As Integer
+        For i = 0 To 4
+            If Val(frmMapInfo.tMusica(i).Text) > 0 Then Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Musica" & (i + 1), frmMapInfo.tMusica(i).Text)
+        Next i
 
-100     SelZona = txtIrZona.Text
+        For i = 0 To 4
+            If Val(frmMapInfo.tSonidos(i).Text) > 0 Then Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Sonido" & (i + 1), frmMapInfo.tSonidos(i).Text)
+        Next i
 
-102     If AgregarZona = 3 Then
-104         NumZonas = NumZonas + 1
-106         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Config", "Cantidad", CStr(NumZonas))
-108         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Nombre", frmMapInfo.txtMapNombre.Text)
-110         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Mapa", CStr(UserMap))
-112         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Terreno", CStr(frmMapInfo.txtMapZona.ListIndex))
-114         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "X1", frmMapInfo.tZX1.Text)
-116         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Y1", frmMapInfo.tZY1.Text)
-118         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "X2", frmMapInfo.tZX2.Text)
-120         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Y2", frmMapInfo.tZY2.Text)
-122         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Segura", IIf(frmMapInfo.Check4.Value = vbChecked, 1, 0))
-124         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "MagiaSinEfecto", IIf(frmMapInfo.chkMapMagiaSinEfecto.Value = vbChecked, 1, 0))
+        '    Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "************** NUEVA ZONA **********************", "")
+        frmMapInfo.tNumZona.Caption = "Zona N°: " & NumZonas
+        CargarZonas
+    ElseIf SelZona > 0 Then
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Nombre", frmMapInfo.txtMapNombre.Text)
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Segura", IIf(frmMapInfo.Check4.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "MagiaSinEfecto", IIf(frmMapInfo.chkMapMagiaSinEfecto.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "InviSinEfecto", IIf(frmMapInfo.chkMapInviSinEfecto.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "TieneNpcInvocacion", IIf(frmMapInfo.chkTieneNpcInvocacion.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "ResuSinEfecto", IIf(frmMapInfo.chkMapResuSinEfecto.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Terreno", CStr(frmMapInfo.txtMapZona.ListIndex))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "OcultarNombre", IIf(frmMapInfo.chkOcultarNombre.Value = vbChecked, 1, 0))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "X1", CStr(frmMapInfo.tZX1.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Y1", CStr(frmMapInfo.tZY1.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "X2", CStr(frmMapInfo.tZX2.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Y2", CStr(frmMapInfo.tZY2.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Niebla", CStr(frmMapInfo.txtNiebla.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NieblaR", CStr(frmMapInfo.TxtR.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NieblaG", CStr(frmMapInfo.TxtG.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NieblaB", CStr(frmMapInfo.TxtB.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Restringir", CStr(frmMapInfo.txtMapRestringir.Text))
+        '    If frmMapInfo.txtMapNivelMaximo.Text = "0" Or frmMapInfo.txtMapNivelMaximo.Text = "" Then
+        '        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NivelMaximo", "")
+        '    Else
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NivelMaximo", CStr(frmMapInfo.txtMapNivelMaximo.Text))
+        '    End If
+        '    If frmMapInfo.txtMapNivelMinimo.Text = "0" Or frmMapInfo.txtMapNivelMinimo.Text = "" Then
+        '        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NivelMinimo", "")
+        '    Else
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NivelMinimo", CStr(frmMapInfo.txtMapNivelMinimo.Text))
 
-128         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "InviSinEfecto", IIf(frmMapInfo.chkMapInviSinEfecto.Value = vbChecked, 1, 0))
-130         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "TieneNpcInvocacion", IIf(frmMapInfo.chkTieneNpcInvocacion.Value = vbChecked, 1, 0))
-132         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "ResuSinEfecto", IIf(frmMapInfo.chkMapResuSinEfecto.Value = vbChecked, 1, 0))
-134         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Niebla", CStr(frmMapInfo.txtNiebla.Text))
-136         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NieblaR", CStr(frmMapInfo.TxtR.Text))
-138         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NieblaG", CStr(frmMapInfo.TxtG.Text))
-140         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NieblaB", CStr(frmMapInfo.TxtB.Text))
-142         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Restringir", CStr(frmMapInfo.txtMapRestringir.Text))
-144         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NivelMaximo", CStr(frmMapInfo.txtMapNivelMaximo.Text))
-146         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "NivelMinimo", CStr(frmMapInfo.txtMapNivelMinimo.Text))
-148         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Musica", CStr(frmMapInfo.txtMapMusica.Text))
-150         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "OcultarNombre", IIf(frmMapInfo.chkOcultarNombre.Value = vbChecked, 1, 0))
+        '    End If
+        For i = 0 To 4
+            If Val(frmMapInfo.tMusica(i).Text) > 0 Then
+                Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Musica" & (i + 1), frmMapInfo.tMusica(i).Text)
+            Else
+                Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Musica" & (i + 1), "")
 
-152         For i = 0 To 4
+            End If
 
-154             If Val(frmMapInfo.tMusica(i).Text) > 0 Then Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Musica" & (i + 1), frmMapInfo.tMusica(i).Text)
-156         Next i
+        Next
 
-158         For i = 0 To 4
+        For i = 0 To 4
+            If Val(frmMapInfo.tSonidos(i).Text) > 0 Then
+                Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Sonido" & (i + 1), frmMapInfo.tSonidos(i).Text)
+            Else
+                Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Sonido" & (i + 1), "")
 
-160             If Val(frmMapInfo.tSonidos(i).Text) > 0 Then Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Sonido" & (i + 1), frmMapInfo.tSonidos(i).Text)
-162         Next i
+            End If
 
-            '    Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "************** NUEVA ZONA **********************", "")
-164         frmMapInfo.tNumZona.Caption = "Zona N°: " & NumZonas
-166         CargarZonas
-168     ElseIf SelZona > 0 Then
-170         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Nombre", frmMapInfo.txtMapNombre.Text)
-172         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Segura", IIf(frmMapInfo.Check4.Value = vbChecked, 1, 0))
-174         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "MagiaSinEfecto", IIf(frmMapInfo.chkMapMagiaSinEfecto.Value = vbChecked, 1, 0))
+        Next i
 
-178         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "InviSinEfecto", IIf(frmMapInfo.chkMapInviSinEfecto.Value = vbChecked, 1, 0))
-180         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "TieneNpcInvocacion", IIf(frmMapInfo.chkTieneNpcInvocacion.Value = vbChecked, 1, 0))
-182         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "ResuSinEfecto", IIf(frmMapInfo.chkMapResuSinEfecto.Value = vbChecked, 1, 0))
-184         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Terreno", CStr(frmMapInfo.txtMapZona.ListIndex))
-186         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "OcultarNombre", IIf(frmMapInfo.chkOcultarNombre.Value = vbChecked, 1, 0))
-188         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "X1", CStr(frmMapInfo.tZX1.Text))
-190         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Y1", CStr(frmMapInfo.tZY1.Text))
-192         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "X2", CStr(frmMapInfo.tZX2.Text))
-194         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Y2", CStr(frmMapInfo.tZY2.Text))
-196         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Niebla", CStr(frmMapInfo.txtNiebla.Text))
-198         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NieblaR", CStr(frmMapInfo.TxtR.Text))
-200         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NieblaG", CStr(frmMapInfo.TxtG.Text))
-202         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NieblaB", CStr(frmMapInfo.TxtB.Text))
-204         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Restringir", CStr(frmMapInfo.txtMapRestringir.Text))
-            '    If frmMapInfo.txtMapNivelMaximo.Text = "0" Or frmMapInfo.txtMapNivelMaximo.Text = "" Then
-            '        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NivelMaximo", "")
-            '    Else
-206         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NivelMaximo", CStr(frmMapInfo.txtMapNivelMaximo.Text))
-            '    End If
-            '    If frmMapInfo.txtMapNivelMinimo.Text = "0" Or frmMapInfo.txtMapNivelMinimo.Text = "" Then
-            '        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NivelMinimo", "")
-            '    Else
-208         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "NivelMinimo", CStr(frmMapInfo.txtMapNivelMinimo.Text))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "************** NUEVA ZONA **********************", "")
+        frmMapInfo.tNumZona.Caption = "Zona N°: " & SelZona
+        CargarZonas
 
-            '    End If
-210         For i = 0 To 4
+    End If
 
-212             If Val(frmMapInfo.tMusica(i).Text) > 0 Then
-214                 Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Musica" & (i + 1), frmMapInfo.tMusica(i).Text)
-                Else
-216                 Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Musica" & (i + 1), "")
-
-                End If
-
-            Next
-
-218         For i = 0 To 4
-
-220             If Val(frmMapInfo.tSonidos(i).Text) > 0 Then
-222                 Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Sonido" & (i + 1), frmMapInfo.tSonidos(i).Text)
-                Else
-224                 Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Sonido" & (i + 1), "")
-
-                End If
-
-226         Next i
-
-228         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "************** NUEVA ZONA **********************", "")
-230         frmMapInfo.tNumZona.Caption = "Zona N°: " & SelZona
-232         CargarZonas
-
-        End If
-
-234     AgregarZona = 0
+    AgregarZona = 0
 
 End Sub
 
 Private Sub Command27_Click()
+    Dim i As Integer
+    Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Mapa", CStr(Areas(SelArea).Mapa))
+    Areas(SelArea).X1 = Val(frmMapInfo.tAX1.Text)
+    Areas(SelArea).Y1 = Val(frmMapInfo.tAY1.Text)
+    Areas(SelArea).X2 = Val(frmMapInfo.tAX2.Text)
+    Areas(SelArea).Y2 = Val(frmMapInfo.tAY2.Text)
+    Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "X1", CStr(frmMapInfo.tAX1.Text))
+    Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Y1", CStr(frmMapInfo.tAY1.Text))
+    Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "X2", CStr(frmMapInfo.tAX2.Text))
+    Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Y2", CStr(frmMapInfo.tAY2.Text))
+    Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Npcs", CStr(Areas(SelArea).NPCs))
 
-        Dim i As Integer
+    For i = 1 To Areas(SelArea).NPCs
+        Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Npc" & i, CStr(Areas(SelArea).NPC(i).npcIndex))
+        Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Cant" & i, CStr(Areas(SelArea).NPC(i).cantidad))
+    Next i
 
-100     Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Mapa", CStr(Areas(SelArea).Mapa))
-102     Areas(SelArea).X1 = Val(frmMapInfo.tAX1.Text)
-104     Areas(SelArea).Y1 = Val(frmMapInfo.tAY1.Text)
-106     Areas(SelArea).X2 = Val(frmMapInfo.tAX2.Text)
-108     Areas(SelArea).Y2 = Val(frmMapInfo.tAY2.Text)
-110     Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "X1", CStr(frmMapInfo.tAX1.Text))
-112     Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Y1", CStr(frmMapInfo.tAY1.Text))
-114     Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "X2", CStr(frmMapInfo.tAX2.Text))
-116     Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Y2", CStr(frmMapInfo.tAY2.Text))
-118     Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Npcs", CStr(Areas(SelArea).NPCs))
-
-120     For i = 1 To Areas(SelArea).NPCs
-122         Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Npc" & i, CStr(Areas(SelArea).NPC(i).NPCIndex))
-124         Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Cant" & i, CStr(Areas(SelArea).NPC(i).cantidad))
-126     Next i
-
-        'Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "", "")
-        'Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "----------  Nueva Area ---------------", "")
-128     AgregarArea = 0
+    'Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "", "")
+    'Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "----------  Nueva Area ---------------", "")
+    AgregarArea = 0
 
 End Sub
 
 Private Sub Command3_Click()
+    Dim Num As Integer
+    Dim ret As Integer
+    Num = frmMapInfo.tMusica(0)
+    If IsPlaying Then
+        ret = mciSendString("close mus", 0&, 0, 0)
+        IsPlaying = False
+        ret = mciSendString("play mus", 0&, 0, 0)
+        IsPlaying = True
 
-        Dim Num As Integer
-
-        Dim ret As Integer
-
-100     Num = frmMapInfo.tMusica(0)
-
-102     If IsPlaying Then
-104         ret = mciSendString("close mus", 0&, 0, 0)
-106         IsPlaying = False
-108         ret = mciSendString("play mus", 0&, 0, 0)
-110         IsPlaying = True
-
-        End If
+    End If
 
 End Sub
 
 Private Sub Command30_Click()
+    Dim i As Integer
+    Areas(SelArea).NPCs = Areas(SelArea).NPCs - 1
 
-        Dim i As Integer
+    For i = lstNpc.ListIndex + 1 To Areas(SelArea).NPCs
+        Areas(SelArea).NPC(i) = Areas(SelArea).NPC(i + 1)
+    Next i
 
-100     Areas(SelArea).NPCs = Areas(SelArea).NPCs - 1
-
-102     For i = lstNpc.ListIndex + 1 To Areas(SelArea).NPCs
-104         Areas(SelArea).NPC(i) = Areas(SelArea).NPC(i + 1)
-106     Next i
-
-108     lstNpc.RemoveItem (lstNpc.ListIndex)
+    lstNpc.RemoveItem (lstNpc.ListIndex)
 
 End Sub
 
 Private Sub Command31_Click()
-100     Areas(SelArea).NPCs = Areas(SelArea).NPCs + 1
-102     ReDim Preserve Areas(SelArea).NPC(1 To Areas(SelArea).NPCs)
-104     Areas(SelArea).NPC(Areas(SelArea).NPCs).NPCIndex = Val(frmMapInfo.tNPC.Text)
-106     Areas(SelArea).NPC(Areas(SelArea).NPCs).cantidad = Val(frmMapInfo.tCant.Text)
+    Areas(SelArea).NPCs = Areas(SelArea).NPCs + 1
+    ReDim Preserve Areas(SelArea).NPC(1 To Areas(SelArea).NPCs)
+    Areas(SelArea).NPC(Areas(SelArea).NPCs).npcIndex = Val(frmMapInfo.tNPC.Text)
+    Areas(SelArea).NPC(Areas(SelArea).NPCs).cantidad = Val(frmMapInfo.tCant.Text)
 
 End Sub
 
 Private Sub Command32_Click()
+    Dim TempInt     As Integer
+    Dim y           As Integer
+    Dim X           As Integer
+    Dim tmpByte     As Byte
+    Dim FreeFileInf As Long
+    DoEvents
+    FreeFileInf = FreeFile
+    'Open App.Path & "\Mapas\Mapa1.inf" For Binary As FreeFileInf
+    Seek FreeFileInf, 1
+    'Cabecera inf
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    Get FreeFileInf, , TempInt
+    frmMapInfo.List1.Clear
 
-        Dim TempInt     As Integer
+    'Load arrays
+    For y = 1 To 100
+        For X = 1 To 100
+            '.inf file
+            Get FreeFileInf, , tmpByte
+            If tmpByte And 1 Then
+                Get FreeFileInf, , TempInt
+                Get FreeFileInf, , TempInt
+                Get FreeFileInf, , TempInt
 
-        Dim y           As Integer
+            End If
 
-        Dim X           As Integer
+            Dim i As Integer
+            If tmpByte And 2 Then
+                'Get and make NPC
+                Get FreeFileInf, , TempInt
 
-        Dim tmpByte     As Byte
+                For i = 0 To frmMapInfo.List1.ListCount - 1
+                    If ReadField(1, frmMapInfo.List1.List(i), Asc("#")) = TempInt Then
+                        frmMapInfo.List1.List(i) = ReadField(1, frmMapInfo.List1.List(i), Asc("#")) & "#" & ReadField(2, frmMapInfo.List1.List(i), Asc("#")) + 1 & "#" & ReadField(3, frmMapInfo.List1.List(i), Asc("#"))
+                        i = -1
+                        Exit For
 
-        Dim FreeFileInf As Long
-
-100     DoEvents
-102     FreeFileInf = FreeFile
-        'Open App.Path & "\Mapas\Mapa1.inf" For Binary As FreeFileInf
-104     Seek FreeFileInf, 1
-        'Cabecera inf
-106     Get FreeFileInf, , TempInt
-108     Get FreeFileInf, , TempInt
-110     Get FreeFileInf, , TempInt
-112     Get FreeFileInf, , TempInt
-114     Get FreeFileInf, , TempInt
-116     frmMapInfo.List1.Clear
-
-        'Load arrays
-118     For y = 1 To 100
-120         For X = 1 To 100
-                '.inf file
-122             Get FreeFileInf, , tmpByte
-
-124             If tmpByte And 1 Then
-126                 Get FreeFileInf, , TempInt
-128                 Get FreeFileInf, , TempInt
-130                 Get FreeFileInf, , TempInt
-
-                End If
-
-                Dim i As Integer
-
-132             If tmpByte And 2 Then
-                    'Get and make NPC
-134                 Get FreeFileInf, , TempInt
-
-136                 For i = 0 To frmMapInfo.List1.ListCount - 1
-
-138                     If ReadField(1, frmMapInfo.List1.List(i), Asc("#")) = TempInt Then
-140                         frmMapInfo.List1.List(i) = ReadField(1, frmMapInfo.List1.List(i), Asc("#")) & "#" & ReadField(2, frmMapInfo.List1.List(i), Asc("#")) + 1 & "#" & ReadField(3, frmMapInfo.List1.List(i), Asc("#"))
-142                         i = -1
-                            Exit For
-
-                        End If
-
-144                 Next i
-
-146                 If i <> -1 Then
-
-                        '                    frmMapInfo.List1.AddItem TempInt & "#1#" & FrmMain.NombreNPC(TempInt)
                     End If
 
+                Next i
+
+                If i <> -1 Then
+
+                    '                    frmMapInfo.List1.AddItem TempInt & "#1#" & FrmMain.NombreNPC(TempInt)
                 End If
 
-148             If tmpByte And 4 Then
-                    'Get and make Object
-150                 Get FreeFileInf, , TempInt
-152                 Get FreeFileInf, , TempInt
+            End If
 
-                End If
+            If tmpByte And 4 Then
+                'Get and make Object
+                Get FreeFileInf, , TempInt
+                Get FreeFileInf, , TempInt
 
-154         Next X
-156     Next y
+            End If
 
-158     Close FreeFileInf
+        Next X
+    Next y
+
+    Close FreeFileInf
 
 End Sub
 
 Private Sub Command33_Click()
-
-        Dim Texto As String
-
-100     If List1.ListIndex = -1 Then Exit Sub
-102     Texto = List1.List(List1.ListIndex)
-104     Areas(SelArea).NPCs = Areas(SelArea).NPCs + 1
-106     ReDim Preserve Areas(SelArea).NPC(1 To Areas(SelArea).NPCs)
-108     Areas(SelArea).NPC(Areas(SelArea).NPCs).NPCIndex = ReadField(1, Texto, Asc("#"))
-110     Areas(SelArea).NPC(Areas(SelArea).NPCs).cantidad = ReadField(2, Texto, Asc("#"))
-112     lstNpc.AddItem "(" & Areas(SelArea).NPC(Areas(SelArea).NPCs).cantidad & ") " & ReadField(3, Texto, Asc("#")) & "#" & Areas(SelArea).NPC(Areas(SelArea).NPCs).NPCIndex
+    Dim texto As String
+    If List1.ListIndex = -1 Then Exit Sub
+    texto = List1.List(List1.ListIndex)
+    Areas(SelArea).NPCs = Areas(SelArea).NPCs + 1
+    ReDim Preserve Areas(SelArea).NPC(1 To Areas(SelArea).NPCs)
+    Areas(SelArea).NPC(Areas(SelArea).NPCs).npcIndex = ReadField(1, texto, Asc("#"))
+    Areas(SelArea).NPC(Areas(SelArea).NPCs).cantidad = ReadField(2, texto, Asc("#"))
+    lstNpc.AddItem "(" & Areas(SelArea).NPC(Areas(SelArea).NPCs).cantidad & ") " & ReadField(3, texto, Asc("#")) & "#" & Areas(SelArea).NPC(Areas(SelArea).NPCs).npcIndex
 
 End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    If UnloadMode = vbFormControlMenu Then
+        Cancel = True
+        Me.Hide
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     If UnloadMode = vbFormControlMenu Then
-102         Cancel = True
-104         Me.Hide
-
-        End If
+    End If
 
 End Sub
 
 Private Sub txtMapNombre_Change()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.Name = txtMapNombre.Text
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.Name = txtMapNombre.Text
 
-        'frmMain.lblMapNombre.Caption = MapInfo.name
-        'MapInfo.Changed = 1
+    'frmMain.lblMapNombre.Caption = MapInfo.name
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub txtMapMusica_LostFocus()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.Music = txtMapMusica.Text
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.Music = txtMapMusica.Text
 
-        'frmMain.lblMapMusica.Caption = MapInfo.Music
-        'MapInfo.Changed = 1
+    'frmMain.lblMapMusica.Caption = MapInfo.Music
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub txtMapVersion_LostFocus()
@@ -2092,75 +2038,75 @@ Private Sub txtMapVersion_LostFocus()
 End Sub
 
 Private Sub txtMapNombre_LostFocus()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.Name = txtMapNombre.Text
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.Name = txtMapNombre.Text
 
-        'frmMain.lblMapNombre.Caption = MapInfo.name
-        'MapInfo.Changed = 1
+    'frmMain.lblMapNombre.Caption = MapInfo.name
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub lstNpc_Click()
-100     frmMapInfo.tNPC.Text = Areas(SelArea).NPC(lstNpc.ListIndex + 1).NPCIndex
-102     tCant.Text = Areas(SelArea).NPC(lstNpc.ListIndex + 1).cantidad
+    frmMapInfo.tNPC.Text = Areas(SelArea).NPC(lstNpc.ListIndex + 1).npcIndex
+    tCant.Text = Areas(SelArea).NPC(lstNpc.ListIndex + 1).cantidad
 
 End Sub
 
 Private Sub txtMapRestringir_KeyPress(KeyAscii As Integer)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     KeyAscii = 0
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    KeyAscii = 0
 
 End Sub
 
 Private Sub txtMapRestringir_LostFocus()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.Restringir = txtMapRestringir.Text
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.Restringir = txtMapRestringir.Text
 
-        'MapInfo.Changed = 1
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub txtMapTerreno_KeyPress(KeyAscii As Integer)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     KeyAscii = 0
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    KeyAscii = 0
 
 End Sub
 
 Private Sub txtMapTerreno_LostFocus()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.Terreno = frmMapInfo.txtMapZona.ListIndex
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.Terreno = frmMapInfo.txtMapZona.ListIndex
 
-        'MapInfo.Changed = 1
+    'MapInfo.Changed = 1
 End Sub
 
 Private Sub txtMapZona_KeyPress(KeyAscii As Integer)
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     KeyAscii = 0
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    KeyAscii = 0
 
 End Sub
 
 Private Sub txtMapZona_LostFocus()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     MapInfo.Zona = txtMapZona.Text
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    MapInfo.Zona = txtMapZona.Text
 
-        'MapInfo.Changed = 1
+    'MapInfo.Changed = 1
 End Sub

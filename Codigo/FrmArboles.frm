@@ -135,240 +135,209 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub Form_Load()
-
-        On Error GoTo Form_Load_Err
-
-        Dim lR As Long
-
-100     lR = SetTopMostWindow(FrmArboles.hWnd, True)
-        Exit Sub
+    On Error GoTo Form_Load_Err
+    Dim lR As Long
+    lR = SetTopMostWindow(FrmArboles.hWnd, True)
+    Exit Sub
 Form_Load_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmArboles.Form_Load", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "FrmArboles.Form_Load", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub Insertar_Click()
+    On Error GoTo Insertar_Click_Err
+    Dim cantidad As Long
+    Dim bloquear As Byte
+    Dim objeto   As Long
+    Dim X        As Byte
+    Dim y        As Byte
+    Dim i        As Long
+    Dim BuscarX  As Byte
+    Dim BuscarY  As Byte
+    Dim poner    As Boolean
+    cantidad = Text1.Text
+    If cantidad <= 0 Then Exit Sub
+    bloquear = check1
+    Dim minx As Byte
+    Dim maxx As Byte
+    Dim miny As Byte
+    Dim maxy As Byte
+    maxy = 8
+    miny = 8
+    minx = 8
+    maxx = 8
+    If Text2 > 0 Then
+        objeto = Text2
 
-        On Error GoTo Insertar_Click_Err
+        For i = 1 To cantidad
+            X = RandomNumber(14, 86)
+            y = RandomNumber(12, 89)
+            If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
+                poner = True
 
-        Dim cantidad As Long
-
-        Dim bloquear As Byte
-
-        Dim objeto   As Long
-
-        Dim X        As Byte
-
-        Dim y        As Byte
-
-        Dim i        As Long
-
-        Dim BuscarX  As Byte
-
-        Dim BuscarY  As Byte
-
-        Dim poner    As Boolean
-
-100     cantidad = Text1.Text
-
-102     If cantidad <= 0 Then Exit Sub
-104     bloquear = check1
-
-        Dim minx As Byte
-
-        Dim maxx As Byte
-
-        Dim miny As Byte
-
-        Dim maxy As Byte
-
-106     maxy = 8
-108     miny = 8
-110     minx = 8
-112     maxx = 8
-
-114     If Text2 > 0 Then
-116         objeto = Text2
-
-118         For i = 1 To cantidad
-120             X = RandomNumber(14, 86)
-122             y = RandomNumber(12, 89)
-
-124             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
-126                 poner = True
-
-128                 For BuscarX = X - minx To X + maxx
-130                     For BuscarY = y - miny To y + maxy
-
-132                         If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
-134                             If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
-136                                 poner = False
-
-                                End If
+                For BuscarX = X - minx To X + maxx
+                    For BuscarY = y - miny To y + maxy
+                        If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
+                            If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
+                                poner = False
 
                             End If
 
-138                     Next BuscarY
-140                 Next BuscarX
+                        End If
 
-142                 If poner Then
-144                     MapData(X, y).Blocked = bloquear * &HF
-146                     InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
-148                     MapData(X, y).OBJInfo.objindex = Text2
-150                     MapData(X, y).OBJInfo.Amount = 1
+                    Next BuscarY
+                Next BuscarX
 
-                    End If
-
-152                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
-                Else
-154                 i = i - 1
+                If poner Then
+                    MapData(X, y).Blocked = bloquear * &HF
+                    InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
+                    MapData(X, y).OBJInfo.objindex = Text2
+                    MapData(X, y).OBJInfo.Amount = 1
 
                 End If
 
-156         Next i
+                If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+            Else
+                i = i - 1
 
-        End If
+            End If
 
-158     i = 0
+        Next i
 
-160     If Text3 > 0 Then
-162         objeto = Text3
+    End If
 
-164         For i = 1 To cantidad
-166             X = RandomNumber(14, 86)
-168             y = RandomNumber(12, 89)
+    i = 0
+    If Text3 > 0 Then
+        objeto = Text3
 
-170             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
-172                 poner = True
+        For i = 1 To cantidad
+            X = RandomNumber(14, 86)
+            y = RandomNumber(12, 89)
+            If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
+                poner = True
 
-174                 For BuscarX = X - minx To X + maxx
-176                     For BuscarY = y - miny To y + maxy
-
-178                         If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
-180                             If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
-182                                 poner = False
-
-                                End If
+                For BuscarX = X - minx To X + maxx
+                    For BuscarY = y - miny To y + maxy
+                        If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
+                            If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
+                                poner = False
 
                             End If
 
-184                     Next BuscarY
-186                 Next BuscarX
+                        End If
 
-188                 If poner Then
-190                     MapData(X, y).Blocked = bloquear * &HF
-192                     InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
-194                     MapData(X, y).OBJInfo.objindex = Text3
-196                     MapData(X, y).OBJInfo.Amount = 1
+                    Next BuscarY
+                Next BuscarX
 
-                    End If
-
-198                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
-                Else
-200                 i = i - 1
+                If poner Then
+                    MapData(X, y).Blocked = bloquear * &HF
+                    InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
+                    MapData(X, y).OBJInfo.objindex = Text3
+                    MapData(X, y).OBJInfo.Amount = 1
 
                 End If
 
-202         Next i
+                If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+            Else
+                i = i - 1
 
-        End If
+            End If
 
-204     i = 0
+        Next i
 
-206     If Text4 > 0 Then
-208         objeto = Text4
+    End If
 
-210         For i = 1 To cantidad
-212             X = RandomNumber(14, 86)
-214             y = RandomNumber(12, 89)
+    i = 0
+    If Text4 > 0 Then
+        objeto = Text4
 
-216             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
-218                 poner = True
+        For i = 1 To cantidad
+            X = RandomNumber(14, 86)
+            y = RandomNumber(12, 89)
+            If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
+                poner = True
 
-220                 For BuscarX = X - minx To X + maxx
-222                     For BuscarY = y - miny To y + maxy
-
-224                         If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
-226                             If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
-228                                 poner = False
-
-                                End If
+                For BuscarX = X - minx To X + maxx
+                    For BuscarY = y - miny To y + maxy
+                        If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
+                            If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
+                                poner = False
 
                             End If
 
-230                     Next BuscarY
-232                 Next BuscarX
+                        End If
 
-234                 If poner Then
-236                     MapData(X, y).Blocked = bloquear * &HF
-238                     InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
-240                     MapData(X, y).OBJInfo.objindex = Text4
-242                     MapData(X, y).OBJInfo.Amount = 1
+                    Next BuscarY
+                Next BuscarX
 
-                    End If
-
-244                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
-                Else
-246                 i = i - 1
+                If poner Then
+                    MapData(X, y).Blocked = bloquear * &HF
+                    InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
+                    MapData(X, y).OBJInfo.objindex = Text4
+                    MapData(X, y).OBJInfo.Amount = 1
 
                 End If
 
-248         Next i
+                If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+            Else
+                i = i - 1
 
-        End If
+            End If
 
-250     If Text5 > 0 Then
-252         objeto = Text5
+        Next i
 
-254         For i = 1 To cantidad
-256             X = RandomNumber(14, 86)
-258             y = RandomNumber(12, 89)
+    End If
 
-260             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
-262                 poner = True
+    If Text5 > 0 Then
+        objeto = Text5
 
-264                 For BuscarX = X - minx To X + maxx
-266                     For BuscarY = y - miny To y + maxy
+        For i = 1 To cantidad
+            X = RandomNumber(14, 86)
+            y = RandomNumber(12, 89)
+            If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
+                poner = True
 
-268                         If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
-270                             If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
-272                                 poner = False
-
-                                End If
+                For BuscarX = X - minx To X + maxx
+                    For BuscarY = y - miny To y + maxy
+                        If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
+                            If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
+                                poner = False
 
                             End If
 
-274                     Next BuscarY
-276                 Next BuscarX
+                        End If
 
-278                 If poner Then
-280                     MapData(X, y).Blocked = bloquear * &HF
-282                     InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
-284                     MapData(X, y).OBJInfo.objindex = Text5
-286                     MapData(X, y).OBJInfo.Amount = 1
+                    Next BuscarY
+                Next BuscarX
 
-                    End If
-
-288                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
-                Else
-290                 i = i - 1
+                If poner Then
+                    MapData(X, y).Blocked = bloquear * &HF
+                    InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
+                    MapData(X, y).OBJInfo.objindex = Text5
+                    MapData(X, y).OBJInfo.Amount = 1
 
                 End If
 
-292         Next i
+                If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+            Else
+                i = i - 1
 
-        End If
+            End If
 
-294     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Se agregaron " & cantidad & " arboles al mapa.", 255, 255, 255, False, True, False)
-296     Call DibujarMiniMapa
-298     DibujarMiniMapaParaMAPA
-300     MapInfo.Changed = 1
-        Exit Sub
+        Next i
+
+    End If
+
+    Call AddtoRichTextBox(FrmMain.RichTextBox1, "Se agregaron " & cantidad & " arboles al mapa.", 255, 255, 255, False, True, False)
+    Call DibujarMiniMapa
+    DibujarMiniMapaParaMAPA
+    MapInfo.Changed = 1
+    Exit Sub
 Insertar_Click_Err:
-302     Call RegistrarError(Err.Number, Err.Description, "FrmArboles.Insertar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "FrmArboles.Insertar_Click", Erl)
 
-304     Resume Next
+    Resume Next
 
 End Sub

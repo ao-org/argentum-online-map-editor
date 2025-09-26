@@ -201,81 +201,74 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Public Sub Command1_Click()
+    On Error GoTo Command1_Click_Err
+    Dim X As Byte
+    Dim y As Byte
 
-        On Error GoTo Command1_Click_Err
+    For X = 13 To 87
+        For y = ActualYSuperior To ActualYSuperior
+            If MapData(X, y).TileExit.Map <> 0 Then
+                MapData(X, DesplazadaYSuperior).TileExit.Map = MapData(X, y).TileExit.Map
+                MapData(X, DesplazadaYSuperior).TileExit.X = MapData(X, y).TileExit.X
+                MapData(X, DesplazadaYSuperior).TileExit.y = DestinoSuperior
+                MapData(X, y).TileExit.Map = 0
+                MapData(X, y).TileExit.X = 0
+                MapData(X, y).TileExit.y = 0
 
-        Dim X As Byte
+            End If
 
-        Dim y As Byte
+        Next y
+    Next X
 
-100     For X = 13 To 87
-102         For y = ActualYSuperior To ActualYSuperior
+    For X = 13 To 87
+        For y = ActualYInferior To ActualYInferior
+            If MapData(X, y).TileExit.Map <> 0 Then
+                MapData(X, DesplazadaYInferior).TileExit.Map = MapData(X, y).TileExit.Map
+                MapData(X, DesplazadaYInferior).TileExit.X = MapData(X, y).TileExit.X
+                MapData(X, DesplazadaYInferior).TileExit.y = DestinoYInferior
+                MapData(X, y).TileExit.Map = 0
+                MapData(X, y).TileExit.X = 0
+                MapData(X, y).TileExit.y = 0
 
-104             If MapData(X, y).TileExit.Map <> 0 Then
-106                 MapData(X, DesplazadaYSuperior).TileExit.Map = MapData(X, y).TileExit.Map
-108                 MapData(X, DesplazadaYSuperior).TileExit.X = MapData(X, y).TileExit.X
-110                 MapData(X, DesplazadaYSuperior).TileExit.y = DestinoSuperior
-112                 MapData(X, y).TileExit.Map = 0
-114                 MapData(X, y).TileExit.X = 0
-116                 MapData(X, y).TileExit.y = 0
+            End If
 
-                End If
+        Next y
+    Next X
 
-118         Next y
-120     Next X
+    For X = ActualXIzquierda To ActualXIzquierda
+        For y = 11 To 90
+            If MapData(X, y).TileExit.Map <> 0 Then
+                MapData(DesplazadaXIzquierda, y).TileExit.Map = MapData(X, y).TileExit.Map
+                MapData(DesplazadaXIzquierda, y).TileExit.X = DestinoIzquierda
+                MapData(DesplazadaXIzquierda, y).TileExit.y = MapData(X, y).TileExit.y
+                MapData(X, y).TileExit.Map = 0
+                MapData(X, y).TileExit.X = 0
+                MapData(X, y).TileExit.y = 0
 
-122     For X = 13 To 87
-124         For y = ActualYInferior To ActualYInferior
+            End If
 
-126             If MapData(X, y).TileExit.Map <> 0 Then
-128                 MapData(X, DesplazadaYInferior).TileExit.Map = MapData(X, y).TileExit.Map
-130                 MapData(X, DesplazadaYInferior).TileExit.X = MapData(X, y).TileExit.X
-132                 MapData(X, DesplazadaYInferior).TileExit.y = DestinoYInferior
-134                 MapData(X, y).TileExit.Map = 0
-136                 MapData(X, y).TileExit.X = 0
-138                 MapData(X, y).TileExit.y = 0
+        Next y
+    Next X
 
-                End If
+    For X = ActualXDerecha To ActualXDerecha
+        For y = 11 To 90
+            If MapData(X, y).TileExit.Map <> 0 Then
+                MapData(DesplazadaXDerecha, y).TileExit.Map = MapData(X, y).TileExit.Map
+                MapData(DesplazadaXDerecha, y).TileExit.X = DestinoDerecha
+                MapData(DesplazadaXDerecha, y).TileExit.y = MapData(X, y).TileExit.y
+                MapData(X, y).TileExit.Map = 0
+                MapData(X, y).TileExit.X = 0
+                MapData(X, y).TileExit.y = 0
 
-140         Next y
-142     Next X
+            End If
 
-144     For X = ActualXIzquierda To ActualXIzquierda
-146         For y = 11 To 90
+        Next y
+    Next X
 
-148             If MapData(X, y).TileExit.Map <> 0 Then
-150                 MapData(DesplazadaXIzquierda, y).TileExit.Map = MapData(X, y).TileExit.Map
-152                 MapData(DesplazadaXIzquierda, y).TileExit.X = DestinoIzquierda
-154                 MapData(DesplazadaXIzquierda, y).TileExit.y = MapData(X, y).TileExit.y
-156                 MapData(X, y).TileExit.Map = 0
-158                 MapData(X, y).TileExit.X = 0
-160                 MapData(X, y).TileExit.y = 0
-
-                End If
-
-162         Next y
-164     Next X
-
-166     For X = ActualXDerecha To ActualXDerecha
-168         For y = 11 To 90
-
-170             If MapData(X, y).TileExit.Map <> 0 Then
-172                 MapData(DesplazadaXDerecha, y).TileExit.Map = MapData(X, y).TileExit.Map
-174                 MapData(DesplazadaXDerecha, y).TileExit.X = DestinoDerecha
-176                 MapData(DesplazadaXDerecha, y).TileExit.y = MapData(X, y).TileExit.y
-178                 MapData(X, y).TileExit.Map = 0
-180                 MapData(X, y).TileExit.X = 0
-182                 MapData(X, y).TileExit.y = 0
-
-                End If
-
-184         Next y
-186     Next X
-
-        Exit Sub
+    Exit Sub
 Command1_Click_Err:
-188     Call RegistrarError(Err.Number, Err.Description, "DesplazarTranslados.Command1_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "DesplazarTranslados.Command1_Click", Erl)
 
-190     Resume Next
+    Resume Next
 
 End Sub

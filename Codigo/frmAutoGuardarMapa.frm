@@ -187,84 +187,76 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdAceptar_Click()
-
-        On Error GoTo cmdAceptar_Click_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-100     If IsNumeric(cmbMinutos.Text) = False Then
-102         MsgBox "Los minutos deben ingresarse de forma númerica.", vbCritical + vbOKOnly
-            Exit Sub
-104     ElseIf Val(cmbMinutos.Text) < 5 Or Val(cmbMinutos.Text) > 120 Then
-106         MsgBox "Los minutos ingresados son invalidos." & vbCrLf & "Solo estan permitidos los valores de entre 5 y 120 minutos inclusive.", vbCritical + vbOKOnly
-            Exit Sub
-
-        End If
-
-108     bAutoGuardarMapa = Val(cmbMinutos.Text)
-110     bAutoGuardarMapaCount = 0
-112     FrmMain.TimAutoGuardarMapa.Enabled = True
-114     FrmMain.mnuAutoGuardarMapas.Checked = True
-116     Unload Me
+    On Error GoTo cmdAceptar_Click_Err
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    If IsNumeric(cmbMinutos.Text) = False Then
+        MsgBox "Los minutos deben ingresarse de forma númerica.", vbCritical + vbOKOnly
         Exit Sub
-cmdAceptar_Click_Err:
-118     Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdAceptar_Click", Erl)
+    ElseIf Val(cmbMinutos.Text) < 5 Or Val(cmbMinutos.Text) > 120 Then
+        MsgBox "Los minutos ingresados son invalidos." & vbCrLf & "Solo estan permitidos los valores de entre 5 y 120 minutos inclusive.", vbCritical + vbOKOnly
+        Exit Sub
 
-120     Resume Next
+    End If
+
+    bAutoGuardarMapa = Val(cmbMinutos.Text)
+    bAutoGuardarMapaCount = 0
+    FrmMain.TimAutoGuardarMapa.Enabled = True
+    FrmMain.mnuAutoGuardarMapas.Checked = True
+    Unload Me
+    Exit Sub
+cmdAceptar_Click_Err:
+    Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdAceptar_Click", Erl)
+
+    Resume Next
 
 End Sub
 
 Private Sub cmdCerrar_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo cmdCerrar_Click_Err
-
-100     Unload Me
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo cmdCerrar_Click_Err
+    Unload Me
+    Exit Sub
 cmdCerrar_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdCerrar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdCerrar_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub cmdDetener_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo cmdDetener_Click_Err
-
-100     FrmMain.TimAutoGuardarMapa.Enabled = False
-102     FrmMain.mnuAutoGuardarMapas.Checked = False
-104     Unload Me
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo cmdDetener_Click_Err
+    FrmMain.TimAutoGuardarMapa.Enabled = False
+    FrmMain.mnuAutoGuardarMapas.Checked = False
+    Unload Me
+    Exit Sub
 cmdDetener_Click_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdDetener_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.cmdDetener_Click", Erl)
 
-108     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub Form_Load()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo Form_Load_Err
-
-100     cmbMinutos.Text = bAutoGuardarMapa
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo Form_Load_Err
+    cmbMinutos.Text = bAutoGuardarMapa
+    Exit Sub
 Form_Load_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.Form_Load", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmAutoGuardarMapa.Form_Load", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub

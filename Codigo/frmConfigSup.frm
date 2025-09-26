@@ -384,155 +384,140 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdDM_Click(Index As Integer)
+    '*************************************************
+    'Author: Unkwown
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
 
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    Select Case Index
 
-100     Select Case Index
+        Case 0
+            DMAncho.Text = str(Val(DMAncho.Text) + 1)
 
-            Case 0
-102             DMAncho.Text = str(Val(DMAncho.Text) + 1)
+        Case 1
+            DMAncho.Text = str(Val(DMAncho.Text) - 1)
 
-104         Case 1
-106             DMAncho.Text = str(Val(DMAncho.Text) - 1)
+        Case 2
+            DMLargo.Text = str(Val(DMLargo.Text) - 1)
 
-108         Case 2
-110             DMLargo.Text = str(Val(DMLargo.Text) - 1)
+        Case 3
+            DMLargo.Text = str(Val(DMLargo.Text) + 1)
 
-112         Case 3
-114             DMLargo.Text = str(Val(DMLargo.Text) + 1)
-
-        End Select
+    End Select
 
 End Sub
 
 Private Sub Form_Deactivate()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo Form_Deactivate_Err
-
-100     Me.Hide
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo Form_Deactivate_Err
+    Me.Hide
+    Exit Sub
 Form_Deactivate_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.Form_Deactivate", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.Form_Deactivate", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo Form_QueryUnload_Err
+    If UnloadMode <> 0 Then
+        Cancel = True
+        Me.Hide
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo Form_QueryUnload_Err
+    End If
 
-100     If UnloadMode <> 0 Then
-102         Cancel = True
-104         Me.Hide
-
-        End If
-
-        Exit Sub
+    Exit Sub
 Form_QueryUnload_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.Form_QueryUnload", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.Form_QueryUnload", Erl)
 
-108     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub DespMosaic_Click()
-
-        On Error GoTo DespMosaic_Click_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 26/05/06
-        '*************************************************
-100     If LenB(DMAncho.Text) = 0 Then DMAncho.Text = "0"
-102     If LenB(DMLargo.Text) = 0 Then DMLargo.Text = "0"
-        Exit Sub
+    On Error GoTo DespMosaic_Click_Err
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 26/05/06
+    '*************************************************
+    If LenB(DMAncho.Text) = 0 Then DMAncho.Text = "0"
+    If LenB(DMLargo.Text) = 0 Then DMLargo.Text = "0"
+    Exit Sub
 DespMosaic_Click_Err:
-104     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.DespMosaic_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.DespMosaic_Click", Erl)
 
-106     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub mAncho_KeyPress(KeyAscii As Integer)
-
-        On Error GoTo mAncho_KeyPress_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        ' Impedir que se ingrese un valor no numerico
-100     If KeyAscii <> 8 And IsNumeric(Chr(KeyAscii)) = False Then KeyAscii = 0
-        Exit Sub
+    On Error GoTo mAncho_KeyPress_Err
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    ' Impedir que se ingrese un valor no numerico
+    If KeyAscii <> 8 And IsNumeric(Chr(KeyAscii)) = False Then KeyAscii = 0
+    Exit Sub
 mAncho_KeyPress_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.mAncho_KeyPress", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.mAncho_KeyPress", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub mLargo_KeyPress(KeyAscii As Integer)
-
-        On Error GoTo mLargo_KeyPress_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        ' Impedir que se ingrese un valor no numerico
-100     If KeyAscii <> 8 And IsNumeric(Chr(KeyAscii)) = False Then KeyAscii = 0
-        Exit Sub
+    On Error GoTo mLargo_KeyPress_Err
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    ' Impedir que se ingrese un valor no numerico
+    If KeyAscii <> 8 And IsNumeric(Chr(KeyAscii)) = False Then KeyAscii = 0
+    Exit Sub
 mLargo_KeyPress_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.mLargo_KeyPress", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.mLargo_KeyPress", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub cmdAceptar_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo cmdAceptar_Click_Err
-
-100     Me.Hide
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo cmdAceptar_Click_Err
+    Me.Hide
+    Exit Sub
 cmdAceptar_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.cmdAceptar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.cmdAceptar_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub MOSAICO_Click()
-
-        On Error GoTo MOSAICO_Click_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 26/05/06
-        '*************************************************
-100     If LenB(mAncho.Text) = 0 Then mAncho.Text = "0"
-102     If LenB(mLargo.Text) = 0 Then mLargo.Text = "0"
-        Exit Sub
+    On Error GoTo MOSAICO_Click_Err
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 26/05/06
+    '*************************************************
+    If LenB(mAncho.Text) = 0 Then mAncho.Text = "0"
+    If LenB(mLargo.Text) = 0 Then mLargo.Text = "0"
+    Exit Sub
 MOSAICO_Click_Err:
-104     Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.MOSAICO_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmConfigSup.MOSAICO_Click", Erl)
 
-106     Resume Next
+    Resume Next
 
 End Sub

@@ -25,27 +25,18 @@ Public ToWorldMap2         As Boolean
 Public Radio               As Byte
 
 Public MapaActual          As Integer
-
 'Compresion
 Private Declare Function GetTempPath _
                 Lib "kernel32" _
                 Alias "GetTempPathA" (ByVal nBufferLength As Long, _
                                       ByVal lpBuffer As String) As Long
-
 Private Const MAX_LENGTH = 512
-
 Option Explicit
-
 Public Const SWP_NOMOVE = 2
-
 Public Const SWP_NOSIZE = 1
-
 Public Const FLAGS = SWP_NOMOVE Or SWP_NOSIZE
-
 Public Const HWND_TOPMOST = -1
-
 Public Const HWND_NOTOPMOST = -2
-
 Declare Function SetWindowPos _
         Lib "user32" (ByVal hWnd As Long, _
                       ByVal hWndInsertAfter As Long, _
@@ -56,71 +47,62 @@ Declare Function SetWindowPos _
                       ByVal wFlags As Long) As Long
 
 Public Function SetTopMostWindow(hWnd As Long, Topmost As Boolean) As Long
+    On Error GoTo SetTopMostWindow_Err
+    If Topmost = True Then 'Make the window topmost
+        SetTopMostWindow = SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, FLAGS)
+    Else
+        SetTopMostWindow = SetWindowPos(hWnd, HWND_NOTOPMOST, 0, 0, 0, 0, FLAGS)
+        SetTopMostWindow = False
 
-        On Error GoTo SetTopMostWindow_Err
+    End If
 
-100     If Topmost = True Then 'Make the window topmost
-102         SetTopMostWindow = SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, FLAGS)
-        Else
-104         SetTopMostWindow = SetWindowPos(hWnd, HWND_NOTOPMOST, 0, 0, 0, 0, FLAGS)
-106         SetTopMostWindow = False
-
-        End If
-
-        Exit Function
+    Exit Function
 SetTopMostWindow_Err:
-108     Call RegistrarError(Err.Number, Err.Description, "ModLadder.SetTopMostWindow", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "ModLadder.SetTopMostWindow", Erl)
 
-110     Resume Next
+    Resume Next
 
 End Function
 
 Public Sub Obtener_RGB(ByVal color As Long, Rojo As Byte, Verde As Byte, Azul As Byte)
-
-        On Error GoTo Obtener_RGB_Err
-
-100     Azul = (color And 16711680) / 65536
-102     Verde = (color And 65280) / 256
-104     Rojo = color And 255
-        Exit Sub
+    On Error GoTo Obtener_RGB_Err
+    Azul = (color And 16711680) / 65536
+    Verde = (color And 65280) / 256
+    Rojo = color And 255
+    Exit Sub
 Obtener_RGB_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "ModLadder.Obtener_RGB", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "ModLadder.Obtener_RGB", Erl)
 
-108     Resume Next
+    Resume Next
 
 End Sub
 
 Public Function General_Get_Temp_Dir() As String
-
-        '**************************************************************
-        'Author: Augusto José Rando
-        'Last Modify Date: 6/11/2005
-        'Gets windows temporary directory
-        '**************************************************************
-        On Error GoTo General_Get_Temp_Dir_Err
-
-        Dim s As String
-
-        Dim c As Long
-
-100     s = Space$(MAX_LENGTH)
-102     c = GetTempPath(MAX_LENGTH, s)
-
-104     If c > 0 Then
-106         If c > Len(s) Then
-108             s = Space$(c + 1)
-110             c = GetTempPath(MAX_LENGTH, s)
-
-            End If
+    '**************************************************************
+    'Author: Augusto José Rando
+    'Last Modify Date: 6/11/2005
+    'Gets windows temporary directory
+    '**************************************************************
+    On Error GoTo General_Get_Temp_Dir_Err
+    Dim s As String
+    Dim c As Long
+    s = Space$(MAX_LENGTH)
+    c = GetTempPath(MAX_LENGTH, s)
+    If c > 0 Then
+        If c > Len(s) Then
+            s = Space$(c + 1)
+            c = GetTempPath(MAX_LENGTH, s)
 
         End If
 
-112     General_Get_Temp_Dir = IIf(c > 0, Left$(s, c), "")
-        Exit Function
-General_Get_Temp_Dir_Err:
-114     Call RegistrarError(Err.Number, Err.Description, "ModLadder.General_Get_Temp_Dir", Erl)
+    End If
 
-116     Resume Next
+    General_Get_Temp_Dir = IIf(c > 0, Left$(s, c), "")
+    Exit Function
+General_Get_Temp_Dir_Err:
+    Call RegistrarError(Err.Number, Err.Description, "ModLadder.General_Get_Temp_Dir", Erl)
+
+    Resume Next
 
 End Function
 
@@ -132,41 +114,38 @@ Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
                      Optional ByVal bold As Boolean = False, _
                      Optional ByVal italic As Boolean = False, _
                      Optional ByVal bCrLf As Boolean = False)
+    On Error GoTo AddtoRichTextBox_Err
 
-        On Error GoTo AddtoRichTextBox_Err
+    '******************************************
+    'Adds text to a Richtext box at the bottom.
+    'Automatically scrolls to new text.
+    'Text box MUST be multiline and have a 3D
+    'apperance!
+    'Pablo (ToxicWaste) 01/26/2007 : Now the list refeshes properly.
+    'Juan Martín Sotuyo Dodero (Maraxus) 03/29/2007 : Replaced ToxicWaste's code for extra performance.
+    '******************************************r
+    With RichTextBox
+        If Len(.Text) > 1000 Then
+            'Get rid of first line
+            .SelStart = InStr(1, .Text, vbCrLf) + 1
+            .SelLength = Len(.Text) - .SelStart + 2
+            .TextRTF = .SelRTF
 
-        '******************************************
-        'Adds text to a Richtext box at the bottom.
-        'Automatically scrolls to new text.
-        'Text box MUST be multiline and have a 3D
-        'apperance!
-        'Pablo (ToxicWaste) 01/26/2007 : Now the list refeshes properly.
-        'Juan Martín Sotuyo Dodero (Maraxus) 03/29/2007 : Replaced ToxicWaste's code for extra performance.
-        '******************************************r
-100     With RichTextBox
+        End If
 
-102         If Len(.Text) > 1000 Then
-                'Get rid of first line
-104             .SelStart = InStr(1, .Text, vbCrLf) + 1
-106             .SelLength = Len(.Text) - .SelStart + 2
-108             .TextRTF = .SelRTF
+        .SelStart = Len(RichTextBox.Text)
+        .SelLength = 0
+        .SelBold = bold
+        .SelItalic = italic
+        If Not red = -1 Then .SelColor = RGB(red, green, blue)
+        .SelText = IIf(bCrLf, Text, Text & vbCrLf)
 
-            End If
+    End With
 
-110         .SelStart = Len(RichTextBox.Text)
-112         .SelLength = 0
-114         .SelBold = bold
-116         .SelItalic = italic
-
-118         If Not red = -1 Then .SelColor = RGB(red, green, blue)
-120         .SelText = IIf(bCrLf, Text, Text & vbCrLf)
-
-        End With
-
-        Exit Sub
+    Exit Sub
 AddtoRichTextBox_Err:
-122     Call RegistrarError(Err.Number, Err.Description, "ModLadder.AddtoRichTextBox", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "ModLadder.AddtoRichTextBox", Erl)
 
-124     Resume Next
+    Resume Next
 
 End Sub

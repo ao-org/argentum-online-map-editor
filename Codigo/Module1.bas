@@ -6,6 +6,7 @@ Public AlphaTecho As Boolean
 
 Public TriggerBox As Byte
 Private Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
+
 Public Declare Function SetPixel _
                Lib "gdi32" (ByVal hdc As Long, _
                             ByVal X As Long, _
@@ -15,182 +16,165 @@ Public Declare Function SetPixel _
 Public Function General_Field_Read(ByVal field_pos As Long, _
                                    ByVal Text As String, _
                                    ByVal delimiter As String) As String
+    '*****************************************************************
+    'Author: Juan Martín Sotuyo Dodero
+    'Last Modify Date: 11/15/2004
+    'Gets a field from a delimited string
+    '*****************************************************************
+    On Error GoTo General_Field_Read_Err
+    Dim i          As Long
+    Dim LastPos    As Long
+    Dim CurrentPos As Long
+    LastPos = 0
+    CurrentPos = 0
 
-        '*****************************************************************
-        'Author: Juan Martín Sotuyo Dodero
-        'Last Modify Date: 11/15/2004
-        'Gets a field from a delimited string
-        '*****************************************************************
-        On Error GoTo General_Field_Read_Err
+    For i = 1 To field_pos
+        LastPos = CurrentPos
+        CurrentPos = InStr(LastPos + 1, Text, delimiter, vbBinaryCompare)
+    Next i
 
-        Dim i          As Long
+    If CurrentPos = 0 Then
+        General_Field_Read = mid$(Text, LastPos + 1, Len(Text) - LastPos)
+    Else
+        General_Field_Read = mid$(Text, LastPos + 1, CurrentPos - LastPos - 1)
 
-        Dim LastPos    As Long
+    End If
 
-        Dim CurrentPos As Long
-
-100     LastPos = 0
-102     CurrentPos = 0
-
-104     For i = 1 To field_pos
-106         LastPos = CurrentPos
-108         CurrentPos = InStr(LastPos + 1, Text, delimiter, vbBinaryCompare)
-110     Next i
-
-112     If CurrentPos = 0 Then
-114         General_Field_Read = mid$(Text, LastPos + 1, Len(Text) - LastPos)
-        Else
-116         General_Field_Read = mid$(Text, LastPos + 1, CurrentPos - LastPos - 1)
-
-        End If
-
-        Exit Function
+    Exit Function
 General_Field_Read_Err:
-118     Call RegistrarError(Err.Number, Err.Description, "Module1.General_Field_Read", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "Module1.General_Field_Read", Erl)
 
-120     Resume Next
+    Resume Next
 
 End Function
 
 Public Sub DibujarMiniMapa()
+    If Working Then Exit Sub
+    Dim map_x   As Long, map_y As Long
+    Dim termine As Boolean
+    Dim mimapa  As String
+    On Error Resume Next
+    '102     Debug.Print FrmMain.MapPest(4).Caption
+    mimapa = FrmMain.MapPest(4).Caption & ".bmp"
+    '106     Debug.Print FrmMain.MiniMap.image
+    '108     Debug.Print FrmMain.MiniMap.Picture
+    '110     Debug.Print mimapa
+    FrmMain.MiniMap.Picture = LoadPicture(App.Path & "\Recursos\minimapas\" & mimapa)
 
-100     If Working Then Exit Sub
-
-        Dim map_x   As Long, map_y As Long
-
-        Dim termine As Boolean
-
-        Dim mimapa  As String
-
-        On Error Resume Next
-
-'102     Debug.Print FrmMain.MapPest(4).Caption
-104     mimapa = FrmMain.MapPest(4).Caption & ".bmp"
-'106     Debug.Print FrmMain.MiniMap.image
-'108     Debug.Print FrmMain.MiniMap.Picture
-'110     Debug.Print mimapa
-112     FrmMain.MiniMap.Picture = LoadPicture(App.Path & "\Recursos\minimapas\" & mimapa)
-
-114     For map_y = 1 To 100
-116         For map_x = 1 To 100
-
-                '
-                '            If MMiniMap_capa1 Then
-                '                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
-                '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(1).grhindex).MiniMap_color
-                '
-                '                End If
-                '
-                '            End If
-                '
-                '            If MMiniMap_capa2 Then
-                '                If MapData(map_x, map_y).Graphic(2).grhindex > 0 Then
-                '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(2).grhindex).MiniMap_color
-                '
-                '                End If
-                '
-                '            End If
-                '
-                '            If MMiniMap_capa3 Then
-                '                If MapData(map_x, map_y).Graphic(3).grhindex > 0 Then
-                '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(3).grhindex).MiniMap_color
-                '
-                '                End If
-                '
-                '            End If
-                '
-                '            If MMiniMap_capa4 Then
-                '                If MapData(map_x, map_y).Graphic(4).grhindex > 0 Then
-                '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(4).grhindex).MiniMap_color
-                '
-                '                End If
-                '
-                '            End If
-                '
-118             If MMiniMap_Npcs Then
-120                 If MapData(map_x, map_y).NPCIndex > 0 Then
-122                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbYellow
-
-                    End If
+    For map_y = 1 To 100
+        For map_x = 1 To 100
+            '
+            '            If MMiniMap_capa1 Then
+            '                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
+            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(1).grhindex).MiniMap_color
+            '
+            '                End If
+            '
+            '            End If
+            '
+            '            If MMiniMap_capa2 Then
+            '                If MapData(map_x, map_y).Graphic(2).grhindex > 0 Then
+            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(2).grhindex).MiniMap_color
+            '
+            '                End If
+            '
+            '            End If
+            '
+            '            If MMiniMap_capa3 Then
+            '                If MapData(map_x, map_y).Graphic(3).grhindex > 0 Then
+            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(3).grhindex).MiniMap_color
+            '
+            '                End If
+            '
+            '            End If
+            '
+            '            If MMiniMap_capa4 Then
+            '                If MapData(map_x, map_y).Graphic(4).grhindex > 0 Then
+            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(4).grhindex).MiniMap_color
+            '
+            '                End If
+            '
+            '            End If
+            '
+            If MMiniMap_Npcs Then
+                If MapData(map_x, map_y).npcIndex > 0 Then
+                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbYellow
 
                 End If
 
-124             If MMiniMap_objetos Then
-126                 If MapData(map_x, map_y).OBJInfo.objindex > 0 Then
-128                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).ObjGrh.grhindex).MiniMap_color
+            End If
 
-                    End If
-
-                End If
-
-130             If MMiniMap_Bloqueos Then
-132                 If MapData(map_x, map_y).Blocked > 0 Then
-134                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbRed
-
-                    End If
+            If MMiniMap_objetos Then
+                If MapData(map_x, map_y).OBJInfo.objindex > 0 Then
+                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).ObjGrh.grhindex).MiniMap_color
 
                 End If
 
-136             If MMiniMap_particulas Then
-138                 If MapData(map_x, map_y).particle_Index > 0 Then
-140                     SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbWhite
+            End If
 
-                    End If
+            If MMiniMap_Bloqueos Then
+                If MapData(map_x, map_y).Blocked > 0 Then
+                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbRed
 
                 End If
 
-                '
-                '            If MMiniMap_Nombre Then
-                '                FrmMain.MiniMap.CurrentX = 30
-                '                FrmMain.MiniMap.CurrentY = 26
-                '                FrmMain.MiniMap.Print FrmMain.MapPest(4).Caption
-                '
-                '            End If
-                '
-142         Next map_x
-144     Next map_y
+            End If
 
-146     FrmMain.MiniMap.Refresh
-148     DibujarMiniMapaParaMAPA
+            If MMiniMap_particulas Then
+                If MapData(map_x, map_y).particle_Index > 0 Then
+                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbWhite
+
+                End If
+
+            End If
+
+            '
+            '            If MMiniMap_Nombre Then
+            '                FrmMain.MiniMap.CurrentX = 30
+            '                FrmMain.MiniMap.CurrentY = 26
+            '                FrmMain.MiniMap.Print FrmMain.MapPest(4).Caption
+            '
+            '            End If
+            '
+        Next map_x
+    Next map_y
+
+    FrmMain.MiniMap.Refresh
+    DibujarMiniMapaParaMAPA
 
 End Sub
 
 Public Function General_Field_Count(ByVal Text As String, ByVal delimiter As Byte) As Long
+    On Error GoTo General_Field_Count_Err
+    '*****************************************************************
+    'Author: Aaron Perkins
+    'Last Modify Date: 10/07/2002
+    'Count the number of fields in a delimited string
+    '*****************************************************************
+    'If string is empty there aren't any fields
+    If Len(Text) = 0 Then
+        Exit Function
 
-        On Error GoTo General_Field_Count_Err
+    End If
 
-        '*****************************************************************
-        'Author: Aaron Perkins
-        'Last Modify Date: 10/07/2002
-        'Count the number of fields in a delimited string
-        '*****************************************************************
-        'If string is empty there aren't any fields
-100     If Len(Text) = 0 Then
-            Exit Function
+    Dim i        As Long
+    Dim FieldNum As Long
+    FieldNum = 0
+
+    For i = 1 To Len(Text)
+        If delimiter = CByte(Asc(mid$(Text, i, 1))) Then
+            FieldNum = FieldNum + 1
 
         End If
 
-        Dim i        As Long
+    Next i
 
-        Dim FieldNum As Long
-
-102     FieldNum = 0
-
-104     For i = 1 To Len(Text)
-
-106         If delimiter = CByte(Asc(mid$(Text, i, 1))) Then
-108             FieldNum = FieldNum + 1
-
-            End If
-
-110     Next i
-
-112     General_Field_Count = FieldNum + 1
-        Exit Function
+    General_Field_Count = FieldNum + 1
+    Exit Function
 General_Field_Count_Err:
-114     Call RegistrarError(Err.Number, Err.Description, "Module1.General_Field_Count", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "Module1.General_Field_Count", Erl)
 
-116     Resume Next
+    Resume Next
 
 End Function
 
@@ -198,239 +182,210 @@ Public Function General_Particle_Create(ByVal ParticulaInd As Long, _
                                         ByVal X As Integer, _
                                         ByVal y As Integer, _
                                         Optional ByVal particle_life As Long = 0) As Long
-
-        On Error GoTo General_Particle_Create_Err
-
-100     If ParticulaInd <= 0 Then Exit Function
-
-        Dim rgb_list(0 To 3) As Long
-
-102     rgb_list(0) = RGB(StreamData(ParticulaInd).colortint(0).r, StreamData(ParticulaInd).colortint(0).g, StreamData(ParticulaInd).colortint(0).b)
-104     rgb_list(1) = RGB(StreamData(ParticulaInd).colortint(1).r, StreamData(ParticulaInd).colortint(1).g, StreamData(ParticulaInd).colortint(1).b)
-106     rgb_list(2) = RGB(StreamData(ParticulaInd).colortint(2).r, StreamData(ParticulaInd).colortint(2).g, StreamData(ParticulaInd).colortint(2).b)
-108     rgb_list(3) = RGB(StreamData(ParticulaInd).colortint(3).r, StreamData(ParticulaInd).colortint(3).g, StreamData(ParticulaInd).colortint(3).b)
-110     General_Particle_Create = engine.Particle_Group_Create(X, y, StreamData(ParticulaInd).grh_list, rgb_list(), StreamData(ParticulaInd).NumOfParticles, ParticulaInd, _
-           StreamData(ParticulaInd).AlphaBlend, IIf(particle_life = 0, StreamData(ParticulaInd).life_counter, particle_life), StreamData(ParticulaInd).speed, , StreamData(ParticulaInd).X1, StreamData(ParticulaInd).Y1, StreamData(ParticulaInd).angle, _
-           StreamData(ParticulaInd).vecx1, StreamData(ParticulaInd).vecx2, StreamData(ParticulaInd).vecy1, StreamData(ParticulaInd).vecy2, _
-           StreamData(ParticulaInd).life1, StreamData(ParticulaInd).life2, StreamData(ParticulaInd).friction, StreamData(ParticulaInd).spin_speedL, _
-           StreamData(ParticulaInd).gravity, StreamData(ParticulaInd).grav_strength, StreamData(ParticulaInd).bounce_strength, StreamData(ParticulaInd).X2, _
-           StreamData(ParticulaInd).Y2, StreamData(ParticulaInd).XMove, StreamData(ParticulaInd).move_x1, StreamData(ParticulaInd).move_x2, StreamData(ParticulaInd).move_y1, _
-           StreamData(ParticulaInd).move_y2, StreamData(ParticulaInd).YMove, StreamData(ParticulaInd).spin_speedH, StreamData(ParticulaInd).spin, StreamData(ParticulaInd).grh_resize, StreamData(ParticulaInd).grh_resizex, StreamData(ParticulaInd).grh_resizey)
-        Exit Function
+    On Error GoTo General_Particle_Create_Err
+    If ParticulaInd <= 0 Then Exit Function
+    Dim rgb_list(0 To 3) As Long
+    rgb_list(0) = RGB(StreamData(ParticulaInd).colortint(0).r, StreamData(ParticulaInd).colortint(0).g, StreamData(ParticulaInd).colortint(0).b)
+    rgb_list(1) = RGB(StreamData(ParticulaInd).colortint(1).r, StreamData(ParticulaInd).colortint(1).g, StreamData(ParticulaInd).colortint(1).b)
+    rgb_list(2) = RGB(StreamData(ParticulaInd).colortint(2).r, StreamData(ParticulaInd).colortint(2).g, StreamData(ParticulaInd).colortint(2).b)
+    rgb_list(3) = RGB(StreamData(ParticulaInd).colortint(3).r, StreamData(ParticulaInd).colortint(3).g, StreamData(ParticulaInd).colortint(3).b)
+    General_Particle_Create = engine.Particle_Group_Create(X, y, StreamData(ParticulaInd).grh_list, rgb_list(), StreamData(ParticulaInd).NumOfParticles, ParticulaInd, _
+       StreamData(ParticulaInd).AlphaBlend, IIf(particle_life = 0, StreamData(ParticulaInd).life_counter, particle_life), StreamData(ParticulaInd).speed, , StreamData(ParticulaInd).X1, StreamData(ParticulaInd).Y1, StreamData(ParticulaInd).angle, _
+       StreamData(ParticulaInd).vecx1, StreamData(ParticulaInd).vecx2, StreamData(ParticulaInd).vecy1, StreamData(ParticulaInd).vecy2, _
+       StreamData(ParticulaInd).life1, StreamData(ParticulaInd).life2, StreamData(ParticulaInd).friction, StreamData(ParticulaInd).spin_speedL, _
+       StreamData(ParticulaInd).gravity, StreamData(ParticulaInd).grav_strength, StreamData(ParticulaInd).bounce_strength, StreamData(ParticulaInd).X2, _
+       StreamData(ParticulaInd).Y2, StreamData(ParticulaInd).XMove, StreamData(ParticulaInd).move_x1, StreamData(ParticulaInd).move_x2, StreamData(ParticulaInd).move_y1, _
+       StreamData(ParticulaInd).move_y2, StreamData(ParticulaInd).YMove, StreamData(ParticulaInd).spin_speedH, StreamData(ParticulaInd).spin, StreamData(ParticulaInd).grh_resize, StreamData(ParticulaInd).grh_resizex, StreamData(ParticulaInd).grh_resizey)
+    Exit Function
 General_Particle_Create_Err:
-112     Call RegistrarError(Err.Number, Err.Description, "Module1.General_Particle_Create", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "Module1.General_Particle_Create", Erl)
 
-114     Resume Next
+    Resume Next
 
 End Function
 
 Public Sub CargarParticulasBinary()
+    '*************************************
+    'Coded by OneZero (onezero_ss@hotmail.com)
+    'Last Modified: 6/4/03
+    'Loads the Particles.ini file to the ComboBox
+    'Edited by Juan Martín Sotuyo Dodero to add speed and life
+    '*************************************
+    On Error GoTo CargarParticulasBinary_Err
+    Dim loopc      As Long
+    Dim i          As Long
+    Dim GrhListing As String
+    Dim TempSet    As String
+    Dim ColorSet   As Long
+    Dim temp       As Integer
+    Dim handle     As Integer
+    'Open files
+    handle = FreeFile()
+    Dim StreamFile As String
+    #If Compresion = 1 Then
+        If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ind", Windows_Temp_Dir, False) Then
+            Err.Description = "¡No se puede cargar el archivo de particles.ind!"
+            MsgBox Err.Description
 
-        '*************************************
-        'Coded by OneZero (onezero_ss@hotmail.com)
-        'Last Modified: 6/4/03
-        'Loads the Particles.ini file to the ComboBox
-        'Edited by Juan Martín Sotuyo Dodero to add speed and life
-        '*************************************
-        On Error GoTo CargarParticulasBinary_Err
+        End If
 
-        Dim loopc      As Long
+        StreamFile = Windows_Temp_Dir & "particles.ind"
+    #Else
+        StreamFile = App.Path & "\..\Recursos\init\particles.ind"
+    #End If
+    Dim n As Integer
+    n = FreeFile()
+    Open StreamFile For Binary Access Read As #n
+    'num de cabezas
+    Get #n, , ParticulasTotales
+    ReDim StreamData(1 To ParticulasTotales) As Stream
 
-        Dim i          As Long
+    'fill StreamData array with info from Particles.ini
+    For loopc = 1 To ParticulasTotales
+        Get #n, , StreamData(loopc)
+        FrmMain.ListaParticulas.AddItem StreamData(loopc).Name & " - #" & loopc
+    Next loopc
 
-        Dim GrhListing As String
+    Close #n
+    Exit Sub
+    ParticulasTotales = Val(General_Var_Get(StreamFile, "INIT", "Total"))
 
-        Dim TempSet    As String
+    'resize StreamData array
+    'fill StreamData array with info from Particles.ini
+    For loopc = 1 To ParticulasTotales
+        temp = General_Var_Get(StreamFile, Val(loopc), "resize")
+        StreamData(loopc).grh_resize = IIf((temp = -1), True, False)
+        StreamData(loopc).grh_resizex = General_Var_Get(StreamFile, Val(loopc), "rx")
+        StreamData(loopc).grh_resizey = General_Var_Get(StreamFile, Val(loopc), "ry")
+        StreamData(loopc).NumGrhs = General_Var_Get(StreamFile, Val(loopc), "NumGrhs")
+        ReDim StreamData(loopc).grh_list(1 To StreamData(loopc).NumGrhs)
+        GrhListing = General_Var_Get(StreamFile, Val(loopc), "Grh_List")
 
-        Dim ColorSet   As Long
+        For i = 1 To StreamData(loopc).NumGrhs
+            StreamData(loopc).grh_list(i) = General_Field_Read(str(i), GrhListing, ",")
+        Next i
 
-        Dim temp       As Integer
+        StreamData(loopc).grh_list(i - 1) = StreamData(loopc).grh_list(i - 1)
 
-        Dim handle     As Integer
+        For ColorSet = 1 To 4
+            TempSet = General_Var_Get(StreamFile, Val(loopc), "ColorSet" & ColorSet)
+            StreamData(loopc).colortint(ColorSet - 1).r = General_Field_Read(1, TempSet, ",")
+            StreamData(loopc).colortint(ColorSet - 1).g = General_Field_Read(2, TempSet, ",")
+            StreamData(loopc).colortint(ColorSet - 1).b = General_Field_Read(3, TempSet, ",")
+        Next ColorSet
 
-        'Open files
-100     handle = FreeFile()
+        FrmMain.ListaParticulas.AddItem StreamData(loopc).Name & " - #" & loopc
+    Next loopc
 
-        Dim StreamFile As String
-
-        #If Compresion = 1 Then
-
-102         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ind", Windows_Temp_Dir, False) Then
-104             Err.Description = "¡No se puede cargar el archivo de particles.ind!"
-106             MsgBox Err.Description
-
-            End If
-
-108         StreamFile = Windows_Temp_Dir & "particles.ind"
-        #Else
-110         StreamFile = App.Path & "\..\Recursos\init\particles.ind"
-        #End If
-
-        Dim n As Integer
-
-112     n = FreeFile()
-114     Open StreamFile For Binary Access Read As #n
-        'num de cabezas
-116     Get #n, , ParticulasTotales
-118     ReDim StreamData(1 To ParticulasTotales) As Stream
-
-        'fill StreamData array with info from Particles.ini
-120     For loopc = 1 To ParticulasTotales
-122         Get #n, , StreamData(loopc)
-124         FrmMain.ListaParticulas.AddItem StreamData(loopc).Name & " - #" & loopc
-126     Next loopc
-
-128     Close #n
-        Exit Sub
-130     ParticulasTotales = Val(General_Var_Get(StreamFile, "INIT", "Total"))
-
-        'resize StreamData array
-        'fill StreamData array with info from Particles.ini
-132     For loopc = 1 To ParticulasTotales
-134         temp = General_Var_Get(StreamFile, Val(loopc), "resize")
-136         StreamData(loopc).grh_resize = IIf((temp = -1), True, False)
-138         StreamData(loopc).grh_resizex = General_Var_Get(StreamFile, Val(loopc), "rx")
-140         StreamData(loopc).grh_resizey = General_Var_Get(StreamFile, Val(loopc), "ry")
-142         StreamData(loopc).NumGrhs = General_Var_Get(StreamFile, Val(loopc), "NumGrhs")
-144         ReDim StreamData(loopc).grh_list(1 To StreamData(loopc).NumGrhs)
-146         GrhListing = General_Var_Get(StreamFile, Val(loopc), "Grh_List")
-
-148         For i = 1 To StreamData(loopc).NumGrhs
-150             StreamData(loopc).grh_list(i) = General_Field_Read(str(i), GrhListing, ",")
-152         Next i
-
-154         StreamData(loopc).grh_list(i - 1) = StreamData(loopc).grh_list(i - 1)
-
-156         For ColorSet = 1 To 4
-158             TempSet = General_Var_Get(StreamFile, Val(loopc), "ColorSet" & ColorSet)
-160             StreamData(loopc).colortint(ColorSet - 1).r = General_Field_Read(1, TempSet, ",")
-162             StreamData(loopc).colortint(ColorSet - 1).g = General_Field_Read(2, TempSet, ",")
-164             StreamData(loopc).colortint(ColorSet - 1).b = General_Field_Read(3, TempSet, ",")
-166         Next ColorSet
-
-168         FrmMain.ListaParticulas.AddItem StreamData(loopc).Name & " - #" & loopc
-170     Next loopc
-
-        #If Compresion = 1 Then
-172         Delete_File Windows_Temp_Dir & "particles.ini"
-        #End If
-        Exit Sub
+    #If Compresion = 1 Then
+        Delete_File Windows_Temp_Dir & "particles.ini"
+    #End If
+    Exit Sub
 CargarParticulasBinary_Err:
-174     Call RegistrarError(Err.Number, Err.Description, "Module1.CargarParticulasBinary", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "Module1.CargarParticulasBinary", Erl)
 
-176     Resume Next
+    Resume Next
 
 End Sub
 
 Public Sub CargarParticulas()
+    '*************************************
+    'Coded by OneZero (onezero_ss@hotmail.com)
+    'Last Modified: 6/4/03
+    'Loads the Particles.ini file to the ComboBox
+    'Edited by Juan Martín Sotuyo Dodero to add speed and life
+    '*************************************
+    On Error GoTo CargarParticulas_Err
+    Dim loopc      As Long
+    Dim i          As Long
+    Dim GrhListing As String
+    Dim TempSet    As String
+    Dim ColorSet   As Long
+    Dim temp       As Integer
+    Dim StreamFile As String
+    #If Compresion = 1 Then
+        If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ini", Windows_Temp_Dir, False) Then
+            Err.Description = "¡No se puede cargar el archivo de particles.ini!"
+            MsgBox Err.Description
 
-        '*************************************
-        'Coded by OneZero (onezero_ss@hotmail.com)
-        'Last Modified: 6/4/03
-        'Loads the Particles.ini file to the ComboBox
-        'Edited by Juan Martín Sotuyo Dodero to add speed and life
-        '*************************************
-        On Error GoTo CargarParticulas_Err
+        End If
 
-        Dim loopc      As Long
+        StreamFile = Windows_Temp_Dir & "particles.ini"
+    #Else
+        StreamFile = App.Path & "\..\Recursos\init\particles.ini"
+    #End If
+    ParticulasTotales = Val(General_Var_Get(StreamFile, "INIT", "Total"))
+    'resize StreamData array
+    ReDim StreamData(1 To ParticulasTotales) As Stream
 
-        Dim i          As Long
+    'fill StreamData array with info from Particles.ini
+    For loopc = 1 To ParticulasTotales
+        StreamData(loopc).Name = General_Var_Get(StreamFile, Val(loopc), "Name")
+        StreamData(loopc).NumOfParticles = General_Var_Get(StreamFile, Val(loopc), "NumOfParticles")
+        StreamData(loopc).X1 = General_Var_Get(StreamFile, Val(loopc), "X1")
+        StreamData(loopc).Y1 = General_Var_Get(StreamFile, Val(loopc), "Y1")
+        StreamData(loopc).X2 = General_Var_Get(StreamFile, Val(loopc), "X2")
+        StreamData(loopc).Y2 = General_Var_Get(StreamFile, Val(loopc), "Y2")
+        StreamData(loopc).angle = General_Var_Get(StreamFile, Val(loopc), "Angle")
+        StreamData(loopc).vecx1 = General_Var_Get(StreamFile, Val(loopc), "VecX1")
+        StreamData(loopc).vecx2 = General_Var_Get(StreamFile, Val(loopc), "VecX2")
+        StreamData(loopc).vecy1 = General_Var_Get(StreamFile, Val(loopc), "VecY1")
+        StreamData(loopc).vecy2 = General_Var_Get(StreamFile, Val(loopc), "VecY2")
+        StreamData(loopc).life1 = General_Var_Get(StreamFile, Val(loopc), "Life1")
+        StreamData(loopc).life2 = General_Var_Get(StreamFile, Val(loopc), "Life2")
+        StreamData(loopc).friction = General_Var_Get(StreamFile, Val(loopc), "Friction")
+        StreamData(loopc).spin = General_Var_Get(StreamFile, Val(loopc), "Spin")
+        StreamData(loopc).spin_speedL = General_Var_Get(StreamFile, Val(loopc), "Spin_SpeedL")
+        StreamData(loopc).spin_speedH = General_Var_Get(StreamFile, Val(loopc), "Spin_SpeedH")
+        StreamData(loopc).AlphaBlend = General_Var_Get(StreamFile, Val(loopc), "AlphaBlend")
+        StreamData(loopc).gravity = General_Var_Get(StreamFile, Val(loopc), "Gravity")
+        StreamData(loopc).grav_strength = General_Var_Get(StreamFile, Val(loopc), "Grav_Strength")
+        StreamData(loopc).bounce_strength = General_Var_Get(StreamFile, Val(loopc), "Bounce_Strength")
+        StreamData(loopc).XMove = General_Var_Get(StreamFile, Val(loopc), "XMove")
+        StreamData(loopc).YMove = General_Var_Get(StreamFile, Val(loopc), "YMove")
+        StreamData(loopc).move_x1 = General_Var_Get(StreamFile, Val(loopc), "move_x1")
+        StreamData(loopc).move_x2 = General_Var_Get(StreamFile, Val(loopc), "move_x2")
+        StreamData(loopc).move_y1 = General_Var_Get(StreamFile, Val(loopc), "move_y1")
+        StreamData(loopc).move_y2 = General_Var_Get(StreamFile, Val(loopc), "move_y2")
+        StreamData(loopc).life_counter = General_Var_Get(StreamFile, Val(loopc), "life_counter")
+        StreamData(loopc).speed = Val(General_Var_Get(StreamFile, Val(loopc), "Speed"))
+        temp = General_Var_Get(StreamFile, Val(loopc), "resize")
+        StreamData(loopc).grh_resize = IIf((temp = -1), True, False)
+        StreamData(loopc).grh_resizex = General_Var_Get(StreamFile, Val(loopc), "rx")
+        StreamData(loopc).grh_resizey = General_Var_Get(StreamFile, Val(loopc), "ry")
+        StreamData(loopc).NumGrhs = General_Var_Get(StreamFile, Val(loopc), "NumGrhs")
+        ReDim StreamData(loopc).grh_list(1 To StreamData(loopc).NumGrhs)
+        GrhListing = General_Var_Get(StreamFile, Val(loopc), "Grh_List")
 
-        Dim GrhListing As String
+        For i = 1 To StreamData(loopc).NumGrhs
+            StreamData(loopc).grh_list(i) = General_Field_Read(str(i), GrhListing, ",")
+        Next i
 
-        Dim TempSet    As String
+        StreamData(loopc).grh_list(i - 1) = StreamData(loopc).grh_list(i - 1)
 
-        Dim ColorSet   As Long
+        For ColorSet = 1 To 4
+            TempSet = General_Var_Get(StreamFile, Val(loopc), "ColorSet" & ColorSet)
+            StreamData(loopc).colortint(ColorSet - 1).r = General_Field_Read(1, TempSet, ",")
+            StreamData(loopc).colortint(ColorSet - 1).g = General_Field_Read(2, TempSet, ",")
+            StreamData(loopc).colortint(ColorSet - 1).b = General_Field_Read(3, TempSet, ",")
+        Next ColorSet
 
-        Dim temp       As Integer
+        FrmMain.ListaParticulas.AddItem StreamData(loopc).Name & " - #" & loopc
+    Next loopc
 
-        Dim StreamFile As String
-
-        #If Compresion = 1 Then
-
-100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ini", Windows_Temp_Dir, False) Then
-102             Err.Description = "¡No se puede cargar el archivo de particles.ini!"
-104             MsgBox Err.Description
-
-            End If
-
-106         StreamFile = Windows_Temp_Dir & "particles.ini"
-        #Else
-108         StreamFile = App.Path & "\..\Recursos\init\particles.ini"
-        #End If
-110     ParticulasTotales = Val(General_Var_Get(StreamFile, "INIT", "Total"))
-        'resize StreamData array
-112     ReDim StreamData(1 To ParticulasTotales) As Stream
-
-        'fill StreamData array with info from Particles.ini
-114     For loopc = 1 To ParticulasTotales
-116         StreamData(loopc).Name = General_Var_Get(StreamFile, Val(loopc), "Name")
-118         StreamData(loopc).NumOfParticles = General_Var_Get(StreamFile, Val(loopc), "NumOfParticles")
-120         StreamData(loopc).X1 = General_Var_Get(StreamFile, Val(loopc), "X1")
-122         StreamData(loopc).Y1 = General_Var_Get(StreamFile, Val(loopc), "Y1")
-124         StreamData(loopc).X2 = General_Var_Get(StreamFile, Val(loopc), "X2")
-126         StreamData(loopc).Y2 = General_Var_Get(StreamFile, Val(loopc), "Y2")
-128         StreamData(loopc).angle = General_Var_Get(StreamFile, Val(loopc), "Angle")
-130         StreamData(loopc).vecx1 = General_Var_Get(StreamFile, Val(loopc), "VecX1")
-132         StreamData(loopc).vecx2 = General_Var_Get(StreamFile, Val(loopc), "VecX2")
-134         StreamData(loopc).vecy1 = General_Var_Get(StreamFile, Val(loopc), "VecY1")
-136         StreamData(loopc).vecy2 = General_Var_Get(StreamFile, Val(loopc), "VecY2")
-138         StreamData(loopc).life1 = General_Var_Get(StreamFile, Val(loopc), "Life1")
-140         StreamData(loopc).life2 = General_Var_Get(StreamFile, Val(loopc), "Life2")
-142         StreamData(loopc).friction = General_Var_Get(StreamFile, Val(loopc), "Friction")
-144         StreamData(loopc).spin = General_Var_Get(StreamFile, Val(loopc), "Spin")
-146         StreamData(loopc).spin_speedL = General_Var_Get(StreamFile, Val(loopc), "Spin_SpeedL")
-148         StreamData(loopc).spin_speedH = General_Var_Get(StreamFile, Val(loopc), "Spin_SpeedH")
-150         StreamData(loopc).AlphaBlend = General_Var_Get(StreamFile, Val(loopc), "AlphaBlend")
-152         StreamData(loopc).gravity = General_Var_Get(StreamFile, Val(loopc), "Gravity")
-154         StreamData(loopc).grav_strength = General_Var_Get(StreamFile, Val(loopc), "Grav_Strength")
-156         StreamData(loopc).bounce_strength = General_Var_Get(StreamFile, Val(loopc), "Bounce_Strength")
-158         StreamData(loopc).XMove = General_Var_Get(StreamFile, Val(loopc), "XMove")
-160         StreamData(loopc).YMove = General_Var_Get(StreamFile, Val(loopc), "YMove")
-162         StreamData(loopc).move_x1 = General_Var_Get(StreamFile, Val(loopc), "move_x1")
-164         StreamData(loopc).move_x2 = General_Var_Get(StreamFile, Val(loopc), "move_x2")
-166         StreamData(loopc).move_y1 = General_Var_Get(StreamFile, Val(loopc), "move_y1")
-168         StreamData(loopc).move_y2 = General_Var_Get(StreamFile, Val(loopc), "move_y2")
-170         StreamData(loopc).life_counter = General_Var_Get(StreamFile, Val(loopc), "life_counter")
-172         StreamData(loopc).speed = Val(General_Var_Get(StreamFile, Val(loopc), "Speed"))
-174         temp = General_Var_Get(StreamFile, Val(loopc), "resize")
-176         StreamData(loopc).grh_resize = IIf((temp = -1), True, False)
-178         StreamData(loopc).grh_resizex = General_Var_Get(StreamFile, Val(loopc), "rx")
-180         StreamData(loopc).grh_resizey = General_Var_Get(StreamFile, Val(loopc), "ry")
-182         StreamData(loopc).NumGrhs = General_Var_Get(StreamFile, Val(loopc), "NumGrhs")
-184         ReDim StreamData(loopc).grh_list(1 To StreamData(loopc).NumGrhs)
-186         GrhListing = General_Var_Get(StreamFile, Val(loopc), "Grh_List")
-
-188         For i = 1 To StreamData(loopc).NumGrhs
-190             StreamData(loopc).grh_list(i) = General_Field_Read(str(i), GrhListing, ",")
-192         Next i
-
-194         StreamData(loopc).grh_list(i - 1) = StreamData(loopc).grh_list(i - 1)
-
-196         For ColorSet = 1 To 4
-198             TempSet = General_Var_Get(StreamFile, Val(loopc), "ColorSet" & ColorSet)
-200             StreamData(loopc).colortint(ColorSet - 1).r = General_Field_Read(1, TempSet, ",")
-202             StreamData(loopc).colortint(ColorSet - 1).g = General_Field_Read(2, TempSet, ",")
-204             StreamData(loopc).colortint(ColorSet - 1).b = General_Field_Read(3, TempSet, ",")
-206         Next ColorSet
-
-208         FrmMain.ListaParticulas.AddItem StreamData(loopc).Name & " - #" & loopc
-210     Next loopc
-
-        #If Compresion = 1 Then
-212         Delete_File Windows_Temp_Dir & "particles.ini"
-        #End If
-        Exit Sub
+    #If Compresion = 1 Then
+        Delete_File Windows_Temp_Dir & "particles.ini"
+    #End If
+    Exit Sub
 CargarParticulas_Err:
-214     Call RegistrarError(Err.Number, Err.Description, "Module1.CargarParticulas", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "Module1.CargarParticulas", Erl)
 
-216     Resume Next
+    Resume Next
 
 End Sub
 
 Public Sub DibujarMiniMapaParaMAPA()
 
-  
     '    Dim map_x   As Long, map_y As Long
     '    Dim termine As Boolean
     '
@@ -531,92 +486,94 @@ Public Sub ConvertirTodosLosMapas()
         If r = vbYes Then
             Shell "cmd /c start https://www.python.org/downloads/", vbNormalFocus
             MsgBox "Descargá e instalá Python, y luego volvé a ejecutar esta acción.", vbInformation
+
         End If
+
         Exit Sub
+
     End If
 
     If Not ScriptExiste() Then
         MsgBox "?? El script 'convertir_mapas.py' no se encuentra en la carpeta del programa.", vbExclamation
         Exit Sub
+
     End If
 
     If Not PillowDisponible() Then
         Dim respuesta As VbMsgBoxResult
         respuesta = MsgBox("?? El módulo 'Pillow' de Python no está instalado. ¿Deseás instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
-
         If respuesta = vbYes Then
             InstalarPillow
             If Not PillowDisponible() Then
                 MsgBox "? Falló la instalación de Pillow. Intentá hacerlo manualmente con: pip install pillow", vbCritical
                 Exit Sub
+
             End If
+
         Else
             MsgBox "? El proceso no puede continuar sin Pillow.", vbExclamation
             Exit Sub
+
         End If
+
     End If
 
     ' === Ejecutar script para todo el rango 1 a 750 ===
     Dim cmd As String
     cmd = "python """ & App.Path & "\convertir_mapas.py"" 1 750"
     Shell cmd, vbNormalFocus
+
 End Sub
 
 ' === Verifica si Python está en el PATH correctamente ===
 Public Function PythonDisponible() As Boolean
-    Dim objShell As Object
+    Dim objShell  As Object
     Dim resultado As Integer
-    Dim tempFile As String
-
+    Dim tempFile  As String
     tempFile = Environ("TEMP") & "\pycheck.txt"
-
     On Error Resume Next
     Set objShell = CreateObject("WScript.Shell")
     resultado = objShell.Run("cmd /c python --version > """ & tempFile & """", 0, True)
     On Error GoTo 0
-
     If Dir(tempFile) <> "" Then
-        Dim f As Integer
+        Dim f         As Integer
         Dim contenido As String
         f = FreeFile
         Open tempFile For Input As #f
         Line Input #f, contenido
         Close #f
         Kill tempFile
-
         PythonDisponible = (InStr(LCase(contenido), "python") > 0)
     Else
         PythonDisponible = False
+
     End If
+
 End Function
 
 ' === Verifica si el script convertir_mapas.py está presente ===
 Public Function ScriptExiste() As Boolean
     ScriptExiste = (Dir(App.Path & "\convertir_mapas.py") <> "")
+
 End Function
 
 ' === Verifica si Pillow está instalado ===
 Public Function PillowDisponible() As Boolean
     Dim objShell As Object
     Set objShell = CreateObject("WScript.Shell")
-
     On Error Resume Next
     objShell.Run "cmd /c python -c ""import PIL""", 0, True
     PillowDisponible = (Err.Number = 0)
     On Error GoTo 0
+
 End Function
 
 ' === Instala Pillow usando pip ===
 Public Sub InstalarPillow()
     Dim objShell As Object
     Set objShell = CreateObject("WScript.Shell")
-
     On Error Resume Next
     objShell.Run "cmd /c pip install pillow", 1, True
     On Error GoTo 0
+
 End Sub
-
-
-
-
-

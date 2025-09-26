@@ -27,32 +27,29 @@ Attribute VB_Name = "modDirectSound"
 ' @version 0.0.01
 ' @date 20060520
 Public Sub IniciarDirectSound()
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 20/05/06
-        '*************************************************
-100     Err.Clear
+    '*************************************************
+    'Author: Unkwown
+    'Last modified: 20/05/06
+    '*************************************************
+    Err.Clear
+    On Error GoTo fin
+    '<----------------Direct Music--------------->
+    Set Perf = DirectX.DirectMusicPerformanceCreate()
+    Call Perf.Init(Nothing, 0)
+    Perf.SetPort -1, 80
+    Call Perf.SetMasterAutoDownload(True)
+    '<------------------------------------------->
+    Set DirectSound = DirectX.DirectSoundCreate("")
+    If Err Then
+        MsgBox "Error iniciando DirectSound"
+        End
 
-        On Error GoTo fin
+    End If
 
-        '<----------------Direct Music--------------->
-102     Set Perf = DirectX.DirectMusicPerformanceCreate()
-104     Call Perf.Init(Nothing, 0)
-106     Perf.SetPort -1, 80
-108     Call Perf.SetMasterAutoDownload(True)
-        '<------------------------------------------->
-110     Set DirectSound = DirectX.DirectSoundCreate("")
-
-112     If Err Then
-114         MsgBox "Error iniciando DirectSound"
-116         End
-
-        End If
-
-118     LastSoundBufferUsed = 1
-        Exit Sub
+    LastSoundBufferUsed = 1
+    Exit Sub
 fin:
-120     End
+    End
 
 End Sub
 

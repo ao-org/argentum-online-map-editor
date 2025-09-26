@@ -4,7 +4,6 @@ Option Explicit
 Public AmbientacionesTotal As Integer
 
 Public Type Ambientacion
-
     Nombre As String
     tipo As Byte
     grhindex As Long
@@ -14,41 +13,36 @@ End Type
 Public Ambientaciones(1 To 2000) As Ambientacion
 
 Sub LeerAmbientaciones()
+    On Error GoTo LeerAmbientaciones_Err
+    Dim filePath As String
+    #If Compresion = 1 Then
+        If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "ambientacion.ini", Windows_Temp_Dir, False) Then
+            MsgBox "Se projudo un error al intentar cargar ambientaciones.ini"
+            Exit Sub
+        Else
+            filePath = Windows_Temp_Dir & "ambientacion.ini"
 
-        On Error GoTo LeerAmbientaciones_Err
+        End If
 
-        Dim filePath As String
+    #Else
+        filePath = App.Path & "\..\Recursos\init\ambientacion.ini"
+    #End If
+    AmbientacionesTotal = Val(GetVar(filePath, "INIT", "AmbientacionTotales"))
+    Dim i As Integer
 
-        #If Compresion = 1 Then
+    For i = 1 To AmbientacionesTotal
+        Ambientaciones(i).Nombre = GetVar(filePath, Val(i), "Nombre")
+        Ambientaciones(i).tipo = GetVar(filePath, Val(i), "Tipo")
+        Ambientaciones(i).grhindex = GetVar(filePath, Val(i), "GrhIndex")
+    Next i
 
-100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "ambientacion.ini", Windows_Temp_Dir, False) Then
-102             MsgBox "Se projudo un error al intentar cargar ambientaciones.ini"
-                Exit Sub
-            Else
-104             filePath = Windows_Temp_Dir & "ambientacion.ini"
-
-            End If
-
-        #Else
-106         filePath = App.Path & "\..\Recursos\init\ambientacion.ini"
-        #End If
-108     AmbientacionesTotal = Val(GetVar(filePath, "INIT", "AmbientacionTotales"))
-
-        Dim i As Integer
-
-110     For i = 1 To AmbientacionesTotal
-112         Ambientaciones(i).Nombre = GetVar(filePath, Val(i), "Nombre")
-114         Ambientaciones(i).tipo = GetVar(filePath, Val(i), "Tipo")
-116         Ambientaciones(i).grhindex = GetVar(filePath, Val(i), "GrhIndex")
-118     Next i
-
-        #If Compresion = 1 Then
-120         Kill filePath
-        #End If
-        Exit Sub
+    #If Compresion = 1 Then
+        Kill filePath
+    #End If
+    Exit Sub
 LeerAmbientaciones_Err:
-122     Call RegistrarError(Err.Number, Err.Description, "ModAmbientaciones.LeerAmbientaciones", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "ModAmbientaciones.LeerAmbientaciones", Erl)
 
-124     Resume Next
+    Resume Next
 
 End Sub

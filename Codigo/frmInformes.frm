@@ -278,19 +278,17 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cmdCerrar_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo cmdCerrar_Click_Err
-
-100     Unload Me
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo cmdCerrar_Click_Err
+    Unload Me
+    Exit Sub
 cmdCerrar_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdCerrar_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdCerrar_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
@@ -298,34 +296,29 @@ End Sub
 '   Genera el informe de Objetos
 '
 Private Sub ActalizarObjetos()
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
+    Dim y As Integer
+    Dim X As Integer
+    If Not MapaCargado Then
+        Exit Sub
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    End If
 
-        Dim y As Integer
+    txtInfo.Text = "Informe de Objetos (X,Y)"
 
-        Dim X As Integer
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            If MapData(X, y).OBJInfo.objindex > 0 Then
+                txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene " & MapData(X, y).OBJInfo.Amount & " del Objeto " & MapData(X, y).OBJInfo.objindex & " - " & ObjData(MapData(X, y).OBJInfo.objindex).Name
 
-100     If Not MapaCargado Then
-            Exit Sub
+            End If
 
-        End If
-
-102     txtInfo.Text = "Informe de Objetos (X,Y)"
-
-104     For y = YMinMapSize To YMaxMapSize
-106         For X = XMinMapSize To XMaxMapSize
-
-108             If MapData(X, y).OBJInfo.objindex > 0 Then
-110                 txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene " & MapData(X, y).OBJInfo.Amount & " del Objeto " & MapData(X, y).OBJInfo.objindex & " - " & ObjData(MapData(X, y).OBJInfo.objindex).Name
-
-                End If
-
-112         Next X
-114     Next y
+        Next X
+    Next y
 
 End Sub
 
@@ -333,167 +326,142 @@ End Sub
 '   Genera el informe de NPCs
 '
 Private Sub ActalizarNPCs()
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
+    Dim y As Integer
+    Dim X As Integer
+    If Not MapaCargado Then
+        Exit Sub
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    End If
 
-        Dim y As Integer
+    txtInfo.Text = "Informe de NPCs/Hostiles (X,Y)"
 
-        Dim X As Integer
-
-100     If Not MapaCargado Then
-            Exit Sub
-
-        End If
-
-102     txtInfo.Text = "Informe de NPCs/Hostiles (X,Y)"
-
-104     For y = YMinMapSize To YMaxMapSize
-106         For X = XMinMapSize To XMaxMapSize
-
-108             If MapData(X, y).NPCIndex > 0 Then
-110                 If MapData(X, y).NPCIndex >= 500 Then
-112                     txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene " & NpcData(MapData(X, y).NPCIndex).Name & " (Hostil)"
-                    Else
-114                     txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene " & NpcData(MapData(X, y).NPCIndex).Name
-
-                    End If
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            If MapData(X, y).npcIndex > 0 Then
+                If MapData(X, y).npcIndex >= 500 Then
+                    txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene " & NpcData(MapData(X, y).npcIndex).Name & " (Hostil)"
+                Else
+                    txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene " & NpcData(MapData(X, y).npcIndex).Name
 
                 End If
 
-116         Next X
-118     Next y
+            End If
+
+        Next X
+    Next y
 
 End Sub
 
 Private Sub ActalizarCapa2()
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
+    Dim y As Integer
+    Dim X As Integer
+    If Not MapaCargado Then
+        Exit Sub
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    End If
 
-        Dim y As Integer
+    txtInfo.Text = "Informe de capa 1"
 
-        Dim X As Integer
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            If MapData(X, y).Graphic(2).grhindex > 0 Then
+                txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene el grafico " & MapData(X, y).Graphic(2).grhindex
 
-100     If Not MapaCargado Then
-            Exit Sub
+            End If
 
-        End If
-
-102     txtInfo.Text = "Informe de capa 1"
-
-104     For y = YMinMapSize To YMaxMapSize
-106         For X = XMinMapSize To XMaxMapSize
-
-108             If MapData(X, y).Graphic(2).grhindex > 0 Then
-110                 txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene el grafico " & MapData(X, y).Graphic(2).grhindex
-
-                End If
-
-112         Next X
-114     Next y
+        Next X
+    Next y
 
 End Sub
 
 Private Sub ActalizarCapa1()
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
+    Dim y As Integer
+    Dim X As Integer
+    If Not MapaCargado Then
+        Exit Sub
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    End If
 
-        Dim y As Integer
+    txtInfo.Text = "Informe de capa 1"
 
-        Dim X As Integer
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            If MapData(X, y).Graphic(1).grhindex > 0 Then
+                txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene el grafico " & MapData(X, y).Graphic(1).grhindex
 
-100     If Not MapaCargado Then
-            Exit Sub
+            End If
 
-        End If
-
-102     txtInfo.Text = "Informe de capa 1"
-
-104     For y = YMinMapSize To YMaxMapSize
-106         For X = XMinMapSize To XMaxMapSize
-
-108             If MapData(X, y).Graphic(1).grhindex > 0 Then
-110                 txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene el grafico " & MapData(X, y).Graphic(1).grhindex
-
-                End If
-
-112         Next X
-114     Next y
+        Next X
+    Next y
 
 End Sub
 
 Private Sub ActalizarCapa3()
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
+    Dim y As Integer
+    Dim X As Integer
+    If Not MapaCargado Then
+        Exit Sub
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    End If
 
-        Dim y As Integer
+    txtInfo.Text = "Informe de capa 3"
 
-        Dim X As Integer
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            If MapData(X, y).Graphic(3).grhindex > 0 Then
+                txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene el grafico " & MapData(X, y).Graphic(3).grhindex
 
-100     If Not MapaCargado Then
-            Exit Sub
+            End If
 
-        End If
-
-102     txtInfo.Text = "Informe de capa 3"
-
-104     For y = YMinMapSize To YMaxMapSize
-106         For X = XMinMapSize To XMaxMapSize
-
-108             If MapData(X, y).Graphic(3).grhindex > 0 Then
-110                 txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene el grafico " & MapData(X, y).Graphic(3).grhindex
-
-                End If
-
-112         Next X
-114     Next y
+        Next X
+    Next y
 
 End Sub
 
 Private Sub ActalizarCapa4()
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
+    Dim y As Integer
+    Dim X As Integer
+    If Not MapaCargado Then
+        Exit Sub
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    End If
 
-        Dim y As Integer
+    txtInfo.Text = "Informe de capa 4"
 
-        Dim X As Integer
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            If MapData(X, y).Graphic(4).grhindex > 0 Then
+                txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene el grafico " & MapData(X, y).Graphic(4).grhindex
 
-100     If Not MapaCargado Then
-            Exit Sub
+            End If
 
-        End If
-
-102     txtInfo.Text = "Informe de capa 4"
-
-104     For y = YMinMapSize To YMaxMapSize
-106         For X = XMinMapSize To XMaxMapSize
-
-108             If MapData(X, y).Graphic(4).grhindex > 0 Then
-110                 txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " tiene el grafico " & MapData(X, y).Graphic(4).grhindex
-
-                End If
-
-112         Next X
-114     Next y
+        Next X
+    Next y
 
 End Sub
 
@@ -501,146 +469,126 @@ End Sub
 '   Genera el informe de Translados
 '
 Private Sub ActalizarTranslados()
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error Resume Next
+    Dim y As Integer
+    Dim X As Integer
+    If Not MapaCargado Then
+        Exit Sub
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error Resume Next
+    End If
 
-        Dim y As Integer
+    txtInfo.Text = "Informe de Translados (X,Y)"
 
-        Dim X As Integer
-
-100     If Not MapaCargado Then
-            Exit Sub
-
-        End If
-
-102     txtInfo.Text = "Informe de Translados (X,Y)"
-
-104     For y = YMinMapSize To YMaxMapSize
-106         For X = XMinMapSize To XMaxMapSize
-
-108             If MapData(X, y).TileExit.Map <> 0 Then
-110                 txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " nos traslada a la posición " & MapData(X, y).TileExit.X & "," & MapData(X, y).TileExit.y & " del Mapa " & MapData(X, y).TileExit.Map
-
-112                 If ((X < 20 And MapData(X, y).TileExit.X < 20) Or (X > 80 And MapData(X, y).TileExit.X > 80)) And (X <> MapData(X, y).TileExit.X) Then
-114                     txtInfo.Text = txtInfo.Text & " (X sospechoso)"
-
-                    End If
-
-116                 If ((y < 20 And MapData(X, y).TileExit.y < 20) Or (y > 80 And MapData(X, y).TileExit.y > 80)) And (y <> MapData(X, y).TileExit.y) Then
-118                     txtInfo.Text = txtInfo.Text & " (Y sospechoso)"
-
-                    End If
+    For y = YMinMapSize To YMaxMapSize
+        For X = XMinMapSize To XMaxMapSize
+            If MapData(X, y).TileExit.Map <> 0 Then
+                txtInfo.Text = txtInfo.Text & vbCrLf & X & "," & y & " nos traslada a la posición " & MapData(X, y).TileExit.X & "," & MapData(X, y).TileExit.y & " del Mapa " & MapData(X, y).TileExit.Map
+                If ((X < 20 And MapData(X, y).TileExit.X < 20) Or (X > 80 And MapData(X, y).TileExit.X > 80)) And (X <> MapData(X, y).TileExit.X) Then
+                    txtInfo.Text = txtInfo.Text & " (X sospechoso)"
 
                 End If
 
-120         Next X
-122     Next y
+                If ((y < 20 And MapData(X, y).TileExit.y < 20) Or (y > 80 And MapData(X, y).TileExit.y > 80)) And (y <> MapData(X, y).TileExit.y) Then
+                    txtInfo.Text = txtInfo.Text & " (Y sospechoso)"
+
+                End If
+
+            End If
+
+        Next X
+    Next y
 
 End Sub
 
 Private Sub cmdNPCs_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo cmdNPCs_Click_Err
-
-100     Call ActalizarNPCs
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo cmdNPCs_Click_Err
+    Call ActalizarNPCs
+    Exit Sub
 cmdNPCs_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdNPCs_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdNPCs_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub cmdObjetos_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo cmdObjetos_Click_Err
-
-100     Call ActalizarObjetos
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo cmdObjetos_Click_Err
+    Call ActalizarObjetos
+    Exit Sub
 cmdObjetos_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdObjetos_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdObjetos_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub cmdTranslados_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo cmdTranslados_Click_Err
-
-100     Call ActalizarTranslados
-        Exit Sub
+    '*************************************************
+    'Author: ^[GS]^
+    'Last modified: 20/05/06
+    '*************************************************
+    On Error GoTo cmdTranslados_Click_Err
+    Call ActalizarTranslados
+    Exit Sub
 cmdTranslados_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdTranslados_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmInformes.cmdTranslados_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub lvButtons_H1_Click()
-
-        On Error GoTo lvButtons_H1_Click_Err
-
-100     Call ActalizarCapa2
-        Exit Sub
+    On Error GoTo lvButtons_H1_Click_Err
+    Call ActalizarCapa2
+    Exit Sub
 lvButtons_H1_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H1_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H1_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub lvButtons_H2_Click()
-
-        On Error GoTo lvButtons_H2_Click_Err
-
-100     Call ActalizarCapa1
-        Exit Sub
+    On Error GoTo lvButtons_H2_Click_Err
+    Call ActalizarCapa1
+    Exit Sub
 lvButtons_H2_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H2_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H2_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub lvButtons_H3_Click()
-
-        On Error GoTo lvButtons_H3_Click_Err
-
-100     Call ActalizarCapa3
-        Exit Sub
+    On Error GoTo lvButtons_H3_Click_Err
+    Call ActalizarCapa3
+    Exit Sub
 lvButtons_H3_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H3_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H3_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
 
 Private Sub lvButtons_H4_Click()
-
-        On Error GoTo lvButtons_H4_Click_Err
-
-100     Call ActalizarCapa4
-        Exit Sub
+    On Error GoTo lvButtons_H4_Click_Err
+    Call ActalizarCapa4
+    Exit Sub
 lvButtons_H4_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H4_Click", Erl)
+    Call RegistrarError(Err.Number, Err.Description, "frmInformes.lvButtons_H4_Click", Erl)
 
-104     Resume Next
+    Resume Next
 
 End Sub
