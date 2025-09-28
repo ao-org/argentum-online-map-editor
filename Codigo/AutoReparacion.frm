@@ -433,6 +433,22 @@ Private Sub cmdEliminarGRH_Click()
     newValue = Replace(fileContent, searchValue & ",", "")
     ' Verificar si el valor fue encontrado
     If newValue = fileContent Then
+        MsgBox "El valor " & TxtAgregar.Text & " no se encontró en el archivo BloqEnXY.ini.", vbInformation
+    Else
+        ' Mostrar confirmación y guardar los cambios
+        If MsgBox("Se encontró el valor " & TxtAgregar.Text & " en BloqEnXY.ini. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
+            Open filePath For Output As #1
+            Print #1, newValue
+            Close #1
+
+        End If
+
+    End If
+
+    Unload Me
+
+End Sub
+
 Private Sub Form_Activate()
     Call UpdateGRHBloqPreview
 
@@ -503,22 +519,6 @@ Private Sub ClearGRHBloqPreview()
     On Error Resume Next
     GRHBloq.Cls
     Set GRHBloq.Picture = Nothing
-
-End Sub
-
-        MsgBox "El valor " & TxtAgregar.Text & " no se encontró en el archivo BloqEnXY.ini.", vbInformation
-    Else
-        ' Mostrar confirmación y guardar los cambios
-        If MsgBox("Se encontró el valor " & TxtAgregar.Text & " en BloqEnXY.ini. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
-            Open filePath For Output As #1
-            Print #1, newValue
-            Close #1
-
-        End If
-
-    End If
-
-    Unload Me
 
 End Sub
 
