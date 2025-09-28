@@ -1,0 +1,3 @@
+Mapa: mapa354 - GRH 19671 faltante en (41, 42)
+Mapa: mapa354 - GRH 19645 faltante en (37, 44)
+Mapa: mapa354 - GRH 19683 faltante en (41, 45)

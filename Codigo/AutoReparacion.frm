@@ -4,10 +4,36 @@ Begin VB.Form AutoReparacion
    ClientHeight    =   6960
    ClientLeft      =   20160
    ClientTop       =   8460
-   ClientWidth     =   4965
+   ClientWidth     =   7860
    LinkTopic       =   "Form4"
    ScaleHeight     =   6960
-   ScaleWidth      =   4965
+   ScaleWidth      =   7860
+   Begin VB.Frame Frame1 
+      Caption         =   "Autograbar bloqueos"
+      Height          =   4575
+      Left            =   4800
+      TabIndex        =   15
+      Top             =   240
+      Width           =   2895
+      Begin VB.CommandButton Command1 
+         Caption         =   "Grabar"
+         Height          =   360
+         Left            =   120
+         TabIndex        =   17
+         Top             =   3960
+         Width           =   2655
+      End
+      Begin VB.PictureBox GRHBloq 
+         Height          =   2175
+         Left            =   120
+         ScaleHeight     =   2115
+         ScaleWidth      =   2475
+         TabIndex        =   16
+         TabStop         =   0   'False
+         Top             =   360
+         Width           =   2535
+      End
+   End
    Begin VB.Frame FraGaficosCon 
       Caption         =   "Gaficos con bloqueos en X-1 X X+1 Y"
       Height          =   2295

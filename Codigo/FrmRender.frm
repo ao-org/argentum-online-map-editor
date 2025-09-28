@@ -2746,22 +2746,27 @@ Private Sub SaveAllErrores_Timer()
             End If
 
             '******************************************************************************************
-            ' Tronco de Árbol con con doble Bloqueo X,Y X-1,Y
+            ' Tronco de rbol con con doble Bloqueo X,Y X-1,Y
             '******************************************************************************************
             If X >= 14 And X < 87 And y >= 11 And y <= 90 Then
                 If MapData(X, y).Graphic(3).grhindex = 12579 Or MapData(X, y).Graphic(3).grhindex = 12395 Then
+                    Dim needsUpdate As Boolean
+
+                    needsUpdate = ((MapData(X, y).Blocked And 2) = 0) Or ((MapData(X - 1, y).Blocked And 8) = 0)
+                    If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Then needsUpdate = True
+
                     If FrmRender.chkArboles.Value = 1 Then
-                        If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
-                            MapData(X, y).Blocked = 2
-                            MapData(X - 1, y).Blocked = 8
+                        If needsUpdate Then
+                            MapData(X, y).Blocked = MapData(X, y).Blocked Or 2
+                            MapData(X - 1, y).Blocked = MapData(X - 1, y).Blocked Or 8
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicin del rbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
                     Else
-                        If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
+                        If needsUpdate Then
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicin del rbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 

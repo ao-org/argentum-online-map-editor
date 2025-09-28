@@ -68,7 +68,6 @@ Public Declare Function ChangeDisplaySettings _
                Alias "ChangeDisplaySettingsA" (lptypDevMode As Any, _
                                                ByVal dwFlags As Long) As Long
 Public Const CCDEVICENAME = 32
-Public Const CCFORMNAME = 32
 Public Const DM_BITSPERPEL = &H40000
 Public Const DM_PELSWIDTH = &H80000
 Public Const DM_DISPLAYFREQUENCY = &H400000
@@ -457,7 +456,7 @@ Public Sub Main()
     Call IniciarCabecera(MiCabecera)
     ColorAmb = 0 'Luz Base por defecto
     FormatoIAO = True
-    If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.Picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
+    If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
     frmCargando.verX = "v" & App.Major & "." & App.Minor & "." & App.Revision
     frmCargando.Show
     frmCargando.SetFocus

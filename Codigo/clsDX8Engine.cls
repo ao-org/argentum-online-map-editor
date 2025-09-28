@@ -16,7 +16,6 @@ Option Explicit
 
 Public bRunning As Boolean
 Private Const FVF = D3DFVF_XYZRHW Or D3DFVF_TEX1 Or D3DFVF_DIFFUSE Or D3DFVF_SPECULAR
-Private Const FVF2 = D3DFVF_XYZRHW Or D3DFVF_DIFFUSE Or D3DFVF_SPECULAR Or D3DFVF_TEX2
 Dim font_count      As Long
 Dim font_last       As Long
 Private font_list() As D3DXFont

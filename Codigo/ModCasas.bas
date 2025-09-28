@@ -289,7 +289,15 @@ Public Sub FixCasas(ByVal X As Integer, _
                         If MapData(X + 4 - i, y).Blocked >= 15 Then
                             iz = 15 - BloqAbajo
                         Else
+                            If i = 7 Then
+                                Debug.Print " es 7"
+                                iz = MapData(X + 4 - i, y).Blocked - 1
+                            End If
+                            If i = 6 Then
+                                Debug.Print " es 6"
                             iz = MapData(X + 4 - i, y).Blocked
+                            End If
+                            
 
                         End If
 
