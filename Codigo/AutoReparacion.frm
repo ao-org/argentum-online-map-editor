@@ -527,6 +527,7 @@ Private Sub TxtNroGRH_Change()
         If TxtNroGRH.Text > MaxGrhs Then Exit Sub
         If TxtNroGRH.Text < 1 Then Exit Sub
         lblPNG.Caption = GrhData(TxtNroGRH.Text).FileNum
+        UpdateGRHBloqPreview TxtNroGRH.Text
 
     End If
 
