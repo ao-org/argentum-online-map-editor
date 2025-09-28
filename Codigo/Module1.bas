@@ -5,8 +5,6 @@ Option Explicit
 Public AlphaTecho As Boolean
 
 Public TriggerBox As Byte
-Private Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
-
 Public Declare Function SetPixel _
                Lib "gdi32" (ByVal hdc As Long, _
                             ByVal X As Long, _
@@ -17,88 +15,9 @@ Public Function General_Field_Read(ByVal field_pos As Long, _
                                    ByVal Text As String, _
                                    ByVal delimiter As String) As String
     '*****************************************************************
-    'Author: Juan MartÌn Sotuyo Dodero
-    'Last Modify Date: 11/15/2004
-    'Gets a field from a delimited string
-    '*****************************************************************
-    On Error GoTo General_Field_Read_Err
-    Dim i          As Long
-    Dim LastPos    As Long
-    Dim CurrentPos As Long
-    LastPos = 0
-    CurrentPos = 0
-
-    For i = 1 To field_pos
-        LastPos = CurrentPos
-        CurrentPos = InStr(LastPos + 1, Text, delimiter, vbBinaryCompare)
-    Next i
-
-    If CurrentPos = 0 Then
-        General_Field_Read = mid$(Text, LastPos + 1, Len(Text) - LastPos)
-    Else
-        General_Field_Read = mid$(Text, LastPos + 1, CurrentPos - LastPos - 1)
-
-    End If
-
-    Exit Function
-General_Field_Read_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Module1.General_Field_Read", Erl)
-
-    Resume Next
-
-End Function
-
-Public Sub DibujarMiniMapa()
-    If Working Then Exit Sub
-    Dim map_x   As Long, map_y As Long
-    Dim termine As Boolean
-    Dim mimapa  As String
-    On Error Resume Next
-    '102     Debug.Print FrmMain.MapPest(4).Caption
-    mimapa = FrmMain.MapPest(4).Caption & ".bmp"
-    '106     Debug.Print FrmMain.MiniMap.image
-    '108     Debug.Print FrmMain.MiniMap.Picture
-    '110     Debug.Print mimapa
-    FrmMain.MiniMap.Picture = LoadPicture(App.Path & "\Recursos\minimapas\" & mimapa)
-
-    For map_y = 1 To 100
-        For map_x = 1 To 100
-            '
-            '            If MMiniMap_capa1 Then
-            '                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
-            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(1).grhindex).MiniMap_color
-            '
-            '                End If
-            '
-            '            End If
-            '
-            '            If MMiniMap_capa2 Then
-            '                If MapData(map_x, map_y).Graphic(2).grhindex > 0 Then
-            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(2).grhindex).MiniMap_color
-            '
-            '                End If
-            '
-            '            End If
-            '
-            '            If MMiniMap_capa3 Then
-            '                If MapData(map_x, map_y).Graphic(3).grhindex > 0 Then
-            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(3).grhindex).MiniMap_color
-            '
-            '                End If
-            '
-            '            End If
-            '
-            '            If MMiniMap_capa4 Then
-            '                If MapData(map_x, map_y).Graphic(4).grhindex > 0 Then
-            '                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, GrhData(MapData(map_x, map_y).Graphic(4).grhindex).MiniMap_color
-            '
-            '                End If
-            '
-            '            End If
-            '
-            If MMiniMap_Npcs Then
-                If MapData(map_x, map_y).npcIndex > 0 Then
-                    SetPixel FrmMain.MiniMap.hdc, map_x - 1, map_y - 1, vbYellow
+    Dim map_x  As Long
+    Dim map_y  As Long
+    Dim mimapa As String
 
                 End If
 
@@ -209,7 +128,7 @@ Public Sub CargarParticulasBinary()
     'Coded by OneZero (onezero_ss@hotmail.com)
     'Last Modified: 6/4/03
     'Loads the Particles.ini file to the ComboBox
-    'Edited by Juan MartÌn Sotuyo Dodero to add speed and life
+    'Edited by Juan Mart√≠n Sotuyo Dodero to add speed and life
     '*************************************
     On Error GoTo CargarParticulasBinary_Err
     Dim loopc      As Long
@@ -224,7 +143,7 @@ Public Sub CargarParticulasBinary()
     Dim StreamFile As String
     #If Compresion = 1 Then
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ind", Windows_Temp_Dir, False) Then
-            Err.Description = "°No se puede cargar el archivo de particles.ind!"
+            Err.Description = "¬°No se puede cargar el archivo de particles.ind!"
             MsgBox Err.Description
 
         End If
@@ -293,7 +212,7 @@ Public Sub CargarParticulas()
     'Coded by OneZero (onezero_ss@hotmail.com)
     'Last Modified: 6/4/03
     'Loads the Particles.ini file to the ComboBox
-    'Edited by Juan MartÌn Sotuyo Dodero to add speed and life
+    'Edited by Juan Mart√≠n Sotuyo Dodero to add speed and life
     '*************************************
     On Error GoTo CargarParticulas_Err
     Dim loopc      As Long
@@ -305,7 +224,7 @@ Public Sub CargarParticulas()
     Dim StreamFile As String
     #If Compresion = 1 Then
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ini", Windows_Temp_Dir, False) Then
-            Err.Description = "°No se puede cargar el archivo de particles.ini!"
+            Err.Description = "¬°No se puede cargar el archivo de particles.ini!"
             MsgBox Err.Description
 
         End If
@@ -385,107 +304,15 @@ CargarParticulas_Err:
 End Sub
 
 Public Sub DibujarMiniMapaParaMAPA()
-
-    '    Dim map_x   As Long, map_y As Long
-    '    Dim termine As Boolean
-    '
-    '    On Error Resume Next
-    '
-    '    Dim offx As Byte
-    '    Dim offy As Byte
-    '
-    '    offx = 13
-    '    FrmMain.MiniMapas2.AutoSize = True
-    '
-    '    FrmMain.MiniMapas2.BackColor = vbBlack
-    '    For map_y = 7 To 94
-    '        For map_x = 13 To 89
-    '
-    '            If MMiniMap_capa1 Then
-    '                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
-    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(1).grhindex).MiniMap_color
-    '
-    '                End If
-    '
-    '            End If
-    '
-    '            If MMiniMap_capa2 Then
-    '                If MapData(map_x, map_y).Graphic(2).grhindex > 0 Then
-    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(2).grhindex).MiniMap_color
-    '
-    '                End If
-    '
-    '            End If
-    '
-    '            If MMiniMap_capa3 Then
-    '                If MapData(map_x, map_y).Graphic(3).grhindex > 0 Then
-    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(3).grhindex).MiniMap_color
-    '
-    '                End If
-    '
-    '            End If
-    '
-    '            If MMiniMap_capa4 Then
-    '                If MapData(map_x, map_y).Graphic(4).grhindex > 0 Then
-    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(MapData(map_x, map_y).Graphic(4).grhindex).MiniMap_color
-    '
-    '                End If
-    '
-    '            End If
-    '
-    '            If MMiniMap_Npcs Then
-    '                If MapData(map_x, map_y).NPCIndex > 0 Then
-    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbYellow
-    '
-    '                End If
-    '
-    '            End If
-    '
-    '            If MMiniMap_objetos Then
-    '                If MapData(map_x, map_y).OBJInfo.objindex > 0 Then
-    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, GrhData(ObjData(MapData(map_x, map_y).OBJInfo.objindex).grhindex).MiniMap_color
-    '
-    '                End If
-    '
-    '            End If
-    '
-    '            If MMiniMap_Bloqueos Then
-    '                If MapData(map_x, map_y).Blocked > 0 Then
-    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbRed
-    '
-    '                End If
-    '
-    '            End If
-    '
-    '            If MMiniMap_particulas Then
-    '                If MapData(map_x, map_y).particle_Index > 0 Then
-    '                    SetPixel FrmMain.MiniMapas2.hdc, map_x - offx, map_y - 8, vbWhite
-    '
-    '                End If
-    '
-    '            End If
-    '
-    '            If MMiniMap_Nombre Then
-    '                FrmMain.MiniMapas2.CurrentX = 20
-    '                FrmMain.MiniMapas2.CurrentY = 36
-    '                FrmMain.MiniMapas2.Print FrmMain.MapPest(4).Caption
-    '
-    '            End If
-    '
-    '        Next map_x
-    '    Next map_y
-    '    FrmMain.MiniMapas2.AutoSize = True
-    '
-    '    FrmMain.MiniMapas2.Refresh
 End Sub
 
 Public Sub ConvertirTodosLosMapas()
     If Not PythonDisponible() Then
         Dim r As VbMsgBoxResult
-        r = MsgBox("? Python no est· instalado o no est· en el PATH. øDese·s abrir el sitio oficial para descargarlo?", vbYesNo + vbQuestion, "Instalar Python")
+        r = MsgBox("? Python no est√° instalado o no est√° en el PATH. ¬øDese√°s abrir el sitio oficial para descargarlo?", vbYesNo + vbQuestion, "Instalar Python")
         If r = vbYes Then
             Shell "cmd /c start https://www.python.org/downloads/", vbNormalFocus
-            MsgBox "Descarg· e instal· Python, y luego volvÈ a ejecutar esta acciÛn.", vbInformation
+            MsgBox "Descarg√° e instal√° Python, y luego volv√© a ejecutar esta acci√≥n.", vbInformation
 
         End If
 
@@ -501,11 +328,11 @@ Public Sub ConvertirTodosLosMapas()
 
     If Not PillowDisponible() Then
         Dim respuesta As VbMsgBoxResult
-        respuesta = MsgBox("?? El mÛdulo 'Pillow' de Python no est· instalado. øDese·s instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
+        respuesta = MsgBox("?? El m√≥dulo 'Pillow' de Python no est√° instalado. ¬øDese√°s instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
         If respuesta = vbYes Then
             InstalarPillow
             If Not PillowDisponible() Then
-                MsgBox "? FallÛ la instalaciÛn de Pillow. Intent· hacerlo manualmente con: pip install pillow", vbCritical
+                MsgBox "? Fall√≥ la instalaci√≥n de Pillow. Intent√° hacerlo manualmente con: pip install pillow", vbCritical
                 Exit Sub
 
             End If
@@ -525,7 +352,7 @@ Public Sub ConvertirTodosLosMapas()
 
 End Sub
 
-' === Verifica si Python est· en el PATH correctamente ===
+' === Verifica si Python est√° en el PATH correctamente ===
 Public Function PythonDisponible() As Boolean
     Dim objShell  As Object
     Dim resultado As Integer
@@ -551,13 +378,13 @@ Public Function PythonDisponible() As Boolean
 
 End Function
 
-' === Verifica si el script convertir_mapas.py est· presente ===
+' === Verifica si el script convertir_mapas.py est√° presente ===
 Public Function ScriptExiste() As Boolean
     ScriptExiste = (Dir(App.Path & "\convertir_mapas.py") <> "")
 
 End Function
 
-' === Verifica si Pillow est· instalado ===
+' === Verifica si Pillow est√° instalado ===
 Public Function PillowDisponible() As Boolean
     Dim objShell As Object
     Set objShell = CreateObject("WScript.Shell")
