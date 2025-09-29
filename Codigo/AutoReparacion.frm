@@ -2,36 +2,29 @@ VERSION 5.00
 Begin VB.Form AutoReparacion 
    Caption         =   "Autoreparacion de mapas"
    ClientHeight    =   6960
-   ClientLeft      =   20160
-   ClientTop       =   8460
-   ClientWidth     =   7860
+   ClientLeft      =   17970
+   ClientTop       =   8265
+   ClientWidth     =   9900
    LinkTopic       =   "Form4"
    ScaleHeight     =   6960
-   ScaleWidth      =   7860
+   ScaleWidth      =   9900
    Begin VB.Frame Frame1 
       Caption         =   "Autograbar bloqueos"
-      Height          =   4575
+      Height          =   6615
       Left            =   4800
       TabIndex        =   15
-      Top             =   240
-      Width           =   2895
-      Begin VB.CommandButton Command1 
-         Caption         =   "Grabar"
-         Height          =   360
-         Left            =   120
-         TabIndex        =   17
-         Top             =   3960
-         Width           =   2655
-      End
+      Top             =   120
+      Width           =   4935
       Begin VB.PictureBox GRHBloq 
-         Height          =   2175
+         Height          =   6255
          Left            =   120
-         ScaleHeight     =   2115
-         ScaleWidth      =   2475
+         ScaleHeight     =   413
+         ScaleMode       =   3  'Pixel
+         ScaleWidth      =   301
          TabIndex        =   16
          TabStop         =   0   'False
-         Top             =   360
-         Width           =   2535
+         Top             =   240
+         Width           =   4575
       End
    End
    Begin VB.Frame FraGaficosCon 
@@ -487,7 +480,7 @@ Private Sub UpdateGRHBloqPreview(Optional ByVal RawText As String = "")
     If ParsedText = "" Then Exit Sub
 
     If LCase$(Left$(ParsedText, 3)) = "grh" Then
-        ParsedText = Mid$(ParsedText, 4)
+        ParsedText = mid$(ParsedText, 4)
 
     End If
 
