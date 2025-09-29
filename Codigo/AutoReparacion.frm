@@ -464,7 +464,7 @@ Private Sub Form_Activate()
 End Sub
 
 Private Sub Form_Load()
-    GRHBloq.AutoRedraw = True
+    GRHBloq.AutoRedraw = False
     Call UpdateGRHBloqPreview
 
 End Sub
