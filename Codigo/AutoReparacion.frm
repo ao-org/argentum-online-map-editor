@@ -296,6 +296,7 @@ Private Sub cmdAgregar_Click()
                     Open iniFilePath For Output As #fileNumber
                     Print #fileNumber, newContent
                     Close #fileNumber
+                    Call SaveBloqueoEntry(grhNumber, maskBloqueo)
                     MsgBox "Se agregó el número al archivo INI."
 
                 End If
@@ -351,6 +352,7 @@ Private Sub cmdAgregarGHR_Click()
                     Open iniFilePath For Output As #fileNumber
                     Print #fileNumber, newContent
                     Close #fileNumber
+                    Call SaveBloqueoEntry(grhNumber, maskBloqueo)
                     MsgBox "Se agregó el número al archivo INI."
 
                 End If
@@ -400,6 +402,7 @@ Private Sub CmdEliminar_Click()
             Open filePath For Output As #1
             Print #1, newValue
             Close #1
+            If IsNumeric(searchValue) Then Call RemoveBloqueoEntry(CLng(searchValue))
 
         End If
 
@@ -433,6 +436,7 @@ Private Sub cmdEliminarGRH_Click()
             Open filePath For Output As #1
             Print #1, newValue
             Close #1
+            If IsNumeric(searchValue) Then Call RemoveBloqueoEntry(CLng(searchValue))
 
         End If
 
@@ -467,6 +471,12 @@ Private Sub UpdateGRHBloqPreview(Optional ByVal RawText As String = "")
     Dim ParsedText As String
     Dim grhIndex   As Long
     Dim maxIndex   As Long
+    Dim grhWidth   As Long
+    Dim grhHeight  As Long
+    Dim renderX    As Long
+    Dim renderY    As Long
+    Dim baseX      As Long
+    Dim baseY      As Long
 
     Call ClearGRHBloqPreview
 
@@ -500,7 +510,24 @@ Private Sub UpdateGRHBloqPreview(Optional ByVal RawText As String = "")
 
     End If
 
-    Call Grh_Render_To_Hdc(GRHBloq, grhIndex, 0, 0, False)
+    grhWidth = GrhData(grhIndex).pixelWidth
+    grhHeight = GrhData(grhIndex).pixelHeight
+
+    renderX = (GRHBloq.ScaleWidth - grhWidth) \ 2
+    renderY = GRHBloq.ScaleHeight - grhHeight
+
+    If renderX < 0 Then renderX = 0
+    If renderY < 0 Then renderY = 0
+
+    Call Grh_Render_To_Hdc(GRHBloq, grhIndex, renderX, renderY, False)
+
+    baseX = (GRHBloq.ScaleWidth - 32) \ 2
+    baseY = GRHBloq.ScaleHeight - 32
+
+    If baseX < 0 Then baseX = 0
+    If baseY < 0 Then baseY = 0
+
+    Call DrawBloqueOverlay(baseX, baseY)
 
     Exit Sub
 UpdateGRHBloqPreview_Err:
@@ -512,6 +539,204 @@ Private Sub ClearGRHBloqPreview()
     On Error Resume Next
     GRHBloq.Cls
     Set GRHBloq.Picture = Nothing
+
+End Sub
+
+Private Sub DrawBloqueOverlay(ByVal baseX As Long, ByVal baseY As Long)
+    On Error GoTo DrawBloqueOverlay_Err
+    Dim overlayIndex As Long
+    Dim headingMask  As Byte
+    Dim i            As Long
+
+    headingMask = 1
+
+    For i = 1 To 4
+        If (maskBloqueo And headingMask) <> 0 Then
+            overlayIndex = 1150 + i
+            Call Grh_Render_To_HdcSinBorrar(GRHBloq, overlayIndex, baseX, baseY, False)
+
+        End If
+
+        headingMask = headingMask * 2
+    Next i
+
+    Exit Sub
+DrawBloqueOverlay_Err:
+    Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.DrawBloqueOverlay", Erl)
+
+    Resume Next
+
+End Sub
+
+Private Sub SaveBloqueoEntry(ByVal grhNumber As Long, ByVal maskValue As Byte)
+    On Error GoTo SaveBloqueoEntry_Err
+    Dim dict As Object
+
+    Set dict = LoadBloqueoDictionary()
+
+    If dict Is Nothing Then Exit Sub
+
+    dict(CStr(grhNumber)) = CStr(maskValue)
+
+    Call PersistBloqueoDictionary(dict)
+
+    Exit Sub
+SaveBloqueoEntry_Err:
+    Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.SaveBloqueoEntry", Erl)
+
+    Resume Next
+
+End Sub
+
+Private Sub RemoveBloqueoEntry(ByVal grhNumber As Long)
+    On Error GoTo RemoveBloqueoEntry_Err
+    Dim dict As Object
+
+    Set dict = LoadBloqueoDictionary()
+
+    If dict Is Nothing Then Exit Sub
+
+    If dict.Exists(CStr(grhNumber)) Then dict.Remove CStr(grhNumber)
+
+    Call PersistBloqueoDictionary(dict)
+
+    Exit Sub
+RemoveBloqueoEntry_Err:
+    Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.RemoveBloqueoEntry", Erl)
+
+    Resume Next
+
+End Sub
+
+Private Function LoadBloqueoDictionary() As Object
+    On Error GoTo LoadBloqueoDictionary_Err
+    Dim dict        As Object
+    Dim filePath    As String
+    Dim fileNumber  As Integer
+    Dim fileContent As String
+    Dim lines()     As String
+    Dim line        As Variant
+    Dim eqPos       As Long
+    Dim keyText     As String
+    Dim valueText   As String
+
+    Set dict = CreateObject("Scripting.Dictionary")
+
+    filePath = App.Path & "\..\WE2024\Bloqueos.ini"
+
+    If Dir(filePath) <> "" Then
+        fileNumber = FreeFile
+        Open filePath For Input As #fileNumber
+
+        If LOF(fileNumber) > 0 Then
+            fileContent = Input$(LOF(fileNumber), fileNumber)
+
+        End If
+
+        Close #fileNumber
+
+        If LenB(fileContent) > 0 Then
+            lines = Split(fileContent, vbCrLf)
+
+            For Each line In lines
+                keyText = Trim$(CStr(line))
+
+                If LenB(keyText) = 0 Then
+                    ' Ignorar líneas vacías
+                ElseIf Left$(keyText, 1) <> "[" Then
+                    eqPos = InStr(1, keyText, "=")
+
+                    If eqPos > 0 Then
+                        valueText = Trim$(mid$(keyText, eqPos + 1))
+                        keyText = Trim$(Left$(keyText, eqPos - 1))
+
+                        If IsNumeric(keyText) And IsNumeric(valueText) Then
+                            dict(CStr(CLng(keyText))) = CStr(CLng(valueText))
+
+                        End If
+
+                    End If
+
+                End If
+
+            Next line
+
+        End If
+
+    End If
+
+    Set LoadBloqueoDictionary = dict
+
+    Exit Function
+LoadBloqueoDictionary_Err:
+    Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.LoadBloqueoDictionary", Erl)
+
+    On Error Resume Next
+    Set LoadBloqueoDictionary = CreateObject("Scripting.Dictionary")
+
+End Function
+
+Private Sub PersistBloqueoDictionary(ByVal dict As Object)
+    On Error GoTo PersistBloqueoDictionary_Err
+    Dim filePath   As String
+    Dim fileNumber As Integer
+    Dim keys()     As Long
+    Dim keyVariant As Variant
+    Dim idx        As Long
+    Dim i          As Long
+    Dim j          As Long
+    Dim temp       As Long
+    Dim content    As String
+
+    If dict Is Nothing Then Exit Sub
+
+    filePath = App.Path & "\..\WE2024\Bloqueos.ini"
+
+    If dict.Count > 0 Then
+        ReDim keys(0 To dict.Count - 1) As Long
+
+        idx = 0
+
+        For Each keyVariant In dict.Keys
+            keys(idx) = CLng(keyVariant)
+            idx = idx + 1
+
+        Next keyVariant
+
+        For i = LBound(keys) To UBound(keys) - 1
+            For j = i + 1 To UBound(keys)
+                If keys(j) < keys(i) Then
+                    temp = keys(i)
+                    keys(i) = keys(j)
+                    keys(j) = temp
+
+                End If
+
+            Next j
+        Next i
+
+        content = "[Bloqueos]" & vbCrLf
+
+        For i = LBound(keys) To UBound(keys)
+            content = content & CStr(keys(i)) & "=" & dict(CStr(keys(i))) & vbCrLf
+
+        Next i
+
+    Else
+        content = "[Bloqueos]" & vbCrLf
+
+    End If
+
+    fileNumber = FreeFile
+    Open filePath For Output As #fileNumber
+    Print #fileNumber, content;
+    Close #fileNumber
+
+    Exit Sub
+PersistBloqueoDictionary_Err:
+    Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.PersistBloqueoDictionary", Erl)
+
+    Resume Next
 
 End Sub
 
