@@ -8,6 +8,14 @@ Begin VB.Form AutoReparacion
    LinkTopic       =   "Form4"
    ScaleHeight     =   6960
    ScaleWidth      =   9900
+   Begin VB.CommandButton Command1 
+      Caption         =   "Agregar  GRH"
+      Height          =   480
+      Left            =   2760
+      TabIndex        =   17
+      Top             =   6240
+      Width           =   1935
+   End
    Begin VB.Frame Frame1 
       Caption         =   "Autograbar bloqueos"
       Height          =   6615
@@ -187,7 +195,7 @@ Begin VB.Form AutoReparacion
    End
    Begin WorldEditor.lvButtons_H cmdCerrar 
       Height          =   495
-      Left            =   1200
+      Left            =   240
       TabIndex        =   0
       Top             =   6240
       Width           =   2175
@@ -697,7 +705,7 @@ Private Sub PersistBloqueoDictionary(ByVal dict As Object)
 
         idx = 0
 
-        For Each keyVariant In dict.Keys
+        For Each keyVariant In dict.keys
             keys(idx) = CLng(keyVariant)
             idx = idx + 1
 
