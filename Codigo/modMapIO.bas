@@ -30,10 +30,10 @@ Option Explicit
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
 ''
-' Obtener el tamaño de un archivo
+' Obtener el tamaÃ±o de un archivo
 '
 ' @param FileName Especifica el path del archivo
-' @return   Nos devuelve el tamaño
+' @return   Nos devuelve el tamaÃ±o
 Public Function FileSize(ByVal FileName As String) As Long
     '*************************************************
     'Author: Unkwown
@@ -85,16 +85,16 @@ End Function
 ' Abre un Mapa
 '
 ' @param Path Especifica el path del mapa
-Public Sub AbrirMapa(ByVal Path As String)
+Public Sub AbrirMapa(ByVal Path As String, Optional ByVal suppressRender As Boolean = False)
     On Error GoTo AbrirMapa_Err
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 01/11/08
     '*************************************************
     If FormatoIAO = True Then
-        Call MapaV2_Cargar(Path)
+        Call MapaV2_Cargar(Path, suppressRender)
     Else
-        Call MapaV3_Cargar(Path)
+        Call MapaV3_Cargar(Path, suppressRender)
 
     End If
 
@@ -361,8 +361,10 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
     Close FreeFileMap
     'Close .inf file
     Close FreeFileInf
-    Call Pestañas(SaveAs)
-    'write .dat file
+Public Sub MapaV3_Cargar(ByVal Map As String, Optional ByVal suppressRender As Boolean = False)
+    If Not suppressRender Then
+        FrmMain.MousePointer = 11
+    End If
     SaveAs = Left$(SaveAs, Len(SaveAs) - 4) & ".dat"
     MapInfo_Guardar SaveAs
     'Change mouse icon
@@ -529,17 +531,13 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
     Map = Left$(Map, Len(Map) - 4) & ".dat"
     Call MapInfo_Cargar(Map)
 
-    With FrmMain
-        '        FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
-        'Set changed flag
-        MapInfo.Changed = 0
-        ' Vacia el Deshacer
-        Call modEdicion.Deshacer_Clear
-        'Change mouse icon
-        .MousePointer = 0
+    MapInfo.Changed = 0
+    ' Vacia el Deshacer
+    Call modEdicion.Deshacer_Clear
+    If Not suppressRender Then
+        FrmMain.MousePointer = 0
         Call DibujarMiniMapa
-
-    End With
+    End If
 
     MapaCargado = True
     Exit Sub
@@ -553,7 +551,7 @@ MapaV3_Cargar_Err:
     '</EhFooter>
 End Sub
 
-Public Sub MapaV2_Cargar(ByVal Map As String)
+Public Sub MapaV2_Cargar(ByVal Map As String, Optional ByVal suppressRender As Boolean = False)
     '****************************************************************************
     'Author ^[GS]^
     'Last modified 200506
@@ -563,7 +561,9 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
         Load_Map_Data_CSM (Map)
         Dim ObtenerMapa As String
         ObtenerMapa = FrmMain.MapPest(4).Caption
-        FrmMain.Label16.Caption = ReadField(3, ObtenerMapa, Asc("a"))
+        If Not suppressRender Then
+            FrmMain.Label16.Caption = ReadField(3, ObtenerMapa, Asc("a"))
+        End If
         Exit Sub
 
     End If
@@ -580,7 +580,9 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
     Dim FreeFileInf As Long
     DoEvents
     'Change mouse icon
-    FrmMain.MousePointer = 11
+    If Not suppressRender Then
+        FrmMain.MousePointer = 11
+    End If
     'Open files
     FreeFileMap = FreeFile
     Open Map For Binary As FreeFileMap
@@ -611,8 +613,10 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
     Get FreeFileInf, , TempInt
     Get FreeFileInf, , TempInt
     Get FreeFileInf, , TempInt
-    engine.Light_Remove_All
-    engine.Particle_Group_Remove_All
+    If Not suppressRender Then
+        engine.Light_Remove_All
+        engine.Particle_Group_Remove_All
+    End If
 
     'Load arrays
     For y = YMinMapSize To YMaxMapSize
@@ -660,7 +664,9 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
                 If ByFlags And 32 Then
                     Get FreeFileMap, , MapData(X, y).particle_Index
                     If MapData(X, y).particle_Index > 0 Then
-                        General_Particle_Create MapData(X, y).particle_Index, X, y
+                        If Not suppressRender Then
+                            General_Particle_Create MapData(X, y).particle_Index, X, y
+                        End If
 
                     End If
 
@@ -673,7 +679,9 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
                     Get FreeFileMap, , MapData(X, y).luz.Rango
                     Get FreeFileMap, , MapData(X, y).luz.color
                     If MapData(X, y).luz.Rango > 0 Then
-                        engine.Light_Create X, y, MapData(X, y).luz.color, MapData(X, y).luz.Rango, X & y
+                        If Not suppressRender Then
+                            engine.Light_Create X, y, MapData(X, y).luz.color, MapData(X, y).luz.Rango, X & y
+                        End If
 
                     End If
 
@@ -726,45 +734,36 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
     'Close files
     Close FreeFileMap
     Close FreeFileInf
-    Call Pestañas(Map)
-    Call DibujarMiniMapa
-    engine.Light_Render_All
-    bRefreshRadar = True ' Radar
+    If Not suppressRender Then
+        Call Pestaas(Map)
+        Call DibujarMiniMapa
+        engine.Light_Render_All
+        bRefreshRadar = True ' Radar
+    End If
     Map = Left$(Map, Len(Map) - 4) & ".dat"
-    MapInfo_Cargar Map
+    Call MapInfo_Cargar Map
     'FrmMain.lblMapVersion.Caption = MapInfo.MapVersion
-    If Nieba Then
-        FrmMain.Check2.Value = 1
-    Else
-        FrmMain.Check2.Value = 0
+    If Not suppressRender Then
+        If Nieba Then
+            FrmMain.Check2.Value = 1
+        Else
+            FrmMain.Check2.Value = 0
+        End If
 
-    End If
+        If nieblaV Then
+            FrmMain.niebla.Value = 1
+        Else
+            FrmMain.niebla.Value = 0
+        End If
 
-    If nieblaV Then
-        FrmMain.niebla.Value = 1
-    Else
-        FrmMain.niebla.Value = 0
-
-    End If
-
-    ' If ColorAmb = -1 Then
-    '     FrmMain.Check3.value = 1
-    '     FrmMain.Picture3.BackColor = CLng(&HFFFFFF)
-    '     engine.Map_Base_Light_Set &HFFFFFF
-    ' Else
-    '     engine.Map_Base_Light_Set ColorAmb
-    '     FrmMain.Picture3.BackColor = CLng(ColorAmb)
-    '
-    ' FrmMain.Check3.value = 0
-    ' End If
-    FrmMain.TxtWav.Text = Ambiente
-    FrmMain.TxtMidi.Text = MidiMusic
-    FrmMain.TxtMp3.Text = Mp3Music
-    If Llueve Then
-        FrmMain.check1.Value = 1
-    Else
-        FrmMain.check1.Value = 0
-
+        FrmMain.TxtWav.Text = Ambiente
+        FrmMain.TxtMidi.Text = MidiMusic
+        FrmMain.TxtMp3.Text = Mp3Music
+        If Llueve Then
+            FrmMain.check1.Value = 1
+        Else
+            FrmMain.check1.Value = 0
+        End If
     End If
 
     MapDat.music_numberHi = Mp3Music
@@ -777,7 +776,9 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
     ' Vacia el Deshacer
     modEdicion.Deshacer_Clear
     'Change mouse icon
-    FrmMain.MousePointer = 0
+    If Not suppressRender Then
+        FrmMain.MousePointer = 0
+    End If
     MapaCargado = True
     Exit Sub
 MapaV2_Cargar_Err:
@@ -912,15 +913,15 @@ Public Sub MapInfo_Actualizar()
 End Sub
 
 ''
-' Calcula la orden de Pestañas
+' Calcula la orden de PestaÃ±as
 '
 ' @param Map Especifica path del mapa
-Public Sub Pestañas(ByVal Map As String)
+Public Sub PestaÃ±as(ByVal Map As String)
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 28/05/06
     '*************************************************
-    On Error GoTo Pestañas_Err
+    On Error GoTo PestaÃ±as_Err
     Dim loopc As Integer
     If FormatoIAO Then
 
@@ -992,8 +993,8 @@ Public Sub Pestañas(ByVal Map As String)
     End If
 
     Exit Sub
-Pestañas_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modMapIO.Pestañas", Erl)
+PestaÃ±as_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modMapIO.PestaÃ±as", Erl)
 
     Resume Next
 
