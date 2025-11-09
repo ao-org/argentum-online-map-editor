@@ -78,10 +78,13 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+
 Dim grafico As Long
 
 Private Sub Combo1_Click()
+
     On Error GoTo Combo1_Click_Err
+
     List1.Clear
     Call CargarTipo(Combo1.ListIndex + 1)
     Exit Sub
@@ -93,8 +96,11 @@ Combo1_Click_Err:
 End Sub
 
 Private Sub Command1_Click()
+
     On Error Resume Next
+
     Dim tXX As Integer, tYY As Integer, i As Integer, j As Integer, desptile As Integer
+
     tXX = UltimoClickX
     tYY = UltimoClickY
     desptile = 0
@@ -102,6 +108,7 @@ Private Sub Command1_Click()
     For i = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
         For j = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
             aux = Val(Grh(List1.ListIndex + 1)) + desptile
+
             If tYY > 100 Then Exit Sub
             If tXX > 100 Then Exit Sub
             MapData(tXX, tYY).Graphic(CInt(Val(LAYER(TIPOOK(List1.ListIndex + 1))))).grhindex = aux
@@ -120,7 +127,9 @@ Private Sub Command1_Click()
 End Sub
 
 Private Sub Form_Load()
+
     On Error GoTo Form_Load_Err
+
     Call CargarBloq
     Exit Sub
 Form_Load_Err:
@@ -131,11 +140,14 @@ Form_Load_Err:
 End Sub
 
 Private Sub List1_Click()
+
     On Error GoTo List1_Click_Err
+
     HotKeysAllow = False
     DesdeBloq = False
     Picture1.BackColor = vbBlack
     Picture1.Refresh
+
     '    grafico = Grh(List1.ListIndex + 1)
     If Grh(List1.ListIndex) < 0 Then
         grafico = Clipboard.GetText()
@@ -147,20 +159,27 @@ Private Sub List1_Click()
 
     'For x = 1 To TILESX(TIPOOK(List1.ListIndex))
     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
+
     'Call Grh_Render_To_Hdc(FrmBloques.Picture1.hdc, grafico, 0, 0, False)
     Dim SR  As RECT, DR As RECT
+
     Dim aux As Long
+
     Dim Tem As Long
+
     '118     Debug.Print grafico
     If grafico = 0 Then Exit Sub
     RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
     RenderY = Val(TILESY(TIPOOK(List1.ListIndex + 1)))
+
     Dim X    As Integer, y As Integer, j As Integer, i As Integer
+
     Dim Cont As Integer
 
     For i = 1 To CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1))))
         For j = 1 To CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1))))
             Call Grh_Render_To_HdcPNG(FrmBloques.Picture1, (grafico), j * 32 - 32, i * 32 - 32, False)
+
             If Cont < CInt(Val(TILESY(TIPOOK(List1.ListIndex + 1)))) * CInt(Val(TILESX(TIPOOK(List1.ListIndex + 1)))) Then Cont = Cont + 1
             grafico = grafico + 1
         Next
@@ -174,11 +193,10 @@ List1_Click_Err:
 
 End Sub
 
-Private Sub Picture1_MouseUp(Button As Integer, _
-                             Shift As Integer, _
-                             X As Single, _
-                             y As Single)
+Private Sub Picture1_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
+
     On Error GoTo Picture1_MouseUp_Err
+
     If List1.ListIndex = -1 Then
         DesdeBloq = True
         RenderGrh = Clipboard.GetText()

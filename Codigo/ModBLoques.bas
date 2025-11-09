@@ -31,7 +31,9 @@ Public RenderGrh   As Long
 Public RenderLayer As Byte
 
 Public Sub InsertarBloque()
+
     On Error GoTo InsertarBloque_Err
+
     If FrmBloques.List1.ListIndex + 1 > 0 Then
         DesdeBloq = True
         RenderGrh = Grh(FrmBloques.List1.ListIndex + 1)
@@ -50,15 +52,21 @@ InsertarBloque_Err:
 End Sub
 
 Public Sub PonerGrh()
+
     On Error GoTo PonerGrh_Err
+
     Dim j    As Integer, i As Integer, grafico As Integer, GrhX As Integer, GrhY As Integer, SumaX As Integer
+
     Dim Cont As Integer
+
     Dim grha As Long
+
     grha = RenderGrh
     Sobre = RenderGrh
     GrhY = GrhData(grha).pixelHeight / 32
     Suma = GrhY - 2
     GrhX = GrhData(grha).pixelWidth / 32
+
     If RenderLayer = 1 Then
         Suma = 0
     Else
@@ -100,6 +108,7 @@ Public Sub PonerGrh()
             InitGrh MapData(j + SumaX, i + Suma).Graphic(RenderLayer), grha
             MapData(j, i).Graphic(RenderLayer + 4).grhindex = 1
             InitGrh MapData(j, i).Graphic(RenderLayer + 4), 1
+
             If Cont < RenderY * RenderX Then
                 Cont = Cont + 1
                 grha = grha + 1
@@ -117,12 +126,16 @@ PonerGrh_Err:
 End Sub
  
 Public Sub CargarBloq()
+
     On Error GoTo CargarBloq_Err
+
     FrmBloques.List1.Clear
     FrmBloques.Combo1.Clear
     ' frmbloques.combo1.AddItem A
     NTIPOS = Val(GetVar(App.Path & "\bloq_database.txt", "CABECERA", "NTIPOS"))
+
     Dim i As Integer
+
     ReDim tipo(NTIPOS) As String
     ReDim NRO(NTIPOS) As Byte
     ReDim TILESX(NTIPOS) As Byte
@@ -150,11 +163,16 @@ CargarBloq_Err:
 End Sub
 
 Public Sub CargarTipo(ByVal Indice As Byte)
+
     On Error GoTo CargarTipo_Err
+
     Dim NITEMS As Byte
+
     FrmBloques.List1.Clear
     NITEMS = Val(GetVar(App.Path & "\bloq_database.txt", tipo(Indice), "NITEMS"))
+
     Dim i As Integer
+
     ReDim Nombre(NITEMS) As String
     ReDim Grh(NITEMS) As Long
     ReDim TIPOOK(NITEMS) As Byte

@@ -28,6 +28,7 @@ Attribute VB_Name = "modGeneral"
 Option Explicit
 
 Public Type typDevMODE
+
     dmDeviceName       As String * 32
     dmSpecVersion      As Integer
     dmDriverVersion    As Integer
@@ -57,24 +58,26 @@ Public Type typDevMODE
 
 End Type
 
-Public Declare Function EnumDisplaySettings _
-               Lib "user32" _
-               Alias "EnumDisplaySettingsA" (ByVal lpszDeviceName As Long, _
-                                             ByVal iModeNum As Long, _
-                                             lptypDevMode As Any) As Boolean
+Public Declare Function EnumDisplaySettings Lib "user32" Alias "EnumDisplaySettingsA" (ByVal lpszDeviceName As Long, ByVal iModeNum As Long, lptypDevMode As Any) As Boolean
 
-Public Declare Function ChangeDisplaySettings _
-               Lib "user32" _
-               Alias "ChangeDisplaySettingsA" (lptypDevMode As Any, _
-                                               ByVal dwFlags As Long) As Long
+Public Declare Function ChangeDisplaySettings Lib "user32" Alias "ChangeDisplaySettingsA" (lptypDevMode As Any, ByVal dwFlags As Long) As Long
+
 Public Const CCDEVICENAME = 32
+
 Public Const DM_BITSPERPEL = &H40000
+
 Public Const DM_PELSWIDTH = &H80000
+
 Public Const DM_DISPLAYFREQUENCY = &H400000
+
 Public Const DM_PELSHEIGHT = &H100000
+
 Public Const CDS_UPDATEREGISTRY = &H1
+
 Public Const CDS_TEST = &H4
+
 Public Const DISP_CHANGE_SUCCESSFUL = 0
+
 Public Const DISP_CHANGE_RESTART = 1
 
 Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
@@ -83,11 +86,13 @@ Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
 ' Realiza acciones de desplasamiento segun las teclas que hallamos precionado
 '
 Public Sub CheckKeys()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 01/11/08
     '*************************************************
     On Error GoTo CheckKeys_Err
+
     If HotKeysAllow = False Then Exit Sub
     If GetKeyState(vbKeyUp) < 0 Then
         If UserPos.y < 1 Then Exit Sub ' 15
@@ -170,24 +175,33 @@ CheckKeys_Err:
 End Sub
 
 Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) As String
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo ReadField_Err
+
     Dim i         As Integer
+
     Dim LastPos   As Integer
+
     Dim CurChar   As String * 1
+
     Dim FieldNum  As Integer
+
     Dim Seperator As String
+
     Seperator = Chr(SepASCII)
     LastPos = 0
     FieldNum = 0
 
     For i = 1 To Len(Text)
         CurChar = mid(Text, i, 1)
+
         If CurChar = Seperator Then
             FieldNum = FieldNum + 1
+
             If FieldNum = Pos Then
                 ReadField = mid(Text, LastPos + 1, (InStr(LastPos + 1, Text, Seperator, vbTextCompare) - 1) - (LastPos))
                 Exit Function
@@ -201,6 +215,7 @@ Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) A
     Next i
 
     FieldNum = FieldNum + 1
+
     If FieldNum = Pos Then
         ReadField = mid(Text, LastPos + 1)
 
@@ -220,12 +235,15 @@ End Function
 ' @param Path Especifica el path con el que se trabajara
 ' @return   Nos devuelve el path completado
 Private Function autoCompletaPath(ByVal Path As String) As String
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 22/05/06
     '*************************************************
     On Error GoTo autoCompletaPath_Err
+
     Path = Replace(Path, "/", "\")
+
     If Left(Path, 1) = "\" Then
         ' agrego app.path & path
         Path = App.Path & Path
@@ -251,14 +269,19 @@ End Function
 ' Carga la configuracion del WorldEditor de WorldEditor.ini
 '
 Private Sub CargarMapIni()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 24/11/08
     '*************************************************
     On Error GoTo Fallo
+
     Dim tStr As String
+
     Dim Leer As New clsIniReader
+
     IniPath = App.Path & "\"
+
     If FileExist(IniPath & "WorldEditor.ini", vbArchive) = False Then
         Rem  FrmMain.mnuGuardarUltimaConfig.Checked = True
         DirGraficos = IniPath & "Graficos\"
@@ -288,6 +311,7 @@ Private Sub CargarMapIni()
     tStr = Leer.GetValue("MOSTRAR", "LastPos") ' x-y
     UserPos.X = Val(ReadField(1, tStr, Asc("-")))
     UserPos.y = Val(ReadField(2, tStr, Asc("-")))
+
     If UserPos.X < XMinMapSize Or UserPos.X > XMaxMapSize Then
         UserPos.X = 50
 
@@ -317,12 +341,14 @@ Private Sub CargarMapIni()
     ' Tamaño de visualizacion
     PantallaX = Val(Leer.GetValue("MOSTRAR", "PantallaX"))
     PantallaY = Val(Leer.GetValue("MOSTRAR", "PantallaY"))
+
     If PantallaX > 23 Or PantallaX <= 2 Then PantallaX = 23
     If PantallaY > 32 Or PantallaY <= 2 Then PantallaY = 32
     ' [GS] 02/10/06
     ' Tamaño de visualizacion en el cliente
     ClienteHeight = Val(Leer.GetValue("MOSTRAR", "ClienteHeight"))
     ClienteWidth = Val(Leer.GetValue("MOSTRAR", "ClienteWidth"))
+
     If ClienteHeight <= 0 Then ClienteHeight = 13
     If ClienteWidth <= 0 Then ClienteWidth = 17
     If FrmMain.cVerBloqueos.Value = False Then
@@ -390,8 +416,11 @@ Fallo:
 End Sub
 
 Public Function TomarBPP() As Integer
+
     On Error GoTo TomarBPP_Err
+
     Dim ModoDeVideo As typDevMODE
+
     Call EnumDisplaySettings(0, -1, ModoDeVideo)
     TomarBPP = CInt(ModoDeVideo.dmBitsPerPel)
     Exit Function
@@ -403,14 +432,20 @@ TomarBPP_Err:
 End Function
 
 Public Sub CambioDeVideo()
+
     '*************************************************
     'Author: Loopzer
     '*************************************************
     On Error GoTo CambioDeVideo_Err
+
     Exit Sub
+
     Dim ModoDeVideo As typDevMODE
+
     Dim r           As Long
+
     Call EnumDisplaySettings(0, -1, ModoDeVideo)
+
     If ModoDeVideo.dmPelsWidth < 1024 Or ModoDeVideo.dmPelsHeight < 768 Then
 
         Select Case MsgBox("La aplicacion necesita una resolucion minima de 1024 X 768 ,¿Acepta el Cambio de resolucion?", vbInformation + vbOKCancel, "World Editor")
@@ -420,6 +455,7 @@ Public Sub CambioDeVideo()
                 ModoDeVideo.dmPelsHeight = 768
                 ModoDeVideo.dmFields = DM_PELSWIDTH Or DM_PELSHEIGHT
                 r = ChangeDisplaySettings(ModoDeVideo, CDS_TEST)
+
                 If r <> 0 Then
                     MsgBox "Error al cambiar la resolucion, La aplicacion se cerrara."
                     End
@@ -442,21 +478,28 @@ CambioDeVideo_Err:
 End Sub
 
 Public Sub Main()
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 25/11/08 - GS
     '*************************************************
     On Error Resume Next
+
     CambioDeVideo
+
     Dim OffsetCounterX As Integer
+
     Dim OffsetCounterY As Integer
+
     Dim Chkflag        As Integer
+
     Windows_Temp_Dir = General_Get_Temp_Dir
     Call CargarMapIni
     Call IniciarCabecera(MiCabecera)
     ColorAmb = 0 'Luz Base por defecto
     FormatoIAO = True
-    If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
+
+    If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.Picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
     frmCargando.verX = "v" & App.Major & "." & App.Minor & "." & App.Revision
     frmCargando.Show
     frmCargando.SetFocus
@@ -505,6 +548,7 @@ Public Sub Main()
     'frmCargando.SetFocus
     frmCargando.X.Caption = "Iniciando Ventana de Edición..."
     DoEvents
+
     If LenB(Dir(App.Path & "\manual\index.html", vbArchive)) = 0 Then
 
     End If
@@ -539,6 +583,7 @@ Public Sub Main()
     dTiempoGT = GetTickCount
     maskBloqueo = &HF
     engine.Start
+
     If MapInfo.Changed = 1 Then
         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
             'modMapIO.GuardarMapa FrmMain.Dialog.FileName
@@ -549,8 +594,11 @@ Public Sub Main()
     End If
 
     LiberarDirectSound
+
     Dim f
+
     For Each f In Forms
+
         Unload f
     Next
     End
@@ -558,15 +606,21 @@ Public Sub Main()
 End Sub
 
 Public Function GetVar(File As String, Main As String, var As String) As String
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo GetVar_Err
+
     Dim L        As Integer
+
     Dim char     As String
+
     Dim sSpaces  As String ' This will hold the input that the program will retrieve
+
     Dim szReturn As String ' This will be the defaul value if the string is not found
+
     szReturn = vbNullString
     sSpaces = Space(5000) ' This tells the computer how long the longest string can be. If you want, you can change the number 75 to any number you wish
     GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), File
@@ -581,11 +635,13 @@ GetVar_Err:
 End Function
 
 Public Sub WriteVar(File As String, Main As String, var As String, Value As String)
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo WriteVar_Err
+
     writeprivateprofilestring Main, var, Value, File
     Exit Sub
 WriteVar_Err:
@@ -596,11 +652,13 @@ WriteVar_Err:
 End Sub
 
 Public Sub ToggleWalkMode()
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 28/05/06 - GS
     '*************************************************
     On Error GoTo fin:
+
     If WalkMode = False Then
         WalkMode = True
     Else
@@ -614,6 +672,7 @@ Public Sub ToggleWalkMode()
         Call EraseChar(UserCharIndex)
         MapData(UserPos.X, UserPos.y).CharIndex = 0
     Else
+
         'MakeCharacter
         If LegalPos(UserPos.X, UserPos.y) Then
             Call MakeChar(NextOpenChar(), 1, 1, SOUTH, UserPos.X, UserPos.y)
@@ -632,12 +691,20 @@ fin:
 End Sub
 
 Public Sub FixCoasts(ByVal grhindex As Long, ByVal X As Integer, ByVal y As Integer)
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo FixCoasts_Err
-    If grhindex = 7284 Or grhindex = 7290 Or grhindex = 7291 Or grhindex = 7297 Or grhindex = 7300 Or grhindex = 7301 Or grhindex = 7302 Or grhindex = 7303 Or grhindex = 7304 Or grhindex = 7306 Or grhindex = 7308 Or grhindex = 7310 Or grhindex = 7311 Or grhindex = 7313 Or grhindex = 7314 Or grhindex = 7315 Or grhindex = 7316 Or grhindex = 7317 Or grhindex = 7319 Or grhindex = 7321 Or grhindex = 7325 Or grhindex = 7326 Or grhindex = 7327 Or grhindex = 7328 Or grhindex = 7332 Or grhindex = 7338 Or grhindex = 7339 Or grhindex = 7345 Or grhindex = 7348 Or grhindex = 7349 Or grhindex = 7350 Or grhindex = 7351 Or grhindex = 7352 Or grhindex = 7349 Or grhindex = 7350 Or grhindex = 7351 Or grhindex = 7354 Or grhindex = 7357 Or grhindex = 7358 Or grhindex = 7360 Or grhindex = 7362 Or grhindex = 7363 Or grhindex = 7365 Or grhindex = 7366 Or grhindex = 7367 Or grhindex = 7368 Or grhindex = 7369 Or grhindex = 7371 Or grhindex = 7373 Or grhindex = 7375 Or grhindex = 7376 Then MapData(X, y).Graphic(2).grhindex = 0
+
+    If grhindex = 7284 Or grhindex = 7290 Or grhindex = 7291 Or grhindex = 7297 Or grhindex = 7300 Or grhindex = 7301 Or grhindex = 7302 Or grhindex = 7303 Or grhindex = 7304 Or _
+            grhindex = 7306 Or grhindex = 7308 Or grhindex = 7310 Or grhindex = 7311 Or grhindex = 7313 Or grhindex = 7314 Or grhindex = 7315 Or grhindex = 7316 Or grhindex = _
+            7317 Or grhindex = 7319 Or grhindex = 7321 Or grhindex = 7325 Or grhindex = 7326 Or grhindex = 7327 Or grhindex = 7328 Or grhindex = 7332 Or grhindex = 7338 Or _
+            grhindex = 7339 Or grhindex = 7345 Or grhindex = 7348 Or grhindex = 7349 Or grhindex = 7350 Or grhindex = 7351 Or grhindex = 7352 Or grhindex = 7349 Or grhindex = _
+            7350 Or grhindex = 7351 Or grhindex = 7354 Or grhindex = 7357 Or grhindex = 7358 Or grhindex = 7360 Or grhindex = 7362 Or grhindex = 7363 Or grhindex = 7365 Or _
+            grhindex = 7366 Or grhindex = 7367 Or grhindex = 7368 Or grhindex = 7369 Or grhindex = 7371 Or grhindex = 7373 Or grhindex = 7375 Or grhindex = 7376 Then MapData(X, _
+            y).Graphic(2).grhindex = 0
     Exit Sub
 FixCoasts_Err:
     Call RegistrarError(Err.Number, Err.Description, "modGeneral.FixCoasts", Erl)
@@ -646,13 +713,14 @@ FixCoasts_Err:
 
 End Sub
 
-Public Function RandomNumber(ByVal LowerBound As Variant, _
-                             ByVal UpperBound As Variant) As Single
+Public Function RandomNumber(ByVal LowerBound As Variant, ByVal UpperBound As Variant) As Single
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo RandomNumber_Err
+
     Randomize Timer
     RandomNumber = (UpperBound - LowerBound + 1) * Rnd + LowerBound
     Exit Function
@@ -663,13 +731,14 @@ RandomNumber_Err:
 
 End Function
 
-Public Function RandomNumber2(ByVal LowerBound As Variant, _
-                              ByVal UpperBound As Variant) As Long
+Public Function RandomNumber2(ByVal LowerBound As Variant, ByVal UpperBound As Variant) As Long
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo RandomNumber2_Err
+
     Randomize Timer
     RandomNumber2 = (UpperBound - LowerBound + 1) * Rnd + LowerBound
     Exit Function
@@ -684,12 +753,15 @@ End Function
 ' Actualiza todos los Chars en el mapa
 '
 Public Sub RefreshAllChars()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 28/05/06
     '*************************************************
     On Error Resume Next
+
     Dim loopc As Integer
+
     FrmMain.ApuntadorRadar.Move UserPos.X - 12, UserPos.y - 10
     bRefreshRadar = False
 
@@ -701,7 +773,9 @@ End Sub
 ' @param Trabajando Indica el path del mapa con el que se esta trabajando
 ' @param Editado Indica si el mapa esta editado
 Public Sub CaptionWorldEditor(ByVal Trabajando As String, ByVal Editado As Boolean)
+
     On Error GoTo CaptionWorldEditor_Err
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
@@ -712,6 +786,7 @@ Public Sub CaptionWorldEditor(ByVal Trabajando As String, ByVal Editado As Boole
     End If
 
     FrmMain.Caption = "WorldEditor v" & App.Major & "." & App.Minor & " Build " & App.Revision & " - [" & Trabajando & "]"
+
     If Editado = True Then
         FrmMain.Caption = FrmMain.Caption & " (modificado)"
 
@@ -726,13 +801,16 @@ CaptionWorldEditor_Err:
 End Sub
 
 Private Sub LoadClientSetup()
+
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero (Maraxus)
     'Last Modify Date: 26/05/2006
     '26/05/2005 - GS . DirIndex
     '**************************************************************
     On Error GoTo LoadClientSetup_Err
+
     Dim fHandle As Integer
+
     fHandle = FreeFile
     Open DirIndex & "ao.dat" For Binary Access Read Lock Write As fHandle
     Get fHandle, , ClientSetup
@@ -746,9 +824,13 @@ LoadClientSetup_Err:
 End Sub
 
 Sub CargarZonas()
+
     On Error Resume Next
+
     Dim archivoC As String
+
     archivoC = App.Path & "\..\Recursos\Dat\zonas.dat"
+
     If Not FileExist(archivoC, vbArchive) Then
         'TODO : Si hay que reinstalar, porque no cierra???
         Call MsgBox("ERROR: no se ha podido cargar las zonas. Falta el archivo zonas.dat, reinstale el juego", vbCritical + vbOKOnly)
@@ -757,7 +839,9 @@ Sub CargarZonas()
     End If
 
     Dim i As Integer
+
     Dim e As Integer
+
     NumZonas = GetVar(archivoC, "Config", "Cantidad")
     ReDim Zonas(1 To NumZonas)
 

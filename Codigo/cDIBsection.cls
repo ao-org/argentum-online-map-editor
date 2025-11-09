@@ -12,19 +12,18 @@ Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
 Option Explicit
-Private Declare Sub CopyMemory _
-                Lib "kernel32" _
-                Alias "RtlMoveMemory" (lpvDest As Any, _
-                                       lpvSource As Any, _
-                                       ByVal cbCopy As Long)
+
+Private Declare Sub CopyMemory Lib "kernel32" Alias "RtlMoveMemory" (lpvDest As Any, lpvSource As Any, ByVal cbCopy As Long)
 
 Private Type SAFEARRAYBOUND
+
     cElements As Long
     lLbound As Long
 
 End Type
 
 Private Type SAFEARRAY2D
+
     cDims As Integer
     fFeatures As Integer
     cbElements As Long
@@ -34,11 +33,10 @@ Private Type SAFEARRAY2D
 
 End Type
 
-Private Declare Function VarPtrArray _
-                Lib "msvbvm50.dll" _
-                Alias "VarPtr" (Ptr() As Any) As Long
+Private Declare Function VarPtrArray Lib "msvbvm50.dll" Alias "VarPtr" (Ptr() As Any) As Long
 
 Private Type RGBQUAD
+
     rgbBlue As Byte
     rgbGreen As Byte
     rgbRed As Byte
@@ -47,6 +45,7 @@ Private Type RGBQUAD
 End Type
 
 Private Type BITMAPINFOHEADER '40 bytes
+
     biSize As Long
     biWidth As Long
     biHeight As Long
@@ -62,14 +61,18 @@ Private Type BITMAPINFOHEADER '40 bytes
 End Type
 
 Private Type BITMAPINFO
+
     bmiHeader As BITMAPINFOHEADER
     bmiColors As RGBQUAD
 
 End Type
 
 Private Declare Function CreateCompatibleDC Lib "gdi32" (ByVal hdc As Long) As Long
+
 Private Declare Function GetDC Lib "user32" (ByVal hWnd As Long) As Long
+
 Private Declare Function GetDesktopWindow Lib "user32" () As Long
+
 ' Note - this is not the declare in the API viewer - modify lplpVoid to be
 ' Byref so we get the pointer back:
 Private Declare Function CreateDIBSection _
@@ -79,6 +82,7 @@ Private Declare Function CreateDIBSection _
                              lplpVoid As Long, _
                              ByVal handle As Long, _
                              ByVal dw As Long) As Long
+
 Private Declare Function BitBlt _
                 Lib "gdi32" (ByVal hDestDC As Long, _
                              ByVal X As Long, _
@@ -89,14 +93,15 @@ Private Declare Function BitBlt _
                              ByVal xSrc As Long, _
                              ByVal ySrc As Long, _
                              ByVal dwRop As Long) As Long
-Private Declare Function SelectObject _
-                Lib "gdi32" (ByVal hdc As Long, _
-                             ByVal hObject As Long) As Long
+
+Private Declare Function SelectObject Lib "gdi32" (ByVal hdc As Long, ByVal hObject As Long) As Long
+
 Private Declare Function DeleteObject Lib "gdi32" (ByVal hObject As Long) As Long
+
 Private Declare Function DeleteDC Lib "gdi32" (ByVal hdc As Long) As Long
-Private Declare Function ReleaseDC _
-                Lib "user32" (ByVal hWnd As Long, _
-                              ByVal hdc As Long) As Long
+
+Private Declare Function ReleaseDC Lib "user32" (ByVal hWnd As Long, ByVal hdc As Long) As Long
+
 Private Declare Function LoadImage _
                 Lib "user32" _
                 Alias "LoadImageA" (ByVal hInst As Long, _
@@ -105,12 +110,17 @@ Private Declare Function LoadImage _
                                     ByVal n1 As Long, _
                                     ByVal n2 As Long, _
                                     ByVal un2 As Long) As Long
+
 Private Const BI_RGB = 0&
+
 Private Const BI_RLE4 = 2&
+
 Private Const BI_RLE8 = 1&
+
 Private Const DIB_RGB_COLORS = 0 '  color table in RGBs
 
 Private Type BITMAP
+
     bmType As Long
     bmWidth As Long
     bmHeight As Long
@@ -121,50 +131,67 @@ Private Type BITMAP
 
 End Type
 
-Private Declare Function GetObjectAPI _
-                Lib "gdi32" _
-                Alias "GetObjectA" (ByVal hObject As Long, _
-                                    ByVal nCount As Long, _
-                                    lpObject As Any) As Long
+Private Declare Function GetObjectAPI Lib "gdi32" Alias "GetObjectA" (ByVal hObject As Long, ByVal nCount As Long, lpObject As Any) As Long
+
 Private Declare Function timeGetTime Lib "winmm.dll" () As Long
-Private Declare Function CreateCompatibleBitmap _
-                Lib "gdi32" (ByVal hdc As Long, _
-                             ByVal nWidth As Long, _
-                             ByVal nHeight As Long) As Long
+
+Private Declare Function CreateCompatibleBitmap Lib "gdi32" (ByVal hdc As Long, ByVal nWidth As Long, ByVal nHeight As Long) As Long
+
 ' Clipboard functions:
 Private Declare Function OpenClipboard Lib "user32" (ByVal hWnd As Long) As Long
+
 Private Declare Function CloseClipboard Lib "user32" () As Long
-Private Declare Function SetClipboardData _
-                Lib "user32" (ByVal wFormat As Long, _
-                              ByVal hMem As Long) As Long
+
+Private Declare Function SetClipboardData Lib "user32" (ByVal wFormat As Long, ByVal hMem As Long) As Long
+
 Private Declare Function EmptyClipboard Lib "user32" () As Long
+
 Private Const CF_BITMAP = 2
+
 Private Const CF_DIB = 8
+
 ' Handle to the current DIBSection:
 Private m_hDIb    As Long
+
 ' Handle to the old bitmap in the DC, for clear up:
 Private m_hBmpOld As Long
+
 ' Handle to the Device context holding the DIBSection:
 Private m_hDC     As Long
+
 ' Address of memory pointing to the DIBSection's bits:
 Private m_lPtr    As Long
+
 ' Type containing the Bitmap information:
 Private m_tBI     As BITMAPINFO
 
 Public Function CopyToClipboard(Optional ByVal bAsDIB As Boolean = True) As Boolean
+
     On Error GoTo CopyToClipboard_Err
+
     Dim lhDCDesktop As Long
+
     Dim lhDC        As Long
+
     Dim lhBmpOld    As Long
+
     Dim hObj        As Long
+
     Dim lFmt        As Long
+
     Dim b()         As Byte
+
     Dim tBI         As BITMAPINFO
+
     Dim lPtr        As Long
+
     Dim hDibCopy    As Long
+
     lhDCDesktop = GetDC(GetDesktopWindow())
+
     If (lhDCDesktop <> 0) Then
         lhDC = CreateCompatibleDC(lhDCDesktop)
+
         If (lhDC <> 0) Then
             If (bAsDIB) Then
                 MsgBox "I don't know how to put a DIB on the clipboard! Copy as bitmap instead!!!"
@@ -191,14 +218,17 @@ Public Function CopyToClipboard(Optional ByVal bAsDIB As Boolean = True) As Bool
                 ' Create a compatible bitmap and copy to
                 ' the clipboard:
                 hObj = CreateCompatibleBitmap(lhDCDesktop, Width, Height)
+
                 If (hObj <> 0) Then
                     lhBmpOld = SelectObject(lhDC, hObj)
                     PaintPicture lhDC
                     SelectObject lhDC, lhBmpOld
                     lFmt = CF_BITMAP
+
                     ' Now set the clipboard to the bitmap:
                     If (OpenClipboard(0) <> 0) Then
                         EmptyClipboard
+
                         If (SetClipboardData(lFmt, hObj) <> 0) Then
                             CopyToClipboard = True
 
@@ -228,10 +258,8 @@ CopyToClipboard_Err:
 
 End Function
 
-Public Function CreateDIB(ByVal lhDC As Long, _
-                          ByVal lWidth As Long, _
-                          ByVal lHeight As Long, _
-                          ByRef hDib As Long) As Boolean
+Public Function CreateDIB(ByVal lhDC As Long, ByVal lWidth As Long, ByVal lHeight As Long, ByRef hDib As Long) As Boolean
+
     On Error GoTo CreateDIB_Err
 
     With m_tBI.bmiHeader
@@ -256,19 +284,29 @@ CreateDIB_Err:
 End Function
 
 Public Function CreateFromPicture(ByRef picThis As StdPicture)
+
     On Error GoTo CreateFromPicture_Err
+
     Dim lhDC        As Long
+
     Dim lhDCDesktop As Long
+
     Dim lhBmpOld    As Long
+
     Dim tBMP        As BITMAP
+
     Dim lhWnd       As Long
+
     GetObjectAPI picThis.handle, Len(tBMP), tBMP
+
     If (Create(tBMP.bmWidth, tBMP.bmHeight)) Then
         lhWnd = GetDesktopWindow()
         lhDCDesktop = GetDC(lhWnd)
+
         If (lhDCDesktop <> 0) Then
             lhDC = CreateCompatibleDC(lhDCDesktop)
             ReleaseDC lhWnd, lhDCDesktop
+
             If (lhDC <> 0) Then
                 lhBmpOld = SelectObject(lhDC, picThis.handle)
                 LoadPictureBlt lhDC
@@ -290,9 +328,12 @@ CreateFromPicture_Err:
 End Function
 
 Public Function Create(ByVal lWidth As Long, ByVal lHeight As Long) As Boolean
+
     On Error GoTo Create_Err
+
     ClearUp
     m_hDC = CreateCompatibleDC(0)
+
     If (m_hDC <> 0) Then
         If (CreateDIB(m_hDC, lWidth, lHeight, m_hDIb)) Then
             m_hBmpOld = SelectObject(m_hDC, m_hDIb)
@@ -314,8 +355,10 @@ Create_Err:
 End Function
 
 Public Property Get BytesPerScanLine() As Long
+
     ' Scans must align on dword boundaries:
     On Error GoTo BytesPerScanLine_Err
+
     BytesPerScanLine = (m_tBI.bmiHeader.biWidth * 3 + 3) And &HFFFFFFFC
     Exit Property
 BytesPerScanLine_Err:
@@ -326,7 +369,9 @@ BytesPerScanLine_Err:
 End Property
 
 Public Property Get Width() As Long
+
     On Error GoTo Width_Err
+
     Width = m_tBI.bmiHeader.biWidth
     Exit Property
 Width_Err:
@@ -337,7 +382,9 @@ Width_Err:
 End Property
 
 Public Property Get Height() As Long
+
     On Error GoTo Height_Err
+
     Height = m_tBI.bmiHeader.biHeight
     Exit Property
 Height_Err:
@@ -353,7 +400,9 @@ Public Sub LoadPictureBlt(ByVal lhDC As Long, _
                           Optional ByVal lSrcWidth As Long = -1, _
                           Optional ByVal lSrcHeight As Long = -1, _
                           Optional ByVal eRop As RasterOpConstants = vbSrcCopy)
+
     On Error GoTo LoadPictureBlt_Err
+
     If lSrcWidth < 0 Then lSrcWidth = m_tBI.bmiHeader.biWidth
     If lSrcHeight < 0 Then lSrcHeight = m_tBI.bmiHeader.biHeight
     BitBlt m_hDC, 0, 0, lSrcWidth, lSrcHeight, lhDC, lSrcLeft, lSrcTop, eRop
@@ -373,7 +422,9 @@ Public Sub PaintPicture(ByVal lhDC As Long, _
                         Optional ByVal lSrcLeft As Long = 0, _
                         Optional ByVal lSrcTop As Long = 0, _
                         Optional ByVal eRop As RasterOpConstants = vbSrcCopy)
+
     On Error GoTo PaintPicture_Err
+
     If (lDestWidth < 0) Then lDestWidth = m_tBI.bmiHeader.biWidth
     If (lDestHeight < 0) Then lDestHeight = m_tBI.bmiHeader.biHeight
     BitBlt lhDC, lDestLeft, lDestTop, lDestWidth, lDestHeight, m_hDC, lSrcLeft, lSrcTop, eRop
@@ -386,7 +437,9 @@ PaintPicture_Err:
 End Sub
 
 Public Property Get hdc() As Long
+
     On Error GoTo hdc_Err
+
     hdc = m_hDC
     Exit Property
 hdc_Err:
@@ -397,7 +450,9 @@ hdc_Err:
 End Property
 
 Public Property Get hDib() As Long
+
     On Error GoTo hDib_Err
+
     hDib = m_hDIb
     Exit Property
 hDib_Err:
@@ -408,7 +463,9 @@ hDib_Err:
 End Property
 
 Public Property Get DIBSectionBitsPtr() As Long
+
     On Error GoTo DIBSectionBitsPtr_Err
+
     DIBSectionBitsPtr = m_lPtr
     Exit Property
 DIBSectionBitsPtr_Err:
@@ -419,11 +476,17 @@ DIBSectionBitsPtr_Err:
 End Property
 
 Public Sub RandomiseBits(Optional ByVal bGray As Boolean = False)
+
     On Error GoTo RandomiseBits_Err
+
     Dim bDib() As Byte
+
     Dim X      As Long, y As Long
+
     Dim lC     As Long
+
     Dim tSA    As SAFEARRAY2D
+
     Dim xEnd   As Long
 
     ' Get the bits in the from DIB section:
@@ -442,6 +505,7 @@ Public Sub RandomiseBits(Optional ByVal bGray As Boolean = False)
     ' random:
     Randomize Timer
     xEnd = (Width - 1) * 3
+
     If (bGray) Then
 
         For y = 0 To m_tBI.bmiHeader.biHeight - 1
@@ -478,7 +542,9 @@ RandomiseBits_Err:
 End Sub
 
 Public Sub ClearUp()
+
     On Error GoTo ClearUp_Err
+
     If (m_hDC <> 0) Then
         If (m_hDIb <> 0) Then
             SelectObject m_hDC, m_hBmpOld
@@ -503,9 +569,13 @@ ClearUp_Err:
 End Sub
 
 Public Function Resample(ByVal lNewHeight As Long, ByVal lNewWidth As Long) As cDIBSection
+
     On Error GoTo Resample_Err
+
     Dim cDib As cDIBSection
+
     Set cDib = New cDIBSection
+
     If cDib.Create(lNewWidth, lNewHeight) Then
         If (lNewWidth <> m_tBI.bmiHeader.biWidth) Or (lNewHeight <> m_tBI.bmiHeader.biHeight) Then
             ' Change in size, do resample:
@@ -529,10 +599,15 @@ Resample_Err:
 End Function
 
 Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
+
     On Error GoTo ResampleDib_Err
+
     Dim bDibFrom() As Byte
+
     Dim bDibTo()   As Byte
+
     Dim tSAFrom    As SAFEARRAY2D
+
     Dim tSATo      As SAFEARRAY2D
 
     ' Get the bits in the from DIB section:
@@ -562,17 +637,29 @@ Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
     End With
 
     CopyMemory ByVal VarPtrArray(bDibTo()), VarPtr(tSATo), 4
+
     Dim xScale As Single
+
     Dim yScale As Single
+
     Dim X      As Long, y As Long, xEnd As Long, xOut As Long
+
     Dim fX     As Single, fY As Single
+
     Dim ifY    As Long, ifX As Long
+
     Dim dX     As Single, dy As Single
+
     Dim r      As Long, r1 As Single, r2 As Single, r3 As Single, r4 As Single
+
     Dim g      As Long, G1 As Single, g2 As Single, g3 As Single, g4 As Single
+
     Dim b      As Long, b1 As Single, b2 As Single, b3 As Single, b4 As Single
+
     Dim ir1    As Long, ig1 As Long, ib1 As Long
+
     Dim ir2    As Long, ig2 As Long, ib2 As Long
+
     xScale = (Width - 1) / cDibTo.Width
     yScale = (Height - 1) / cDibTo.Height
     xEnd = cDibTo.Width - 1
@@ -611,6 +698,7 @@ Private Function ResampleDib(ByRef cDibTo As cDIBSection) As Boolean
             r = ir1 * (1 - dX) + ir2 * dX
             g = ig1 * (1 - dX) + ig2 * dX
             b = ib1 * (1 - dX) + ib2 * dX
+
             ' Set output:
             If (r < 0) Then r = 0
             If (r > 255) Then r = 255
@@ -643,7 +731,9 @@ ResampleDib_Err:
 End Function
 
 Private Sub Class_Terminate()
+
     On Error GoTo Class_Terminate_Err
+
     ClearUp
     Exit Sub
 Class_Terminate_Err:

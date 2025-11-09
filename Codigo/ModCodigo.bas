@@ -19,6 +19,7 @@ Public TotalWorlds       As Byte
 Public MundoSeleccionado As Byte
 
 Public Type WorldMap
+
     MapIndice() As Integer
     Ancho As Integer
     Alto As Integer
@@ -28,11 +29,17 @@ End Type
 Public Mundo() As WorldMap
 
 Public Sub CargarWorldData()
+
     On Error GoTo Cargarmapsworlddata_Err
+
     Dim i As Integer
+
     Dim j As Byte
+
     MapFile = App.Path & "\..\Recursos\init\mapsworlddata.dat"
+
     Dim Leer As New clsIniManager
+
     Call Leer.Initialize(MapFile)
     TotalWorlds = Val(Leer.GetValue("INIT", "TotalWorlds"))
     ReDim Mundo(1 To TotalWorlds) As WorldMap

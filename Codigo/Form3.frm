@@ -131,8 +131,10 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Command1_Click()
+
     'FrmMain.Timer4.Enabled = True
     On Error GoTo Command1_Click_Err
+
     FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
     FrmMain.mnuGuardarMapa_Click
     Label5.Caption = MapaActual
@@ -147,8 +149,11 @@ Command1_Click_Err:
 End Sub
 
 Public Sub LogError(Desc As String)
+
     On Error GoTo ErrHandler
+
     Dim nfile As Integer
+
     nfile = FreeFile ' obtenemos un canal
     Open App.Path & "\logs\errores.log" For Append Shared As #nfile
     Print #nfile, Date & " " & Time & " " & Desc
@@ -159,14 +164,20 @@ ErrHandler:
 End Sub
 
 Public Sub HacerTranslados()
+
     On Error GoTo HacerTranslados_Err
+
     Label5.Caption = MapaActual
+
     Dim X As Integer
+
     Dim y As Integer
+
     'Izquierda
     X = 13
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -178,6 +189,7 @@ Public Sub HacerTranslados()
     y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -189,6 +201,7 @@ Public Sub HacerTranslados()
     X = 88
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -200,6 +213,7 @@ Public Sub HacerTranslados()
     y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -207,9 +221,11 @@ Public Sub HacerTranslados()
         End If
 
     Next
+
     If Superior.Value = vbChecked Then
         If CLng(Label2.Caption) = 0 Then
             Label2.Caption = MapData(49, 10).TileExit.Map
+
             If CLng(Label2.Caption) = 0 Then
                 Call LogError("Mapa " & Label5.Caption & " sin translado")
                 MsgBox "arriba cancelado con dos intentos"
@@ -225,6 +241,7 @@ Public Sub HacerTranslados()
         SeleccionIY = 10
         SeleccionFY = 21
         Call CopiarSeleccion
+
         If FileExist(PATH_Save & NameMap_Save & CLng(Label2.Caption) & ".csm", vbArchive) = True Then
             Call modMapIO.NuevoMapa
             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label2.Caption) & ".csm"
@@ -238,9 +255,11 @@ Public Sub HacerTranslados()
         Call PegarSeleccion
         Call modEdicion.Bloquear_Bordes
         FrmMain.mnuGuardarMapa_Click
+
         'Call Form_Load
         If CLng(Label4.Caption) = 0 Then
             Label4.Caption = MapData(49, 91).TileExit.Map
+
             If CLng(Label4.Caption) = 0 Then
                 Call LogError("Mapa " & Label5.Caption & " sin translado")
                 Exit Sub
@@ -263,6 +282,7 @@ Public Sub HacerTranslados()
     X = 13
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -274,6 +294,7 @@ Public Sub HacerTranslados()
     y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -285,6 +306,7 @@ Public Sub HacerTranslados()
     X = 88
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -296,6 +318,7 @@ Public Sub HacerTranslados()
     y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -303,9 +326,11 @@ Public Sub HacerTranslados()
         End If
 
     Next
+
     If Inferior.Value = vbChecked Then
         If CLng(Label4.Caption) = 0 Then
             Label4.Caption = MapData(49, 91).TileExit.Map
+
             If CLng(Label4.Caption) = 0 Then
                 Call LogError("Mapa " & Label5.Caption & " sin translado")
                 MsgBox "Abajo cancelado con dos intentos"
@@ -321,6 +346,7 @@ Public Sub HacerTranslados()
         SeleccionIY = 81
         SeleccionFY = 89
         Call CopiarSeleccion
+
         If FileExist(PATH_Save & NameMap_Save & CLng(Label4.Caption) & ".csm", vbArchive) = True Then
             Call modMapIO.NuevoMapa
             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label4.Caption) & ".csm"
@@ -335,6 +361,7 @@ Public Sub HacerTranslados()
         Call modEdicion.Bloquear_Bordes
         FrmMain.mnuGuardarMapa_Click
         Call Form_Load
+
         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
             Call modMapIO.NuevoMapa
             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
@@ -349,6 +376,7 @@ Public Sub HacerTranslados()
     X = 13
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -360,6 +388,7 @@ Public Sub HacerTranslados()
     y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -371,6 +400,7 @@ Public Sub HacerTranslados()
     X = 88
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -382,6 +412,7 @@ Public Sub HacerTranslados()
     y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -389,9 +420,11 @@ Public Sub HacerTranslados()
         End If
 
     Next
+
     If Derecho.Value = vbChecked Then
         If CLng(Label3.Caption) = 0 Then
             Label3.Caption = MapData(88, 49).TileExit.Map
+
             If CLng(Label3.Caption) = 0 Then
                 Call LogError("Mapa " & Label5.Caption & " sin translado")
                 MsgBox "Derecha cancelado con dos intentos"
@@ -407,6 +440,7 @@ Public Sub HacerTranslados()
         SeleccionIY = 1
         SeleccionFY = 100
         Call CopiarSeleccion
+
         If FileExist(PATH_Save & NameMap_Save & CLng(Label3.Caption) & ".csm", vbArchive) = True Then
             Call modMapIO.NuevoMapa
             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label3.Caption) & ".csm"
@@ -420,6 +454,7 @@ Public Sub HacerTranslados()
         Call PegarSeleccion
         Call modEdicion.Bloquear_Bordes
         FrmMain.mnuGuardarMapa_Click
+
         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
             Call modMapIO.NuevoMapa
             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
@@ -434,6 +469,7 @@ Public Sub HacerTranslados()
     X = 13
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -445,6 +481,7 @@ Public Sub HacerTranslados()
     y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -456,6 +493,7 @@ Public Sub HacerTranslados()
     X = 88
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -467,6 +505,7 @@ Public Sub HacerTranslados()
     y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label4.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -474,9 +513,11 @@ Public Sub HacerTranslados()
         End If
 
     Next
+
     If Izquierdo.Value = vbChecked Then
         If CLng(Label1.Caption) = 0 Then
             Label1.Caption = MapData(12, 49).TileExit.Map
+
             If CLng(Label1.Caption) = 0 Then
                 Call LogError("Mapa " & Label5.Caption & " sin translado")
                 MsgBox "Izquierda cancelado con dos intentos"
@@ -492,6 +533,7 @@ Public Sub HacerTranslados()
         SeleccionIY = 1
         SeleccionFY = 100
         Call CopiarSeleccion
+
         If FileExist(PATH_Save & NameMap_Save & CLng(Label1.Caption) & ".csm", vbArchive) = True Then
             Call modMapIO.NuevoMapa
             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label1.Caption) & ".csm"
@@ -505,6 +547,7 @@ Public Sub HacerTranslados()
         Call PegarSeleccion
         Call modEdicion.Bloquear_Bordes
         FrmMain.mnuGuardarMapa_Click
+
         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
             Call modMapIO.NuevoMapa
             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
@@ -526,15 +569,21 @@ HacerTranslados_Err:
 End Sub
 
 Private Sub Form_Load()
+
     On Error GoTo Form_Load_Err
+
     Dim X           As Integer
+
     Dim y           As Integer
+
     Dim ObtenerMapa As String
+
     ObtenerMapa = FrmMain.MapPest(4).Caption
     Label5.Caption = ReadField(3, ObtenerMapa, Asc("a"))
     X = 13
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label1.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -545,6 +594,7 @@ Private Sub Form_Load()
     y = 10
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label2.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -555,6 +605,7 @@ Private Sub Form_Load()
     X = 88
 
     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label3.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -565,6 +616,7 @@ Private Sub Form_Load()
     y = 91
 
     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             Label4.Caption = MapData(X, y).TileExit.Map
             Exit For

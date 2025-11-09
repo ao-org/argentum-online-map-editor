@@ -243,12 +243,17 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+
 Private Const TILE_SIZE = 27
 
 Public Sub cmdCommand1_Click()
+
     Dim precarga As Picture
+
     Dim Pos_x    As Integer
+
     Dim Pos_y    As Integer
+
     'de donde saco los mapas?
     Dim i        As Integer
 
@@ -256,6 +261,7 @@ Public Sub cmdCommand1_Click()
         Set precarga = LoadPicture(App.Path & "\render\mapa" & Mundo(MundoSeleccionado).MapIndice(i) & ".bmp")
         Picture1.PaintPicture precarga, Pos_x, Pos_y
         Pos_x = Pos_x + TILE_SIZE
+
         If i Mod Mundo(MundoSeleccionado).Ancho = 0 Then
             Pos_y = Pos_y + TILE_SIZE
             Pos_x = 0
@@ -267,7 +273,9 @@ Public Sub cmdCommand1_Click()
 End Sub
 
 Private Sub cmdExportarPlano_Click()
+
     Dim Imagen As IPictureDisp
+
     Set Imagen = Picture1.image
     SavePicture Imagen, App.Path & "\recursos\exportacion\mapa" & MundoSeleccionado & ".bmp"
     SavePicture Imagen, App.Path & "\..\Recursos\interface\mapa" & MundoSeleccionado & ".bmp"
@@ -277,9 +285,13 @@ Private Sub cmdExportarPlano_Click()
 End Sub
 
 Private Sub cmdGrabarWorldData_Click()
+
     Dim i       As Integer
+
     Dim j       As Byte
+
     Dim Manager As clsIniManager
+
     Set Manager = New clsIniManager
     Call Manager.Initialize(MapFile)
     Call Manager.ChangeValue("INIT", "TotalWorlds", TotalWorlds)
@@ -330,6 +342,7 @@ Private Sub Form_MouseDown(Button As Integer, Shift As Integer, X As Single, y A
 End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+
     If HuboCambios Then
         If MsgBox("¡No se han guardado los cambios!" & vbNewLine & "¿Seguro desea salir?", vbYesNo, "¡NO SE GUARDO!") = vbNo Then
             Cancel = True
@@ -340,14 +353,15 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
 
 End Sub
 
-Private Sub Picture1_MouseDown(Button As Integer, _
-                               Shift As Integer, _
-                               X As Single, _
-                               y As Single)
+Private Sub Picture1_MouseDown(Button As Integer, Shift As Integer, X As Single, y As Single)
     lblAllies.visible = True
+
     Dim POSX As Integer
+
     Dim PosY As Integer
+
     Dim Mapa As Integer
+
     MouseBoton = Button
     MouseShift = Shift
     ' Para obtener las coordenadas (x, y) del "slot" divido la posición del cursor
@@ -363,6 +377,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
     lblAllies.Left = POSX
     lblmapa.Caption = "Mundo Nº: " & MundoSeleccionado & " - Mapa: " & Mundo(MundoSeleccionado).MapIndice(Mapa)
     lblMapanumero.Caption = Mundo(MundoSeleccionado).MapIndice(Mapa)
+
     If MouseBoton = 4 Then
         If MapInfo.Changed = 1 Then
             If MsgBox("El" & (FrmMain.MapPest(4).Caption) & MSGMod, vbExclamation + vbYesNo) = vbYes Then
@@ -374,6 +389,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
 
         Mapa = lblMapanumero.Caption
         FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
+
         If FileExist(FileName, vbArchive) = False Then Exit Sub
         Call modMapIO.NuevoMapa
         DoEvents
@@ -433,6 +449,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
 
     If Button = 2 Then
         NuevoIndice = InputBox("Ingrese nuevo indice de mapa:")
+
         If IsNumeric(NuevoIndice) Then
             Mundo(MundoSeleccionado).MapIndice(Mapa) = NuevoIndice
             Call cmdCommand1_Click
@@ -446,10 +463,7 @@ Private Sub Picture1_MouseDown(Button As Integer, _
 
 End Sub
 
-Private Sub picture1_MouseMove(Button As Integer, _
-                               Shift As Integer, _
-                               X As Single, _
-                               y As Single)
+Private Sub picture1_MouseMove(Button As Integer, Shift As Integer, X As Single, y As Single)
 
     ' picture1.ScaleWidth = 432
     ' picture1.ScaleHeight = 594

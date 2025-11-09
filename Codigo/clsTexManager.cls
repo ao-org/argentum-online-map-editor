@@ -12,9 +12,11 @@ Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
 Option Explicit
+
 Const HASH_TABLE_SIZE As Long = 337
 
 Private Type SURFACE_ENTRY_DYN
+
     FileName As Integer
     UltimoAcceso As Long
     texture As Direct3DTexture8
@@ -25,27 +27,37 @@ Private Type SURFACE_ENTRY_DYN
 End Type
 
 Private Type HashNode
+
     surfaceCount As Integer
     SurfaceEntry() As SURFACE_ENTRY_DYN
 
 End Type
 
 Private TexList(HASH_TABLE_SIZE - 1) As HashNode
+
 Private mD3D                         As D3DX8
+
 Private device                       As Direct3DDevice8
+
 Private mMaxEntries                  As Integer
+
 Private mCantidadGraficos            As Integer
+
 Private mFreeMemoryBytes             As Currency
+
 Private Declare Function GetTickCount Lib "kernel32" () As Long
 
 Private Sub Class_Terminate()
+
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/04/2005
     '
     '**************************************************************
     On Error GoTo Class_Terminate_Err
+
     Dim i As Long
+
     Dim j As Long
 
     'Destroy every surface in memory
@@ -72,10 +84,10 @@ Class_Terminate_Err:
 
 End Sub
 
-Public Function GetTexture(ByVal FileName As Integer, _
-                           ByRef textwidth As Long, _
-                           ByRef textheight As Long) As Direct3DTexture8
+Public Function GetTexture(ByVal FileName As Integer, ByRef textwidth As Long, ByRef textheight As Long) As Direct3DTexture8
+
     On Error GoTo GetTexture_Err
+
     If FileName = 0 Then
         Debug.Print "0 GRH ATMPT TO BE LOADED"
         Exit Function
@@ -88,6 +100,7 @@ Public Function GetTexture(ByVal FileName As Integer, _
     With TexList(FileName Mod HASH_TABLE_SIZE)
 
         For i = 1 To .surfaceCount
+
             If .SurfaceEntry(i).FileName = FileName Then
                 .SurfaceEntry(i).UltimoAcceso = GetTickCount
                 textwidth = .SurfaceEntry(i).texture_width
@@ -111,15 +124,15 @@ GetTexture_Err:
 
 End Function
 
-Public Function Init(ByRef D3D8 As D3DX8, _
-                     ByRef d3d_device As Direct3DDevice8, _
-                     ByVal MaxMemory As Long) As Boolean
+Public Function Init(ByRef D3D8 As D3DX8, ByRef d3d_device As Direct3DDevice8, ByVal MaxMemory As Long) As Boolean
+
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/04/2005
     '
     '**************************************************************
     On Error GoTo Init_Err
+
     mCantidadGraficos = 0
     'Seteamos el objeto
     Set mD3D = D3D8
@@ -135,16 +148,19 @@ Init_Err:
 End Function
 
 Public Sub MostrarHUDTexturas()
+
     Dim totalMemoria As Currency
+
     Dim usoActual    As Currency
+
     Dim porcentaje   As Double
+
     Dim texto        As String
+
     totalMemoria = 512@ * 1024@ * 1024@ ' 512 MB
     usoActual = CalcularUsoMemoria()
     porcentaje = (usoActual / totalMemoria) * 100
-    texto = "Texturas activas: " & ContarTexturas() & vbCrLf & _
-       "Memoria : " & Format$(usoActual / 1024 / 1024, "0.00") & " MB (" & _
-       Format$(porcentaje, "0.0") & "%)"
+    texto = "Texturas activas: " & ContarTexturas() & vbCrLf & "Memoria : " & Format$(usoActual / 1024 / 1024, "0.00") & " MB (" & Format$(porcentaje, "0.0") & "%)"
 
     With FrmMain.lblHUD
         .Caption = texto
@@ -168,6 +184,7 @@ Public Sub MostrarHUDTexturas()
 End Sub
 
 Private Function ContarTexturas() As Long
+
     Dim i As Long
 
     For i = 0 To HASH_TABLE_SIZE - 1
@@ -177,17 +194,24 @@ Private Function ContarTexturas() As Long
 End Function
 
 ' Sub mejorado: CrearGrafico - Con manejo progresivo de memoria
-Private Function CrearGrafico(ByVal Archivo As Integer, _
-                              ByRef texwidth As Long, _
-                              ByRef textheight As Long) As Direct3DTexture8
+Private Function CrearGrafico(ByVal Archivo As Integer, ByRef texwidth As Long, ByRef textheight As Long) As Direct3DTexture8
+
     On Error GoTo ErrHandler
+
     Dim surface_desc As D3DSURFACE_DESC
+
     Dim texture_info As D3DXIMAGE_INFO
+
     Dim Index        As Integer
+
     Dim PathToFile   As String
+
     Dim bytArr()     As Byte
+
     Dim intento      As Integer
+
     Dim memoriaAntes As Currency, memoriaMax As Currency
+
     Index = Archivo Mod HASH_TABLE_SIZE
     ' Valor de memoria máxima permitida (ajustable a 512 MB en Currency)
     memoriaMax = 512@ * 1024@ * 1024@ ' 512 MB en bytes
@@ -197,6 +221,7 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
 
         ' Si ya hay muchas texturas, empezar a liberar desde el inicio
         Do While .surfaceCount >= 1000 Or CalcularUsoMemoria() >= memoriaMax * 0.8
+
             If Not RemoveLRU Then Exit Function
         Loop
         .surfaceCount = .surfaceCount + 1
@@ -206,6 +231,7 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
             .FileName = Archivo
             .UltimoAcceso = GetTickCount
             #If Compresion = 1 Then
+
                 If Not Extract_File_EX(Graphics, App.Path & "\..\Recursos\OUTPUT\", LTrim(str(Archivo)) & ".png", bytArr) Then
                     Err.Description = "¡No se puede cargar el archivo comprimido #" & Archivo & "!"
                     GoTo ErrHandler
@@ -213,16 +239,19 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
                 End If
 
                 For intento = 1 To 10
+
                     On Error Resume Next
-                    Set .texture = mD3D.CreateTextureFromFileInMemoryEx(device, bytArr(0), UBound(bytArr) + 1, _
-                       D3DX_DEFAULT, D3DX_DEFAULT, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, _
-                       D3DX_FILTER_NONE, D3DX_FILTER_NONE, &HFF000000, texture_info, ByVal 0)
+
+                    Set .texture = mD3D.CreateTextureFromFileInMemoryEx(device, bytArr(0), UBound(bytArr) + 1, D3DX_DEFAULT, D3DX_DEFAULT, 1, 0, D3DFMT_A8R8G8B8, _
+                            D3DPOOL_MANAGED, D3DX_FILTER_NONE, D3DX_FILTER_NONE, &HFF000000, texture_info, ByVal 0)
+
                     If Err.Number = 0 And Not .texture Is Nothing Then Exit For
                     Err.Clear: Call RemoveLRU: DoEvents
                 Next intento
 
             #Else
                 PathToFile = App.Path & "\..\Recursos\Graficos\" & LTrim(str(Archivo)) & ".png"
+
                 If Not FileExist(PathToFile, vbArchive) Then
                     Err.Description = "¡No se puede cargar el archivo #" & Archivo & "!"
                     GoTo ErrHandler
@@ -236,15 +265,18 @@ Private Function CrearGrafico(ByVal Archivo As Integer, _
                 End If
 
                 For intento = 1 To 10
+
                     On Error Resume Next
-                    Set .texture = mD3D.CreateTextureFromFileEx(device, PathToFile, D3DX_DEFAULT, D3DX_DEFAULT, 1, 0, _
-                       D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_FILTER_NONE, D3DX_FILTER_NONE, _
-                       &HFF000000, texture_info, ByVal 0)
+
+                    Set .texture = mD3D.CreateTextureFromFileEx(device, PathToFile, D3DX_DEFAULT, D3DX_DEFAULT, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED, D3DX_FILTER_NONE, _
+                            D3DX_FILTER_NONE, &HFF000000, texture_info, ByVal 0)
+
                     If Err.Number = 0 And Not .texture Is Nothing Then Exit For
                     Err.Clear: Call RemoveLRU: DoEvents
                 Next intento
 
             #End If
+
             If .texture Is Nothing Then
                 Err.Description = "No se pudo crear la textura tras liberar memoria."
                 GoTo ErrHandler
@@ -274,6 +306,7 @@ End Function
 
 ' Devuelve cuántos bytes se están usando en texturas actualmente
 Private Function CalcularUsoMemoria() As Currency
+
     Dim i As Long, j As Long, total As Currency
 
     For i = 0 To HASH_TABLE_SIZE - 1
@@ -293,18 +326,26 @@ Private Function CalcularUsoMemoria() As Currency
 End Function
 
 Private Function RemoveLRU() As Boolean
+
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 3/06/2006
     'Removes the Least Recently Used surface to make some room for new ones
     '**************************************************************
     On Error GoTo RemoveLRU_Err
+
     Dim LRUi         As Long
+
     Dim LRUj         As Long
+
     Dim LRUtime      As Long
+
     Dim i            As Long
+
     Dim j            As Long
+
     Dim surface_desc As D3DSURFACE_DESC
+
     LRUtime = GetTickCount
     RemoveLRU = False ' Por defecto
 
@@ -312,9 +353,11 @@ Private Function RemoveLRU() As Boolean
     For i = 0 To HASH_TABLE_SIZE - 1
 
         With TexList(i)
+
             If .surfaceCount = 0 Then GoTo ContinueFor
 
             For j = 1 To .surfaceCount
+
                 If LRUtime > .SurfaceEntry(j).UltimoAcceso Then
                     LRUi = i
                     LRUj = j
@@ -330,6 +373,7 @@ ContinueFor:
     Next i
 
     Debug.Print "Removida textura: index=" & LRUi & ", entrada=" & LRUj
+
     ' Si no se encontró nada válido
     If TexList(LRUi).surfaceCount = 0 Or LRUj = 0 Then
         Debug.Print "No se encontró ninguna textura para liberar (RemoveLRU)"
@@ -352,6 +396,7 @@ ContinueFor:
         Next j
 
         .surfaceCount = .surfaceCount - 1
+
         If .surfaceCount > 0 Then
             ReDim Preserve .SurfaceEntry(1 To .surfaceCount) As SURFACE_ENTRY_DYN
         Else

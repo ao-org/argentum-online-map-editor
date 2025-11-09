@@ -158,17 +158,20 @@ Attribute VB_Exposed = False
 'for more information about ORE please visit http://www.baronsoft.com/
 '**************************************************************
 Option Explicit
+
 Private MidiActual As String
 
 ''
 ' Aplica la Musica seleccionada y oculta la ventana
 '
 Private Sub cmdAplicarYCerrar_Click()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
     '*************************************************
     On Error Resume Next
+
     If Len(MidiActual) >= 5 Then
         MapInfo.Music = Left(MidiActual, Len(MidiActual) - 4)
         frmMapInfo.txtMapMusica.Text = MapInfo.Music
@@ -185,11 +188,13 @@ End Sub
 ' Oculta la ventana
 '
 Private Sub cmdCerrar_Click()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo cmdCerrar_Click_Err
+
     Me.Hide
     Exit Sub
 cmdCerrar_Click_Err:
@@ -203,11 +208,13 @@ End Sub
 ' Detiene la Musica que se encuentra Reproduciendo
 '
 Private Sub cmdDetener_Click()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo cmdDetener_Click_Err
+
     cmdEscuchar.Enabled = True
     cmdDetener.Enabled = False
     Play = False
@@ -223,11 +230,13 @@ End Sub
 ' Inicia la reproduccion de la Musica Seleccionada
 '
 Private Sub cmdEscuchar_Click()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo cmdEscuchar_Click_Err
+
     cmdDetener.Enabled = True
     cmdEscuchar.Enabled = False
     Play = True
@@ -243,13 +252,16 @@ End Sub
 ' Selecciona una nueva Musica del listado
 '
 Private Sub fleMusicas_Click()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo fleMusicas_Click_Err
+
     MidiActual = fleMusicas.List(fleMusicas.ListIndex)
     cmdAplicarYCerrar.Enabled = True
+
     If Play = False Then cmdEscuchar.Enabled = True
     Exit Sub
 fleMusicas_Click_Err:

@@ -37,6 +37,7 @@ Attribute VB_Name = "modCompression"
 '   - First Release
 '*****************************************************************
 Option Explicit
+
 Private Declare Function GetDiskFreeSpace _
                 Lib "kernel32" _
                 Alias "GetDiskFreeSpaceExA" (ByVal lpRootPathName As String, _
@@ -47,6 +48,7 @@ Private Declare Function GetDiskFreeSpace _
 'This structure will describe our binary file's
 'size and number of contained files
 Public Type FILEHEADER
+
     lngFileSize As Long                 'How big is this file? (Used to check integrity)
     intNumFiles As Integer              'How many files are inside?
 
@@ -55,6 +57,7 @@ End Type
 'This structure will describe each file contained
 'in our binary file
 Public Type INFOHEADER
+
     lngFileStart As Long            'Where does the chunk start?
     lngFileSize As Long             'How big is this chunk of stored data?
     strFileName As String * 32      'What's the name of the file this data came from?
@@ -63,6 +66,7 @@ Public Type INFOHEADER
 End Type
 
 Public Enum resource_file_type
+
     Graphics
     Midi
     MP3
@@ -75,38 +79,44 @@ Public Enum resource_file_type
 End Enum
 
 Private Const GRAPHIC_PATH   As String = "\Graficos\"
+
 Private Const MIDI_PATH      As String = "\Midi\"
+
 Private Const MP3_PATH       As String = "\Mp3\"
+
 Private Const WAV_PATH       As String = "\Wav\"
+
 Private Const INTERFACE_PATH As String = "\Interface\"
+
 Private Const SCRIPT_PATH    As String = "\Init\"
+
 Private Const PATCH_PATH     As String = "\Patches\"
+
 Private Const OUTPUT_PATH    As String = "\Output\"
+
 Private Const MAP_PATH       As String = "\Mapas\"
-Private Declare Function Compress _
-                Lib "zlib.dll" _
-                Alias "compress" (dest As Any, _
-                                  destLen As Any, _
-                                  src As Any, _
-                                  ByVal srcLen As Long) As Long
-Private Declare Function UnCompress _
-                Lib "zlib.dll" _
-                Alias "uncompress" (dest As Any, _
-                                    destLen As Any, _
-                                    src As Any, _
-                                    ByVal srcLen As Long) As Long
+
+Private Declare Function Compress Lib "zlib.dll" Alias "compress" (dest As Any, destLen As Any, src As Any, ByVal srcLen As Long) As Long
+
+Private Declare Function UnCompress Lib "zlib.dll" Alias "uncompress" (dest As Any, destLen As Any, src As Any, ByVal srcLen As Long) As Long
 
 Private Sub Compress_Data(ByRef data() As Byte)
+
     '*****************************************************************
     'Author: Juan Martín Dotuyo Dodero
     'Last Modify Date: 10/13/2004
     'Compresses binary data avoiding data loses
     '*****************************************************************
     On Error GoTo Compress_Data_Err
+
     Dim Dimensions As Long
+
     Dim DimBuffer  As Long
+
     Dim BufTemp()  As Byte
+
     Dim loopc      As Long
+
     Dimensions = UBound(data) + 1
     ' The worst case scenario, compressed info is 1.06 times the original - see zlib's doc for more info.
     DimBuffer = Dimensions * 1.06
@@ -126,13 +136,16 @@ Compress_Data_Err:
 End Sub
 
 Private Sub Decompress_Data(ByRef data() As Byte, ByVal OrigSize As Long)
+
     '*****************************************************************
     'Author: Juan Martín Dotuyo Dodero
     'Last Modify Date: 10/13/2004
     'Decompresses binary data
     '*****************************************************************
     On Error GoTo Decompress_Data_Err
+
     Dim BufTemp() As Byte
+
     ReDim BufTemp(OrigSize - 1)
     Call UnCompress(BufTemp(0), OrigSize, data(0), UBound(data) + 1)
     ReDim data(OrigSize - 1)
@@ -146,29 +159,38 @@ Decompress_Data_Err:
 
 End Sub
 
-Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
-                                  ByVal resource_path As String, _
-                                  Optional ByVal UseOutputFolder As Boolean = False) As Boolean
+Public Function Extract_All_Files(ByVal file_type As resource_file_type, ByVal resource_path As String, Optional ByVal UseOutputFolder As Boolean = False) As Boolean
+
     '*****************************************************************
     'Author: Juan Martín Dotuyo Dodero
     'Last Modify Date: 10/13/2004
     'Extracts all files from a resource file
     '*****************************************************************
     On Error GoTo Extract_All_Files_Err
+
     Dim loopc          As Long
+
     Dim SourceFilePath As String
+
     Dim OutputFilePath As String
+
     Dim SourceFile     As Integer
+
     Dim SourceData()   As Byte
+
     Dim FileHead       As FILEHEADER
+
     Dim InfoHead()     As INFOHEADER
+
     Dim handle         As Integer
+
     'Set up the error handler
     On Local Error GoTo ErrHandler
 
     Select Case file_type
 
         Case Graphics
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "Graficos.rao"
             Else
@@ -179,6 +201,7 @@ Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
             OutputFilePath = resource_path & GRAPHIC_PATH
 
         Case Midi
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "Midi.rao"
             Else
@@ -189,6 +212,7 @@ Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
             OutputFilePath = resource_path & MIDI_PATH
 
         Case MP3
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "MP3.rao"
             Else
@@ -199,6 +223,7 @@ Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
             OutputFilePath = resource_path & MP3_PATH
 
         Case Wav
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "Sounds.rao"
             Else
@@ -209,6 +234,7 @@ Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
             OutputFilePath = resource_path & WAV_PATH
 
         Case Scripts
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "init.rao"
             Else
@@ -219,6 +245,7 @@ Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
             OutputFilePath = resource_path & SCRIPT_PATH
 
         Case Interface
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "Interface.rao"
             Else
@@ -229,6 +256,7 @@ Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
             OutputFilePath = resource_path & INTERFACE_PATH
 
         Case Maps
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "mapas.rao"
             Else
@@ -248,6 +276,7 @@ Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
     Open SourceFilePath For Binary Access Read Lock Write As SourceFile
     'Extract the FILEHEADER
     Get SourceFile, 1, FileHead
+
     'Check the file for validity
     If LOF(SourceFile) <> FileHead.lngFileSize Then
         MsgBox "Resource file " & SourceFilePath & " seems to be corrupted.", , "Error"
@@ -264,6 +293,7 @@ Public Function Extract_All_Files(ByVal file_type As resource_file_type, _
 
     'Extract all of the files from the binary file
     For loopc = 0 To UBound(InfoHead)
+
         'Check if there is enough memory
         If InfoHead(loopc).lngFileSizeUncompressed > General_Drive_Get_Free_Bytes(Left(App.Path, 3)) Then
             MsgBox "There is not enough free memory to continue extracting files."
@@ -306,40 +336,66 @@ Extract_All_Files_Err:
 
 End Function
 
-Public Function Extract_Patch(ByVal resource_path As String, _
-                              ByVal file_name As String) As Boolean
+Public Function Extract_Patch(ByVal resource_path As String, ByVal file_name As String) As Boolean
+
     '*****************************************************************
     'Author: Juan Martín Dotuyo Dodero
     'Last Modify Date: 10/13/2004
     'Comrpesses all files to a resource file
     '*****************************************************************
     On Error GoTo Extract_Patch_Err
+
     Dim loopc           As Long
+
     Dim LoopC2          As Long
+
     Dim LoopC3          As Long
+
     Dim OutputFile      As Integer
+
     Dim UpdatedFile     As Integer
+
     Dim SourceFilePath  As String
+
     Dim SourceFile      As Integer
+
     Dim SourceData()    As Byte
+
     Dim ResFileHead     As FILEHEADER
+
     Dim ResInfoHead()   As INFOHEADER
+
     Dim UpdatedInfoHead As INFOHEADER
+
     Dim FileHead        As FILEHEADER
+
     Dim InfoHead()      As INFOHEADER
+
     Dim RequiredSpace   As Currency
+
     Dim FileExtension   As String
+
     Dim DataOffset      As Long
+
     Dim OutputFilePath  As String
+
     'Done flags
     Dim bmp_done        As Boolean
+
     Dim wav_done        As Boolean
+
     Dim mid_done        As Boolean
+
     Dim mp3_done        As Boolean
+
     Dim exe_done        As Boolean
+
     Dim gui_done        As Boolean
+
     Dim ind_done        As Boolean
+
     Dim dat_done        As Boolean
+
     '************************************************************************************************
     'This is similar to Extract, but has some small differences to make sure what is being updated
     '************************************************************************************************
@@ -351,6 +407,7 @@ Public Function Extract_Patch(ByVal resource_path As String, _
     Open SourceFilePath For Binary Access Read Lock Write As SourceFile
     'Extract the FILEHEADER
     Get SourceFile, 1, FileHead
+
     'Check the file for validity
     If LOF(SourceFile) <> FileHead.lngFileSize Then
         MsgBox "Resource file " & SourceFilePath & " seems to be corrupted.", , "Error"
@@ -382,42 +439,49 @@ Public Function Extract_Patch(ByVal resource_path As String, _
         Select Case LCase(Right(Trim(InfoHead(loopc).strFileName), 3))
 
             Case Is = "bmp"
+
                 If bmp_done Then GoTo EndMainLoop
                 FileExtension = "bmp"
                 OutputFilePath = resource_path & "\Graficos.rao"
                 bmp_done = True
 
             Case Is = "mid"
+
                 If mid_done Then GoTo EndMainLoop
                 FileExtension = "mid"
                 OutputFilePath = resource_path & "\MIDI.rao"
                 mid_done = True
 
             Case Is = "mp3"
+
                 If mp3_done Then GoTo EndMainLoop
                 FileExtension = "mp3"
                 OutputFilePath = resource_path & "\MP3.rao"
                 mp3_done = True
 
             Case Is = "wav"
+
                 If wav_done Then GoTo EndMainLoop
                 FileExtension = "wav"
                 OutputFilePath = resource_path & "\Sounds.rao"
                 wav_done = True
 
             Case Is = "gif"
+
                 If gui_done Then GoTo EndMainLoop
                 FileExtension = "gif"
                 OutputFilePath = resource_path & "\Interface.rao"
                 gui_done = True
 
             Case Is = "ind"
+
                 If ind_done Then GoTo EndMainLoop
                 FileExtension = "ind"
                 OutputFilePath = resource_path & "\Init.rao"
                 ind_done = True
 
             Case Is = "dat"
+
                 If dat_done Then GoTo EndMainLoop
                 FileExtension = "dat"
                 OutputFilePath = resource_path & "\Init.rao"
@@ -436,10 +500,12 @@ Public Function Extract_Patch(ByVal resource_path As String, _
 
         'Check how many of the files are new, and how many are replacements
         For LoopC2 = loopc To UBound(InfoHead())
+
             If LCase$(Right$(Trim$(InfoHead(LoopC2).strFileName), 3)) = FileExtension Then
 
                 'Look for same name in the resource file
                 For LoopC3 = 0 To UBound(ResInfoHead())
+
                     If ResInfoHead(LoopC3).strFileName = InfoHead(LoopC2).strFileName Then
                         Exit For
 
@@ -475,6 +541,7 @@ Public Function Extract_Patch(ByVal resource_path As String, _
         For LoopC3 = 0 To UBound(ResInfoHead())
 
             Do While LoopC2 <= UBound(InfoHead())
+
                 If LCase$(ResInfoHead(LoopC3).strFileName) < LCase$(InfoHead(LoopC2).strFileName) Then Exit Do
                 If LCase$(Right$(Trim$(InfoHead(LoopC2).strFileName), 3)) = FileExtension Then
                     'Copy the info head data
@@ -489,6 +556,7 @@ Public Function Extract_Patch(ByVal resource_path As String, _
 
                 LoopC2 = LoopC2 + 1
             Loop
+
             'If the file was replaced in the patch, we skip it
             If LoopC2 Then
                 If LCase$(ResInfoHead(LoopC3).strFileName) <= LCase$(InfoHead(LoopC2 - 1).strFileName) Then GoTo EndLoop
@@ -506,6 +574,7 @@ EndLoop:
 
         'If there was any file in the patch that would go in the bottom of the list we put it now
         For LoopC2 = LoopC2 To UBound(InfoHead())
+
             If LCase$(Right$(Trim$(InfoHead(LoopC2).strFileName), 3)) = FileExtension Then
                 'Copy the info head data
                 UpdatedInfoHead = InfoHead(LoopC2)
@@ -524,6 +593,7 @@ EndLoop:
         For LoopC3 = 0 To UBound(ResInfoHead())
 
             Do While LoopC2 <= UBound(InfoHead())
+
                 If LCase$(ResInfoHead(LoopC3).strFileName) < LCase$(InfoHead(LoopC2).strFileName) Then Exit Do
                 If LCase$(Right$(Trim$(InfoHead(LoopC2).strFileName), 3)) = FileExtension Then
                     'Get the compressed data
@@ -535,6 +605,7 @@ EndLoop:
 
                 LoopC2 = LoopC2 + 1
             Loop
+
             'If the file was replaced in the patch, we skip it
             If LoopC2 Then
                 If LCase$(ResInfoHead(LoopC3).strFileName) <= LCase$(InfoHead(LoopC2 - 1).strFileName) Then GoTo EndLoop2
@@ -550,6 +621,7 @@ EndLoop2:
 
         'If there was any file in the patch that would go in the bottom of the lsit we put it now
         For LoopC2 = LoopC2 To UBound(InfoHead())
+
             If LCase$(Right$(Trim$(InfoHead(LoopC2).strFileName), 3)) = FileExtension Then
                 'Get the compressed data
                 ReDim SourceData(InfoHead(LoopC2).lngFileSize - 1)
@@ -589,27 +661,39 @@ Extract_Patch_Err:
 
 End Function
 
-Public Function Compress_Files(ByVal file_type As resource_file_type, _
-                               ByVal resource_path As String, _
-                               ByVal dest_path As String) As Boolean
+Public Function Compress_Files(ByVal file_type As resource_file_type, ByVal resource_path As String, ByVal dest_path As String) As Boolean
+
     '*****************************************************************
     'Author: Juan Martín Dotuyo Dodero
     'Last Modify Date: 10/13/2004
     'Comrpesses all files to a resource file
     '*****************************************************************
     On Error GoTo Compress_Files_Err
+
     Dim SourceFilePath      As String
+
     Dim SourceFileExtension As String
+
     Dim OutputFilePath      As String
+
     Dim SourceFile          As Long
+
     Dim OutputFile          As Long
+
     Dim SourceFileName      As String
+
     Dim SourceData()        As Byte
+
     Dim FileHead            As FILEHEADER
+
     Dim InfoHead()          As INFOHEADER
+
     Dim FileNames()         As String
+
     Dim lngFileStart        As Long
+
     Dim loopc               As Long
+
     'Set up the error handler
     On Local Error GoTo ErrHandler
 
@@ -670,6 +754,7 @@ Public Function Compress_Files(ByVal file_type As resource_file_type, _
         'Search new file
         SourceFileName = Dir$()
     Wend
+
     'If we found none, be can't compress a thing, so we exit
     If FileHead.intNumFiles = 0 Then
         MsgBox "There are no files of extension " & SourceFileExtension & " in " & SourceFilePath & ".", , "Error"
@@ -681,6 +766,7 @@ Public Function Compress_Files(ByVal file_type As resource_file_type, _
     General_Quick_Sort FileNames(), 0, UBound(FileNames)
     'Resize InfoHead array
     ReDim InfoHead(FileHead.intNumFiles - 1)
+
     'Destroy file if it previuosly existed
     If Dir(OutputFilePath, vbNormal) <> "" Then
         Kill OutputFilePath
@@ -760,23 +846,31 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
                              ByVal file_name As String, _
                              ByVal OutputFilePath As String, _
                              Optional ByVal UseOutputFolder As Boolean = False) As Boolean
+
     '*****************************************************************
     'Author: Juan Martín Dotuyo Dodero
     'Last Modify Date: 10/13/2004
     'Extracts all files from a resource file
     '*****************************************************************
     On Error GoTo Extract_File_Err
+
     Dim loopc          As Long
+
     Dim SourceFilePath As String
+
     Dim SourceData()   As Byte
+
     Dim InfoHead       As INFOHEADER
+
     Dim handle         As Integer
+
     'Set up the error handler
     On Local Error GoTo ErrHandler
 
     Select Case file_type
 
         Case Graphics
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "Graficos.rao"
             Else
@@ -785,6 +879,7 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
             End If
 
         Case Midi
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "MIDI.rao"
             Else
@@ -793,6 +888,7 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
             End If
 
         Case MP3
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "MP3.rao"
             Else
@@ -801,6 +897,7 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
             End If
 
         Case Wav
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "Sounds.rao"
             Else
@@ -809,6 +906,7 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
             End If
 
         Case Scripts
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "init.rao"
             Else
@@ -817,6 +915,7 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
             End If
 
         Case Interface
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "Interface.rao"
             Else
@@ -825,6 +924,7 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
             End If
 
         Case Maps
+
             If UseOutputFolder Then
                 SourceFilePath = resource_path & OUTPUT_PATH & "mapas.rao"
             Else
@@ -839,10 +939,12 @@ Public Function Extract_File(ByVal file_type As resource_file_type, _
 
     'Find the Info Head of the desired file
     InfoHead = File_Find(SourceFilePath, file_name)
+
     If InfoHead.strFileName = "" Or InfoHead.lngFileSize = 0 Then Exit Function
     'Open the binary file
     handle = FreeFile
     Open SourceFilePath For Binary Access Read Lock Write As handle
+
     'Check the file for validity
     'If LOF(handle) <> InfoHead.lngFileSize Then
     '    Close handle
@@ -888,14 +990,18 @@ Extract_File_Err:
 End Function
 
 Public Sub Delete_File(ByVal file_path As String)
+
     '*****************************************************************
     'Author: Juan Martín Dotuyo Dodero
     'Last Modify Date: 3/03/2005
     'Deletes a resource files
     '*****************************************************************
     Dim handle As Integer
+
     Dim data() As Byte
+
     On Error GoTo Error_Handler
+
     'We open the file to delete
     handle = FreeFile
     Open file_path For Binary Access Write Lock Read As handle
@@ -912,20 +1018,27 @@ Error_Handler:
 
 End Sub
 
-Private Function File_Find(ByVal resource_file_path As String, _
-                           ByVal file_name As String) As INFOHEADER
+Private Function File_Find(ByVal resource_file_path As String, ByVal file_name As String) As INFOHEADER
+
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/04/2005
     'Looks for a compressed file in a resource file. Uses binary search ;)
     '**************************************************************
     On Error GoTo ErrHandler
+
     Dim max          As Integer  'Max index
+
     Dim min          As Integer  'Min index
+
     Dim mid          As Integer  'Middle index
+
     Dim file_handler As Integer
+
     Dim file_head    As FILEHEADER
+
     Dim info_head    As INFOHEADER
+
     'Fill file name with spaces for compatibility
     If Len(file_name) < Len(info_head.strFileName) Then file_name = file_name & Space$(Len(info_head.strFileName) - Len(file_name))
     'Open resource file
@@ -940,6 +1053,7 @@ Private Function File_Find(ByVal resource_file_path As String, _
         mid = (min + max) / 2
         'Get the info header of the appropiate compressed file
         Get file_handler, CLng(Len(file_head) + CLng(Len(info_head)) * CLng((mid - 1)) + 1), info_head
+
         If file_name < info_head.strFileName Then
             If max = mid Then
                 max = max - 1
@@ -949,6 +1063,7 @@ Private Function File_Find(ByVal resource_file_path As String, _
             End If
 
         ElseIf file_name > info_head.strFileName Then
+
             If min = mid Then
                 min = min + 1
             Else
@@ -975,16 +1090,22 @@ ErrHandler:
 End Function
 
 Public Function General_Drive_Get_Free_Bytes(ByVal DriveName As String) As Currency
+
     '**************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 6/07/2004
     '
     '**************************************************************
     On Error GoTo General_Drive_Get_Free_Bytes_Err
+
     Dim retval As Long
+
     Dim FB     As Currency
+
     Dim BT     As Currency
+
     Dim FBT    As Currency
+
     retval = GetDiskFreeSpace(Left(DriveName, 2), FB, BT, FBT)
     General_Drive_Get_Free_Bytes = FB * 10000 'convert result to actual size in bytes
     Exit Function
@@ -995,24 +1116,26 @@ General_Drive_Get_Free_Bytes_Err:
 
 End Function
 
-Public Sub General_Quick_Sort(ByRef SortArray As Variant, _
-                              ByVal First As Long, _
-                              ByVal Last As Long)
+Public Sub General_Quick_Sort(ByRef SortArray As Variant, ByVal First As Long, ByVal Last As Long)
+
     '**************************************************************
     'Author: juan Martín Sotuyo Dodero
     'Last Modify Date: 3/03/2005
     'Good old QuickSort algorithm :)
     '**************************************************************
     On Error GoTo General_Quick_Sort_Err
+
     Dim low            As Long, high As Long
+
     Dim temp           As Variant
+
     Dim List_Separator As Variant
+
     low = First
     high = Last
     List_Separator = SortArray((First + Last) / 2)
 
     Do While (low <= high)
-
         Do While SortArray(low) < List_Separator
             low = low + 1
         Loop
@@ -1020,6 +1143,7 @@ Public Sub General_Quick_Sort(ByRef SortArray As Variant, _
         Do While SortArray(high) > List_Separator
             high = high - 1
         Loop
+
         If low <= high Then
             temp = SortArray(low)
             SortArray(low) = SortArray(high)
@@ -1030,6 +1154,7 @@ Public Sub General_Quick_Sort(ByRef SortArray As Variant, _
         End If
 
     Loop
+
     If First < high Then General_Quick_Sort SortArray, First, high
     If low < Last Then General_Quick_Sort SortArray, low, Last
     Exit Sub
@@ -1041,12 +1166,14 @@ General_Quick_Sort_Err:
 End Sub
 
 Public Function General_Load_Picture_From_Resource(ByVal picture_file_name As String) As IPicture
+
     '**************************************************************
     'Author: Augusto José Rando
     'Last Modify Date: 6/11/2005
     'Loads a picture from a resource file and returns it
     '**************************************************************
     On Error GoTo General_Load_Picture_From_Resource_Err
+
     'On Error GoTo ErrorHandler
     If Extract_File(Interface, App.Path & "\..\Recursos\OUTPUT", picture_file_name, Windows_Temp_Dir, False) Then
         Set General_Load_Picture_From_Resource = LoadPicture(Windows_Temp_Dir & picture_file_name)
@@ -1058,6 +1185,7 @@ Public Function General_Load_Picture_From_Resource(ByVal picture_file_name As St
 
     Exit Function
 ErrorHandler:
+
     If FileExist(Windows_Temp_Dir & picture_file_name, vbNormal) Then
         Call Delete_File(Windows_Temp_Dir & picture_file_name)
 

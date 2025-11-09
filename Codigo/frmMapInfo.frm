@@ -1488,9 +1488,13 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub btnMidi_Click(Index As Integer)
+
     Dim ret As Integer
+
     Dim Num As Integer
+
     Num = Val(frmMapInfo.tMusica(Index).Text)
+
     If IsPlaying Then
         ret = mciSendString("close mus", 0&, 0, 0)
         IsPlaying = False
@@ -1504,7 +1508,9 @@ Private Sub btnMidi_Click(Index As Integer)
 End Sub
 
 Private Sub btnMidip_Click(Index As Integer)
+
     Dim ret As Integer
+
     ret = mciSendString("close mus", 0&, 0, 0)
     IsPlaying = False
 
@@ -1605,10 +1611,14 @@ Private Sub cmdCerrar_Click()
 End Sub
 
 Public Sub cmdIraZona_Click()
+
     Dim i As Integer
+
     Dim e As Integer
+
     Seleccionando = False
     SeleccionIX = False
+
     If txtIrZona.Text > NumZonas Then
         txtIrZona.Text = NumZonas
         Exit Sub
@@ -1663,9 +1673,12 @@ Public Sub cmdIraZona_Click()
     tZX2.Text = Zonas(i).X2
     tZY2.Text = Zonas(i).Y2
     tNumZona.Caption = "Zona N°: " & i
+
     ' ir al mapa
     Dim Mapa As Integer
+
     Mapa = Zonas(i).Mapa
+
     If Mapa <> 0 Then
         If MapInfo.Changed = 1 Then
             If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
@@ -1677,6 +1690,7 @@ Public Sub cmdIraZona_Click()
         End If
 
         FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
+
         If FileExist(FrmMain.Dialog.FileName, vbArchive) = False Then Exit Sub
         Call modMapIO.NuevoMapa
         DoEvents
@@ -1699,10 +1713,14 @@ Private Sub cmdMusica_Click()
 End Sub
 
 Private Sub Command1_Click()
+
     Dim ret As Integer
+
     Dim Num As Integer
+
     frmMapInfo.tMusica(0) = frmMapInfo.tMusica(0) - 1
     Num = frmMapInfo.tMusica(0)
+
     If IsPlaying Then
         ret = mciSendString("close mus", 0&, 0, 0)
         IsPlaying = False
@@ -1715,10 +1733,14 @@ Private Sub Command1_Click()
 End Sub
 
 Private Sub Command2_Click()
+
     Dim ret As Integer
+
     Dim Num As Integer
+
     frmMapInfo.tMusica(0) = frmMapInfo.tMusica(0) + 1
     Num = frmMapInfo.tMusica(0)
+
     If IsPlaying Then
         ret = mciSendString("close mus", 0&, 0, 0)
         IsPlaying = False
@@ -1733,6 +1755,7 @@ End Sub
 Private Sub Command24_Click()
     AgregarZona = 0
     SelZona = 1
+
     Dim i As Integer
 
     For i = 0 To 4
@@ -1758,8 +1781,11 @@ Private Sub Command25_Click()
 End Sub
 
 Private Sub Command26_Click()
+
     Dim i As Integer
+
     SelZona = txtIrZona.Text
+
     If AgregarZona = 3 Then
         NumZonas = NumZonas + 1
         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Config", "Cantidad", CStr(NumZonas))
@@ -1786,10 +1812,12 @@ Private Sub Command26_Click()
         Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "OcultarNombre", IIf(frmMapInfo.chkOcultarNombre.Value = vbChecked, 1, 0))
 
         For i = 0 To 4
+
             If Val(frmMapInfo.tMusica(i).Text) > 0 Then Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Musica" & (i + 1), frmMapInfo.tMusica(i).Text)
         Next i
 
         For i = 0 To 4
+
             If Val(frmMapInfo.tSonidos(i).Text) > 0 Then Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & NumZonas, "Sonido" & (i + 1), frmMapInfo.tSonidos(i).Text)
         Next i
 
@@ -1826,6 +1854,7 @@ Private Sub Command26_Click()
 
         '    End If
         For i = 0 To 4
+
             If Val(frmMapInfo.tMusica(i).Text) > 0 Then
                 Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Musica" & (i + 1), frmMapInfo.tMusica(i).Text)
             Else
@@ -1836,6 +1865,7 @@ Private Sub Command26_Click()
         Next
 
         For i = 0 To 4
+
             If Val(frmMapInfo.tSonidos(i).Text) > 0 Then
                 Call WriteVar(App.Path & "\..\Recursos\Dat\zonas.dat", "Zona" & SelZona, "Sonido" & (i + 1), frmMapInfo.tSonidos(i).Text)
             Else
@@ -1856,7 +1886,9 @@ Private Sub Command26_Click()
 End Sub
 
 Private Sub Command27_Click()
+
     Dim i As Integer
+
     Call WriteVar(App.Path & "\..\Recursos\Dat\areas.dat", "Area" & SelArea, "Mapa", CStr(Areas(SelArea).Mapa))
     Areas(SelArea).X1 = Val(frmMapInfo.tAX1.Text)
     Areas(SelArea).Y1 = Val(frmMapInfo.tAY1.Text)
@@ -1880,9 +1912,13 @@ Private Sub Command27_Click()
 End Sub
 
 Private Sub Command3_Click()
+
     Dim Num As Integer
+
     Dim ret As Integer
+
     Num = frmMapInfo.tMusica(0)
+
     If IsPlaying Then
         ret = mciSendString("close mus", 0&, 0, 0)
         IsPlaying = False
@@ -1894,7 +1930,9 @@ Private Sub Command3_Click()
 End Sub
 
 Private Sub Command30_Click()
+
     Dim i As Integer
+
     Areas(SelArea).NPCs = Areas(SelArea).NPCs - 1
 
     For i = lstNpc.ListIndex + 1 To Areas(SelArea).NPCs
@@ -1914,11 +1952,17 @@ Private Sub Command31_Click()
 End Sub
 
 Private Sub Command32_Click()
+
     Dim TempInt     As Integer
+
     Dim y           As Integer
+
     Dim X           As Integer
+
     Dim tmpByte     As Byte
+
     Dim FreeFileInf As Long
+
     DoEvents
     FreeFileInf = FreeFile
     'Open App.Path & "\Mapas\Mapa1.inf" For Binary As FreeFileInf
@@ -1936,6 +1980,7 @@ Private Sub Command32_Click()
         For X = 1 To 100
             '.inf file
             Get FreeFileInf, , tmpByte
+
             If tmpByte And 1 Then
                 Get FreeFileInf, , TempInt
                 Get FreeFileInf, , TempInt
@@ -1944,13 +1989,16 @@ Private Sub Command32_Click()
             End If
 
             Dim i As Integer
+
             If tmpByte And 2 Then
                 'Get and make NPC
                 Get FreeFileInf, , TempInt
 
                 For i = 0 To frmMapInfo.List1.ListCount - 1
+
                     If ReadField(1, frmMapInfo.List1.List(i), Asc("#")) = TempInt Then
-                        frmMapInfo.List1.List(i) = ReadField(1, frmMapInfo.List1.List(i), Asc("#")) & "#" & ReadField(2, frmMapInfo.List1.List(i), Asc("#")) + 1 & "#" & ReadField(3, frmMapInfo.List1.List(i), Asc("#"))
+                        frmMapInfo.List1.List(i) = ReadField(1, frmMapInfo.List1.List(i), Asc("#")) & "#" & ReadField(2, frmMapInfo.List1.List(i), Asc("#")) + 1 & "#" & _
+                                ReadField(3, frmMapInfo.List1.List(i), Asc("#"))
                         i = -1
                         Exit For
 
@@ -1980,7 +2028,9 @@ Private Sub Command32_Click()
 End Sub
 
 Private Sub Command33_Click()
+
     Dim texto As String
+
     If List1.ListIndex = -1 Then Exit Sub
     texto = List1.List(List1.ListIndex)
     Areas(SelArea).NPCs = Areas(SelArea).NPCs + 1
@@ -1992,6 +2042,7 @@ Private Sub Command33_Click()
 End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06

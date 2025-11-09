@@ -653,7 +653,9 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub cCapas_Click()
+
     On Error GoTo cCapas_Click_Err
+
     FrmMain.cCapas.ListIndex = cCapas.ListIndex
     Exit Sub
 cCapas_Click_Err:
@@ -664,11 +666,15 @@ cCapas_Click_Err:
 End Sub
 
 Private Sub Combo1_Click()
+
     On Error GoTo Combo1_Click_Err
+
     List1.Clear
+
     Dim i As Long
 
     For i = 1 To AmbientacionesTotal
+
         If Ambientaciones(i).tipo = Combo1.ListIndex + 1 Then
             List1.AddItem Ambientaciones(i).Nombre & " - #" & i
 
@@ -685,14 +691,23 @@ Combo1_Click_Err:
 End Sub
 
 Private Sub Command1_Click()
+
     On Error GoTo Command1_Click_Err
+
     Dim cantidad As Long
+
     Dim bloquear As Byte
+
     Dim objeto   As Long
+
     Dim X        As Byte
+
     Dim y        As Byte
+
     Dim i        As Long
+
     cantidad = Text1.Text
+
     If cantidad <= 0 Then Exit Sub
     bloquear = check1
     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
@@ -700,6 +715,7 @@ Private Sub Command1_Click()
     For i = 1 To cantidad
         X = RandomNumber(13, 87)
         y = RandomNumber(11, 90)
+
         If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
             MapData(X, y).Blocked = bloquear
             MapData(X, y).Graphic(cCapas).grhindex = 1
@@ -721,7 +737,9 @@ Command1_Click_Err:
 End Sub
 
 Private Sub Form_Load()
+
     On Error GoTo Form_Load_Err
+
     Call LeerAmbientaciones
     Combo1.ListIndex = 0
     Exit Sub
@@ -733,7 +751,9 @@ Form_Load_Err:
 End Sub
 
 Private Sub List1_Click()
+
     On Error GoTo List1_Click_Err
+
     If FrmMain.cSeleccionarSuperficie.Enabled = False Then
         Call FrmMain.SelectPanel_Click(0)
         modPaneles.VerFuncion 0, True
@@ -742,7 +762,9 @@ Private Sub List1_Click()
     End If
 
     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
+
     Dim Index As Long
+
     Index = ReadField(2, List1.List(List1.ListIndex), Asc("#"))
     Call Grh_Render_To_HdcPNG(AmbientacionesForm.Picture1, Ambientaciones(Index).grhindex, 0, 0, False)
     frmConfigSup.MOSAICO.Value = vbUnchecked
@@ -763,8 +785,11 @@ List1_Click_Err:
 End Sub
 
 Private Sub List1_DblClick()
+
     On Error GoTo List1_DblClick_Err
+
     Dim Index As Long
+
     Call FrmMain.SelectPanel_Click(0)
     modPaneles.VerFuncion 0, True
     FrmMain.cSeleccionarSuperficie.Enabled = True
@@ -779,7 +804,9 @@ List1_DblClick_Err:
 End Sub
 
 Private Sub Option1_Click()
+
     On Error GoTo Option1_Click_Err
+
     tp1(0).Tag = "357"
     tp1(1).Tag = "366"
     tp1(2).Tag = "359"
@@ -807,7 +834,9 @@ Option1_Click_Err:
 End Sub
 
 Private Sub Option2_Click()
+
     On Error GoTo Option2_Click_Err
+
     tp1(0).Tag = "369"
     tp1(1).Tag = "374"
     tp1(2).Tag = "371"
@@ -835,7 +864,9 @@ Option2_Click_Err:
 End Sub
 
 Private Sub Option3_Click()
+
     On Error GoTo Option3_Click_Err
+
     tp1(0).Tag = "658"
     tp1(1).Tag = "667"
     tp1(2).Tag = "660"

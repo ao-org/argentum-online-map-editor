@@ -1,4 +1,5 @@
 Attribute VB_Name = "modDirectDraw"
+
 '**************************************************************
 'This program is free software; you can redistribute it and/or modify
 'it under the terms of the GNU General Public License as published by
@@ -28,11 +29,13 @@ Private Declare Function BitBlt _
                              ByVal xSrc As Long, _
                              ByVal ySrc As Long, _
                              ByVal dwRop As Long) As Long
-Private Declare Function SelectObject _
-                Lib "gdi32" (ByVal hdc As Long, _
-                             ByVal hObject As Long) As Long
+
+Private Declare Function SelectObject Lib "gdi32" (ByVal hdc As Long, ByVal hObject As Long) As Long
+
 Private Declare Function CreateCompatibleDC Lib "gdi32" (ByVal hdc As Long) As Long
+
 Private Declare Function DeleteDC Lib "gdi32" (ByVal hdc As Long) As Long
+
 Private Declare Function DeleteObject Lib "gdi32" (ByVal hObject As Long) As Long
 
 Public BodyData()     As BodyData
@@ -41,19 +44,21 @@ Public HeadData()     As HeadData
 
 Public COLOR_WHITE(3) As Long
 
-Sub ConvertCPtoTP(ByVal viewPortX As Integer, _
-                  ByVal viewPortY As Integer, _
-                  ByRef tX As Byte, _
-                  ByRef tY As Byte)
+Sub ConvertCPtoTP(ByVal viewPortX As Integer, ByVal viewPortY As Integer, ByRef tX As Byte, ByRef tY As Byte)
+
     '******************************************
     'Converts where the mouse is in the main window to a tile position. MUST be called every time the mouse moves.
     '******************************************
     On Error Resume Next
+
     Dim tempX As Long
+
     Dim tempY As Long
+
     tempX = UserPos.X + viewPortX \ 32 - FrmMain.renderer.ScaleWidth \ 64
     tempY = UserPos.y + viewPortY \ 32 - FrmMain.renderer.ScaleHeight \ 64
     tempX = tempX - 1
+
     ' Asegurar que esté dentro del rango 0-255
     If tempX < 0 Then tempX = 0
     If tempX > 255 Then tempX = 255
@@ -64,19 +69,18 @@ Sub ConvertCPtoTP(ByVal viewPortX As Integer, _
 
 End Sub
 
-Sub ConvertCPtoTPa(StartPixelLeft As Integer, _
-                   StartPixelTop As Integer, _
-                   ByVal cx As Single, _
-                   ByVal cy As Single, _
-                   tX As Integer, _
-                   tY As Integer)
+Sub ConvertCPtoTPa(StartPixelLeft As Integer, StartPixelTop As Integer, ByVal cx As Single, ByVal cy As Single, tX As Integer, tY As Integer)
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo ConvertCPtoTPa_Err
+
     Dim HWindowX As Integer
+
     Dim HWindowY As Integer
+
     cx = cx - StartPixelLeft
     cy = cy - StartPixelTop
     HWindowX = (WindowTileWidth \ 2)
@@ -84,9 +88,11 @@ Sub ConvertCPtoTPa(StartPixelLeft As Integer, _
     'Figure out X and Y tiles
     cx = (cx \ TilePixelWidth)
     cy = (cy \ TilePixelHeight)
+
     If cx > HWindowX Then
         cx = (cx - HWindowX)
     Else
+
         If cx < HWindowX Then
             cx = (0 - (HWindowX - cx))
         Else
@@ -99,6 +105,7 @@ Sub ConvertCPtoTPa(StartPixelLeft As Integer, _
     If cy > HWindowY Then
         cy = (0 - (HWindowY - cy))
     Else
+
         If cy < HWindowY Then
             cy = (cy - HWindowY)
         Else
@@ -118,17 +125,15 @@ ConvertCPtoTPa_Err:
 
 End Sub
 
-Sub MakeChar(ByVal CharIndex As Integer, _
-             ByVal Body As Integer, _
-             ByVal Head As Integer, _
-             ByVal Heading As Byte, _
-             ByVal X As Integer, _
-             ByVal y As Integer)
+Sub MakeChar(ByVal CharIndex As Integer, ByVal Body As Integer, ByVal Head As Integer, ByVal Heading As Byte, ByVal X As Integer, ByVal y As Integer)
+
     On Error Resume Next
+
     'Apuntamos al ultimo Char
     If CharIndex > LastChar Then LastChar = CharIndex
 
     With CharList(CharIndex)
+
         'If the char wasn't allready active (we are rewritting it) don't increase char count
         If .active = 0 Then NumChars = NumChars + 1
         '.iHead = Head
@@ -155,13 +160,17 @@ Sub MakeChar(ByVal CharIndex As Integer, _
 End Sub
 
 Sub EraseChar(CharIndex As Integer)
+
     On Error GoTo EraseChar_Err
+
     CharList(CharIndex).active = 0
+
     'Update lastchar
     If CharIndex = LastChar Then
 
         Do Until CharList(LastChar).active = 1
             LastChar = LastChar - 1
+
             If LastChar = 0 Then Exit Do
         Loop
 
@@ -169,8 +178,10 @@ Sub EraseChar(CharIndex As Integer)
 
     ' Validar que X y Y estén en el rango permitido
     Dim cx As Integer, cy As Integer
+
     cx = CharList(CharIndex).Pos.X
     cy = CharList(CharIndex).Pos.y
+
     If cx >= 1 And cx <= 100 And cy >= 1 And cy <= 100 Then
         MapData(cx, cy).CharIndex = 0
 
@@ -190,7 +201,9 @@ EraseChar_Err:
 End Sub
 
 Sub ResetCharInfo(ByVal CharIndex As Integer)
+
     On Error Resume Next
+
     If CharIndex = 0 Then Exit Sub
 
     With CharList(CharIndex)
@@ -209,14 +222,15 @@ Sub ResetCharInfo(ByVal CharIndex As Integer)
 
 End Sub
 
-Public Sub InitGrh(ByRef Grh As Grh, _
-                   ByVal grhindex As Long, _
-                   Optional ByVal Started As Byte = 2)
+Public Sub InitGrh(ByRef Grh As Grh, ByVal grhindex As Long, Optional ByVal Started As Byte = 2)
+
     '*****************************************************************
     'Sets up a grh. MUST be done before rendering
     '*****************************************************************
     On Error Resume Next
+
     Grh.grhindex = grhindex
+
     If Grh.grhindex = 0 Then Exit Sub
     If Started = 2 Then
         If GrhData(Grh.grhindex).NumFrames > 1 Then
@@ -227,6 +241,7 @@ Public Sub InitGrh(ByRef Grh As Grh, _
         End If
 
     Else
+
         'Make sure the graphic can be started
         If GrhData(Grh.grhindex).NumFrames = 1 Then Started = 0
         Grh.Started = Started
@@ -246,17 +261,25 @@ Public Sub InitGrh(ByRef Grh As Grh, _
 End Sub
 
 Sub MoveCharbyHead(CharIndex As Integer, nHeading As Byte)
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo MoveCharbyHead_Err
+
     Dim addx As Integer
+
     Dim addy As Integer
+
     Dim X    As Integer
+
     Dim y    As Integer
+
     Dim nX   As Integer
+
     Dim nY   As Integer
+
     X = CharList(CharIndex).Pos.X
     y = CharList(CharIndex).Pos.y
 
@@ -294,11 +317,17 @@ MoveCharbyHead_Err:
 End Sub
 
 Sub MoveCharbyPos(ByVal CharIndex As Integer, ByVal nX As Integer, ByVal nY As Integer)
+
     On Error Resume Next
+
     Dim X        As Integer
+
     Dim y        As Integer
+
     Dim addx     As Integer
+
     Dim addy     As Integer
+
     Dim nHeading As E_Heading
 
     With CharList(CharIndex)
@@ -306,6 +335,7 @@ Sub MoveCharbyPos(ByVal CharIndex As Integer, ByVal nX As Integer, ByVal nY As I
         y = .Pos.y
         addx = nX - X
         addy = nY - y
+
         If Sgn(addx) = 1 Then
             nHeading = E_Heading.EAST
 
@@ -341,11 +371,14 @@ Sub MoveCharbyPos(ByVal CharIndex As Integer, ByVal nX As Integer, ByVal nY As I
 End Sub
 
 Function NextOpenChar() As Integer
+
     '*****************************************************************
     'Finds next open char slot in CharList
     '*****************************************************************
     On Error GoTo NextOpenChar_Err
+
     Dim loopc As Integer
+
     loopc = 1
 
     Do While CharList(loopc).active
@@ -361,12 +394,15 @@ NextOpenChar_Err:
 End Function
            
 Function LegalPos(X As Integer, y As Integer) As Boolean
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 28/05/06 - GS
     '*************************************************
     On Error GoTo LegalPos_Err
+
     LegalPos = True
+
     'Check to see if its out of bounds
     If X - 12 < YMinMapSize Or X - 12 > XMaxMapSize Or y - 9 < YMinMapSize Or y - 9 > YMaxMapSize Then
         LegalPos = False
@@ -377,6 +413,7 @@ Function LegalPos(X As Integer, y As Integer) As Boolean
     'Check to see if its blocked
     If X > XMaxMapSize Or X < XMinMapSize Then Exit Function
     If y > YMaxMapSize Or y < YMinMapSize Then Exit Function
+
     'Check for character
     If MapData(X, y).CharIndex > 0 Then
         LegalPos = False
@@ -400,11 +437,13 @@ LegalPos_Err:
 End Function
 
 Function InMapLegalBounds(X As Integer, y As Integer) As Boolean
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo InMapLegalBounds_Err
+
     If X < MinXBorder Or X > MaxXBorder Or y < MinYBorder Or y > MaxYBorder Then
         InMapLegalBounds = False
         Exit Function
@@ -421,11 +460,13 @@ InMapLegalBounds_Err:
 End Function
 
 Function InMapBounds(X As Integer, y As Integer) As Boolean
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo InMapBounds_Err
+
     If X < XMinMapSize Or X > XMaxMapSize Or y < YMinMapSize Or y > YMaxMapSize Then
         InMapBounds = False
         Exit Function
@@ -441,12 +482,10 @@ InMapBounds_Err:
 
 End Function
 
-Public Sub Grh_Render_To_Hdcok(ByRef pic As PictureBox, _
-                               ByVal grhindex As Long, _
-                               ByVal screen_x As Integer, _
-                               ByVal screen_y As Integer, _
-                               Optional ByVal Alpha As Integer = False)
+Public Sub Grh_Render_To_Hdcok(ByRef pic As PictureBox, ByVal grhindex As Long, ByVal screen_x As Integer, ByVal screen_y As Integer, Optional ByVal Alpha As Integer = False)
+
     On Error GoTo Grh_Render_To_Hdcok_Err
+
     If grhindex = 0 Then Exit Sub
     'Public Sub Draw_Grh_Picture(ByVal grh As Long, ByVal pic As PictureBox, _
      ByVal X As Integer, ByVal Y As Integer, _
@@ -464,13 +503,15 @@ Public Sub Grh_Render_To_Hdcok(ByRef pic As PictureBox, _
     End With
 
     Dim s(3) As Long
+
     s(0) = -1
     s(1) = -1
     s(2) = -1
     s(3) = -1
     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
     D3DDevice.BeginScene
-    engine.Device_Box_Textured_Render grhindex, screen_x, screen_y, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, s, GrhData(grhindex).sX, GrhData(grhindex).sY, Alpha, 0
+    engine.Device_Box_Textured_Render grhindex, screen_x, screen_y, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, s, GrhData(grhindex).sX, GrhData(grhindex).sY, _
+            Alpha, 0
     D3DDevice.EndScene
     D3DDevice.Present Piture, ByVal 0, pic.hWnd, ByVal 0
     Exit Sub
@@ -481,12 +522,10 @@ Grh_Render_To_Hdcok_Err:
 
 End Sub
 
-Public Sub Grh_Render_To_HdcPNG(ByRef pic As PictureBox, _
-                                ByVal grhindex As Long, _
-                                ByVal screen_x As Integer, _
-                                ByVal screen_y As Integer, _
-                                Optional ByVal Alpha As Integer = False)
+Public Sub Grh_Render_To_HdcPNG(ByRef pic As PictureBox, ByVal grhindex As Long, ByVal screen_x As Integer, ByVal screen_y As Integer, Optional ByVal Alpha As Integer = False)
+
     On Error GoTo Grh_Render_To_HdcPNG_Err
+
     If grhindex = 0 Then Exit Sub
     'Public Sub Draw_Grh_Picture(ByVal grh As Long, ByVal pic As PictureBox, _
      ByVal X As Integer, ByVal Y As Integer, _
@@ -504,13 +543,15 @@ Public Sub Grh_Render_To_HdcPNG(ByRef pic As PictureBox, _
     End With
 
     Dim s(3) As Long
+
     s(0) = -1
     s(1) = -1
     s(2) = -1
     s(3) = -1
     ' D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0
     D3DDevice.BeginScene
-    engine.Device_Box_Textured_Render grhindex, screen_x, screen_y, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, s, GrhData(grhindex).sX, GrhData(grhindex).sY, Alpha, 0
+    engine.Device_Box_Textured_Render grhindex, screen_x, screen_y, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, s, GrhData(grhindex).sX, GrhData(grhindex).sY, _
+            Alpha, 0
     D3DDevice.EndScene
     D3DDevice.Present Piture, ByVal 0, pic.hWnd, ByVal 0
     Exit Sub
@@ -527,7 +568,9 @@ Public Sub Grh_Render_To_Hdc(ByRef pic As PictureBox, _
                              ByVal screen_y As Integer, _
                              Optional ByVal Alpha As Integer = False, _
                              Optional ByVal ClearColor As Long = &O0)
+
     On Error GoTo Grh_Render_To_Hdc_Err
+
     If grhindex = 0 Then Exit Sub
 
     Static Picture As RECT
@@ -547,7 +590,8 @@ Public Sub Grh_Render_To_Hdc(ByRef pic As PictureBox, _
 
     Call D3DDevice.BeginScene
     Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, ClearColor, 1#, 0)
-    engine.Device_Box_Textured_Render grhindex, screen_x, screen_y, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, COLOR_WHITE, GrhData(grhindex).sX, GrhData(grhindex).sY, Alpha, 0
+    engine.Device_Box_Textured_Render grhindex, screen_x, screen_y, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, COLOR_WHITE, GrhData(grhindex).sX, GrhData( _
+            grhindex).sY, Alpha, 0
     Call D3DDevice.EndScene
     Call D3DDevice.Present(Picture, ByVal 0, pic.hWnd, ByVal 0)
     Exit Sub
@@ -563,7 +607,9 @@ Public Sub Grh_Render_To_HdcSinBorrar(ByRef pic As PictureBox, _
                                       ByVal screen_x As Integer, _
                                       ByVal screen_y As Integer, _
                                       Optional ByVal Alpha As Integer = False)
+
     On Error GoTo Grh_Render_To_HdcSinBorrar_Err
+
     If grhindex = 0 Then Exit Sub
 
     Static Picture As RECT
@@ -577,7 +623,8 @@ Public Sub Grh_Render_To_HdcSinBorrar(ByRef pic As PictureBox, _
     End With
 
     Call D3DDevice.BeginScene
-    engine.Device_Box_Textured_Render grhindex, screen_x, screen_y, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, COLOR_WHITE, GrhData(grhindex).sX, GrhData(grhindex).sY, Alpha, 0
+    engine.Device_Box_Textured_Render grhindex, screen_x, screen_y, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, COLOR_WHITE, GrhData(grhindex).sX, GrhData( _
+            grhindex).sY, Alpha, 0
     Call D3DDevice.EndScene
     Call D3DDevice.Present(Picture, ByVal 0, pic.hWnd, ByVal 0)
     Exit Sub
@@ -589,13 +636,18 @@ Grh_Render_To_HdcSinBorrar_Err:
 End Sub
 
 Public Sub DePegar()
+
     On Error GoTo DePegar_Err
+
     Dim X As Integer, y As Integer
 
     For X = 0 To DeSeleccionAncho - 1
         For y = 0 To DeSeleccionAlto - 1
+
             If X + DeSeleccionOX > 100 Or y + DeSeleccionOY > 100 Then Exit For
+
             Dim bloque As MapBlock
+
             bloque = DeSeleccionMap(X, y)
             bloque.TileExit = MapData(X + DeSeleccionOX, y + DeSeleccionOY).TileExit
             MapData(X + DeSeleccionOX, y + DeSeleccionOY) = bloque
@@ -610,6 +662,7 @@ DePegar_Err:
 End Sub
 
 Public Sub PegarSeleccion()
+
     On Error GoTo PegarSeleccion_Err
 
     Static UltimoX As Integer
@@ -618,7 +671,9 @@ Public Sub PegarSeleccion()
 
     UltimoX = SobreX
     UltimoY = SobreY
+
     Dim X As Integer, y As Integer
+
     DeSeleccionAncho = SeleccionAncho
     DeSeleccionAlto = SeleccionAlto
     DeSeleccionOX = SobreX
@@ -627,6 +682,7 @@ Public Sub PegarSeleccion()
 
     For X = 0 To DeSeleccionAncho - 1
         For y = 0 To DeSeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             DeSeleccionMap(X, y) = MapData(X + SobreX, y + SobreY)
@@ -635,10 +691,13 @@ Public Sub PegarSeleccion()
 
     For X = 0 To SeleccionAncho - 1
         For y = 0 To SeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
+
             ' Preservar traslados (TileExit)
             Dim bloque As MapBlock
+
             bloque = SeleccionMap(X, y)
             bloque.TileExit = MapData(X + SobreX, y + SobreY).TileExit
             MapData(X + SobreX, y + SobreY) = bloque
@@ -656,7 +715,9 @@ PegarSeleccion_Err:
 End Sub
 
 Public Sub PegarSeleccionCapa1()
+
     On Error GoTo PegarSeleccionCapa1_Err
+
     Call modEdicion.Deshacer_Add("Pegar Selección")
 
     Static UltimoX As Integer
@@ -665,8 +726,11 @@ Public Sub PegarSeleccionCapa1()
 
     UltimoX = SobreX
     UltimoY = SobreY
+
     Dim X As Integer
+
     Dim y As Integer
+
     DeSeleccionAncho = SeleccionAncho
     DeSeleccionAlto = SeleccionAlto
     DeSeleccionOX = SobreX
@@ -675,6 +739,7 @@ Public Sub PegarSeleccionCapa1()
 
     For X = 0 To DeSeleccionAncho - 1
         For y = 0 To DeSeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             DeSeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
@@ -690,6 +755,7 @@ Public Sub PegarSeleccionCapa1()
 
     For X = 0 To SeleccionAncho - 1
         For y = 0 To SeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             SeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
@@ -713,7 +779,9 @@ PegarSeleccionCapa1_Err:
 End Sub
 
 Public Sub PegarSeleccionCapa2()
+
     On Error GoTo PegarSeleccionCapa2_Err
+
     Call modEdicion.Deshacer_Add("Pegar Selección")
 
     Static UltimoX As Integer
@@ -722,8 +790,11 @@ Public Sub PegarSeleccionCapa2()
 
     UltimoX = SobreX
     UltimoY = SobreY
+
     Dim X As Integer
+
     Dim y As Integer
+
     DeSeleccionAncho = SeleccionAncho
     DeSeleccionAlto = SeleccionAlto
     DeSeleccionOX = SobreX
@@ -732,6 +803,7 @@ Public Sub PegarSeleccionCapa2()
 
     For X = 0 To DeSeleccionAncho - 1
         For y = 0 To DeSeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             '124             DeSeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
@@ -751,6 +823,7 @@ Public Sub PegarSeleccionCapa2()
 
     For X = 0 To SeleccionAncho - 1
         For y = 0 To SeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             '152             SeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
@@ -779,7 +852,9 @@ PegarSeleccionCapa2_Err:
 End Sub
 
 Public Sub PegarSeleccionCapa3()
+
     On Error GoTo PegarSeleccionCapa3_Err
+
     Call modEdicion.Deshacer_Add("Pegar Selección")
 
     Static UltimoX As Integer
@@ -788,8 +863,11 @@ Public Sub PegarSeleccionCapa3()
 
     UltimoX = SobreX
     UltimoY = SobreY
+
     Dim X As Integer
+
     Dim y As Integer
+
     DeSeleccionAncho = SeleccionAncho
     DeSeleccionAlto = SeleccionAlto
     DeSeleccionOX = SobreX
@@ -798,6 +876,7 @@ Public Sub PegarSeleccionCapa3()
 
     For X = 0 To DeSeleccionAncho - 1
         For y = 0 To DeSeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             DeSeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
@@ -817,6 +896,7 @@ Public Sub PegarSeleccionCapa3()
 
     For X = 0 To SeleccionAncho - 1
         For y = 0 To SeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             SeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
@@ -845,7 +925,9 @@ PegarSeleccionCapa3_Err:
 End Sub
 
 Public Sub PegarSeleccionCapa4()
+
     On Error GoTo PegarSeleccionCapa4_Err
+
     Call modEdicion.Deshacer_Add("Pegar Selección")
 
     Static UltimoX As Integer
@@ -854,8 +936,11 @@ Public Sub PegarSeleccionCapa4()
 
     UltimoX = SobreX
     UltimoY = SobreY
+
     Dim X As Integer
+
     Dim y As Integer
+
     DeSeleccionAncho = SeleccionAncho
     DeSeleccionAlto = SeleccionAlto
     DeSeleccionOX = SobreX
@@ -864,6 +949,7 @@ Public Sub PegarSeleccionCapa4()
 
     For X = 0 To DeSeleccionAncho - 1
         For y = 0 To DeSeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             '                DeSeleccionMap(X, Y).OBJInfo.objindex = MapData(X + SobreX, Y + SobreY).OBJInfo.objindex
@@ -886,6 +972,7 @@ Public Sub PegarSeleccionCapa4()
 
     For X = 0 To SeleccionAncho - 1
         For y = 0 To SeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             '                SeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
@@ -915,6 +1002,7 @@ PegarSeleccionCapa4_Err:
 End Sub
 
 Public Sub PegarSeleccionCasa() '(mx As Integer, my As Integer)
+
     '*************************************************
     'Author: Loopzer
     'Last modified: 21/11/07
@@ -929,8 +1017,11 @@ Public Sub PegarSeleccionCasa() '(mx As Integer, my As Integer)
     'If UltimoX = SobreX And UltimoY = SobreY Then Exit Sub
     UltimoX = SobreX
     UltimoY = SobreY
+
     Dim X As Integer
+
     Dim y As Integer
+
     DeSeleccionAncho = SeleccionAncho
     DeSeleccionAlto = SeleccionAlto
     DeSeleccionOX = SobreX
@@ -941,6 +1032,7 @@ Public Sub PegarSeleccionCasa() '(mx As Integer, my As Integer)
 
     For X = 0 To DeSeleccionAncho - 1
         For y = 0 To DeSeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             'NO copia tile exit - LADDER
@@ -954,6 +1046,7 @@ Public Sub PegarSeleccionCasa() '(mx As Integer, my As Integer)
 
     For X = 0 To SeleccionAncho - 1
         For y = 0 To SeleccionAlto - 1
+
             If y + SobreY > 100 Then Exit For
             If X + SobreX > 100 Then Exit For
             'NO copia tile exit - LADDER
@@ -977,13 +1070,17 @@ End Sub
 
 Public Sub AccionSeleccion()
     Working = True
+
     '*************************************************
     'Author: Loopzera
     'Last modified: 21/11/07
     '*************************************************
     On Error Resume Next
+
     Dim X As Integer
+
     Dim y As Integer
+
     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
     DeSeleccionAncho = SeleccionAncho
@@ -1011,14 +1108,19 @@ Public Sub AccionSeleccion()
 End Sub
 
 Public Sub BlockearSeleccion()
+
     '*************************************************
     'Author: Loopzer
     'Last modified: 21/11/07
     '*************************************************
     On Error GoTo BlockearSeleccion_Err
+
     Dim X     As Integer
+
     Dim y     As Integer
+
     Dim vacio As MapBlock
+
     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
     DeSeleccionAncho = SeleccionAncho
@@ -1035,6 +1137,7 @@ Public Sub BlockearSeleccion()
 
     For X = 0 To SeleccionAncho - 1
         For y = 0 To SeleccionAlto - 1
+
             If MapData(X + SeleccionIX, y + SeleccionIY).Blocked > 0 Then
                 MapData(X + SeleccionIX, y + SeleccionIY).Blocked = 0
             Else
@@ -1054,15 +1157,21 @@ BlockearSeleccion_Err:
 End Sub
 
 Public Sub CortarSeleccion()
+
     '*************************************************
     'Author: Loopzer
     'Last modified: 21/11/07
     '*************************************************
     On Error GoTo CortarSeleccion_Err
+
     CopiarSeleccion
+
     Dim X     As Integer
+
     Dim y     As Integer
+
     Dim vacio As MapBlock
+
     DeSeleccionAncho = SeleccionAncho
     DeSeleccionAlto = SeleccionAlto
     DeSeleccionOX = SeleccionIX
@@ -1091,12 +1200,14 @@ CortarSeleccion_Err:
 End Sub
 
 Public Sub CopiarSeleccionCasa()
+
     '*************************************************
     'Author: Loopzer
     'Last modified: 21/11/07
     '*************************************************
     'podria usar copy mem , pero por las dudas no XD
     On Error GoTo CopiarSeleccionCasa_Err
+
     If FrmMain.OptArghal(0).Value = True Then
         SeleccionIX = 36
         SeleccionIY = 66
@@ -1116,7 +1227,9 @@ Public Sub CopiarSeleccionCasa()
     End If
 
     Dim X As Integer
+
     Dim y As Integer
+
     Seleccionando = False
     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
@@ -1137,13 +1250,17 @@ CopiarSeleccionCasa_Err:
 End Sub
 
 Public Sub CopiarSeleccion()
+
     '*************************************************
     'Author: Loopzer (modificado por Jorge)
     'Last modified: 16/06/25
     '*************************************************
     On Error GoTo CopiarSeleccion_Err
+
     Dim X As Integer, y As Integer
+
     Seleccionando = False
+
     ' Si no hay selección, salir
     If SeleccionFY = 0 And SeleccionIY = 0 And SeleccionFX = 0 And SeleccionIX = 0 Then Exit Sub
     ' Dimensiones de la selección
@@ -1171,6 +1288,7 @@ CopiarSeleccion_Err:
 End Sub
 
 Public Sub GenerarVista()
+
     '*************************************************
     'Author: Loopzer
     'Last modified: 21/11/07
@@ -1179,6 +1297,7 @@ Public Sub GenerarVista()
     ' con esto hacemos q no este preguntando a el objeto cadavez
     ' q dibuja , Render mas rapido ;)
     On Error GoTo GenerarVista_Err
+
     VerBlockeados = FrmMain.cVerBloqueos.Value
     VerTriggers = FrmMain.cVerTriggers.Value
     VerCapa1 = FrmMain.mnuVerCapa1.Checked
@@ -1199,12 +1318,15 @@ GenerarVista_Err:
 End Sub
 
 Function HayUserAbajo(X As Integer, y As Integer, grhindex) As Boolean
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo HayUserAbajo_Err
-    HayUserAbajo = CharList(UserCharIndex).Pos.X >= X - (GrhData(grhindex).TileWidth \ 2) And CharList(UserCharIndex).Pos.X <= X + (GrhData(grhindex).TileWidth \ 2) And CharList(UserCharIndex).Pos.y >= y - (GrhData(grhindex).TileHeight - 1) And CharList(UserCharIndex).Pos.y <= y
+
+    HayUserAbajo = CharList(UserCharIndex).Pos.X >= X - (GrhData(grhindex).TileWidth \ 2) And CharList(UserCharIndex).Pos.X <= X + (GrhData(grhindex).TileWidth \ 2) And CharList( _
+            UserCharIndex).Pos.y >= y - (GrhData(grhindex).TileHeight - 1) And CharList(UserCharIndex).Pos.y <= y
     Exit Function
 HayUserAbajo_Err:
     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.HayUserAbajo", Erl)
@@ -1214,11 +1336,13 @@ HayUserAbajo_Err:
 End Function
 
 Function PixelPos(X As Integer) As Integer
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo PixelPos_Err
+
     PixelPos = (TilePixelWidth * X) - TilePixelWidth
     Exit Function
 PixelPos_Err:
@@ -1236,11 +1360,13 @@ Function InitTileEngine(ByRef setDisplayFormhWnd As Long, _
                         setWindowTileHeight As Integer, _
                         setWindowTileWidth As Integer, _
                         setTileBufferSize As Integer) As Boolean
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 15/10/06 by GS
     '*************************************************
     On Error GoTo InitTileEngine_Err
+
     'Fill startup variables
     DisplayFormhWnd = setDisplayFormhWnd
     MainViewTop = setMainViewTop

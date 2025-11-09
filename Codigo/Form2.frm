@@ -161,8 +161,10 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Command1_Click()
+
     'Superior
     On Error GoTo Command1_Click_Err
+
     'Call VerMapaTraslado
     SeleccionIX = 1
     SeleccionFX = 100
@@ -180,8 +182,10 @@ Command1_Click_Err:
 End Sub
 
 Public Sub Command2_Click()
+
     'copiar izquierdo
     On Error GoTo Command2_Click_Err
+
     SeleccionIX = 14
     SeleccionFX = 27
     SeleccionIY = 1
@@ -198,8 +202,10 @@ Command2_Click_Err:
 End Sub
 
 Public Sub Command3_Click()
+
     'copiar derecho
     On Error GoTo Command3_Click_Err
+
     SeleccionIX = 75
     SeleccionFX = 87
     SeleccionIY = 1
@@ -216,8 +222,10 @@ Command3_Click_Err:
 End Sub
 
 Public Sub Command4_Click()
+
     'Copiar inferior ok!
     On Error GoTo Command4_Click_Err
+
     SeleccionIX = 1
     SeleccionFX = 100
     SeleccionIY = 81
@@ -234,7 +242,9 @@ Command4_Click_Err:
 End Sub
 
 Public Sub Command5_Click()
+
     On Error GoTo Command5_Click_Err
+
     'Pegar Inferior OK!
     If lblMapaNorte.Caption <> "Norte" Then
         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaNorte.Caption) & ".csm", vbArchive) = True Then
@@ -264,8 +274,10 @@ Command5_Click_Err:
 End Sub
 
 Public Sub Command6_Click()
+
     'pegar superior
     On Error GoTo Command6_Click_Err
+
     If lblMapaSur.Caption <> "Sur" Then
         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaSur.Caption) & ".csm", vbArchive) = True Then
             Call modMapIO.NuevoMapa
@@ -294,7 +306,9 @@ Command6_Click_Err:
 End Sub
 
 Public Sub Command7_Click()
+
     On Error GoTo Command7_Click_Err
+
     'pegar derecho OK!
     If lblMapaOeste.Caption <> "Oeste" Then
         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaOeste.Caption) & ".csm", vbArchive) = True Then
@@ -324,7 +338,9 @@ Command7_Click_Err:
 End Sub
 
 Public Sub Command8_Click()
+
     On Error GoTo Command8_Click_Err
+
     'pegar izquierdo OK!
     If lblMapaEste.Caption <> "Este" Then
         If FileExist(PATH_Save & NameMap_Save & CLng(lblMapaEste.Caption) & ".csm", vbArchive) = True Then
@@ -354,13 +370,18 @@ Command8_Click_Err:
 End Sub
 
 Public Sub VerMapaTraslado()
+
     On Error GoTo VerMapaTraslado_Err
+
     Dim X As Integer
+
     Dim y As Integer
+
     'Izquierda
     X = 13
 
     For y = (11) To (90)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             lblMapaOeste.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -374,6 +395,7 @@ Public Sub VerMapaTraslado()
     y = 10
 
     For X = (14) To (87)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             lblMapaNorte.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -387,6 +409,7 @@ Public Sub VerMapaTraslado()
     X = 88
 
     For y = (11) To (90)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             lblMapaEste.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -400,6 +423,7 @@ Public Sub VerMapaTraslado()
     y = 91
 
     For X = (14) To (87)
+
         If MapData(X, y).TileExit.Map <> 0 Then
             lblMapaSur.Caption = MapData(X, y).TileExit.Map
             Exit For
@@ -418,8 +442,11 @@ VerMapaTraslado_Err:
 End Sub
 
 Private Sub Form_Load()
+
     On Error GoTo Form_Load_Err
+
     Call VerMapaTraslado
+
     If lblMapaSur.Caption = "Sur" Then Form2.Command4.visible = False
     If lblMapaEste.Caption = "Este" Then Form2.Command3.visible = False
     If lblMapaOeste.Caption = "Oeste" Then Form2.Command2.visible = False
