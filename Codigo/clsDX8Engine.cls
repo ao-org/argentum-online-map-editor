@@ -1091,7 +1091,7 @@ Public Sub Render()
     Text_Render font_list(1), SeleccionFX - SeleccionIX + 1 & "," & SeleccionFY - SeleccionIY + 1, 40, 10, 70, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
     Text_Render font_list(1), "Ultimo Click: X: " & UltimoClickX & " Y: " & UltimoClickY, 20, 10, 150, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
     D3DDevice.EndScene
-    D3DDevice.Present RE, ByVal 0, 0, ByVal 0
+    D3DDevice.Present RE, ByVal 0, FrmMain.renderer.hWnd, ByVal 0
     lFrameLimiter = GetTickCount
     FramesPerSecCounter = FramesPerSecCounter + 1
     timerElapsedTime = GetElapsedTime()
