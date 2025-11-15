@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin VB.Form Form1 
    BorderStyle     =   4  'Fixed ToolWindow
-   Caption         =   "Listado de graficos"
+   Caption         =   "Listado de gráficos"
    ClientHeight    =   7290
    ClientLeft      =   45
    ClientTop       =   390

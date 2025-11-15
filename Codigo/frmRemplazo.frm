@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin VB.Form frmRemplazo 
    BorderStyle     =   1  'Fixed Single
-   Caption         =   "Remplazo de graficos"
+   Caption         =   "Reemplazo de gráficos"
    ClientHeight    =   4980
    ClientLeft      =   9345
    ClientTop       =   6180
@@ -76,7 +76,7 @@ Begin VB.Form frmRemplazo
          Width           =   1335
          _ExtentX        =   2355
          _ExtentY        =   661
-         Caption         =   "Remplazar"
+         Caption         =   "Reemplazar"
          CapAlign        =   2
          BackStyle       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -104,10 +104,10 @@ Begin VB.Form frmRemplazo
          Top             =   270
          Width           =   585
       End
-      Begin VB.Label lblGrafico 
+      Begin VB.Label lblGrafico
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Grafico"
+         Caption         =   "Gráfico"
          Height          =   270
          Index           =   4
          Left            =   2040
@@ -115,10 +115,10 @@ Begin VB.Form frmRemplazo
          Top             =   270
          Width           =   510
       End
-      Begin VB.Label lblBloq 
+      Begin VB.Label lblBloq
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Bloqueo = N°"
+         Caption         =   "Bloqueo = Nº"
          Height          =   195
          Left            =   240
          TabIndex        =   41
@@ -126,8 +126,8 @@ Begin VB.Form frmRemplazo
          Width           =   960
       End
    End
-   Begin VB.CheckBox ReportOnly 
-      Caption         =   "Solo Informame"
+   Begin VB.CheckBox ReportOnly
+      Caption         =   "Solo informar"
       Height          =   255
       Left            =   4680
       TabIndex        =   38
@@ -135,8 +135,8 @@ Begin VB.Form frmRemplazo
       Value           =   1  'Checked
       Width           =   1935
    End
-   Begin VB.Frame FraTriggerS 
-      Caption         =   "Trigger's"
+   Begin VB.Frame FraTriggerS
+      Caption         =   "Triggers"
       Height          =   1095
       Left            =   120
       TabIndex        =   30
@@ -166,7 +166,7 @@ Begin VB.Form frmRemplazo
          Top             =   240
          Width           =   495
       End
-      Begin WorldEditor.lvButtons_H Reemplazar 
+      Begin WorldEditor.lvButtons_H Reemplazar
          Height          =   375
          Index           =   4
          Left            =   3000
@@ -175,7 +175,7 @@ Begin VB.Form frmRemplazo
          Width           =   1335
          _ExtentX        =   2355
          _ExtentY        =   661
-         Caption         =   "Remplazar"
+         Caption         =   "Reemplazar"
          CapAlign        =   2
          BackStyle       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -192,10 +192,10 @@ Begin VB.Form frmRemplazo
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.Label lblTriggerS 
+      Begin VB.Label lblTriggerS
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Trigger's ="
+         Caption         =   "Triggers ="
          Height          =   195
          Left            =   120
          TabIndex        =   36
@@ -262,7 +262,7 @@ Begin VB.Form frmRemplazo
          Top             =   330
          Width           =   495
       End
-      Begin WorldEditor.lvButtons_H Reemplazar 
+      Begin WorldEditor.lvButtons_H Reemplazar
          Height          =   375
          Index           =   3
          Left            =   2640
@@ -271,7 +271,7 @@ Begin VB.Form frmRemplazo
          Width           =   1335
          _ExtentX        =   2355
          _ExtentY        =   661
-         Caption         =   "Remplazar"
+         Caption         =   "Reemplazar"
          CapAlign        =   2
          BackStyle       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -311,8 +311,8 @@ Begin VB.Form frmRemplazo
          Width           =   90
       End
    End
-   Begin VB.Frame FraNpc 
-      Caption         =   "Npc"
+   Begin VB.Frame FraNpc
+      Caption         =   "NPC"
       Height          =   855
       Left            =   120
       TabIndex        =   16
@@ -336,7 +336,7 @@ Begin VB.Form frmRemplazo
          Top             =   330
          Width           =   735
       End
-      Begin WorldEditor.lvButtons_H Reemplazar 
+      Begin WorldEditor.lvButtons_H Reemplazar
          Height          =   375
          Index           =   2
          Left            =   3000
@@ -345,7 +345,7 @@ Begin VB.Form frmRemplazo
          Width           =   1335
          _ExtentX        =   2355
          _ExtentY        =   661
-         Caption         =   "Remplazar"
+         Caption         =   "Reemplazar"
          CapAlign        =   2
          BackStyle       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -373,10 +373,10 @@ Begin VB.Form frmRemplazo
          Top             =   360
          Width           =   90
       End
-      Begin VB.Label lblGrafico 
+      Begin VB.Label lblGrafico
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Npc Nº"
+         Caption         =   "NPC Nº"
          Height          =   195
          Index           =   2
          Left            =   120
@@ -393,16 +393,16 @@ Begin VB.Form frmRemplazo
       TabIndex        =   10
       Top             =   120
       Width           =   4095
-      Begin VB.OptionButton OptRemplazarGrafico 
-         Caption         =   "Remplazar X Grafico"
+      Begin VB.OptionButton OptRemplazarGrafico
+         Caption         =   "Reemplazar X Gráfico"
          Height          =   255
          Left            =   1800
          TabIndex        =   49
          Top             =   480
          Width           =   1935
       End
-      Begin VB.OptionButton OptRemplazarObjeto 
-         Caption         =   "Remplazar X Objeto"
+      Begin VB.OptionButton OptRemplazarObjeto
+         Caption         =   "Reemplazar X Objeto"
          Height          =   195
          Left            =   1800
          TabIndex        =   48
@@ -428,7 +428,7 @@ Begin VB.Form frmRemplazo
          Top             =   840
          Width           =   735
       End
-      Begin WorldEditor.lvButtons_H Reemplazar 
+      Begin WorldEditor.lvButtons_H Reemplazar
          Height          =   375
          Index           =   1
          Left            =   2640
@@ -437,7 +437,7 @@ Begin VB.Form frmRemplazo
          Width           =   1335
          _ExtentX        =   2355
          _ExtentY        =   661
-         Caption         =   "Remplazar"
+         Caption         =   "Reemplazar"
          CapAlign        =   2
          BackStyle       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -477,8 +477,8 @@ Begin VB.Form frmRemplazo
          Width           =   630
       End
    End
-   Begin VB.Frame FraObjetos 
-      Caption         =   "Grafico"
+   Begin VB.Frame FraObjetos
+      Caption         =   "Gráfico"
       Height          =   1335
       Index           =   0
       Left            =   120
@@ -538,7 +538,7 @@ Begin VB.Form frmRemplazo
          Width           =   1335
          _ExtentX        =   2355
          _ExtentY        =   661
-         Caption         =   "Remplazar"
+         Caption         =   "Reemplazar"
          CapAlign        =   2
          BackStyle       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -566,10 +566,10 @@ Begin VB.Form frmRemplazo
          Top             =   840
          Width           =   90
       End
-      Begin VB.Label lblGrafico 
+      Begin VB.Label lblGrafico
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Grafico"
+         Caption         =   "Gráfico"
          Height          =   195
          Index           =   0
          Left            =   120
@@ -615,7 +615,7 @@ Private Sub UpdateActionButtonsCaption(ByVal reportMode As Boolean)
     Dim captionText As String
     Dim i           As Integer
 
-    captionText = IIf(reportMode, "Informar", "Remplazar")
+    captionText = IIf(reportMode, "Informar", "Reemplazar")
 
     For i = Reemplazar.LBound To Reemplazar.UBound
         Reemplazar(i).Caption = captionText
@@ -759,15 +759,15 @@ Private Sub Reemplazar_Click(Index As Integer)
         If reportOnlyMode Then
             changeabletext = " buscar "
         Else
-            changeabletext = " remplazar "
+            changeabletext = " reemplazar "
         End If
 
     Exit Sub
 
 ReportFileInUse:
     If fileNum <> 0 Then Close #fileNum
-    MsgBox "No se pudo preparar el archivo de informe. Verifique que no est en uso.", vbExclamation, "Archivo de informe"
-        If MsgBox("¿Está seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o Busqueda") = vbYes Then
+    MsgBox "No se pudo preparar el archivo de informe. Verifique que no esté en uso.", vbExclamation, "Archivo de informe"
+        If MsgBox("¿Está seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o Búsqueda") = vbYes Then
 
             Dim FileName As String
 
@@ -982,7 +982,7 @@ Private Sub ReplaceGraphics(ByVal reportFileNum As Integer)
                     If .Graphic(layerIndex).grhindex = valueFrom Then
                         If ReportOnly.Value = vbChecked Then
                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & x & ", Y= " & y & ", Grafico buscado = " & valueFrom
+                                    " X=" & x & ", Y= " & y & ", Gráfico buscado = " & valueFrom
                         Else
                             .Graphic(layerIndex).grhindex = 0
                             Call InitGrh(.Graphic(targetLayer), valueTo)
@@ -994,7 +994,7 @@ Private Sub ReplaceGraphics(ByVal reportFileNum As Integer)
                             MapInfo.Changed = 1
 
                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & x & ", Y= " & y & ", cambio de capa al grafico = " & valueFrom
+                                    " X=" & x & ", Y= " & y & ", cambio de capa al gráfico = " & valueFrom
                         End If
                     End If
 
@@ -1032,7 +1032,7 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
                             If OptRemplazarObjeto.Value = True Then
                                 Call InitGrh(.ObjGrh, ObjData(valueTo).grhindex)
                                 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                        " X=" & x & ", Y= " & y & ", Se remplaza el Objeto = " & valueFrom & " por el " & valueTo
+                                        " X=" & x & ", Y= " & y & ", Se reemplaza el objeto = " & valueFrom & " por el " & valueTo
                             ElseIf OptRemplazarGrafico.Value = True Then
                                 .Graphic(3).grhindex = 0
                                 .ObjGrh.grhindex = 0
@@ -1040,7 +1040,7 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
                                 MapInfo.Changed = 1
                                 Call InitGrh(.Graphic(3), valueTo)
                                 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                        " X=" & x & ", Y= " & y & ", Se remplaza el Grafico = " & valueFrom & " por el " & valueTo
+                                        " X=" & x & ", Y= " & y & ", Se reemplaza el gráfico = " & valueFrom & " por el " & valueTo
                             End If
                         Else
                             .Graphic(3).grhindex = 0
@@ -1048,7 +1048,7 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
                             .Blocked = 0
                             MapInfo.Changed = 1
                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & x & ", Y= " & y & ", Se quito el Objeto = " & valueFrom
+                                    " X=" & x & ", Y= " & y & ", Se quitó el objeto = " & valueFrom
                         End If
 
                         If OptRemplazarObjeto.Value = True Then
@@ -1102,7 +1102,7 @@ Private Sub ReplaceNpcs(ByVal reportFileNum As Integer)
                         .npcIndex = valueTo
                         MapInfo.Changed = 1
                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                " X=" & x & ", Y=" & y & ", NPC " & valueFrom & " remplazado por " & valueTo
+                                " X=" & x & ", Y=" & y & ", NPC " & valueFrom & " reemplazado por " & valueTo
                     End If
                 ElseIf .npcIndex > 0 And valueFrom = 0 Then
                     If NpcData(.npcIndex).GiveGld > 0 And NpcData(.npcIndex).GiveExp > 0 Then
@@ -1165,7 +1165,7 @@ Private Sub ReplaceNpcs(ByVal reportFileNum As Integer)
                 End If
 
                 If .npcIndex = valueFrom And .npcIndex <> 0 Then
-                    Print #reportFileNum, "NPC buscado Nro." & valueFrom & "  Nombre " & NpcData(.npcIndex).Name & ". Se encuentra en el " & _
+                    Print #reportFileNum, "NPC buscado Nº " & valueFrom & "  Nombre " & NpcData(.npcIndex).Name & ". Se encuentra en el " & _
                             FrmMain.MapPest(4).Caption & " X=" & x & ", Y=" & y
                 End If
 
@@ -1194,12 +1194,12 @@ Private Sub ReplaceTriggers(ByVal reportFileNum As Integer, ByVal bordeX As Inte
                 If .Trigger = valueFrom Then
                     If ReportOnly.Value = vbChecked Then
                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                " X=" & x & ", Y=" & y & ", Trigger's del grafico " & valueFrom & " es " & .Trigger
+                                " X=" & x & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " es " & .Trigger
                     Else
                         .Trigger = valueTo
                         MapInfo.Changed = 1
                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                " X=" & x & ", Y=" & y & ", Trigger's del grafico " & valueFrom & " se cambio a  " & valueTo
+                                " X=" & x & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " se cambió a " & valueTo
                     End If
                 End If
 
@@ -1230,12 +1230,12 @@ Private Sub AssignTriggerToGraphic(ByVal reportFileNum As Integer, ByVal bordeX 
                 If .Graphic(layerFrom).grhindex = valueFrom Then
                     If ReportOnly.Value = vbChecked Then
                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                " X=" & x & ", Y=" & y & ", Trigger's del grafico " & valueFrom & " es " & .Trigger
+                                " X=" & x & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " es " & .Trigger
                     Else
                         .Trigger = valueTo
                         MapInfo.Changed = 1
                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                " X=" & x & ", Y=" & y & ", Trigger's del grafico " & valueFrom & " se cambio a  " & valueTo
+                                " X=" & x & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " se cambió a " & valueTo
                     End If
                 End If
 
@@ -1263,12 +1263,12 @@ Private Sub ReplaceBlocks(ByVal reportFileNum As Integer, ByVal bordeX As Intege
 
                 If .Graphic(layerFrom).grhindex = valueFrom Then
                     If ReportOnly.Value = vbChecked Then
-                        Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & x & ", Y=" & y & ", Bloqueo encontrado en el grafico " & _
+                        Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & x & ", Y=" & y & ", Bloqueo encontrado en el gráfico " & _
                                 valueFrom & " es " & .Blocked
                     Else
                         .Blocked = Val(txtNumBloq.Text)
                         MapInfo.Changed = 1
-                        Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & x & ", Y=" & y & ", Bloqueo del grafico " & valueFrom & _
+                        Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & x & ", Y=" & y & ", Bloqueo del gráfico " & valueFrom & _
                                 " Se cambia a  " & txtNumBloq.Text
                     End If
                 End If

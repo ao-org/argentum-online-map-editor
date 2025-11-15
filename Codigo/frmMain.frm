@@ -5,17 +5,17 @@ Begin VB.Form FrmMain
    Appearance      =   0  'Flat
    BackColor       =   &H80000000&
    Caption         =   "TxtWav.Text = ""508-509"""
-   ClientHeight    =   10650
+   ClientHeight    =   14535
    ClientLeft      =   2085
    ClientTop       =   -3210
-   ClientWidth     =   20160
+   ClientWidth     =   24255
    ForeColor       =   &H00000000&
    Icon            =   "frmMain.frx":0000
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
-   ScaleHeight     =   710
+   ScaleHeight     =   969
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   1344
+   ScaleWidth      =   1617
    Visible         =   0   'False
    Begin VB.Frame FraCasas 
       BackColor       =   &H80000000&
@@ -306,7 +306,7 @@ Begin VB.Form FrmMain
          Width           =   1695
          _ExtentX        =   2990
          _ExtentY        =   661
-         Caption         =   "Remplazo Grh"
+         Caption         =   "Reemplazo GRH"
          CapAlign        =   2
          BackStyle       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
