@@ -84,6 +84,7 @@ Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
 
 Private Const CP_UTF8 As Long = 65001
 Private Declare Function MultiByteToWideChar Lib "kernel32" (ByVal CodePage As Long, ByVal dwFlags As Long, ByVal lpMultiByteStr As Long, ByVal cbMultiByte As Long, ByVal lpWideCharStr As Long, ByVal cchWideChar As Long) As Long
+Private Declare Function WideCharToMultiByte Lib "kernel32" (ByVal CodePage As Long, ByVal dwFlags As Long, ByVal lpWideCharStr As Long, ByVal cchWideChar As Long, ByVal lpMultiByteStr As Long, ByVal cbMultiByte As Long, ByVal lpDefaultChar As Long, ByVal lpUsedDefaultChar As Long) As Long
 
 ''
 ' Convierte texto codificado en UTF-8 a Unicode para visualizarlo correctamente.
@@ -132,6 +133,193 @@ Utf8ToUnicode_Err:
     Utf8ToUnicode = Text
 
 End Function
+
+''
+' Convierte un texto Unicode a una secuencia de bytes codificada en UTF-8.
+''
+Public Function UnicodeToUtf8(ByVal Text As String) As Byte()
+
+    On Error GoTo UnicodeToUtf8_Err
+
+    Dim charCount  As Long
+
+    Dim byteCount  As Long
+
+    Dim utf8Bytes() As Byte
+
+    charCount = Len(Text)
+
+    If charCount = 0 Then Exit Function
+
+    byteCount = WideCharToMultiByte(CP_UTF8, 0, StrPtr(Text), charCount, 0, 0, 0, 0)
+
+    If byteCount = 0 Then Exit Function
+
+    ReDim utf8Bytes(byteCount - 1) As Byte
+
+    If WideCharToMultiByte(CP_UTF8, 0, StrPtr(Text), charCount, VarPtr(utf8Bytes(0)), byteCount, 0, 0) = 0 Then Exit Function
+
+    UnicodeToUtf8 = utf8Bytes
+    Exit Function
+UnicodeToUtf8_Err:
+
+    Erase utf8Bytes
+
+End Function
+
+''
+' Garantiza que un archivo binario tenga cabecera UTF-8 (BOM) y convierte el
+' contenido existente si fuera necesario.
+''
+Public Sub EnsureFileIsUtf8(ByVal filePath As String)
+
+    On Error GoTo EnsureFileIsUtf8_Err
+
+    Dim fileNumber  As Integer
+
+    Dim fileLength  As Long
+
+    Dim header(2)   As Byte
+
+    Dim fileBytes() As Byte
+
+    Dim fileText    As String
+
+    Dim utf8Bytes() As Byte
+
+    If LenB(Dir$(filePath)) = 0 Then Exit Sub
+
+    fileNumber = FreeFile
+    Open filePath For Binary Access Read As #fileNumber
+
+        fileLength = LOF(fileNumber)
+
+        If fileLength = 0 Then
+            Close #fileNumber
+            fileNumber = 0
+            Exit Sub
+
+        End If
+
+        If fileLength >= 3 Then
+            Seek #fileNumber, 1
+            Get #fileNumber, , header
+
+            If header(0) = &HEF And header(1) = &HBB And header(2) = &HBF Then
+                Close #fileNumber
+                fileNumber = 0
+                Exit Sub
+
+            End If
+
+        End If
+
+        ReDim fileBytes(fileLength - 1) As Byte
+        Seek #fileNumber, 1
+        Get #fileNumber, , fileBytes
+
+    Close #fileNumber
+    fileNumber = 0
+
+    fileText = StrConv(fileBytes, vbUnicode)
+    utf8Bytes = UnicodeToUtf8(fileText)
+
+    If Not HasBytes(utf8Bytes) Then Exit Sub
+
+    fileNumber = FreeFile
+    Open filePath For Binary Access Write As #fileNumber
+
+        Call WriteUtf8Bom(fileNumber)
+        Put #fileNumber, , utf8Bytes
+
+    Close #fileNumber
+    fileNumber = 0
+    Exit Sub
+EnsureFileIsUtf8_Err:
+
+    If fileNumber <> 0 Then Close #fileNumber
+
+End Sub
+
+''
+' Escribe la cabecera BOM de UTF-8 si el archivo est vaco.
+''
+Public Sub WriteUtf8Bom(ByVal fileNumber As Integer)
+
+    On Error GoTo WriteUtf8Bom_Err
+
+    Dim bom(2) As Byte
+
+    If fileNumber <= 0 Then Exit Sub
+
+    If LOF(fileNumber) = 0 Then
+        bom(0) = &HEF
+        bom(1) = &HBB
+        bom(2) = &HBF
+        Seek #fileNumber, 1
+        Put #fileNumber, , bom
+
+    End If
+
+    Exit Sub
+WriteUtf8Bom_Err:
+End Sub
+
+''
+' Devuelve True si el array de bytes contiene datos.
+''
+Private Function HasBytes(ByRef data() As Byte) As Boolean
+
+    Dim lowerBound As Long
+
+    Dim upperBound As Long
+
+    On Error Resume Next
+
+    lowerBound = LBound(data)
+
+    If Err.Number <> 0 Then
+        Err.Clear
+        Exit Function
+
+    End If
+
+    upperBound = UBound(data)
+
+    If Err.Number <> 0 Then
+        Err.Clear
+        Exit Function
+
+    End If
+
+    On Error GoTo 0
+
+    HasBytes = (upperBound >= lowerBound)
+
+End Function
+
+''
+' Escribe una lnea en un archivo abierto en modo binario utilizando UTF-8.
+''
+Public Sub PrintUtf8(ByVal fileNumber As Integer, ByVal Text As String)
+
+    On Error GoTo PrintUtf8_Err
+
+    Dim utf8Bytes() As Byte
+
+    If fileNumber <= 0 Then Exit Sub
+
+    utf8Bytes = UnicodeToUtf8(Text & vbCrLf)
+
+    If HasBytes(utf8Bytes) Then
+        Seek #fileNumber, LOF(fileNumber) + 1
+        Put #fileNumber, , utf8Bytes
+
+    End If
+
+    Exit Sub
+PrintUtf8_Err:
+End Sub
 
 ''
 ' Realiza acciones de desplasamiento segun las teclas que hallamos precionado

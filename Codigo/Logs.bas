@@ -37,18 +37,20 @@ Public Sub RegistrarError(ByVal Numero As Long, ByVal Descripcion As String, ByV
     'Registramos el error en Errores.log
     Dim File As Integer: File = FreeFile
 
-    Open App.Path & "\logs\Errores.log" For Append As #File
-    Print #File, "Error: " & Numero
-    Print #File, "Descripcion: " & Descripcion
+    Call EnsureFileIsUtf8(App.Path & "\logs\Errores.log")
+    Open App.Path & "\logs\Errores.log" For Binary As #File
+    Call WriteUtf8Bom(File)
+    Call PrintUtf8(File, "Error: " & Numero)
+    Call PrintUtf8(File, "Descripcion: " & Descripcion)
 
     If LenB(Linea) <> 0 Then
-        Print #File, "Linea: " & Linea
+        Call PrintUtf8(File, "Linea: " & Linea)
 
     End If
 
-    Print #File, "Componente: " & Componente
-    Print #File, "Fecha y Hora: " & Date$ & "-" & Time$
-    Print #File, vbNullString
+    Call PrintUtf8(File, "Componente: " & Componente)
+    Call PrintUtf8(File, "Fecha y Hora: " & Date$ & "-" & Time$)
+    Call PrintUtf8(File, vbNullString)
     Close #File
     '132     Debug.Print "Error: " & Numero & vbNewLine & "Descripcion: " & Descripcion & vbNewLine & "Componente: " & Componente & vbNewLine & "Fecha y Hora: " & Date$ & "-" & Time$ & vbNewLine
     Exit Sub

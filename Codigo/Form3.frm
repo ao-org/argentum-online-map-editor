@@ -155,8 +155,10 @@ Public Sub LogError(Desc As String)
     Dim nfile As Integer
 
     nfile = FreeFile ' obtenemos un canal
-    Open App.Path & "\logs\errores.log" For Append Shared As #nfile
-    Print #nfile, Date & " " & Time & " " & Desc
+    Call EnsureFileIsUtf8(App.Path & "\logs\Errores.log")
+    Open App.Path & "\logs\Errores.log" For Binary As #nfile
+    Call WriteUtf8Bom(nfile)
+    Call PrintUtf8(nfile, Date & " " & Time & " " & Desc)
     Close #nfile
     Exit Sub
 ErrHandler:
