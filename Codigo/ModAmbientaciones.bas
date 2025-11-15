@@ -4,6 +4,7 @@ Option Explicit
 Public AmbientacionesTotal As Integer
 
 Public Type Ambientacion
+
     Nombre As String
     tipo As Byte
     grhindex As Long
@@ -13,9 +14,13 @@ End Type
 Public Ambientaciones(1 To 2000) As Ambientacion
 
 Sub LeerAmbientaciones()
+
     On Error GoTo LeerAmbientaciones_Err
+
     Dim filePath As String
+
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "ambientacion.ini", Windows_Temp_Dir, False) Then
             MsgBox "Se projudo un error al intentar cargar ambientaciones.ini"
             Exit Sub
@@ -28,6 +33,7 @@ Sub LeerAmbientaciones()
         filePath = App.Path & "\..\Recursos\init\ambientacion.ini"
     #End If
     AmbientacionesTotal = Val(GetVar(filePath, "INIT", "AmbientacionTotales"))
+
     Dim i As Integer
 
     For i = 1 To AmbientacionesTotal

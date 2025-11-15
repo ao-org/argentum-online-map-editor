@@ -29,6 +29,7 @@ Attribute VB_Name = "modIndices"
 Option Explicit
 
 Private Type tMoldeCuerpo
+
     X As Long
     y As Long
     Width As Long
@@ -39,17 +40,27 @@ Private Type tMoldeCuerpo
 End Type
 
 Private MoldesBodies()        As tMoldeCuerpo
+
 Private BodiesHeading(1 To 4) As E_Heading
 
 Public Sub CargarIndicesDeGraficos()
+
     On Error GoTo hErr
+
     Dim FileHandle     As Integer
+
     Dim Grh            As Long
+
     Dim Frame          As Long
+
     Dim SeparadorClave As String
+
     Dim SeparadorGrh   As String
+
     Dim CurrentLine    As String
+
     Dim Fields()       As String
+
     ' Guardo el separador en una variable asi no lo busco en cada bucle.
     SeparadorClave = "="
     SeparadorGrh = "-"
@@ -57,6 +68,7 @@ Public Sub CargarIndicesDeGraficos()
     ' y es demasiado grande. En cambio leo linea por linea y procesamos de a una.
     FileHandle = FreeFile()
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "Graficos.ini", Windows_Temp_Dir, ResourcesPassword, False) Then
             Err.Description = "¡No se puede cargar el archivo de recurso!"
             GoTo ErrorHandler
@@ -73,6 +85,7 @@ Public Sub CargarIndicesDeGraficos()
         ' Leemos la linea actual
         Line Input #FileHandle, CurrentLine
         Fields = Split(CurrentLine, SeparadorClave)
+
         ' Buscamos la clave "NumGrh"
         If Fields(0) = "NumGrh" Then
             ' Asignamos el tamano al array de Grhs
@@ -83,6 +96,7 @@ Public Sub CargarIndicesDeGraficos()
         End If
 
     Loop
+
     ' Chequeamos si pudimos leer la cantidad de Grhs
     If UBound(GrhData) <= 0 Then GoTo hErr
 
@@ -90,6 +104,7 @@ Public Sub CargarIndicesDeGraficos()
     Do While Not EOF(FileHandle)
         ' Leemos la linea actual
         Line Input #FileHandle, CurrentLine
+
         ' Buscamos el nodo "[Graphics]"
         If UCase$(CurrentLine) = "[GRAPHICS]" Then
             ' Ya lo tenemos, salimos
@@ -103,6 +118,7 @@ Public Sub CargarIndicesDeGraficos()
     Do While Not EOF(FileHandle)
         ' Leemos la linea actual
         Line Input #FileHandle, CurrentLine
+
         ' Ignoramos lineas vacias
         If CurrentLine <> vbNullString Then
             ' Divimos por el "="
@@ -116,6 +132,7 @@ Public Sub CargarIndicesDeGraficos()
                 ' Primer lugar: cantidad de frames.
                 .NumFrames = Val(Fields(0))
                 ReDim .Frames(1 To .NumFrames)
+
                 ' Tiene mas de un frame entonces es una animacion
                 If .NumFrames > 1 Then
 
@@ -126,6 +143,7 @@ Public Sub CargarIndicesDeGraficos()
                     Next
                     ' Tercer lugar: leemos la velocidad de la animacion
                     .speed = Val(Fields(Frame))
+
                     If .speed <= 0 Then GoTo hErr
                     ' Por ultimo, copiamos las dimensiones del primer frame
                     .pixelHeight = GrhData(.Frames(1)).pixelHeight
@@ -137,18 +155,23 @@ Public Sub CargarIndicesDeGraficos()
                     .Frames(1) = Grh
                     ' Segundo lugar: NumeroDelGrafico.bmp, pero sin el ".bmp"
                     .FileNum = Val(Fields(1))
+
                     If .FileNum <= 0 Then GoTo hErr
                     ' Tercer Lugar: La coordenada X del grafico
                     .sX = Val(Fields(2))
+
                     If .sX < 0 Then GoTo hErr
                     ' Cuarto Lugar: La coordenada Y del grafico
                     .sY = Val(Fields(3))
+
                     If .sY < 0 Then GoTo hErr
                     ' Quinto lugar: El ancho del grafico
                     .pixelWidth = Val(Fields(4))
+
                     If .pixelWidth <= 0 Then GoTo hErr
                     ' Sexto lugar: La altura del grafico
                     .pixelHeight = Val(Fields(5))
+
                     If .pixelHeight <= 0 Then GoTo hErr
                     ' Calculamos el ancho y alto en tiles
                     .TileWidth = .pixelWidth / TilePixelHeight
@@ -166,6 +189,7 @@ Public Sub CargarIndicesDeGraficos()
     Loop
 hErr:
     Close FileHandle
+
     If Err.Number <> 0 Then
         If Err.Number = 53 Then
             Call MsgBox("El archivo Graficos.ini no existe. Por favor, reinstale el juego.", , "Argentum 20")
@@ -184,6 +208,7 @@ hErr:
         Delete_File Windows_Temp_Dir & "graficos.ini"
     #End If
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "minimap.bin", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de recursos (minimap.bin)!"
             GoTo ErrorHandler
@@ -194,9 +219,11 @@ hErr:
     #Else
         Open App.Path & "\..\Recursos\init\minimap.bin" For Binary Access Read As #FileHandle
     #End If
+
     Dim Count As Long
 
     For Count = 1 To MaxGrhs
+
         If GrhData(Count).active Then
             Get #FileHandle, , GrhData(Count).MiniMap_color
 
@@ -216,15 +243,23 @@ End Sub
 ' Carga los indices de Graficos
 '
 Public Sub CargarIndicesDeGraficosIND()
+
     On Error GoTo ErrorHandler
+
     Dim Grh         As Long
+
     Dim Frame       As Long
+
     Dim grhCount    As Long
+
     Dim handle      As Integer
+
     Dim fileVersion As Long
+
     'Open files
     handle = FreeFile()
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "graficos.ind", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de recurso!"
             GoTo ErrorHandler
@@ -242,7 +277,9 @@ Public Sub CargarIndicesDeGraficosIND()
     'Resize arrays
     ReDim GrhData(1 To grhCount) As GrhData
     MaxGrhs = grhCount
+
     Dim fin As Boolean
+
     fin = False
 
     While Not EOF(handle) And fin = False
@@ -253,13 +290,16 @@ Public Sub CargarIndicesDeGraficosIND()
             GrhData(Grh).active = True
             'Get number of frames
             Get #handle, , .NumFrames
+
             If .NumFrames <= 0 Then GoTo ErrorHandler
             ReDim .Frames(1 To GrhData(Grh).NumFrames)
+
             If .NumFrames > 1 Then
 
                 'Read a animation GRH set
                 For Frame = 1 To .NumFrames
                     Get #handle, , .Frames(Frame)
+
                     If .Frames(Frame) <= 0 Or .Frames(Frame) > grhCount Then
                         GoTo ErrorHandler
 
@@ -268,27 +308,37 @@ Public Sub CargarIndicesDeGraficosIND()
                 Next Frame
 
                 Get #handle, , GrhData(Grh).speed
+
                 If .speed <= 0 Then GoTo ErrorHandler
                 'Compute width and height
                 .pixelWidth = GrhData(.Frames(1)).pixelWidth
+
                 If .pixelWidth <= 0 Then GoTo ErrorHandler
                 .pixelHeight = GrhData(.Frames(1)).pixelHeight
+
                 If .pixelHeight <= 0 Then GoTo ErrorHandler
                 .TileWidth = GrhData(.Frames(1)).TileWidth
+
                 If .TileWidth <= 0 Then GoTo ErrorHandler
                 .TileHeight = GrhData(.Frames(1)).TileHeight
+
                 If .TileHeight <= 0 Then GoTo ErrorHandler
             Else
                 'Read in normal GRH data
                 Get #handle, , .FileNum
+
                 If .FileNum <= 0 Then GoTo ErrorHandler
                 Get #handle, , GrhData(Grh).sX
+
                 If .sX < 0 Then GoTo ErrorHandler
                 Get #handle, , GrhData(Grh).sY
+
                 If .sY < 0 Then GoTo ErrorHandler
                 Get #handle, , GrhData(Grh).pixelWidth
+
                 If .pixelWidth <= 0 Then GoTo ErrorHandler
                 Get #handle, , GrhData(Grh).pixelHeight
+
                 If .pixelHeight <= 0 Then GoTo ErrorHandler
                 'Compute width and height
                 .TileWidth = .pixelWidth / TilePixelHeight
@@ -306,6 +356,7 @@ Public Sub CargarIndicesDeGraficosIND()
         Delete_File Windows_Temp_Dir & "graficos.ind"
     #End If
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "minimap.bin", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de recursos (minimap.bin)!"
             GoTo ErrorHandler
@@ -316,9 +367,11 @@ Public Sub CargarIndicesDeGraficosIND()
     #Else
         Open App.Path & "\..\Recursos\init\minimap.bin" For Binary Access Read As #handle
     #End If
+
     Dim Count As Long
 
     For Count = 1 To MaxGrhs
+
         If GrhData(Count).active Then
             Get #handle, , GrhData(Count).MiniMap_color
 
@@ -337,13 +390,17 @@ ErrorHandler:
 End Sub
 
 Sub CargarMoldes()
+
     BodiesHeading(1) = E_Heading.SOUTH
     BodiesHeading(2) = E_Heading.NORTH
     BodiesHeading(3) = E_Heading.WEST
     BodiesHeading(4) = E_Heading.EAST
+
     Dim Loader As clsIniManager
+
     Set Loader = New clsIniManager
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "moldes.ini", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de moldes.ini!"
             MsgBox Err.Description
@@ -354,9 +411,12 @@ Sub CargarMoldes()
     #Else
         Call Loader.Initialize(App.Path & "\..\Recursos\init\moldes.ini")
     #End If
+
     Dim NumMoldes As Integer
+
     NumMoldes = Val(Loader.GetValue("INIT", "Moldes"))
     ReDim MoldesBodies(1 To NumMoldes)
+
     Dim i As Integer, MoldeKey As String
 
     For i = 1 To NumMoldes
@@ -387,13 +447,17 @@ End Sub
 ' Carga los indices de Superficie
 '
 Public Sub CargarIndicesSuperficie()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 29/05/06
     '*************************************************
     On Error GoTo ErrorHandler
+
     Dim FileDir As String
+
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "indices.ini", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de superficies (indices.ini)!"
             GoTo ErrorHandler
@@ -404,8 +468,11 @@ Public Sub CargarIndicesSuperficie()
     #Else
         FileDir = App.Path & "\..\Recursos\init\indices.ini"
     #End If
+
     Dim Leer As New clsIniReader
+
     Dim i    As Long
+
     Leer.Initialize FileDir
     MaxSup = Leer.GetValue("INIT", "Referencias")
     ReDim SupData(MaxSup) As SupData
@@ -413,6 +480,7 @@ Public Sub CargarIndicesSuperficie()
 
     For i = 0 To MaxSup
         SupData(i).Name = Leer.GetValue("REFERENCIA" & i, "Nombre")
+
         If LenB(SupData(i).Name) > 0 Then
             SupData(i).Grh = Val(Leer.GetValue("REFERENCIA" & i, "GrhIndice"))
             SupData(i).Width = Val(Leer.GetValue("REFERENCIA" & i, "Ancho"))
@@ -438,11 +506,13 @@ End Sub
 ' Carga los indices de Objetos
 '
 Public Sub CargarIndicesOBJ()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo Fallo
+
     If FileExist(App.Path & "\..\Recursos\dat\OBJ.dat", vbArchive) = False Then
         MsgBox "Falta el archivo 'OBJ.dat' en " & DirDats, vbCritical
         End
@@ -450,7 +520,9 @@ Public Sub CargarIndicesOBJ()
     End If
 
     Dim Obj  As Integer
+
     Dim Leer As New clsIniReader
+
     Call Leer.Initialize(App.Path & "\..\Recursos\dat\OBJ.dat")
     FrmMain.lListado(3).Clear
     NumOBJs = Val(Leer.GetValue("INIT", "NumOBJs"))
@@ -460,6 +532,7 @@ Public Sub CargarIndicesOBJ()
         frmCargando.X.Caption = "Cargando Datos de Objetos..." & Obj & "/" & NumOBJs
         DoEvents
         ObjData(Obj).Name = Leer.GetValue("OBJ" & Obj, "Name")
+
         If LenB(ObjData(Obj).Name) > 0 Then
             ObjData(Obj).grhindex = Val(Leer.GetValue("OBJ" & Obj, "GrhIndex"))
             ObjData(Obj).ObjType = Val(Leer.GetValue("OBJ" & Obj, "ObjType"))
@@ -487,13 +560,17 @@ End Sub
 ' Carga los indices de Triggers
 '
 Public Sub CargarIndicesTriggers()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 28/05/06
     '*************************************************
     On Error GoTo Fallo
+
     Dim FileDir As String
+
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "triggers.ini", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de triggers (triggers.ini)!"
             GoTo Fallo
@@ -504,9 +581,13 @@ Public Sub CargarIndicesTriggers()
     #Else
         FileDir = App.Path & "\..\Recursos\init\triggers.ini"
     #End If
+
     Dim NumT As Integer
+
     Dim T    As Integer
+
     Dim Leer As New clsIniReader
+
     Call Leer.Initialize(FileDir)
     FrmMain.lListado(4).Clear
     NumT = Val(Leer.GetValue("INIT", "NumTriggers"))
@@ -528,22 +609,38 @@ End Sub
 ' Carga los indices de Cuerpos
 '
 Public Sub CargarIndicesDeCuerpos()
+
     On Error GoTo CargarIndicesDeCuerpos_Err
+
     Dim Loader     As clsIniManager
+
     Dim i          As Long
+
     Dim j          As Byte
+
     Dim k          As Integer
+
     Dim Heading    As Byte
+
     Dim BodyKey    As String
+
     Dim Std        As Byte
+
     Dim NumCuerpos As Integer
+
     Dim LastGrh    As Long
+
     Dim AnimStart  As Long
+
     Dim X          As Long
+
     Dim y          As Long
+
     Dim FileNum    As Long
+
     Set Loader = New clsIniManager
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "cuerpos.dat", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de cuerpos.dat!"
             MsgBox Err.Description
@@ -563,6 +660,7 @@ Public Sub CargarIndicesDeCuerpos()
         Std = Val(Loader.GetValue(BodyKey, "Std"))
         BodyData(i).HeadOffset.X = Val(Loader.GetValue(BodyKey, "HeadOffsetX"))
         BodyData(i).HeadOffset.y = Val(Loader.GetValue(BodyKey, "HeadOffsetY"))
+
         If Std = 0 Then
             InitGrh BodyData(i).Walk(1), Val(Loader.GetValue(BodyKey, "Walk1")), 0
             InitGrh BodyData(i).Walk(2), Val(Loader.GetValue(BodyKey, "Walk2")), 0
@@ -643,13 +741,20 @@ End Sub
 ' Carga los indices de Cabezas
 '
 Public Sub CargarIndicesDeCabezas()
+
     On Error GoTo CargarIndicesDeCabezas_Err
+
     Dim n            As Integer
+
     Dim i            As Long
+
     Dim Numheads     As Integer
+
     Dim Miscabezas() As tIndiceCabeza
+
     n = FreeFile()
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "cabezas.ind", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de Cabezas.ind!"
             MsgBox Err.Description
@@ -670,6 +775,7 @@ Public Sub CargarIndicesDeCabezas()
 
     For i = 1 To Numheads
         Get #n, , Miscabezas(i)
+
         If Miscabezas(i).Head(1) Then
             Call InitGrh(HeadData(i).Head(1), Miscabezas(i).Head(1), 0)
             Call InitGrh(HeadData(i).Head(2), Miscabezas(i).Head(2), 0)
@@ -696,11 +802,13 @@ End Sub
 ' Carga los indices de NPCs
 '
 Public Sub CargarIndicesNPC()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 26/05/06
     '*************************************************
     On Error Resume Next
+
     'On Error GoTo Fallo
     If FileExist(App.Path & "\..\Recursos\dat\" & "\NPCs.dat", vbArchive) = False Then
         MsgBox "Falta el archivo 'NPCs.dat' en " & App.Path & "\..\Recursos\dat\", vbCritical
@@ -713,8 +821,11 @@ Public Sub CargarIndicesNPC()
     '    End
     'End If
     Dim Trabajando As String
+
     Dim NPC        As Integer
+
     Dim Leer       As New clsIniReader
+
     FrmMain.lListado(1).Clear
     FrmMain.lListado(2).Clear
     Call Leer.Initialize(App.Path & "\..\Recursos\dat\" & "\NPCs.dat")
@@ -735,6 +846,7 @@ Public Sub CargarIndicesNPC()
         NpcData(NPC).MinHIT = Val(Leer.GetValue("NPC" & NPC, "MinHIT"))
         NpcData(NPC).PoderAtaque = Val(Leer.GetValue("NPC" & NPC, "PoderAtaque"))
         NpcData(NPC).PoderEvasion = Val(Leer.GetValue("NPC" & NPC, "PoderEvasion"))
+
         If LenB(NpcData(NPC).Name) <> 0 Then FrmMain.lListado(1).AddItem NpcData(NPC).Name & " - #" & NPC
     Next
     Exit Sub

@@ -25,18 +25,24 @@ Public ToWorldMap2         As Boolean
 Public Radio               As Byte
 
 Public MapaActual          As Integer
+
 'Compresion
-Private Declare Function GetTempPath _
-                Lib "kernel32" _
-                Alias "GetTempPathA" (ByVal nBufferLength As Long, _
-                                      ByVal lpBuffer As String) As Long
+Private Declare Function GetTempPath Lib "kernel32" Alias "GetTempPathA" (ByVal nBufferLength As Long, ByVal lpBuffer As String) As Long
+
 Private Const MAX_LENGTH = 512
+
 Option Explicit
+
 Public Const SWP_NOMOVE = 2
+
 Public Const SWP_NOSIZE = 1
+
 Public Const FLAGS = SWP_NOMOVE Or SWP_NOSIZE
+
 Public Const HWND_TOPMOST = -1
+
 Public Const HWND_NOTOPMOST = -2
+
 Declare Function SetWindowPos _
         Lib "user32" (ByVal hWnd As Long, _
                       ByVal hWndInsertAfter As Long, _
@@ -47,7 +53,9 @@ Declare Function SetWindowPos _
                       ByVal wFlags As Long) As Long
 
 Public Function SetTopMostWindow(hWnd As Long, Topmost As Boolean) As Long
+
     On Error GoTo SetTopMostWindow_Err
+
     If Topmost = True Then 'Make the window topmost
         SetTopMostWindow = SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, 0, 0, FLAGS)
     Else
@@ -65,7 +73,9 @@ SetTopMostWindow_Err:
 End Function
 
 Public Sub Obtener_RGB(ByVal color As Long, Rojo As Byte, Verde As Byte, Azul As Byte)
+
     On Error GoTo Obtener_RGB_Err
+
     Azul = (color And 16711680) / 65536
     Verde = (color And 65280) / 256
     Rojo = color And 255
@@ -78,16 +88,21 @@ Obtener_RGB_Err:
 End Sub
 
 Public Function General_Get_Temp_Dir() As String
+
     '**************************************************************
     'Author: Augusto José Rando
     'Last Modify Date: 6/11/2005
     'Gets windows temporary directory
     '**************************************************************
     On Error GoTo General_Get_Temp_Dir_Err
+
     Dim s As String
+
     Dim c As Long
+
     s = Space$(MAX_LENGTH)
     c = GetTempPath(MAX_LENGTH, s)
+
     If c > 0 Then
         If c > Len(s) Then
             s = Space$(c + 1)
@@ -114,6 +129,7 @@ Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
                      Optional ByVal bold As Boolean = False, _
                      Optional ByVal italic As Boolean = False, _
                      Optional ByVal bCrLf As Boolean = False)
+
     On Error GoTo AddtoRichTextBox_Err
 
     '******************************************
@@ -125,6 +141,7 @@ Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
     'Juan Martín Sotuyo Dodero (Maraxus) 03/29/2007 : Replaced ToxicWaste's code for extra performance.
     '******************************************r
     With RichTextBox
+
         If Len(.Text) > 1000 Then
             'Get rid of first line
             .SelStart = InStr(1, .Text, vbCrLf) + 1
@@ -137,6 +154,7 @@ Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
         .SelLength = 0
         .SelBold = bold
         .SelItalic = italic
+
         If Not red = -1 Then .SelColor = RGB(red, green, blue)
         .SelText = IIf(bCrLf, Text, Text & vbCrLf)
 

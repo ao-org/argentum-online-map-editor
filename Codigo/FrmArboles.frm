@@ -135,8 +135,11 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private Sub Form_Load()
+
     On Error GoTo Form_Load_Err
+
     Dim lR As Long
+
     lR = SetTopMostWindow(FrmArboles.hWnd, True)
     Exit Sub
 Form_Load_Err:
@@ -147,38 +150,58 @@ Form_Load_Err:
 End Sub
 
 Private Sub Insertar_Click()
+
     On Error GoTo Insertar_Click_Err
+
     Dim cantidad As Long
+
     Dim bloquear As Byte
+
     Dim objeto   As Long
+
     Dim X        As Byte
+
     Dim y        As Byte
+
     Dim i        As Long
+
     Dim BuscarX  As Byte
+
     Dim BuscarY  As Byte
+
     Dim poner    As Boolean
+
     cantidad = Text1.Text
+
     If cantidad <= 0 Then Exit Sub
     bloquear = check1
+
     Dim minx As Byte
+
     Dim maxx As Byte
+
     Dim miny As Byte
+
     Dim maxy As Byte
+
     maxy = 8
     miny = 8
     minx = 8
     maxx = 8
+
     If Text2 > 0 Then
         objeto = Text2
 
         For i = 1 To cantidad
             X = RandomNumber(14, 86)
             y = RandomNumber(12, 89)
+
             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
                 poner = True
 
                 For BuscarX = X - minx To X + maxx
                     For BuscarY = y - miny To y + maxy
+
                         If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
                             If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
                                 poner = False
@@ -209,17 +232,20 @@ Private Sub Insertar_Click()
     End If
 
     i = 0
+
     If Text3 > 0 Then
         objeto = Text3
 
         For i = 1 To cantidad
             X = RandomNumber(14, 86)
             y = RandomNumber(12, 89)
+
             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
                 poner = True
 
                 For BuscarX = X - minx To X + maxx
                     For BuscarY = y - miny To y + maxy
+
                         If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
                             If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
                                 poner = False
@@ -250,17 +276,20 @@ Private Sub Insertar_Click()
     End If
 
     i = 0
+
     If Text4 > 0 Then
         objeto = Text4
 
         For i = 1 To cantidad
             X = RandomNumber(14, 86)
             y = RandomNumber(12, 89)
+
             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
                 poner = True
 
                 For BuscarX = X - minx To X + maxx
                     For BuscarY = y - miny To y + maxy
+
                         If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
                             If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
                                 poner = False
@@ -296,11 +325,13 @@ Private Sub Insertar_Click()
         For i = 1 To cantidad
             X = RandomNumber(14, 86)
             y = RandomNumber(12, 89)
+
             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
                 poner = True
 
                 For BuscarX = X - minx To X + maxx
                     For BuscarY = y - miny To y + maxy
+
                         If MapData(BuscarX, BuscarY).OBJInfo.objindex <> 0 Then
                             If ObjData(MapData(BuscarX, BuscarY).OBJInfo.objindex).ObjType = 4 Then
                                 poner = False

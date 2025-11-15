@@ -7,6 +7,7 @@ Public FormatoIAO As Boolean
 '***************************
 'The only current map
 Private Type Position
+
     X As Integer
     y As Integer
 
@@ -14,12 +15,14 @@ End Type
 
 'Item type
 Private Type tItem
+
     objindex As Integer
     Amount As Integer
 
 End Type
 
 Private Type tWorldPos
+
     Map As Integer
     X As Integer
     y As Integer
@@ -27,6 +30,7 @@ Private Type tWorldPos
 End Type
 
 Private Type Grh
+
     grhindex As Long
     FrameCounter As Single
     speed As Single
@@ -37,6 +41,7 @@ Private Type Grh
 End Type
 
 Private Type GrhData
+
     sX As Integer
     sY As Integer
     FileNum As Integer
@@ -52,6 +57,7 @@ Private Type GrhData
 End Type
 
 Private Type tMapHeader
+
     NumeroBloqueados As Long
     NumeroLayers(1 To 4) As Long
     NumeroTriggers As Long
@@ -64,12 +70,14 @@ Private Type tMapHeader
 End Type
 
 Private Type tDatosBloqueadosOld
+
     X As Integer
     y As Integer
 
 End Type
 
 Private Type tDatosBloqueados
+
     X As Integer
     y As Integer
     lados As Byte
@@ -77,6 +85,7 @@ Private Type tDatosBloqueados
 End Type
 
 Private Type tDatosGrh
+
     X As Integer
     y As Integer
     grhindex As Long
@@ -84,6 +93,7 @@ Private Type tDatosGrh
 End Type
 
 Private Type tDatosTrigger
+
     X As Integer
     y As Integer
     Trigger As Integer
@@ -91,6 +101,7 @@ Private Type tDatosTrigger
 End Type
 
 Private Type tDatosLuces
+
     X As Integer
     y As Integer
     color As Long
@@ -99,6 +110,7 @@ Private Type tDatosLuces
 End Type
 
 Private Type tDatosParticulas
+
     X As Integer
     y As Integer
     particula As Long
@@ -106,6 +118,7 @@ Private Type tDatosParticulas
 End Type
 
 Private Type tDatosNPC
+
     X As Integer
     y As Integer
     npcIndex As Integer
@@ -113,6 +126,7 @@ Private Type tDatosNPC
 End Type
 
 Private Type tDatosObjs
+
     X As Integer
     y As Integer
     objindex As Integer
@@ -121,6 +135,7 @@ Private Type tDatosObjs
 End Type
 
 Private Type tDatosTE
+
     X As Integer
     y As Integer
     DestM As Integer
@@ -130,6 +145,7 @@ Private Type tDatosTE
 End Type
 
 Private Type tMapSize
+
     XMax As Integer
     XMin As Integer
     YMax As Integer
@@ -138,6 +154,7 @@ Private Type tMapSize
 End Type
 
 Private Type tMapDat
+
     map_name As String
     InviCata_mode As Byte
     restrict_mode As String
@@ -159,39 +176,61 @@ Private Type tMapDat
 End Type
 
 Public LoadingMap As Boolean
+
 Private MapSize   As tMapSize
 
 Public MapDat     As tMapDat
 
-Public Function Load_Map_Data_CSM(ByVal MapRoute As String, _
-                                  Optional ByVal Client_Mode As Boolean = False) As Boolean
+Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Client_Mode As Boolean = False) As Boolean
+
     On Error GoTo Load_Map_Data_CSM_Err
+
     'On Error GoTo ErrorHandler
     ColorAmb = 0 'Luz Base por defecto
     engine.Map_Base_Light_Set ColorAmb
     engine.Light_Remove_All
     LightA.Delete_All_LigthRound
     engine.Particle_Group_Remove_All
+
     ' Call Borrar_Mapa
     Dim ERRORDESC    As String
+
     Dim fh           As Integer
+
     Dim MH           As tMapHeader
+
     Dim Blqs()       As tDatosBloqueados
+
     Dim L1()         As tDatosGrh
+
     Dim L2()         As tDatosGrh
+
     Dim L3()         As tDatosGrh
+
     Dim L4()         As tDatosGrh
+
     Dim Triggers()   As tDatosTrigger
+
     Dim Luces()      As tDatosLuces
+
     Dim Particulas() As tDatosParticulas
+
     Dim Objetos()    As tDatosObjs
+
     Dim NPCs()       As tDatosNPC
+
     Dim TEs()        As tDatosTE
+
     Dim Body         As Integer
+
     Dim Head         As Integer
+
     Dim Heading      As Byte
+
     Dim i            As Long
+
     Dim j            As Long
+
     fh = FreeFile
     Open MapRoute For Binary As fh
     Get #fh, , MH
@@ -208,6 +247,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, _
 
     Rem  Get #fh, , L1
     With MH
+
         'Cargamos Bloqueos
         If .NumeroBloqueados > 0 Then
             ERRORDESC = "Error al cargar bloqueos"
@@ -304,11 +344,14 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, _
             For i = 1 To .NumeroLuces
                 MapData(Luces(i).X, Luces(i).y).luz.color = Luces(i).color
                 MapData(Luces(i).X, Luces(i).y).luz.Rango = Luces(i).Rango
+
                 If MapData(Luces(i).X, Luces(i).y).luz.Rango <> 0 Then
                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
                         engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
                     Else
+
                         Dim r, g, b As Byte
+
                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
@@ -332,6 +375,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, _
                     ' Map_Item_Add Objetos(i).x, Objetos(i).y, Objetos(i).ObjIndex, Objetos(i).ObjAmmount
                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex = Objetos(i).objindex
                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.Amount = Objetos(i).ObjAmmount
+
                     ' Debug.Print ObjData(MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex).name
                     If MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex > 0 Then
                         InitGrh MapData(Objetos(i).X, Objetos(i).y).ObjGrh, ObjData(MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex).grhindex
@@ -397,6 +441,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, _
     Exit Function
 ErrorHandler:
     MsgBox "Error al cargar el mapa: " & ERRORDESC
+
     If fh <> 0 Then Close fh
     Exit Function
 Load_Map_Data_CSM_Err:
@@ -406,35 +451,56 @@ Load_Map_Data_CSM_Err:
 
 End Function
 
-Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, _
-                                       Optional ByVal Client_Mode As Boolean = False) As Boolean
+Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal Client_Mode As Boolean = False) As Boolean
+
     On Error GoTo Load_Map_Data_CSM_Err
+
     'On Error GoTo ErrorHandler
     ColorAmb = 0 'Luz Base por defecto
     engine.Map_Base_Light_Set ColorAmb
+
     'engine.Light_Remove_All
     'LightA.Delete_All_LigthRound
     'engine.Particle_Group_Remove_All
     ' Call Borrar_Mapa
     Dim ERRORDESC    As String
+
     Dim fh           As Integer
+
     Dim MH           As tMapHeader
+
     Dim Blqs()       As tDatosBloqueados
+
     Dim L1()         As tDatosGrh
+
     Dim L2()         As tDatosGrh
+
     Dim L3()         As tDatosGrh
+
     Dim L4()         As tDatosGrh
+
     Dim Triggers()   As tDatosTrigger
+
     Dim Luces()      As tDatosLuces
+
     Dim Particulas() As tDatosParticulas
+
     Dim Objetos()    As tDatosObjs
+
     Dim NPCs()       As tDatosNPC
+
     Dim TEs()        As tDatosTE
+
     Dim Body         As Integer
+
     Dim Head         As Integer
+
     Dim Heading      As Byte
+
     Dim i            As Long
+
     Dim j            As Long
+
     fh = FreeFile
     Open MapRoute For Binary As fh
     Get #fh, , MH
@@ -451,6 +517,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, _
 
     Rem  Get #fh, , L1
     With MH
+
         'Cargamos Bloqueos
         If .NumeroBloqueados > 0 Then
             ERRORDESC = "Error al cargar bloqueos"
@@ -547,11 +614,14 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, _
             For i = 1 To .NumeroLuces
                 MapData(Luces(i).X, Luces(i).y).luz.color = Luces(i).color
                 MapData(Luces(i).X, Luces(i).y).luz.Rango = Luces(i).Rango
+
                 If MapData(Luces(i).X, Luces(i).y).luz.Rango <> 0 Then
                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
                         'engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
                     Else
+
                         Dim r, g, b As Byte
+
                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
@@ -575,6 +645,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, _
                     ' Map_Item_Add Objetos(i).x, Objetos(i).y, Objetos(i).ObjIndex, Objetos(i).ObjAmmount
                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex = Objetos(i).objindex
                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.Amount = Objetos(i).ObjAmmount
+
                     ' Debug.Print ObjData(MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex).name
                     If MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex > 0 Then
 
@@ -640,6 +711,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, _
     Exit Function
 ErrorHandler:
     MsgBox "Error al cargar el mapa: " & ERRORDESC
+
     If fh <> 0 Then Close fh
     Exit Function
 Load_Map_Data_CSM_Err:
@@ -650,33 +722,53 @@ Load_Map_Data_CSM_Err:
 End Function
 
 Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
+
     On Error GoTo ErrorHandler
+
     Dim cur$
+
     cur$ = General_Field_Read(i, MapRoute, ".")
     MapRoute = General_Field_Read(1, cur$, ".")
     MapRoute = MapRoute & ".csm"
+
     'Debug.Print MapRoute
     Dim fh           As Integer
+
     Dim MH           As tMapHeader
+
     Dim Blqs()       As tDatosBloqueados
+
     Dim L1()         As tDatosGrh
+
     Dim L2()         As tDatosGrh
+
     Dim L3()         As tDatosGrh
+
     Dim L4()         As tDatosGrh
+
     Dim Triggers()   As tDatosTrigger
+
     Dim Luces()      As tDatosLuces
+
     Dim Particulas() As tDatosParticulas
+
     Dim Objetos()    As tDatosObjs
+
     Dim NPCs()       As tDatosNPC
+
     Dim TEs()        As tDatosTE
+
     Call establecerVariables
+
     Dim j      As Integer
+
     Dim tmpLng As Long
 
     For j = 1 To 100
         For i = 1 To 100
 
             With MapData(i, j)
+
                 If .Blocked > 0 Then
                     MH.NumeroBloqueados = MH.NumeroBloqueados + 1
                     ReDim Preserve Blqs(1 To MH.NumeroBloqueados)
@@ -794,6 +886,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 
     Rem   Put #fh, , L1
     With MH
+
         If .NumeroBloqueados > 0 Then Put #fh, , Blqs
         If .NumeroLayers(1) > 0 Then Put #fh, , L1
         If .NumeroLayers(2) > 0 Then Put #fh, , L2
@@ -809,12 +902,18 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
     End With
 
     Close fh
+
     Dim Obj     As Integer
+
     Dim NPC     As Integer
+
     Dim hechizo As Integer
+
     '          Ya no modifica el WE NameMapa.dat
     If FileExist(App.Path & "\..\Recursos\init\NameMapa.dat", vbNormal) Then
+
         Dim arch As String
+
         arch = App.Path & "\..\Recursos\init\" & "NameMapa.dat"
         Call WriteVar(arch, "NameMapa", FrmMain.MapPest(4).Caption, MapDat.map_name)
 
@@ -824,12 +923,15 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
     Save_Map_Data = True
     Exit Function
 ErrorHandler:
+
     If fh <> 0 Then Close fh
 
 End Function
 
 Sub establecerVariables()
+
     On Error GoTo establecerVariables_Err
+
     MapDat.ambient = Ambiente
     MapDat.lluvia = MapDat.lluvia
     MapDat.nieve = Nieba
@@ -851,7 +953,9 @@ establecerVariables_Err:
 End Sub
 
 Sub CargarVariables()
+
     On Error GoTo CargarVariables_Err
+
     Ambiente = MapDat.ambient
     Llueve = MapDat.lluvia
     Nieba = MapDat.nieve
@@ -874,7 +978,9 @@ CargarVariables_Err:
 End Sub
 
 Sub CompletarForms()
+
     On Error Resume Next
+
     LoadingMap = True
     FrmMain.TxtMidi = MidiMusic
     FrmMain.TxtMp3 = Mp3Music
@@ -885,10 +991,12 @@ Sub CompletarForms()
     FrmMain.niebla = IIf((nieblaV = 1), 1, 0)
     FrmMain.LuzMapa = ColorAmb
     FrmMain.txtnamemapa = MapDat.map_name
+
     'FrmMain.txtMapRestringir = MapDat.restrict_mode
     ' Si es un string, es porque usa el sistema viejo.
     ' Lo pasamos al nuevo.
     If Not IsNumeric(MapDat.restrict_mode) Then
+
         ' El único que se usaba era "NEWBIE"
         If UCase$(MapDat.restrict_mode) = "NEWBIE" Then
             MapDat.restrict_mode = "1"
@@ -901,10 +1009,13 @@ Sub CompletarForms()
 
     ' Usamos los flags
     Dim FLAGS As Integer
+
     FLAGS = Val(MapDat.restrict_mode)
+
     Dim i As Integer
 
     For i = FrmMain.MapFlags.LBound To FrmMain.MapFlags.UBound
+
         If (FLAGS And 2 ^ i) <> 0 Then
             FrmMain.MapFlags(i).Value = vbChecked
         Else
@@ -920,12 +1031,16 @@ Sub CompletarForms()
     ' End If
     FrmMain.Seguro.Value = MapDat.Seguro
     FrmMain.invicata.Value = MapDat.InviCata_mode
+
     ' Dim Rojo As Byte, Verde As Byte, Azul As Byte &HFFFFFF
     'Call Obtener_RGB(ColorAmb, Rojo, Verde, Azul)
     'Colocamos el color de fondo pasandole a la función de vb RGB los valores
     If Val(ColorAmb) <> 0 Then
+
         Dim BackC As Long
+
         Dim r, g, b As Byte
+
         r = (ColorAmb And 16711680) / 65536
         g = (ColorAmb And 65280) / 256
         b = ColorAmb And 255
@@ -945,8 +1060,11 @@ Sub CompletarForms()
 
     FrmMain.lvlMin.Text = MapDat.level And &HFF
     FrmMain.lvlMax.Text = (MapDat.level And &HFF00) / &H100
+
     If LenB(MapDat.salida) <> 0 Then
+
         Dim Fields() As String
+
         Fields = Split(MapDat.salida, "-")
         FrmMain.OutMap.Text = Val(Fields(0))
         FrmMain.OutX.Text = Val(Fields(1))
@@ -963,26 +1081,47 @@ Sub CompletarForms()
 End Sub
 
 Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As String) As Boolean
+
     On Error GoTo Load_Map_Data_CSM_Fast_ConBloqueosViejos_Err
+
     Dim ERRORDESC    As String
+
     Dim fh           As Integer
+
     Dim MH           As tMapHeader
+
     Dim Blqs()       As tDatosBloqueadosOld
+
     Dim L1()         As tDatosGrh
+
     Dim L2()         As tDatosGrh
+
     Dim L3()         As tDatosGrh
+
     Dim L4()         As tDatosGrh
+
     Dim Triggers()   As tDatosTrigger
+
     Dim Luces()      As tDatosLuces
+
     Dim Particulas() As tDatosParticulas
+
     Dim Objetos()    As tDatosObjs
+
     Dim NPCs()       As tDatosNPC
+
     Dim TEs()        As tDatosTE
+
     Dim Body         As Integer
+
     Dim Head         As Integer
+
     Dim Heading      As Byte
+
     Dim i            As Long
+
     Dim j            As Long
+
     fh = FreeFile
     Open MapRoute For Binary As fh
     Get #fh, , MH
@@ -999,6 +1138,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 
     Rem  Get #fh, , L1
     With MH
+
         'Cargamos Bloqueos
         If .NumeroBloqueados > 0 Then
             ERRORDESC = "Error al cargar bloqueos"
@@ -1095,11 +1235,14 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
             For i = 1 To .NumeroLuces
                 MapData(Luces(i).X, Luces(i).y).luz.color = Luces(i).color
                 MapData(Luces(i).X, Luces(i).y).luz.Rango = Luces(i).Rango
+
                 If MapData(Luces(i).X, Luces(i).y).luz.Rango <> 0 Then
                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
                         'engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
                     Else
+
                         Dim r, g, b As Byte
+
                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
@@ -1184,6 +1327,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
     Exit Function
 ErrorHandler:
     MsgBox "Error al cargar el mapa: " & ERRORDESC
+
     If fh <> 0 Then Close fh
     Exit Function
 Load_Map_Data_CSM_Fast_ConBloqueosViejos_Err:

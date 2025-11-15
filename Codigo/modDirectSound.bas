@@ -32,7 +32,9 @@ Public Sub IniciarDirectSound()
     'Last modified: 20/05/06
     '*************************************************
     Err.Clear
+
     On Error GoTo fin
+
     '<----------------Direct Music--------------->
     Set Perf = DirectX.DirectMusicPerformanceCreate()
     Call Perf.Init(Nothing, 0)
@@ -40,6 +42,7 @@ Public Sub IniciarDirectSound()
     Call Perf.SetMasterAutoDownload(True)
     '<------------------------------------------->
     Set DirectSound = DirectX.DirectSoundCreate("")
+
     If Err Then
         MsgBox "Error iniciando DirectSound"
         End

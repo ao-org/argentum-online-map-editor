@@ -122,13 +122,17 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public Sub Optimizar()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 16/10/06
     '*************************************************
     On Error GoTo Optimizar_Err
+
     Dim y As Integer
+
     Dim X As Integer
+
     If Not MapaCargado Then
         Exit Sub
 
@@ -143,8 +147,10 @@ Public Sub Optimizar()
 
     For y = YMinMapSize To YMaxMapSize
         For X = XMinMapSize To XMaxMapSize
+
             ' ** Quitar NPCs, Objetos y Translados en los Bordes Exteriores
             If (X < 12 Or X > 88 Or y < 10 Or y > 91) And chkQuitarTodoBordes.Value = 1 Then
+
                 'Quitar NPCs
                 If MapData(X, y).npcIndex > 0 Then
                     EraseChar MapData(X, y).CharIndex
@@ -193,6 +199,7 @@ Public Sub Optimizar()
                 Select Case ObjData(MapData(X, y).OBJInfo.objindex).ObjType
 
                     Case 4, 10, 22  ' Arboles,  Foros, Yacimientos
+
                         If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
                             MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
 
@@ -204,6 +211,7 @@ Public Sub Optimizar()
                         End If
 
                     Case 8 '  Carteles
+
                         If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
                             MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
 
@@ -242,11 +250,13 @@ Optimizar_Err:
 End Sub
 
 Private Sub cCancelar_Click()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 22/09/06
     '*************************************************
     On Error GoTo cCancelar_Click_Err
+
     Unload Me
     Exit Sub
 cCancelar_Click_Err:
@@ -257,11 +267,13 @@ cCancelar_Click_Err:
 End Sub
 
 Public Sub cOptimizar_Click()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 22/09/06
     '*************************************************
     On Error GoTo cOptimizar_Click_Err
+
     Call Optimizar
     MapInfo.Changed = 1
     Exit Sub

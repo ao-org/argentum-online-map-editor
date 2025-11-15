@@ -201,12 +201,16 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Public Sub Command1_Click()
+
     On Error GoTo Command1_Click_Err
+
     Dim X As Byte
+
     Dim y As Byte
 
     For X = 13 To 87
         For y = ActualYSuperior To ActualYSuperior
+
             If MapData(X, y).TileExit.Map <> 0 Then
                 MapData(X, DesplazadaYSuperior).TileExit.Map = MapData(X, y).TileExit.Map
                 MapData(X, DesplazadaYSuperior).TileExit.X = MapData(X, y).TileExit.X
@@ -222,6 +226,7 @@ Public Sub Command1_Click()
 
     For X = 13 To 87
         For y = ActualYInferior To ActualYInferior
+
             If MapData(X, y).TileExit.Map <> 0 Then
                 MapData(X, DesplazadaYInferior).TileExit.Map = MapData(X, y).TileExit.Map
                 MapData(X, DesplazadaYInferior).TileExit.X = MapData(X, y).TileExit.X
@@ -237,6 +242,7 @@ Public Sub Command1_Click()
 
     For X = ActualXIzquierda To ActualXIzquierda
         For y = 11 To 90
+
             If MapData(X, y).TileExit.Map <> 0 Then
                 MapData(DesplazadaXIzquierda, y).TileExit.Map = MapData(X, y).TileExit.Map
                 MapData(DesplazadaXIzquierda, y).TileExit.X = DestinoIzquierda
@@ -252,6 +258,7 @@ Public Sub Command1_Click()
 
     For X = ActualXDerecha To ActualXDerecha
         For y = 11 To 90
+
             If MapData(X, y).TileExit.Map <> 0 Then
                 MapData(DesplazadaXDerecha, y).TileExit.Map = MapData(X, y).TileExit.Map
                 MapData(DesplazadaXDerecha, y).TileExit.X = DestinoDerecha

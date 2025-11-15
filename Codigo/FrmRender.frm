@@ -684,6 +684,7 @@ Option Explicit
 '  1 - Colocar un picturebox llamado picture1, un Command1 y un Command2 _
    2 - Agragar algunos controles _
    3 - Indicar en la Sub " Capturar_Imagen " .. el control a capturar
+
 '*************************************************************
 ' Declaraciones del Api
 '*************************************************************
@@ -698,27 +699,46 @@ Private Declare Function BitBlt _
                              ByVal xSrc As Long, _
                              ByVal ySrc As Long, _
                              ByVal dwRop As Long) As Long
+
 ' Recupera la imagen del área del control
 Private Declare Function GetWindowDC Lib "user32" (ByVal hWnd As Long) As Long
+
 Dim handle As Integer
+
 Dim iz     As Integer
+
 Dim de     As Integer
+
 Dim ar     As Integer
+
 Dim ab     As Integer
+
 Dim Norte  As Integer
+
 Dim Sur    As Integer
+
 Dim Este   As Integer
+
 Dim Oeste  As Integer
+
 Dim MapSup
 
 Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
+
     Dim sectionName     As String
+
     Dim keyName         As String
+
     Dim defaultValue    As String
+
     Dim returnedString  As String
+
     Dim numberStrings() As String
+
     Dim numbers()       As Long
+
     Dim i               As Long
+
     sectionName = "Numeros"
     keyName = "Valores"
     defaultValue = ""
@@ -729,6 +749,7 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
     ReDim numbers(0 To UBound(numberStrings))
 
     For i = 0 To UBound(numberStrings)
+
         If IsNumeric(Trim(numberStrings(i))) Then
             numbers(i) = CLng(Trim(numberStrings(i)))
         Else
@@ -742,13 +763,14 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 
 End Function
 
-Private Function ReadIniFile(ByVal Section As String, _
-                             ByVal key As String, _
-                             ByVal defaultValue As String, _
-                             ByVal FileName As String) As String
+Private Function ReadIniFile(ByVal Section As String, ByVal key As String, ByVal defaultValue As String, ByVal FileName As String) As String
+
     Dim ReturnValue As String * 255
+
     Dim Length      As Long
+
     Length = GetPrivateProfileString(Section, key, defaultValue, ReturnValue, 255, FileName)
+
     If Length > 0 Then
         ReadIniFile = Left(ReturnValue, Length)
     Else
@@ -759,9 +781,11 @@ Private Function ReadIniFile(ByVal Section As String, _
 End Function
 
 Public Function IndexOf(arr As Variant, Value As Variant) As Long
+
     Dim i As Long
 
     For i = LBound(arr) To UBound(arr)
+
         If arr(i) = Value Then
             IndexOf = i
             Exit Function
@@ -775,7 +799,9 @@ Public Function IndexOf(arr As Variant, Value As Variant) As Long
 End Function
 
 Private Sub chkArreglarTodo_Click()
+
     Dim activar As Boolean
+
     activar = (chkArreglarTodo.Value = 1)
     chkGraficosDe.Value = IIf(activar, 1, 0)
     chkBloqueosSin.Value = IIf(activar, 1, 0)
@@ -787,6 +813,7 @@ Private Sub chkArreglarTodo_Click()
     chkCasas.Value = IIf(activar, 1, 0)
     chkLuzFalor.Value = IIf(activar, 1, 0)
     chkQuitarNPCs.Value = IIf(activar, 1, 0)
+
     ' chkRemplazoCostas.Value se deja sin modificar (manual)
     If activar Then
         cmdBuscarErrores.Caption = "Reparar Errores"
@@ -798,7 +825,9 @@ Private Sub chkArreglarTodo_Click()
 End Sub
 
 Private Sub chkArboles_Click()
-    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 _
+            Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
@@ -808,7 +837,9 @@ Private Sub chkArboles_Click()
 End Sub
 
 Private Sub chkBloqueosSin_Click()
-    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 _
+            Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
@@ -818,7 +849,9 @@ Private Sub chkBloqueosSin_Click()
 End Sub
 
 Private Sub chkCarteles_Click()
-    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 _
+            Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
@@ -828,7 +861,9 @@ Private Sub chkCarteles_Click()
 End Sub
 
 Private Sub chkCasas_Click()
-    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 _
+            Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
@@ -838,7 +873,9 @@ Private Sub chkCasas_Click()
 End Sub
 
 Private Sub chkFaroles_Click()
-    If chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+
+    If chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or _
+            chkSoloMapa.Value = 1 Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
@@ -848,7 +885,9 @@ Private Sub chkFaroles_Click()
 End Sub
 
 Private Sub chkLuzFalor_Click()
-    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 _
+            Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
@@ -858,7 +897,9 @@ Private Sub chkLuzFalor_Click()
 End Sub
 
 Private Sub chkNPCsSin_Click()
-    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 _
+            Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
@@ -868,7 +909,9 @@ Private Sub chkNPCsSin_Click()
 End Sub
 
 Private Sub chkPuertas_Click()
-    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
+
+    If chkLuzFalor.Value = 1 Or chkBloqueosSin.Value = 1 Or chkArboles.Value = 1 Or chkNPCsSin.Value = 1 Or chkPuertas.Value = 1 Or chkCarteles.Value = 1 Or chkFaroles.Value = 1 _
+            Or chkCasas.Value = 1 Or chkSoloMapa.Value = 1 Then
         cmdBuscarErrores.Caption = "Reparar Errores"
     Else
         cmdBuscarErrores.Caption = "Buscar Errores"
@@ -884,36 +927,25 @@ Private Sub chkReparar_Click()
 
         Case 0
             ' Mostrar herramientas normales
-            SetControlVisibility True, cmdAceptar, Command2, Command3, _
-               OptMinimapasWE, OptMapasMundo, OptMinimapas100
+            SetControlVisibility True, cmdAceptar, Command2, Command3, OptMinimapasWE, OptMapasMundo, OptMinimapas100
             ' Ocultar herramientas de reparación
-            SetControlVisibility False, lblHerramienta, chkBuscarGrafico, txtBuscoGrafico, _
-               lblEn(0), lblEn(1), lblEn(2), lblEn(3), _
-               chkCapa1, chkCapa2, chkCapa3, chkCapa4, _
-               chkRemplazobloqdegrh, lblPrimerGRH, lblRemplazarPor, _
-               Primergrhnuevo, txtPrimergrh, chkBloqueosSin, chkArboles, chkQuitarNPCs, _
-               chkRemplazoCostas, chkLuzFalor, chkNPCsSin, chkPuertas, chkCarteles, _
-               chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo
+            SetControlVisibility False, lblHerramienta, chkBuscarGrafico, txtBuscoGrafico, lblEn(0), lblEn(1), lblEn(2), lblEn(3), chkCapa1, chkCapa2, chkCapa3, chkCapa4, _
+                    chkRemplazobloqdegrh, lblPrimerGRH, lblRemplazarPor, Primergrhnuevo, txtPrimergrh, chkBloqueosSin, chkArboles, chkQuitarNPCs, chkRemplazoCostas, chkLuzFalor, _
+                    chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo
             ' Resetear checkboxes
-            ResetCheckboxes chkBloqueosSin, chkRemplazoCostas, chkArboles, chkNPCsSin, _
-               chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, _
-               chkQuitarNPCs, chkArreglarTodo, chkLuzFalor
+            ResetCheckboxes chkBloqueosSin, chkRemplazoCostas, chkArboles, chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkQuitarNPCs, _
+                    chkArreglarTodo, chkLuzFalor
             ' Botones
             cmdBuscarErrores.Caption = "Buscar Errores"
             cmdArbolesFix.Caption = "Informar error del mapa"
 
         Case 1
             ' Ocultar herramientas normales
-            SetControlVisibility False, cmdAceptar, Command2, Command3, _
-               OptMinimapasWE, OptMapasMundo, OptMinimapas100
+            SetControlVisibility False, cmdAceptar, Command2, Command3, OptMinimapasWE, OptMapasMundo, OptMinimapas100
             ' Mostrar herramientas de reparación
-            SetControlVisibility True, lblHerramienta, chkBuscarGrafico, txtBuscoGrafico, _
-               lblEn(0), lblEn(1), lblEn(2), lblEn(3), _
-               chkCapa1, chkCapa2, chkCapa3, chkCapa4, _
-               chkRemplazobloqdegrh, lblPrimerGRH, lblRemplazarPor, _
-               Primergrhnuevo, txtPrimergrh, chkBloqueosSin, chkArboles, chkQuitarNPCs, _
-               chkRemplazoCostas, chkLuzFalor, chkNPCsSin, chkPuertas, chkCarteles, _
-               chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo
+            SetControlVisibility True, lblHerramienta, chkBuscarGrafico, txtBuscoGrafico, lblEn(0), lblEn(1), lblEn(2), lblEn(3), chkCapa1, chkCapa2, chkCapa3, chkCapa4, _
+                    chkRemplazobloqdegrh, lblPrimerGRH, lblRemplazarPor, Primergrhnuevo, txtPrimergrh, chkBloqueosSin, chkArboles, chkQuitarNPCs, chkRemplazoCostas, chkLuzFalor, _
+                    chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo
             ' Botones
             cmdBuscarErrores.Caption = "Reparar Errores"
             cmdArbolesFix.Caption = "Informar error del mapa"
@@ -923,16 +955,22 @@ Private Sub chkReparar_Click()
 End Sub
 
 Private Sub SetControlVisibility(visible As Boolean, ParamArray controls())
+
     Dim ctrl
+
     For Each ctrl In controls
+
         ctrl.visible = visible
     Next
 
 End Sub
 
 Private Sub ResetCheckboxes(ParamArray checkboxes())
+
     Dim chk
+
     For Each chk In checkboxes
+
         chk.Value = 0
     Next
 
@@ -952,7 +990,9 @@ Private Sub chkSoloMapa_Click()
 End Sub
 
 Private Sub cmdAceptar_Click()
+
     On Error GoTo cmdAceptar_Click_Err
+
     Call ConvertirTodosLosMapas
     Exit Sub
 cmdAceptar_Click_Err:
@@ -966,16 +1006,24 @@ End Sub
 ' Sub que copia la imagen del control en un picturebox
 '*************************************************************
 Public Sub Capturar_Imagen(Control As Control, Destino As Object)
+
     Dim hdc             As Long
+
     Dim Escala_Anterior As Integer
+
     Dim Ancho           As Long
+
     Dim Alto            As Long
+
     ' Para que se mantenga la imagen por si se repinta la ventana
     Destino.AutoRedraw = True
+
     On Error Resume Next
+
     ' Si da error es por que el control está dentro de un Frame _
       ya que  los Frame no tiene  dicha propiedad
     Escala_Anterior = Control.Container.ScaleMode
+
     If Err.Number = 438 Then
         ' Si el control está en un Frame, convierte la escala
         Ancho = ScaleX(Control.Width, vbTwips, vbPixels)
@@ -990,8 +1038,10 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
 
     ' limpia el error
     On Error GoTo 0
+
     ' Captura el área de pantalla correspondiente al control
     hdc = GetWindowDC(Control.hWnd)
+
     ' Copia esa área al picturebox
     If ToWorldMap2 Then
         'Call BitBlt(Destino.hdc, 0 - 50, 0 - 50, Ancho - 50, Alto - 50, hdc, 0, 0, vbSrcCopy) '
@@ -1005,7 +1055,9 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
     Destino.Picture = Destino.image
     ' Borra la imagen ya que ahora usa el Picture
     Call Destino.Cls
+
     On Error Resume Next
+
     If Err.Number = 0 Then
         ' Si el control no está en un  Frame, restaura la escala del contenedor
         Control.Container.ScaleMode = Escala_Anterior
@@ -1015,7 +1067,9 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
 End Sub
 
 Private Sub cmdArbolesFix_Click()
+
     On Error GoTo ErrorHandler
+
     ' Comprobar si el mapa ha sido modificado
     If MapInfo.Changed = 1 Then
         If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
@@ -1031,6 +1085,7 @@ Private Sub cmdArbolesFix_Click()
 
     ' Definir el nombre del archivo del mapa
     Dim FileName As String
+
     If chkSoloMapa.Value = 0 Then
         FileName = PATH_Save & NameMap_Save & "1.csm"
     Else
@@ -1055,6 +1110,7 @@ Private Sub cmdArbolesFix_Click()
     SaveallMapaFix.Enabled = True
     ' Inicializar el manejador de archivos
     handle = FreeFile
+
     ' Eliminar el archivo de errores si existe
     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
         Kill (App.Path & "\errores.txt")
@@ -1067,13 +1123,16 @@ Private Sub cmdArbolesFix_Click()
 ErrorHandler:
     ' Capturar cualquier error y mostrar un mensaje
     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+
     ' Asegurarse de cerrar el archivo si se ha abierto
     If handle > 0 Then Close #handle
 
 End Sub
 
 Private Sub cmdBuscarErrores_Click()
+
     On Error GoTo ErrorHandler
+
     ' Comprobar si el mapa ha sido modificado
     If MapInfo.Changed = 1 Then
         If MsgBox("Este mapa fue modificado. ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
@@ -1089,6 +1148,7 @@ Private Sub cmdBuscarErrores_Click()
 
     ' Definir el nombre del archivo del mapa
     Dim FileName As String
+
     If chkSoloMapa.Value = 0 Then
         FileName = PATH_Save & NameMap_Save & "1.csm"
     Else
@@ -1113,6 +1173,7 @@ Private Sub cmdBuscarErrores_Click()
     SaveAllErrores.Enabled = True
     ' Inicializar el manejador de archivos
     handle = FreeFile
+
     ' Eliminar el archivo de errores si existe
     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
         Kill (App.Path & "\errores.txt")
@@ -1126,14 +1187,17 @@ Private Sub cmdBuscarErrores_Click()
 ErrorHandler:
     ' Capturar cualquier error y mostrar un mensaje
     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+
     ' Asegurarse de cerrar el archivo si se ha abierto
     If handle > 0 Then Close #handle
 
 End Sub
 
 Private Sub ProcesarMapa(mapaNombre As String)
+
     ' Construir la ruta completa del archivo del mapa
     Dim rutaMapa As String
+
     rutaMapa = App.Path & "\..\Recursos\Mapas\mapa" & mapaNombre & ".csm"
     ' Llamar a la función MapaV2_Cargar para cargar los datos del mapa
     MapaV2_Cargar rutaMapa
@@ -1142,9 +1206,13 @@ Private Sub ProcesarMapa(mapaNombre As String)
     Static grhEnUso  As String
 
     Dim grhIndices   As New Collection
+
     Dim grhIndexdata As Long
+
     Dim X            As Integer
+
     Dim y            As Integer
+
     Dim i            As Integer
 
     ' Iterar sobre la matriz MapData para encontrar los gráficos en uso
@@ -1152,10 +1220,14 @@ Private Sub ProcesarMapa(mapaNombre As String)
         For X = XMinMapSize To XMaxMapSize
             For i = 1 To 4
                 grhIndexdata = MapData(X, y).Graphic(i).grhindex
+
                 If grhIndexdata > 0 Then
+
                     ' Agregar el grhIndex a la colección si no está presente
                     On Error Resume Next
+
                     grhIndices.Add grhIndexdata, CStr(grhIndexdata)
+
                     On Error GoTo 0
 
                 End If
@@ -1166,7 +1238,9 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
     ' Ordenar los grhIndices numéricamente
     Dim sortedGrhIndices() As Long
+
     ReDim sortedGrhIndices(grhIndices.Count - 1)
+
     Dim Index As Integer
 
     For Index = 1 To grhIndices.Count
@@ -1191,26 +1265,38 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
     ' Guardar los grhIndex en uso en un archivo temporal
     Dim rutaTempGrhEnUso As String
+
     rutaTempGrhEnUso = App.Path & "\..\Recursos\init\temp_grh_en_uso.txt"
     Open rutaTempGrhEnUso For Output As #1
     Print #1, grhEnUso
     Close #1
+
     'MsgBox "Se ha creado el archivo temporal temp_grh_en_uso.txt con los índices Grh en uso."
     ' Preguntar al usuario si desea eliminar los gráficos no utilizados
     Dim eliminarGrafico As VbMsgBoxResult
+
     eliminarGrafico = MsgBox("¿Desea eliminar los gráficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar gráficos no utilizados")
+
     If eliminarGrafico = vbYes Then
+
         ' Leer el contenido del archivo temporal
         Dim contenidoTemp As String
+
         Open rutaTempGrhEnUso For Input As #1
         contenidoTemp = Input(LOF(1), #1)
         Close #1
+
         ' Filtrar el contenido de graficos.txt para eliminar los gráficos que no están en uso en este mapa
         Dim rutaGraficos As String
+
         rutaGraficos = App.Path & "\..\Recursos\init\graficos.txt"
+
         Dim contenido As String
+
         On Error Resume Next
+
         Open rutaGraficos For Input As #1
+
         If Err <> 0 Then
             MsgBox "Error al abrir el archivo graficos.txt"
             Exit Sub
@@ -1219,6 +1305,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
         contenido = Input(LOF(1), #1)
         Close #1
+
         ' Verificar si se ha producido un error al leer el archivo graficos.txt
         If Err <> 0 Then
             MsgBox "Error al leer el archivo graficos.txt"
@@ -1228,20 +1315,34 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
         ' Filtrar el contenido de graficos.txt para eliminar los gráficos que no están en uso en este mapa
         Dim lineas()   As String
+
         Dim encontrado As Boolean
+
         Dim lineaTemp  As Variant ' Cambiada a Variant
+
         Dim clave      As Variant ' Nueva variable
+
         If Len(contenido) > 0 Then
             lineas = Split(contenido, vbCrLf)
+
             Dim nuevoContenido As String
+
             For Each lineaTemp In lineas ' Cambiada a Variant
+
                 encontrado = False
+
                 If Trim(lineaTemp) <> "" Then
+
                     Dim prefijoLinea As String
+
                     prefijoLinea = Left(lineaTemp, InStr(lineaTemp, "=") - 1)
+
                     For Each clave In Split(contenidoTemp, vbCrLf)
+
                         Dim prefijoClave As String
+
                         prefijoClave = Left(clave, InStr(clave, "=") - 1)
+
                         If Trim(prefijoLinea) = Trim(prefijoClave) Then
                             encontrado = True
                             Exit For
@@ -1272,8 +1373,11 @@ Private Sub ProcesarMapa(mapaNombre As String)
 End Sub
 
 Private Sub cmdGrhSinUso_Click()
+
     Dim mapaNumero As Integer
+
     Dim mapaMaximo As Integer
+
     mapaNumero = CInt(FrmMain.Label16.Caption)
     mapaMaximo = 845 ' Definir el número máximo de mapas a procesar
 
@@ -1287,15 +1391,17 @@ End Sub
 
 ' Función QuickSort para ordenar el array numéricamente
 Private Sub QuickSort(arr() As Long, low As Long, high As Long)
+
     Dim pivot As Long, tmp As Long
+
     Dim i     As Long, j As Long
+
     If low < high Then
         pivot = arr((low + high) \ 2)
         i = low
         j = high
 
         Do While i <= j
-
             Do While arr(i) < pivot
                 i = i + 1
             Loop
@@ -1303,6 +1409,7 @@ Private Sub QuickSort(arr() As Long, low As Long, high As Long)
             Do While arr(j) > pivot
                 j = j - 1
             Loop
+
             If i <= j Then
                 tmp = arr(i)
                 arr(i) = arr(j)
@@ -1321,8 +1428,11 @@ Private Sub QuickSort(arr() As Long, low As Long, high As Long)
 End Sub
 
 Private Sub cmdListadoDe_Click()
+
     Dim FileName As String
+
     FileName = PATH_Save & NameMap_Save & "1.csm"
+
     If FileExist(FileName, vbArchive) = False Then
         Unload Me
         MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
@@ -1335,6 +1445,7 @@ Private Sub cmdListadoDe_Click()
     Call AbrirMapa(FileName)
     ListadoNPCs.Enabled = True
     handle = FreeFile
+
     If Dir(App.Path & "\ListadoNPCs.txt", vbArchive) <> "" Then
         Kill (App.Path & "\ListadoNPCs.txt")
 
@@ -1350,7 +1461,9 @@ Private Sub cmdVerErrores_Click()
 End Sub
 
 Private Sub Command1_Click()
+
     On Error GoTo Command1_Click_Err
+
     Unload Me
     Exit Sub
 Command1_Click_Err:
@@ -1366,11 +1479,14 @@ Private Sub Command2_Click()
 End Sub
 
 Public Sub Command3_Click()
+
     Dim FileName As String
+
     FrmMain.cVerBloqueos.Value = (FrmMain.cVerBloqueos.Value = False)
     'FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
     FrmMain.mnuVerTranslados.Checked = (FrmMain.mnuVerTranslados.Checked = False)
     FrmMain.cVerTriggers.Value = (FrmMain.cVerTriggers.Value = False)
+
     'FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
     If chkSoloMapa.Value = 0 Then
         If chkDesdeActual.Value = 1 Then
@@ -1403,7 +1519,9 @@ Public Sub Command3_Click()
 End Sub
 
 Public Function IsNorte(ByVal X As Integer, ByVal y As Integer) As Boolean
-    If MapData(X, y).Blocked = 1 Or MapData(X, y).Blocked = 3 Or MapData(X, y).Blocked = 5 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 9 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 15 Then
+
+    If MapData(X, y).Blocked = 1 Or MapData(X, y).Blocked = 3 Or MapData(X, y).Blocked = 5 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 9 Or MapData(X, y).Blocked = _
+            11 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 15 Then
         IsNorte = True
         Norte = 4
         Exit Function
@@ -1416,7 +1534,9 @@ Public Function IsNorte(ByVal X As Integer, ByVal y As Integer) As Boolean
 End Function
 
 Public Function IsSur(ByVal X As Integer, ByVal y As Integer) As Boolean
-    If MapData(X, y).Blocked = 4 Or MapData(X, y).Blocked = 5 Or MapData(X, y).Blocked = 6 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 12 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
+
+    If MapData(X, y).Blocked = 4 Or MapData(X, y).Blocked = 5 Or MapData(X, y).Blocked = 6 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 12 Or MapData(X, y).Blocked = _
+            13 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
         Sur = 1
         IsSur = True
         Exit Function
@@ -1429,7 +1549,9 @@ Public Function IsSur(ByVal X As Integer, ByVal y As Integer) As Boolean
 End Function
 
 Public Function IsEste(ByVal X As Integer, ByVal y As Integer) As Boolean
-    If MapData(X, y).Blocked = 2 Or MapData(X, y).Blocked = 3 Or MapData(X, y).Blocked = 6 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 10 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
+
+    If MapData(X, y).Blocked = 2 Or MapData(X, y).Blocked = 3 Or MapData(X, y).Blocked = 6 Or MapData(X, y).Blocked = 7 Or MapData(X, y).Blocked = 10 Or MapData(X, y).Blocked = _
+            11 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
         Este = 8
         IsEste = True
         Exit Function
@@ -1442,7 +1564,9 @@ Public Function IsEste(ByVal X As Integer, ByVal y As Integer) As Boolean
 End Function
 
 Public Function IsOeste(ByVal X As Integer, ByVal y As Integer) As Boolean
-    If MapData(X, y).Blocked = 8 Or MapData(X, y).Blocked = 9 Or MapData(X, y).Blocked = 10 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 12 Or MapData(X, y).Blocked = 13 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
+
+    If MapData(X, y).Blocked = 8 Or MapData(X, y).Blocked = 9 Or MapData(X, y).Blocked = 10 Or MapData(X, y).Blocked = 11 Or MapData(X, y).Blocked = 12 Or MapData(X, y).Blocked _
+            = 13 Or MapData(X, y).Blocked = 14 Or MapData(X, y).Blocked = 15 Then
         Oeste = 2
         IsOeste = True
         Exit Function
@@ -1455,6 +1579,7 @@ Public Function IsOeste(ByVal X As Integer, ByVal y As Integer) As Boolean
 End Function
 
 Public Function IsBlock(ByVal X As Integer, ByVal y As Integer) As Boolean
+
     If X - 1 < XMinMapSize Or X + 1 > XMaxMapSize Then
         IsBlock = True
         Exit Function
@@ -1474,6 +1599,7 @@ End Function
 
 Private Sub SaveAll_Timer()
     Call engine.MapCapture(False, False)
+
     If Not FrmMain.MapPest(5).visible Then
         SaveAll.Enabled = False
         Exit Sub
@@ -1491,63 +1617,95 @@ Private Sub SaveAll_Timer()
 End Sub
 
 Private Sub SaveAllErrores_Timer()
+
     '<EhHeader>
     On Error Resume Next
+
     '</EhHeader>
     'Call FixMapas.FixAllErrores
     Dim X As Integer, y As Integer, BordeX As Integer, BordeY As Integer
+
     Call NPCsBordes(X, y)
     BordeX = 11
     BordeY = 8
+
     Dim iniFilePath1 As String
+
     Dim numbers1()   As Long
+
     ' Ruta del primer archivo INI
     iniFilePath1 = (App.Path & "\BloqEnXY.ini")
     ' Leer los números del primer archivo INI
     numbers1 = ReadNumbersFromIni(iniFilePath1)
+
     Dim validGrhIndex() As Long
+
     validGrhIndex = numbers1
+
     '***************************************************
     Dim iniFilePath2 As String
+
     Dim numbers2()   As Long
+
     ' Ruta del segundo archivo INI
     iniFilePath2 = (App.Path & "\BloqGrafXY.ini")
     ' Leer los números del segundo archivo INI
     numbers2 = ReadNumbersFromIni(iniFilePath2)
+
     Dim validGrhIndexDoble() As Long
+
     validGrhIndexDoble = numbers2
+
     '*****************************************
     Dim iniFilePath3 As String
+
     Dim numbers3()   As Long
+
     ' Ruta del segundo archivo INI
     iniFilePath3 = (App.Path & "\BloqEnXYEspeciales.ini")
     ' Leer los números del tercer archivo INI
     numbers3 = ReadNumbersFromIni(iniFilePath3)
+
     Dim validGrhIndexTriple() As Long
+
     validGrhIndexTriple = numbers3
+
     '*****************************************************
     Dim iniFilePath4 As String
+
     Dim numbers4()   As Long
+
     ' Ruta del segundo archivo INI
     iniFilePath4 = (App.Path & "\BloqArbolMoverXY.ini")
     ' Leer los números del tercer archivo INI
     numbers4 = ReadNumbersFromIni(iniFilePath4)
+
     Dim validGrhIndexCuatro() As Long
+
     validGrhIndexCuatro = numbers4
+
     '******************************************************
     '*****************************************************
     Dim iniFilePath5 As String
+
     Dim numbers5()   As Long
+
     ' Ruta del segundo archivo INI
     iniFilePath5 = (App.Path & "\BloqParticulas.ini")
     ' Leer los números del tercer archivo INI
     numbers5 = ReadNumbersFromIni(iniFilePath5)
+
     Dim validGrhIndex5() As Long
+
     validGrhIndex5 = numbers5
+
     '******************************************************
     If chkRemplazoCostas.Value = 1 Then
+
         Dim respuesta As VbMsgBoxResult
+
         respuesta = MsgBox("Este proceso reemplazará elementos del mapa y no puede deshacerse. ¿Deseás continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
+
         If respuesta = vbNo Then Exit Sub
 
         For y = YMinMapSize To YMaxMapSize
@@ -1623,6 +1781,7 @@ Private Sub SaveAllErrores_Timer()
                         MapInfo.Changed = 1
 
                     Case 7323
+
                         If MapData(X, y).Graphic(2).grhindex = 7323 And MapData(X + 1, y).Graphic(2).grhindex = 7324 Then
                             MapData(X, y).Graphic(2).grhindex = 0
                             MapData(X, y).Graphic(1).grhindex = 6333
@@ -1639,6 +1798,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Case 7329
+
                         If MapData(X, y).Graphic(2).grhindex = 7329 And MapData(X + 1, y).Graphic(2).grhindex = 7330 Then
                             MapData(X, y).Graphic(2).grhindex = 0
                             MapData(X, y).Graphic(1).grhindex = 6333
@@ -1655,6 +1815,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Case 7307
+
                         If MapData(X, y).Graphic(2).grhindex = 7307 And MapData(X, y + 1).Graphic(2).grhindex = 7309 Then
                             MapData(X, y).Graphic(2).grhindex = 0
                             MapData(X, y).Graphic(1).grhindex = 6333
@@ -1671,6 +1832,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Case 7320
+
                         If MapData(X, y).Graphic(2).grhindex = 7320 And MapData(X, y + 1).Graphic(2).grhindex = 7322 Then
                             MapData(X, y).Graphic(2).grhindex = 0
                             MapData(X, y).Graphic(1).grhindex = 6333
@@ -1826,6 +1988,7 @@ Private Sub SaveAllErrores_Timer()
 
                         '*********************************************************************
                     Case 7355
+
                         If MapData(X, y).Graphic(2).grhindex = 7355 And MapData(X + 1, y).Graphic(2).grhindex = 7356 Then
                             MapData(X, y).Graphic(2).grhindex = 0
                             MapData(X, y).Graphic(1).grhindex = 7705
@@ -1842,6 +2005,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Case 7377
+
                         If MapData(X, y).Graphic(2).grhindex = 7377 And MapData(X + 1, y).Graphic(2).grhindex = 7378 Then
                             MapData(X, y).Graphic(2).grhindex = 0
                             MapData(X, y).Graphic(1).grhindex = 7705
@@ -1858,6 +2022,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Case 7359
+
                         If MapData(X, y).Graphic(2).grhindex = 7359 And MapData(X, y + 1).Graphic(2).grhindex = 7361 Then
                             MapData(X, y).Graphic(2).grhindex = 0
                             MapData(X, y).Graphic(1).grhindex = 7705
@@ -1874,6 +2039,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Case 7372
+
                         If MapData(X, y).Graphic(2).grhindex = 7372 And MapData(X, y + 1).Graphic(2).grhindex = 7374 Then
                             MapData(X, y).Graphic(2).grhindex = 0
                             MapData(X, y).Graphic(1).grhindex = 7705
@@ -1952,7 +2118,9 @@ Private Sub SaveAllErrores_Timer()
                 End Select
 
                 '*******************************************************************************
-                If MapData(X, y).Graphic(2).grhindex = 85306 Or MapData(X, y).Graphic(2).grhindex = 85534 Or MapData(X, y).Graphic(2).grhindex = 85313 Or MapData(X, y).Graphic(2).grhindex = 85358 Or MapData(X, y).Graphic(2).grhindex = 85315 Or MapData(X, y).Graphic(2).grhindex = 85489 Or MapData(X, y).Graphic(2).grhindex = 85482 Or MapData(X, y).Graphic(2).grhindex = 85491 Then
+                If MapData(X, y).Graphic(2).grhindex = 85306 Or MapData(X, y).Graphic(2).grhindex = 85534 Or MapData(X, y).Graphic(2).grhindex = 85313 Or MapData(X, y).Graphic( _
+                        2).grhindex = 85358 Or MapData(X, y).Graphic(2).grhindex = 85315 Or MapData(X, y).Graphic(2).grhindex = 85489 Or MapData(X, y).Graphic(2).grhindex = _
+                        85482 Or MapData(X, y).Graphic(2).grhindex = 85491 Then
                     If MapData(X, y).Trigger = 11 Then
                         '                        Debug.Print "ya tiene nado"
                     Else
@@ -1979,9 +2147,11 @@ Private Sub SaveAllErrores_Timer()
     '******************************************************************************************************
     For y = YMinMapSize + BordeY To YMaxMapSize - BordeY
         For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
+
             ' borrar  Call ModParticulas.FixLuces(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
             'Call cabañas(X, y, MapData(X, y).Graphic(3).grhindex)
             If FrmRender.chkReparar.Value = 1 Then
+
                 ' REPARAR BLOQUEOS
                 If MapData(X, y).Graphic(3).grhindex <> 0 Then
                     If IndexOf(validGrhIndexTriple, MapData(X, y).Graphic(3).grhindex) > -1 Then
@@ -1997,13 +2167,15 @@ Private Sub SaveAllErrores_Timer()
 
                 End If
 
-                If (IndexOf(validGrhIndex5, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0) Or _
-                   (IndexOf(validGrhIndex5, MapData(X, y).Graphic(4).grhindex) > -1 And MapData(X, y).Graphic(4).grhindex <> 0) Then
-                    Call modBloqEspecial.Particulas(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index, Norte, Sur, Este, Oeste)
+                If (IndexOf(validGrhIndex5, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, y).Graphic( _
+                        4).grhindex) > -1 And MapData(X, y).Graphic(4).grhindex <> 0) Then
+                    Call modBloqEspecial.Particulas(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, _
+                            y).particle_Index, Norte, Sur, Este, Oeste)
 
                 End If
 
             Else
+
                 ' VERIFICAR BLOQUEOS
                 If MapData(X, y).Graphic(3).grhindex <> 0 Then
                     If IndexOf(validGrhIndexTriple, MapData(X, y).Graphic(3).grhindex) > -1 Then
@@ -2019,15 +2191,17 @@ Private Sub SaveAllErrores_Timer()
 
                 End If
 
-                If (IndexOf(validGrhIndex5, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0) Or _
-                   (IndexOf(validGrhIndex5, MapData(X, y).Graphic(4).grhindex) > -1 And MapData(X, y).Graphic(4).grhindex <> 0) Then
-                    Call modBloqEspecial.Particulas(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index, Norte, Sur, Este, Oeste)
+                If (IndexOf(validGrhIndex5, MapData(X, y).Graphic(3).grhindex) > -1 And MapData(X, y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, y).Graphic( _
+                        4).grhindex) > -1 And MapData(X, y).Graphic(4).grhindex <> 0) Then
+                    Call modBloqEspecial.Particulas(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, _
+                            y).particle_Index, Norte, Sur, Este, Oeste)
 
                 End If
 
             End If
 
             ModCasas.FixCasas X, y, handle, Norte, Sur, Este, Oeste
+
             '**********************************************************************************************************************
             'Bloqueos Triple Doble y comun
             '**********************************************************************************************************************
@@ -2036,7 +2210,8 @@ Private Sub SaveAllErrores_Timer()
             '**********************************************************************************************************************
             If MapData(X, y).OBJInfo.objindex Then
                 If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 6 And InfoClaves.Value = True Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " ," & "Clave ," & ObjData(MapData(X, y).OBJInfo.objindex).clave & ", " & ObjData(MapData(X, y).OBJInfo.objindex).Name
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " ," & "Clave ," & ObjData(MapData(X, y).OBJInfo.objindex).clave & ", " & _
+                            ObjData(MapData(X, y).OBJInfo.objindex).Name
 
                 End If
 
@@ -2050,6 +2225,7 @@ Private Sub SaveAllErrores_Timer()
                     If FrmRender.chkPuertas.Value = 1 Then
                         If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
                             If FrmRender.IsNorte(X + 1, y - 1) Then iz = iz + Norte
+
                             'If FrmRender.IsSur(X + 1, y + 1) Then iz = iz + Sur
                             If FrmRender.IsOeste(X, y) Then iz = iz + Oeste
                             If FrmRender.IsEste(X + 2, y) Then iz = iz + Este
@@ -2091,6 +2267,7 @@ Private Sub SaveAllErrores_Timer()
 
                                 If Not (MapData(X, y + 1).Blocked = 12 Or MapData(X, y + 1).Blocked = 4) Then
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
+
                                     If MapData(X, y + 1).Blocked < 0 Then
                                         MapData(X, y + 1).Blocked = 12
                                     Else
@@ -2104,6 +2281,7 @@ Private Sub SaveAllErrores_Timer()
 
                                 If Not (MapData(X + 1, y + 1).Blocked = 15 Or MapData(X + 1, y + 1).Blocked = 4) Then
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
+
                                     If MapData(X + 1, y + 1).Blocked < 0 Then
                                         MapData(X + 1, y + 1).Blocked = 15
                                     Else
@@ -2116,6 +2294,7 @@ Private Sub SaveAllErrores_Timer()
                                 End If
 
                             Else ' Puerta abierta
+
                                 If MapData(X, y).Blocked <> 0 Then
                                     MapData(X, y).Blocked = 16
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: BLOQUEO 16"
@@ -2149,6 +2328,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Else
+
                         If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
                             If Not FrmRender.IsBlock(X + 1, y) And Not (MapData(X + 1, y).Blocked And 1) <> 0 And ((MapData(X + 1, y + 1).Blocked And 4) <> 0) Then
                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
@@ -2177,6 +2357,7 @@ Private Sub SaveAllErrores_Timer()
                                 End If
 
                             Else
+
                                 If (MapData(X, y).Blocked And 1) <> 0 Then
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: HAY BLOQUEO PARCIAL"
 
@@ -2282,6 +2463,7 @@ Private Sub SaveAllErrores_Timer()
                                 End If
 
                             Else
+
                                 If Not FrmRender.IsBlock(X + 2, y) And Not ((MapData(X + 2, y).Blocked And 1) <> 0 And (MapData(X + 2, y).Blocked And 4) <> 0) Then
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X + 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
 
@@ -2352,6 +2534,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Else
+
                         If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
 
@@ -2380,6 +2563,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Else
+
                         If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Or MapData(X, y - 1).Blocked <> 15 Or MapData(X - 1, y - 1).Blocked <> 15 Then
                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Falta un bloq "
 
@@ -2395,16 +2579,17 @@ Private Sub SaveAllErrores_Timer()
             ' Árbol con con doble grafico
             '******************************************************************************************
             If MapData(X, y).OBJInfo.objindex Then
-                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And _
-                   MapData(X, y).Graphic(3).grhindex > 0 And _
-                   MapData(X, y).Graphic(3).grhindex <> 55633 And _
-                   MapData(X, y).Graphic(3).grhindex <> 55627) Then
+                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And MapData(X, y).Graphic(3).grhindex > 0 And MapData(X, y).Graphic(3).grhindex <> 55633 And MapData(X, _
+                        y).Graphic(3).grhindex <> 55627) Then
+
                     If FrmRender.chkArboles.Value = 1 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Saco Árbol con doble Gráfico :" & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Saco Árbol con doble Gráfico :" & MapData(X, y).Graphic( _
+                                3).grhindex
                         MapData(X, y).Graphic(3).grhindex = 0
                         MapInfo.Changed = 1
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol con doble Gráfico " & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol con doble Gráfico " & MapData(X, y).Graphic( _
+                                3).grhindex
 
                     End If
 
@@ -2463,9 +2648,11 @@ Private Sub SaveAllErrores_Timer()
             'Busqueda de GRHs
             '**************************************************************************************************
             Dim Capa As Byte
+
             If FrmRender.chkBuscarGrafico.Value = 1 Then
 
                 For Capa = 1 To 4
+
                     If MapData(X, y).Graphic(Capa).grhindex = txtBuscoGrafico.Text And controls("chkCapa" & Capa).Value = 1 Then
                         Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & " se encuentra en: " & X & ", " & y & " y en Capa " & Capa
 
@@ -2486,12 +2673,15 @@ Private Sub SaveAllErrores_Timer()
                         If (X - 3 > 0 And y > 0) Then MapData(X - 3, y).Blocked = 15
                         MapData(X, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del árbol: " & X - 4 & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del árbol: " & X - 4 & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex & " ya fue puesto."
                     Else
+
                         If (X - 1 > 0 And y > 0) Then MapData(X - 1, y).Blocked = 15
                         If (X - 2 > 0 And y > 0) Then MapData(X - 2, y).Blocked = 15
                         If (X - 3 > 0 And y > 0) Then MapData(X - 3, y).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del árbol: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del árbol: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex & "."
 
                     End If
 
@@ -2502,7 +2692,8 @@ Private Sub SaveAllErrores_Timer()
             '******************************************************************************************
             'Objetos bloq total  X,Y X-1,Y X-2,Y
             '******************************************************************************************
-            If MapData(X, y).Graphic(3).grhindex = 12754 Or MapData(X, y).Graphic(3).grhindex = 19487 Or MapData(X, y).Graphic(3).grhindex = 12755 Or MapData(X, y).Graphic(3).grhindex = 19485 Or MapData(X, y).Graphic(3).grhindex = 19491 Or MapData(X, y).Graphic(3).grhindex = 19489 Then
+            If MapData(X, y).Graphic(3).grhindex = 12754 Or MapData(X, y).Graphic(3).grhindex = 19487 Or MapData(X, y).Graphic(3).grhindex = 12755 Or MapData(X, y).Graphic( _
+                    3).grhindex = 19485 Or MapData(X, y).Graphic(3).grhindex = 19491 Or MapData(X, y).Graphic(3).grhindex = 19489 Then
                 If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Or Not FrmRender.IsBlock(X - 2, y) Then
                     If chkCarteles.Value = 1 Then
                         If (X > 0 And y > 0) Then MapData(X, y).Blocked = 15
@@ -2510,12 +2701,15 @@ Private Sub SaveAllErrores_Timer()
                         If (X - 2 > 0 And y > 0) Then MapData(X - 2, y).Blocked = 15
                         MapData(X, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex & " ya fue puesto."
                     Else
+
                         If (X - 1 > 0 And y > 0) Then MapData(X - 1, y).Blocked = 15
                         If (X - 2 > 0 And y > 0) Then MapData(X - 2, y).Blocked = 15
                         If (X - 3 > 0 And y > 0) Then MapData(X - 3, y).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex & "."
 
                     End If
 
@@ -2532,9 +2726,11 @@ Private Sub SaveAllErrores_Timer()
                     If FrmRender.chkArboles.Value = 1 Then
                         MapData(X - 3, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 3 & ", " & y & " :::: Falta bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 3 & ", " & y & " :::: Falta bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 3 & ", " & y & " :::: Falta bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 3 & ", " & y & " :::: Falta bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex
 
                     End If
 
@@ -2546,21 +2742,26 @@ Private Sub SaveAllErrores_Timer()
             'Palmeras en X-2,Y-1  X-2,Y-1 X-1,Y-2 X-1,Y-2
             '*******************************************************************************************
             If MapData(X, y).Graphic(3).grhindex = 12174 Then
-                If Not FrmRender.IsBlock(X - 2, y) Or Not FrmRender.IsBlock(X - 2, y - 1) Or Not FrmRender.IsBlock(X - 2, y - 2) Or Not FrmRender.IsBlock(X - 1, y - 2) Or Not FrmRender.IsBlock(X - 1, y - 1) Then
+                If Not FrmRender.IsBlock(X - 2, y) Or Not FrmRender.IsBlock(X - 2, y - 1) Or Not FrmRender.IsBlock(X - 2, y - 2) Or Not FrmRender.IsBlock(X - 1, y - 2) Or Not _
+                        FrmRender.IsBlock(X - 1, y - 1) Then
                     If FrmRender.chkArboles.Value = 1 Then
                         MapData(X - 2, y).Blocked = 15
                         MapInfo.Changed = 1
+
                         If (X - 2 > 0 And y - 1 > 0) Then MapData(X - 2, y - 1).Blocked = 15
                         If (X - 2 > 0 And y - 2 > 0) Then MapData(X - 2, y - 2).Blocked = 15
                         If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
                         If (X - 1 > 0 And y - 2 > 0) Then MapData(X - 1, y - 2).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex & " ya fue puesto."
                     Else
+
                         If (X - 2 > 0 And y - 1 > 0) Then MapData(X - 2, y - 1).Blocked = 15
                         If (X - 2 > 0 And y - 2 > 0) Then MapData(X - 2, y - 2).Blocked = 15
                         If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
                         If (X - 1 > 0 And y - 2 > 0) Then MapData(X - 1, y - 2).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex & "."
 
                     End If
 
@@ -2571,14 +2772,18 @@ Private Sub SaveAllErrores_Timer()
             '**********************************************************************************************
             'Palmeras en X-1,Y
             '**********************************************************************************************
-            If MapData(X, y).Graphic(3).grhindex = 433 Or MapData(X, y).Graphic(3).grhindex = 460 Or MapData(X, y).Graphic(3).grhindex = 461 Or MapData(X, y).Graphic(3).grhindex = 1892 Or MapData(X, y).Graphic(3).grhindex = 1877 Or MapData(X, y).Graphic(3).grhindex = 1890 Or MapData(X, y).Graphic(3).grhindex = 1891 Or MapData(X, y).Graphic(3).grhindex = 1881 Then
+            If MapData(X, y).Graphic(3).grhindex = 433 Or MapData(X, y).Graphic(3).grhindex = 460 Or MapData(X, y).Graphic(3).grhindex = 461 Or MapData(X, y).Graphic(3).grhindex _
+                    = 1892 Or MapData(X, y).Graphic(3).grhindex = 1877 Or MapData(X, y).Graphic(3).grhindex = 1890 Or MapData(X, y).Graphic(3).grhindex = 1891 Or MapData(X, _
+                    y).Graphic(3).grhindex = 1881 Then
                 If Not FrmRender.IsBlock(X - 1, y) Then
                     If FrmRender.chkArboles.Value = 1 Then
                         MapData(X - 1, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
+                                y).Graphic(3).grhindex
 
                     End If
 
@@ -2589,9 +2794,15 @@ Private Sub SaveAllErrores_Timer()
             '**************************************************************************************************
             'Pinos del Polo
             '**************************************************************************************************
-            If MapData(X, y).Graphic(3).grhindex = 12581 Or MapData(X, y).Graphic(3).grhindex = 12170 Or MapData(X, y).Graphic(3).grhindex = 12175 Or MapData(X, y).Graphic(3).grhindex = 12166 Or MapData(X, y).Graphic(3).grhindex = 12168 Or MapData(X, y).Graphic(3).grhindex = 12165 Or MapData(X, y).Graphic(3).grhindex = 12169 Then
+            If MapData(X, y).Graphic(3).grhindex = 12581 Or MapData(X, y).Graphic(3).grhindex = 12170 Or MapData(X, y).Graphic(3).grhindex = 12175 Or MapData(X, y).Graphic( _
+                    3).grhindex = 12166 Or MapData(X, y).Graphic(3).grhindex = 12168 Or MapData(X, y).Graphic(3).grhindex = 12165 Or MapData(X, y).Graphic(3).grhindex = 12169 _
+                    Then
+
                 Dim isBlocked As Boolean
-                isBlocked = FrmRender.IsBlock(X, y) And FrmRender.IsBlock(X - 1, y) And FrmRender.IsBlock(X + 1, y) And FrmRender.IsBlock(X, y - 1) And FrmRender.IsBlock(X - 1, y - 1) And FrmRender.IsBlock(X + 1, y - 1)
+
+                isBlocked = FrmRender.IsBlock(X, y) And FrmRender.IsBlock(X - 1, y) And FrmRender.IsBlock(X + 1, y) And FrmRender.IsBlock(X, y - 1) And FrmRender.IsBlock(X - 1, _
+                        y - 1) And FrmRender.IsBlock(X + 1, y - 1)
+
                 If Not isBlocked Then
                     If FrmRender.chkArboles.Value = 1 Then
                         If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then MapData(X - 1, y).Blocked = 15
@@ -2601,41 +2812,50 @@ Private Sub SaveAllErrores_Timer()
                         If X + 1 < 100 And MapData(X + 1, y - 1).Blocked = 0 Then MapData(X + 1, y - 1).Blocked = 15
                         If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then MapData(X, y - 1).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban varios Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban varios Bloqueos al gráfico " & _
+                                MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
                     Else
+
                         Dim printString As String
+
                         If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then
-                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X - 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X - 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & _
+                                    MapData(X, y).Graphic(3).grhindex & "."
                             Print #handle, printString
 
                         End If
 
                         If X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Then
-                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X + 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X + 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & _
+                                    MapData(X, y).Graphic(3).grhindex & "."
                             Print #handle, printString
 
                         End If
 
                         If y - 1 > 0 And MapData(X, y).Blocked = 0 Then
-                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData( _
+                                    X, y).Graphic(3).grhindex & "."
                             Print #handle, printString
 
                         End If
 
                         If X - 1 > 0 And MapData(X - 1, y - 1).Blocked = 0 Then
-                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X - 1 & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X - 1 & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & _
+                                    MapData(X, y).Graphic(3).grhindex & "."
                             Print #handle, printString
 
                         End If
 
                         If X + 1 < 100 And MapData(X + 1, y - 1).Blocked = 0 Then
-                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X + 1 & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X + 1 & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & _
+                                    MapData(X, y).Graphic(3).grhindex & "."
                             Print #handle, printString
 
                         End If
 
                         If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then
-                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & MapData(X, y).Graphic(3).grhindex & "."
+                            printString = FrmMain.MapPest(4).Caption & " ::: Posición del Pino: " & X & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al gráfico " & _
+                                    MapData(X, y).Graphic(3).grhindex & "."
                             Print #handle, printString
 
                         End If
@@ -2649,15 +2869,19 @@ Private Sub SaveAllErrores_Timer()
             '**************************************************************************************************
             'Palmeras desiereto
             '**************************************************************************************************
-            If MapData(X, y).Graphic(3).grhindex = 1880 Or MapData(X, y).Graphic(3).grhindex = 16191 Or MapData(X, y).Graphic(3).grhindex = 16193 Or MapData(X, y).Graphic(3).grhindex = 19495 Or MapData(X, y).Graphic(3).grhindex = 1878 Or MapData(X, y).Graphic(3).grhindex = 55635 Or MapData(X, y).Graphic(3).grhindex = 1887 Or MapData(X, y).Graphic(3).grhindex = 1886 Then
+            If MapData(X, y).Graphic(3).grhindex = 1880 Or MapData(X, y).Graphic(3).grhindex = 16191 Or MapData(X, y).Graphic(3).grhindex = 16193 Or MapData(X, y).Graphic( _
+                    3).grhindex = 19495 Or MapData(X, y).Graphic(3).grhindex = 1878 Or MapData(X, y).Graphic(3).grhindex = 55635 Or MapData(X, y).Graphic(3).grhindex = 1887 Or _
+                    MapData(X, y).Graphic(3).grhindex = 1886 Then
                 If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
                     If Not FrmRender.IsBlock(X, y) Then
                         If FrmRender.chkArboles.Value = 1 Then
                             MapData(X, y).Blocked = 15
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Árbol o arbusto: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Árbol o arbusto: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData( _
+                                    X, y).Graphic(3).grhindex & " ya fue puesto."
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Árbol o arbusto: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición de la Árbol o arbusto: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData( _
+                                    X, y).Graphic(3).grhindex
 
                         End If
 
@@ -2671,18 +2895,22 @@ Private Sub SaveAllErrores_Timer()
             'Palmeras desiereto
             '**************************************************************************************************
             If MapData(X, y).Graphic(3).grhindex = 12581 Or MapData(X, y).Graphic(3).grhindex = 32145 Or MapData(X, y).Graphic(3).grhindex = 32160 Then 'bloques de 3 y 3 arriba
-                If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Or Not FrmRender.IsBlock(X + 1, y) Or Not FrmRender.IsBlock(X, y - 1) Or Not FrmRender.IsBlock(X - 1, y - 1) Or Not FrmRender.IsBlock(X + 1, y - 1) Then
+                If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Or Not FrmRender.IsBlock(X + 1, y) Or Not FrmRender.IsBlock(X, y - 1) Or Not FrmRender.IsBlock( _
+                        X - 1, y - 1) Or Not FrmRender.IsBlock(X + 1, y - 1) Then
                     If FrmRender.chkArboles.Value = 1 Then
                         MapData(X, y).Blocked = 15
                         MapInfo.Changed = 1
+
                         If X - 1 > 0 Then MapData(X - 1, y).Blocked = 15
                         If X + 1 < 100 Then MapData(X + 1, y).Blocked = 15
                         If y - 1 > 0 Then MapData(X, y - 1).Blocked = 15
                         If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
                         If (X + 1 < 100 And y - 1 > 0) Then MapData(X + 1, y - 1).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA Bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex
 
                     End If
 
@@ -2691,18 +2919,22 @@ Private Sub SaveAllErrores_Timer()
             End If
 
             If MapData(X, y).Graphic(3).grhindex = 463 Then 'bloques de 3 y 3 arriba
-                If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Or Not FrmRender.IsBlock(X - 2, y) Or Not FrmRender.IsBlock(X, y - 1) Or Not FrmRender.IsBlock(X - 1, y - 1) Or Not FrmRender.IsBlock(X - 2, y - 1) Then
+                If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Or Not FrmRender.IsBlock(X - 2, y) Or Not FrmRender.IsBlock(X, y - 1) Or Not FrmRender.IsBlock( _
+                        X - 1, y - 1) Or Not FrmRender.IsBlock(X - 2, y - 1) Then
                     If FrmRender.chkArboles.Value = 1 Then
                         MapData(X, y).Blocked = 15
                         MapInfo.Changed = 1
+
                         If X - 1 > 0 Then MapData(X - 1, y).Blocked = 15
                         If X - 2 > 0 Then MapData(X - 2, y).Blocked = 15
                         If y - 1 > 0 Then MapData(X, y - 1).Blocked = 15
                         If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
                         If (X - 2 > 0 And y - 1 > 0) Then MapData(X - 2, y - 1).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA Bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA Bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex & "."
 
                     End If
 
@@ -2717,9 +2949,11 @@ Private Sub SaveAllErrores_Timer()
                         MapData(X, y).Blocked = 15
                         MapData(X + 1, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex & "."
 
                     End If
 
@@ -2735,9 +2969,11 @@ Private Sub SaveAllErrores_Timer()
                         MapData(X, y).Blocked = 15
                         MapData(X - 1, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic(3).grhindex & "."
+                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic( _
+                                3).grhindex & "."
 
                     End If
 
@@ -2750,11 +2986,12 @@ Private Sub SaveAllErrores_Timer()
             '******************************************************************************************
             If X >= 14 And X < 87 And y >= 11 And y <= 90 Then
                 If MapData(X, y).Graphic(3).grhindex = 12579 Or MapData(X, y).Graphic(3).grhindex = 12395 Then
+
                     Dim needsUpdate As Boolean
 
                     needsUpdate = ((MapData(X, y).Blocked And 2) = 0) Or ((MapData(X - 1, y).Blocked And 8) = 0)
-                    If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Then needsUpdate = True
 
+                    If Not FrmRender.IsBlock(X, y) Or Not FrmRender.IsBlock(X - 1, y) Then needsUpdate = True
                     If FrmRender.chkArboles.Value = 1 Then
                         If needsUpdate Then
                             MapData(X, y).Blocked = MapData(X, y).Blocked Or 2
@@ -2765,6 +3002,7 @@ Private Sub SaveAllErrores_Timer()
                         End If
 
                     Else
+
                         If needsUpdate Then
                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicin del rbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
 
@@ -2786,7 +3024,8 @@ Private Sub SaveAllErrores_Timer()
                             If FrmRender.chkArboles.Value = 1 Then
                                 MapData(X, y).Blocked = 15
                                 MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex&; " ya fue puesto."
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic( _
+                                        3).grhindex&; " ya fue puesto."
                             Else
                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
@@ -2810,7 +3049,8 @@ Private Sub SaveAllErrores_Timer()
                         If FrmRender.chkArboles.Value = 1 Then
                             MapData(X, y).Blocked = 15
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin Bloq : " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin Bloq : " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex _
+                                    & " ya fue puesto."
                         Else
                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición Sin Bloq : " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
@@ -2853,6 +3093,7 @@ Private Sub SaveAllErrores_Timer()
                     End If
 
                 Else
+
                     If BodyData(NpcData(MapData(X, y).npcIndex).Body).Walk(1).grhindex = 0 Then
 
                         '                        Call EraseChar(MapData(X, y).CharIndex)
@@ -2871,23 +3112,27 @@ Private Sub SaveAllErrores_Timer()
                 If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 Then
                     If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y = 21 Then
                         If chkGraficosDe.Value = 1 And chkSoloMapa.Value = 1 Then
-                            If (MapData(X, y - 1).OBJInfo.objindex = 0 And MapData(X, y - 2).OBJInfo.objindex = 0 And Not MapData(X, y - 1).Blocked > 0 And Not MapData(X, y - 2).Blocked > 0 And Not MapData(X - 1, y - 2).Blocked > 0 And Not MapData(X + 1, y - 2).Blocked > 0) Then
+                            If (MapData(X, y - 1).OBJInfo.objindex = 0 And MapData(X, y - 2).OBJInfo.objindex = 0 And Not MapData(X, y - 1).Blocked > 0 And Not MapData(X, y - _
+                                    2).Blocked > 0 And Not MapData(X - 1, y - 2).Blocked > 0 And Not MapData(X + 1, y - 2).Blocked > 0) Then
                                 MapData(X, y - 2).OBJInfo.objindex = MapData(X, y).OBJInfo.objindex
                                 MapData(X, y - 2).Blocked = 15
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Subo el Árbol para que no desaparesca " & MapData(X, y).OBJInfo.objindex
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Subo el Árbol para que no desaparesca " & MapData( _
+                                        X, y).OBJInfo.objindex
                                 MapInfo.Changed = 1
                             Else
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
                                 MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el Árbol para que no desaparesca " & MapData(X, y).OBJInfo.objindex
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el Árbol para que no desaparesca " & _
+                                        MapData(X, y).OBJInfo.objindex
 
                             End If
 
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).OBJInfo.objindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & _
+                                    " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).OBJInfo.objindex
 
                         End If
 
@@ -2901,23 +3146,27 @@ Private Sub SaveAllErrores_Timer()
                 If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 Then
                     If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y = 22 Then
                         If chkGraficosDe.Value = 1 And chkSoloMapa.Value = 1 Then
-                            If (MapData(X, y - 1).OBJInfo.objindex = 0 And MapData(X, y - 2).OBJInfo.objindex = 0 And Not MapData(X, y - 1).Blocked > 0 And Not MapData(X, y - 2).Blocked > 0 And Not MapData(X + 1, y - 1).Blocked > 0 And Not MapData(X - 1, y - 2).Blocked > 0) Then
+                            If (MapData(X, y - 1).OBJInfo.objindex = 0 And MapData(X, y - 2).OBJInfo.objindex = 0 And Not MapData(X, y - 1).Blocked > 0 And Not MapData(X, y - _
+                                    2).Blocked > 0 And Not MapData(X + 1, y - 1).Blocked > 0 And Not MapData(X - 1, y - 2).Blocked > 0) Then
                                 MapData(X, y - 2).OBJInfo.objindex = MapData(X, y).OBJInfo.objindex
                                 MapData(X, y - 2).Blocked = 15
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: subo el árbol para que no desaparesca " & MapData(X, y).OBJInfo.objindex
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: subo el árbol para que no desaparesca " & MapData( _
+                                        X, y).OBJInfo.objindex
                                 MapInfo.Changed = 1
                             Else
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
                                 MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el árbol para que no desaparesca " & MapData(X, y).OBJInfo.objindex
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el árbol para que no desaparesca " & _
+                                        MapData(X, y).OBJInfo.objindex
 
                             End If
 
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).OBJInfo.objindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & _
+                                    " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).OBJInfo.objindex
 
                         End If
 
@@ -2931,23 +3180,28 @@ Private Sub SaveAllErrores_Timer()
                 If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 Then
                     If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And (y >= 23 And y <= 26) Then
                         If chkGraficosDe.Value = 1 And chkSoloMapa.Value = 1 Then
-                            If (MapData(X, y + 1).OBJInfo.objindex = 0 And MapData(X, y + 2).OBJInfo.objindex = 0 And MapData(X, y + 3).OBJInfo.objindex = 0 And Not MapData(X, y + 1).Blocked > 0 And Not MapData(X, y + 2).Blocked > 0 And Not MapData(X, y + 3).Blocked > 0 And Not MapData(X - 1, y + 3).Blocked > 0 And Not MapData(X + 1, y + 3).Blocked > 0) Then
+                            If (MapData(X, y + 1).OBJInfo.objindex = 0 And MapData(X, y + 2).OBJInfo.objindex = 0 And MapData(X, y + 3).OBJInfo.objindex = 0 And Not MapData(X, y _
+                                    + 1).Blocked > 0 And Not MapData(X, y + 2).Blocked > 0 And Not MapData(X, y + 3).Blocked > 0 And Not MapData(X - 1, y + 3).Blocked > 0 And _
+                                    Not MapData(X + 1, y + 3).Blocked > 0) Then
                                 MapData(X, y + 3).OBJInfo.objindex = MapData(X, y).OBJInfo.objindex
                                 MapData(X, y + 3).Blocked = 15
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Bajo el árbol para que no desaparesca " & MapData(X, y).OBJInfo.objindex
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Bajo el árbol para que no desaparesca " & MapData( _
+                                        X, y).OBJInfo.objindex
                                 MapInfo.Changed = 1
                             Else
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
                                 MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el árbol para que no desaparesca " & MapData(X, y).OBJInfo.objindex
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el árbol para que no desaparesca " & _
+                                        MapData(X, y).OBJInfo.objindex
 
                             End If
 
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).OBJInfo.objindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & _
+                                    " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).OBJInfo.objindex
 
                         End If
 
@@ -2961,7 +3215,8 @@ Private Sub SaveAllErrores_Timer()
             ' Arbol en Agua
             '******************************************************************************************
             If MapData(X, y).OBJInfo.objindex Then
-                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520) And MapData(X, y).Graphic(2).grhindex = 0) Then
+                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520) And MapData( _
+                        X, y).Graphic(2).grhindex = 0) Then
                     If FrmRender.chkArboles.Value = 1 Then
                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Árbol en el agua lo saco :" & MapData(X, y).OBJInfo.objindex
                         MapData(X, y).Blocked = 0
@@ -2986,7 +3241,8 @@ Private Sub SaveAllErrores_Timer()
                             MapData(X, y).Blocked = 15
                             MapInfo.Changed = 1
                             'espejar
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex&; " ya fue puesto."
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic( _
+                                    3).grhindex&; " ya fue puesto."
                         Else
                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
@@ -3001,26 +3257,33 @@ Private Sub SaveAllErrores_Timer()
                 '**********************************************************
                 MapSup = 0
                 Call VerMapaArriba
+
                 If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And (y = 21 Or y = 22) Then
                     If (chkGraficosDe.Value = 1 And chkSoloMapa.Value = 1 And MapSup = 1) Then
-                        If (MapData(X, y - 2).Graphic(3).grhindex = 0 And Not MapData(X, y - 1).Blocked > 0 And Not MapData(X, y - 2).Blocked > 0 And Not MapData(X - 1, y - 2).Blocked > 0 And Not MapData(X + 1, y - 2).Blocked > 0) And Not (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520) Then
+                        If (MapData(X, y - 2).Graphic(3).grhindex = 0 And Not MapData(X, y - 1).Blocked > 0 And Not MapData(X, y - 2).Blocked > 0 And Not MapData(X - 1, y - _
+                                2).Blocked > 0 And Not MapData(X + 1, y - 2).Blocked > 0) And Not (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic( _
+                                1).grhindex <= 1520) Then
                             MapData(X, y - 2).Graphic(3).grhindex = MapData(X, y).Graphic(3).grhindex
                             MapData(X, y - 2).Blocked = 15
                             MapData(X, y).Blocked = 0
                             MapData(X, y).Graphic(3).grhindex = 0
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Subo el Árbol para que no desaparesca " & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Subo el Árbol para que no desaparesca " & MapData(X, _
+                                    y).Graphic(3).grhindex
                             MapInfo.Changed = 1
                         Else
                             MapData(X, y).Blocked = 0
                             MapData(X, y).Graphic(3).grhindex = 0
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el Árbol para que no desaparesca " & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el Árbol para que no desaparesca " & MapData(X, _
+                                    y).Graphic(3).grhindex
 
                         End If
 
                     Else
+
                         If MapSup = 1 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & _
+                                    " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
@@ -3030,26 +3293,33 @@ Private Sub SaveAllErrores_Timer()
 
                 MapSup = 0
                 Call VerMapaArriba
+
                 If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And (y >= 23 And y <= 26) Then
                     If (chkGraficosDe.Value = 1 And chkSoloMapa.Value = 1 And MapSup = 1) Then
-                        If (MapData(X, y + 1).Graphic(3).grhindex = 0 And MapData(X, y + 2).Graphic(3).grhindex = 0 And MapData(X, y + 3).Graphic(3).grhindex = 0 And Not MapData(X, y + 1).Blocked > 0 And Not MapData(X, y + 2).Blocked > 0 And Not MapData(X, y + 3).Blocked > 0 And Not MapData(X - 1, y + 3).Blocked > 0 And Not MapData(X + 1, y + 3).Blocked > 0 And Not (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520)) Then
+                        If (MapData(X, y + 1).Graphic(3).grhindex = 0 And MapData(X, y + 2).Graphic(3).grhindex = 0 And MapData(X, y + 3).Graphic(3).grhindex = 0 And Not MapData( _
+                                X, y + 1).Blocked > 0 And Not MapData(X, y + 2).Blocked > 0 And Not MapData(X, y + 3).Blocked > 0 And Not MapData(X - 1, y + 3).Blocked > 0 And _
+                                Not MapData(X + 1, y + 3).Blocked > 0 And Not (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520)) Then
                             MapData(X, y + 3).Graphic(3).grhindex = MapData(X, y).Graphic(3).grhindex
                             MapData(X, y + 3).Blocked = 15
                             MapData(X, y).Blocked = 0
                             MapData(X, y).Graphic(3).grhindex = 0
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Bajo el árbol para que no desaparesca " & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Bajo el árbol para que no desaparesca " & MapData(X, _
+                                    y).Graphic(3).grhindex
                             MapInfo.Changed = 1
                         Else
                             MapData(X, y).Blocked = 0
                             MapData(X, y).Graphic(3).grhindex = 0
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el árbol para que no desaparesca " & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Borro el árbol para que no desaparesca " & MapData(X, _
+                                    y).Graphic(3).grhindex
 
                         End If
 
                     Else
+
                         If MapSup = 1 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).Graphic(3).grhindex
+                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Árbol: " & X & ", " & y & _
+                                    " :::: Mover o borrar este árbol desaparece al cambiar de mapa, árbol = " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
@@ -3062,7 +3332,12 @@ Private Sub SaveAllErrores_Timer()
             '************************************************************************************
             'Flores y plantas bloq parcial en X,Y y X,Y+1
             '************************************************************************************
-            If (MapData(X, y).Graphic(3).grhindex >= 5298 And MapData(X, y).Graphic(3).grhindex <= 5304) Or (MapData(X, y).Graphic(3).grhindex >= 14399 And MapData(X, y).Graphic(3).grhindex <= 14401) Or MapData(X, y).Graphic(3).grhindex = 14407 Or MapData(X, y).Graphic(3).grhindex = 14430 Or MapData(X, y).Graphic(3).grhindex = 14431 Or MapData(X, y).Graphic(3).grhindex = 4459 Or MapData(X, y).Graphic(3).grhindex = 4705 Or MapData(X, y).Graphic(3).grhindex = 5204 Or MapData(X, y).Graphic(3).grhindex = 4704 Or MapData(X, y).Graphic(3).grhindex = 12526 Or MapData(X, y).Graphic(3).grhindex = 4703 Or MapData(X, y).Graphic(3).grhindex = 4693 Or MapData(X, y).Graphic(3).grhindex = 643 Or MapData(X, y).Graphic(3).grhindex = 18526 Or MapData(X, y).Graphic(3).grhindex = 548 Or MapData(X, y).Graphic(3).grhindex = 4179 Then
+            If (MapData(X, y).Graphic(3).grhindex >= 5298 And MapData(X, y).Graphic(3).grhindex <= 5304) Or (MapData(X, y).Graphic(3).grhindex >= 14399 And MapData(X, y).Graphic( _
+                    3).grhindex <= 14401) Or MapData(X, y).Graphic(3).grhindex = 14407 Or MapData(X, y).Graphic(3).grhindex = 14430 Or MapData(X, y).Graphic(3).grhindex = 14431 _
+                    Or MapData(X, y).Graphic(3).grhindex = 4459 Or MapData(X, y).Graphic(3).grhindex = 4705 Or MapData(X, y).Graphic(3).grhindex = 5204 Or MapData(X, y).Graphic( _
+                    3).grhindex = 4704 Or MapData(X, y).Graphic(3).grhindex = 12526 Or MapData(X, y).Graphic(3).grhindex = 4703 Or MapData(X, y).Graphic(3).grhindex = 4693 Or _
+                    MapData(X, y).Graphic(3).grhindex = 643 Or MapData(X, y).Graphic(3).grhindex = 18526 Or MapData(X, y).Graphic(3).grhindex = 548 Or MapData(X, y).Graphic( _
+                    3).grhindex = 4179 Then
                 If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
                     Call FloresPlantas(X, y)
 
@@ -3076,6 +3351,7 @@ Private Sub SaveAllErrores_Timer()
             ab = 0
         Next
     Next
+
     '///////////////////////////////////////////////////////////////////////////////////////////////
     '
     If Not FrmMain.MapPest(5).visible Then
@@ -3105,24 +3381,24 @@ Private Sub SaveAllErrores_Timer()
 End Sub '
 
 Public Sub ListadoNpcs_Timer()
+
     Dim X        As Integer, y As Integer
+
     Dim BordeX   As Integer, BordeY As Integer
+
     Dim npcIndex As Integer
 
     ' Iterar sobre el mapa excluyendo bordes (si BordeX/Y > 0 en algún momento)
     For y = YMinMapSize + BordeY To YMaxMapSize - BordeY
         For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
             npcIndex = MapData(X, y).npcIndex
+
             If npcIndex > 0 Then
                 If npcIndex <= UBound(NpcData) Then
-                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & _
-                       ";Posición;" & X & "," & y & _
-                       ";NPC Nº;" & npcIndex & _
-                       ";Nombre;" & NpcData(npcIndex).Name
+                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";Posición;" & X & "," & y & ";NPC Nº;" & npcIndex & ";Nombre;" & NpcData( _
+                            npcIndex).Name
                 Else
-                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & _
-                       ";Posición;" & X & "," & y & _
-                       ";NPC Nº inválido:" & npcIndex
+                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";Posición;" & X & "," & y & ";NPC Nº inválido:" & npcIndex
 
                 End If
 
@@ -3132,6 +3408,7 @@ Public Sub ListadoNpcs_Timer()
     Next
     ' Separador
     Print #handle, FrmMain.MapPest(4).Caption & " :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"
+
     ' Cierre del proceso si no se requiere más
     If Not FrmMain.MapPest(5).visible Then
         ListadoNPCs.Enabled = False
@@ -3153,10 +3430,13 @@ Public Sub ListadoNpcs_Timer()
 End Sub
 
 Public Sub SaveallMapaFix_Timer()
+
     '<EhHeader>
     On Error Resume Next
+
     '</EhHeader>
     Dim X As Integer, y As Integer, BordeX As Integer, BordeY As Integer
+
     If OptInformarSonidos.Value = True Then
         If FrmMain.TxtWav.Text <> "" Then
             Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa tiene Sonido ambiente y es wav " & FrmMain.TxtWav.Text
@@ -3241,6 +3521,7 @@ Public Sub SaveallMapaFix_Timer()
 
         If (FrmMain.txtMapZona.Text = "CAMPO" And FrmMain.txtMapTerreno.Text = "BOSQUE") And FrmMain.check1.Value = 0 Then
             Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es Campo de Bosque y no llueve?"
+
             If FrmMain.check1.Value = 0 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Deberia tener luz Climatica?"
 
@@ -3321,6 +3602,7 @@ Public Sub SaveallMapaFix_Timer()
 End Sub
 
 Public Sub HogarLeña(ByVal X As Integer, ByVal y As Integer, ByVal grafico As Long, ByVal part As Long)
+
     '*********************************************************************
     'Hogar a leña de casas grh 2407,2408 by ReyarB
     '*********************************************************************
@@ -3341,6 +3623,7 @@ Public Sub HogarLeña(ByVal X As Integer, ByVal y As Integer, ByVal grafico As Lo
             End If
 
         Else
+
             If MapData(X, y).particle_Index <> 250 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 250"
 
@@ -3359,11 +3642,15 @@ Public Sub HogarLeña(ByVal X As Integer, ByVal y As Integer, ByVal grafico As Lo
 End Sub
 
 Public Sub VerMapaArriba()
+
     Dim xmap As Integer
+
     Dim ymap As Integer
+
     ymap = 10
 
     For xmap = (14) To (87)
+
         If MapData(xmap, ymap).TileExit.Map > 0 Then
             MapSup = 1
             Exit For
@@ -3376,10 +3663,8 @@ Public Sub VerMapaArriba()
 
 End Sub
 
-Private Sub Puertatipo2(ByVal X As Integer, _
-                        ByVal y As Integer, _
-                        ByVal ObjetoType As Integer, _
-                        ByVal SuptipoObj As Integer)
+Private Sub Puertatipo2(ByVal X As Integer, ByVal y As Integer, ByVal ObjetoType As Integer, ByVal SuptipoObj As Integer)
+
     '*********************************************************************************************************
     ' Falta la IA
     '*********************************************************************************************************
@@ -3427,6 +3712,7 @@ Private Sub Puertatipo2(ByVal X As Integer, _
                 End If
 
             Else
+
                 If (MapData(X, y - 1).Blocked And 1) <> 0 Then
                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
 
@@ -3466,24 +3752,29 @@ Private Sub Puertatipo2(ByVal X As Integer, _
 End Sub
 
 Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
+
     If FrmRender.chkArboles.Value = 1 Then
         iz = 0
+
         If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
         If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
         If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
         If (MapData(X, y).Blocked <> 1 + iz) And Not MapData(X, y).Blocked = 15 Then
             MapData(X, y).Blocked = 1 + iz
             MapInfo.Changed = 1
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Grafico: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Grafico: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & _
+                    " ya fue puesto."
 
         End If
 
         iz = 0
+
         If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
         If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
         If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
         If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Grafico: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
+            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Grafico: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & _
+                    " ya fue puesto."
             MapData(X, y + 1).Blocked = 4 + iz
             MapInfo.Changed = 1
 
@@ -3491,6 +3782,7 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 
     Else
         iz = 0
+
         If FrmRender.IsNorte(X, y - 1) Then iz = iz + Norte
         If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
         If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
@@ -3500,6 +3792,7 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
         End If
 
         iz = 0
+
         If FrmRender.IsSur(X, y + 2) Then iz = iz + Sur
         If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
         If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
@@ -3516,6 +3809,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
     For y = YMinMapSize To YMaxMapSize
         For X = XMinMapSize To XMaxMapSize
+
             '                If MapData(X, y).Graphic(2).grhindex = 7287 Or MapData(X, y).Graphic(2).grhindex = 7288 Or MapData(X, y).Graphic(2).grhindex = 7289 Then
             '                    MapData(X, y).Graphic(2).grhindex = 0
             '                    MapInfo.Changed = 1
@@ -3537,13 +3831,18 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
             '            ********************************************************************
             'Remplaso Bloques  4*4
             If FrmRender.chkRemplazobloqdegrh.Value = 1 Then
+
                 Dim igraf            As Integer
+
                 Dim PrimerGraficoOLD As Long
+
                 Dim PrimerGraficoNEW As Long
+
                 PrimerGraficoOLD = txtPrimergrh.Text
                 PrimerGraficoNEW = Primergrhnuevo
 
                 For igraf = 0 To 15
+
                     If MapData(X, y).Graphic(1).grhindex = (PrimerGraficoOLD + igraf) Then
                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición camino : " & X & ", " & y & " ; " & MapData(X, y).Graphic(1).grhindex
                         '116                         Debug.Print igraf
@@ -3559,6 +3858,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
             ' ** Quitar NPCs, Objetos y Translados en los Bordes Exteriores
             If (X < 12 Or X > 88 Or y < 10 Or y > 91) Then
+
                 '128                 If FrmRender.chkQuitarNPCs.Value = 1 Then
                 'Quitar NPCs
                 If MapData(X, y).npcIndex > 0 Then
@@ -3575,7 +3875,8 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
                 '                MapData(X, Y).ObjGrh.grhindex = 0
                 ' Quitar Translado
                 If MapData(X, y).TileExit.Map > 0 Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a :" & MapData(X, y).TileExit.Map & ", " & MapData(X, y).TileExit.X & ", " & MapData(X, y).TileExit.y & " Eliminado"
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a :" & MapData(X, _
+                            y).TileExit.Map & ", " & MapData(X, y).TileExit.X & ", " & MapData(X, y).TileExit.y & " Eliminado"
                     MapData(X, y).TileExit.Map = 0
                     MapData(X, y).TileExit.X = 0
                     MapData(X, y).TileExit.y = 0
@@ -3614,24 +3915,20 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
 End Sub
 
-Public Sub RepararBloqueo(ByVal X As Long, _
-                          ByVal y As Long, _
-                          ByVal handle As Integer, _
-                          ByVal tipo As String, _
-                          ByVal mostrarGrh As Boolean)
+Public Sub RepararBloqueo(ByVal X As Long, ByVal y As Long, ByVal handle As Integer, ByVal tipo As String, ByVal mostrarGrh As Boolean)
+
     If MapData(X, y).Blocked <> 15 Then
         MapData(X, y).Blocked = 15
         MapInfo.Changed = 1
-        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Se coloca bloqueo" & IIf(mostrarGrh, " en el gráfico " & MapData(X, y).Graphic(3).grhindex, "")
+        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Se coloca bloqueo" & IIf(mostrarGrh, " en el gráfico " & MapData(X, y).Graphic( _
+                3).grhindex, "")
 
     End If
 
 End Sub
 
-Public Sub VerificarBloqueo(ByVal X As Long, _
-                            ByVal y As Long, _
-                            ByVal handle As Integer, _
-                            ByVal tipo As String)
+Public Sub VerificarBloqueo(ByVal X As Long, ByVal y As Long, ByVal handle As Integer, ByVal tipo As String)
+
     If MapData(X, y).Blocked <> 15 Then
         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición: " & X & ", " & y & " :::: Falta bloqueo en el gráfico " & MapData(X, y).Graphic(3).grhindex
 

@@ -11,12 +11,18 @@ Public Sub Particulas(ByVal X As Integer, _
                       ByVal Sur As Integer, _
                       ByVal Este As Integer, _
                       ByVal Oeste As Integer)
+
     Dim iz As Integer
+
     Dim de As Integer
+
     Dim ar As Integer
+
     Dim ab As Integer
+
     '<EhHeader>
     On Error GoTo Particulas_Err
+
     '</EhHeader>
     '100     Debug.Print "        X=" & X
     '102     Debug.Print "        y=" & y
@@ -78,6 +84,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X - 1, y - 2).particle_Index <> 319 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X - 1 & ", " & y - 2 & " :::: : 319"
 
@@ -169,6 +176,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 319 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 2 & " :::: : 319"
 
@@ -261,6 +269,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X + 1, y - 2).particle_Index <> 317 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X + 1 & ", " & y - 2 & " :::: : 317"
 
@@ -334,6 +343,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X - 1, y - 2).particle_Index <> 311 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 311"
 
@@ -386,6 +396,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 309 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 309"
 
@@ -438,6 +449,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 309 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 309"
 
@@ -490,6 +502,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 236 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 236"
 
@@ -555,6 +568,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X - 1, y - 2).particle_Index <> 235 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 235"
 
@@ -631,6 +645,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If FrmRender.IsNorte(X, y - 1) Then iz = iz + 4
             If FrmRender.IsSur(X, y + 1) Then iz = iz + 1
             If FrmRender.IsEste(X + 1, y) Then iz = iz + 8
@@ -694,6 +709,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 237 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 237"
 
@@ -746,6 +762,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 272 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 272"
 
@@ -798,6 +815,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 247 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 247"
 
@@ -850,6 +868,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 247 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 247"
 
@@ -903,6 +922,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X + 1, y - 2).particle_Index <> 315 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 315"
 
@@ -956,6 +976,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 314 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 314"
 
@@ -1009,6 +1030,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X - 1, y - 2).particle_Index <> 312 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 312"
 
@@ -1061,6 +1083,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 274 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 274"
 
@@ -1113,6 +1136,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 273 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 273"
 
@@ -1165,6 +1189,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 3).particle_Index <> 271 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 271"
 
@@ -1196,6 +1221,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y).particle_Index <> 249 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 249"
 
@@ -1217,6 +1243,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y).particle_Index <> 249 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 249"
 
@@ -1238,6 +1265,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y).particle_Index <> 249 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 249"
 
@@ -1282,6 +1310,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y).particle_Index <> 239 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 239"
 
@@ -1341,6 +1370,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 239 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 239"
 
@@ -1379,6 +1409,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 255 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 255"
 
@@ -1398,6 +1429,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 256 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1&; " :::: Falta la Particula = 256"
 
@@ -1410,7 +1442,8 @@ Public Sub Particulas(ByVal X As Integer, _
     '*********************************************************************
     'Candelabros 3 velas Iglesia 49390 257 258 259 By ReyarB
     '*********************************************************************
-    If (MapData(X, y).Graphic(3).grhindex = 49390) Or (MapData(X, y).Graphic(4).grhindex = 49390) Or (MapData(X, y).Graphic(3).grhindex = 49395) Or (MapData(X, y).Graphic(4).grhindex = 49395) Then
+    If (MapData(X, y).Graphic(3).grhindex = 49390) Or (MapData(X, y).Graphic(4).grhindex = 49390) Or (MapData(X, y).Graphic(3).grhindex = 49395) Or (MapData(X, y).Graphic( _
+            4).grhindex = 49395) Then
         If FrmRender.chkFaroles.Value = 1 Then
             If MapData(X, y - 2).particle_Index <> 258 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 258"
@@ -1420,6 +1453,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 258 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 258"
 
@@ -1436,6 +1470,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 3).particle_Index <> 259 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 259"
 
@@ -1452,6 +1487,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 257 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 257"
 
@@ -1474,6 +1510,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 260 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 2 & " :::: Falta la Particula = 260"
 
@@ -1490,6 +1527,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 3).particle_Index <> 261 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Falta la Particula = 261"
 
@@ -1506,6 +1544,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 262 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 262"
 
@@ -1528,6 +1567,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 2).particle_Index <> 263 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 2 & " :::: Falta la Particula = 263"
 
@@ -1544,6 +1584,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 264 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 264"
 
@@ -1560,6 +1601,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 3).particle_Index <> 265 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Falta la Particula = 265"
 
@@ -1582,6 +1624,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y).particle_Index <> 266 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 266"
 
@@ -1601,6 +1644,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y).particle_Index <> 268 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 268"
 
@@ -1637,6 +1681,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 3).particle_Index <> 269 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Falta la Particula = 269"
 
@@ -1671,6 +1716,7 @@ Public Sub Particulas(ByVal X As Integer, _
             End If
 
         Else
+
             If MapData(X, y - 1).particle_Index <> 275 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 275"
 

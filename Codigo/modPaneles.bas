@@ -33,7 +33,9 @@ Option Explicit
 ' @param Numero Especifica en numero de funcion
 ' @param Activado Especifica si esta o no activado
 Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
+
     On Error GoTo EstSelectPanel_Err
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 30/05/06
@@ -41,11 +43,13 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
     If Activado = True Then
         FrmMain.SelectPanel(Numero).GradientMode = lv_Bottom2Top
         FrmMain.SelectPanel(Numero).HoverBackColor = FrmMain.SelectPanel(Numero).GradientColor
+
         If FrmMain.mnuVerAutomatico.Checked = True Then
 
             Select Case Numero
 
                 Case 0
+
                     If FrmMain.cCapas.Text = 4 Then
                         FrmMain.mnuVerCapa4.Tag = CInt(FrmMain.mnuVerCapa4.Checked)
                         FrmMain.mnuVerCapa4.Checked = True
@@ -75,26 +79,32 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
     Else
         FrmMain.SelectPanel(Numero).HoverBackColor = FrmMain.SelectPanel(Numero).BackColor
         FrmMain.SelectPanel(Numero).GradientMode = lv_NoGradient
+
         If FrmMain.mnuVerAutomatico.Checked = True Then
 
             Select Case Numero
 
                 Case 0
+
                     If FrmMain.cCapas.Text = 4 Then
                         If LenB(FrmMain.mnuVerCapa3.Tag) <> 0 Then FrmMain.mnuVerCapa4.Checked = CBool(FrmMain.mnuVerCapa4.Tag)
                     ElseIf FrmMain.cCapas.Text = 3 Then
+
                         If LenB(FrmMain.mnuVerCapa3.Tag) <> 0 Then FrmMain.mnuVerCapa3.Checked = CBool(FrmMain.mnuVerCapa3.Tag)
                     ElseIf FrmMain.cCapas.Text = 2 Then
+
                         If LenB(FrmMain.mnuVerCapa2.Tag) <> 0 Then FrmMain.mnuVerCapa2.Checked = CBool(FrmMain.mnuVerCapa2.Tag)
 
                     End If
 
                 Case 2
+
                     If LenB(FrmMain.cVerBloqueos.Tag) = 0 Then FrmMain.cVerBloqueos.Tag = 0
                     FrmMain.cVerBloqueos.Value = CBool(FrmMain.cVerBloqueos.Tag)
                     FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
 
                 Case 6
+
                     If LenB(FrmMain.cVerTriggers.Tag) = 0 Then FrmMain.cVerTriggers.Tag = 0
                     FrmMain.cVerTriggers.Value = CBool(FrmMain.cVerTriggers.Tag)
                     FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
@@ -119,10 +129,10 @@ End Sub
 ' @param Numero Especifica el numero de Funcion
 ' @param Ver Especifica si se va a ver o no
 ' @param Normal Inidica que ahi que volver todo No visible
-Public Sub VerFuncion(ByVal Numero As Byte, _
-                      ByVal Ver As Boolean, _
-                      Optional Normal As Boolean)
+Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Normal As Boolean)
+
     On Error GoTo VerFuncion_Err
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 24/11/08
@@ -146,6 +156,7 @@ Public Sub VerFuncion(ByVal Numero As Byte, _
             FrmMain.lbCapas.visible = Ver
             FrmMain.lbGrh.visible = Ver
             FrmMain.PreviewGrh.visible = Ver
+
             If Ver = True Then
                 FrmMain.StatTxt.Top = 655
                 FrmMain.StatTxt.Height = 37
@@ -172,6 +183,7 @@ Public Sub VerFuncion(ByVal Numero As Byte, _
             FrmMain.cQuitarBloqueo.visible = Ver
             FrmMain.cInsertarBloqueo.visible = Ver
             FrmMain.cVerBloqueos.visible = Ver
+
             Dim i As Integer
 
             For i = 0 To 3
@@ -241,6 +253,7 @@ Public Sub VerFuncion(ByVal Numero As Byte, _
 
     If Ver = True Then
         vMostrando = Numero
+
         If Numero < 0 Or Numero > 8 Then Exit Sub
         If FrmMain.SelectPanel(Numero).Value = False Then
             FrmMain.SelectPanel(Numero).Value = True
@@ -248,6 +261,7 @@ Public Sub VerFuncion(ByVal Numero As Byte, _
         End If
 
     Else
+
         If Numero < 0 Or Numero > 8 Then Exit Sub
         If FrmMain.SelectPanel(Numero).Value = True Then
             FrmMain.SelectPanel(Numero).Value = False
@@ -269,16 +283,23 @@ End Sub
 '
 ' @param Numero Indica la funcion a Filtrar
 Public Sub Filtrar(ByVal Numero As Byte)
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 26/05/06
     '*************************************************
     On Error GoTo Filtrar_Err
+
     Dim vMaximo As Integer
+
     Dim vDatos  As String
+
     Dim NumI    As Integer
+
     Dim i       As Integer
+
     Dim j       As Integer
+
     If FrmMain.cFiltro(Numero).ListCount > 5 Then
         FrmMain.cFiltro(Numero).RemoveItem 0
 
@@ -328,6 +349,7 @@ Public Sub Filtrar(ByVal Numero As Byte)
         If LenB(vDatos) > 0 Then
 
             For j = 1 To Len(vDatos)
+
                 If UCase$(mid$(vDatos & str(i), j, Len(FrmMain.cFiltro(Numero).Text))) = UCase$(FrmMain.cFiltro(Numero).Text) Or LenB(FrmMain.cFiltro(Numero).Text) = 0 Then
                     FrmMain.lListado(Numero).AddItem vDatos & " - #" & NumI
                     Exit For
@@ -348,12 +370,15 @@ Filtrar_Err:
 End Sub
 
 Public Function DameGrhIndex(ByVal GrhIn As Long) As Long
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 20/05/06
     '*************************************************
     On Error GoTo DameGrhIndex_Err
+
     DameGrhIndex = SupData(GrhIn).Grh
+
     If SupData(GrhIn).Width > 0 Then
         frmConfigSup.MOSAICO.Value = vbChecked
         frmConfigSup.mAncho.Text = SupData(GrhIn).Width
@@ -374,11 +399,13 @@ DameGrhIndex_Err:
 End Function
 
 Public Sub fPreviewGrh(ByVal GrhIn As Long)
+
     '*************************************************
     'Author: Unkwown
     'Last modified: 22/05/06
     '*************************************************
     On Error GoTo fPreviewGrh_Err
+
     If Val(GrhIn) < 1 Then
         FrmMain.cGrh.Text = MaxGrhs
         Exit Sub
@@ -407,17 +434,24 @@ End Sub
 ' Indica la accion de mostrar Vista Previa de la Superficie seleccionada
 '
 Public Sub VistaPreviaDeSup()
+
     '*************************************************
     'Author: ^[GS]^
     'Last modified: 26/05/06
     '*************************************************
     On Error Resume Next
+
     Dim SR  As RECT, DR As RECT
+
     Dim aux As Long
+
     Dim Tem As Long
+
     Dim w   As Long, h As Long
+
     If CurrentGrh.grhindex = 0 Then Exit Sub
     frmGrafico.ShowPic = frmGrafico.Picture1
+
     If frmConfigSup.MOSAICO = vbUnchecked Then
         DR.Left = 0
         DR.Top = 0
@@ -428,15 +462,21 @@ Public Sub VistaPreviaDeSup()
         SR.Bottom = SR.Top + (GrhData(CurrentGrh.grhindex).pixelHeight)
         SR.Right = SR.Left + (GrhData(CurrentGrh.grhindex).pixelWidth)
         h = frmConfigSup.mLargo.Text
+
         If h <= 0 Then h = 1
         w = frmConfigSup.mAncho.Text
+
         If w <= 0 Then w = 1
         aux = Val(FrmMain.cGrh.Text) + (((1 + 1) Mod h) * w) + ((1 + 1) Mod w)
         Call Grh_Render_To_Hdc(FrmMain.PreviewGrh, (aux), 0, 0, False)
     Else
+
         Dim X    As Integer, y As Integer, j As Integer, i As Integer
+
         Dim ww   As Integer, hh As Integer
+
         Dim Cont As Integer
+
         hh = Val(frmConfigSup.mLargo)
         ww = Val(frmConfigSup.mAncho)
         Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0)
@@ -452,6 +492,7 @@ Public Sub VistaPreviaDeSup()
                 SR.Right = SR.Left + GrhData(CurrentGrh.grhindex).pixelWidth
                 SR.Bottom = SR.Top + GrhData(CurrentGrh.grhindex).pixelHeight
                 Call Grh_Render_To_HdcSinBorrar(FrmMain.PreviewGrh, (CurrentGrh.grhindex), j * 32, i * 32)
+
                 If Cont < hh * ww Then Cont = Cont + 1
                 CurrentGrh.grhindex = CurrentGrh.grhindex + 1
             Next

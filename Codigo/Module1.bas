@@ -5,26 +5,26 @@ Option Explicit
 Public AlphaTecho As Boolean
 
 Public TriggerBox As Byte
+
 Private Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
 
-Public Declare Function SetPixel _
-               Lib "gdi32" (ByVal hdc As Long, _
-                            ByVal X As Long, _
-                            ByVal y As Long, _
-                            ByVal crColor As Long) As Long
+Public Declare Function SetPixel Lib "gdi32" (ByVal hdc As Long, ByVal X As Long, ByVal y As Long, ByVal crColor As Long) As Long
 
-Public Function General_Field_Read(ByVal field_pos As Long, _
-                                   ByVal Text As String, _
-                                   ByVal delimiter As String) As String
+Public Function General_Field_Read(ByVal field_pos As Long, ByVal Text As String, ByVal delimiter As String) As String
+
     '*****************************************************************
     'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 11/15/2004
     'Gets a field from a delimited string
     '*****************************************************************
     On Error GoTo General_Field_Read_Err
+
     Dim i          As Long
+
     Dim LastPos    As Long
+
     Dim CurrentPos As Long
+
     LastPos = 0
     CurrentPos = 0
 
@@ -49,11 +49,17 @@ General_Field_Read_Err:
 End Function
 
 Public Sub DibujarMiniMapa()
+
     If Working Then Exit Sub
+
     Dim map_x   As Long, map_y As Long
+
     Dim termine As Boolean
+
     Dim mimapa  As String
+
     On Error Resume Next
+
     '102     Debug.Print FrmMain.MapPest(4).Caption
     mimapa = FrmMain.MapPest(4).Caption & ".bmp"
     '106     Debug.Print FrmMain.MiniMap.image
@@ -63,6 +69,7 @@ Public Sub DibujarMiniMapa()
 
     For map_y = 1 To 100
         For map_x = 1 To 100
+
             '
             '            If MMiniMap_capa1 Then
             '                If MapData(map_x, map_y).Graphic(1).grhindex > 0 Then
@@ -145,7 +152,9 @@ Public Sub DibujarMiniMapa()
 End Sub
 
 Public Function General_Field_Count(ByVal Text As String, ByVal delimiter As Byte) As Long
+
     On Error GoTo General_Field_Count_Err
+
     '*****************************************************************
     'Author: Aaron Perkins
     'Last Modify Date: 10/07/2002
@@ -158,10 +167,13 @@ Public Function General_Field_Count(ByVal Text As String, ByVal delimiter As Byt
     End If
 
     Dim i        As Long
+
     Dim FieldNum As Long
+
     FieldNum = 0
 
     For i = 1 To Len(Text)
+
         If delimiter = CByte(Asc(mid$(Text, i, 1))) Then
             FieldNum = FieldNum + 1
 
@@ -178,24 +190,26 @@ General_Field_Count_Err:
 
 End Function
 
-Public Function General_Particle_Create(ByVal ParticulaInd As Long, _
-                                        ByVal X As Integer, _
-                                        ByVal y As Integer, _
-                                        Optional ByVal particle_life As Long = 0) As Long
+Public Function General_Particle_Create(ByVal ParticulaInd As Long, ByVal X As Integer, ByVal y As Integer, Optional ByVal particle_life As Long = 0) As Long
+
     On Error GoTo General_Particle_Create_Err
+
     If ParticulaInd <= 0 Then Exit Function
+
     Dim rgb_list(0 To 3) As Long
+
     rgb_list(0) = RGB(StreamData(ParticulaInd).colortint(0).r, StreamData(ParticulaInd).colortint(0).g, StreamData(ParticulaInd).colortint(0).b)
     rgb_list(1) = RGB(StreamData(ParticulaInd).colortint(1).r, StreamData(ParticulaInd).colortint(1).g, StreamData(ParticulaInd).colortint(1).b)
     rgb_list(2) = RGB(StreamData(ParticulaInd).colortint(2).r, StreamData(ParticulaInd).colortint(2).g, StreamData(ParticulaInd).colortint(2).b)
     rgb_list(3) = RGB(StreamData(ParticulaInd).colortint(3).r, StreamData(ParticulaInd).colortint(3).g, StreamData(ParticulaInd).colortint(3).b)
-    General_Particle_Create = engine.Particle_Group_Create(X, y, StreamData(ParticulaInd).grh_list, rgb_list(), StreamData(ParticulaInd).NumOfParticles, ParticulaInd, _
-       StreamData(ParticulaInd).AlphaBlend, IIf(particle_life = 0, StreamData(ParticulaInd).life_counter, particle_life), StreamData(ParticulaInd).speed, , StreamData(ParticulaInd).X1, StreamData(ParticulaInd).Y1, StreamData(ParticulaInd).angle, _
-       StreamData(ParticulaInd).vecx1, StreamData(ParticulaInd).vecx2, StreamData(ParticulaInd).vecy1, StreamData(ParticulaInd).vecy2, _
-       StreamData(ParticulaInd).life1, StreamData(ParticulaInd).life2, StreamData(ParticulaInd).friction, StreamData(ParticulaInd).spin_speedL, _
-       StreamData(ParticulaInd).gravity, StreamData(ParticulaInd).grav_strength, StreamData(ParticulaInd).bounce_strength, StreamData(ParticulaInd).X2, _
-       StreamData(ParticulaInd).Y2, StreamData(ParticulaInd).XMove, StreamData(ParticulaInd).move_x1, StreamData(ParticulaInd).move_x2, StreamData(ParticulaInd).move_y1, _
-       StreamData(ParticulaInd).move_y2, StreamData(ParticulaInd).YMove, StreamData(ParticulaInd).spin_speedH, StreamData(ParticulaInd).spin, StreamData(ParticulaInd).grh_resize, StreamData(ParticulaInd).grh_resizex, StreamData(ParticulaInd).grh_resizey)
+    General_Particle_Create = engine.Particle_Group_Create(X, y, StreamData(ParticulaInd).grh_list, rgb_list(), StreamData(ParticulaInd).NumOfParticles, ParticulaInd, StreamData( _
+            ParticulaInd).AlphaBlend, IIf(particle_life = 0, StreamData(ParticulaInd).life_counter, particle_life), StreamData(ParticulaInd).speed, , StreamData( _
+            ParticulaInd).X1, StreamData(ParticulaInd).Y1, StreamData(ParticulaInd).angle, StreamData(ParticulaInd).vecx1, StreamData(ParticulaInd).vecx2, StreamData( _
+            ParticulaInd).vecy1, StreamData(ParticulaInd).vecy2, StreamData(ParticulaInd).life1, StreamData(ParticulaInd).life2, StreamData(ParticulaInd).friction, StreamData( _
+            ParticulaInd).spin_speedL, StreamData(ParticulaInd).gravity, StreamData(ParticulaInd).grav_strength, StreamData(ParticulaInd).bounce_strength, StreamData( _
+            ParticulaInd).X2, StreamData(ParticulaInd).Y2, StreamData(ParticulaInd).XMove, StreamData(ParticulaInd).move_x1, StreamData(ParticulaInd).move_x2, StreamData( _
+            ParticulaInd).move_y1, StreamData(ParticulaInd).move_y2, StreamData(ParticulaInd).YMove, StreamData(ParticulaInd).spin_speedH, StreamData(ParticulaInd).spin, _
+            StreamData(ParticulaInd).grh_resize, StreamData(ParticulaInd).grh_resizex, StreamData(ParticulaInd).grh_resizey)
     Exit Function
 General_Particle_Create_Err:
     Call RegistrarError(Err.Number, Err.Description, "Module1.General_Particle_Create", Erl)
@@ -205,6 +219,7 @@ General_Particle_Create_Err:
 End Function
 
 Public Sub CargarParticulasBinary()
+
     '*************************************
     'Coded by OneZero (onezero_ss@hotmail.com)
     'Last Modified: 6/4/03
@@ -212,17 +227,28 @@ Public Sub CargarParticulasBinary()
     'Edited by Juan Martín Sotuyo Dodero to add speed and life
     '*************************************
     On Error GoTo CargarParticulasBinary_Err
+
     Dim loopc      As Long
+
     Dim i          As Long
+
     Dim GrhListing As String
+
     Dim TempSet    As String
+
     Dim ColorSet   As Long
+
     Dim temp       As Integer
+
     Dim handle     As Integer
+
     'Open files
     handle = FreeFile()
+
     Dim StreamFile As String
+
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ind", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de particles.ind!"
             MsgBox Err.Description
@@ -233,7 +259,9 @@ Public Sub CargarParticulasBinary()
     #Else
         StreamFile = App.Path & "\..\Recursos\init\particles.ind"
     #End If
+
     Dim n As Integer
+
     n = FreeFile()
     Open StreamFile For Binary Access Read As #n
     'num de cabezas
@@ -289,6 +317,7 @@ CargarParticulasBinary_Err:
 End Sub
 
 Public Sub CargarParticulas()
+
     '*************************************
     'Coded by OneZero (onezero_ss@hotmail.com)
     'Last Modified: 6/4/03
@@ -296,14 +325,23 @@ Public Sub CargarParticulas()
     'Edited by Juan Martín Sotuyo Dodero to add speed and life
     '*************************************
     On Error GoTo CargarParticulas_Err
+
     Dim loopc      As Long
+
     Dim i          As Long
+
     Dim GrhListing As String
+
     Dim TempSet    As String
+
     Dim ColorSet   As Long
+
     Dim temp       As Integer
+
     Dim StreamFile As String
+
     #If Compresion = 1 Then
+
         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ini", Windows_Temp_Dir, False) Then
             Err.Description = "¡No se puede cargar el archivo de particles.ini!"
             MsgBox Err.Description
@@ -480,9 +518,13 @@ Public Sub DibujarMiniMapaParaMAPA()
 End Sub
 
 Public Sub ConvertirTodosLosMapas()
+
     If Not PythonDisponible() Then
+
         Dim r As VbMsgBoxResult
+
         r = MsgBox("? Python no está instalado o no está en el PATH. ¿Deseás abrir el sitio oficial para descargarlo?", vbYesNo + vbQuestion, "Instalar Python")
+
         If r = vbYes Then
             Shell "cmd /c start https://www.python.org/downloads/", vbNormalFocus
             MsgBox "Descargá e instalá Python, y luego volvé a ejecutar esta acción.", vbInformation
@@ -500,10 +542,14 @@ Public Sub ConvertirTodosLosMapas()
     End If
 
     If Not PillowDisponible() Then
+
         Dim respuesta As VbMsgBoxResult
+
         respuesta = MsgBox("?? El módulo 'Pillow' de Python no está instalado. ¿Deseás instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
+
         If respuesta = vbYes Then
             InstalarPillow
+
             If Not PillowDisponible() Then
                 MsgBox "? Falló la instalación de Pillow. Intentá hacerlo manualmente con: pip install pillow", vbCritical
                 Exit Sub
@@ -520,6 +566,7 @@ Public Sub ConvertirTodosLosMapas()
 
     ' === Ejecutar script para todo el rango 1 a 750 ===
     Dim cmd As String
+
     cmd = "python """ & App.Path & "\convertir_mapas.py"" 1 750"
     Shell cmd, vbNormalFocus
 
@@ -527,17 +574,28 @@ End Sub
 
 ' === Verifica si Python está en el PATH correctamente ===
 Public Function PythonDisponible() As Boolean
+
     Dim objShell  As Object
+
     Dim resultado As Integer
+
     Dim tempFile  As String
+
     tempFile = Environ("TEMP") & "\pycheck.txt"
+
     On Error Resume Next
+
     Set objShell = CreateObject("WScript.Shell")
     resultado = objShell.Run("cmd /c python --version > """ & tempFile & """", 0, True)
+
     On Error GoTo 0
+
     If Dir(tempFile) <> "" Then
+
         Dim f         As Integer
+
         Dim contenido As String
+
         f = FreeFile
         Open tempFile For Input As #f
         Line Input #f, contenido
@@ -559,21 +617,31 @@ End Function
 
 ' === Verifica si Pillow está instalado ===
 Public Function PillowDisponible() As Boolean
+
     Dim objShell As Object
+
     Set objShell = CreateObject("WScript.Shell")
+
     On Error Resume Next
+
     objShell.Run "cmd /c python -c ""import PIL""", 0, True
     PillowDisponible = (Err.Number = 0)
+
     On Error GoTo 0
 
 End Function
 
 ' === Instala Pillow usando pip ===
 Public Sub InstalarPillow()
+
     Dim objShell As Object
+
     Set objShell = CreateObject("WScript.Shell")
+
     On Error Resume Next
+
     objShell.Run "cmd /c pip install pillow", 1, True
+
     On Error GoTo 0
 
 End Sub

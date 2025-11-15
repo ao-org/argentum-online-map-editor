@@ -14,6 +14,7 @@ Attribute VB_Exposed = False
 Option Base 0
 
 Private Type tLight
+
     RGBcolor As D3DCOLORVALUE
     active As Boolean
     map_x As Byte
@@ -23,6 +24,7 @@ Private Type tLight
 End Type
 
 Private light_list() As tLight
+
 Private NumLights    As Integer
 
 Public Function Create_Light_To_Map(ByVal map_x As Byte, _
@@ -31,7 +33,9 @@ Public Function Create_Light_To_Map(ByVal map_x As Byte, _
                                     Optional ByVal red As Byte = 255, _
                                     Optional ByVal green = 255, _
                                     Optional ByVal blue As Byte = 255)
+
     On Error GoTo Create_Light_To_Map_Err
+
     NumLights = NumLights + 1
     ReDim Preserve light_list(1 To NumLights) As tLight
     'Le damos color
@@ -57,10 +61,13 @@ Create_Light_To_Map_Err:
 End Function
 
 Public Function Delete_Light_To_Map(ByVal X As Byte, ByVal y As Byte)
+
     On Error GoTo Delete_Light_To_Map_Err
+
     Dim i As Long
 
     For i = 1 To NumLights
+
         If light_list(i).map_x = X And light_list(i).map_y = y Then
             Delete_Light_To_Index i
             Exit Function
@@ -78,19 +85,28 @@ Delete_Light_To_Map_Err:
 End Function
 
 Public Function Delete_Light_To_Index(ByVal light_index As Byte)
+
     On Error Resume Next
+
     Dim min_x As Long
+
     Dim min_y As Long
+
     Dim max_x As Long
+
     Dim max_y As Long
+
     Dim Ya    As Integer
+
     Dim Xa    As Integer
+
     light_list(light_index).active = False
     NumLights = NumLights - 1
     min_x = light_list(light_index).map_x - light_list(light_index).range
     max_x = light_list(light_index).map_x + light_list(light_index).range
     min_y = light_list(light_index).map_y - light_list(light_index).range
     max_y = light_list(light_index).map_y + light_list(light_index).range
+
     If min_x <= 0 Then min_x = 1
     If max_x > 100 Then min_x = 100
     If min_y <= 0 Then min_y = 1
@@ -98,6 +114,7 @@ Public Function Delete_Light_To_Index(ByVal light_index As Byte)
 
     For Ya = min_y To max_y
         For Xa = min_x To max_x
+
             If InMapBounds(Xa, Ya) Then
                 MapData(Xa, Ya).light_value(0) = 0
                 MapData(Xa, Ya).light_value(1) = 0
@@ -121,16 +138,24 @@ Private Function LightCalculate(ByVal cRadio As Integer, _
                                 TileLight As Long, _
                                 LightColor As D3DCOLORVALUE, _
                                 AmbientColor As D3DCOLORVALUE) As Long
+
     On Error GoTo LightCalculate_Err
+
     Dim XDist        As Single
+
     Dim YDist        As Single
+
     Dim VertexDist   As Single
+
     Dim pRadio       As Integer
+
     Dim CurrentColor As D3DCOLORVALUE
+
     pRadio = cRadio * 32
     XDist = LightX + 16 - XCoord
     YDist = LightY + 16 - YCoord
     VertexDist = Sqr(XDist * XDist + YDist * YDist)
+
     If VertexDist <= pRadio Then
         Call D3DXColorLerp(CurrentColor, LightColor, AmbientColor, VertexDist / pRadio)
         LightCalculate = D3DColorXRGB(Round(CurrentColor.r), Round(CurrentColor.g), Round(CurrentColor.b))
@@ -149,25 +174,44 @@ LightCalculate_Err:
 End Function
  
 Private Sub LightRender(ByVal light_index As Integer)
+
     On Error Resume Next
+
     If light_index = 0 Then Exit Sub
     If light_list(light_index).active = False Then Exit Sub
+
     Dim min_x        As Integer
+
     Dim min_y        As Integer
+
     Dim max_x        As Integer
+
     Dim max_y        As Integer
+
     Dim color        As Long
+
     Dim Ya           As Integer
+
     Dim Xa           As Integer
+
     Dim TileLight    As D3DCOLORVALUE
+
     Dim AmbientColor As D3DCOLORVALUE
+
     Dim LightColor   As D3DCOLORVALUE
+
     Dim XCoord       As Integer
+
     Dim YCoord       As Integer
+
     Dim Ambiental    As Long
+
     Ambiental = ColorAmb
+
     If Ambiental = 0 Then Ambiental = -1
+
     Dim r, g, b As Byte
+
     b = (Ambiental And 16711680) / 65536
     g = (Ambiental And 65280) / 256
     r = Ambiental And 255
@@ -176,6 +220,7 @@ Private Sub LightRender(ByVal light_index As Integer)
     AmbientColor.b = b
     AmbientColor.A = 255
     LightColor = light_list(light_index).RGBcolor
+
     If light_list(light_index).range > light_list(light_index).map_x Then
         ' Imprimir el error en la ventana de depuraci?n
         Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
@@ -196,6 +241,7 @@ Private Sub LightRender(ByVal light_index As Integer)
     max_x = light_list(light_index).map_x + light_list(light_index).range
     min_y = light_list(light_index).map_y - light_list(light_index).range
     max_y = light_list(light_index).map_y + light_list(light_index).range
+
     If min_x <= 0 Then min_x = 1
     If max_x > 100 Then min_x = 100
     If min_y <= 0 Then min_y = 1
@@ -203,19 +249,24 @@ Private Sub LightRender(ByVal light_index As Integer)
 
     For Ya = min_y To max_y
         For Xa = min_x To max_x
+
             If InMapBounds(Xa, Ya) Then
                 XCoord = Xa * 32
                 YCoord = Ya * 32
-                MapData(Xa, Ya).light_value(1) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(1), LightColor, AmbientColor)
+                MapData(Xa, Ya).light_value(1) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, _
+                        YCoord, MapData(Xa, Ya).light_value(1), LightColor, AmbientColor)
                 XCoord = Xa * 32 + 32
                 YCoord = Ya * 32
-                MapData(Xa, Ya).light_value(3) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(3), LightColor, AmbientColor)
+                MapData(Xa, Ya).light_value(3) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, _
+                        YCoord, MapData(Xa, Ya).light_value(3), LightColor, AmbientColor)
                 XCoord = Xa * 32
                 YCoord = Ya * 32 + 32
-                MapData(Xa, Ya).light_value(0) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(0), LightColor, AmbientColor)
+                MapData(Xa, Ya).light_value(0) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, _
+                        YCoord, MapData(Xa, Ya).light_value(0), LightColor, AmbientColor)
                 XCoord = Xa * 32 + 32
                 YCoord = Ya * 32 + 32
-                MapData(Xa, Ya).light_value(2) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, YCoord, MapData(Xa, Ya).light_value(2), LightColor, AmbientColor)
+                MapData(Xa, Ya).light_value(2) = LightCalculate(light_list(light_index).range, light_list(light_index).map_x * 32, light_list(light_index).map_y * 32, XCoord, _
+                        YCoord, MapData(Xa, Ya).light_value(2), LightColor, AmbientColor)
 
             End If
 
@@ -225,7 +276,9 @@ Private Sub LightRender(ByVal light_index As Integer)
 End Sub
 
 Public Sub LightRenderAll()
+
     On Error GoTo LightRenderAll_Err
+
     Dim i As Long
 
     For i = 1 To NumLights
@@ -241,7 +294,9 @@ LightRenderAll_Err:
 End Sub
 
 Public Function Delete_All_LigthRound()
+
     On Error GoTo Delete_All_LigthRound_Err
+
     Dim i As Long
 
     For i = 1 To NumLights
