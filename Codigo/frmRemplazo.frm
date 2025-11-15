@@ -118,7 +118,7 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblBloq 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Bloqueo = N°"
+         Caption         =   "Bloqueo = NÂ°"
          Height          =   195
          Left            =   240
          TabIndex        =   41
@@ -291,7 +291,7 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Trigger Nº"
+         Caption         =   "Trigger NÂº"
          Height          =   195
          Index           =   3
          Left            =   120
@@ -376,7 +376,7 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Npc Nº"
+         Caption         =   "Npc NÂº"
          Height          =   195
          Index           =   2
          Left            =   120
@@ -486,7 +486,7 @@ Begin VB.Form frmRemplazo
       Top             =   120
       Width           =   4455
       Begin VB.CheckBox SameGrh 
-         Caption         =   "Mismo gráfico"
+         Caption         =   "Mismo grÃ¡fico"
          Height          =   255
          Left            =   2520
          TabIndex        =   28
@@ -610,50 +610,56 @@ Option Explicit
 
 Dim Replacing As Integer
 
+Private Sub UpdateActionButtonsCaption(ByVal reportMode As Boolean)
+
+    Dim captionText As String
+    Dim i           As Integer
+
+    captionText = IIf(reportMode, "Informar", "Remplazar")
+
+    For i = Reemplazar.LBound To Reemplazar.UBound
+        Reemplazar(i).Caption = captionText
+    Next i
+
+End Sub
+
+Private Function GetReportFilePath() As String
+
+    GetReportFilePath = App.Path & "\..\WE2024\Informes.txt"
+
+End Function
+
+Private Function OpenReportFile() As Integer
+
+    Dim fileNum As Integer
+
+    fileNum = FreeFile
+    Open GetReportFilePath() For Append As #fileNum
+
+    OpenReportFile = fileNum
+
+End Function
+
+Private Sub CloseReportFile(ByRef fileNum As Integer)
+
+    If fileNum <> 0 Then
+        Close #fileNum
+        fileNum = 0
+    End If
+
+End Sub
+
 Private Sub Form_Load()
 
-    ' Otros códigos de inicialización del formulario
-    Dim i As Integer ' Declarar la variable i
-
-    ' Verificar el valor inicial de ReportOnly
-    If ReportOnly.Value = 1 Then
-        Reemplazar(0).Caption = "Informar"
-
-        For i = 1 To 5
-            Reemplazar(i).Caption = "Informar"
-        Next i
-
-    Else
-        Reemplazar(0).Caption = "Remplazar"
-
-        For i = 1 To 5
-            Reemplazar(i).Caption = "Remplazar"
-        Next i
-
-    End If
+    ' Otros cdigos de inicializacin del formulario
+    Call UpdateActionButtonsCaption(ReportOnly.Value = vbChecked)
 
 End Sub
 
 Private Sub ReportOnly_Click()
 
     ' Verificar el nuevo valor de ReportOnly.Value
-    Dim i As Integer ' Declarar la variable i
-
-    If ReportOnly.Value = 1 Then
-        Reemplazar(0).Caption = "Informar"
-
-        For i = 1 To 5
-            Reemplazar(i).Caption = "Informar"
-        Next i
-
-    Else
-        Reemplazar(0).Caption = "Remplazar"
-
-        For i = 1 To 5
-            Reemplazar(i).Caption = "Remplazar"
-        Next i
-
-    End If
+    Call UpdateActionButtonsCaption(ReportOnly.Value = vbChecked)
 
 End Sub
 
@@ -731,27 +737,37 @@ End Sub
 Private Sub Reemplazar_Click(Index As Integer)
 
     Dim changeabletext  As String
-
     Dim informeFilePath As String
+    Dim reportOnlyMode  As Boolean
+    Dim fileNum         As Integer
 
-    informeFilePath = App.Path & "\..\WE2024\Informes.txt"
+    informeFilePath = GetReportFilePath()
+    reportOnlyMode = (ReportOnly.Value = vbChecked)
 
-    ' Verificar si el archivo existe
-    If Dir(informeFilePath) <> "" Then
-        ' Si existe, eliminar el archivo
-        Kill informeFilePath
-
+    If Not reportOnlyMode Then
+        If Dir(informeFilePath) <> "" Then
+            On Error GoTo ReportFileInUse
+            fileNum = FreeFile
+            Open informeFilePath For Input Lock Read Write As #fileNum
+            Close #fileNum
+            Kill informeFilePath
+            On Error GoTo 0
+        End If
     End If
 
     If AllMaps.Value = vbChecked Then
-        If ReportOnly.Value = 0 Then
-            changeabletext = " remplazar "
-        Else
+        If reportOnlyMode Then
             changeabletext = " buscar "
-
+        Else
+            changeabletext = " remplazar "
         End If
 
-        If MsgBox("¿Está seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o Busqueda") = vbYes Then
+    Exit Sub
+
+ReportFileInUse:
+    If fileNum <> 0 Then Close #fileNum
+    MsgBox "No se pudo preparar el archivo de informe. Verifique que no est en uso.", vbExclamation, "Archivo de informe"
+        If MsgBox("Â¿EstÃ¡ seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o Busqueda") = vbYes Then
 
             Dim FileName As String
 
@@ -759,7 +775,7 @@ Private Sub Reemplazar_Click(Index As Integer)
 
             If FileExist(FileName, vbArchive) = False Then
                 Unload Me
-                MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+                MsgBox "Primero abre algÃºn mapa de la carpeta a convertir.", vbOKOnly, "Error"
                 Exit Sub
 
             End If
@@ -795,7 +811,7 @@ End Sub
 '
 '    ' Verificar si el archivo de informe existe
 '    If Dir(informeFilePath) = "" Then
-'        MsgBox "No se encontró el archivo Informes.txt.", vbExclamation, "Error"
+'        MsgBox "No se encontrÃ³ el archivo Informes.txt.", vbExclamation, "Error"
 '        Exit Sub
 '    End If
 '
@@ -813,21 +829,21 @@ End Sub
 '    Open csvFilePath For Output As #csvFileNum
 '
 '    ' Escribir el encabezado en el archivo CSV
-'      encabezado = "Mapa, Posición X,Posición Y, NPC, Exp/HP,Factor, Valores, Exp/Oro,Factor, Valores, Nombre del NPC, Resultado"
+'      encabezado = "Mapa, PosiciÃ³n X,PosiciÃ³n Y, NPC, Exp/HP,Factor, Valores, Exp/Oro,Factor, Valores, Nombre del NPC, Resultado"
 '
 '    Print #csvFileNum, encabezado
 '
-'    ' Leer el archivo de informe línea por línea
+'    ' Leer el archivo de informe lÃ­nea por lÃ­nea
 '    Do While Not EOF(informeFileNum)
 '        Line Input #informeFileNum, linea
 '
-'        ' Separar la línea por ";"
+'        ' Separar la lÃ­nea por ";"
 '        columnas = Split(linea, ";")
 '
 '        ' Recorrer las columnas y escribirlas en el CSV, separadas por comas
 '        For i = LBound(columnas) To UBound(columnas)
 '            If i = UBound(columnas) Then
-'                ' Si es la última columna, no agregar la coma al final
+'                ' Si es la Ãºltima columna, no agregar la coma al final
 '                Print #csvFileNum, columnas(i);
 '            Else
 '                ' Agregar la coma entre columnas
@@ -835,7 +851,7 @@ End Sub
 '            End If
 '        Next i
 '
-'        ' Agregar una nueva línea en el archivo CSV
+'        ' Agregar una nueva lÃ­nea en el archivo CSV
 '        Print #csvFileNum,
 '
 '    Loop
@@ -844,7 +860,7 @@ End Sub
 '    Close #informeFileNum
 ''    Close #csvFileNum
 ''
-''    ' Llamar a la función para abrir y agregar filtros en Excel
+''    ' Llamar a la funciÃ³n para abrir y agregar filtros en Excel
 ''    AbrirCSVConFiltros csvFilePath
 ''
 '    MsgBox "Informe convertido a CSV correctamente y abierto en Excel con filtros.", vbInformation, "Proceso completado"
@@ -863,19 +879,19 @@ End Sub
 '    ' Abrir el archivo CSV en Excel
 '    Set xlBook = xlApp.Workbooks.Open(csvFilePath)
 '
-'    ' Seleccionar la primera hoja de cálculo
+'    ' Seleccionar la primera hoja de cÃ¡lculo
 '    Set xlSheet = xlBook.Sheets(1)
 '
 '    ' Agregar filtros a las columnas (1:7 cubre desde la columna A hasta G, ajustar si es necesario)
 '    xlSheet.Rows("1:1").AutoFilter
 '
 '    ' Guardar el archivo como un archivo de Excel (.xlsx)
-'    xlBook.SaveAs Replace(csvFilePath, ".csv", ".xlsx"), 51 ' 51 es el código para XLSX
+'    xlBook.SaveAs Replace(csvFilePath, ".csv", ".xlsx"), 51 ' 51 es el cÃ³digo para XLSX
 '
 '    ' Cerrar el libro de Excel
 '    xlBook.Close SaveChanges:=True
 '
-'    ' Cerrar la aplicación de Excel
+'    ' Cerrar la aplicaciÃ³n de Excel
 ''    xlApp.Quit
 '
 '    ' Liberar los objetos
@@ -907,417 +923,359 @@ End Sub
 
 Private Sub ReplaceOnMap(ByVal Index As Integer)
 
-    Dim ValueFrom       As Long, ValueTo As Long
+    Dim reportFileNum As Integer
+    Dim bordeX        As Integer
+    Dim bordeY        As Integer
 
-    Dim informeFileNum  As Integer
+    bordeX = 11
+    bordeY = 8
 
-    Dim informeFilePath As String
+    On Error GoTo HandleError
 
-    Dim BordeX          As Integer, BordeY As Integer
-
-    BordeX = 11
-    BordeY = 8
-
-    Dim X As Integer, y As Integer
-
-    ' Obtener la ruta del archivo de informe
-    informeFilePath = App.Path & "\..\WE2024\Informes.txt"
-    ' Verificar si el archivo existe
-    '106     If Dir(informeFilePath) <> "" Then
-    '            ' Si existe, eliminar el archivo
-    '            Kill informeFilePath
-    '        End If
-    ' Abrir el archivo de informe para escritura
-    informeFileNum = FreeFile
-    Open informeFilePath For Append As informeFileNum
+    reportFileNum = OpenReportFile()
 
     Select Case Index
 
         Case 0
-            ValueFrom = Val(GrhReplaceFrom.Text)
-            ValueTo = Val(GrhReplaceTo.Text)
-
-            Dim LayerFrom As Integer, LayerTo As Integer
-
-            LayerFrom = Val(FromLayer.Text)
-            LayerTo = Val(UpLayer.Text)
-
-            For LayerFrom = 1 To 4 'Busco en todas las capas
-                For y = YMinMapSize To YMaxMapSize
-                    For X = XMinMapSize To XMaxMapSize
-
-                        With MapData(X, y)
-
-                            If .Graphic(LayerFrom).grhindex = ValueFrom Then
-                                If ReportOnly.Value = 0 Then
-                                    .Graphic(LayerFrom).grhindex = 0
-                                    Call InitGrh(.Graphic(LayerTo), ValueTo)
-
-                                    If ValueTo = 0 Then
-                                        .Blocked = 15
-                                        MapInfo.Changed = 1
-
-                                    End If
-
-                                    MapInfo.Changed = 1
-                                    Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & _
-                                            ", cambio de capa al grafico = " & ValueFrom
-                                Else
-                                    ' Escribir información en el archivo de informe
-                                    Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & _
-                                            ", Grafico buscado = " & ValueFrom
-
-                                    ' crear un archivo de texto llamado informe si no existe
-                                    If Dir(informeFilePath) = "" Then
-                                        FileCopy App.Path & "\..\WE2024\Informes.txt", informeFilePath
-
-                                    End If
-
-                                End If
-
-                            End If
-
-                        End With
-
-                    Next X
-                Next y
-            Next LayerFrom
-
-            ' Cerrar el archivo de informe
-            Close informeFileNum
-
+            Call ReplaceGraphics(reportFileNum)
         Case 1
-            ValueFrom = Val(ObjReplaceFrom.Text)
-            ValueTo = Val(ObjReplaceTo.Text)
-
-            For y = YMinMapSize To YMaxMapSize
-                For X = XMinMapSize To XMaxMapSize
-
-                    With MapData(X, y)
-
-                        If .OBJInfo.objindex = ValueFrom And .OBJInfo.objindex > 0 Then
-                            If ReportOnly.Value = 0 Then
-                                If ValueTo <> 0 Then
-                                    .Graphic(3).grhindex = 0
-
-                                    If OptRemplazarObjeto.Value = True Then
-                                        Call InitGrh(.ObjGrh, ObjData(ValueTo).grhindex)
-                                        Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y= " & y & _
-                                                ", Se remplaza el Objeto = " & ValueFrom & " por el "; ValueTo
-                                    ElseIf OptRemplazarGrafico.Value = True Then
-                                        .Graphic(3).grhindex = 0
-                                        .ObjGrh.grhindex = 0
-                                        .OBJInfo.objindex = 0
-                                        MapInfo.Changed = 1
-                                        Call InitGrh(.Graphic(3), ValueTo)
-                                        Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y= " & y & _
-                                                ", Se remplaza el Grafico = " & ValueFrom & " por el "; ValueTo
-                                    ElseIf OptRemplazarGrafico.Value = True Then
-
-                                    End If
-
-                                Else
-                                    .Graphic(3).grhindex = 0
-                                    .ObjGrh.grhindex = 0
-                                    .Blocked = 0
-                                    Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y= " & y & _
-                                            ", Se quito el Objeto = " & ValueFrom
-
-                                End If
-
-                                If OptRemplazarObjeto.Value = True Then
-                                    .OBJInfo.objindex = ValueTo
-                                    MapInfo.Changed = 1
-
-                                End If
-
-                            Else
-                                ' Escribir información en el archivo de informe
-                                Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Objeto buscado = " & _
-                                        ValueFrom
-
-                                ' crear un archivo de texto llamado informe si no existe
-                                If Dir(informeFilePath) = "" Then
-                                    FileCopy App.Path & "\..\WE2024\Informes.txt", informeFilePath
-
-                                End If
-
-                            End If
-
-                        ElseIf .OBJInfo.objindex > 0 And ValueFrom = 0 Then
-                            'Escribir información en el archivo de informe
-                            Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & " Y=" & y & "; Obj: " & MapData(X, y).OBJInfo.objindex & " ; ObjType= " & ObjData( _
-                                    MapData(X, y).OBJInfo.objindex).ObjType & "; Nombre:" & ObjData(MapData(X, y).OBJInfo.objindex).Name & " ; Cant.:" & MapData(X, _
-                                    y).OBJInfo.Amount
-
-                            ' crear un archivo de texto llamado informe si no existe
-                            If Dir(informeFilePath) = "" Then
-                                FileCopy App.Path & "\..\WE2024\Informes.txt", informeFilePath
-
-                            End If
-
-                        End If
-
-                    End With
-
-                Next X
-            Next y
-
-            ' Cerrar el archivo de informe
-            Close informeFileNum
-
+            Call ReplaceObjects(reportFileNum)
         Case 2
-            ValueFrom = Val(NpcReplaceFrom.Text)
-            ValueTo = Val(NpcReplaceTo.Text)
-
-            For y = YMinMapSize To YMaxMapSize
-                For X = XMinMapSize To XMaxMapSize
-
-                    With MapData(X, y)
-
-                        If .npcIndex = ValueFrom Then
-                            If ReportOnly.Value = 0 Then
-                                If ValueTo <> 0 Then
-                                    Call MakeChar(NextOpenChar(), NpcData(ValueTo).Body, NpcData(ValueTo).Head, NpcData(ValueTo).Heading, X, y)
-                                Else
-                                    Call EraseChar(.CharIndex)
-
-                                End If
-
-                                .npcIndex = ValueTo
-                                MapInfo.Changed = 1
-                                Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", NPC " & ValueFrom & _
-                                        " remplazado por " & ValueTo
-                            Else
-
-                                ' Escribir información en el archivo de informe
-                                If ValueTo <> 0 Then
-                                    Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", NPC buscado = " _
-                                            & ValueFrom
-
-                                End If
-
-                                ' crear un archivo de texto llamado informe si no existe
-                                If Dir(informeFilePath) = "" Then
-                                    FileCopy App.Path & "\..\WE2024\Informes.txt", informeFilePath
-
-                                End If
-
-                            End If
-
-                        ElseIf .npcIndex > 0 And ValueFrom = 0 Then
-
-                            ' Escribir información en el archivo de informeNpcData
-                            Dim valorOroExp As Double
-
-                            ' Verificar si MaxHP es mayor que 0 para evitar división por cero
-                            If NpcData(MapData(X, y).npcIndex).GiveGld > 0 And NpcData(MapData(X, y).npcIndex).GiveExp > 0 Then
-                                valorOroExp = NpcData(MapData(X, y).npcIndex).GiveGld / NpcData(MapData(X, y).npcIndex).GiveExp
-                            Else
-                                valorOroExp = 0
-
-                            End If
-
-                            Dim valorExpHP As Double
-
-                            ' Verificar si MaxHP es mayor que 0 para evitar división por cero
-                            If NpcData(MapData(X, y).npcIndex).MaxHP > 0 And NpcData(MapData(X, y).npcIndex).GiveExp > 0 Then
-                                valorExpHP = NpcData(MapData(X, y).npcIndex).GiveExp / NpcData(MapData(X, y).npcIndex).MaxHP
-                            Else
-                                valorExpHP = 0
-
-                            End If
-
-                            ' Usar Select Case para manejar diferentes valores de valorExpHP y valorOroExp
-                            Select Case True
-
-                                Case valorExpHP > 1.3 Or valorOroExp > 3
-                                    ' Mensaje si valorExpHP es mayor que 1.3 o valorOroExp es mayor que 3
-                                    Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).npcIndex & " ; " & "EXP/HP ; " & _
-                                            Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, y).npcIndex).MaxHP & _
-                                            "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, _
-                                            y).npcIndex).GiveGld & "); " & NpcData(MapData(X, y).npcIndex).Name & " ; ¡Valores del NPC muy altos!"
-
-                                Case (valorExpHP >= 1 And valorExpHP <= 1.3) And valorOroExp > 0
-                                    ' Mensaje si valorExpHP es menor o igual que 1.3 y valorOroExp es mayor que 0
-                                    Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).npcIndex & " ; " & "EXP/HP ; " & _
-                                            Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, y).npcIndex).MaxHP & _
-                                            "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, _
-                                            y).npcIndex).GiveGld & "); " & NpcData(MapData(X, y).npcIndex).Name & " ; NPCs no deberían dar oro."
-
-                                Case (valorExpHP > 0 And valorExpHP <= 0.99) And valorOroExp < 0.9
-                                    ' Mensaje si valorExpHP es mayor que 0 y valorOroExp es menor que 0.9
-                                    Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).npcIndex & " ; " & "EXP/HP ; " & _
-                                            Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, y).npcIndex).MaxHP & _
-                                            "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, _
-                                            y).npcIndex).GiveGld & "); " & NpcData(MapData(X, y).npcIndex).Name & " ; El NPC está bien."
-
-                                Case (NpcData(MapData(X, y).npcIndex).MaxHP = 0 And NpcData(MapData(X, y).npcIndex).GiveExp > 0) And NpcData(MapData(X, y).npcIndex).GiveGld = 0
-                                    ' Mensaje si valorExpHP es 0 y GiveExp es mayor que 0 pero no da oro
-                                    Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).npcIndex & " ; " & "EXP/HP ; " & _
-                                            Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, y).npcIndex).MaxHP & _
-                                            "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, _
-                                            y).npcIndex).GiveGld & "); " & NpcData(MapData(X, y).npcIndex).Name & " ; El NPC no tiene HP y da Experiencia "
-
-                                Case (NpcData(MapData(X, y).npcIndex).MaxHP = 0 And NpcData(MapData(X, y).npcIndex).GiveExp > 0) And NpcData(MapData(X, y).npcIndex).GiveGld > 0
-                                    ' Mensaje si valorExpHP es 0 y GiveExp es mayor que 0 pero da Oro
-                                    Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).npcIndex & " ; " & "EXP/HP ; " & _
-                                            Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, y).npcIndex).MaxHP & _
-                                            "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, _
-                                            y).npcIndex).GiveGld & "); " & NpcData(MapData(X, y).npcIndex).Name & " ; El NPC no tiene HP da exp y Oro"
-
-                                Case (NpcData(MapData(X, y).npcIndex).MaxHP > 0 And NpcData(MapData(X, y).npcIndex).GiveExp = 0) And NpcData(MapData(X, y).npcIndex).GiveGld > 0
-                                    ' Mensaje si valorExpHP es 0 y GiveExp es mayor que 0 pero da Oro
-                                    Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).npcIndex & " ; " & "EXP/HP ; " & _
-                                            Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, y).npcIndex).MaxHP & _
-                                            "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, _
-                                            y).npcIndex).GiveGld & "); " & NpcData(MapData(X, y).npcIndex).Name & " ; El NPC Solo da Oro - Ver que no supere el 10% de su vida"
-
-                                Case Else
-                                    ' Mensaje para cualquier otro caso que no esté contemplado
-                                    Print #informeFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & ", Y=" & y & "; NPCs: " & MapData(X, y).npcIndex & " ; " & "EXP/HP ; " & _
-                                            Format(valorExpHP, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, y).npcIndex).MaxHP & _
-                                            "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(MapData(X, y).npcIndex).GiveExp & "/" & NpcData(MapData(X, _
-                                            y).npcIndex).GiveGld & "); " & NpcData(MapData(X, y).npcIndex).Name & " ; NPC no calificado."
-
-                            End Select
-
-                            ' crear un archivo de texto llamado informe si no existe
-                            If Dir(informeFilePath) = "" Then
-                                FileCopy App.Path & "\..\WE2024\Informes.txt", informeFilePath
-
-                            End If
-
-                        End If
-
-                        If .npcIndex = ValueFrom And .npcIndex <> 0 Then
-                            Print #informeFileNum, "NPC buscado Nro." & ValueFrom & "  Nombre " & NpcData(MapData(X, y).npcIndex).Name & ". Se encuentra en el "; FrmMain.MapPest( _
-                                    4).Caption & " X=" & X & ", Y=" & y
-
-                        End If
-
-                    End With
-
-                Next X
-            Next y
-
-            ' Cerrar el archivo de informe
-            Close informeFileNum
-
+            Call ReplaceNpcs(reportFileNum)
         Case 3
-            ValueFrom = Val(TriggerReplaceFrom.Text)
-            ValueTo = Val(TriggerReplaceTo.Text)
-
-            For y = YMinMapSize + BordeY To YMaxMapSize - BordeY
-                For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
-
-                    With MapData(X, y)
-
-                        If .Trigger = ValueFrom Then
-                            If ReportOnly.Value = 0 Then
-                                .Trigger = ValueTo
-                                MapInfo.Changed = 1
-                                Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & _
-                                        ", Trigger's del grafico " & ValueFrom & " se cambi a  " & ValueTo
-                            Else
-                                ' Escribir información en el archivo de informe
-                                Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & _
-                                        ", Trigger's del grafico " & ValueFrom & " es " & .Trigger
-
-                                ' crear un archivo de texto llamado informe si no existe
-                                If Dir(informeFilePath) = "" Then
-                                    FileCopy App.Path & "\..\WE2024\Informes.txt", informeFilePath
-
-                                End If
-
-                            End If
-
-                        End If
-
-                    End With
-
-                Next X
-            Next y
-
-            ' Cerrar el archivo de informe
-            Close informeFileNum
-
+            Call ReplaceTriggers(reportFileNum, bordeX, bordeY)
         Case 4
-            LayerFrom = Val(txtCapa.Text)
-            ValueFrom = Val(txtGrh.Text)
-            ValueTo = Val(txtTrigger.Text)
-
-            For y = YMinMapSize + BordeY To YMaxMapSize - BordeY
-                For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
-
-                    With MapData(X, y)
-
-                        If .Graphic(LayerFrom).grhindex = ValueFrom Then
-                            If ReportOnly.Value = 0 Then
-                                .Trigger = ValueTo
-                                MapInfo.Changed = 1
-                                Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & _
-                                        ", Trigger's del grafico " & ValueFrom & " se cambio a  " & ValueTo
-                            Else
-                                ' Escribir información en el archivo de informe
-                                Print #informeFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & _
-                                        ", Trigger's del grafico " & ValueFrom & " es " & .Trigger
-
-                                ' crear un archivo de texto llamado informe si no existe
-                                If Dir(informeFilePath) = "" Then
-                                    FileCopy App.Path & "\..\WE2024\Informes.txt", informeFilePath
-
-                                End If
-
-                            End If
-
-                        End If
-
-                    End With
-
-                Next X
-            Next y
-
-            ' Cerrar el archivo de informe
-            Close informeFileNum
-
+            Call AssignTriggerToGraphic(reportFileNum, bordeX, bordeY)
         Case 5
-            LayerFrom = Val(txt(1).Text)
-            ValueFrom = Val(txt(0).Text)
-            ValueTo = Val(txtTrigger.Text)
-
-            For y = YMinMapSize + BordeY To YMaxMapSize - BordeY
-                For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
-
-                    With MapData(X, y)
-
-                        If .Graphic(LayerFrom).grhindex = ValueFrom Then
-                            If ReportOnly.Value = 0 Then
-                                .Blocked = txtNumBloq
-                                MapInfo.Changed = 1
-                                Print #informeFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Bloqueo del grafico " & ValueFrom & " Se cambia a  " & txtNumBloq
-                            Else
-                                ' Escribir información en el archivo de informe
-                                Print #informeFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Bloqueo encontrado en el grafico " & ValueFrom & " es " & .Blocked
-
-                                ' crear un archivo de texto llamado informe si no existe
-                                If Dir(informeFilePath) = "" Then
-                                    FileCopy App.Path & "\..\WE2024\Informes.txt", informeFilePath
-
-                                End If
-
-                            End If
-
-                        End If
-
-                    End With
-
-                Next X
-            Next y
-
-            ' Cerrar el archivo de informe
-            Close informeFileNum
+            Call ReplaceBlocks(reportFileNum, bordeX, bordeY)
 
     End Select
+
+    Call CloseReportFile(reportFileNum)
+    Exit Sub
+
+HandleError:
+    Call CloseReportFile(reportFileNum)
+    Err.Raise Err.Number, Err.Source, Err.Description
+
+End Sub
+
+Private Sub ReplaceGraphics(ByVal reportFileNum As Integer)
+
+    Dim valueFrom   As Long
+    Dim valueTo     As Long
+    Dim targetLayer As Integer
+    Dim layerIndex  As Integer
+    Dim x           As Integer
+    Dim y           As Integer
+
+    valueFrom = Val(GrhReplaceFrom.Text)
+    valueTo = Val(GrhReplaceTo.Text)
+    targetLayer = Val(UpLayer.Text)
+
+    For layerIndex = 1 To 4 'Busco en todas las capas
+        For y = YMinMapSize To YMaxMapSize
+            For x = XMinMapSize To XMaxMapSize
+
+                With MapData(x, y)
+
+                    If .Graphic(layerIndex).grhindex = valueFrom Then
+                        If ReportOnly.Value = vbChecked Then
+                            Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                    " X=" & x & ", Y= " & y & ", Grafico buscado = " & valueFrom
+                        Else
+                            .Graphic(layerIndex).grhindex = 0
+                            Call InitGrh(.Graphic(targetLayer), valueTo)
+
+                            If valueTo = 0 Then
+                                .Blocked = 15
+                            End If
+
+                            MapInfo.Changed = 1
+
+                            Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                    " X=" & x & ", Y= " & y & ", cambio de capa al grafico = " & valueFrom
+                        End If
+                    End If
+
+                End With
+
+            Next x
+        Next y
+    Next layerIndex
+
+End Sub
+
+Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
+
+    Dim valueFrom As Long
+    Dim valueTo   As Long
+    Dim x         As Integer
+    Dim y         As Integer
+
+    valueFrom = Val(ObjReplaceFrom.Text)
+    valueTo = Val(ObjReplaceTo.Text)
+
+    For y = YMinMapSize To YMaxMapSize
+        For x = XMinMapSize To XMaxMapSize
+
+            With MapData(x, y)
+
+                If .OBJInfo.objindex = valueFrom And .OBJInfo.objindex > 0 Then
+                    If ReportOnly.Value = vbChecked Then
+                        Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                " X=" & x & ", Y= " & y & ", Objeto buscado = " & valueFrom
+                    Else
+                        If valueTo <> 0 Then
+                            .Graphic(3).grhindex = 0
+
+                            If OptRemplazarObjeto.Value = True Then
+                                Call InitGrh(.ObjGrh, ObjData(valueTo).grhindex)
+                                Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                        " X=" & x & ", Y= " & y & ", Se remplaza el Objeto = " & valueFrom & " por el " & valueTo
+                            ElseIf OptRemplazarGrafico.Value = True Then
+                                .Graphic(3).grhindex = 0
+                                .ObjGrh.grhindex = 0
+                                .OBJInfo.objindex = 0
+                                MapInfo.Changed = 1
+                                Call InitGrh(.Graphic(3), valueTo)
+                                Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                        " X=" & x & ", Y= " & y & ", Se remplaza el Grafico = " & valueFrom & " por el " & valueTo
+                            End If
+                        Else
+                            .Graphic(3).grhindex = 0
+                            .ObjGrh.grhindex = 0
+                            .Blocked = 0
+                            MapInfo.Changed = 1
+                            Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                    " X=" & x & ", Y= " & y & ", Se quito el Objeto = " & valueFrom
+                        End If
+
+                        If OptRemplazarObjeto.Value = True Then
+                            .OBJInfo.objindex = valueTo
+                            MapInfo.Changed = 1
+                        End If
+                    End If
+                ElseIf .OBJInfo.objindex > 0 And valueFrom = 0 Then
+                    Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & x & " Y=" & y & "; Obj: " & .OBJInfo.objindex & _
+                            " ; ObjType= " & ObjData(.OBJInfo.objindex).ObjType & "; Nombre:" & ObjData(.OBJInfo.objindex).Name & _
+                            " ; Cant.:" & .OBJInfo.Amount
+                End If
+
+            End With
+
+        Next x
+    Next y
+
+End Sub
+
+Private Sub ReplaceNpcs(ByVal reportFileNum As Integer)
+
+    Dim valueFrom   As Long
+    Dim valueTo     As Long
+    Dim x           As Integer
+    Dim y           As Integer
+    Dim valorOroExp As Double
+    Dim valorExpHP  As Double
+
+    valueFrom = Val(NpcReplaceFrom.Text)
+    valueTo = Val(NpcReplaceTo.Text)
+
+    For y = YMinMapSize To YMaxMapSize
+        For x = XMinMapSize To XMaxMapSize
+
+            With MapData(x, y)
+
+                If .npcIndex = valueFrom Then
+                    If ReportOnly.Value = vbChecked Then
+                        If valueTo <> 0 Then
+                            Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                    " X=" & x & ", Y=" & y & ", NPC buscado = " & valueFrom
+                        End If
+                    Else
+                        If valueTo <> 0 Then
+                            Call MakeChar(NextOpenChar(), NpcData(valueTo).Body, NpcData(valueTo).Head, NpcData(valueTo).Heading, x, y)
+                        Else
+                            Call EraseChar(.CharIndex)
+                        End If
+
+                        .npcIndex = valueTo
+                        MapInfo.Changed = 1
+                        Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                " X=" & x & ", Y=" & y & ", NPC " & valueFrom & " remplazado por " & valueTo
+                    End If
+                ElseIf .npcIndex > 0 And valueFrom = 0 Then
+                    If NpcData(.npcIndex).GiveGld > 0 And NpcData(.npcIndex).GiveExp > 0 Then
+                        valorOroExp = NpcData(.npcIndex).GiveGld / NpcData(.npcIndex).GiveExp
+                    Else
+                        valorOroExp = 0
+                    End If
+
+                    If NpcData(.npcIndex).MaxHP > 0 And NpcData(.npcIndex).GiveExp > 0 Then
+                        valorExpHP = NpcData(.npcIndex).GiveExp / NpcData(.npcIndex).MaxHP
+                    Else
+                        valorExpHP = 0
+                    End If
+
+                    Select Case True
+
+                        Case valorExpHP > 1.3 Or valorOroExp > 3
+                            Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & x & ", Y=" & y & "; NPCs: " & .npcIndex & " ; " & "EXP/HP ; " & _
+                                    Format(valorExpHP, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).MaxHP & _
+                                    "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).GiveGld & "); " & _
+                                    NpcData(.npcIndex).Name & " ; Valores del NPC muy altos!"
+
+                        Case (valorExpHP >= 1 And valorExpHP <= 1.3) And valorOroExp > 0
+                            Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & x & ", Y=" & y & "; NPCs: " & .npcIndex & " ; " & "EXP/HP ; " & _
+                                    Format(valorExpHP, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).MaxHP & _
+                                    "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).GiveGld & "); " & _
+                                    NpcData(.npcIndex).Name & " ; NPCs no deberian dar oro."
+
+                        Case (valorExpHP > 0 And valorExpHP <= 0.99) And valorOroExp < 0.9
+                            Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & x & ", Y=" & y & "; NPCs: " & .npcIndex & " ; " & "EXP/HP ; " & _
+                                    Format(valorExpHP, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).MaxHP & _
+                                    "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).GiveGld & "); " & _
+                                    NpcData(.npcIndex).Name & " ; El NPC est bien."
+
+                        Case (NpcData(.npcIndex).MaxHP = 0 And NpcData(.npcIndex).GiveExp > 0) And NpcData(.npcIndex).GiveGld = 0
+                            Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & x & ", Y=" & y & "; NPCs: " & .npcIndex & " ; " & "EXP/HP ; " & _
+                                    Format(valorExpHP, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).MaxHP & _
+                                    "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).GiveGld & "); " & _
+                                    NpcData(.npcIndex).Name & " ; El NPC no tiene HP y da Experiencia "
+
+                        Case (NpcData(.npcIndex).MaxHP = 0 And NpcData(.npcIndex).GiveExp > 0) And NpcData(.npcIndex).GiveGld > 0
+                            Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & x & ", Y=" & y & "; NPCs: " & .npcIndex & " ; " & "EXP/HP ; " & _
+                                    Format(valorExpHP, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).MaxHP & _
+                                    "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).GiveGld & "); " & _
+                                    NpcData(.npcIndex).Name & " ; El NPC no tiene HP da exp y Oro"
+
+                        Case (NpcData(.npcIndex).MaxHP > 0 And NpcData(.npcIndex).GiveExp = 0) And NpcData(.npcIndex).GiveGld > 0
+                            Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & x & ", Y=" & y & "; NPCs: " & .npcIndex & " ; " & "EXP/HP ; " & _
+                                    Format(valorExpHP, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).MaxHP & _
+                                    "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).GiveGld & "); " & _
+                                    NpcData(.npcIndex).Name & " ; El NPC Solo da Oro - Ver que no supere el 10% de su vida"
+
+                        Case Else
+                            Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & x & ", Y=" & y & "; NPCs: " & .npcIndex & " ; " & "EXP/HP ; " & _
+                                    Format(valorExpHP, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).MaxHP & _
+                                    "); EXP/ORO ;" & Format(valorOroExp, "0.00") & "; (" & NpcData(.npcIndex).GiveExp & "/" & NpcData(.npcIndex).GiveGld & "); " & _
+                                    NpcData(.npcIndex).Name & " ; NPC no calificado."
+
+                    End Select
+                End If
+
+                If .npcIndex = valueFrom And .npcIndex <> 0 Then
+                    Print #reportFileNum, "NPC buscado Nro." & valueFrom & "  Nombre " & NpcData(.npcIndex).Name & ". Se encuentra en el " & _
+                            FrmMain.MapPest(4).Caption & " X=" & x & ", Y=" & y
+                End If
+
+            End With
+
+        Next x
+    Next y
+
+End Sub
+
+Private Sub ReplaceTriggers(ByVal reportFileNum As Integer, ByVal bordeX As Integer, ByVal bordeY As Integer)
+
+    Dim valueFrom As Long
+    Dim valueTo   As Long
+    Dim x         As Integer
+    Dim y         As Integer
+
+    valueFrom = Val(TriggerReplaceFrom.Text)
+    valueTo = Val(TriggerReplaceTo.Text)
+
+    For y = YMinMapSize + bordeY To YMaxMapSize - bordeY
+        For x = XMinMapSize + bordeX To XMaxMapSize - bordeX
+
+            With MapData(x, y)
+
+                If .Trigger = valueFrom Then
+                    If ReportOnly.Value = vbChecked Then
+                        Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                " X=" & x & ", Y=" & y & ", Trigger's del grafico " & valueFrom & " es " & .Trigger
+                    Else
+                        .Trigger = valueTo
+                        MapInfo.Changed = 1
+                        Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                " X=" & x & ", Y=" & y & ", Trigger's del grafico " & valueFrom & " se cambio a  " & valueTo
+                    End If
+                End If
+
+            End With
+
+        Next x
+    Next y
+
+End Sub
+
+Private Sub AssignTriggerToGraphic(ByVal reportFileNum As Integer, ByVal bordeX As Integer, ByVal bordeY As Integer)
+
+    Dim layerFrom As Integer
+    Dim valueFrom As Long
+    Dim valueTo   As Long
+    Dim x         As Integer
+    Dim y         As Integer
+
+    layerFrom = Val(txtCapa.Text)
+    valueFrom = Val(txtGrh.Text)
+    valueTo = Val(txtTrigger.Text)
+
+    For y = YMinMapSize + bordeY To YMaxMapSize - bordeY
+        For x = XMinMapSize + bordeX To XMaxMapSize - bordeX
+
+            With MapData(x, y)
+
+                If .Graphic(layerFrom).grhindex = valueFrom Then
+                    If ReportOnly.Value = vbChecked Then
+                        Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                " X=" & x & ", Y=" & y & ", Trigger's del grafico " & valueFrom & " es " & .Trigger
+                    Else
+                        .Trigger = valueTo
+                        MapInfo.Changed = 1
+                        Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                " X=" & x & ", Y=" & y & ", Trigger's del grafico " & valueFrom & " se cambio a  " & valueTo
+                    End If
+                End If
+
+            End With
+
+        Next x
+    Next y
+
+End Sub
+
+Private Sub ReplaceBlocks(ByVal reportFileNum As Integer, ByVal bordeX As Integer, ByVal bordeY As Integer)
+
+    Dim layerFrom As Integer
+    Dim valueFrom As Long
+    Dim x         As Integer
+    Dim y         As Integer
+
+    layerFrom = Val(txt(1).Text)
+    valueFrom = Val(txt(0).Text)
+
+    For y = YMinMapSize + bordeY To YMaxMapSize - bordeY
+        For x = XMinMapSize + bordeX To XMaxMapSize - bordeX
+
+            With MapData(x, y)
+
+                If .Graphic(layerFrom).grhindex = valueFrom Then
+                    If ReportOnly.Value = vbChecked Then
+                        Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & x & ", Y=" & y & ", Bloqueo encontrado en el grafico " & _
+                                valueFrom & " es " & .Blocked
+                    Else
+                        .Blocked = Val(txtNumBloq.Text)
+                        MapInfo.Changed = 1
+                        Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & x & ", Y=" & y & ", Bloqueo del grafico " & valueFrom & _
+                                " Se cambia a  " & txtNumBloq.Text
+                    End If
+                End If
+
+            End With
+
+        Next x
+    Next y
 
 End Sub
