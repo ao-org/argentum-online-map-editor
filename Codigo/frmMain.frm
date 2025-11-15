@@ -7064,10 +7064,43 @@ Private Sub Form_Load()
 
     On Error GoTo Form_Load_Err
 
+    Call FixUtf8Captions
     Me.Caption = "WorldEditor DX8 Para AO20"
     Exit Sub
 Form_Load_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_Load", Erl)
+
+    Resume Next
+
+End Sub
+
+Private Sub FixUtf8Captions()
+
+    On Error GoTo FixUtf8Captions_Err
+
+    Frame1.Caption = Utf8ToUnicode(Frame1.Caption)
+    Frame2.Caption = Utf8ToUnicode(Frame2.Caption)
+    cmdInformacionDelMapa.Caption = Utf8ToUnicode(cmdInformacionDelMapa.Caption)
+
+    mnuEdicion.Caption = Utf8ToUnicode(mnuEdicion.Caption)
+    mnuCortar.Caption = Utf8ToUnicode(mnuCortar.Caption)
+    mnuCopiar.Caption = Utf8ToUnicode(mnuCopiar.Caption)
+    mnuPegar.Caption = Utf8ToUnicode(mnuPegar.Caption)
+    mnuBloquearS.Caption = Utf8ToUnicode(mnuBloquearS.Caption)
+    mnuRealizarOperacion.Caption = Utf8ToUnicode(mnuRealizarOperacion.Caption)
+    mnuDeshacerPegado.Caption = Utf8ToUnicode(mnuDeshacerPegado.Caption)
+    mnuInfoMap.Caption = Utf8ToUnicode(mnuInfoMap.Caption)
+    mnuAutoCapturarSuperficie.Caption = Utf8ToUnicode(mnuAutoCapturarSuperficie.Caption)
+    mnuAutoCapturarTranslados.Caption = Utf8ToUnicode(mnuAutoCapturarTranslados.Caption)
+    mnuAutoGuardarMapas.Caption = Utf8ToUnicode(mnuAutoGuardarMapas.Caption)
+    mnuActualizarIndices.Caption = Utf8ToUnicode(mnuActualizarIndices.Caption)
+    abrirmapn.Caption = Utf8ToUnicode(abrirmapn.Caption)
+    MiniMap_ndemapa.Caption = Utf8ToUnicode(MiniMap_ndemapa.Caption)
+
+    Exit Sub
+FixUtf8Captions_Err:
+
+    Call RegistrarError(Err.Number, Err.Description, "FrmMain.FixUtf8Captions", Erl)
 
     Resume Next
 

@@ -82,6 +82,57 @@ Public Const DISP_CHANGE_RESTART = 1
 
 Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
 
+Private Const CP_UTF8 As Long = 65001
+Private Declare Function MultiByteToWideChar Lib "kernel32" (ByVal CodePage As Long, ByVal dwFlags As Long, ByVal lpMultiByteStr As Long, ByVal cbMultiByte As Long, ByVal lpWideCharStr As Long, ByVal cchWideChar As Long) As Long
+
+''
+' Convierte texto codificado en UTF-8 a Unicode para visualizarlo correctamente.
+''
+Public Function Utf8ToUnicode(ByVal Text As String) As String
+
+    On Error GoTo Utf8ToUnicode_Err
+
+    If LenB(Text) = 0 Then
+        Utf8ToUnicode = Text
+        Exit Function
+
+    End If
+
+    Dim byteData() As Byte
+
+    Dim byteCount As Long
+
+    Dim wideCount As Long
+
+    Dim wideData() As Byte
+
+    byteData = StrConv(Text, vbFromUnicode)
+    byteCount = (UBound(byteData) - LBound(byteData)) + 1
+
+    wideCount = MultiByteToWideChar(CP_UTF8, 0, VarPtr(byteData(0)), byteCount, 0, 0)
+
+    If wideCount = 0 Then
+        Utf8ToUnicode = Text
+        Exit Function
+
+    End If
+
+    ReDim wideData((wideCount * 2) - 1)
+
+    If MultiByteToWideChar(CP_UTF8, 0, VarPtr(byteData(0)), byteCount, VarPtr(wideData(0)), wideCount) = 0 Then
+        Utf8ToUnicode = Text
+        Exit Function
+
+    End If
+
+    Utf8ToUnicode = wideData
+    Exit Function
+Utf8ToUnicode_Err:
+
+    Utf8ToUnicode = Text
+
+End Function
+
 ''
 ' Realiza acciones de desplasamiento segun las teclas que hallamos precionado
 '
@@ -293,7 +344,7 @@ Private Sub CargarMapIni()
         UserPos.y = 50
         PantallaX = 19
         PantallaY = 22
-        MsgBox "Falta el archivo 'WorldEditor.ini' de configuración.", vbInformation
+        MsgBox "Falta el archivo 'WorldEditor.ini' de configuraciÃ³n.", vbInformation
         Exit Sub
 
     End If
@@ -338,14 +389,14 @@ Private Sub CargarMapIni()
     FrmMain.mnuVerBloqueos.Checked = Val(Leer.GetValue("MOSTRAR", "Bloqueos"))
     FrmMain.cVerTriggers.Value = FrmMain.mnuVerTriggers.Checked
     FrmMain.cVerBloqueos.Value = FrmMain.mnuVerBloqueos.Checked
-    ' Tamaño de visualizacion
+    ' TamaÃ±o de visualizacion
     PantallaX = Val(Leer.GetValue("MOSTRAR", "PantallaX"))
     PantallaY = Val(Leer.GetValue("MOSTRAR", "PantallaY"))
 
     If PantallaX > 23 Or PantallaX <= 2 Then PantallaX = 23
     If PantallaY > 32 Or PantallaY <= 2 Then PantallaY = 32
     ' [GS] 02/10/06
-    ' Tamaño de visualizacion en el cliente
+    ' TamaÃ±o de visualizacion en el cliente
     ClienteHeight = Val(Leer.GetValue("MOSTRAR", "ClienteHeight"))
     ClienteWidth = Val(Leer.GetValue("MOSTRAR", "ClienteWidth"))
 
@@ -448,7 +499,7 @@ Public Sub CambioDeVideo()
 
     If ModoDeVideo.dmPelsWidth < 1024 Or ModoDeVideo.dmPelsHeight < 768 Then
 
-        Select Case MsgBox("La aplicacion necesita una resolucion minima de 1024 X 768 ,¿Acepta el Cambio de resolucion?", vbInformation + vbOKCancel, "World Editor")
+        Select Case MsgBox("La aplicacion necesita una resolucion minima de 1024 X 768 ,Â¿Acepta el Cambio de resolucion?", vbInformation + vbOKCancel, "World Editor")
 
             Case vbOK
                 ModoDeVideo.dmPelsWidth = 1024
@@ -546,7 +597,7 @@ Public Sub Main()
     frmCargando.L(5).visible = True
     DoEvents
     'frmCargando.SetFocus
-    frmCargando.X.Caption = "Iniciando Ventana de Edición..."
+    frmCargando.X.Caption = "Iniciando Ventana de EdiciÃ³n..."
     DoEvents
 
     If LenB(Dir(App.Path & "\manual\index.html", vbArchive)) = 0 Then
@@ -803,7 +854,7 @@ End Sub
 Private Sub LoadClientSetup()
 
     '**************************************************************
-    'Author: Juan Martín Sotuyo Dodero (Maraxus)
+    'Author: Juan MartÃ­n Sotuyo Dodero (Maraxus)
     'Last Modify Date: 26/05/2006
     '26/05/2005 - GS . DirIndex
     '**************************************************************
