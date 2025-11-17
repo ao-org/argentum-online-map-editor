@@ -1012,9 +1012,21 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
     Dim valueTo   As Long
     Dim x         As Integer
     Dim y         As Integer
+    Dim replacingWithObject As Boolean
 
     valueFrom = Val(ObjReplaceFrom.Text)
     valueTo = Val(ObjReplaceTo.Text)
+    replacingWithObject = (OptRemplazarObjeto.Value = True)
+
+    If Not ValidateObjectIndex(valueFrom, "ObjReplaceFrom") Then
+        Exit Sub
+    End If
+
+    If replacingWithObject And valueTo <> 0 Then
+        If Not ValidateObjectIndex(valueTo, "ObjReplaceTo") Then
+            Exit Sub
+        End If
+    End If
 
     For y = YMinMapSize To YMaxMapSize
         For x = XMinMapSize To XMaxMapSize
@@ -1029,7 +1041,7 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
                         If valueTo <> 0 Then
                             .Graphic(3).grhindex = 0
 
-                            If OptRemplazarObjeto.Value = True Then
+                            If replacingWithObject Then
                                 Call InitGrh(.ObjGrh, ObjData(valueTo).grhindex)
                                 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                         " X=" & x & ", Y= " & y & ", Se reemplaza el objeto = " & valueFrom & " por el " & valueTo
@@ -1066,6 +1078,33 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
 
         Next x
     Next y
+
+End Sub
+
+Private Function ValidateObjectIndex(ByVal objectIndex As Long, ByVal fieldDescription As String) As Boolean
+
+    If objectIndex <= 0 Or objectIndex > NumOBJs Then
+        Call ShowInvalidObjectMessage(objectIndex, fieldDescription)
+        Exit Function
+    End If
+
+    If LenB(ObjData(objectIndex).Name) = 0 Then
+        Call ShowInvalidObjectMessage(objectIndex, fieldDescription)
+        Exit Function
+    End If
+
+    ValidateObjectIndex = True
+
+End Function
+
+Private Sub ShowInvalidObjectMessage(ByVal objectIndex As Long, ByVal fieldDescription As String)
+
+    Dim message As String
+
+    message = "El valor ingresado en " & fieldDescription & " (#" & objectIndex & ") no corresponde a ningún objeto cargado." & _
+            vbCrLf & "Verifique los datos del archivo OBJ.dat."
+
+    MsgBox message, vbExclamation, "Objeto inexistente"
 
 End Sub
 
