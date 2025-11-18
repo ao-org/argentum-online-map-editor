@@ -515,6 +515,9 @@ Private Sub MostrarSpriteBloqueo()
 112     If grhIndex > MaxGrhs Then
 114         Call LimpiarSpriteBloqueo
             Exit Sub
+
+        End If
+
 116     If grhIndex < 1 Then
 118         Call LimpiarSpriteBloqueo
             Exit Sub
