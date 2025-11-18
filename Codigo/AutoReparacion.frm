@@ -533,6 +533,8 @@ Private Sub MostrarSpriteBloqueo()
 128     If offsetX < 0 Then offsetX = 0
 130     If offsetY < 0 Then offsetY = 0
 
+132     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & spriteWidth & "x" & spriteHeight
+
 132     Call Grh_Render_To_Hdc(GRHBloq, grhIndex, offsetX, offsetY, False, vbBlack)
 
 End Sub
