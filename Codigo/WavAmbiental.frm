@@ -40,14 +40,14 @@ Attribute VB_Exposed = False
 
 Private Sub List1_Click()
 
-    On Error GoTo List1_Click_Err
+        On Error GoTo List1_Click_Err
 
-    FrmMain.TxtWav.Text = List1.ListIndex + 500
-    Unload Me
-    Exit Sub
+100     FrmMain.TxtWav.Text = List1.ListIndex + 500
+102     Unload Me
+        Exit Sub
 List1_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "WavAmbiental.List1_Click", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "WavAmbiental.List1_Click", Erl)
 
-    Resume Next
+106     Resume Next
 
 End Sub

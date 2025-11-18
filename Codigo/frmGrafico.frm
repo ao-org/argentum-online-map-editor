@@ -75,17 +75,17 @@ Attribute VB_Exposed = False
 
 Private Sub Form_Deactivate()
 
-    '*************************************************
-    'Author: Unkwown
-    'Last modified: 20/05/06
-    '*************************************************
-    On Error GoTo Form_Deactivate_Err
+        '*************************************************
+        'Author: Unkwown
+        'Last modified: 20/05/06
+        '*************************************************
+        On Error GoTo Form_Deactivate_Err
 
-    Me.visible = False
-    Exit Sub
+100     Me.visible = False
+        Exit Sub
 Form_Deactivate_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmGrafico.Form_Deactivate", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "frmGrafico.Form_Deactivate", Erl)
 
-    Resume Next
+104     Resume Next
 
 End Sub

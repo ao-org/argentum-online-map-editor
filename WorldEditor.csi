@@ -1,5 +1,5 @@
 [History]
-1=#P0#=mb	#P1#=Particulas	#P2#=WorldEditor/modBloqEspecial/Particulas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20251117222730	#P7#=0	#P8#=-1	.
+1=#P0#=mb	#P1#=Particulas	#P2#=WorldEditor/modBloqEspecial/Particulas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20251117235203	#P7#=0	#P8#=-1	.
 2=#P0#=mb	#P1#=Particle_Group_Render	#P2#=WorldEditor/clsDX8Engine/Particle_Group_Render	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20251117120701	#P7#=0	#P8#=18	.
 3=#P0#=mb	#P1#=borrarnegros_Click	#P2#=WorldEditor/FrmMain/borrarnegros_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20251117113506	#P7#=0	#P8#=32	.
 4=#P0#=mb	#P1#=ButtonShape	#P2#=WorldEditor/lvButtons_H/ButtonShape [Let]	#P3#=	#P4#=	#P5#=MembProperty	#P6#=20251003174138	#P7#=0	#P8#=9	.

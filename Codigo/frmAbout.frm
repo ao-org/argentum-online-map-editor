@@ -245,36 +245,36 @@ Option Explicit
 
 Private Sub cmdOK_Click()
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
-    On Error GoTo cmdOK_Click_Err
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
+        On Error GoTo cmdOK_Click_Err
 
-    Unload Me
-    Exit Sub
+100     Unload Me
+        Exit Sub
 cmdOK_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmAbout.cmdOK_Click", Erl)
+102     Call RegistrarError(Err.Number, Err.Description, "frmAbout.cmdOK_Click", Erl)
 
-    Resume Next
+104     Resume Next
 
 End Sub
 
 Private Sub Form_Load()
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
-    On Error GoTo Form_Load_Err
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 20/05/06
+        '*************************************************
+        On Error GoTo Form_Load_Err
 
-    Me.Caption = "Acerca de " & App.Title
-    lblVersion.Caption = "Versión " & App.Major & "." & App.Minor & "." & App.Revision
-    lblTitle.Caption = App.Title
-    Exit Sub
+100     Me.Caption = "Acerca de " & App.Title
+102     lblVersion.Caption = "Versión " & App.Major & "." & App.Minor & "." & App.Revision
+104     lblTitle.Caption = App.Title
+        Exit Sub
 Form_Load_Err:
-    Call RegistrarError(Err.Number, Err.Description, "frmAbout.Form_Load", Erl)
+106     Call RegistrarError(Err.Number, Err.Description, "frmAbout.Form_Load", Erl)
 
-    Resume Next
+108     Resume Next
 
 End Sub

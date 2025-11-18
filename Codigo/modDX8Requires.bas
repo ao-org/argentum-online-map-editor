@@ -101,77 +101,77 @@ Private Declare Sub GlobalMemoryStatus Lib "kernel32" (lpBuffer As MEMORYSTATUS)
 
 Public Function General_Bytes_To_Megabytes(Bytes As Double) As Double
 
-    On Error GoTo General_Bytes_To_Megabytes_Err
+        On Error GoTo General_Bytes_To_Megabytes_Err
 
-    Dim dblAns As Double
+        Dim dblAns As Double
 
-    dblAns = (Bytes / 1024) / 1024
-    General_Bytes_To_Megabytes = Format(dblAns, "###,###,##0.00")
-    Exit Function
+100     dblAns = (Bytes / 1024) / 1024
+102     General_Bytes_To_Megabytes = Format(dblAns, "###,###,##0.00")
+        Exit Function
 General_Bytes_To_Megabytes_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Bytes_To_Megabytes", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Bytes_To_Megabytes", Erl)
 
-    Resume Next
+106     Resume Next
 
 End Function
 
 Public Function General_Get_Free_Ram() As Double
 
-    'Return Value in Megabytes
-    On Error GoTo General_Get_Free_Ram_Err
+        'Return Value in Megabytes
+        On Error GoTo General_Get_Free_Ram_Err
 
-    Dim dblAns As Double
+        Dim dblAns As Double
 
-    GlobalMemoryStatus pUdtMemStatus
-    dblAns = pUdtMemStatus.dwAvailPhys
-    General_Get_Free_Ram = General_Bytes_To_Megabytes(dblAns)
-    Exit Function
+100     GlobalMemoryStatus pUdtMemStatus
+102     dblAns = pUdtMemStatus.dwAvailPhys
+104     General_Get_Free_Ram = General_Bytes_To_Megabytes(dblAns)
+        Exit Function
 General_Get_Free_Ram_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Get_Free_Ram", Erl)
+106     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Get_Free_Ram", Erl)
 
-    Resume Next
+108     Resume Next
 
 End Function
 
 Public Function General_Get_Free_Ram_Bytes() As Long
 
-    On Error GoTo General_Get_Free_Ram_Bytes_Err
+        On Error GoTo General_Get_Free_Ram_Bytes_Err
 
-    GlobalMemoryStatus pUdtMemStatus
-    General_Get_Free_Ram_Bytes = pUdtMemStatus.dwAvailPhys
-    Exit Function
+100     GlobalMemoryStatus pUdtMemStatus
+102     General_Get_Free_Ram_Bytes = pUdtMemStatus.dwAvailPhys
+        Exit Function
 General_Get_Free_Ram_Bytes_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Get_Free_Ram_Bytes", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.General_Get_Free_Ram_Bytes", Erl)
 
-    Resume Next
+106     Resume Next
 
 End Function
 
 Public Function ARGB(ByVal r As Long, ByVal g As Long, ByVal b As Long, ByVal A As Long) As Long
 
-    On Error GoTo ARGB_Err
+        On Error GoTo ARGB_Err
 
-    Dim c As Long
+        Dim c As Long
 
-    If A > 127 Then
-        A = A - 128
-        c = A * 2 ^ 24 Or &H80000000
-        c = c Or r * 2 ^ 16
-        c = c Or g * 2 ^ 8
-        c = c Or b
-    Else
-        c = A * 2 ^ 24
-        c = c Or r * 2 ^ 16
-        c = c Or g * 2 ^ 8
-        c = c Or b
+100     If A > 127 Then
+102         A = A - 128
+104         c = A * 2 ^ 24 Or &H80000000
+106         c = c Or r * 2 ^ 16
+108         c = c Or g * 2 ^ 8
+110         c = c Or b
+        Else
+112         c = A * 2 ^ 24
+114         c = c Or r * 2 ^ 16
+116         c = c Or g * 2 ^ 8
+118         c = c Or b
 
-    End If
+        End If
 
-    ARGB = c
-    Exit Function
+120     ARGB = c
+        Exit Function
 ARGB_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.ARGB", Erl)
+122     Call RegistrarError(Err.Number, Err.Description, "modDX8Requires.ARGB", Erl)
 
-    Resume Next
+124     Resume Next
 
 End Function

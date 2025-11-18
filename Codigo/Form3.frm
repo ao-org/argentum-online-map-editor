@@ -132,502 +132,502 @@ Option Explicit
 
 Public Sub Command1_Click()
 
-    'FrmMain.Timer4.Enabled = True
-    On Error GoTo Command1_Click_Err
+        'FrmMain.Timer4.Enabled = True
+        On Error GoTo Command1_Click_Err
 
-    FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
-    FrmMain.mnuGuardarMapa_Click
-    Label5.Caption = MapaActual
-    Call HacerTranslados
-    Label5.Caption = 0
-    Exit Sub
+100     FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
+102     FrmMain.mnuGuardarMapa_Click
+104     Label5.Caption = MapaActual
+106     Call HacerTranslados
+108     Label5.Caption = 0
+        Exit Sub
 Command1_Click_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form3.Command1_Click", Erl)
+110     Call RegistrarError(Err.Number, Err.Description, "Form3.Command1_Click", Erl)
 
-    Resume Next
+112     Resume Next
 
 End Sub
 
 Public Sub LogError(Desc As String)
 
-    On Error GoTo ErrHandler
+        On Error GoTo ErrHandler
 
-    Dim nfile As Integer
+        Dim nfile As Integer
 
-    nfile = FreeFile ' obtenemos un canal
-    Open App.Path & "\logs\errores.log" For Append Shared As #nfile
-    Print #nfile, Date & " " & Time & " " & Desc
-    Close #nfile
-    Exit Sub
+100     nfile = FreeFile ' obtenemos un canal
+102     Open App.Path & "\logs\errores.log" For Append Shared As #nfile
+104     Print #nfile, Date & " " & Time & " " & Desc
+106     Close #nfile
+        Exit Sub
 ErrHandler:
 
 End Sub
 
 Public Sub HacerTranslados()
 
-    On Error GoTo HacerTranslados_Err
+        On Error GoTo HacerTranslados_Err
 
-    Label5.Caption = MapaActual
+100     Label5.Caption = MapaActual
 
-    Dim X As Integer
+        Dim X As Integer
 
-    Dim y As Integer
+        Dim y As Integer
 
-    'Izquierda
-    X = 13
+        'Izquierda
+102     X = 13
 
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
+104     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, y).TileExit.Map
-            Exit For
+106         If MapData(X, y).TileExit.Map <> 0 Then
+108             Label1.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    'arriba
-    y = 10
+        Next
+        'arriba
+110     y = 10
 
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
+112     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, y).TileExit.Map
-            Exit For
+114         If MapData(X, y).TileExit.Map <> 0 Then
+116             Label2.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    'Derecha
-    X = 88
+        Next
+        'Derecha
+118     X = 88
 
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
+120     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, y).TileExit.Map
-            Exit For
+122         If MapData(X, y).TileExit.Map <> 0 Then
+124             Label3.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    'Abajo
-    y = 91
+        Next
+        'Abajo
+126     y = 91
 
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
+128     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, y).TileExit.Map
-            Exit For
+130         If MapData(X, y).TileExit.Map <> 0 Then
+132             Label4.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
+        Next
 
-    If Superior.Value = vbChecked Then
-        If CLng(Label2.Caption) = 0 Then
-            Label2.Caption = MapData(49, 10).TileExit.Map
+134     If Superior.Value = vbChecked Then
+136         If CLng(Label2.Caption) = 0 Then
+138             Label2.Caption = MapData(49, 10).TileExit.Map
 
-            If CLng(Label2.Caption) = 0 Then
-                Call LogError("Mapa " & Label5.Caption & " sin translado")
-                MsgBox "arriba cancelado con dos intentos"
-                Exit Sub
+140             If CLng(Label2.Caption) = 0 Then
+142                 Call LogError("Mapa " & Label5.Caption & " sin translado")
+144                 MsgBox "arriba cancelado con dos intentos"
+                    Exit Sub
+
+                End If
+
+            End If
+
+            ' ver ReyarB
+146         SeleccionIX = 1
+148         SeleccionFX = 100
+150         SeleccionIY = 10
+152         SeleccionFY = 21
+154         Call CopiarSeleccion
+
+156         If FileExist(PATH_Save & NameMap_Save & CLng(Label2.Caption) & ".csm", vbArchive) = True Then
+158             Call modMapIO.NuevoMapa
+160             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label2.Caption) & ".csm"
+162             modMapIO.AbrirMapa FrmMain.Dialog.FileName
+164             FrmMain.mnuReAbrirMapa.Enabled = True
+
+            End If
+
+166         SobreX = 1
+168         SobreY = 90
+170         Call PegarSeleccion
+172         Call modEdicion.Bloquear_Bordes
+174         FrmMain.mnuGuardarMapa_Click
+
+            'Call Form_Load
+176         If CLng(Label4.Caption) = 0 Then
+178             Label4.Caption = MapData(49, 91).TileExit.Map
+
+180             If CLng(Label4.Caption) = 0 Then
+182                 Call LogError("Mapa " & Label5.Caption & " sin translado")
+                    Exit Sub
+
+                End If
+
+            End If
+
+184         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
+186             Call modMapIO.NuevoMapa
+188             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
+190             modMapIO.AbrirMapa FrmMain.Dialog.FileName
+192             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
 
         End If
 
-        ' ver ReyarB
-        SeleccionIX = 1
-        SeleccionFX = 100
-        SeleccionIY = 10
-        SeleccionFY = 21
-        Call CopiarSeleccion
+        'Izquierda
+194     X = 13
 
-        If FileExist(PATH_Save & NameMap_Save & CLng(Label2.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label2.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
-            FrmMain.mnuReAbrirMapa.Enabled = True
+196     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        End If
+198         If MapData(X, y).TileExit.Map <> 0 Then
+200             Label1.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        SobreX = 1
-        SobreY = 90
-        Call PegarSeleccion
-        Call modEdicion.Bloquear_Bordes
-        FrmMain.mnuGuardarMapa_Click
+            End If
 
-        'Call Form_Load
-        If CLng(Label4.Caption) = 0 Then
-            Label4.Caption = MapData(49, 91).TileExit.Map
+        Next
+        'arriba
+202     y = 10
 
-            If CLng(Label4.Caption) = 0 Then
-                Call LogError("Mapa " & Label5.Caption & " sin translado")
-                Exit Sub
+204     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
+206         If MapData(X, y).TileExit.Map <> 0 Then
+208             Label2.Caption = MapData(X, y).TileExit.Map
+                Exit For
+
+            End If
+
+        Next
+        'Derecha
+210     X = 88
+
+212     For y = (MinYBorder + 1) To (MaxYBorder - 1)
+
+214         If MapData(X, y).TileExit.Map <> 0 Then
+216             Label3.Caption = MapData(X, y).TileExit.Map
+                Exit For
+
+            End If
+
+        Next
+        'Abajo
+218     y = 91
+
+220     For X = (MinXBorder + 1) To (MaxXBorder - 1)
+
+222         If MapData(X, y).TileExit.Map <> 0 Then
+224             Label4.Caption = MapData(X, y).TileExit.Map
+                Exit For
+
+            End If
+
+        Next
+
+226     If Inferior.Value = vbChecked Then
+228         If CLng(Label4.Caption) = 0 Then
+230             Label4.Caption = MapData(49, 91).TileExit.Map
+
+232             If CLng(Label4.Caption) = 0 Then
+234                 Call LogError("Mapa " & Label5.Caption & " sin translado")
+236                 MsgBox "Abajo cancelado con dos intentos"
+                    Exit Sub
+
+                End If
+
+            End If
+
+            ' ver ReyarB
+238         SeleccionIX = 1
+240         SeleccionFX = 100
+242         SeleccionIY = 81
+244         SeleccionFY = 89
+246         Call CopiarSeleccion
+
+248         If FileExist(PATH_Save & NameMap_Save & CLng(Label4.Caption) & ".csm", vbArchive) = True Then
+250             Call modMapIO.NuevoMapa
+252             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label4.Caption) & ".csm"
+254             modMapIO.AbrirMapa FrmMain.Dialog.FileName
+256             FrmMain.mnuReAbrirMapa.Enabled = True
+
+            End If
+
+258         SobreX = 1
+260         SobreY = 1
+262         Call PegarSeleccion
+264         Call modEdicion.Bloquear_Bordes
+266         FrmMain.mnuGuardarMapa_Click
+268         Call Form_Load
+
+270         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
+272             Call modMapIO.NuevoMapa
+274             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
+276             modMapIO.AbrirMapa FrmMain.Dialog.FileName
+278             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
 
         End If
 
-        If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
-            FrmMain.mnuReAbrirMapa.Enabled = True
+        'Izquierda
+280     X = 13
 
-        End If
+282     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-    End If
+284         If MapData(X, y).TileExit.Map <> 0 Then
+286             Label1.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-    'Izquierda
-    X = 13
+            End If
 
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
+        Next
+        'arriba
+288     y = 10
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, y).TileExit.Map
-            Exit For
+290     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        End If
+292         If MapData(X, y).TileExit.Map <> 0 Then
+294             Label2.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-    Next
-    'arriba
-    y = 10
+            End If
 
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
+        Next
+        'Derecha
+296     X = 88
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, y).TileExit.Map
-            Exit For
+298     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        End If
+300         If MapData(X, y).TileExit.Map <> 0 Then
+302             Label3.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-    Next
-    'Derecha
-    X = 88
+            End If
 
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
+        Next
+        'Abajo
+304     y = 91
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, y).TileExit.Map
-            Exit For
+306     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        End If
+308         If MapData(X, y).TileExit.Map <> 0 Then
+310             Label4.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-    Next
-    'Abajo
-    y = 91
+            End If
 
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
+        Next
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, y).TileExit.Map
-            Exit For
+312     If Derecho.Value = vbChecked Then
+314         If CLng(Label3.Caption) = 0 Then
+316             Label3.Caption = MapData(88, 49).TileExit.Map
 
-        End If
+318             If CLng(Label3.Caption) = 0 Then
+320                 Call LogError("Mapa " & Label5.Caption & " sin translado")
+322                 MsgBox "Derecha cancelado con dos intentos"
+                    Exit Sub
 
-    Next
+                End If
 
-    If Inferior.Value = vbChecked Then
-        If CLng(Label4.Caption) = 0 Then
-            Label4.Caption = MapData(49, 91).TileExit.Map
+            End If
 
-            If CLng(Label4.Caption) = 0 Then
-                Call LogError("Mapa " & Label5.Caption & " sin translado")
-                MsgBox "Abajo cancelado con dos intentos"
-                Exit Sub
+            ' ver ReyarB
+324         SeleccionIX = 76
+326         SeleccionFX = 87
+328         SeleccionIY = 1
+330         SeleccionFY = 100
+332         Call CopiarSeleccion
+
+334         If FileExist(PATH_Save & NameMap_Save & CLng(Label3.Caption) & ".csm", vbArchive) = True Then
+336             Call modMapIO.NuevoMapa
+338             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label3.Caption) & ".csm"
+340             modMapIO.AbrirMapa FrmMain.Dialog.FileName
+342             FrmMain.mnuReAbrirMapa.Enabled = True
+
+            End If
+
+344         SobreX = 1
+346         SobreY = 1
+348         Call PegarSeleccion
+350         Call modEdicion.Bloquear_Bordes
+352         FrmMain.mnuGuardarMapa_Click
+
+354         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
+356             Call modMapIO.NuevoMapa
+358             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
+360             modMapIO.AbrirMapa FrmMain.Dialog.FileName
+362             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
 
         End If
 
-        ' ver ReyarB
-        SeleccionIX = 1
-        SeleccionFX = 100
-        SeleccionIY = 81
-        SeleccionFY = 89
-        Call CopiarSeleccion
+        'Izquierda
+364     X = 13
 
-        If FileExist(PATH_Save & NameMap_Save & CLng(Label4.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label4.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
-            FrmMain.mnuReAbrirMapa.Enabled = True
+366     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        End If
+368         If MapData(X, y).TileExit.Map <> 0 Then
+370             Label1.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        SobreX = 1
-        SobreY = 1
-        Call PegarSeleccion
-        Call modEdicion.Bloquear_Bordes
-        FrmMain.mnuGuardarMapa_Click
-        Call Form_Load
+            End If
 
-        If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
-            FrmMain.mnuReAbrirMapa.Enabled = True
+        Next
+        'arriba
+372     y = 10
 
-        End If
+374     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-    End If
+376         If MapData(X, y).TileExit.Map <> 0 Then
+378             Label2.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-    'Izquierda
-    X = 13
+            End If
 
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
+        Next
+        'Derecha
+380     X = 88
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, y).TileExit.Map
-            Exit For
+382     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        End If
+384         If MapData(X, y).TileExit.Map <> 0 Then
+386             Label3.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-    Next
-    'arriba
-    y = 10
+            End If
 
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
+        Next
+        'Abajo
+388     y = 91
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, y).TileExit.Map
-            Exit For
+390     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        End If
+392         If MapData(X, y).TileExit.Map <> 0 Then
+394             Label4.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-    Next
-    'Derecha
-    X = 88
+            End If
 
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
+        Next
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, y).TileExit.Map
-            Exit For
+396     If Izquierdo.Value = vbChecked Then
+398         If CLng(Label1.Caption) = 0 Then
+400             Label1.Caption = MapData(12, 49).TileExit.Map
 
-        End If
+402             If CLng(Label1.Caption) = 0 Then
+404                 Call LogError("Mapa " & Label5.Caption & " sin translado")
+406                 MsgBox "Izquierda cancelado con dos intentos"
+                    Exit Sub
 
-    Next
-    'Abajo
-    y = 91
+                End If
 
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
+            End If
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, y).TileExit.Map
-            Exit For
+            'ver ReyarB
+408         SeleccionIX = 13
+410         SeleccionFX = 25
+412         SeleccionIY = 1
+414         SeleccionFY = 100
+416         Call CopiarSeleccion
 
-        End If
+418         If FileExist(PATH_Save & NameMap_Save & CLng(Label1.Caption) & ".csm", vbArchive) = True Then
+420             Call modMapIO.NuevoMapa
+422             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label1.Caption) & ".csm"
+424             modMapIO.AbrirMapa FrmMain.Dialog.FileName
+426             FrmMain.mnuReAbrirMapa.Enabled = True
 
-    Next
+            End If
 
-    If Derecho.Value = vbChecked Then
-        If CLng(Label3.Caption) = 0 Then
-            Label3.Caption = MapData(88, 49).TileExit.Map
+428         SobreX = 88
+430         SobreY = 1
+432         Call PegarSeleccion
+434         Call modEdicion.Bloquear_Bordes
+436         FrmMain.mnuGuardarMapa_Click
 
-            If CLng(Label3.Caption) = 0 Then
-                Call LogError("Mapa " & Label5.Caption & " sin translado")
-                MsgBox "Derecha cancelado con dos intentos"
-                Exit Sub
+438         If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
+440             Call modMapIO.NuevoMapa
+442             FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
+444             modMapIO.AbrirMapa FrmMain.Dialog.FileName
+446             FrmMain.mnuReAbrirMapa.Enabled = True
 
             End If
 
         End If
 
-        ' ver ReyarB
-        SeleccionIX = 76
-        SeleccionFX = 87
-        SeleccionIY = 1
-        SeleccionFY = 100
-        Call CopiarSeleccion
-
-        If FileExist(PATH_Save & NameMap_Save & CLng(Label3.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label3.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
-            FrmMain.mnuReAbrirMapa.Enabled = True
-
-        End If
-
-        SobreX = 1
-        SobreY = 1
-        Call PegarSeleccion
-        Call modEdicion.Bloquear_Bordes
-        FrmMain.mnuGuardarMapa_Click
-
-        If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
-            FrmMain.mnuReAbrirMapa.Enabled = True
-
-        End If
-
-    End If
-
-    'Izquierda
-    X = 13
-
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
-
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, y).TileExit.Map
-            Exit For
-
-        End If
-
-    Next
-    'arriba
-    y = 10
-
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
-
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, y).TileExit.Map
-            Exit For
-
-        End If
-
-    Next
-    'Derecha
-    X = 88
-
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
-
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, y).TileExit.Map
-            Exit For
-
-        End If
-
-    Next
-    'Abajo
-    y = 91
-
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
-
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, y).TileExit.Map
-            Exit For
-
-        End If
-
-    Next
-
-    If Izquierdo.Value = vbChecked Then
-        If CLng(Label1.Caption) = 0 Then
-            Label1.Caption = MapData(12, 49).TileExit.Map
-
-            If CLng(Label1.Caption) = 0 Then
-                Call LogError("Mapa " & Label5.Caption & " sin translado")
-                MsgBox "Izquierda cancelado con dos intentos"
-                Exit Sub
-
-            End If
-
-        End If
-
-        'ver ReyarB
-        SeleccionIX = 13
-        SeleccionFX = 25
-        SeleccionIY = 1
-        SeleccionFY = 100
-        Call CopiarSeleccion
-
-        If FileExist(PATH_Save & NameMap_Save & CLng(Label1.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label1.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
-            FrmMain.mnuReAbrirMapa.Enabled = True
-
-        End If
-
-        SobreX = 88
-        SobreY = 1
-        Call PegarSeleccion
-        Call modEdicion.Bloquear_Bordes
-        FrmMain.mnuGuardarMapa_Click
-
-        If FileExist(PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm", vbArchive) = True Then
-            Call modMapIO.NuevoMapa
-            FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Label5.Caption) & ".csm"
-            modMapIO.AbrirMapa FrmMain.Dialog.FileName
-            FrmMain.mnuReAbrirMapa.Enabled = True
-
-        End If
-
-    End If
-
-    '448     Debug.Print "TERMINADO"
-    Unload Me
-    Exit Sub
+        '448     Debug.Print "TERMINADO"
+448     Unload Me
+        Exit Sub
 HacerTranslados_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form3.HacerTranslados", Erl)
+450     Call RegistrarError(Err.Number, Err.Description, "Form3.HacerTranslados", Erl)
 
-    Resume Next
+452     Resume Next
 
 End Sub
 
 Private Sub Form_Load()
 
-    On Error GoTo Form_Load_Err
+        On Error GoTo Form_Load_Err
 
-    Dim X           As Integer
+        Dim X           As Integer
 
-    Dim y           As Integer
+        Dim y           As Integer
 
-    Dim ObtenerMapa As String
+        Dim ObtenerMapa As String
 
-    ObtenerMapa = FrmMain.MapPest(4).Caption
-    Label5.Caption = ReadField(3, ObtenerMapa, Asc("a"))
-    X = 13
+100     ObtenerMapa = FrmMain.MapPest(4).Caption
+102     Label5.Caption = ReadField(3, ObtenerMapa, Asc("a"))
+104     X = 13
 
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
+106     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label1.Caption = MapData(X, y).TileExit.Map
-            Exit For
+108         If MapData(X, y).TileExit.Map <> 0 Then
+110             Label1.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    y = 10
+        Next
+112     y = 10
 
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
+114     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label2.Caption = MapData(X, y).TileExit.Map
-            Exit For
+116         If MapData(X, y).TileExit.Map <> 0 Then
+118             Label2.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    X = 88
+        Next
+120     X = 88
 
-    For y = (MinYBorder + 1) To (MaxYBorder - 1)
+122     For y = (MinYBorder + 1) To (MaxYBorder - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label3.Caption = MapData(X, y).TileExit.Map
-            Exit For
+124         If MapData(X, y).TileExit.Map <> 0 Then
+126             Label3.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    y = 91
+        Next
+128     y = 91
 
-    For X = (MinXBorder + 1) To (MaxXBorder - 1)
+130     For X = (MinXBorder + 1) To (MaxXBorder - 1)
 
-        If MapData(X, y).TileExit.Map <> 0 Then
-            Label4.Caption = MapData(X, y).TileExit.Map
-            Exit For
+132         If MapData(X, y).TileExit.Map <> 0 Then
+134             Label4.Caption = MapData(X, y).TileExit.Map
+                Exit For
 
-        End If
+            End If
 
-    Next
-    Exit Sub
+        Next
+        Exit Sub
 Form_Load_Err:
-    Call RegistrarError(Err.Number, Err.Description, "Form3.Form_Load", Erl)
+136     Call RegistrarError(Err.Number, Err.Description, "Form3.Form_Load", Erl)
 
-    Resume Next
+138     Resume Next
 
 End Sub

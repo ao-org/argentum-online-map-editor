@@ -34,92 +34,92 @@ Option Explicit
 ' @param Activado Especifica si esta o no activado
 Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
 
-    On Error GoTo EstSelectPanel_Err
+        On Error GoTo EstSelectPanel_Err
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 30/05/06
-    '*************************************************
-    If Activado = True Then
-        FrmMain.SelectPanel(Numero).GradientMode = lv_Bottom2Top
-        FrmMain.SelectPanel(Numero).HoverBackColor = FrmMain.SelectPanel(Numero).GradientColor
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 30/05/06
+        '*************************************************
+100     If Activado = True Then
+102         FrmMain.SelectPanel(Numero).GradientMode = lv_Bottom2Top
+104         FrmMain.SelectPanel(Numero).HoverBackColor = FrmMain.SelectPanel(Numero).GradientColor
 
-        If FrmMain.mnuVerAutomatico.Checked = True Then
+106         If FrmMain.mnuVerAutomatico.Checked = True Then
 
-            Select Case Numero
+108             Select Case Numero
 
-                Case 0
+                    Case 0
 
-                    If FrmMain.cCapas.Text = 4 Then
-                        FrmMain.mnuVerCapa4.Tag = CInt(FrmMain.mnuVerCapa4.Checked)
-                        FrmMain.mnuVerCapa4.Checked = True
-                    ElseIf FrmMain.cCapas.Text = 3 Then
-                        FrmMain.mnuVerCapa3.Tag = CInt(FrmMain.mnuVerCapa3.Checked)
-                        FrmMain.mnuVerCapa3.Checked = True
-                    ElseIf FrmMain.cCapas.Text = 2 Then
-                        FrmMain.mnuVerCapa2.Tag = CInt(FrmMain.mnuVerCapa2.Checked)
-                        FrmMain.mnuVerCapa2.Checked = True
+110                     If FrmMain.cCapas.Text = 4 Then
+112                         FrmMain.mnuVerCapa4.Tag = CInt(FrmMain.mnuVerCapa4.Checked)
+114                         FrmMain.mnuVerCapa4.Checked = True
+116                     ElseIf FrmMain.cCapas.Text = 3 Then
+118                         FrmMain.mnuVerCapa3.Tag = CInt(FrmMain.mnuVerCapa3.Checked)
+120                         FrmMain.mnuVerCapa3.Checked = True
+122                     ElseIf FrmMain.cCapas.Text = 2 Then
+124                         FrmMain.mnuVerCapa2.Tag = CInt(FrmMain.mnuVerCapa2.Checked)
+126                         FrmMain.mnuVerCapa2.Checked = True
 
-                    End If
+                        End If
 
-                Case 2
-                    FrmMain.cVerBloqueos.Tag = CInt(FrmMain.cVerBloqueos.Value)
-                    FrmMain.cVerBloqueos.Value = True
-                    FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
+128                 Case 2
+130                     FrmMain.cVerBloqueos.Tag = CInt(FrmMain.cVerBloqueos.Value)
+132                     FrmMain.cVerBloqueos.Value = True
+134                     FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
 
-                Case 6
-                    FrmMain.cVerTriggers.Tag = CInt(FrmMain.cVerTriggers.Value)
-                    FrmMain.cVerTriggers.Value = True
-                    FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
+136                 Case 6
+138                     FrmMain.cVerTriggers.Tag = CInt(FrmMain.cVerTriggers.Value)
+140                     FrmMain.cVerTriggers.Value = True
+142                     FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
 
-            End Select
+                End Select
+
+            End If
+
+        Else
+144         FrmMain.SelectPanel(Numero).HoverBackColor = FrmMain.SelectPanel(Numero).BackColor
+146         FrmMain.SelectPanel(Numero).GradientMode = lv_NoGradient
+
+148         If FrmMain.mnuVerAutomatico.Checked = True Then
+
+150             Select Case Numero
+
+                    Case 0
+
+152                     If FrmMain.cCapas.Text = 4 Then
+154                         If LenB(FrmMain.mnuVerCapa3.Tag) <> 0 Then FrmMain.mnuVerCapa4.Checked = CBool(FrmMain.mnuVerCapa4.Tag)
+156                     ElseIf FrmMain.cCapas.Text = 3 Then
+
+158                         If LenB(FrmMain.mnuVerCapa3.Tag) <> 0 Then FrmMain.mnuVerCapa3.Checked = CBool(FrmMain.mnuVerCapa3.Tag)
+160                     ElseIf FrmMain.cCapas.Text = 2 Then
+
+162                         If LenB(FrmMain.mnuVerCapa2.Tag) <> 0 Then FrmMain.mnuVerCapa2.Checked = CBool(FrmMain.mnuVerCapa2.Tag)
+
+                        End If
+
+164                 Case 2
+
+166                     If LenB(FrmMain.cVerBloqueos.Tag) = 0 Then FrmMain.cVerBloqueos.Tag = 0
+168                     FrmMain.cVerBloqueos.Value = CBool(FrmMain.cVerBloqueos.Tag)
+170                     FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
+
+172                 Case 6
+
+174                     If LenB(FrmMain.cVerTriggers.Tag) = 0 Then FrmMain.cVerTriggers.Tag = 0
+176                     FrmMain.cVerTriggers.Value = CBool(FrmMain.cVerTriggers.Tag)
+178                     FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
+
+                End Select
+
+            End If
 
         End If
 
-    Else
-        FrmMain.SelectPanel(Numero).HoverBackColor = FrmMain.SelectPanel(Numero).BackColor
-        FrmMain.SelectPanel(Numero).GradientMode = lv_NoGradient
-
-        If FrmMain.mnuVerAutomatico.Checked = True Then
-
-            Select Case Numero
-
-                Case 0
-
-                    If FrmMain.cCapas.Text = 4 Then
-                        If LenB(FrmMain.mnuVerCapa3.Tag) <> 0 Then FrmMain.mnuVerCapa4.Checked = CBool(FrmMain.mnuVerCapa4.Tag)
-                    ElseIf FrmMain.cCapas.Text = 3 Then
-
-                        If LenB(FrmMain.mnuVerCapa3.Tag) <> 0 Then FrmMain.mnuVerCapa3.Checked = CBool(FrmMain.mnuVerCapa3.Tag)
-                    ElseIf FrmMain.cCapas.Text = 2 Then
-
-                        If LenB(FrmMain.mnuVerCapa2.Tag) <> 0 Then FrmMain.mnuVerCapa2.Checked = CBool(FrmMain.mnuVerCapa2.Tag)
-
-                    End If
-
-                Case 2
-
-                    If LenB(FrmMain.cVerBloqueos.Tag) = 0 Then FrmMain.cVerBloqueos.Tag = 0
-                    FrmMain.cVerBloqueos.Value = CBool(FrmMain.cVerBloqueos.Tag)
-                    FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
-
-                Case 6
-
-                    If LenB(FrmMain.cVerTriggers.Tag) = 0 Then FrmMain.cVerTriggers.Tag = 0
-                    FrmMain.cVerTriggers.Value = CBool(FrmMain.cVerTriggers.Tag)
-                    FrmMain.mnuVerTriggers.Checked = FrmMain.cVerTriggers.Value
-
-            End Select
-
-        End If
-
-    End If
-
-    Exit Sub
+        Exit Sub
 EstSelectPanel_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modPaneles.EstSelectPanel", Erl)
+180     Call RegistrarError(Err.Number, Err.Description, "modPaneles.EstSelectPanel", Erl)
 
-    Resume Next
+182     Resume Next
 
 End Sub
 
@@ -131,150 +131,150 @@ End Sub
 ' @param Normal Inidica que ahi que volver todo No visible
 Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Normal As Boolean)
 
-    On Error GoTo VerFuncion_Err
+        On Error GoTo VerFuncion_Err
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 24/11/08
-    '*************************************************
-    If Normal = True Then
-        Call VerFuncion(vMostrando, False, False)
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 24/11/08
+        '*************************************************
+100     If Normal = True Then
+102         Call VerFuncion(vMostrando, False, False)
 
-    End If
+        End If
 
-    Select Case Numero
+104     Select Case Numero
 
-        Case 0 ' Superficies
-            FrmMain.lListado(0).visible = Ver
-            FrmMain.cFiltro(0).visible = Ver
-            FrmMain.cCapas.visible = Ver
-            FrmMain.cGrh.visible = Ver
-            FrmMain.cQuitarEnEstaCapa.visible = Ver
-            FrmMain.cQuitarEnTodasLasCapas.visible = Ver
-            FrmMain.cSeleccionarSuperficie.visible = Ver
-            FrmMain.lbFiltrar(0).visible = Ver
-            FrmMain.lbCapas.visible = Ver
-            FrmMain.lbGrh.visible = Ver
-            FrmMain.PreviewGrh.visible = Ver
+            Case 0 ' Superficies
+106             FrmMain.lListado(0).visible = Ver
+108             FrmMain.cFiltro(0).visible = Ver
+110             FrmMain.cCapas.visible = Ver
+112             FrmMain.cGrh.visible = Ver
+114             FrmMain.cQuitarEnEstaCapa.visible = Ver
+116             FrmMain.cQuitarEnTodasLasCapas.visible = Ver
+118             FrmMain.cSeleccionarSuperficie.visible = Ver
+120             FrmMain.lbFiltrar(0).visible = Ver
+122             FrmMain.lbCapas.visible = Ver
+124             FrmMain.lbGrh.visible = Ver
+126             FrmMain.PreviewGrh.visible = Ver
 
-            If Ver = True Then
-                FrmMain.StatTxt.Top = 655
-                FrmMain.StatTxt.Height = 37
-            Else
-                FrmMain.StatTxt.Top = 416
-                FrmMain.StatTxt.Height = 270
+128             If Ver = True Then
+130                 FrmMain.StatTxt.Top = 655
+132                 FrmMain.StatTxt.Height = 37
+                Else
+134                 FrmMain.StatTxt.Top = 416
+136                 FrmMain.StatTxt.Height = 270
+
+                End If
+
+138         Case 1 ' Translados
+140             FrmMain.lMapN.visible = Ver
+142             FrmMain.lXhor.visible = Ver
+144             FrmMain.lYver.visible = Ver
+146             FrmMain.tTMapa.visible = Ver
+148             FrmMain.tTX.visible = Ver
+150             FrmMain.tTY.visible = Ver
+152             FrmMain.cInsertarTrans.visible = Ver
+154             FrmMain.cInsertarTransOBJ.visible = Ver
+156             FrmMain.cUnionManual.visible = Ver
+158             FrmMain.cUnionAuto.visible = Ver
+160             FrmMain.cQuitarTrans.visible = Ver
+
+162         Case 2 ' Bloqueos
+164             FrmMain.cQuitarBloqueo.visible = Ver
+166             FrmMain.cInsertarBloqueo.visible = Ver
+168             FrmMain.cVerBloqueos.visible = Ver
+
+                Dim i As Integer
+
+170             For i = 0 To 3
+172                 FrmMain.chkBloqueo(i).visible = Ver
+                Next
+174             FrmMain.BloqAll.visible = Ver
+
+176         Case 3  ' NPCs
+178             FrmMain.lListado(1).visible = Ver
+180             FrmMain.cFiltro(1).visible = Ver
+182             FrmMain.lbFiltrar(1).visible = Ver
+184             FrmMain.lNumFunc(Numero - 3).visible = Ver
+186             FrmMain.cNumFunc(Numero - 3).visible = Ver
+188             FrmMain.cInsertarFunc(Numero - 3).visible = Ver
+190             FrmMain.cQuitarFunc(Numero - 3).visible = Ver
+192             FrmMain.cAgregarFuncalAzar(Numero - 3).visible = Ver
+194             FrmMain.lCantFunc(Numero - 3).visible = Ver
+196             FrmMain.cCantFunc(Numero - 3).visible = Ver
+
+198         Case 4 ' NPCs Hostiles
+
+                'frmMain.lListado(1).Visible = Ver
+                'frmMain.cFiltro(1).Visible = Ver
+                'frmMain.lbFiltrar(1).Visible = Ver
+                'frmMain.lNumFunc(Numero - 3).Visible = Ver
+                'frmMain.cNumFunc(Numero - 3).Visible = Ver
+                'frmMain.cInsertarFunc(Numero - 3).Visible = Ver
+                'frmMain.cQuitarFunc(Numero - 3).Visible = Ver
+                'frmMain.cAgregarFuncalAzar(Numero - 3).Visible = Ver
+                'frmMain.lCantFunc(Numero - 3).Visible = Ver
+                'frmMain.cCantFunc(Numero - 3).Visible = Ver
+200         Case 5 ' OBJs
+202             FrmMain.lListado(3).visible = Ver
+204             FrmMain.cFiltro(3).visible = Ver
+206             FrmMain.lbFiltrar(3).visible = Ver
+208             FrmMain.lNumFunc(Numero - 3).visible = Ver
+210             FrmMain.cNumFunc(Numero - 3).visible = Ver
+212             FrmMain.cInsertarFunc(Numero - 3).visible = Ver
+214             FrmMain.cQuitarFunc(Numero - 3).visible = Ver
+216             FrmMain.cAgregarFuncalAzar(Numero - 3).visible = Ver
+218             FrmMain.lCantFunc(Numero - 3).visible = Ver
+220             FrmMain.cCantFunc(Numero - 3).visible = Ver
+
+222         Case 6 ' Triggers
+224             FrmMain.cQuitarTrigger.visible = Ver
+226             FrmMain.cInsertarTrigger.visible = Ver
+228             FrmMain.cVerTriggers.visible = Ver
+230             FrmMain.lListado(4).visible = Ver
+232             FrmMain.TiggerEspecial.visible = Ver
+
+234         Case 7 ' Particulas
+236             FrmMain.insertarParticula.visible = Ver
+238             FrmMain.numerodeparticula.visible = Ver
+240             FrmMain.quitarparticula.visible = Ver
+242             FrmMain.ListaParticulas.visible = Ver
+244             FrmMain.mnuVerParticulas.Checked = True
+
+246         Case 8 ' Luces
+248             FrmMain.Label8.visible = Ver
+250             FrmMain.insertarLuz.visible = Ver
+252             FrmMain.RangoLuz.visible = Ver
+254             FrmMain.QuitarLuz.visible = Ver
+256             FrmMain.LuzColor.visible = Ver
+258             FrmMain.mnuVerLuces.Checked = True
+
+        End Select
+
+260     If Ver = True Then
+262         vMostrando = Numero
+
+264         If Numero < 0 Or Numero > 8 Then Exit Sub
+266         If FrmMain.SelectPanel(Numero).Value = False Then
+268             FrmMain.SelectPanel(Numero).Value = True
 
             End If
 
-        Case 1 ' Translados
-            FrmMain.lMapN.visible = Ver
-            FrmMain.lXhor.visible = Ver
-            FrmMain.lYver.visible = Ver
-            FrmMain.tTMapa.visible = Ver
-            FrmMain.tTX.visible = Ver
-            FrmMain.tTY.visible = Ver
-            FrmMain.cInsertarTrans.visible = Ver
-            FrmMain.cInsertarTransOBJ.visible = Ver
-            FrmMain.cUnionManual.visible = Ver
-            FrmMain.cUnionAuto.visible = Ver
-            FrmMain.cQuitarTrans.visible = Ver
+        Else
 
-        Case 2 ' Bloqueos
-            FrmMain.cQuitarBloqueo.visible = Ver
-            FrmMain.cInsertarBloqueo.visible = Ver
-            FrmMain.cVerBloqueos.visible = Ver
+270         If Numero < 0 Or Numero > 8 Then Exit Sub
+272         If FrmMain.SelectPanel(Numero).Value = True Then
+274             FrmMain.SelectPanel(Numero).Value = False
 
-            Dim i As Integer
-
-            For i = 0 To 3
-                FrmMain.chkBloqueo(i).visible = Ver
-            Next
-            FrmMain.BloqAll.visible = Ver
-
-        Case 3  ' NPCs
-            FrmMain.lListado(1).visible = Ver
-            FrmMain.cFiltro(1).visible = Ver
-            FrmMain.lbFiltrar(1).visible = Ver
-            FrmMain.lNumFunc(Numero - 3).visible = Ver
-            FrmMain.cNumFunc(Numero - 3).visible = Ver
-            FrmMain.cInsertarFunc(Numero - 3).visible = Ver
-            FrmMain.cQuitarFunc(Numero - 3).visible = Ver
-            FrmMain.cAgregarFuncalAzar(Numero - 3).visible = Ver
-            FrmMain.lCantFunc(Numero - 3).visible = Ver
-            FrmMain.cCantFunc(Numero - 3).visible = Ver
-
-        Case 4 ' NPCs Hostiles
-
-            'frmMain.lListado(1).Visible = Ver
-            'frmMain.cFiltro(1).Visible = Ver
-            'frmMain.lbFiltrar(1).Visible = Ver
-            'frmMain.lNumFunc(Numero - 3).Visible = Ver
-            'frmMain.cNumFunc(Numero - 3).Visible = Ver
-            'frmMain.cInsertarFunc(Numero - 3).Visible = Ver
-            'frmMain.cQuitarFunc(Numero - 3).Visible = Ver
-            'frmMain.cAgregarFuncalAzar(Numero - 3).Visible = Ver
-            'frmMain.lCantFunc(Numero - 3).Visible = Ver
-            'frmMain.cCantFunc(Numero - 3).Visible = Ver
-        Case 5 ' OBJs
-            FrmMain.lListado(3).visible = Ver
-            FrmMain.cFiltro(3).visible = Ver
-            FrmMain.lbFiltrar(3).visible = Ver
-            FrmMain.lNumFunc(Numero - 3).visible = Ver
-            FrmMain.cNumFunc(Numero - 3).visible = Ver
-            FrmMain.cInsertarFunc(Numero - 3).visible = Ver
-            FrmMain.cQuitarFunc(Numero - 3).visible = Ver
-            FrmMain.cAgregarFuncalAzar(Numero - 3).visible = Ver
-            FrmMain.lCantFunc(Numero - 3).visible = Ver
-            FrmMain.cCantFunc(Numero - 3).visible = Ver
-
-        Case 6 ' Triggers
-            FrmMain.cQuitarTrigger.visible = Ver
-            FrmMain.cInsertarTrigger.visible = Ver
-            FrmMain.cVerTriggers.visible = Ver
-            FrmMain.lListado(4).visible = Ver
-            FrmMain.TiggerEspecial.visible = Ver
-
-        Case 7 ' Particulas
-            FrmMain.insertarParticula.visible = Ver
-            FrmMain.numerodeparticula.visible = Ver
-            FrmMain.quitarparticula.visible = Ver
-            FrmMain.ListaParticulas.visible = Ver
-            FrmMain.mnuVerParticulas.Checked = True
-
-        Case 8 ' Luces
-            FrmMain.Label8.visible = Ver
-            FrmMain.insertarLuz.visible = Ver
-            FrmMain.RangoLuz.visible = Ver
-            FrmMain.QuitarLuz.visible = Ver
-            FrmMain.LuzColor.visible = Ver
-            FrmMain.mnuVerLuces.Checked = True
-
-    End Select
-
-    If Ver = True Then
-        vMostrando = Numero
-
-        If Numero < 0 Or Numero > 8 Then Exit Sub
-        If FrmMain.SelectPanel(Numero).Value = False Then
-            FrmMain.SelectPanel(Numero).Value = True
+            End If
 
         End If
 
-    Else
-
-        If Numero < 0 Or Numero > 8 Then Exit Sub
-        If FrmMain.SelectPanel(Numero).Value = True Then
-            FrmMain.SelectPanel(Numero).Value = False
-
-        End If
-
-    End If
-
-    Exit Sub
+        Exit Sub
 VerFuncion_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modPaneles.VerFuncion", Erl)
+276     Call RegistrarError(Err.Number, Err.Description, "modPaneles.VerFuncion", Erl)
 
-    Resume Next
+278     Resume Next
 
 End Sub
 
@@ -284,149 +284,149 @@ End Sub
 ' @param Numero Indica la funcion a Filtrar
 Public Sub Filtrar(ByVal Numero As Byte)
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 26/05/06
-    '*************************************************
-    On Error GoTo Filtrar_Err
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 26/05/06
+        '*************************************************
+        On Error GoTo Filtrar_Err
 
-    Dim vMaximo As Integer
+        Dim vMaximo As Integer
 
-    Dim vDatos  As String
+        Dim vDatos  As String
 
-    Dim NumI    As Integer
+        Dim NumI    As Integer
 
-    Dim i       As Integer
+        Dim i       As Integer
 
-    Dim j       As Integer
+        Dim j       As Integer
 
-    If FrmMain.cFiltro(Numero).ListCount > 5 Then
-        FrmMain.cFiltro(Numero).RemoveItem 0
-
-    End If
-
-    FrmMain.cFiltro(Numero).AddItem FrmMain.cFiltro(Numero).Text
-    FrmMain.lListado(Numero).Clear
-
-    Select Case Numero
-
-        Case 0 ' superficie
-            vMaximo = MaxSup
-
-        Case 1 ' NPCs
-            vMaximo = NumNPCs - 1
-
-        Case 2 ' NPCs Hostiles
-
-            'vMaximo = NumNPCsHOST - 1
-        Case 3 ' Objetos
-            vMaximo = NumOBJs - 1
-
-    End Select
-
-    For i = 0 To vMaximo
-
-        Select Case Numero
-
-            Case 0 ' superficie
-                vDatos = SupData(i).Name
-                NumI = i
-
-            Case 1 ' NPCs
-                vDatos = NpcData(i + 1).Name
-                NumI = i + 1
-
-            Case 2 ' NPCs Hostiles
-
-                'vDatos = NpcData(i + 500).name
-                'NumI = i + 500
-            Case 3 ' Objetos
-                vDatos = ObjData(i + 1).Name
-                NumI = i + 1
-
-        End Select
-
-        If LenB(vDatos) > 0 Then
-
-            For j = 1 To Len(vDatos)
-
-                If UCase$(mid$(vDatos & str(i), j, Len(FrmMain.cFiltro(Numero).Text))) = UCase$(FrmMain.cFiltro(Numero).Text) Or LenB(FrmMain.cFiltro(Numero).Text) = 0 Then
-                    FrmMain.lListado(Numero).AddItem vDatos & " - #" & NumI
-                    Exit For
-
-                End If
-
-            Next
+100     If FrmMain.cFiltro(Numero).ListCount > 5 Then
+102         FrmMain.cFiltro(Numero).RemoveItem 0
 
         End If
 
-    Next
-    Exit Sub
-Filtrar_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modPaneles.Filtrar", Erl)
+104     FrmMain.cFiltro(Numero).AddItem FrmMain.cFiltro(Numero).Text
+106     FrmMain.lListado(Numero).Clear
 
-    Resume Next
+108     Select Case Numero
+
+            Case 0 ' superficie
+110             vMaximo = MaxSup
+
+112         Case 1 ' NPCs
+114             vMaximo = NumNPCs - 1
+
+116         Case 2 ' NPCs Hostiles
+
+                'vMaximo = NumNPCsHOST - 1
+118         Case 3 ' Objetos
+120             vMaximo = NumOBJs - 1
+
+        End Select
+
+122     For i = 0 To vMaximo
+
+124         Select Case Numero
+
+                Case 0 ' superficie
+126                 vDatos = SupData(i).Name
+128                 NumI = i
+
+130             Case 1 ' NPCs
+132                 vDatos = NpcData(i + 1).Name
+134                 NumI = i + 1
+
+136             Case 2 ' NPCs Hostiles
+
+                    'vDatos = NpcData(i + 500).name
+                    'NumI = i + 500
+138             Case 3 ' Objetos
+140                 vDatos = ObjData(i + 1).Name
+142                 NumI = i + 1
+
+            End Select
+
+144         If LenB(vDatos) > 0 Then
+
+146             For j = 1 To Len(vDatos)
+
+148                 If UCase$(mid$(vDatos & str(i), j, Len(FrmMain.cFiltro(Numero).Text))) = UCase$(FrmMain.cFiltro(Numero).Text) Or LenB(FrmMain.cFiltro(Numero).Text) = 0 Then
+150                     FrmMain.lListado(Numero).AddItem vDatos & " - #" & NumI
+                        Exit For
+
+                    End If
+
+                Next
+
+            End If
+
+        Next
+        Exit Sub
+Filtrar_Err:
+152     Call RegistrarError(Err.Number, Err.Description, "modPaneles.Filtrar", Erl)
+
+154     Resume Next
 
 End Sub
 
 Public Function DameGrhIndex(ByVal GrhIn As Long) As Long
 
-    '*************************************************
-    'Author: Unkwown
-    'Last modified: 20/05/06
-    '*************************************************
-    On Error GoTo DameGrhIndex_Err
+        '*************************************************
+        'Author: Unkwown
+        'Last modified: 20/05/06
+        '*************************************************
+        On Error GoTo DameGrhIndex_Err
 
-    DameGrhIndex = SupData(GrhIn).Grh
+100     DameGrhIndex = SupData(GrhIn).Grh
 
-    If SupData(GrhIn).Width > 0 Then
-        frmConfigSup.MOSAICO.Value = vbChecked
-        frmConfigSup.mAncho.Text = SupData(GrhIn).Width
-        frmConfigSup.mLargo.Text = SupData(GrhIn).Height
-    Else
-        frmConfigSup.MOSAICO.Value = vbUnchecked
-        frmConfigSup.mAncho.Text = "0"
-        frmConfigSup.mLargo.Text = "0"
+102     If SupData(GrhIn).Width > 0 Then
+104         frmConfigSup.MOSAICO.Value = vbChecked
+106         frmConfigSup.mAncho.Text = SupData(GrhIn).Width
+108         frmConfigSup.mLargo.Text = SupData(GrhIn).Height
+        Else
+110         frmConfigSup.MOSAICO.Value = vbUnchecked
+112         frmConfigSup.mAncho.Text = "0"
+114         frmConfigSup.mLargo.Text = "0"
 
-    End If
+        End If
 
-    Exit Function
+        Exit Function
 DameGrhIndex_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modPaneles.DameGrhIndex", Erl)
+116     Call RegistrarError(Err.Number, Err.Description, "modPaneles.DameGrhIndex", Erl)
 
-    Resume Next
+118     Resume Next
 
 End Function
 
 Public Sub fPreviewGrh(ByVal GrhIn As Long)
 
-    '*************************************************
-    'Author: Unkwown
-    'Last modified: 22/05/06
-    '*************************************************
-    On Error GoTo fPreviewGrh_Err
+        '*************************************************
+        'Author: Unkwown
+        'Last modified: 22/05/06
+        '*************************************************
+        On Error GoTo fPreviewGrh_Err
 
-    If Val(GrhIn) < 1 Then
-        FrmMain.cGrh.Text = MaxGrhs
+100     If Val(GrhIn) < 1 Then
+102         FrmMain.cGrh.Text = MaxGrhs
+            Exit Sub
+
+        End If
+
+104     If Val(GrhIn) > MaxGrhs Then
+106         FrmMain.cGrh.Text = 1
+            Exit Sub
+
+        End If
+
+        'Change CurrentGrh
+108     CurrentGrh.grhindex = GrhIn
+110     CurrentGrh.Started = 1
+112     CurrentGrh.FrameCounter = 1
         Exit Sub
-
-    End If
-
-    If Val(GrhIn) > MaxGrhs Then
-        FrmMain.cGrh.Text = 1
-        Exit Sub
-
-    End If
-
-    'Change CurrentGrh
-    CurrentGrh.grhindex = GrhIn
-    CurrentGrh.Started = 1
-    CurrentGrh.FrameCounter = 1
-    Exit Sub
 fPreviewGrh_Err:
-    Call RegistrarError(Err.Number, Err.Description, "modPaneles.fPreviewGrh", Erl)
+114     Call RegistrarError(Err.Number, Err.Description, "modPaneles.fPreviewGrh", Erl)
 
-    Resume Next
+116     Resume Next
 
 End Sub
 
@@ -435,70 +435,70 @@ End Sub
 '
 Public Sub VistaPreviaDeSup()
 
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 26/05/06
-    '*************************************************
-    On Error Resume Next
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 26/05/06
+        '*************************************************
+        On Error Resume Next
 
-    Dim SR  As RECT, DR As RECT
+        Dim SR  As RECT, DR As RECT
 
-    Dim aux As Long
+        Dim aux As Long
 
-    Dim Tem As Long
+        Dim Tem As Long
 
-    Dim w   As Long, h As Long
+        Dim w   As Long, h As Long
 
-    If CurrentGrh.grhindex = 0 Then Exit Sub
-    frmGrafico.ShowPic = frmGrafico.Picture1
+100     If CurrentGrh.grhindex = 0 Then Exit Sub
+102     frmGrafico.ShowPic = frmGrafico.PICTURE1
 
-    If frmConfigSup.MOSAICO = vbUnchecked Then
-        DR.Left = 0
-        DR.Top = 0
-        DR.Bottom = (GrhData(CurrentGrh.grhindex).pixelHeight)
-        DR.Right = (GrhData(CurrentGrh.grhindex).pixelWidth)
-        SR.Left = GrhData(CurrentGrh.grhindex).sX
-        SR.Top = GrhData(CurrentGrh.grhindex).sY
-        SR.Bottom = SR.Top + (GrhData(CurrentGrh.grhindex).pixelHeight)
-        SR.Right = SR.Left + (GrhData(CurrentGrh.grhindex).pixelWidth)
-        h = frmConfigSup.mLargo.Text
+104     If frmConfigSup.MOSAICO = vbUnchecked Then
+106         DR.Left = 0
+108         DR.Top = 0
+110         DR.Bottom = (GrhData(CurrentGrh.grhindex).pixelHeight)
+112         DR.Right = (GrhData(CurrentGrh.grhindex).pixelWidth)
+114         SR.Left = GrhData(CurrentGrh.grhindex).sX
+116         SR.Top = GrhData(CurrentGrh.grhindex).sY
+118         SR.Bottom = SR.Top + (GrhData(CurrentGrh.grhindex).pixelHeight)
+120         SR.Right = SR.Left + (GrhData(CurrentGrh.grhindex).pixelWidth)
+122         h = frmConfigSup.mLargo.Text
 
-        If h <= 0 Then h = 1
-        w = frmConfigSup.mAncho.Text
+124         If h <= 0 Then h = 1
+126         w = frmConfigSup.mAncho.Text
 
-        If w <= 0 Then w = 1
-        aux = Val(FrmMain.cGrh.Text) + (((1 + 1) Mod h) * w) + ((1 + 1) Mod w)
-        Call Grh_Render_To_Hdc(FrmMain.PreviewGrh, (aux), 0, 0, False)
-    Else
+128         If w <= 0 Then w = 1
+130         aux = Val(FrmMain.cGrh.Text) + (((1 + 1) Mod h) * w) + ((1 + 1) Mod w)
+132         Call Grh_Render_To_Hdc(FrmMain.PreviewGrh, (aux), 0, 0, False)
+        Else
 
-        Dim X    As Integer, y As Integer, j As Integer, i As Integer
+            Dim X    As Integer, y As Integer, j As Integer, i As Integer
 
-        Dim ww   As Integer, hh As Integer
+            Dim ww   As Integer, hh As Integer
 
-        Dim Cont As Integer
+            Dim Cont As Integer
 
-        hh = Val(frmConfigSup.mLargo)
-        ww = Val(frmConfigSup.mAncho)
-        Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0)
+134         hh = Val(frmConfigSup.mLargo)
+136         ww = Val(frmConfigSup.mAncho)
+138         Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0)
 
-        For i = 1 To hh
-            For j = 1 To ww
-                DR.Left = (j - 1) * 32
-                DR.Top = (i - 1) * 32
-                DR.Right = j * 32
-                DR.Bottom = i * 32
-                SR.Left = GrhData(CurrentGrh.grhindex).sX
-                SR.Top = GrhData(CurrentGrh.grhindex).sY
-                SR.Right = SR.Left + GrhData(CurrentGrh.grhindex).pixelWidth
-                SR.Bottom = SR.Top + GrhData(CurrentGrh.grhindex).pixelHeight
-                Call Grh_Render_To_HdcSinBorrar(FrmMain.PreviewGrh, (CurrentGrh.grhindex), j * 32, i * 32)
+140         For i = 1 To hh
+142             For j = 1 To ww
+144                 DR.Left = (j - 1) * 32
+146                 DR.Top = (i - 1) * 32
+148                 DR.Right = j * 32
+150                 DR.Bottom = i * 32
+152                 SR.Left = GrhData(CurrentGrh.grhindex).sX
+154                 SR.Top = GrhData(CurrentGrh.grhindex).sY
+156                 SR.Right = SR.Left + GrhData(CurrentGrh.grhindex).pixelWidth
+158                 SR.Bottom = SR.Top + GrhData(CurrentGrh.grhindex).pixelHeight
+160                 Call Grh_Render_To_HdcSinBorrar(FrmMain.PreviewGrh, (CurrentGrh.grhindex), j * 32, i * 32)
 
-                If Cont < hh * ww Then Cont = Cont + 1
-                CurrentGrh.grhindex = CurrentGrh.grhindex + 1
+162                 If Cont < hh * ww Then Cont = Cont + 1
+164                 CurrentGrh.grhindex = CurrentGrh.grhindex + 1
+                Next
             Next
-        Next
-        CurrentGrh.grhindex = CurrentGrh.grhindex - Cont
+166         CurrentGrh.grhindex = CurrentGrh.grhindex - Cont
 
-    End If
+        End If
 
 End Sub

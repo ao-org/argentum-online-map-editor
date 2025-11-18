@@ -1,4 +1,4 @@
-FrmMain = 50, 0, 1436, 490, Z, 25, 0, 1415, 516, C
+FrmMain = 50, 0, 1436, 490, , 25, 0, 1415, 516, C
 modGeneral = 100, 0, 1498, 604, 
 modDeclaraciones = 50, 0, 1436, 490, 
 modDirectDraw = 75, 0, 1461, 490, 
@@ -52,4 +52,4 @@ ModCodigo = 0, 0, 0, 0, C
 FixMapas = 200, 0, 1586, 490, 
 AutoReparacion = 225, 0, 1559, 506, , 225, 225, 1611, 715, C
 ModCasas = 0, 0, 0, 0, C
-modBloqEspecial = 100, 0, 945, 329, 
+modBloqEspecial = 100, 0, 945, 329, Z
