@@ -510,10 +510,10 @@ Private Sub MostrarSpriteBloqueo()
 118     lblPNG.Caption = GrhData(grhIndex).fileNum
 120     Call Grh_Render_To_Hdc(GRHBloq, grhIndex, 0, 0, False, vbBlack)
 
-116         If MsgBox("Se encontró el valor " & TxtAgregar.Text & " en BloqEnXY.ini. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
-118             Open filePath For Output As #1
-120             Print #1, newValue
-122             Close #1
+            If MsgBox("Se encontró el valor " & TxtAgregar.Text & " en BloqEnXY.ini. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
+                Open filePath For Output As #1
+                Print #1, newValue
+                Close #1
 
             End If
 
