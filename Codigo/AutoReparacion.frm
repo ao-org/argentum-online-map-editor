@@ -476,50 +476,74 @@ End Sub
 
 Private Sub Form_Load()
 
+100     GRHBloq.ScaleMode = vbPixels
+102     Call MostrarSpriteBloqueo
+
+End Sub
+
+Private Sub TxtAgregar_Change()
+
 100     Call MostrarSpriteBloqueo
 
 End Sub
 
 Private Sub MostrarSpriteBloqueo()
 
-        Dim grhIndex As Long
+        Dim grhIndex    As Long
+        Dim previewText As String
+        Dim offsetX     As Long
+        Dim offsetY     As Long
+        Dim spriteWidth As Long
+        Dim spriteHeight As Long
 
-100     If TxtNroGRH.Text = "" Then
-102         lblPNG.Caption = vbNullString
+100     previewText = Trim$(TxtAgregar.Text)
+
+102     If previewText = vbNullString Then
+104         Call LimpiarSpriteBloqueo
             Exit Sub
 
         End If
 
-104     If IsNumeric(TxtNroGRH.Text) = False Then
-106         lblPNG.Caption = vbNullString
+106     If IsNumeric(previewText) = False Then
+108         Call LimpiarSpriteBloqueo
             Exit Sub
 
         End If
 
-108     grhIndex = Val(TxtNroGRH.Text)
+110     grhIndex = Val(previewText)
 
-110     If grhIndex > MaxGrhs Then
-112         lblPNG.Caption = vbNullString
-            Exit Sub
-114     If grhIndex < 1 Then
-116         lblPNG.Caption = vbNullString
+112     If grhIndex > MaxGrhs Then
+114         Call LimpiarSpriteBloqueo
             Exit Sub
 
         End If
 
-118     lblPNG.Caption = GrhData(grhIndex).fileNum
-120     Call Grh_Render_To_Hdc(GRHBloq, grhIndex, 0, 0, False, vbBlack)
-
-            If MsgBox("Se encontró el valor " & TxtAgregar.Text & " en BloqEnXY.ini. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
-                Open filePath For Output As #1
-                Print #1, newValue
-                Close #1
-
-            End If
+116     If grhIndex < 1 Then
+118         Call LimpiarSpriteBloqueo
+            Exit Sub
 
         End If
 
-124     Unload Me
+120     spriteWidth = GrhData(grhIndex).pixelWidth
+122     spriteHeight = GrhData(grhIndex).pixelHeight
+
+124     offsetX = (GRHBloq.ScaleWidth - spriteWidth) \ 2
+126     offsetY = GRHBloq.ScaleHeight - spriteHeight
+
+128     If offsetX < 0 Then offsetX = 0
+130     If offsetY < 0 Then offsetY = 0
+
+132     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & spriteWidth & "x" & spriteHeight
+
+134     GRHBloq.Cls
+136     Call Grh_Render_To_Hdcok(GRHBloq, grhIndex, offsetX, offsetY, False)
+
+End Sub
+
+Private Sub LimpiarSpriteBloqueo()
+
+100     On Error Resume Next
+102     GRHBloq.Cls
 
 End Sub
 
