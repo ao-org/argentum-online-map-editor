@@ -535,7 +535,8 @@ Private Sub MostrarSpriteBloqueo()
 
 132     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & spriteWidth & "x" & spriteHeight
 
-132     Call Grh_Render_To_Hdc(GRHBloq, grhIndex, offsetX, offsetY, False, vbBlack)
+134     GRHBloq.Cls
+136     Call Grh_Render_To_Hdcok(GRHBloq, grhIndex, offsetX, offsetY, False)
 
 End Sub
 
