@@ -762,11 +762,6 @@ Private Sub Reemplazar_Click(Index As Integer)
             changeabletext = " reemplazar "
         End If
 
-    Exit Sub
-
-ReportFileInUse:
-    If fileNum <> 0 Then Close #fileNum
-    MsgBox "No se pudo preparar el archivo de informe. Verifique que no esté en uso.", vbExclamation, "Archivo de informe"
         If MsgBox("¿Está seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o Búsqueda") = vbYes Then
 
             Dim FileName As String
@@ -792,6 +787,12 @@ ReportFileInUse:
     End If
 
     Call MsgBox("Tarea finalizada")
+
+    Exit Sub
+
+ReportFileInUse:
+    If fileNum <> 0 Then Close #fileNum
+    MsgBox "No se pudo preparar el archivo de informe. Verifique que no esté en uso.", vbExclamation, "Archivo de informe"
 
 End Sub
 
