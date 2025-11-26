@@ -470,8 +470,8 @@ Private Sub cmdEliminarGRH_Click()
 
         ' Verificar si el valor fue encontrado
 112     If newValue = fileContent Then
-100     Call MostrarSpriteBloqueo
-
+            Call MostrarSpriteBloqueo
+        End If
 End Sub
 
 Private Sub Form_Load()

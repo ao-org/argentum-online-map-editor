@@ -5,15 +5,15 @@ Begin VB.Form FrmMain
    Appearance      =   0  'Flat
    BackColor       =   &H80000000&
    Caption         =   "TxtWav.Text = ""508-509"""
-   ClientHeight    =   14535
-   ClientLeft      =   2085
-   ClientTop       =   -3210
+   ClientHeight    =   14595
+   ClientLeft      =   1950
+   ClientTop       =   1005
    ClientWidth     =   24255
    ForeColor       =   &H00000000&
    Icon            =   "frmMain.frx":0000
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
-   ScaleHeight     =   969
+   ScaleHeight     =   973
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   1617
    Visible         =   0   'False
@@ -1028,6 +1028,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -4781,7 +4782,7 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
 122                     If cNumFunc(2).Text > 0 Then
 124                         objindex = cNumFunc(2).Text
-126                         InitGrh MapData(X, y).ObjGrh, ObjData(objindex).grhindex
+126                         InitGrh MapData(X, y).ObjGrh, ObjData(objindex).grhIndex
 128                         MapData(X, y).OBJInfo.objindex = objindex
 130                         MapData(X, y).OBJInfo.Amount = Val(cCantFunc(2).Text)
 
@@ -4855,7 +4856,7 @@ Private Sub bloqqq_Click()
 100     For X = 1 To 100
 102         For y = 1 To 100
 
-104             If MapData(X, y).Graphic(1).grhindex = 1 Then
+104             If MapData(X, y).Graphic(1).grhIndex = 1 Then
 106                 MapData(X, y).Blocked = 1
 
                 End If
@@ -5024,7 +5025,7 @@ Private Sub blqspaciosvacios_Click()
 100     For y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
 
-104             If MapData(X, y).Graphic(1).grhindex = 0 Or MapData(X, y).Graphic(1).grhindex = 1 Then
+104             If MapData(X, y).Graphic(1).grhIndex = 0 Or MapData(X, y).Graphic(1).grhIndex = 1 Then
 106                 MapData(X, y).Blocked = 1
 
                 End If
@@ -5057,27 +5058,27 @@ Private Sub borrarnegros_Click()
                 '***************************************************************************************************
                 'ReyarB Estos Grhs hay que pasarlos a BorrarNegros.ini. serian los Grh que estas demas en los mapas
                 '***************************************************************************************************
-104             If MapData(X, y).Graphic(2).grhindex = 7284 Or MapData(X, y).Graphic(2).grhindex = 7303 Or MapData(X, y).Graphic(2).grhindex = 7304 Or MapData(X, y).Graphic(2).grhindex = 7308 Or MapData(X, y).Graphic(2).grhindex = 7310 Or MapData(X, y).Graphic(2).grhindex = 7315 Or MapData(X, y).Graphic(2).grhindex = 7316 Or _
-                        MapData(X, y).Graphic(2).grhindex = 7306 Or MapData(X, y).Graphic(2).grhindex = 7328 Or MapData(X, y).Graphic(2).grhindex = 7327 Or MapData(X, y).Graphic(2).grhindex = 7357 Or MapData(X, y).Graphic(2).grhindex = 29382 Or MapData(X, y).Graphic(2).grhindex = 29384 Or MapData(X, y).Graphic(2).grhindex = 29383 Or _
-                        MapData(X, y).Graphic(2).grhindex = 7290 Or MapData(X, y).Graphic(2).grhindex = 7291 Or MapData(X, y).Graphic(2).grhindex = 7358 Or MapData(X, y).Graphic(2).grhindex = 7376 Or MapData(X, y).Graphic(2).grhindex = 7313 Or MapData(X, y).Graphic(2).grhindex = 7314 Or MapData(X, y).Graphic(2).grhindex = 29379 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29649 Or MapData(X, y).Graphic(2).grhindex = 29393 Or MapData(X, y).Graphic(2).grhindex = 29401 Or MapData(X, y).Graphic(2).grhindex = 29403 Or MapData(X, y).Graphic(2).grhindex = 29366 Or MapData(X, y).Graphic(2).grhindex = 29388 Or MapData(X, y).Graphic(2).grhindex = 29390 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29392 Or MapData(X, y).Graphic(2).grhindex = 29395 Or MapData(X, y).Graphic(2).grhindex = 29396 Or MapData(X, y).Graphic(2).grhindex = 29399 Or MapData(X, y).Graphic(2).grhindex = 29398 Or MapData(X, y).Graphic(2).grhindex = 29397 Or MapData(X, y).Graphic(2).grhindex = 29407 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29408 Or MapData(X, y).Graphic(2).grhindex = 29409 Or MapData(X, y).Graphic(2).grhindex = 29410 Or MapData(X, y).Graphic(2).grhindex = 29373 Or MapData(X, y).Graphic(2).grhindex = 29372 Or MapData(X, y).Graphic(2).grhindex = 7321 Or MapData(X, y).Graphic(2).grhindex = 7297 Or _
-                        MapData(X, y).Graphic(2).grhindex = 7300 Or MapData(X, y).Graphic(2).grhindex = 7301 Or MapData(X, y).Graphic(2).grhindex = 7302 Or MapData(X, y).Graphic(2).grhindex = 29619 Or MapData(X, y).Graphic(2).grhindex = 7311 Or MapData(X, y).Graphic(2).grhindex = 29612 Or MapData(X, y).Graphic(2).grhindex = 29630 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29618 Or MapData(X, y).Graphic(2).grhindex = 29634 Or MapData(X, y).Graphic(2).grhindex = 29625 Or MapData(X, y).Graphic(2).grhindex = 29628 Or MapData(X, y).Graphic(2).grhindex = 29629 Or MapData(X, y).Graphic(2).grhindex = 29631 Or MapData(X, y).Graphic(2).grhindex = 29632 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29637 Or MapData(X, y).Graphic(2).grhindex = 29638 Or MapData(X, y).Graphic(2).grhindex = 29640 Or MapData(X, y).Graphic(2).grhindex = 29642 Or MapData(X, y).Graphic(2).grhindex = 29643 Or MapData(X, y).Graphic(2).grhindex = 29645 Or MapData(X, y).Graphic(2).grhindex = 29646 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29655 Or MapData(X, y).Graphic(2).grhindex = 29656 Or MapData(X, y).Graphic(2).grhindex = 29647 Or MapData(X, y).Graphic(2).grhindex = 29648 Or MapData(X, y).Graphic(2).grhindex = 29651 Or MapData(X, y).Graphic(2).grhindex = 29653 Or MapData(X, y).Graphic(2).grhindex = 7325 Or _
-                        MapData(X, y).Graphic(2).grhindex = 7326 Or MapData(X, y).Graphic(2).grhindex = 7354 Or MapData(X, y).Graphic(2).grhindex = 7373 Or MapData(X, y).Graphic(2).grhindex = 7371 Or MapData(X, y).Graphic(2).grhindex = 7365 Or MapData(X, y).Graphic(2).grhindex = 29597 Or MapData(X, y).Graphic(2).grhindex = 29595 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29596 Or MapData(X, y).Graphic(2).grhindex = 29571 Or MapData(X, y).Graphic(2).grhindex = 29608 Or MapData(X, y).Graphic(2).grhindex = 29607 Or MapData(X, y).Graphic(2).grhindex = 29588 Or MapData(X, y).Graphic(2).grhindex = 29590 Or MapData(X, y).Graphic(2).grhindex = 29583 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29584 Or MapData(X, y).Graphic(2).grhindex = 29586 Or MapData(X, y).Graphic(2).grhindex = 7369 Or MapData(X, y).Graphic(2).grhindex = 7367 Or MapData(X, y).Graphic(2).grhindex = 7352 Or MapData(X, y).Graphic(2).grhindex = 7375 Or MapData(X, y).Graphic(2).grhindex = 7351 Or MapData(X, y).Graphic(2).grhindex = 7368 Or MapData(X, y).Graphic(2).grhindex = 7332 Or MapData(X, y).Graphic(2).grhindex = 7339 Or MapData(X, y).Graphic(2).grhindex = 7366 Or MapData(X, y).Graphic(2).grhindex = 7360 Or MapData(X, y).Graphic(2).grhindex = 7338 Or MapData(X, y).Graphic(2).grhindex = 7363 Or MapData(X, y).Graphic(2).grhindex = 29582 Or MapData(X, y).Graphic(2).grhindex = 29581 Or MapData(X, y).Graphic(2).grhindex = 29580 Or MapData(X, y).Graphic(2).grhindex = 29593 Or MapData(X, y).Graphic(2).grhindex = 29594 Or MapData(X, y).Graphic(2).grhindex = 29570 Or MapData(X, y).Graphic(2).grhindex = 29599 Or MapData(X, y).Graphic(2).grhindex = 29601 Or _
-                        MapData(X, y).Graphic(2).grhindex = 29591 Or MapData(X, y).Graphic(2).grhindex = 7349 Or MapData(X, y).Graphic(2).grhindex = 7348 Or MapData(X, y).Graphic(2).grhindex = 7345 Or MapData(X, y).Graphic(2).grhindex = 29606 Or MapData(X, y).Graphic(2).grhindex = 29605 Or MapData(X, y).Graphic(2).grhindex = 29577 Or MapData(X, y).Graphic(2).grhindex = 7350 Or MapData(X, y).Graphic(2).grhindex = 7362 Or MapData(X, y).Graphic(2).grhindex = 7338 Or MapData(X, y).Graphic(2).grhindex = 7317 Or MapData(X, y).Graphic(2).grhindex = 7319 Or MapData(X, y).Graphic(2).grhindex = 8272 Or MapData(X, y).Graphic(2).grhindex = 8263 Then
+104             If MapData(X, y).Graphic(2).grhIndex = 7284 Or MapData(X, y).Graphic(2).grhIndex = 7303 Or MapData(X, y).Graphic(2).grhIndex = 7304 Or MapData(X, y).Graphic(2).grhIndex = 7308 Or MapData(X, y).Graphic(2).grhIndex = 7310 Or MapData(X, y).Graphic(2).grhIndex = 7315 Or MapData(X, y).Graphic(2).grhIndex = 7316 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 7306 Or MapData(X, y).Graphic(2).grhIndex = 7328 Or MapData(X, y).Graphic(2).grhIndex = 7327 Or MapData(X, y).Graphic(2).grhIndex = 7357 Or MapData(X, y).Graphic(2).grhIndex = 29382 Or MapData(X, y).Graphic(2).grhIndex = 29384 Or MapData(X, y).Graphic(2).grhIndex = 29383 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 7290 Or MapData(X, y).Graphic(2).grhIndex = 7291 Or MapData(X, y).Graphic(2).grhIndex = 7358 Or MapData(X, y).Graphic(2).grhIndex = 7376 Or MapData(X, y).Graphic(2).grhIndex = 7313 Or MapData(X, y).Graphic(2).grhIndex = 7314 Or MapData(X, y).Graphic(2).grhIndex = 29379 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29649 Or MapData(X, y).Graphic(2).grhIndex = 29393 Or MapData(X, y).Graphic(2).grhIndex = 29401 Or MapData(X, y).Graphic(2).grhIndex = 29403 Or MapData(X, y).Graphic(2).grhIndex = 29366 Or MapData(X, y).Graphic(2).grhIndex = 29388 Or MapData(X, y).Graphic(2).grhIndex = 29390 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29392 Or MapData(X, y).Graphic(2).grhIndex = 29395 Or MapData(X, y).Graphic(2).grhIndex = 29396 Or MapData(X, y).Graphic(2).grhIndex = 29399 Or MapData(X, y).Graphic(2).grhIndex = 29398 Or MapData(X, y).Graphic(2).grhIndex = 29397 Or MapData(X, y).Graphic(2).grhIndex = 29407 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29408 Or MapData(X, y).Graphic(2).grhIndex = 29409 Or MapData(X, y).Graphic(2).grhIndex = 29410 Or MapData(X, y).Graphic(2).grhIndex = 29373 Or MapData(X, y).Graphic(2).grhIndex = 29372 Or MapData(X, y).Graphic(2).grhIndex = 7321 Or MapData(X, y).Graphic(2).grhIndex = 7297 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 7300 Or MapData(X, y).Graphic(2).grhIndex = 7301 Or MapData(X, y).Graphic(2).grhIndex = 7302 Or MapData(X, y).Graphic(2).grhIndex = 29619 Or MapData(X, y).Graphic(2).grhIndex = 7311 Or MapData(X, y).Graphic(2).grhIndex = 29612 Or MapData(X, y).Graphic(2).grhIndex = 29630 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29618 Or MapData(X, y).Graphic(2).grhIndex = 29634 Or MapData(X, y).Graphic(2).grhIndex = 29625 Or MapData(X, y).Graphic(2).grhIndex = 29628 Or MapData(X, y).Graphic(2).grhIndex = 29629 Or MapData(X, y).Graphic(2).grhIndex = 29631 Or MapData(X, y).Graphic(2).grhIndex = 29632 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29637 Or MapData(X, y).Graphic(2).grhIndex = 29638 Or MapData(X, y).Graphic(2).grhIndex = 29640 Or MapData(X, y).Graphic(2).grhIndex = 29642 Or MapData(X, y).Graphic(2).grhIndex = 29643 Or MapData(X, y).Graphic(2).grhIndex = 29645 Or MapData(X, y).Graphic(2).grhIndex = 29646 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29655 Or MapData(X, y).Graphic(2).grhIndex = 29656 Or MapData(X, y).Graphic(2).grhIndex = 29647 Or MapData(X, y).Graphic(2).grhIndex = 29648 Or MapData(X, y).Graphic(2).grhIndex = 29651 Or MapData(X, y).Graphic(2).grhIndex = 29653 Or MapData(X, y).Graphic(2).grhIndex = 7325 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 7326 Or MapData(X, y).Graphic(2).grhIndex = 7354 Or MapData(X, y).Graphic(2).grhIndex = 7373 Or MapData(X, y).Graphic(2).grhIndex = 7371 Or MapData(X, y).Graphic(2).grhIndex = 7365 Or MapData(X, y).Graphic(2).grhIndex = 29597 Or MapData(X, y).Graphic(2).grhIndex = 29595 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29596 Or MapData(X, y).Graphic(2).grhIndex = 29571 Or MapData(X, y).Graphic(2).grhIndex = 29608 Or MapData(X, y).Graphic(2).grhIndex = 29607 Or MapData(X, y).Graphic(2).grhIndex = 29588 Or MapData(X, y).Graphic(2).grhIndex = 29590 Or MapData(X, y).Graphic(2).grhIndex = 29583 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29584 Or MapData(X, y).Graphic(2).grhIndex = 29586 Or MapData(X, y).Graphic(2).grhIndex = 7369 Or MapData(X, y).Graphic(2).grhIndex = 7367 Or MapData(X, y).Graphic(2).grhIndex = 7352 Or MapData(X, y).Graphic(2).grhIndex = 7375 Or MapData(X, y).Graphic(2).grhIndex = 7351 Or MapData(X, y).Graphic(2).grhIndex = 7368 Or MapData(X, y).Graphic(2).grhIndex = 7332 Or MapData(X, y).Graphic(2).grhIndex = 7339 Or MapData(X, y).Graphic(2).grhIndex = 7366 Or MapData(X, y).Graphic(2).grhIndex = 7360 Or MapData(X, y).Graphic(2).grhIndex = 7338 Or MapData(X, y).Graphic(2).grhIndex = 7363 Or MapData(X, y).Graphic(2).grhIndex = 29582 Or MapData(X, y).Graphic(2).grhIndex = 29581 Or MapData(X, y).Graphic(2).grhIndex = 29580 Or MapData(X, y).Graphic(2).grhIndex = 29593 Or MapData(X, y).Graphic(2).grhIndex = 29594 Or MapData(X, y).Graphic(2).grhIndex = 29570 Or MapData(X, y).Graphic(2).grhIndex = 29599 Or MapData(X, y).Graphic(2).grhIndex = 29601 Or _
+                        MapData(X, y).Graphic(2).grhIndex = 29591 Or MapData(X, y).Graphic(2).grhIndex = 7349 Or MapData(X, y).Graphic(2).grhIndex = 7348 Or MapData(X, y).Graphic(2).grhIndex = 7345 Or MapData(X, y).Graphic(2).grhIndex = 29606 Or MapData(X, y).Graphic(2).grhIndex = 29605 Or MapData(X, y).Graphic(2).grhIndex = 29577 Or MapData(X, y).Graphic(2).grhIndex = 7350 Or MapData(X, y).Graphic(2).grhIndex = 7362 Or MapData(X, y).Graphic(2).grhIndex = 7338 Or MapData(X, y).Graphic(2).grhIndex = 7317 Or MapData(X, y).Graphic(2).grhIndex = 7319 Or MapData(X, y).Graphic(2).grhIndex = 8272 Or MapData(X, y).Graphic(2).grhIndex = 8263 Then
                     Rem 7357 Or 7358 Or 7375 Or 7376 Or 22590 Or 22588 Or 22594 Or 22595 Or 22582 Or 22583 Then
-106                 MapData(X, y).Graphic(2).grhindex = 0
+106                 MapData(X, y).Graphic(2).grhIndex = 0
 
                 End If
 
-108             If MapData(X, y).Graphic(1).grhindex = 0 Then
-110                 MapData(X, y).Graphic(1).grhindex = 1
+108             If MapData(X, y).Graphic(1).grhIndex = 0 Then
+110                 MapData(X, y).Graphic(1).grhIndex = 1
 
                 End If
 
@@ -7226,15 +7227,15 @@ Private Sub lListado_Click(Index As Integer)
 
 122             Case 1
 124                 cNumFunc(0).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-126                 Call Grh_Render_To_Hdc(PICTURE1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhindex, 0, 0, False)
+126                 Call Grh_Render_To_Hdc(picture1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhIndex, 0, 0, False)
 
 128             Case 2
 130                 cNumFunc(1).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-132                 Call Grh_Render_To_Hdc(PICTURE1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
+132                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhIndex, 0, 0, False)
 
 134             Case 3
 136                 cNumFunc(2).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-138                 Call Grh_Render_To_Hdc(PICTURE1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
+138                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhIndex, 0, 0, False)
 
 140             Case 4
 142                 TriggerBox = FrmMain.lListado(4).ListIndex
@@ -8993,10 +8994,10 @@ Private Sub objalazar_Click()
 112         X = RandomNumber(10, 91)
 114         y = RandomNumber(8, 93)
 
-116         If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
+116         If MapData(X, y).Graphic(1).grhIndex < 1505 Or MapData(X, y).Graphic(1).grhIndex > 1520 Then
 118             MapInfo.Changed = 1 'Set changed flag
 120             MapData(X, y).Blocked = bloquear * &HF
-122             InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhindex
+122             InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhIndex
 124             MapData(X, y).OBJInfo.objindex = objeto
 126             MapData(X, y).OBJInfo.Amount = 1
 
@@ -9711,7 +9712,7 @@ Public Sub CargarGrhDelSector(ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1
 108     For y = Y1 To Y2
 110         For X = X1 To X2
 112             For i = 1 To 4
-114                 Grh = MapData(X, y).Graphic(i).grhindex
+114                 Grh = MapData(X, y).Graphic(i).grhIndex
 
 116                 If Grh > 0 Then
 118                     If Grh >= LBound(GrhData) And Grh <= UBound(GrhData) Then

@@ -1,0 +1,2 @@
+Mapa313 ::: Posición: 48, 47 :::: Se coloca bloqueo en el gráfico 16803
+Mapa313 ::: Posición: 56, 47 :::: Se coloca bloqueo en el gráfico 16803

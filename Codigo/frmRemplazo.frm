@@ -118,12 +118,12 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblBloq 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Bloqueo = Nº"
+         Caption         =   "Bloqueo = Nro"
          Height          =   195
          Left            =   240
          TabIndex        =   41
          Top             =   750
-         Width           =   960
+         Width           =   1035
       End
    End
    Begin VB.CheckBox ReportOnly 
@@ -291,13 +291,13 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Trigger Nº"
+         Caption         =   "Trigger Nro"
          Height          =   195
          Index           =   3
          Left            =   120
          TabIndex        =   27
          Top             =   360
-         Width           =   735
+         Width           =   810
       End
       Begin VB.Label lblX 
          AutoSize        =   -1  'True
@@ -376,13 +376,13 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "NPC Nº"
+         Caption         =   "NPC Nro"
          Height          =   195
          Index           =   2
          Left            =   120
          TabIndex        =   20
          Top             =   360
-         Width           =   495
+         Width           =   600
       End
    End
    Begin VB.Frame FraObjetos 
@@ -394,7 +394,7 @@ Begin VB.Form frmRemplazo
       Top             =   120
       Width           =   4095
       Begin VB.OptionButton OptRemplazarGrafico 
-         Caption         =   "Reemplazar X Gráfico"
+         Caption         =   "Reemplazar X Gr�fico"
          Height          =   255
          Left            =   1800
          TabIndex        =   49
@@ -478,7 +478,7 @@ Begin VB.Form frmRemplazo
       End
    End
    Begin VB.Frame FraObjetos 
-      Caption         =   "Gráfico"
+      Caption         =   "Gr�fico"
       Height          =   1335
       Index           =   0
       Left            =   120
@@ -486,7 +486,7 @@ Begin VB.Form frmRemplazo
       Top             =   120
       Width           =   4455
       Begin VB.CheckBox SameGrh 
-         Caption         =   "Mismo gráfico"
+         Caption         =   "Mismo gr�fico"
          Height          =   255
          Left            =   2520
          TabIndex        =   28
@@ -569,7 +569,7 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Gráfico"
+         Caption         =   "Gr�fico"
          Height          =   195
          Index           =   0
          Left            =   120
@@ -980,12 +980,12 @@ Private Sub ReplaceGraphics(ByVal reportFileNum As Integer)
 
 112                 With MapData(X, y)
 
-114                     If .Graphic(layerIndex).grhindex = valueFrom Then
+114                     If .Graphic(layerIndex).grhIndex = valueFrom Then
 116                         If ReportOnly.Value = vbChecked Then
 118                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                         " X=" & X & ", Y= " & y & ", Gráfico buscado = " & valueFrom
                             Else
-120                             .Graphic(layerIndex).grhindex = 0
+120                             .Graphic(layerIndex).grhIndex = 0
 122                             Call InitGrh(.Graphic(targetLayer), valueTo)
 
 124                             If valueTo = 0 Then
@@ -1040,15 +1040,15 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
                                     " X=" & X & ", Y= " & y & ", Objeto buscado = " & valueFrom
                         Else
 124                         If valueTo <> 0 Then
-126                             .Graphic(3).grhindex = 0
+126                             .Graphic(3).grhIndex = 0
 
 128                             If replacingWithObject Then
-130                                 Call InitGrh(.ObjGrh, ObjData(valueTo).grhindex)
+130                                 Call InitGrh(.ObjGrh, ObjData(valueTo).grhIndex)
 132                                 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                             " X=" & X & ", Y= " & y & ", Se reemplaza el objeto = " & valueFrom & " por el " & valueTo
 134                             ElseIf OptRemplazarGrafico.Value = True Then
-136                                 .Graphic(3).grhindex = 0
-138                                 .ObjGrh.grhindex = 0
+136                                 .Graphic(3).grhIndex = 0
+138                                 .ObjGrh.grhIndex = 0
 140                                 .OBJInfo.objindex = 0
 142                                 MapInfo.Changed = 1
 144                                 Call InitGrh(.Graphic(3), valueTo)
@@ -1056,8 +1056,8 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
                                             " X=" & X & ", Y= " & y & ", Se reemplaza el gráfico = " & valueFrom & " por el " & valueTo
                                 End If
                             Else
-148                             .Graphic(3).grhindex = 0
-150                             .ObjGrh.grhindex = 0
+148                             .Graphic(3).grhIndex = 0
+150                             .ObjGrh.grhIndex = 0
 152                             .Blocked = 0
 154                             MapInfo.Changed = 1
 156                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
@@ -1267,7 +1267,7 @@ Private Sub AssignTriggerToGraphic(ByVal reportFileNum As Integer, ByVal BordeX 
 
 110             With MapData(X, y)
 
-112                 If .Graphic(layerFrom).grhindex = valueFrom Then
+112                 If .Graphic(layerFrom).grhIndex = valueFrom Then
 114                     If ReportOnly.Value = vbChecked Then
 116                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                     " X=" & X & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " es " & .Trigger
@@ -1301,7 +1301,7 @@ Private Sub ReplaceBlocks(ByVal reportFileNum As Integer, ByVal BordeX As Intege
 
 108             With MapData(X, y)
 
-110                 If .Graphic(layerFrom).grhindex = valueFrom Then
+110                 If .Graphic(layerFrom).grhIndex = valueFrom Then
 112                     If ReportOnly.Value = vbChecked Then
 114                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Bloqueo encontrado en el gráfico " & _
                                     valueFrom & " es " & .Blocked

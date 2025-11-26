@@ -33,7 +33,7 @@ Public Sub Particulas(ByVal X As Integer, _
         '112     Debug.Print "    rango=" & Rango
         'Print #handle, FrmMain.MapPest(4).Caption & " ::: encontre el grafico " & MapData(X, y).Graphic(3).grhindex & " en : " & X & ", " & y
         '************32001*************
-100     If (MapData(X, y).Graphic(3).grhindex = 32001) Then
+100     If (MapData(X, y).Graphic(3).grhIndex = 32001) Then
 102         If FrmRender.chkFaroles.Value = 1 Then
 104             If MapData(X - 1, y - 2).particle_Index <> 319 Then
 106                 MapData(X - 1, y - 2).particle_Index = 319
@@ -125,7 +125,7 @@ Public Sub Particulas(ByVal X As Integer, _
         End If
 
         '************32000*************
-184     If (MapData(X, y).Graphic(3).grhindex = 32000) Then
+184     If (MapData(X, y).Graphic(3).grhIndex = 32000) Then
 186         If FrmRender.chkFaroles.Value = 1 Then
 188             If MapData(X, y - 2).particle_Index <> 319 Then
 190                 MapData(X, y - 2).particle_Index = 319
@@ -218,7 +218,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************31999*************
-268     If (MapData(X, y).Graphic(3).grhindex = 31999) Then
+268     If (MapData(X, y).Graphic(3).grhIndex = 31999) Then
 270         If FrmRender.chkFaroles.Value = 1 Then
 272             If MapData(X + 1, y - 2).particle_Index <> 317 Then
 274                 MapData(X + 1, y - 2).particle_Index = 317
@@ -311,7 +311,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************28085*************
-352     If (MapData(X, y).Graphic(3).grhindex = 28085) Then
+352     If (MapData(X, y).Graphic(3).grhIndex = 28085) Then
 354         If FrmRender.chkFaroles.Value = 1 Then
 356             If MapData(X - 1, y - 2).particle_Index <> 311 Or MapData(X, y - 3).particle_Index <> 303 Then
 358                 MapData(X - 1, y - 2).particle_Index = 311
@@ -365,7 +365,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************4603*************
-400     If (MapData(X, y).Graphic(3).grhindex = 4603) Then
+400     If (MapData(X, y).Graphic(3).grhIndex = 4603) Then
 402         If FrmRender.chkFaroles.Value = 1 Then
 404             If MapData(X, y - 2).particle_Index <> 309 Or MapData(X, y - 3).particle_Index <> 303 Then
 406                 MapData(X, y - 2).particle_Index = 309
@@ -418,7 +418,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************4602*************
-446     If (MapData(X, y).Graphic(3).grhindex = 4602) Then
+446     If (MapData(X, y).Graphic(3).grhIndex = 4602) Then
 448         If FrmRender.chkFaroles.Value = 1 Then
 450             If MapData(X, y - 2).particle_Index <> 309 Or MapData(X, y - 3).particle_Index <> 303 Then
 452                 MapData(X, y - 2).particle_Index = 309
@@ -471,7 +471,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************5627*************
-492     If (MapData(X, y).Graphic(3).grhindex = 5627) Then
+492     If (MapData(X, y).Graphic(3).grhIndex = 5627) Then
 494         If FrmRender.chkFaroles.Value = 1 Then
 496             If MapData(X, y - 1).particle_Index <> 236 Or MapData(X, y).particle_Index <> 303 Then
 498                 MapData(X, y - 1).particle_Index = 236
@@ -524,7 +524,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************5624*************
-538     If (MapData(X, y).Graphic(3).grhindex = 5624) Then
+538     If (MapData(X, y).Graphic(3).grhIndex = 5624) Then
 540         If FrmRender.chkFaroles.Value = 1 Then
 542             If MapData(X - 1, y - 2).particle_Index <> 235 Or MapData(X - 1, y - 1).particle_Index <> 303 Then
 544                 MapData(X - 1, y - 2).particle_Index = 235
@@ -601,7 +601,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************5625*************
-620     If (MapData(X, y).Graphic(3).grhindex = 5625) Then
+620     If (MapData(X, y).Graphic(3).grhIndex = 5625) Then
 622         If FrmRender.chkFaroles.Value = 1 Then
 624             If MapData(X + 1, y - 2).particle_Index <> 234 Or MapData(X, y - 1).particle_Index <> 303 Then
 626                 MapData(X + 1, y - 2).particle_Index = 234
@@ -678,7 +678,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************5626*************
-702     If (MapData(X, y).Graphic(3).grhindex = 5626) Then
+702     If (MapData(X, y).Graphic(3).grhIndex = 5626) Then
 704         If FrmRender.chkFaroles.Value = 1 Then
 706             If MapData(X, y - 2).particle_Index <> 237 Or MapData(X, y - 1).particle_Index <> 303 Then
 708                 MapData(X, y - 2).particle_Index = 237
@@ -731,7 +731,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************12748*************
-748     If (MapData(X, y).Graphic(3).grhindex = 12748) Then
+748     If (MapData(X, y).Graphic(3).grhIndex = 12748) Then
 750         If FrmRender.chkFaroles.Value = 1 Then
 752             If MapData(X, y - 1).particle_Index <> 272 Or MapData(X, y).particle_Index <> 303 Then
 754                 MapData(X, y - 1).particle_Index = 272
@@ -784,7 +784,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************30904*************
-794     If (MapData(X, y).Graphic(3).grhindex = 30904) Then
+794     If (MapData(X, y).Graphic(3).grhIndex = 30904) Then
 796         If FrmRender.chkFaroles.Value = 1 Then
 798             If MapData(X, y - 1).particle_Index <> 247 Or MapData(X, y).particle_Index <> 303 Then
 800                 MapData(X, y - 1).particle_Index = 247
@@ -837,7 +837,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************30905*************
-840     If (MapData(X, y).Graphic(3).grhindex = 30905) Then
+840     If (MapData(X, y).Graphic(3).grhIndex = 30905) Then
 842         If FrmRender.chkFaroles.Value = 1 Then
 844             If MapData(X, y - 1).particle_Index <> 247 Or MapData(X, y).particle_Index <> 303 Then
 846                 MapData(X, y - 1).particle_Index = 247
@@ -890,7 +890,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************953*************
-886     If (MapData(X, y).Graphic(3).grhindex = 953) Then
+886     If (MapData(X, y).Graphic(3).grhIndex = 953) Then
 888         If FrmRender.chkFaroles.Value = 1 Then
 890             If MapData(X + 1, y - 2).particle_Index <> 315 Or MapData(X - 1, y - 1).particle_Index <> 313 Then
 892                 MapData(X + 1, y - 2).particle_Index = 315
@@ -944,7 +944,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************952*************
-934     If (MapData(X, y).Graphic(3).grhindex = 952) Then
+934     If (MapData(X, y).Graphic(3).grhIndex = 952) Then
 936         If FrmRender.chkFaroles.Value = 1 Then
 938             If MapData(X, y - 2).particle_Index <> 314 Or MapData(X - 2, y - 1).particle_Index <> 313 Then
 940                 MapData(X, y - 2).particle_Index = 314
@@ -998,7 +998,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************951*************
-982     If (MapData(X, y).Graphic(3).grhindex = 951) Then
+982     If (MapData(X, y).Graphic(3).grhIndex = 951) Then
 984         If FrmRender.chkFaroles.Value = 1 Then
 986             If MapData(X - 1, y - 2).particle_Index <> 312 Or MapData(X - 2, y - 1).particle_Index <> 313 Then
 988                 MapData(X - 1, y - 2).particle_Index = 312
@@ -1052,7 +1052,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '**********************************
          '************12750*************
-1030     If (MapData(X, y).Graphic(3).grhindex = 12750) Then
+1030     If (MapData(X, y).Graphic(3).grhIndex = 12750) Then
 1032         If FrmRender.chkFaroles.Value = 1 Then
 1034             If MapData(X, y - 2).particle_Index <> 274 Or MapData(X - 2, y - 1).particle_Index <> 313 Then
 1036                 MapData(X, y - 2).particle_Index = 274
@@ -1105,7 +1105,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '**********************************
          '************12749*************
-1076     If (MapData(X, y).Graphic(3).grhindex = 12749) Then
+1076     If (MapData(X, y).Graphic(3).grhIndex = 12749) Then
 1078         If FrmRender.chkFaroles.Value = 1 Then
 1080             If MapData(X, y - 2).particle_Index <> 273 Or MapData(X - 1, y - 1).particle_Index <> 313 Then
 1082                 MapData(X, y - 2).particle_Index = 273
@@ -1158,7 +1158,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '**********************************
          '************12747*************
-1122     If (MapData(X, y).Graphic(3).grhindex = 12747) Then
+1122     If (MapData(X, y).Graphic(3).grhIndex = 12747) Then
 1124         If FrmRender.chkFaroles.Value = 1 Then
 1126             If MapData(X, y - 3).particle_Index <> 271 Or MapData(X - 1, y - 2).particle_Index <> 313 Then
 1128                 MapData(X, y - 3).particle_Index = 271
@@ -1211,7 +1211,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '**********************************
          '******************2913****************
-1168     If MapData(X, y).Graphic(3).grhindex = 2913 Then
+1168     If MapData(X, y).Graphic(3).grhIndex = 2913 Then
 1170         If FrmRender.chkFaroles.Value = 1 Then
 1172             If MapData(X, y).particle_Index <> 249 Then
 1174                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 249"
@@ -1233,7 +1233,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '*************************************************
          '******************2909****************
-1184     If MapData(X, y).Graphic(3).grhindex = 2909 Then
+1184     If MapData(X, y).Graphic(3).grhIndex = 2909 Then
 1186         If FrmRender.chkFaroles.Value = 1 Then
 1188             If MapData(X, y).particle_Index <> 249 Then
 1190                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 249"
@@ -1255,7 +1255,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '*************************************************
          '******************2917****************
-1200     If MapData(X, y).Graphic(3).grhindex = 2917 Then
+1200     If MapData(X, y).Graphic(3).grhIndex = 2917 Then
 1202         If FrmRender.chkFaroles.Value = 1 Then
 1204             If MapData(X, y).particle_Index <> 249 Then
 1206                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 249"
@@ -1279,7 +1279,7 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros Iglesia 49407 183 By ReyarB
          '*********************************************************************
-1216     If (MapData(X, y).Graphic(3).grhindex = 49407) Then
+1216     If (MapData(X, y).Graphic(3).grhIndex = 49407) Then
 1218         If FrmRender.chkFaroles.Value = 1 Then
 1220             If MapData(X, y).particle_Index <> 239 Then
 1222                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 239"
@@ -1339,7 +1339,7 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros Iglesia 12716 By ReyarB
          '*********************************************************************
-1268     If (MapData(X, y).Graphic(3).grhindex = 12716) Or (MapData(X, y).Graphic(4).grhindex = 12716) Then
+1268     If (MapData(X, y).Graphic(3).grhIndex = 12716) Or (MapData(X, y).Graphic(4).grhIndex = 12716) Then
 1270         If FrmRender.chkFaroles.Value = 1 Then
 1272             If MapData(X, y - 1).particle_Index <> 239 Then
 1274                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 239"
@@ -1399,7 +1399,7 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros Iglesia 4242 4243 183 By ReyarB
          '*********************************************************************
-1320     If (MapData(X, y).Graphic(3).grhindex = 4243) Or (MapData(X, y).Graphic(4).grhindex = 4243) Then
+1320     If (MapData(X, y).Graphic(3).grhIndex = 4243) Or (MapData(X, y).Graphic(4).grhIndex = 4243) Then
 1322         If FrmRender.chkFaroles.Value = 1 Then
 1324             If MapData(X, y - 1).particle_Index <> 255 Then
 1326                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 255"
@@ -1419,7 +1419,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
          End If
 
-1336     If (MapData(X, y).Graphic(3).grhindex = 4242) Or (MapData(X, y).Graphic(4).grhindex = 4242) Then
+1336     If (MapData(X, y).Graphic(3).grhIndex = 4242) Or (MapData(X, y).Graphic(4).grhIndex = 4242) Then
 1338         If FrmRender.chkFaroles.Value = 1 Then
 1340             If MapData(X, y - 1).particle_Index <> 256 Then
 1342                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1&; " :::: Se puso la Particula = 256"
@@ -1442,8 +1442,8 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros 3 velas Iglesia 49390 257 258 259 By ReyarB
          '*********************************************************************
-1352     If (MapData(X, y).Graphic(3).grhindex = 49390) Or (MapData(X, y).Graphic(4).grhindex = 49390) Or (MapData(X, y).Graphic(3).grhindex = 49395) Or (MapData(X, y).Graphic( _
-                 4).grhindex = 49395) Then
+1352     If (MapData(X, y).Graphic(3).grhIndex = 49390) Or (MapData(X, y).Graphic(4).grhIndex = 49390) Or (MapData(X, y).Graphic(3).grhIndex = 49395) Or (MapData(X, y).Graphic( _
+                 4).grhIndex = 49395) Then
 1354         If FrmRender.chkFaroles.Value = 1 Then
 1356             If MapData(X, y - 2).particle_Index <> 258 Then
 1358                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 258"
@@ -1500,7 +1500,7 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros 3 velas Iglesia 49390 257 258 259 By ReyarB
          '*********************************************************************
-1396     If (MapData(X, y).Graphic(3).grhindex = 50806) Then
+1396     If (MapData(X, y).Graphic(3).grhIndex = 50806) Then
 1398         If FrmRender.chkFaroles.Value = 1 Then
 1400             If MapData(X, y - 2).particle_Index <> 260 Then
 1402                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 2 & " :::: Se puso la Particula = 260"
@@ -1557,7 +1557,7 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros 3 velas Iglesia 50808 263 264 265 By ReyarB
          '*********************************************************************
-1440     If (MapData(X, y).Graphic(3).grhindex = 50808) Then
+1440     If (MapData(X, y).Graphic(3).grhIndex = 50808) Then
 1442         If FrmRender.chkFaroles.Value = 1 Then
 1444             If MapData(X, y - 2).particle_Index <> 263 Then
 1446                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 2 & " :::: Se puso la Particula = 263"
@@ -1614,7 +1614,7 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros 3 velas Iglesia 49404 49405  By ReyarB
          '*********************************************************************
-1484     If (MapData(X, y).Graphic(3).grhindex = 49405) Then
+1484     If (MapData(X, y).Graphic(3).grhIndex = 49405) Then
 1486         If FrmRender.chkFaroles.Value = 1 Then
 1488             If MapData(X, y).particle_Index <> 266 Then
 1490                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 266"
@@ -1634,7 +1634,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
          End If
 
-1500     If (MapData(X, y).Graphic(3).grhindex = 49404) Then
+1500     If (MapData(X, y).Graphic(3).grhIndex = 49404) Then
 1502         If FrmRender.chkFaroles.Value = 1 Then
 1504             If MapData(X, y).particle_Index <> 268 Then
 1506                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 268"
@@ -1657,7 +1657,7 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Farol Bander 2640 by ReyarB
          '*********************************************************************
-1516     If MapData(X, y).Graphic(3).grhindex = 2460 Then
+1516     If MapData(X, y).Graphic(3).grhIndex = 2460 Then
 1518         If FrmRender.chkFaroles.Value = 1 Then
 1520             If MapData(X, y - 3).particle_Index <> 269 Then
 1522                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Se puso la Particula = 269"
@@ -1699,7 +1699,7 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Gas de Pociones 2093 by ReyarB
          '*********************************************************************
-1552     If MapData(X, y).Graphic(3).grhindex = 2093 Or MapData(X, y).Graphic(3).grhindex = 28223 Then
+1552     If MapData(X, y).Graphic(3).grhIndex = 2093 Or MapData(X, y).Graphic(3).grhIndex = 28223 Then
 1554         If FrmRender.chkFaroles.Value = 1 Then
 1556             If MapData(X, y - 1).particle_Index <> 275 Then
 1558                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 275"
