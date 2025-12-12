@@ -9388,17 +9388,41 @@ Private Sub TiggerEspecial_Click()
 
         Dim n As Long
 
-100     s = InputBox("Ingrese el número de trigger a usar.")
-102     n = Val(s)
+        On Error GoTo TiggerEspecial_Click_Err
 
-104     If s = "" Then
-106         MsgBox "Cancelado"
-108     ElseIf n = 0 And s <> "0" Then
-110         MsgBox "Entrada inválida"
-        Else
-112         MsgBox "Trigger elegido: " & n
+100     s = InputBox("Ingrese el número de trigger a usar.")
+
+102     If LenB(s) = 0 Then
+104         MsgBox "Cancelado"
+106         Exit Sub
 
         End If
+
+108     If Not IsNumeric(s) Then
+110         MsgBox "Entrada inválida"
+112         Exit Sub
+
+        End If
+
+114     n = CLng(s)
+
+116     If n < 0 Or n > 255 Then
+118         MsgBox "Ingrese un valor entre 0 y 255"
+120         Exit Sub
+
+        End If
+
+122     TriggerBox = n
+124     cInsertarTrigger.Value = True
+126     Call cInsertarTrigger_Click
+
+128     MsgBox "Trigger elegido: " & n
+
+        Exit Sub
+TiggerEspecial_Click_Err:
+130     Call RegistrarError(Err.Number, Err.Description, "FrmMain.TiggerEspecial_Click", Erl)
+
+132     Resume Next
 
 End Sub
 

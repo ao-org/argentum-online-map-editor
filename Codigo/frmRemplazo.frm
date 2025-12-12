@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin VB.Form frmRemplazo 
    BorderStyle     =   1  'Fixed Single
-   Caption         =   "Reemplazo de gr√°ficos"
+   Caption         =   "Reemplazo de gr·ficos"
    ClientHeight    =   4980
    ClientLeft      =   9345
    ClientTop       =   6180
