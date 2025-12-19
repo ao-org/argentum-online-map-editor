@@ -1,6 +1,6 @@
 [History]
-1=#P0#=mb	#P1#=ClickEdit	#P2#=WorldEditor/modEdicion/ClickEdit	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20251126073138	#P7#=0	#P8#=109	.
-2=#P0#=mb	#P1#=Particulas	#P2#=WorldEditor/modBloqEspecial/Particulas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20251212111146	#P7#=0	#P8#=-1	.
+1=#P0#=mb	#P1#=Particulas	#P2#=WorldEditor/modBloqEspecial/Particulas	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20251219184055	#P7#=0	#P8#=-1	.
+2=#P0#=mb	#P1#=ClickEdit	#P2#=WorldEditor/modEdicion/ClickEdit	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20251126073138	#P7#=0	#P8#=109	.
 3=#P0#=mb	#P1#=cmdEliminarGRH_Click	#P2#=WorldEditor/AutoReparacion/cmdEliminarGRH_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20251125224808	#P7#=0	#P8#=23	.
 4=#P0#=mb	#P1#=Particle_Group_Render	#P2#=WorldEditor/clsDX8Engine/Particle_Group_Render	#P3#=	#P4#=	#P5#=MembMethodPublic	#P6#=20251117120701	#P7#=0	#P8#=18	.
 5=#P0#=mb	#P1#=borrarnegros_Click	#P2#=WorldEditor/FrmMain/borrarnegros_Click	#P3#=	#P4#=	#P5#=MembEventProcPrivate	#P6#=20251117113506	#P7#=0	#P8#=32	.
