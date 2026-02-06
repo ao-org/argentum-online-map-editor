@@ -214,7 +214,6 @@ Private Function CrearGrafico(ByVal Archivo As Integer, ByRef texwidth As Long, 
         Dim memoriaAntes As Currency, memoriaMax As Currency
 
 100     Index = Archivo Mod HASH_TABLE_SIZE
-108         Do While .surfaceCount >= 1000 Or CalcularUsoMemoria() >= memoriaMax * GRH_MEMORY_RELEASE_THRESHOLD
 102     memoriaMax = 512@ * 1024@ * 1024@ ' 512 MB en bytes
 104     Call MostrarHUDTexturas
 
