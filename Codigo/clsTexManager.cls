@@ -344,7 +344,7 @@ Private Function RemoveLRU() As Boolean
 
         Dim j            As Long
 
-        Dim surface_desc As D3DSURFACE_DESC
+        Dim sizeLiberado As Currency
 
 100     LRUtime = GetTickCount
 102     RemoveLRU = False ' Por defecto
@@ -381,12 +381,11 @@ ContinueFor:
 
         End If
 
-        ' Validar si la textura existe
-130     If TexList(LRUi).SurfaceEntry(LRUj).texture Is Nothing Then Exit Function
-        ' Obtener tamaño y liberar
-132     TexList(LRUi).SurfaceEntry(LRUj).texture.GetLevelDesc 0, surface_desc
-134     Set TexList(LRUi).SurfaceEntry(LRUj).texture = Nothing
-136     TexList(LRUi).SurfaceEntry(LRUj).FileName = 0
+        ' Guardar tamaño estimado antes de liberar la referencia COM.
+        ' Evitamos GetLevelDesc porque puede bloquearse con recursos inválidos/perdidos.
+130     sizeLiberado = TexList(LRUi).SurfaceEntry(LRUj).Size
+132     Set TexList(LRUi).SurfaceEntry(LRUj).texture = Nothing
+134     TexList(LRUi).SurfaceEntry(LRUj).FileName = 0
 
         ' Reacomodar la lista
 138     With TexList(LRUi)
@@ -407,7 +406,7 @@ ContinueFor:
         End With
 
         ' Actualizar memoria disponible
-154     mFreeMemoryBytes = mFreeMemoryBytes + CCur(surface_desc.Size)
+154     mFreeMemoryBytes = mFreeMemoryBytes + sizeLiberado
 156     RemoveLRU = True
         Exit Function
 RemoveLRU_Err:
