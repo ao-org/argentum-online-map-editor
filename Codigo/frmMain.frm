@@ -5985,7 +5985,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '        End If
         '
         '    End If
-100     If Shift = 0 Then
+100     If Shift = 0 And Not ShouldBypassGlobalNumericShortcuts Then
 
 102         Select Case KeyCode
 
@@ -6033,6 +6033,27 @@ Form_KeyDown_Err:
 114     Resume Next
 
 End Sub
+
+Private Function ShouldBypassGlobalNumericShortcuts() As Boolean
+
+        On Error GoTo ShouldBypassGlobalNumericShortcuts_Err
+
+100     If ActiveControl Is Nothing Then Exit Function
+
+102     Select Case TypeName(ActiveControl)
+
+            Case "TextBox", "ComboBox"
+104             ShouldBypassGlobalNumericShortcuts = True
+
+        End Select
+
+        Exit Function
+ShouldBypassGlobalNumericShortcuts_Err:
+106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ShouldBypassGlobalNumericShortcuts", Erl)
+
+108     Resume Next
+
+End Function
 
 Private Sub hielo_Click()
 
