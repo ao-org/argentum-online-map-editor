@@ -5985,16 +5985,40 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '        End If
         '
         '    End If
-100     If (Shift And vbCtrlMask) <> 0 And (Shift And vbShiftMask) <> 0 Then
+100     If Shift = 0 Then
 
 102         Select Case KeyCode
 
+                Case vbKey1, vbKeyNumpad1
+104                 cCapas.Text = 1
+106                 KeyCode = 0
+
+                Case vbKey2, vbKeyNumpad2
+108                 cCapas.Text = 2
+110                 KeyCode = 0
+
+                Case vbKey3, vbKeyNumpad3
+112                 cCapas.Text = 3
+114                 KeyCode = 0
+
+                Case vbKey4, vbKeyNumpad4
+116                 cCapas.Text = 4
+118                 KeyCode = 0
+
+            End Select
+
+        End If
+
+120     If (Shift And vbCtrlMask) <> 0 And (Shift And vbShiftMask) <> 0 Then
+
+122         Select Case KeyCode
+
                 Case vbKeyS
 
-104                 If cSeleccionarSuperficie.Enabled = True Then
-106                     cSeleccionarSuperficie.Value = (cSeleccionarSuperficie.Value = False)
-108                     Call cSeleccionarSuperficie_Click
-110                     KeyCode = 0
+124                 If cSeleccionarSuperficie.Enabled = True Then
+126                     cSeleccionarSuperficie.Value = (cSeleccionarSuperficie.Value = False)
+128                     Call cSeleccionarSuperficie_Click
+130                     KeyCode = 0
 
                     End If
 
