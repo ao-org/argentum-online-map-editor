@@ -6028,9 +6028,9 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
 
         Exit Sub
 Form_KeyDown_Err:
-112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_KeyDown", Erl)
+132     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_KeyDown", Erl)
 
-114     Resume Next
+134     Resume Next
 
 End Sub
 
