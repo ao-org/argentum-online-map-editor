@@ -1387,25 +1387,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                 End If
 
                 '************************************************
-308             If VerBlockeados And MapData(X, y).Blocked > 0 Then
-310                 HeadingIt = 1
-
-312                 For i = 1 To 4 ' Headings
-
-314                     If (MapData(X, y).Blocked And HeadingIt) <> 0 Then
-316                         Grh.grhindex = 1150 + i
-318                         Grh.FrameCounter = 1
-320                         Grh.Started = 0
-322                         Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), False, X, y)
-
-                        End If
-
-324                     HeadingIt = HeadingIt * 2
-                    Next
-
-                End If
-
-326             If MapData(X, y).TileExit.Map <> 0 And VerTranslados Then
+308             If MapData(X, y).TileExit.Map <> 0 And VerTranslados Then
 328                 Grh.grhindex = 3
 330                 Grh.FrameCounter = 1
 332                 Grh.Started = 0
@@ -1474,7 +1456,42 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 384         ScreenY = ScreenY + 1
 386     Next y
 
-388     If FrmMain.cSeleccionarSuperficie.Value = True Then
+        If VerBlockeados Then
+            ScreenY = minYOffset - TileBufferSize
+
+            For y = miny To maxy
+                ScreenX = minXOffset - TileBufferSize
+
+                For X = minx To maxx
+                    PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+                    PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+                    HeadingIt = 1
+
+                    If MapData(X, y).Blocked > 0 Then
+                        For i = 1 To 4 ' Headings
+
+                            If (MapData(X, y).Blocked And HeadingIt) <> 0 Then
+                                Grh.grhindex = 1150 + i
+                                Grh.FrameCounter = 1
+                                Grh.Started = 0
+                                Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), False, X, y)
+
+                            End If
+
+                            HeadingIt = HeadingIt * 2
+                        Next i
+
+                    End If
+
+                    ScreenX = ScreenX + 1
+                Next X
+
+                ScreenY = ScreenY + 1
+            Next y
+
+        End If
+
+        If FrmMain.cSeleccionarSuperficie.Value = True Then
 
             Dim mGrh As Grh
 
@@ -3890,6 +3907,8 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
         Dim PixelOffsetYTemp As Integer 'For centering grhs
 
         Dim Grh              As Grh      'Temp Grh for show tile and blocked
+        Dim i                As Integer
+        Dim HeadingIt        As Byte
 
         Static srcRect       As RECT
 
@@ -3979,7 +3998,7 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 172         Next X
 174     Next y
 
-        'Draw trans, bloqs, triggers and select tiles
+        'Draw trans
 176     For y = 1 To 100
 178         For X = 1 To 100
 
@@ -3996,18 +4015,33 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 
                     End If
 
-                    'Show blocked tiles
-196                 If (.Blocked = 1) And VerBlockeados Then
-198                     Grh.grhindex = 2
-200                     Call Draw_Grh(Grh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 0, MapData(X, y).light_value())
-
-                    End If
-
                     '******************************************
                 End With
 
 202         Next X
 204     Next y
+
+        If VerBlockeados Then
+            For y = 1 To 100
+                For X = 1 To 100
+                    PixelOffsetXTemp = (X - 1) * 32 + TilePixelWidth
+                    PixelOffsetYTemp = (y - 1) * 32 + TilePixelHeight
+                    HeadingIt = 1
+
+                    If MapData(X, y).Blocked > 0 Then
+                        For i = 1 To 4
+                            If (MapData(X, y).Blocked And HeadingIt) <> 0 Then
+                                Grh.grhindex = 1150 + i
+                                Grh.FrameCounter = 1
+                                Grh.Started = 0
+                                Call Draw_Grh(Grh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 0, MapData(X, y).light_value())
+                            End If
+                            HeadingIt = HeadingIt * 2
+                        Next i
+                    End If
+                Next X
+            Next y
+        End If
 
 206     ToWorldMap2 = True
 208     DoEvents
