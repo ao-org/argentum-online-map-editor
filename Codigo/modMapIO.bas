@@ -210,14 +210,20 @@ Public Sub NuevoMapa()
 
                 ' NPCs
 128             If MapData(X, y).CharIndex > 0 Then
-130                 EraseChar MapData(X, y).CharIndex
-132                 MapData(X, y).npcIndex = 0
+                    Dim existingCharIndex As Integer
+130                 existingCharIndex = MapData(X, y).CharIndex
+
+132                 If Not (WalkMode = True And existingCharIndex = UserCharIndex) Then
+134                     EraseChar existingCharIndex
+                    End If
+
+136                 MapData(X, y).npcIndex = 0
 
                 End If
 
                 ' OBJs
-134             MapData(X, y).OBJInfo.objindex = 0
-136             MapData(X, y).OBJInfo.Amount = 0
+                MapData(X, y).OBJInfo.objindex = 0
+                MapData(X, y).OBJInfo.Amount = 0
 138             MapData(X, y).ObjGrh.grhindex = 0
                 ' Translados
 140             MapData(X, y).TileExit.Map = 0
