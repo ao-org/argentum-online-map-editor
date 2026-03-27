@@ -421,18 +421,75 @@ Function LegalPos(X As Integer, y As Integer) As Boolean
 
         End If
 
-        'Tile Bloqueado? (todo bloqueado)
+        'Tile bloqueado: respeta bloqueos parciales segun la direccion de avance.
 114     If MapData(X, y).Blocked > 0 Then
-116         LegalPos = False
-            Exit Function
+            Dim blockMask As Byte
+            Dim directionalMask As Byte
+
+116         blockMask = (MapData(X, y).Blocked And &HF)
+
+            'Bloqueo total
+118         If blockMask = &HF Then
+120             LegalPos = False
+                Exit Function
+
+            End If
+
+            'Para caminata, validar solo la cara por donde se intenta entrar al tile.
+122         directionalMask = GetDirectionalBlockMask(UserPos.X, UserPos.y, X, y)
+
+124         If directionalMask > 0 Then
+126             If (blockMask And directionalMask) <> 0 Then
+128                 LegalPos = False
+                    Exit Function
+
+                End If
+            Else
+                'Sin direccion definida (misma celda / chequeo generico):
+                'mantener comportamiento anterior para no alterar otras validaciones.
+130             LegalPos = False
+                Exit Function
+
+            End If
 
         End If
 
         Exit Function
 LegalPos_Err:
-118     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.LegalPos", Erl)
+     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.LegalPos", Erl)
 
-120     Resume Next
+     Resume Next
+
+End Function
+
+Private Function GetDirectionalBlockMask(ByVal fromX As Integer, ByVal fromY As Integer, ByVal toX As Integer, ByVal toY As Integer) As Byte
+
+        Dim dX As Integer
+        Dim dy As Integer
+
+100     dX = toX - fromX
+102     dy = toY - fromY
+
+        'Mascaras del editor:
+        '1 = Sur, 2 = Oeste, 4 = Norte, 8 = Este
+        'Al entrar a un tile se valida la cara opuesta al movimiento.
+104     Select Case True
+            Case dX = 0 And dy = -1 'Norte
+106             GetDirectionalBlockMask = 1 'Entra por Sur
+
+            Case dX = 1 And dy = 0 'Este
+108             GetDirectionalBlockMask = 2 'Entra por Oeste
+
+            Case dX = 0 And dy = 1 'Sur
+110             GetDirectionalBlockMask = 4 'Entra por Norte
+
+            Case dX = -1 And dy = 0 'Oeste
+112             GetDirectionalBlockMask = 8 'Entra por Este
+
+            Case Else
+114             GetDirectionalBlockMask = 0
+
+        End Select
 
 End Function
 
