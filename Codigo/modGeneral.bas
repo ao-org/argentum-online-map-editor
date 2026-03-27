@@ -725,13 +725,29 @@ Public Sub ToggleWalkMode()
         Else
 
             'MakeCharacter
-114         If LegalPos(UserPos.X, UserPos.y) Then
-116             Call MakeChar(NextOpenChar(), 1, 1, SOUTH, UserPos.X, UserPos.y)
-118             UserCharIndex = MapData(UserPos.X, UserPos.y).CharIndex
-120             FrmMain.mnuModoCaminata.Checked = True
+114         If LegalPos(UserPos.X, UserPos.y) = False Then
+                Dim spawnX As Integer
+                Dim spawnY As Integer
+
+116             If FindNearestValidWalkPos(UserPos.X, UserPos.y, spawnX, spawnY) Then
+118                 UserPos.X = spawnX
+120                 UserPos.y = spawnY
+                Else
+124                 MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
+126                 WalkMode = False
+                    Exit Sub
+
+                End If
+
+            End If
+
+128         If LegalPos(UserPos.X, UserPos.y) Then
+130             Call MakeChar(NextOpenChar(), 1, 1, SOUTH, UserPos.X, UserPos.y)
+132             UserCharIndex = MapData(UserPos.X, UserPos.y).CharIndex
+134             FrmMain.mnuModoCaminata.Checked = True
             Else
-122             MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
-124             WalkMode = False
+136             MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
+138             WalkMode = False
 
             End If
 
@@ -740,6 +756,65 @@ Public Sub ToggleWalkMode()
 fin:
 
 End Sub
+
+Private Function FindNearestValidWalkPos(ByVal centerX As Integer, ByVal centerY As Integer, ByRef outX As Integer, ByRef outY As Integer) As Boolean
+
+        On Error GoTo FindNearestValidWalkPos_Err
+
+        Dim radius As Integer
+        Dim xStart As Integer
+        Dim xEnd As Integer
+        Dim yStart As Integer
+        Dim yEnd As Integer
+        Dim X As Integer
+        Dim y As Integer
+
+100     For radius = 0 To 24
+102         xStart = centerX - radius
+104         xEnd = centerX + radius
+106         yStart = centerY - radius
+108         yEnd = centerY + radius
+
+110         For y = yStart To yEnd
+112             For X = xStart To xEnd
+114                 If IsValidWalkSpawnTile(X, y) Then
+116                     outX = X
+118                     outY = y
+120                     FindNearestValidWalkPos = True
+                        Exit Function
+
+                    End If
+                Next X
+            Next y
+        Next radius
+
+122     FindNearestValidWalkPos = False
+        Exit Function
+FindNearestValidWalkPos_Err:
+124     Call RegistrarError(Err.Number, Err.Description, "modGeneral.FindNearestValidWalkPos", Erl)
+
+126     FindNearestValidWalkPos = False
+
+End Function
+
+Private Function IsValidWalkSpawnTile(ByVal X As Integer, ByVal y As Integer) As Boolean
+
+        On Error GoTo IsValidWalkSpawnTile_Err
+
+100     IsValidWalkSpawnTile = False
+
+102     If X < XMinMapSize Or X > XMaxMapSize Then Exit Function
+104     If y < YMinMapSize Or y > YMaxMapSize Then Exit Function
+106     If MapData(X, y).CharIndex > 0 Then Exit Function
+
+108     If (MapData(X, y).Blocked And &HF) <> 0 Then Exit Function
+
+110     IsValidWalkSpawnTile = True
+        Exit Function
+IsValidWalkSpawnTile_Err:
+112     Call RegistrarError(Err.Number, Err.Description, "modGeneral.IsValidWalkSpawnTile", Erl)
+
+End Function
 
 Public Sub FixCoasts(ByVal grhindex As Long, ByVal X As Integer, ByVal y As Integer)
 
