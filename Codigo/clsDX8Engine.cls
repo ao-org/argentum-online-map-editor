@@ -1291,12 +1291,6 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                     End If
 
                     '***********************************************
-                    'Char layer **********************************
-214                 If .CharIndex <> 0 And VerNpcs Then
-216                     Call Char_Render(.CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
-
-                    End If
-
                     'If MapData(X, Y).Graphic(7).grhindex <> 1 Then
                     'Call Draw_Grh(MapData(X, Y).Graphic(7), _
                      (ScreenX - 1) * 32 + PixelOffsetX, _
@@ -1313,90 +1307,159 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 222         ScreenY = ScreenY + 1
 224     Next y
 
-226     ScreenY = minYOffset - 5
-228     ScreenY = minYOffset - TileBufferSize
+226     ScreenY = minYOffset - TileBufferSize
 
-230     For y = miny To maxy
-232         ScreenX = minXOffset - TileBufferSize
+228     For y = miny To maxy
+230         ScreenX = minXOffset - TileBufferSize
 
-234         For X = minx To maxx
-236             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-238             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+232         For X = minx To maxx
+234             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+236             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-                'Layer 3 *****************************************
-240             If MapData(X, y).Graphic(3).grhindex <> 0 And VerCapa3 Then
-242                 Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
+                'Char layer **********************************
+238             If MapData(X, y).CharIndex <> 0 And VerNpcs Then
+240                 Call Char_Render(MapData(X, y).CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
 
                 End If
 
-244             ScreenX = ScreenX + 1
-246         Next X
+242             ScreenX = ScreenX + 1
+244         Next X
 
-248         ScreenY = ScreenY + 1
-250     Next y
+246         ScreenY = ScreenY + 1
+248     Next y
 
-252     ScreenY = minYOffset - 5
-254     ScreenY = minYOffset - TileBufferSize
+250     ScreenY = minYOffset - TileBufferSize
 
-256     For y = miny To maxy
-258         ScreenX = minXOffset - TileBufferSize
+252     For y = miny To maxy
+254         ScreenX = minXOffset - TileBufferSize
 
-260         For X = minx To maxx
-262             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-264             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+256         For X = minx To maxx
+258             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+260             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-266             If MapData(X, y).particle_group > 0 And VerParticulas Then
-268                 If Particle_Group_Check(MapData(X, y).particle_group) Then
-270                     Call Particle_Group_Render(MapData(X, y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
+                'Re-draw capa 2 para cubrir diagonales del personaje/NPC
+262             If VerCapa2 And VerNpcs Then
+264                 If MapData(X, y).Graphic(2).grhindex <> 0 Then
+266                     If ShouldRenderOverDiagonalChar(X, y, 4) Then
+268                         Call Draw_Grh(MapData(X, y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, False, X, y)
+                        End If
+                    End If
+                End If
+
+270             ScreenX = ScreenX + 1
+272         Next X
+
+274         ScreenY = ScreenY + 1
+276     Next y
+
+278     ScreenY = minYOffset - 5
+280     ScreenY = minYOffset - TileBufferSize
+
+282     For y = miny To maxy
+284         ScreenX = minXOffset - TileBufferSize
+
+286         For X = minx To maxx
+288             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+290             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+
+                'Layer 3 *****************************************
+292             If MapData(X, y).Graphic(3).grhindex <> 0 And VerCapa3 Then
+294                 Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
+
+                End If
+
+296             ScreenX = ScreenX + 1
+298         Next X
+
+300         ScreenY = ScreenY + 1
+302     Next y
+
+304     ScreenY = minYOffset - TileBufferSize
+
+306     For y = miny To maxy
+308         ScreenX = minXOffset - TileBufferSize
+
+310         For X = minx To maxx
+312             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+314             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+
+                'Refuerzo capa 3 para diagonales (Y+1)
+316             If VerCapa3 And VerNpcs Then
+318                 If MapData(X, y).Graphic(3).grhindex <> 0 Then
+320                     If ShouldRenderOverDiagonalChar(X, y, 4) Then
+322                         Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
+                        End If
+                    End If
+                End If
+
+324             ScreenX = ScreenX + 1
+326         Next X
+
+328         ScreenY = ScreenY + 1
+330     Next y
+
+332     ScreenY = minYOffset - 5
+334     ScreenY = minYOffset - TileBufferSize
+
+336     For y = miny To maxy
+338         ScreenX = minXOffset - TileBufferSize
+
+340         For X = minx To maxx
+342             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+344             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+
+346             If MapData(X, y).particle_group > 0 And VerParticulas Then
+348                 If Particle_Group_Check(MapData(X, y).particle_group) Then
+350                     Call Particle_Group_Render(MapData(X, y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
                     Else
-272                     MapData(X, y).particle_group = 0
+352                     MapData(X, y).particle_group = 0
                     End If
 
                 End If
 
-274             ScreenX = ScreenX + 1
-276         Next X
+354             ScreenX = ScreenX + 1
+356         Next X
 
-278         ScreenY = ScreenY + 1
-280     Next y
+358         ScreenY = ScreenY + 1
+360     Next y
 
-282     ScreenY = minYOffset - 5
+362     ScreenY = minYOffset - 5
 
         Dim TmpRGB(3) As Long
 
-284     TmpRGB(0) = D3DColorARGB(255, 255, 255, 255)
-286     TmpRGB(1) = TmpRGB(0)
-288     TmpRGB(2) = TmpRGB(0)
-290     TmpRGB(3) = TmpRGB(0)
+        TmpRGB(0) = D3DColorARGB(255, 255, 255, 255)
+        TmpRGB(1) = TmpRGB(0)
+        TmpRGB(2) = TmpRGB(0)
+        TmpRGB(3) = TmpRGB(0)
 
         Dim HeadingIt As Byte
 
-292     ScreenY = minYOffset - TileBufferSize
+        ScreenY = minYOffset - TileBufferSize
 
-294     For y = miny To maxy
-296         ScreenX = minXOffset - TileBufferSize
+        For y = miny To maxy
+            ScreenX = minXOffset - TileBufferSize
 
-298         For X = minx To maxx
-300             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-302             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+            For X = minx To maxx
+                PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+                PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
                 'Layer 4 *****************************************
-304             If MapData(X, y).Graphic(4).grhindex <> 0 And (FrmMain.mnuVerCapa4.Checked = True) Then
-306                 Call Draw_Grh(MapData(X, y).Graphic(4), ScreenX * 32 + PixelOffsetX, ScreenY * 32 + PixelOffsetY, 1, 1, MapData(X, y).light_value, AlphaTecho, X, y)
+                If MapData(X, y).Graphic(4).grhindex <> 0 And (FrmMain.mnuVerCapa4.Checked = True) Then
+                    Call Draw_Grh(MapData(X, y).Graphic(4), ScreenX * 32 + PixelOffsetX, ScreenY * 32 + PixelOffsetY, 1, 1, MapData(X, y).light_value, AlphaTecho, X, y)
 
                 End If
 
                 '************************************************
-308             If MapData(X, y).TileExit.Map <> 0 And VerTranslados Then
-328                 Grh.grhindex = 3
-330                 Grh.FrameCounter = 1
-332                 Grh.Started = 0
-334                 Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), True, X, y)
+                If MapData(X, y).TileExit.Map <> 0 And VerTranslados Then
+                    Grh.grhindex = 3
+                    Grh.FrameCounter = 1
+                    Grh.Started = 0
+                    Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), True, X, y)
 
                 End If
 
-336             If VerTriggers Then
-338                 If MapData(X, y).Trigger <> 0 Then
+                If VerTriggers Then
+                    If MapData(X, y).Trigger <> 0 Then
 
                         Dim cadena   As String
 
@@ -1406,28 +1469,28 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
                         Dim jj       As Byte
 
-340                     POSX = 0
-342                     cadena = str(MapData(X, y).Trigger)
+                        POSX = 0
+                        cadena = str(MapData(X, y).Trigger)
 
-344                     For jj = 1 To Len(cadena)
-346                         caracter = mid(cadena, jj, 1)
+                        For jj = 1 To Len(cadena)
+                            caracter = mid(cadena, jj, 1)
 
-348                         If IsNumeric(caracter) Then
-350                             Grh.grhindex = caracter + 21452
-352                             Grh.FrameCounter = 1
-354                             Grh.Started = 0
-356                             Call Draw_Grh(Grh, PixelOffsetXTemp - 6 + POSX, PixelOffsetYTemp - 12, 1, 1, TmpRGB(), False, X, y)
-358                             POSX = POSX + 8
+                            If IsNumeric(caracter) Then
+                                Grh.grhindex = caracter + 21452
+                                Grh.FrameCounter = 1
+                                Grh.Started = 0
+                                Call Draw_Grh(Grh, PixelOffsetXTemp - 6 + POSX, PixelOffsetYTemp - 12, 1, 1, TmpRGB(), False, X, y)
+                                POSX = POSX + 8
 
                             End If
 
-360                     Next jj
+                        Next jj
 
                     End If
 
                 End If
 
-362             If Seleccionando Then
+                If Seleccionando Then
 364                 If X >= SeleccionIX And y >= SeleccionIY Then
 366                     If X <= SeleccionFX And y <= SeleccionFY Then
 368                         Engine_Draw_Box PixelOffsetXTemp, PixelOffsetYTemp, 30, 30, D3DColorARGB(75, 0, 200, 100)
@@ -2141,6 +2204,40 @@ Char_Render_Err:
 144     Resume Next
 
 End Sub
+
+Private Function ShouldRenderOverDiagonalChar(ByVal TileX As Integer, ByVal TileY As Integer, Optional ByVal MaxDiagonalDistance As Integer = 4) As Boolean
+
+        On Error GoTo ShouldRenderOverDiagonalChar_Err
+
+        Dim offsetX As Integer
+        Dim targetY As Integer
+        Dim targetX As Integer
+
+100     targetY = TileY + 1
+102     If targetY < YMinMapSize Or targetY > YMaxMapSize Then Exit Function
+
+104     For offsetX = 1 To MaxDiagonalDistance
+106         targetX = TileX + offsetX
+108         If targetX >= XMinMapSize And targetX <= XMaxMapSize Then
+110             If MapData(targetX, targetY).CharIndex <> 0 Then
+112                 ShouldRenderOverDiagonalChar = True
+114                 Exit Function
+                End If
+            End If
+
+116         targetX = TileX - offsetX
+118         If targetX >= XMinMapSize And targetX <= XMaxMapSize Then
+120             If MapData(targetX, targetY).CharIndex <> 0 Then
+122                 ShouldRenderOverDiagonalChar = True
+124                 Exit Function
+                End If
+            End If
+126     Next offsetX
+
+        Exit Function
+ShouldRenderOverDiagonalChar_Err:
+128     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.ShouldRenderOverDiagonalChar", Erl)
+End Function
 
 Public Sub Start()
 
