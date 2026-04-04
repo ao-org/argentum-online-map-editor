@@ -1301,50 +1301,74 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                     '************************************************
                 End With
 
-218             ScreenX = ScreenX + 1
-220         Next X
+214             ScreenX = ScreenX + 1
+216         Next X
 
-222         ScreenY = ScreenY + 1
-224     Next y
+218         ScreenY = ScreenY + 1
+220     Next y
 
-226     ScreenY = minYOffset - TileBufferSize
+222     ScreenY = minYOffset - TileBufferSize
 
-252     For y = miny To maxy
-254         ScreenX = minXOffset - TileBufferSize
+224     For y = miny To maxy
+226         ScreenX = minXOffset - TileBufferSize
 
-256         For X = minx To maxx
-258             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-260             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+228         For X = minx To maxx
+230             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+232             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
                 'Re-draw capa 2 para cubrir diagonales del personaje/NPC
-262             If VerCapa2 And VerNpcs Then
-264                 If MapData(X, y).Graphic(2).grhindex <> 0 Then
-266                     If ShouldRenderOverDiagonalChar(X, y, 4) Then
-268                         Call Draw_Grh(MapData(X, y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, False, X, y)
+234             If VerCapa2 And VerNpcs Then
+236                 If MapData(X, y).Graphic(2).grhindex <> 0 Then
+238                     If ShouldRenderOverDiagonalChar(X, y, 4) Then
+240                         Call Draw_Grh(MapData(X, y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, False, X, y)
                         End If
                     End If
                 End If
 
-270             ScreenX = ScreenX + 1
-272         Next X
+242             ScreenX = ScreenX + 1
+244         Next X
 
-274         ScreenY = ScreenY + 1
-276     Next y
+246         ScreenY = ScreenY + 1
+248     Next y
 
-278     ScreenY = minYOffset - 5
-280     ScreenY = minYOffset - TileBufferSize
+250     ScreenY = minYOffset - 5
+252     ScreenY = minYOffset - TileBufferSize
 
-282     For y = miny To maxy
-284         ScreenX = minXOffset - TileBufferSize
+254     For y = miny To maxy
+256         ScreenX = minXOffset - TileBufferSize
 
-286         For X = minx To maxx
-288             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-290             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+258         For X = minx To maxx
+260             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+262             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
                 'Layer 3 *****************************************
-292             If MapData(X, y).Graphic(3).grhindex <> 0 And VerCapa3 Then
-294                 Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
+264             If MapData(X, y).Graphic(3).grhindex <> 0 And VerCapa3 Then
+266                 Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
 
+                End If
+
+268             ScreenX = ScreenX + 1
+270         Next X
+
+272         ScreenY = ScreenY + 1
+274     Next y
+
+276     ScreenY = minYOffset - TileBufferSize
+
+278     For y = miny To maxy
+280         ScreenX = minXOffset - TileBufferSize
+
+282         For X = minx To maxx
+284             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+286             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+
+                'Refuerzo capa 3 para diagonales (Y+1)
+288             If VerCapa3 And VerNpcs Then
+290                 If MapData(X, y).Graphic(3).grhindex <> 0 Then
+292                     If ShouldRenderOverDiagonalChar(X, y, 4) Then
+294                         Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
+                        End If
+                    End If
                 End If
 
 296             ScreenX = ScreenX + 1
@@ -1362,33 +1386,33 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 312             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 314             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-                'Refuerzo capa 3 para diagonales (Y+1)
-316             If VerCapa3 And VerNpcs Then
-318                 If MapData(X, y).Graphic(3).grhindex <> 0 Then
-320                     If ShouldRenderOverDiagonalChar(X, y, 4) Then
-322                         Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
-                        End If
-                    End If
+                'Char layer **********************************
+316             If MapData(X, y).CharIndex <> 0 And VerNpcs Then
+318                 Call Char_Render(MapData(X, y).CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
+
                 End If
 
-324             ScreenX = ScreenX + 1
-326         Next X
+320             ScreenX = ScreenX + 1
+322         Next X
 
-328         ScreenY = ScreenY + 1
-330     Next y
+324         ScreenY = ScreenY + 1
+326     Next y
 
-332     ScreenY = minYOffset - TileBufferSize
+328     ScreenY = minYOffset - TileBufferSize
 
-334     For y = miny To maxy
-336         ScreenX = minXOffset - TileBufferSize
+330     For y = miny To maxy
+332         ScreenX = minXOffset - TileBufferSize
 
-338         For X = minx To maxx
-340             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-342             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+334         For X = minx To maxx
+336             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+338             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-                'Char layer **********************************
-344             If MapData(X, y).CharIndex <> 0 And VerNpcs Then
-346                 Call Char_Render(MapData(X, y).CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
+340             If MapData(X, y).particle_group > 0 And VerParticulas Then
+342                 If Particle_Group_Check(MapData(X, y).particle_group) Then
+344                     Call Particle_Group_Render(MapData(X, y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
+                    Else
+346                     MapData(X, y).particle_group = 0
+                    End If
 
                 End If
 
@@ -1398,31 +1422,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 352         ScreenY = ScreenY + 1
 354     Next y
 
-356     ScreenY = minYOffset - TileBufferSize
-
-358     For y = miny To maxy
-360         ScreenX = minXOffset - TileBufferSize
-
-362         For X = minx To maxx
-364             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-366             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
-
-368             If MapData(X, y).particle_group > 0 And VerParticulas Then
-370                 If Particle_Group_Check(MapData(X, y).particle_group) Then
-372                     Call Particle_Group_Render(MapData(X, y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
-                    Else
-374                     MapData(X, y).particle_group = 0
-                    End If
-
-                End If
-
-376             ScreenX = ScreenX + 1
-378         Next X
-
-380         ScreenY = ScreenY + 1
-382     Next y
-
-384     ScreenY = minYOffset - 5
+356     ScreenY = minYOffset - 5
 
         Dim TmpRGB(3) As Long
 
@@ -1563,70 +1563,70 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
             Dim dX   As Integer
 
-390         If frmConfigSup.DespMosaic.Value = vbChecked Then
-392             dy = Val(frmConfigSup.DMLargo.Text)
-394             dX = Val(frmConfigSup.DMAncho.Text)
+358         If frmConfigSup.DespMosaic.Value = vbChecked Then
+360             dy = Val(frmConfigSup.DMLargo.Text)
+362             dX = Val(frmConfigSup.DMAncho.Text)
             Else
-396             dy = 0
-398             dX = 0
+364             dy = 0
+366             dX = 0
 
             End If
 
-400         If frmConfigSup.mAncho.Text = "0" Then frmConfigSup.mAncho.Text = "1"
-402         If frmConfigSup.mLargo.Text = "0" Then frmConfigSup.mLargo.Text = "1"
-404         If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
-406             aux = Val(FrmMain.cGrh.Text) + (((SobreY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((SobreX + dX) Mod frmConfigSup.mAncho.Text)
-408             mGrh.grhindex = aux
-410             InitGrh mGrh, aux
-412             Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
+368         If frmConfigSup.mAncho.Text = "0" Then frmConfigSup.mAncho.Text = "1"
+370         If frmConfigSup.mLargo.Text = "0" Then frmConfigSup.mLargo.Text = "1"
+372         If FrmMain.mnuAutoCompletarSuperficies.Checked = False Then
+374             aux = Val(FrmMain.cGrh.Text) + (((SobreY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((SobreX + dX) Mod frmConfigSup.mAncho.Text)
+376             mGrh.grhindex = aux
+378             InitGrh mGrh, aux
+380             Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
             Else
 
-414             For X = 1 To frmConfigSup.mAncho.Text
-416                 For y = 1 To frmConfigSup.mLargo.Text
-418                     aux = Val(FrmMain.cGrh.Text) + (y - 1) * frmConfigSup.mAncho.Text + X - 1
-420                     mGrh.grhindex = aux
-422                     InitGrh mGrh, aux
-424                     Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13 + y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, _
+382             For X = 1 To frmConfigSup.mAncho.Text
+384                 For y = 1 To frmConfigSup.mLargo.Text
+386                     aux = Val(FrmMain.cGrh.Text) + (y - 1) * frmConfigSup.mAncho.Text + X - 1
+388                     mGrh.grhindex = aux
+390                     InitGrh mGrh, aux
+392                     Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13 + y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, _
                                 1).light_value, 0, X, y)
-426                 Next y
-428             Next X
+394                 Next y
+396             Next X
 
             End If
 
         End If
 
-430     ScreenY = minYOffset - 5
-432     TmpRGB(0) = D3DColorARGB(254, 128, 128, 128)
-434     TmpRGB(1) = D3DColorARGB(255, 128, 128, 128)
-436     TmpRGB(2) = D3DColorARGB(255, 128, 128, 128)
-438     TmpRGB(3) = D3DColorARGB(255, 128, 128, 128)
+398     ScreenY = minYOffset - 5
+400     TmpRGB(0) = D3DColorARGB(254, 128, 128, 128)
+402     TmpRGB(1) = D3DColorARGB(255, 128, 128, 128)
+404     TmpRGB(2) = D3DColorARGB(255, 128, 128, 128)
+406     TmpRGB(3) = D3DColorARGB(255, 128, 128, 128)
 
-440     If VerGrilla Then
+408     If VerGrilla Then
 
             Dim A As Byte
 
             Dim b As Byte
 
-442         For A = 0 To 35
-444             For b = 0 To 26
-446                 Call Draw_GrhIndex(2, 32 * A, 32 * b)
+410         For A = 0 To 35
+412             For b = 0 To 26
+414                 Call Draw_GrhIndex(2, 32 * A, 32 * b)
                     '
                     'Engine_Draw_Box 32 * A, 32 * b, 30, 30, D3DColorARGB(10, 255, 255, 255)
-448             Next b
-450         Next A
+416             Next b
+418         Next A
 
         End If
 
-452     If VerMarco Then
-454         Call Draw_GrhIndex(2476, 212, 128)
+420     If VerMarco Then
+422         Call Draw_GrhIndex(2476, 212, 128)
 
         End If
 
         Exit Sub
 RenderScreen_Err:
-456     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RenderScreen", Erl)
+424     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RenderScreen", Erl)
 
-458     Resume Next
+426     Resume Next
 
 End Sub
 
@@ -4114,8 +4114,8 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                     '******************************************
                 End With
 
-202         Next X
-204     Next y
+196         Next X
+198     Next y
 
         If VerBlockeados Then
             For y = 1 To 100
@@ -4139,111 +4139,111 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
             Next y
         End If
 
-206     ToWorldMap2 = True
-208     DoEvents
-210     Call D3DDevice.EndScene
+200     ToWorldMap2 = True
+202     DoEvents
+204     Call D3DDevice.EndScene
 
-212     With srcRect
+206     With srcRect
 
-214         If ConBordes Then
-216             .Left = 0
-218             .Top = 0
-220             .Right = 3200
-222             .Bottom = 3200
+208         If ConBordes Then
+210             .Left = 0
+212             .Top = 0
+214             .Right = 3200
+216             .Bottom = 3200
             Else
-224             .Left = 13 * 32
-226             .Top = 10 * 32
-228             .Right = (100 - 13) * 32
-230             .Bottom = (100 - 10) * 32
+218             .Left = 13 * 32
+220             .Top = 10 * 32
+222             .Right = (100 - 13) * 32
+224             .Bottom = (100 - 10) * 32
 
             End If
 
         End With
 
-232     With destRect
-234         .Left = 0
-236         .Top = 0
+226     With destRect
+228         .Left = 0
+230         .Top = 0
 
-238         If ConBordes Then
-240             .Right = 3200
-242             .Bottom = 3200
+232         If ConBordes Then
+234             .Right = 3200
+236             .Bottom = 3200
             Else
-244             .Right = (100 - 26) * 32
-246             .Bottom = (100 - 20) * 32
+238             .Right = (100 - 26) * 32
+240             .Bottom = (100 - 20) * 32
 
             End If
 
         End With
 
-248     If ConBordes Then
-250         FrmRender.picMap.Width = 1024
-252         FrmRender.picMap.Height = 1024 - 32
+242     If ConBordes Then
+244         FrmRender.picMap.Width = 1024
+246         FrmRender.picMap.Height = 1024 - 32
         Else
 
-254         If FrmRender.OptMapasMundo.Value = True Then
-256             FrmRender.picMap.Width = (100 - 26) * 8
-258             FrmRender.picMap.Height = (100 - 20) * 8
+248         If FrmRender.OptMapasMundo.Value = True Then
+250             FrmRender.picMap.Width = (100 - 26) * 8
+252             FrmRender.picMap.Height = (100 - 20) * 8
 
             End If
 
-260         If FrmRender.OptMinimapasWE.Value = True Then
-262             FrmRender.picMap.Width = (100 - 26) * 0.36
-264             FrmRender.picMap.Height = (100 - 20) * 0.34
+254         If FrmRender.OptMinimapasWE.Value = True Then
+256             FrmRender.picMap.Width = (100 - 26) * 0.36
+258             FrmRender.picMap.Height = (100 - 20) * 0.34
 
             End If
 
-266         If FrmRender.OptMinimapas100.Value = True Then
-268             FrmRender.picMap.Width = (100 - 26) * 1.35
-270             FrmRender.picMap.Height = (100 - 20) * 1.25
+260         If FrmRender.OptMinimapas100.Value = True Then
+262             FrmRender.picMap.Width = (100 - 26) * 1.35
+264             FrmRender.picMap.Height = (100 - 20) * 1.25
 
             End If
 
         End If
 
-272     Call D3DDevice.Present(srcRect, ByVal 0, FrmRender.picMap.hWnd, ByVal 0)
-274     viewport.Width = FrmMain.renderer.ScaleWidth
-276     viewport.Height = FrmMain.renderer.ScaleHeight
-278     viewport.MinZ = 1
-280     viewport.MaxZ = -1
-282     D3DDevice.SetViewport viewport
+266     Call D3DDevice.Present(srcRect, ByVal 0, FrmRender.picMap.hWnd, ByVal 0)
+268     viewport.Width = FrmMain.renderer.ScaleWidth
+270     viewport.Height = FrmMain.renderer.ScaleHeight
+272     viewport.MinZ = 1
+274     viewport.MaxZ = -1
+276     D3DDevice.SetViewport viewport
         '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
         '''''''''''''''''''''''''''''Guardo la imagen''''''''''''''''''''''''''''
         '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-284     Call FrmRender.Capturar_Imagen(FrmRender.picMap, FrmRender.picMap)
+278     Call FrmRender.Capturar_Imagen(FrmRender.picMap, FrmRender.picMap)
 
         'Si no existe la carpeta de MiniMapas, la hacemos.
-286     If Not FileExist(App.Path & "\Render\", vbDirectory) Then
-288         Call MkDir(App.Path & "\Render\")
+280     If Not FileExist(App.Path & "\Render\", vbDirectory) Then
+282         Call MkDir(App.Path & "\Render\")
 
         End If
 
-290     If Not FileExist(App.Path & "\Mapas\", vbDirectory) Then
-292         Call MkDir(App.Path & "\Mapas\")
+284     If Not FileExist(App.Path & "\Mapas\", vbDirectory) Then
+286         Call MkDir(App.Path & "\Mapas\")
 
         End If
 
-294     If Not FileExist(App.Path & "\Recursos\", vbDirectory) Then
-296         Call MkDir(App.Path & "\Recursos\")
+288     If Not FileExist(App.Path & "\Recursos\", vbDirectory) Then
+290         Call MkDir(App.Path & "\Recursos\")
 
         End If
 
-298     If Not FileExist(App.Path & "\Recursos\minimapas\", vbDirectory) Then
-300         Call MkDir(App.Path & "\Recursos\minimapas\")
+292     If Not FileExist(App.Path & "\Recursos\minimapas\", vbDirectory) Then
+294         Call MkDir(App.Path & "\Recursos\minimapas\")
 
         End If
 
-302     If FrmRender.OptMinimapasWE.Value = True Then
-304         SavePicture FrmRender.picMap.Picture, App.Path & "\Render\" & FrmMain.MapPest(4).Caption & ".bmp"
+296     If FrmRender.OptMinimapasWE.Value = True Then
+298         SavePicture FrmRender.picMap.Picture, App.Path & "\Render\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
 
-306     If FrmRender.OptMapasMundo.Value = True Then
-308         SavePicture FrmRender.picMap.Picture, App.Path & "\Mapas\" & FrmMain.MapPest(4).Caption & ".bmp"
+300     If FrmRender.OptMapasMundo.Value = True Then
+302         SavePicture FrmRender.picMap.Picture, App.Path & "\Mapas\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
 
-310     If FrmRender.OptMinimapas100.Value = True Then
-312         SavePicture FrmRender.picMap.Picture, App.Path & "\recursos\minimapas\" & FrmMain.MapPest(4).Caption & ".bmp"
+304     If FrmRender.OptMinimapas100.Value = True Then
+306         SavePicture FrmRender.picMap.Picture, App.Path & "\recursos\minimapas\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
 
