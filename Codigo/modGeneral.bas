@@ -733,21 +733,21 @@ Public Sub ToggleWalkMode()
 118                 UserPos.X = spawnX
 120                 UserPos.y = spawnY
                 Else
-124                 MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
-126                 WalkMode = False
+122                 MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
+124                 WalkMode = False
                     Exit Sub
 
                 End If
 
             End If
 
-128         If LegalPos(UserPos.X, UserPos.y) Then
-130             Call MakeChar(NextOpenChar(), 1, 1, SOUTH, UserPos.X, UserPos.y)
-132             UserCharIndex = MapData(UserPos.X, UserPos.y).CharIndex
-134             FrmMain.mnuModoCaminata.Checked = True
+126         If LegalPos(UserPos.X, UserPos.y) Then
+128             Call MakeChar(NextOpenChar(), 1, 1, SOUTH, UserPos.X, UserPos.y)
+130             UserCharIndex = MapData(UserPos.X, UserPos.y).CharIndex
+132             FrmMain.mnuModoCaminata.Checked = True
             Else
-136             MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
-138             WalkMode = False
+134             MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
+136             WalkMode = False
 
             End If
 

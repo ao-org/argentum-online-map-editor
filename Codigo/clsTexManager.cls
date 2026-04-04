@@ -388,30 +388,30 @@ ContinueFor:
 134     TexList(LRUi).SurfaceEntry(LRUj).FileName = 0
 
         ' Reacomodar la lista
-138     With TexList(LRUi)
+136     With TexList(LRUi)
 
-140         For j = LRUj To .surfaceCount - 1
-142             .SurfaceEntry(j) = .SurfaceEntry(j + 1)
-144         Next j
+138         For j = LRUj To .surfaceCount - 1
+140             .SurfaceEntry(j) = .SurfaceEntry(j + 1)
+142         Next j
 
-146         .surfaceCount = .surfaceCount - 1
+144         .surfaceCount = .surfaceCount - 1
 
-148         If .surfaceCount > 0 Then
-150             ReDim Preserve .SurfaceEntry(1 To .surfaceCount) As SURFACE_ENTRY_DYN
+146         If .surfaceCount > 0 Then
+148             ReDim Preserve .SurfaceEntry(1 To .surfaceCount) As SURFACE_ENTRY_DYN
             Else
-152             Erase .SurfaceEntry
+150             Erase .SurfaceEntry
 
             End If
 
         End With
 
         ' Actualizar memoria disponible
-154     mFreeMemoryBytes = mFreeMemoryBytes + sizeLiberado
-156     RemoveLRU = True
+152     mFreeMemoryBytes = mFreeMemoryBytes + sizeLiberado
+154     RemoveLRU = True
         Exit Function
 RemoveLRU_Err:
-158     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.RemoveLRU", Erl)
+156     Call RegistrarError(Err.Number, Err.Description, "clsTexManager.RemoveLRU", Erl)
 
-160     Resume Next
+158     Resume Next
 
 End Function
