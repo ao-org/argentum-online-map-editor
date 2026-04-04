@@ -624,7 +624,7 @@ Public Sub CargarIndicesDeCuerpos()
 
         Dim BodyKey    As String
 
-        Dim Std        As Byte
+        Dim Std        As Integer
 
         Dim NumCuerpos As Integer
 
