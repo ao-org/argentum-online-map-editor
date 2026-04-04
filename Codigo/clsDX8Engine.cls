@@ -1309,27 +1309,6 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
 226     ScreenY = minYOffset - TileBufferSize
 
-228     For y = miny To maxy
-230         ScreenX = minXOffset - TileBufferSize
-
-232         For X = minx To maxx
-234             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-236             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
-
-                'Char layer **********************************
-238             If MapData(X, y).CharIndex <> 0 And VerNpcs Then
-240                 Call Char_Render(MapData(X, y).CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
-
-                End If
-
-242             ScreenX = ScreenX + 1
-244         Next X
-
-246         ScreenY = ScreenY + 1
-248     Next y
-
-250     ScreenY = minYOffset - TileBufferSize
-
 252     For y = miny To maxy
 254         ScreenX = minXOffset - TileBufferSize
 
@@ -1398,32 +1377,52 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 328         ScreenY = ScreenY + 1
 330     Next y
 
-332     ScreenY = minYOffset - 5
-334     ScreenY = minYOffset - TileBufferSize
+332     ScreenY = minYOffset - TileBufferSize
 
-336     For y = miny To maxy
-338         ScreenX = minXOffset - TileBufferSize
+334     For y = miny To maxy
+336         ScreenX = minXOffset - TileBufferSize
 
-340         For X = minx To maxx
-342             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-344             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+338         For X = minx To maxx
+340             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+342             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-346             If MapData(X, y).particle_group > 0 And VerParticulas Then
-348                 If Particle_Group_Check(MapData(X, y).particle_group) Then
-350                     Call Particle_Group_Render(MapData(X, y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
+                'Char layer **********************************
+344             If MapData(X, y).CharIndex <> 0 And VerNpcs Then
+346                 Call Char_Render(MapData(X, y).CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
+
+                End If
+
+348             ScreenX = ScreenX + 1
+350         Next X
+
+352         ScreenY = ScreenY + 1
+354     Next y
+
+356     ScreenY = minYOffset - TileBufferSize
+
+358     For y = miny To maxy
+360         ScreenX = minXOffset - TileBufferSize
+
+362         For X = minx To maxx
+364             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
+366             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
+
+368             If MapData(X, y).particle_group > 0 And VerParticulas Then
+370                 If Particle_Group_Check(MapData(X, y).particle_group) Then
+372                     Call Particle_Group_Render(MapData(X, y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
                     Else
-352                     MapData(X, y).particle_group = 0
+374                     MapData(X, y).particle_group = 0
                     End If
 
                 End If
 
-354             ScreenX = ScreenX + 1
-356         Next X
+376             ScreenX = ScreenX + 1
+378         Next X
 
-358         ScreenY = ScreenY + 1
-360     Next y
+380         ScreenY = ScreenY + 1
+382     Next y
 
-362     ScreenY = minYOffset - 5
+384     ScreenY = minYOffset - 5
 
         Dim TmpRGB(3) As Long
 
