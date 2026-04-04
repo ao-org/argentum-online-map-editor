@@ -201,7 +201,7 @@ Public Type GrhData
 
     sX As Integer
     sY As Integer
-    FileNum As Long
+    fileNum As Long
     pixelWidth As Integer
     pixelHeight As Integer
     TileWidth As Single
@@ -254,6 +254,7 @@ Public CascoAnimData()  As HeadData
 Public Type BodyData
 
     Walk(E_Heading.NORTH To E_Heading.WEST) As Grh
+    BodyOffset As Position
     HeadOffset As Position
 
 End Type
@@ -474,6 +475,8 @@ End Type
 Public Type tIndiceCuerpo
 
     Body(1 To 4) As Long
+    BodyOffsetX As Integer
+    BodyOffsetY As Integer
     HeadOffsetX As Integer
     HeadOffsetY As Integer
 

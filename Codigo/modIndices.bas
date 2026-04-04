@@ -658,6 +658,8 @@ Public Sub CargarIndicesDeCuerpos()
 116     For i = 1 To NumCuerpos
 118         BodyKey = "BODY" & i
 120         Std = Val(Loader.GetValue(BodyKey, "Std"))
+            BodyData(i).BodyOffset.X = Val(Loader.GetValue(BodyKey, "BodyOffsetX"))
+            BodyData(i).BodyOffset.y = Val(Loader.GetValue(BodyKey, "BodyOffsetY"))
 122         BodyData(i).HeadOffset.X = Val(Loader.GetValue(BodyKey, "HeadOffsetX"))
 124         BodyData(i).HeadOffset.y = Val(Loader.GetValue(BodyKey, "HeadOffsetY"))
 

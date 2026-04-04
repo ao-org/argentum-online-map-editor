@@ -2180,14 +2180,14 @@ Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, 
 128             colorz(3) = MapData(X, y).light_value(3)
 
 130             If .Body.Walk(.Heading).grhindex Then
-132                 Call Draw_Grh(.Body.Walk(.Heading), PixelOffsetX, PixelOffsetY, 1, 1, MapData(X, y).light_value, False, X, y)
+132                 Call Draw_Grh(.Body.Walk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
 
-134                 If .Head.Head(.Heading).grhindex Then Call Draw_Grh(.Head.Head(.Heading), PixelOffsetX + .Body.HeadOffset.X, PixelOffsetY + .Body.HeadOffset.y, 1, 0, MapData(X, _
+134                 If .Head.Head(.Heading).grhindex Then Call Draw_Grh(.Head.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.y + .Body.HeadOffset.y, 1, 0, MapData(X, _
                             y).light_value, False, X, y)
-136                 If .Casco.Head(.Heading).grhindex Then Call Draw_Grh(.Casco.Head(.Heading), PixelOffsetX + .Body.HeadOffset.X, PixelOffsetY + .Body.HeadOffset.y, 1, 0, MapData( _
+136                 If .Casco.Head(.Heading).grhindex Then Call Draw_Grh(.Casco.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.y + .Body.HeadOffset.y, 1, 0, MapData( _
                             X, y).light_value, False, X, y)
-138                 If .Arma.WeaponWalk(.Heading).grhindex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), PixelOffsetX, PixelOffsetY, 1, 1, MapData(X, y).light_value, False, X, y)
-140                 If .Escudo.ShieldWalk(.Heading).grhindex Then Call Draw_Grh(.Escudo.ShieldWalk(.Heading), PixelOffsetX, PixelOffsetY, 1, 1, MapData(X, y).light_value, False, X, y)
+138                 If .Arma.WeaponWalk(.Heading).grhindex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
+140                 If .Escudo.ShieldWalk(.Heading).grhindex Then Call Draw_Grh(.Escudo.ShieldWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
 
                     'Draw name over head
                 End If
