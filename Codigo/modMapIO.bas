@@ -402,7 +402,7 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 244     Close FreeFileMap
         'Close .inf file
 246     Close FreeFileInf
-248     Call Pestaña(SaveAs)
+248     Call Pestania(SaveAs)
         'write .dat file
 250     SaveAs = Left$(SaveAs, Len(SaveAs) - 4) & ".dat"
 252     MapInfo_Guardar SaveAs
@@ -806,7 +806,7 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
         'Close files
 272     Close FreeFileMap
 274     Close FreeFileInf
-276     Call Pestaña(Map)
+276     Call Pestania(Map)
 278     Call DibujarMiniMapa
 280     engine.Light_Render_All
 282     bRefreshRadar = True ' Radar
@@ -1027,3 +1027,100 @@ Public Sub MapInfo_Actualizar()
 114     frmMapInfo.chkMapResuSinEfecto.Value = MapInfo.ResuSinEfecto
 
 End Sub
+''
+' Calcula la orden de Pestanas
+'
+' @param Map Especifica path del mapa
+Public Sub Pestania(ByVal Map As String)
+
+        '*************************************************
+        'Author: ^[GS]^
+        'Last modified: 28/05/06
+        '*************************************************
+        On Error GoTo Pestanas_Err
+
+        Dim loopc As Integer
+
+100     If FormatoIAO Then
+
+102         For loopc = Len(Map) To 1 Step -1
+
+104             If mid(Map, loopc, 1) = "\" Then
+106                 PATH_Save = Left(Map, loopc)
+                    Exit For
+
+                End If
+
+            Next
+108         Map = Right(Map, Len(Map) - (Len(PATH_Save)))
+
+110         For loopc = Len(Left(Map, Len(Map) - 4)) To 1 Step -1
+
+112             If IsNumeric(mid(Left(Map, Len(Map) - 4), loopc, 1)) = False Then
+114                 NumMap_Save = Right(Left(Map, Len(Map) - 4), Len(Left(Map, Len(Map) - 4)) - loopc)
+116                 NameMap_Save = Left(Map, loopc)
+                    Exit For
+
+                End If
+
+            Next
+
+118         For loopc = (NumMap_Save - 4) To (NumMap_Save + 8)
+
+120             If FileExist(PATH_Save & NameMap_Save & loopc & ".csm", vbArchive) = True Then
+122                 FrmMain.MapPest(loopc - NumMap_Save + 4).visible = True
+124                 FrmMain.MapPest(loopc - NumMap_Save + 4).Enabled = True
+126                 FrmMain.MapPest(loopc - NumMap_Save + 4).Caption = NameMap_Save & loopc
+                Else
+128                 FrmMain.MapPest(loopc - NumMap_Save + 4).visible = False
+
+                End If
+
+            Next
+        Else
+
+130         For loopc = Len(Map) To 1 Step -1
+
+132             If mid(Map, loopc, 1) = "\" Then
+134                 PATH_Save = Left(Map, loopc)
+                    Exit For
+
+                End If
+
+            Next
+136         Map = Right(Map, Len(Map) - (Len(PATH_Save)))
+
+138         For loopc = Len(Left(Map, Len(Map) - 4)) To 1 Step -1
+
+140             If IsNumeric(mid(Left(Map, Len(Map) - 4), loopc, 1)) = False Then
+142                 NumMap_Save = Right(Left(Map, Len(Map) - 4), Len(Left(Map, Len(Map) - 4)) - loopc)
+144                 NameMap_Save = Left(Map, loopc)
+                    Exit For
+
+                End If
+
+            Next
+
+146         For loopc = (NumMap_Save - 4) To (NumMap_Save + 8)
+
+148             If FileExist(PATH_Save & NameMap_Save & loopc & ".map", vbArchive) = True Then
+150                 FrmMain.MapPest(loopc - NumMap_Save + 4).visible = True
+152                 FrmMain.MapPest(loopc - NumMap_Save + 4).Enabled = True
+154                 FrmMain.MapPest(loopc - NumMap_Save + 4).Caption = NameMap_Save & loopc
+                Else
+156                 FrmMain.MapPest(loopc - NumMap_Save + 4).visible = False
+
+                End If
+
+            Next
+
+        End If
+
+        Exit Sub
+Pestanas_Err:
+158     Call RegistrarError(Err.Number, Err.Description, "modMapIO.Pestanas", Erl)
+
+160     Resume Next
+
+End Sub
+

@@ -427,7 +427,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 332     Call CargarVariables
 334     FrmMain.TxtMidi.Text = MapDat.music_numberLow
 336     Load_Map_Data_CSM = True
-338     Call Pestañas(MapRoute)
+338     Call Pestania(MapRoute)
 340     Call DibujarMiniMapa
 342     engine.Light_Render_All
 344     bRefreshRadar = True ' Radar
@@ -697,7 +697,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 308     Call CargarVariables
 310     FrmMain.TxtMidi.Text = MapDat.music_numberLow
 312     Load_Map_Data_CSM_Fast = True
-        'Call Pestañas(MapRoute)
+        'Call Pestania(MapRoute)
 314     Call DibujarMiniMapa
 316     engine.Light_Render_All
 318     bRefreshRadar = True ' Radar
@@ -1315,7 +1315,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 304     Call CargarVariables
         'FrmMain.TxtMidi.Text = MapDat.music_numberLow
 306     Load_Map_Data_CSM_Fast_ConBloqueosViejos = True
-        'Call Pestañas(MapRoute)
+        'Call Pestania(MapRoute)
         'Call DibujarMiniMapa
         'engine.Light_Render_All
 308     bRefreshRadar = True ' Radar
