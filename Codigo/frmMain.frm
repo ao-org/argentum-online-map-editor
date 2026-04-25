@@ -5987,6 +5987,27 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '    End If
 100     If Shift = 0 And Not ShouldBypassGlobalNumericShortcuts Then
 
+            If MostrarNpcDesc = True And MostrarNpcDescBody > 0 Then
+                Select Case KeyCode
+                    Case vbKeyUp
+                        AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyRight
+                        AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyDown
+                        AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyLeft
+                        AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                        KeyCode = 0
+                        Exit Sub
+                End Select
+            End If
+
 102         Select Case KeyCode
 
                 Case vbKey1, vbKeyNumpad1
@@ -9269,26 +9290,32 @@ Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single,
         On Error GoTo renderer_MouseDown_Err
 
 100     If Not MapaCargado Then Exit Sub
-102     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
+102     MouseX = X
+103     MouseY = y
+104     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
 
         'If Shift = 1 And Button = 2 Then PegarSeleccion tX, tY: Exit Sub
-104     If Shift = 1 And Button = 1 Then
-106         Seleccionando = True
-108         SeleccionIX = tX '+ UserPos.X
-110         SeleccionIY = tY '+ UserPos.Y
-112         cmdInformacionDelMapa.Caption = "Crear Nueva Zona"
+106     If Shift = 1 And Button = 1 Then
+108         Seleccionando = True
+110         SeleccionIX = tX '+ UserPos.X
+112         SeleccionIY = tY '+ UserPos.Y
+114         cmdInformacionDelMapa.Caption = "Crear Nueva Zona"
         Else
-            If Button <> vbRightButton Then MostrarNpcDesc = False
-114         ClickEdit Button, tX, tY
-116         cmdInformacionDelMapa.Caption = "Información de Zonas"
+            If Button <> vbRightButton Then
+                MostrarNpcDesc = False
+                AjustandoNpcDescOffset = False
+            End If
+116         ClickEdit Button, tX, tY
+            AjustandoNpcDescOffset = (Button = vbRightButton And MostrarNpcDesc = True)
+118         cmdInformacionDelMapa.Caption = "Información de Zonas"
 
         End If
 
         Exit Sub
 renderer_MouseDown_Err:
-118     Call RegistrarError(Err.Number, Err.Description, "FrmMain.renderer_MouseDown", Erl)
+120     Call RegistrarError(Err.Number, Err.Description, "FrmMain.renderer_MouseDown", Erl)
 
-120     Resume Next
+122     Resume Next
 
 End Sub
 
@@ -9349,7 +9376,6 @@ Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single,
 
 150         If tX = 0 Then Exit Sub
 152         If tY = 0 Then Exit Sub
-            If Button = 0 Then MostrarNpcDesc = False
 154         If tX = LastX And tY = LastY Then Exit Sub
 156         ClickEdit Button, tX, tY
 158         LastX = tX
@@ -9367,7 +9393,7 @@ End Sub
 
 Private Sub renderer_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
 
-        MostrarNpcDesc = False
+        AjustandoNpcDescOffset = MostrarNpcDesc
 
 End Sub
 

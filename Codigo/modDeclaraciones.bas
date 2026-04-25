@@ -323,6 +323,8 @@ Public MostrarNpcDescTitulo As String
 Public MostrarNpcDescX As Byte
 Public MostrarNpcDescY As Byte
 Public MostrarNpcDescBody As Integer
+Public AjustandoNpcDescOffset As Boolean
+Public dLastNpcDescAjuste As Double
 
 Public Type ObjData
 

@@ -1209,8 +1209,6 @@ Public Sub Render()
 
                 Dim CharScreenY   As Long
 
-                Dim ScrollOffsetY As Long
-
                 Dim HeadOffsetY   As Long
 
                 TextoDesc = FormatearDescripcionNPC(MostrarNpcDescTexto, 20)
@@ -1226,14 +1224,8 @@ Public Sub Render()
                 CharScreenX = ((MostrarNpcDescX - UserPos.X + 18) * 32) + BodyData(MostrarNpcDescBody).BodyOffset.X + BodyData(MostrarNpcDescBody).HeadOffset.X
                 CharScreenY = ((MostrarNpcDescY - UserPos.y + 13) * 32)
 
-                If HeadOffsetY = 0 Then
-                    ScrollOffsetY = -((-32) \ 2)
-                Else
-                    ScrollOffsetY = -(HeadOffsetY \ 2)
-                End If
-
                 PosXDesc = CharScreenX + 14 - (AnchoDesc \ 2)
-                PosYDesc = CharScreenY + HeadOffsetY - AltoDesc + ScrollOffsetY
+                PosYDesc = CharScreenY + HeadOffsetY - AltoDesc - 16
 
                 Text_Render font_list(1), TextoDesc, PosYDesc, PosXDesc, AnchoDesc, AltoDesc + 2, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
             End If

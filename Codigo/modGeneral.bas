@@ -145,6 +145,7 @@ Public Sub CheckKeys()
         On Error GoTo CheckKeys_Err
 
 100     If HotKeysAllow = False Then Exit Sub
+        If MostrarNpcDesc = True And MostrarNpcDescBody > 0 Then Exit Sub
 102     If GetKeyState(vbKeyUp) < 0 Then
 104         If UserPos.y < 1 Then Exit Sub ' 15
 106         If LegalPos(UserPos.X, UserPos.y - 1) And WalkMode = True Then
@@ -224,6 +225,87 @@ CheckKeys_Err:
 192     Resume Next
 
 End Sub
+
+Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Integer, ByVal DeltaY As Integer)
+
+        On Error GoTo AjustarOffsetBodyNPC_Err
+
+        Dim BodyKey    As String
+
+        Dim ArchivoDat As String
+
+        If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
+        BodyData(BodyIndex).HeadOffset.X = BodyData(BodyIndex).HeadOffset.X + DeltaX
+        BodyData(BodyIndex).HeadOffset.y = BodyData(BodyIndex).HeadOffset.y + DeltaY
+        BodyKey = "BODY" & BodyIndex
+        ArchivoDat = ObtenerRutaCuerposDat()
+        Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyIndex).HeadOffset.X))
+        Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyIndex).HeadOffset.y))
+        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.y & " (" & ArchivoDat & ")"
+        Exit Sub
+AjustarOffsetBodyNPC_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarOffsetBodyNPC", Erl)
+
+        Resume Next
+
+End Sub
+
+Private Function ObtenerRutaCuerposDat() As String
+
+        On Error GoTo ObtenerRutaCuerposDat_Err
+
+        Dim Ruta As String
+
+        #If Compresion = 1 Then
+            Ruta = Windows_Temp_Dir & "cuerpos.dat"
+            If LenB(Dir$(Ruta)) <> 0 Then
+                ObtenerRutaCuerposDat = Ruta
+                Exit Function
+            End If
+        #End If
+
+        Ruta = App.Path & "\..\..\Recursos\init\cuerpos.dat"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaCuerposDat = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\..\..\Recursos\INIT\cuerpos.dat"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaCuerposDat = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\..\Recursos\init\cuerpos.dat"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaCuerposDat = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\Recursos\init\cuerpos.dat"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaCuerposDat = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\..\Recursos\INIT\cuerpos.dat"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaCuerposDat = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\Recursos\INIT\cuerpos.dat"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaCuerposDat = Ruta
+            Exit Function
+        End If
+
+        ObtenerRutaCuerposDat = App.Path & "\..\Recursos\init\cuerpos.dat"
+        Exit Function
+ObtenerRutaCuerposDat_Err:
+        ObtenerRutaCuerposDat = App.Path & "\..\Recursos\init\cuerpos.dat"
+
+End Function
 
 Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) As String
 
