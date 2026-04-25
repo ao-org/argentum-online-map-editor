@@ -1210,6 +1210,7 @@ Public Sub Render()
                 Dim CharScreenY   As Long
 
                 Dim HeadOffsetY   As Long
+                Dim AjusteDescX   As Long
 
                 TextoDesc = FormatearDescripcionNPC(MostrarNpcDescTexto, 20)
 
@@ -1221,10 +1222,11 @@ Public Sub Render()
                 If AltoDesc < 14 Then AltoDesc = 14
 
                 HeadOffsetY = BodyData(MostrarNpcDescBody).HeadOffset.y
+                AjusteDescX = -6 ' negativo = mueve el texto a la izquierda
                 CharScreenX = ((MostrarNpcDescX - UserPos.X + 18) * 32) + BodyData(MostrarNpcDescBody).BodyOffset.X + BodyData(MostrarNpcDescBody).HeadOffset.X
                 CharScreenY = ((MostrarNpcDescY - UserPos.y + 13) * 32)
 
-                PosXDesc = CharScreenX + 14 - (AnchoDesc \ 2)
+                PosXDesc = CharScreenX + 14 - (AnchoDesc \ 2) + AjusteDescX
                 PosYDesc = CharScreenY + HeadOffsetY - AltoDesc - 16
 
                 Text_Render font_list(1), TextoDesc, PosYDesc, PosXDesc, AnchoDesc, AltoDesc + 2, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
