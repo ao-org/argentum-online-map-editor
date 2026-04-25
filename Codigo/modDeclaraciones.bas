@@ -61,9 +61,9 @@ Public AmbienteNoche         As Integer
 
 Public ColorAmb              As Long
 
-Public Const MSGMod          As String = " há sido modificado." & vbCrLf & "Si no lo guardas perderas todos los cambios ¿Deseas guardarlo?"
+Public Const MSGMod          As String = " hÃ¡ sido modificado." & vbCrLf & "Si no lo guardas perderas todos los cambios Â¿Deseas guardarlo?"
 
-Public Const MSGDang         As String = "CUIDADO! Este comando puede arruinar el mapa." & vbCrLf & "¿Estas seguro que desea continuar?"
+Public Const MSGDang         As String = "CUIDADO! Este comando puede arruinar el mapa." & vbCrLf & "Â¿Estas seguro que desea continuar?"
 
 Public Const ENDL            As String * 2 = vbCrLf
 
@@ -298,6 +298,7 @@ Public SupData() As SupData
 Public Type NpcData
 
     Name As String
+    Desc As String
     Body As Integer
     Head As Integer
     Heading As Byte
@@ -316,6 +317,12 @@ Public NumNPCs   As Long
 
 'Public NumNPCsHOST As Integer
 Public NpcData() As NpcData
+Public MostrarNpcDesc As Boolean
+Public MostrarNpcDescTexto As String
+Public MostrarNpcDescTitulo As String
+Public MostrarNpcDescX As Byte
+Public MostrarNpcDescY As Byte
+Public MostrarNpcDescBody As Integer
 
 Public Type ObjData
 

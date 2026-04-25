@@ -516,6 +516,108 @@ Text_Render_ext_Err:
 
 End Sub
 
+Private Function ContarLineas(ByVal Texto As String) As Long
+
+        Dim p As Long
+
+        ContarLineas = 1
+
+        p = InStr(1, Texto, vbCrLf)
+
+        Do While p > 0
+            ContarLineas = ContarLineas + 1
+            p = InStr(p + 2, Texto, vbCrLf)
+        Loop
+
+End Function
+
+Private Function FormatearDescripcionNPC(ByVal Texto As String, ByVal MaxChars As Long) As String
+
+        Dim i           As Long
+
+        Dim c           As String
+
+        Dim ContadorE   As Long
+
+        If MaxChars < 1 Then MaxChars = 1
+
+        Texto = Replace(Texto, vbCrLf, vbLf)
+
+        For i = 1 To Len(Texto)
+
+            c = Mid$(Texto, i, 1)
+
+            If c = vbLf Then
+                If Right$(FormatearDescripcionNPC, 2) <> vbCrLf Then
+                    FormatearDescripcionNPC = FormatearDescripcionNPC & vbCrLf
+                End If
+
+                ContadorE = 0
+                GoTo Continuar
+
+            End If
+
+            If c = " " Then
+                If ContadorE >= MaxChars Then
+                    If Right$(FormatearDescripcionNPC, 2) <> vbCrLf Then
+                        FormatearDescripcionNPC = FormatearDescripcionNPC & vbCrLf
+                    End If
+
+                    ContadorE = 0
+                Else
+                    FormatearDescripcionNPC = FormatearDescripcionNPC & c
+                    ContadorE = ContadorE + 1
+                End If
+            Else
+                FormatearDescripcionNPC = FormatearDescripcionNPC & c
+                ContadorE = ContadorE + 1
+            End If
+
+Continuar:
+        Next i
+
+        FormatearDescripcionNPC = Trim$(FormatearDescripcionNPC)
+
+End Function
+
+Private Function MedirAnchoTexto(ByVal Texto As String) As Long
+
+        Dim TextRect As RECT
+
+        If LenB(Texto) = 0 Then
+            MedirAnchoTexto = 0
+            Exit Function
+
+        End If
+
+        TextRect.Top = 0
+        TextRect.Left = 0
+        TextRect.Bottom = 0
+        TextRect.Right = 0
+
+        D3DX.DrawText font_list(1), &HFFFFFFFF, Texto, TextRect, DT_TOP Or DT_LEFT Or &H400
+
+        MedirAnchoTexto = TextRect.Right - TextRect.Left
+
+End Function
+
+Private Function MedirAnchoMaximoLinea(ByVal Texto As String) As Long
+
+        Dim Lineas() As String
+
+        Dim i        As Long
+
+        Dim w        As Long
+
+        Lineas = Split(Texto, vbCrLf)
+
+        For i = LBound(Lineas) To UBound(Lineas)
+            w = MedirAnchoTexto(Lineas(i))
+            If w > MedirAnchoMaximoLinea Then MedirAnchoMaximoLinea = w
+        Next i
+
+End Function
+
 Private Sub Font_Make(ByVal font_index As Long, ByVal Style As String, ByVal bold As Boolean, ByVal italic As Boolean, ByVal Size As Long)
 
         On Error GoTo Font_Make_Err
@@ -1090,8 +1192,54 @@ Public Sub Render()
 126     Text_Render font_list(1), SeleccionAncho & "," & SeleccionAlto, 30, 10, 70, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
 128     Text_Render font_list(1), SeleccionFX - SeleccionIX + 1 & "," & SeleccionFY - SeleccionIY + 1, 40, 10, 70, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
 130     Text_Render font_list(1), "Ultimo Click: X: " & UltimoClickX & " Y: " & UltimoClickY, 20, 10, 150, 20, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
-132     D3DDevice.EndScene
-134     D3DDevice.Present RE, ByVal 0, FrmMain.renderer.hWnd, ByVal 0
+        If MostrarNpcDesc = True Then
+            If MostrarNpcDescBody > 0 And MostrarNpcDescBody <= UBound(BodyData) Then
+
+                Dim TextoDesc As String
+
+                Dim AnchoDesc     As Long
+
+                Dim AltoDesc      As Long
+
+                Dim PosXDesc      As Long
+
+                Dim PosYDesc      As Long
+
+                Dim CharScreenX   As Long
+
+                Dim CharScreenY   As Long
+
+                Dim ScrollOffsetY As Long
+
+                Dim HeadOffsetY   As Long
+
+                TextoDesc = FormatearDescripcionNPC(MostrarNpcDescTexto, 20)
+
+                AnchoDesc = MedirAnchoMaximoLinea(TextoDesc)
+                If AnchoDesc < 120 Then AnchoDesc = 120
+                If AnchoDesc > 140 Then AnchoDesc = 140
+
+                AltoDesc = ContarLineas(TextoDesc) * 14
+                If AltoDesc < 14 Then AltoDesc = 14
+
+                HeadOffsetY = BodyData(MostrarNpcDescBody).HeadOffset.y
+                CharScreenX = ((MostrarNpcDescX - UserPos.X + 18) * 32) + BodyData(MostrarNpcDescBody).BodyOffset.X + BodyData(MostrarNpcDescBody).HeadOffset.X
+                CharScreenY = ((MostrarNpcDescY - UserPos.y + 13) * 32)
+
+                If HeadOffsetY = 0 Then
+                    ScrollOffsetY = -((-32) \ 2)
+                Else
+                    ScrollOffsetY = -(HeadOffsetY \ 2)
+                End If
+
+                PosXDesc = CharScreenX + 14 - (AnchoDesc \ 2)
+                PosYDesc = CharScreenY + HeadOffsetY - AltoDesc + ScrollOffsetY
+
+                Text_Render font_list(1), TextoDesc, PosYDesc, PosXDesc, AnchoDesc, AltoDesc + 2, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
+            End If
+        End If
+134     D3DDevice.EndScene
+135     D3DDevice.Present RE, ByVal 0, FrmMain.renderer.hWnd, ByVal 0
 136     lFrameLimiter = GetTickCount
 138     FramesPerSecCounter = FramesPerSecCounter + 1
 140     timerElapsedTime = GetElapsedTime()

@@ -9278,6 +9278,7 @@ Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single,
 110         SeleccionIY = tY '+ UserPos.Y
 112         cmdInformacionDelMapa.Caption = "Crear Nueva Zona"
         Else
+            If Button <> vbRightButton Then MostrarNpcDesc = False
 114         ClickEdit Button, tX, tY
 116         cmdInformacionDelMapa.Caption = "Información de Zonas"
 
@@ -9348,6 +9349,7 @@ Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single,
 
 150         If tX = 0 Then Exit Sub
 152         If tY = 0 Then Exit Sub
+            If Button = 0 Then MostrarNpcDesc = False
 154         If tX = LastX And tY = LastY Then Exit Sub
 156         ClickEdit Button, tX, tY
 158         LastX = tX
@@ -9360,6 +9362,12 @@ renderer_MouseMove_Err:
 162     Call RegistrarError(Err.Number, Err.Description, "FrmMain.renderer_MouseMove", Erl)
 
 164     Resume Next
+
+End Sub
+
+Private Sub renderer_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
+
+        MostrarNpcDesc = False
 
 End Sub
 
