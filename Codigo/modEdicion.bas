@@ -782,7 +782,7 @@ Sub ModificarMapa(X As Integer, y As Integer)
                 End If
 
                 ' Modificaciones para otros valores de grhindex
-                ' Agrega aquí las modificaciones correspondientes para cada valor de grhindex
+                ' Agrega aquÃ­ las modificaciones correspondientes para cada valor de grhindex
 580         Case Else
 
                 ' No se realizan modificaciones para otros valores de grhindex
@@ -1570,7 +1570,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
         'Right
 110     If Button = vbRightButton Then
             ' Posicion
-112         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & ENDL & "Posición " & tX & "," & tY
+112         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & ENDL & "PosiciÃ³n " & tX & "," & tY
 
             ' Bloqueos
 114         If MapData(tX, tY).Blocked > 0 Then FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (BLOQ)"
@@ -1596,6 +1596,17 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 134                 FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (NPC: " & MapData(tX, tY).npcIndex & " - " & NpcData(MapData(tX, tY).npcIndex).Name & ")"
 
                 End If
+
+                MostrarNpcDesc = LenB(NpcData(MapData(tX, tY).npcIndex).Desc) <> 0
+                MostrarNpcDescTitulo = Split(NpcData(MapData(tX, tY).npcIndex).Name, " <")(0)
+                MostrarNpcDescTexto = NpcData(MapData(tX, tY).npcIndex).Desc
+                MostrarNpcDescX = tX
+                MostrarNpcDescY = tY
+                MostrarNpcDescBody = NpcData(MapData(tX, tY).npcIndex).Body
+            Else
+                MostrarNpcDesc = False
+                MostrarNpcDescTitulo = ""
+                MostrarNpcDescTexto = ""
 
             End If
 
