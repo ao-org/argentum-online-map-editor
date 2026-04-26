@@ -250,6 +250,66 @@ AjustarOffsetBodyNPC_Err:
 
 End Sub
 
+Public Sub MoverNpcSeleccionadoDesc(ByVal DeltaX As Integer, ByVal DeltaY As Integer)
+
+        On Error GoTo MoverNpcSeleccionadoDesc_Err
+
+        Dim SourceX As Integer
+        Dim SourceY As Integer
+        Dim DestX   As Integer
+        Dim DestY   As Integer
+        Dim NpcIx   As Integer
+        Dim Body    As Integer
+        Dim Head    As Integer
+        Dim Heading As Byte
+
+        If MostrarNpcDesc = False Then Exit Sub
+
+        SourceX = MostrarNpcDescX
+        SourceY = MostrarNpcDescY
+        DestX = SourceX + DeltaX
+        DestY = SourceY + DeltaY
+
+        If DestX < XMinMapSize Or DestX > XMaxMapSize Then Exit Sub
+        If DestY < YMinMapSize Or DestY > YMaxMapSize Then Exit Sub
+
+        NpcIx = MapData(SourceX, SourceY).npcIndex
+        If NpcIx <= 0 Then
+            MostrarNpcDesc = False
+            Exit Sub
+        End If
+
+        If (MapData(DestX, DestY).Blocked And &HF) <> 0 Then Exit Sub
+        If MapData(DestX, DestY).CharIndex > 0 Then Exit Sub
+        If MapData(DestX, DestY).npcIndex > 0 Then Exit Sub
+
+        modEdicion.Deshacer_Add "Mover NPC"
+
+        If MapData(SourceX, SourceY).CharIndex > 0 Then
+            EraseChar MapData(SourceX, SourceY).CharIndex
+        End If
+
+        MapData(SourceX, SourceY).npcIndex = 0
+        MapData(SourceX, SourceY).CharIndex = 0
+
+        MapData(DestX, DestY).npcIndex = NpcIx
+        Body = NpcData(NpcIx).Body
+        Head = NpcData(NpcIx).Head
+        Heading = NpcData(NpcIx).Heading
+        MakeChar NextOpenChar(), Body, Head, Heading, DestX, DestY
+
+        MostrarNpcDescX = DestX
+        MostrarNpcDescY = DestY
+        FrmMain.StatTxt.Text = "NPC movido a " & DestX & "," & DestY & " (Ctrl + Flechas para mover, Flechas para offset)"
+
+        Exit Sub
+MoverNpcSeleccionadoDesc_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.MoverNpcSeleccionadoDesc", Erl)
+
+        Resume Next
+
+End Sub
+
 Private Function ObtenerRutaCuerposDat() As String
 
         On Error GoTo ObtenerRutaCuerposDat_Err
