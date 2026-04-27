@@ -5988,7 +5988,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '    End If
 100     If Not ShouldBypassGlobalNumericShortcuts Then
 
-            If MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0 Or KeyCode = vbKeyAdd Or KeyCode = vbKeySubtract Or KeyCode = 187 Or KeyCode = 189) Then
+            If MostrarNpcDesc = True And (Shift = 0 Or (Shift And vbCtrlMask) <> 0 Or KeyCode = vbKeyAdd Or KeyCode = vbKeySubtract Or KeyCode = 187 Or KeyCode = 189) Then
                 Select Case KeyCode
                     Case vbKeyUp
                         If (Shift And vbCtrlMask) <> 0 Then
@@ -5998,10 +5998,12 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
                             BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0)
-                            If BloquearAjusteOffset Then
-                                StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
-                            Else
-                                AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
+                            If MostrarNpcDescBody > 0 Then
+                                If BloquearAjusteOffset Then
+                                    StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
+                                Else
+                                    AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
+                                End If
                             End If
                         End If
                         KeyCode = 0
@@ -6014,10 +6016,12 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
                             BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0)
-                            If BloquearAjusteOffset Then
-                                StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
-                            Else
-                                AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                            If MostrarNpcDescBody > 0 Then
+                                If BloquearAjusteOffset Then
+                                    StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
+                                Else
+                                    AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                                End If
                             End If
                         End If
                         KeyCode = 0
@@ -6030,10 +6034,12 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
                             BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0)
-                            If BloquearAjusteOffset Then
-                                StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
-                            Else
-                                AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
+                            If MostrarNpcDescBody > 0 Then
+                                If BloquearAjusteOffset Then
+                                    StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
+                                Else
+                                    AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
+                                End If
                             End If
                         End If
                         KeyCode = 0
@@ -6046,30 +6052,32 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
                             BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0)
-                            If BloquearAjusteOffset Then
-                                StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
-                            Else
-                                AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                            If MostrarNpcDescBody > 0 Then
+                                If BloquearAjusteOffset Then
+                                    StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
+                                Else
+                                    AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                                End If
                             End If
                         End If
                         KeyCode = 0
                         Exit Sub
                     Case vbKeyAdd
-                        AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
+                        If MostrarNpcDescBody > 0 Then AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
                         KeyCode = 0
                         Exit Sub
                     Case 187
                         If (Shift And vbShiftMask) <> 0 Then
-                            AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
+                            If MostrarNpcDescBody > 0 Then AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
                             KeyCode = 0
                             Exit Sub
                         End If
                     Case vbKeySubtract
-                        AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
+                        If MostrarNpcDescBody > 0 Then AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
                         KeyCode = 0
                         Exit Sub
                     Case 189
-                        AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
+                        If MostrarNpcDescBody > 0 Then AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
                         KeyCode = 0
                         Exit Sub
                 End Select

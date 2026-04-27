@@ -1209,28 +1209,76 @@ Public Sub Render()
 
                 Dim CharScreenY   As Long
 
+                Dim AnchoCentro   As Long
+                Dim BaseXDesc     As Long
+                Dim BaseYDesc     As Long
                 Dim HeadOffsetY   As Long
-                Dim AjusteDescX   As Long
+                Dim HeadOffsetX   As Long
+                Dim DeltaOffsetX  As Long
+                Dim DeltaOffsetY  As Long
+                Dim TextoDescBody As String
+                Dim ColorTextoDesc As Long
+                Dim NpcSeleccionado As Integer
+                Dim BodyOffsetSource As Integer
 
-                TextoDesc = FormatearDescripcionNPC(MostrarNpcDescTexto, 20)
+                TextoDescBody = FormatearDescripcionNPC(MostrarNpcDescTexto, 20)
+                TextoDesc = TextoDescBody
+                If MostrarNpcDescTexto = "200" Then
+                    ColorTextoDesc = &HFFFF3C3C
+                Else
+                    ColorTextoDesc = &HFFFFFFFF
+                End If
 
-                AnchoDesc = MedirAnchoMaximoLinea(TextoDesc)
+                AnchoCentro = MedirAnchoMaximoLinea(TextoDesc)
+                If AnchoCentro < 24 Then AnchoCentro = 24
+
+                AnchoDesc = AnchoCentro
                 If AnchoDesc < 125 Then AnchoDesc = 125
                 If AnchoDesc > 145 Then AnchoDesc = 145
 
                 AltoDesc = ContarLineas(TextoDesc) * 14
                 If AltoDesc < 14 Then AltoDesc = 14
 
-                HeadOffsetY = BodyData(MostrarNpcDescBody).HeadOffset.Y
-                AjusteDescX = -6 ' negativo = mueve el texto a la izquierda
-                AjusteDescX = -BodyData(MostrarNpcDescBody).HeadOffset.X
-                CharScreenX = ((MostrarNpcDescX - UserPos.X + 18) * 32) + BodyData(MostrarNpcDescBody).BodyOffset.X + BodyData(MostrarNpcDescBody).HeadOffset.X
+                BodyOffsetSource = MostrarNpcDescBody
+                If MostrarNpcDescCombo = 1 Or MostrarNpcDescCombo = 2 Then
+                    If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
+                        NpcSeleccionado = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
+                        If NpcSeleccionado > 0 Then BodyOffsetSource = NpcData(NpcSeleccionado).Body
+                    End If
+                End If
+
+                If BodyOffsetSource > 0 And BodyOffsetSource <= UBound(BodyData) Then
+                    HeadOffsetX = BodyData(BodyOffsetSource).HeadOffset.X
+                    HeadOffsetY = BodyData(BodyOffsetSource).HeadOffset.Y
+                Else
+                    HeadOffsetX = 0
+                    HeadOffsetY = 0
+                End If
+                CharScreenX = ((MostrarNpcDescX - UserPos.X + 18) * 32)
                 CharScreenY = ((MostrarNpcDescY - UserPos.Y + 13) * 32)
 
-                PosXDesc = CharScreenX + 14 - (AnchoDesc \ 2) + AjusteDescX
-                PosYDesc = CharScreenY + HeadOffsetY - AltoDesc - 16
+                BaseXDesc = CharScreenX + 16
+                BaseYDesc = CharScreenY + 16
 
-                Text_Render font_list(1), TextoDesc, PosYDesc, PosXDesc, AnchoDesc, AltoDesc + 2, &HFFFFFFFF, DT_TOP Or DT_LEFT, True
+                DeltaOffsetX = HeadOffsetX - MostrarNpcDescBaseOffsetX
+                DeltaOffsetY = HeadOffsetY - MostrarNpcDescBaseOffsetY
+
+                If MostrarNpcDescCombo = 1 Then
+                    PosXDesc = BaseXDesc - (AnchoCentro \ 2) - HeadOffsetX
+                ElseIf MostrarNpcDescCombo = 2 Then
+                    PosXDesc = BaseXDesc - (AnchoDesc \ 2) - DeltaOffsetX
+                Else
+                    PosXDesc = BaseXDesc - (AnchoCentro \ 2) + DeltaOffsetX
+                End If
+                If MostrarNpcDescCombo = 1 Then
+                    PosYDesc = BaseYDesc - AltoDesc + HeadOffsetY - 32
+                ElseIf MostrarNpcDescCombo = 2 Then
+                    PosYDesc = (BaseYDesc - 32) - AltoDesc + HeadOffsetY
+                Else
+                    PosYDesc = BaseYDesc - AltoDesc + DeltaOffsetY
+                End If
+
+                Text_Render font_list(1), TextoDesc, PosYDesc, PosXDesc, AnchoDesc, AltoDesc + 2, ColorTextoDesc, DT_TOP Or DT_LEFT, True
             End If
         End If
 134     D3DDevice.EndScene

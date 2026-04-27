@@ -326,6 +326,11 @@ Public MostrarNpcDescTitulo As String
 Public MostrarNpcDescX As Byte
 Public MostrarNpcDescY As Byte
 Public MostrarNpcDescBody As Integer
+Public MostrarNpcDescTieneHead As Boolean
+Public MostrarNpcDescTieneTexto As Boolean
+Public MostrarNpcDescCombo As Byte
+Public MostrarNpcDescBaseOffsetX As Integer
+Public MostrarNpcDescBaseOffsetY As Integer
 Public AjustandoNpcDescOffset As Boolean
 Public dLastNpcDescAjuste As Double
 

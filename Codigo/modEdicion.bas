@@ -1570,7 +1570,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
         'Right
 110     If Button = vbRightButton Then
             ' Posicion
-112         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & ENDL & "Posición " & tX & "," & tY
+112         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & ENDL & "Posicion " & tX & "," & tY
 
             ' Bloqueos
 114         If MapData(tX, tY).Blocked > 0 Then FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (BLOQ)"
@@ -1597,17 +1597,59 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 
                 End If
 
-                MostrarNpcDesc = LenB(NpcData(MapData(tX, tY).npcIndex).Desc) <> 0
+                MostrarNpcDesc = True
                 MostrarNpcDescTitulo = Split(NpcData(MapData(tX, tY).npcIndex).name, " <")(0)
-                MostrarNpcDescTexto = NpcData(MapData(tX, tY).npcIndex).Desc
+                MostrarNpcDescTexto = Trim$(NpcData(MapData(tX, tY).npcIndex).Desc)
+                MostrarNpcDescTieneTexto = LenB(MostrarNpcDescTexto) <> 0
+                MostrarNpcDescTieneHead = NpcTieneHeadRender(MapData(tX, tY).npcIndex)
+                If LenB(MostrarNpcDescTexto) = 0 Then MostrarNpcDescTexto = "200"
                 MostrarNpcDescX = tX
                 MostrarNpcDescY = tY
                 MostrarNpcDescBody = ObtenerBodyNpcVisual(MapData(tX, tY).npcIndex)
+                Select Case True
+                    Case MostrarNpcDescTieneTexto = True And MostrarNpcDescTieneHead = True
+                        MostrarNpcDescCombo = 1
+                    Case MostrarNpcDescTieneTexto = True And MostrarNpcDescTieneHead = False
+                        MostrarNpcDescCombo = 2
+                    Case MostrarNpcDescTieneTexto = False And MostrarNpcDescTieneHead = True
+                        MostrarNpcDescCombo = 3
+                    Case Else
+                        MostrarNpcDescCombo = 4
+                End Select
+                Select Case MostrarNpcDescCombo
+                    Case 1
+                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 1 (Desc+Head)"
+                    Case 2
+                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 2 (Desc+SinHead)"
+                    Case 3
+                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 3 (SinDesc+Head)"
+                    Case 4
+                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 4 (SinDesc+SinHead)"
+                End Select
+                MostrarNpcDescBaseOffsetX = 0
+                MostrarNpcDescBaseOffsetY = 0
+                If MostrarNpcDescCombo = 1 Or MostrarNpcDescCombo = 2 Then
+                    Dim BodyOffsetSource As Integer
+                    BodyOffsetSource = NpcData(MapData(tX, tY).npcIndex).Body
+                    If BodyOffsetSource > 0 And BodyOffsetSource <= UBound(BodyData) Then
+                        MostrarNpcDescBaseOffsetX = BodyData(BodyOffsetSource).HeadOffset.X
+                        MostrarNpcDescBaseOffsetY = BodyData(BodyOffsetSource).HeadOffset.Y
+                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "HeadOffset aplicados: X=" & BodyData(BodyOffsetSource).HeadOffset.X & " Y=" & BodyData(BodyOffsetSource).HeadOffset.Y & " (BodySrc=" & BodyOffsetSource & ")"
+                    End If
+                ElseIf MostrarNpcDescBody > 0 And MostrarNpcDescBody <= UBound(BodyData) Then
+                    MostrarNpcDescBaseOffsetX = BodyData(MostrarNpcDescBody).HeadOffset.X
+                    MostrarNpcDescBaseOffsetY = BodyData(MostrarNpcDescBody).HeadOffset.Y
+                End If
             Else
                 MostrarNpcDesc = False
                 MostrarNpcDescTitulo = ""
                 MostrarNpcDescTexto = ""
                 MostrarNpcDescBody = 0
+                MostrarNpcDescTieneHead = False
+                MostrarNpcDescTieneTexto = False
+                MostrarNpcDescCombo = 0
+                MostrarNpcDescBaseOffsetX = 0
+                MostrarNpcDescBaseOffsetY = 0
 
             End If
 
@@ -2068,6 +2110,38 @@ ClickEdit_Err:
 600     Resume Next
 
 End Sub
+
+Private Function NpcTieneHeadRender(ByVal npcIdx As Integer) As Boolean
+
+        On Error GoTo NpcTieneHeadRender_Err
+
+        Dim headIdx  As Integer
+        Dim heading  As Integer
+        Dim h        As Integer
+
+        If npcIdx <= 0 Or npcIdx > UBound(NpcData) Then Exit Function
+
+        headIdx = NpcData(npcIdx).Head
+        If headIdx <= 0 Or headIdx > UBound(HeadData) Then Exit Function
+
+        heading = NpcData(npcIdx).Heading
+        If heading >= E_Heading.NORTH And heading <= E_Heading.WEST Then
+            NpcTieneHeadRender = (HeadData(headIdx).Head(heading).grhindex > 0)
+            If NpcTieneHeadRender Then Exit Function
+        End If
+
+        For h = E_Heading.NORTH To E_Heading.WEST
+            If HeadData(headIdx).Head(h).grhindex > 0 Then
+                NpcTieneHeadRender = True
+                Exit Function
+            End If
+        Next h
+
+        Exit Function
+NpcTieneHeadRender_Err:
+        NpcTieneHeadRender = False
+
+End Function
 
 Public Function Selected_Color()
 
