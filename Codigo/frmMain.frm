@@ -6043,6 +6043,28 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                 End Select
             End If
 
+            If MostrarNpcDesc = True And MostrarNpcDescBody > 0 Then
+                Select Case KeyCode
+                    Case vbKeyUp
+                        AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyRight
+                        AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyDown
+                        AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyLeft
+                        AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                        KeyCode = 0
+                        Exit Sub
+                End Select
+            End If
+
+102         Select Case KeyCode
 102         If Shift = 0 Then
                 Select Case KeyCode
 

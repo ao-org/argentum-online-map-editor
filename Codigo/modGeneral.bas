@@ -433,6 +433,14 @@ Private Function ObtenerRutaCuerposDat() As String
 
         Dim Ruta As String
 
+        #If Compresion = 1 Then
+            Ruta = Windows_Temp_Dir & "cuerpos.dat"
+            If LenB(Dir$(Ruta)) <> 0 Then
+                ObtenerRutaCuerposDat = Ruta
+                Exit Function
+            End If
+        #End If
+
         Ruta = App.Path & "\..\..\Recursos\init\cuerpos.dat"
         If LenB(Dir$(Ruta)) <> 0 Then
             ObtenerRutaCuerposDat = Ruta

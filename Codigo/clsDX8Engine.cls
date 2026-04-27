@@ -1222,6 +1222,7 @@ Public Sub Render()
                 If AltoDesc < 14 Then AltoDesc = 14
 
                 HeadOffsetY = BodyData(MostrarNpcDescBody).HeadOffset.y
+                AjusteDescX = -6 ' negativo = mueve el texto a la izquierda
                 AjusteDescX = -BodyData(MostrarNpcDescBody).HeadOffset.X
                 CharScreenX = ((MostrarNpcDescX - UserPos.X + 18) * 32) + BodyData(MostrarNpcDescBody).BodyOffset.X + BodyData(MostrarNpcDescBody).HeadOffset.X
                 CharScreenY = ((MostrarNpcDescY - UserPos.y + 13) * 32)
