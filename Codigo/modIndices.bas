@@ -637,7 +637,6 @@ Public Sub CargarIndicesDeCuerpos()
         Dim y          As Long
 
         Dim fileNum    As Long
-        Dim BodySpeed  As Double
 
 100     Set Loader = New clsIniManager
         #If Compresion = 1 Then
@@ -659,8 +658,6 @@ Public Sub CargarIndicesDeCuerpos()
 116     For i = 1 To NumCuerpos
 118         BodyKey = "BODY" & i
 120         Std = Val(Loader.GetValue(BodyKey, "Std"))
-            BodySpeed = Val(Loader.GetValue(BodyKey, "Speed"))
-            If BodySpeed <= 0 Then BodySpeed = 1
             BodyData(i).BodyOffset.X = Val(Loader.GetValue(BodyKey, "BodyOffsetX"))
             BodyData(i).BodyOffset.y = Val(Loader.GetValue(BodyKey, "BodyOffsetY"))
 122         BodyData(i).HeadOffset.X = Val(Loader.GetValue(BodyKey, "HeadOffsetX"))
@@ -671,10 +668,6 @@ Public Sub CargarIndicesDeCuerpos()
 130             InitGrh BodyData(i).Walk(2), Val(Loader.GetValue(BodyKey, "Walk2")), 0
 132             InitGrh BodyData(i).Walk(3), Val(Loader.GetValue(BodyKey, "Walk3")), 0
 134             InitGrh BodyData(i).Walk(4), Val(Loader.GetValue(BodyKey, "Walk4")), 0
-                If BodyData(i).Walk(1).grhindex > 0 Then BodyData(i).Walk(1).speed = BodyData(i).Walk(1).speed / BodySpeed
-                If BodyData(i).Walk(2).grhindex > 0 Then BodyData(i).Walk(2).speed = BodyData(i).Walk(2).speed / BodySpeed
-                If BodyData(i).Walk(3).grhindex > 0 Then BodyData(i).Walk(3).speed = BodyData(i).Walk(3).speed / BodySpeed
-                If BodyData(i).Walk(4).grhindex > 0 Then BodyData(i).Walk(4).speed = BodyData(i).Walk(4).speed / BodySpeed
             Else
 136             fileNum = Val(Loader.GetValue(BodyKey, "FileNum"))
 138             LastGrh = UBound(GrhData)
@@ -727,7 +720,6 @@ Public Sub CargarIndicesDeCuerpos()
                     End With
 
 208                 InitGrh BodyData(i).Walk(Heading), LastGrh, 0
-                    If BodyData(i).Walk(Heading).grhindex > 0 Then BodyData(i).Walk(Heading).speed = BodyData(i).Walk(Heading).speed / BodySpeed
 210                 LastGrh = LastGrh + 1
                 Next
 
@@ -847,7 +839,6 @@ Public Sub CargarIndicesNPC()
 120         NpcData(NPC).Name = Leer.GetValue("NPC" & NPC, "Name")
             NpcData(NPC).Desc = Leer.GetValue("NPC" & NPC, "Desc")
 122         NpcData(NPC).Body = Val(Leer.GetValue("NPC" & NPC, "Body"))
-            NpcData(NPC).BodyIdle = Val(Leer.GetValue("NPC" & NPC, "BodyIdle"))
 124         NpcData(NPC).Head = Val(Leer.GetValue("NPC" & NPC, "Head"))
 126         NpcData(NPC).Heading = Val(Leer.GetValue("NPC" & NPC, "Heading"))
 128         NpcData(NPC).GiveExp = Val(Leer.GetValue("NPC" & NPC, "GiveExp"))

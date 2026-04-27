@@ -5987,7 +5987,6 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '    End If
 100     If Not ShouldBypassGlobalNumericShortcuts Then
 
-            If MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0 Or KeyCode = vbKeyAdd Or KeyCode = vbKeySubtract Or KeyCode = 187 Or KeyCode = 189) Then
             If MostrarNpcDesc = True And MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0) Then
                 Select Case KeyCode
                     Case vbKeyUp
@@ -6020,24 +6019,6 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                         Else
                             AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
                         End If
-                        KeyCode = 0
-                        Exit Sub
-                    Case vbKeyAdd
-                        AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
-                        KeyCode = 0
-                        Exit Sub
-                    Case 187
-                        If (Shift And vbShiftMask) <> 0 Then
-                            AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
-                            KeyCode = 0
-                            Exit Sub
-                        End If
-                    Case vbKeySubtract
-                        AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
-                        KeyCode = 0
-                        Exit Sub
-                    Case 189
-                        AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
                         KeyCode = 0
                         Exit Sub
                 End Select

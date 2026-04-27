@@ -2284,6 +2284,8 @@ Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, 
         '***************************************************
         On Error GoTo Char_Render_Err
 
+        Dim Moved As Boolean
+
         Dim Pos   As Integer
 
         Dim line  As String
@@ -2291,66 +2293,44 @@ Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, 
         Dim color As Long
 
         Dim i     As Long
-        Dim BaseBodySpeed As Single
 
 100     With CharList(CharIndex)
 
 102         If .Heading = 0 Then Exit Sub
 
-            ' Mantener animaciones de cuerpo en loop cuando tienen mas de 1 frame.
-            ' Esto permite que NPCs con body animado sigan animando aun sin moverse.
-104         If .Body.Walk(.Heading).grhindex > 0 Then
-106             BaseBodySpeed = .Body.Walk(.Heading).speed
-                If .iBody > 0 Then
-                    If .iBody <= UBound(BodyData) Then
-                        If BodyData(.iBody).Walk(.Heading).grhindex > 0 Then
-                            BaseBodySpeed = BodyData(.iBody).Walk(.Heading).speed
-                        End If
-                    End If
-                End If
-                .Body.Walk(.Heading).speed = BaseBodySpeed
-
-107             If GrhData(.Body.Walk(.Heading).grhindex).NumFrames > 1 And .Head.Head(.Heading).grhindex = 0 Then
-108                 .Body.Walk(.Heading).Started = 1
-110                 .Body.Walk(.Heading).Loops = INFINITE_LOOPS
-112                 If Cfg_NpcIdleAnimSpeed > 0 Then
-114                     .Body.Walk(.Heading).speed = .Body.Walk(.Heading).speed / Cfg_NpcIdleAnimSpeed
-                    End If
-                Else
-116                 .Body.Walk(.Heading).Started = 0
-118                 .Body.Walk(.Heading).FrameCounter = 1
-                End If
-            End If
-
-120         If Not .Moving Then
-122             .Escudo.ShieldWalk(.Heading).Started = 0
-124             .Escudo.ShieldWalk(.Heading).FrameCounter = 1
-126             .Moving = False
+            'If done moving stop animation
+104         If Not Moved Then
+                'Stop animations
+106             .Body.Walk(.Heading).Started = 0
+108             .Body.Walk(.Heading).FrameCounter = 1
+110             .Escudo.ShieldWalk(.Heading).Started = 0
+112             .Escudo.ShieldWalk(.Heading).FrameCounter = 1
+114             .Moving = False
 
             End If
 
-128         PixelOffsetX = PixelOffsetX + .MoveOffsetX
-130         PixelOffsetY = PixelOffsetY + .MoveOffsetY
+116         PixelOffsetX = PixelOffsetX + .MoveOffsetX
+118         PixelOffsetY = PixelOffsetY + .MoveOffsetY
 
-132         If .Body.Walk(.Heading).grhindex Then
+120         If .Body.Walk(.Heading).grhindex Then
 
                 Dim colorz(3) As Long
 
                 'Draw Body
-134             colorz(0) = MapData(X, y).light_value(0)
-136             colorz(1) = MapData(X, y).light_value(1)
-138             colorz(2) = MapData(X, y).light_value(2)
-140             colorz(3) = MapData(X, y).light_value(3)
+122             colorz(0) = MapData(X, y).light_value(0)
+124             colorz(1) = MapData(X, y).light_value(1)
+126             colorz(2) = MapData(X, y).light_value(2)
+128             colorz(3) = MapData(X, y).light_value(3)
 
-142             If .Body.Walk(.Heading).grhindex Then
-144                 Call Draw_Grh(.Body.Walk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
+130             If .Body.Walk(.Heading).grhindex Then
+132                 Call Draw_Grh(.Body.Walk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
 
-146                 If .Head.Head(.Heading).grhindex Then Call Draw_Grh(.Head.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.y + .Body.HeadOffset.y, 1, 0, MapData(X, _
+134                 If .Head.Head(.Heading).grhindex Then Call Draw_Grh(.Head.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.y + .Body.HeadOffset.y, 1, 0, MapData(X, _
                             y).light_value, False, X, y)
-148                 If .Casco.Head(.Heading).grhindex Then Call Draw_Grh(.Casco.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.y + .Body.HeadOffset.y, 1, 0, MapData( _
+136                 If .Casco.Head(.Heading).grhindex Then Call Draw_Grh(.Casco.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.y + .Body.HeadOffset.y, 1, 0, MapData( _
                             X, y).light_value, False, X, y)
-150                 If .Arma.WeaponWalk(.Heading).grhindex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
-152                 If .Escudo.ShieldWalk(.Heading).grhindex Then Call Draw_Grh(.Escudo.ShieldWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
+138                 If .Arma.WeaponWalk(.Heading).grhindex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
+140                 If .Escudo.ShieldWalk(.Heading).grhindex Then Call Draw_Grh(.Escudo.ShieldWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
 
                     'Draw name over head
                 End If
@@ -2361,9 +2341,9 @@ Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, 
 
         Exit Sub
 Char_Render_Err:
-        Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Char_Render", Erl)
+142     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Char_Render", Erl)
 
-        Resume Next
+144     Resume Next
 
 End Sub
 

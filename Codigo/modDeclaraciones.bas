@@ -66,7 +66,6 @@ Public Const MSGMod          As String = " há sido modificado." & vbCrLf & "Si 
 Public Const MSGDang         As String = "CUIDADO! Este comando puede arruinar el mapa." & vbCrLf & "¿Estas seguro que desea continuar?"
 
 Public Const ENDL            As String * 2 = vbCrLf
-Public Const INFINITE_LOOPS  As Integer = -1
 
 '[Loopzer]
 Public SeleccionIX           As Integer
@@ -301,7 +300,6 @@ Public Type NpcData
     Name As String
     Desc As String
     Body As Integer
-    BodyIdle As Integer
     Head As Integer
     Heading As Byte
     GiveExp As Long
@@ -362,7 +360,6 @@ Public Play        As Boolean
 Public MapaCargado As Boolean
 
 Public cFPS        As Long
-Public Cfg_NpcIdleAnimSpeed As Single
 
 Public dTiempoGT   As Double
 
