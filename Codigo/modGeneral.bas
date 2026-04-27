@@ -343,6 +343,7 @@ Public Sub MoverNpcSeleccionadoDesc(ByVal DeltaX As Integer, ByVal DeltaY As Int
 
         MapData(DestX, DestY).npcIndex = NpcIx
         Body = ObtenerBodyNpcVisual(NpcIx)
+        Body = NpcData(NpcIx).Body
         Head = NpcData(NpcIx).Head
         Heading = NpcData(NpcIx).Heading
         MakeChar NextOpenChar(), Body, Head, Heading, DestX, DestY

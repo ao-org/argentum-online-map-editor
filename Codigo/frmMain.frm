@@ -5988,6 +5988,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
 100     If Not ShouldBypassGlobalNumericShortcuts Then
 
             If MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0 Or KeyCode = vbKeyAdd Or KeyCode = vbKeySubtract Or KeyCode = 187 Or KeyCode = 189) Then
+            If MostrarNpcDesc = True And MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0) Then
                 Select Case KeyCode
                     Case vbKeyUp
                         If (Shift And vbCtrlMask) <> 0 Then
