@@ -5976,6 +5976,7 @@ End Sub
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
 
         On Error GoTo Form_KeyDown_Err
+        Dim NpcSeleccionadoIndex As Integer
 
         '    If KeyCode = vbKeySpace Then
         '        If FrmBloques.Visible = True Then
@@ -6000,7 +6001,14 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                         If (Shift And vbCtrlMask) <> 0 Then
                             MoverNpcSeleccionadoDesc 1, 0
                         Else
-                            AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                            If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
+                                NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
+                            End If
+                            If NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0 Then
+                                StatTxt.Text = "Head > 0: ajuste X bloqueado"
+                            Else
+                                AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                            End If
                         End If
                         KeyCode = 0
                         Exit Sub
@@ -6016,7 +6024,14 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                         If (Shift And vbCtrlMask) <> 0 Then
                             MoverNpcSeleccionadoDesc -1, 0
                         Else
-                            AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                            If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
+                                NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
+                            End If
+                            If NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0 Then
+                                StatTxt.Text = "Head > 0: ajuste X bloqueado"
+                            Else
+                                AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                            End If
                         End If
                         KeyCode = 0
                         Exit Sub
