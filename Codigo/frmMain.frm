@@ -1,5 +1,5 @@
 VERSION 5.00
-Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "ComDlg32.OCX"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "RICHTX32.OCX"
 Begin VB.Form FrmMain 
    Appearance      =   0  'Flat
@@ -1028,7 +1028,6 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -4697,7 +4696,7 @@ Attribute VB_Exposed = False
 'Funcion para Visor WE
 Private Declare Function FindWindow Lib "user32" Alias "FindWindowA" (ByVal lpClassName As String, ByVal lpWindowName As String) As Long
 
-Private Declare Function SendMessage Lib "user32" Alias "SendMessageA" (ByVal hWnd As Long, ByVal wMsg As Long, ByVal wParam As Long, ByVal lParam As Long) As Long
+Private Declare Function SendMessage Lib "user32" Alias "SendMessageA" (ByVal hWnd As Long, ByVal wMsg As Long, ByVal wParam As Long, ByVal lparam As Long) As Long
 
 Private Const WM_CLOSE = &H10
 
@@ -4749,7 +4748,7 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
         Dim npcIndex As Long
 
-        Dim X, y, i
+        Dim X, Y, i
 
         Dim Head    As Integer
 
@@ -4764,32 +4763,32 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
 104     Do While i > 0
 106         X = CInt(RandomNumber(XMinMapSize, XMaxMapSize - 1))
-108         y = CInt(RandomNumber(YMinMapSize, YMaxMapSize - 1))
+108         Y = CInt(RandomNumber(YMinMapSize, YMaxMapSize - 1))
 
 110         Select Case T
 
                 Case 0
 
-112                 If MapData(X, y).OBJInfo.objindex = 0 Then
+112                 If MapData(X, Y).OBJInfo.objindex = 0 Then
 114                     i = i - 1
 
-116                     If cInsertarBloqueo.Value = True Then
-118                         MapData(X, y).Blocked = 1
+116                     If cInsertarBloqueo.value = True Then
+118                         MapData(X, Y).Blocked = 1
                         Else
-120                         MapData(X, y).Blocked = 0
+120                         MapData(X, Y).Blocked = 0
 
                         End If
 
 122                     If cNumFunc(2).Text > 0 Then
 124                         objindex = cNumFunc(2).Text
-126                         InitGrh MapData(X, y).ObjGrh, ObjData(objindex).grhIndex
-128                         MapData(X, y).OBJInfo.objindex = objindex
-130                         MapData(X, y).OBJInfo.Amount = Val(cCantFunc(2).Text)
+126                         InitGrh MapData(X, Y).ObjGrh, ObjData(objindex).grhindex
+128                         MapData(X, Y).OBJInfo.objindex = objindex
+130                         MapData(X, Y).OBJInfo.Amount = Val(cCantFunc(2).Text)
 
 132                         Select Case ObjData(objindex).ObjType ' GS
 
                                 Case 4, 8, 10, 22 ' Arboles, Carteles, Foros, Yacimientos
-134                                 MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+134                                 MapData(X, Y).Graphic(3) = MapData(X, Y).ObjGrh
 
                             End Select
 
@@ -4799,7 +4798,7 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
 136             Case 1
 
-138                 If (MapData(X, y).Blocked And &HF) <> &HF Then
+138                 If (MapData(X, Y).Blocked And &HF) <> &HF Then
 140                     i = i - 1
 
 142                     If cNumFunc(T - 1).Text > 0 Then
@@ -4807,8 +4806,8 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 146                         Body = NpcData(npcIndex).Body
 148                         Head = NpcData(npcIndex).Head
 150                         Heading = NpcData(npcIndex).Heading
-152                         Call MakeChar(NextOpenChar(), Body, Head, Heading, CInt(X), CInt(y))
-154                         MapData(X, y).npcIndex = npcIndex
+152                         Call MakeChar(NextOpenChar(), Body, Head, Heading, CInt(X), CInt(Y))
+154                         MapData(X, Y).npcIndex = npcIndex
 
                         End If
 
@@ -4816,7 +4815,7 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
 156             Case 2
 
-158                 If (MapData(X, y).Blocked And &HF) <> &HF Then
+158                 If (MapData(X, Y).Blocked And &HF) <> &HF Then
 160                     i = i - 1
 
 162                     If cNumFunc(T - 1).Text >= 0 Then
@@ -4824,8 +4823,8 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 166                         Body = NpcData(npcIndex).Body
 168                         Head = NpcData(npcIndex).Head
 170                         Heading = NpcData(npcIndex).Heading
-172                         Call MakeChar(NextOpenChar(), Body, Head, Heading, CInt(X), CInt(y))
-174                         MapData(X, y).npcIndex = npcIndex
+172                         Call MakeChar(NextOpenChar(), Body, Head, Heading, CInt(X), CInt(Y))
+174                         MapData(X, Y).npcIndex = npcIndex
 
                         End If
 
@@ -4849,15 +4848,15 @@ Private Sub bloqqq_Click()
 
         Dim X As Byte
 
-        Dim y As Byte
+        Dim Y As Byte
 
         Dim i As Long
 
 100     For X = 1 To 100
-102         For y = 1 To 100
+102         For Y = 1 To 100
 
-104             If MapData(X, y).Graphic(1).grhIndex = 1 Then
-106                 MapData(X, y).Blocked = 1
+104             If MapData(X, Y).Graphic(1).grhindex = 1 Then
+106                 MapData(X, Y).Blocked = 1
 
                 End If
 
@@ -4866,7 +4865,7 @@ Private Sub bloqqq_Click()
                 ' MapData(X, y).Graphic(3).grhindex = 735
                 '  MapData(x, y).Graphic(3).grhindex = 738
                 ' End If
-108         Next y
+108         Next Y
 110     Next X
 
         Exit Sub
@@ -4892,12 +4891,12 @@ Private Sub abrirmapn_Click()
 
             End If
 
-110         Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
+110         Dialog.filename = PATH_Save & NameMap_Save & Mapa & ".csm"
 
-112         If FileExist(Dialog.FileName, vbArchive) = False Then Exit Sub
+112         If FileExist(Dialog.filename, vbArchive) = False Then Exit Sub
 114         Call modMapIO.NuevoMapa
 116         DoEvents
-118         modMapIO.AbrirMapa Dialog.FileName
+118         modMapIO.AbrirMapa Dialog.filename
 120         EngineRun = True
 122         Call cmdNombreAuto_Click
             Exit Sub
@@ -4979,13 +4978,13 @@ Private Sub BloqAll_Click()
 100     If maskBloqueo = &HF Then
 
 102         For i = 0 To 3
-104             chkBloqueo(i).Value = vbUnchecked
+104             chkBloqueo(i).value = vbUnchecked
             Next
 106         maskBloqueo = 0
         Else
 
 108         For i = 0 To 3
-110             chkBloqueo(i).Value = vbChecked
+110             chkBloqueo(i).value = vbChecked
             Next
 112         maskBloqueo = &HF
 
@@ -5018,20 +5017,20 @@ Private Sub blqspaciosvacios_Click()
 
         Dim X As Byte
 
-        Dim y As Byte
+        Dim Y As Byte
 
         Dim i As Long
 
-100     For y = YMinMapSize To YMaxMapSize
+100     For Y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
 
-104             If MapData(X, y).Graphic(1).grhIndex = 0 Or MapData(X, y).Graphic(1).grhIndex = 1 Then
-106                 MapData(X, y).Blocked = 1
+104             If MapData(X, Y).Graphic(1).grhindex = 0 Or MapData(X, Y).Graphic(1).grhindex = 1 Then
+106                 MapData(X, Y).Blocked = 1
 
                 End If
 
 108         Next X
-110     Next y
+110     Next Y
 
 112     Call DibujarMiniMapa
         Exit Sub
@@ -5048,42 +5047,42 @@ Private Sub borrarnegros_Click()
 
         Dim X As Byte
 
-        Dim y As Byte
+        Dim Y As Byte
 
         Dim i As Long
 
-100     For y = YMinMapSize To YMaxMapSize
+100     For Y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
 
                 '***************************************************************************************************
                 'ReyarB Estos Grhs hay que pasarlos a BorrarNegros.ini. serian los Grh que estas demas en los mapas
                 '***************************************************************************************************
-104             If MapData(X, y).Graphic(2).grhIndex = 7284 Or MapData(X, y).Graphic(2).grhIndex = 7303 Or MapData(X, y).Graphic(2).grhIndex = 7304 Or MapData(X, y).Graphic(2).grhIndex = 7308 Or MapData(X, y).Graphic(2).grhIndex = 7310 Or MapData(X, y).Graphic(2).grhIndex = 7315 Or MapData(X, y).Graphic(2).grhIndex = 7316 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 7306 Or MapData(X, y).Graphic(2).grhIndex = 7328 Or MapData(X, y).Graphic(2).grhIndex = 7327 Or MapData(X, y).Graphic(2).grhIndex = 7357 Or MapData(X, y).Graphic(2).grhIndex = 29382 Or MapData(X, y).Graphic(2).grhIndex = 29384 Or MapData(X, y).Graphic(2).grhIndex = 29383 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 7290 Or MapData(X, y).Graphic(2).grhIndex = 7291 Or MapData(X, y).Graphic(2).grhIndex = 7358 Or MapData(X, y).Graphic(2).grhIndex = 7376 Or MapData(X, y).Graphic(2).grhIndex = 7313 Or MapData(X, y).Graphic(2).grhIndex = 7314 Or MapData(X, y).Graphic(2).grhIndex = 29379 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29649 Or MapData(X, y).Graphic(2).grhIndex = 29393 Or MapData(X, y).Graphic(2).grhIndex = 29401 Or MapData(X, y).Graphic(2).grhIndex = 29403 Or MapData(X, y).Graphic(2).grhIndex = 29366 Or MapData(X, y).Graphic(2).grhIndex = 29388 Or MapData(X, y).Graphic(2).grhIndex = 29390 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29392 Or MapData(X, y).Graphic(2).grhIndex = 29395 Or MapData(X, y).Graphic(2).grhIndex = 29396 Or MapData(X, y).Graphic(2).grhIndex = 29399 Or MapData(X, y).Graphic(2).grhIndex = 29398 Or MapData(X, y).Graphic(2).grhIndex = 29397 Or MapData(X, y).Graphic(2).grhIndex = 29407 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29408 Or MapData(X, y).Graphic(2).grhIndex = 29409 Or MapData(X, y).Graphic(2).grhIndex = 29410 Or MapData(X, y).Graphic(2).grhIndex = 29373 Or MapData(X, y).Graphic(2).grhIndex = 29372 Or MapData(X, y).Graphic(2).grhIndex = 7321 Or MapData(X, y).Graphic(2).grhIndex = 7297 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 7300 Or MapData(X, y).Graphic(2).grhIndex = 7301 Or MapData(X, y).Graphic(2).grhIndex = 7302 Or MapData(X, y).Graphic(2).grhIndex = 29619 Or MapData(X, y).Graphic(2).grhIndex = 7311 Or MapData(X, y).Graphic(2).grhIndex = 29612 Or MapData(X, y).Graphic(2).grhIndex = 29630 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29618 Or MapData(X, y).Graphic(2).grhIndex = 29634 Or MapData(X, y).Graphic(2).grhIndex = 29625 Or MapData(X, y).Graphic(2).grhIndex = 29628 Or MapData(X, y).Graphic(2).grhIndex = 29629 Or MapData(X, y).Graphic(2).grhIndex = 29631 Or MapData(X, y).Graphic(2).grhIndex = 29632 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29637 Or MapData(X, y).Graphic(2).grhIndex = 29638 Or MapData(X, y).Graphic(2).grhIndex = 29640 Or MapData(X, y).Graphic(2).grhIndex = 29642 Or MapData(X, y).Graphic(2).grhIndex = 29643 Or MapData(X, y).Graphic(2).grhIndex = 29645 Or MapData(X, y).Graphic(2).grhIndex = 29646 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29655 Or MapData(X, y).Graphic(2).grhIndex = 29656 Or MapData(X, y).Graphic(2).grhIndex = 29647 Or MapData(X, y).Graphic(2).grhIndex = 29648 Or MapData(X, y).Graphic(2).grhIndex = 29651 Or MapData(X, y).Graphic(2).grhIndex = 29653 Or MapData(X, y).Graphic(2).grhIndex = 7325 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 7326 Or MapData(X, y).Graphic(2).grhIndex = 7354 Or MapData(X, y).Graphic(2).grhIndex = 7373 Or MapData(X, y).Graphic(2).grhIndex = 7371 Or MapData(X, y).Graphic(2).grhIndex = 7365 Or MapData(X, y).Graphic(2).grhIndex = 29597 Or MapData(X, y).Graphic(2).grhIndex = 29595 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29596 Or MapData(X, y).Graphic(2).grhIndex = 29571 Or MapData(X, y).Graphic(2).grhIndex = 29608 Or MapData(X, y).Graphic(2).grhIndex = 29607 Or MapData(X, y).Graphic(2).grhIndex = 29588 Or MapData(X, y).Graphic(2).grhIndex = 29590 Or MapData(X, y).Graphic(2).grhIndex = 29583 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29584 Or MapData(X, y).Graphic(2).grhIndex = 29586 Or MapData(X, y).Graphic(2).grhIndex = 7369 Or MapData(X, y).Graphic(2).grhIndex = 7367 Or MapData(X, y).Graphic(2).grhIndex = 7352 Or MapData(X, y).Graphic(2).grhIndex = 7375 Or MapData(X, y).Graphic(2).grhIndex = 7351 Or MapData(X, y).Graphic(2).grhIndex = 7368 Or MapData(X, y).Graphic(2).grhIndex = 7332 Or MapData(X, y).Graphic(2).grhIndex = 7339 Or MapData(X, y).Graphic(2).grhIndex = 7366 Or MapData(X, y).Graphic(2).grhIndex = 7360 Or MapData(X, y).Graphic(2).grhIndex = 7338 Or MapData(X, y).Graphic(2).grhIndex = 7363 Or MapData(X, y).Graphic(2).grhIndex = 29582 Or MapData(X, y).Graphic(2).grhIndex = 29581 Or MapData(X, y).Graphic(2).grhIndex = 29580 Or MapData(X, y).Graphic(2).grhIndex = 29593 Or MapData(X, y).Graphic(2).grhIndex = 29594 Or MapData(X, y).Graphic(2).grhIndex = 29570 Or MapData(X, y).Graphic(2).grhIndex = 29599 Or MapData(X, y).Graphic(2).grhIndex = 29601 Or _
-                        MapData(X, y).Graphic(2).grhIndex = 29591 Or MapData(X, y).Graphic(2).grhIndex = 7349 Or MapData(X, y).Graphic(2).grhIndex = 7348 Or MapData(X, y).Graphic(2).grhIndex = 7345 Or MapData(X, y).Graphic(2).grhIndex = 29606 Or MapData(X, y).Graphic(2).grhIndex = 29605 Or MapData(X, y).Graphic(2).grhIndex = 29577 Or MapData(X, y).Graphic(2).grhIndex = 7350 Or MapData(X, y).Graphic(2).grhIndex = 7362 Or MapData(X, y).Graphic(2).grhIndex = 7338 Or MapData(X, y).Graphic(2).grhIndex = 7317 Or MapData(X, y).Graphic(2).grhIndex = 7319 Or MapData(X, y).Graphic(2).grhIndex = 8272 Or MapData(X, y).Graphic(2).grhIndex = 8263 Then
+104             If MapData(X, Y).Graphic(2).grhindex = 7284 Or MapData(X, Y).Graphic(2).grhindex = 7303 Or MapData(X, Y).Graphic(2).grhindex = 7304 Or MapData(X, Y).Graphic(2).grhindex = 7308 Or MapData(X, Y).Graphic(2).grhindex = 7310 Or MapData(X, Y).Graphic(2).grhindex = 7315 Or MapData(X, Y).Graphic(2).grhindex = 7316 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 7306 Or MapData(X, Y).Graphic(2).grhindex = 7328 Or MapData(X, Y).Graphic(2).grhindex = 7327 Or MapData(X, Y).Graphic(2).grhindex = 7357 Or MapData(X, Y).Graphic(2).grhindex = 29382 Or MapData(X, Y).Graphic(2).grhindex = 29384 Or MapData(X, Y).Graphic(2).grhindex = 29383 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 7290 Or MapData(X, Y).Graphic(2).grhindex = 7291 Or MapData(X, Y).Graphic(2).grhindex = 7358 Or MapData(X, Y).Graphic(2).grhindex = 7376 Or MapData(X, Y).Graphic(2).grhindex = 7313 Or MapData(X, Y).Graphic(2).grhindex = 7314 Or MapData(X, Y).Graphic(2).grhindex = 29379 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29649 Or MapData(X, Y).Graphic(2).grhindex = 29393 Or MapData(X, Y).Graphic(2).grhindex = 29401 Or MapData(X, Y).Graphic(2).grhindex = 29403 Or MapData(X, Y).Graphic(2).grhindex = 29366 Or MapData(X, Y).Graphic(2).grhindex = 29388 Or MapData(X, Y).Graphic(2).grhindex = 29390 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29392 Or MapData(X, Y).Graphic(2).grhindex = 29395 Or MapData(X, Y).Graphic(2).grhindex = 29396 Or MapData(X, Y).Graphic(2).grhindex = 29399 Or MapData(X, Y).Graphic(2).grhindex = 29398 Or MapData(X, Y).Graphic(2).grhindex = 29397 Or MapData(X, Y).Graphic(2).grhindex = 29407 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29408 Or MapData(X, Y).Graphic(2).grhindex = 29409 Or MapData(X, Y).Graphic(2).grhindex = 29410 Or MapData(X, Y).Graphic(2).grhindex = 29373 Or MapData(X, Y).Graphic(2).grhindex = 29372 Or MapData(X, Y).Graphic(2).grhindex = 7321 Or MapData(X, Y).Graphic(2).grhindex = 7297 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 7300 Or MapData(X, Y).Graphic(2).grhindex = 7301 Or MapData(X, Y).Graphic(2).grhindex = 7302 Or MapData(X, Y).Graphic(2).grhindex = 29619 Or MapData(X, Y).Graphic(2).grhindex = 7311 Or MapData(X, Y).Graphic(2).grhindex = 29612 Or MapData(X, Y).Graphic(2).grhindex = 29630 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29618 Or MapData(X, Y).Graphic(2).grhindex = 29634 Or MapData(X, Y).Graphic(2).grhindex = 29625 Or MapData(X, Y).Graphic(2).grhindex = 29628 Or MapData(X, Y).Graphic(2).grhindex = 29629 Or MapData(X, Y).Graphic(2).grhindex = 29631 Or MapData(X, Y).Graphic(2).grhindex = 29632 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29637 Or MapData(X, Y).Graphic(2).grhindex = 29638 Or MapData(X, Y).Graphic(2).grhindex = 29640 Or MapData(X, Y).Graphic(2).grhindex = 29642 Or MapData(X, Y).Graphic(2).grhindex = 29643 Or MapData(X, Y).Graphic(2).grhindex = 29645 Or MapData(X, Y).Graphic(2).grhindex = 29646 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29655 Or MapData(X, Y).Graphic(2).grhindex = 29656 Or MapData(X, Y).Graphic(2).grhindex = 29647 Or MapData(X, Y).Graphic(2).grhindex = 29648 Or MapData(X, Y).Graphic(2).grhindex = 29651 Or MapData(X, Y).Graphic(2).grhindex = 29653 Or MapData(X, Y).Graphic(2).grhindex = 7325 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 7326 Or MapData(X, Y).Graphic(2).grhindex = 7354 Or MapData(X, Y).Graphic(2).grhindex = 7373 Or MapData(X, Y).Graphic(2).grhindex = 7371 Or MapData(X, Y).Graphic(2).grhindex = 7365 Or MapData(X, Y).Graphic(2).grhindex = 29597 Or MapData(X, Y).Graphic(2).grhindex = 29595 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29596 Or MapData(X, Y).Graphic(2).grhindex = 29571 Or MapData(X, Y).Graphic(2).grhindex = 29608 Or MapData(X, Y).Graphic(2).grhindex = 29607 Or MapData(X, Y).Graphic(2).grhindex = 29588 Or MapData(X, Y).Graphic(2).grhindex = 29590 Or MapData(X, Y).Graphic(2).grhindex = 29583 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29584 Or MapData(X, Y).Graphic(2).grhindex = 29586 Or MapData(X, Y).Graphic(2).grhindex = 7369 Or MapData(X, Y).Graphic(2).grhindex = 7367 Or MapData(X, Y).Graphic(2).grhindex = 7352 Or MapData(X, Y).Graphic(2).grhindex = 7375 Or MapData(X, Y).Graphic(2).grhindex = 7351 Or MapData(X, Y).Graphic(2).grhindex = 7368 Or MapData(X, Y).Graphic(2).grhindex = 7332 Or MapData(X, Y).Graphic(2).grhindex = 7339 Or MapData(X, Y).Graphic(2).grhindex = 7366 Or MapData(X, Y).Graphic(2).grhindex = 7360 Or MapData(X, Y).Graphic(2).grhindex = 7338 Or MapData(X, Y).Graphic(2).grhindex = 7363 Or MapData(X, Y).Graphic(2).grhindex = 29582 Or MapData(X, Y).Graphic(2).grhindex = 29581 Or MapData(X, Y).Graphic(2).grhindex = 29580 Or MapData(X, Y).Graphic(2).grhindex = 29593 Or MapData(X, Y).Graphic(2).grhindex = 29594 Or MapData(X, Y).Graphic(2).grhindex = 29570 Or MapData(X, Y).Graphic(2).grhindex = 29599 Or MapData(X, Y).Graphic(2).grhindex = 29601 Or _
+                        MapData(X, Y).Graphic(2).grhindex = 29591 Or MapData(X, Y).Graphic(2).grhindex = 7349 Or MapData(X, Y).Graphic(2).grhindex = 7348 Or MapData(X, Y).Graphic(2).grhindex = 7345 Or MapData(X, Y).Graphic(2).grhindex = 29606 Or MapData(X, Y).Graphic(2).grhindex = 29605 Or MapData(X, Y).Graphic(2).grhindex = 29577 Or MapData(X, Y).Graphic(2).grhindex = 7350 Or MapData(X, Y).Graphic(2).grhindex = 7362 Or MapData(X, Y).Graphic(2).grhindex = 7338 Or MapData(X, Y).Graphic(2).grhindex = 7317 Or MapData(X, Y).Graphic(2).grhindex = 7319 Or MapData(X, Y).Graphic(2).grhindex = 8272 Or MapData(X, Y).Graphic(2).grhindex = 8263 Then
                     Rem 7357 Or 7358 Or 7375 Or 7376 Or 22590 Or 22588 Or 22594 Or 22595 Or 22582 Or 22583 Then
-106                 MapData(X, y).Graphic(2).grhIndex = 0
+106                 MapData(X, Y).Graphic(2).grhindex = 0
 
                 End If
 
-108             If MapData(X, y).Graphic(1).grhIndex = 0 Then
-110                 MapData(X, y).Graphic(1).grhIndex = 1
+108             If MapData(X, Y).Graphic(1).grhindex = 0 Then
+110                 MapData(X, Y).Graphic(1).grhindex = 1
 
                 End If
 
 112         Next X
-114     Next y
+114     Next Y
 
 116     Call DibujarMiniMapa
 118     Call mnuGuardarMapa_Click
@@ -5095,7 +5094,7 @@ borrarnegros_Click_Err:
 
 End Sub
 
-Private Sub cAgregarFuncalAzar_Click(Index As Integer)
+Private Sub cAgregarFuncalAzar_Click(index As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -5103,15 +5102,15 @@ Private Sub cAgregarFuncalAzar_Click(Index As Integer)
         '*************************************************
         On Error GoTo cAgregarFuncalAzar_Click_Err
 
-100     If IsNumeric(cCantFunc(Index).Text) = False Or cCantFunc(Index).Text > 200 Then
+100     If IsNumeric(cCantFunc(index).Text) = False Or cCantFunc(index).Text > 200 Then
 102         MsgBox "El Valor de Cantidad introducido no es soportado!" & vbCrLf & "El valor maximo es 200.", vbCritical
             Exit Sub
 
         End If
 
-104     cAgregarFuncalAzar(Index).Enabled = False
-106     Call PonerAlAzar(CInt(cCantFunc(Index).Text), 1 + (IIf(Index = 2, -1, Index)))
-108     cAgregarFuncalAzar(Index).Enabled = True
+104     cAgregarFuncalAzar(index).Enabled = False
+106     Call PonerAlAzar(CInt(cCantFunc(index).Text), 1 + (IIf(index = 2, -1, index)))
+108     cAgregarFuncalAzar(index).Enabled = True
         Exit Sub
 cAgregarFuncalAzar_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cAgregarFuncalAzar_Click", Erl)
@@ -5120,7 +5119,7 @@ cAgregarFuncalAzar_Click_Err:
 
 End Sub
 
-Private Sub cCantFunc_Change(Index As Integer)
+Private Sub cCantFunc_Change(index As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -5128,13 +5127,13 @@ Private Sub cCantFunc_Change(Index As Integer)
         '*************************************************
         On Error GoTo cCantFunc_Change_Err
 
-100     If Val(cCantFunc(Index)) < 1 Then
-102         cCantFunc(Index).Text = 1
+100     If Val(cCantFunc(index)) < 1 Then
+102         cCantFunc(index).Text = 1
 
         End If
 
-104     If Val(cCantFunc(Index)) > 10000 Then
-106         cCantFunc(Index).Text = 10000
+104     If Val(cCantFunc(index)) > 10000 Then
+106         cCantFunc(index).Text = 10000
 
         End If
 
@@ -5190,12 +5189,12 @@ cCapas_KeyPress_Err:
 
 End Sub
 
-Private Sub cFiltro_Change(Index As Integer)
-100     Call Filtrar(Index)
+Private Sub cFiltro_Change(index As Integer)
+100     Call Filtrar(index)
 
 End Sub
 
-Private Sub cFiltro_GotFocus(Index As Integer)
+Private Sub cFiltro_GotFocus(index As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -5212,7 +5211,7 @@ cFiltro_GotFocus_Err:
 
 End Sub
 
-Private Sub cFiltro_KeyPress(Index As Integer, KeyAscii As Integer)
+Private Sub cFiltro_KeyPress(index As Integer, KeyAscii As Integer)
 
         On Error GoTo cFiltro_KeyPress_Err
 
@@ -5221,7 +5220,7 @@ Private Sub cFiltro_KeyPress(Index As Integer, KeyAscii As Integer)
         'Last modified: 20/05/06
         '*************************************************
 100     If KeyAscii = 13 Then
-102         Call Filtrar(Index)
+102         Call Filtrar(index)
 
         End If
 
@@ -5233,7 +5232,7 @@ cFiltro_KeyPress_Err:
 
 End Sub
 
-Private Sub cFiltro_LostFocus(Index As Integer)
+Private Sub cFiltro_LostFocus(index As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -5325,7 +5324,7 @@ Check11_Click_Err:
 
 End Sub
 
-Private Sub Check2_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub Check2_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         On Error GoTo Check2_MouseUp_Err
 
@@ -5535,12 +5534,12 @@ Private Sub ListaParticulas_Click()
 
 End Sub
 
-Private Sub LvBMundo_Click(Index As Integer)
+Private Sub LvBMundo_Click(index As Integer)
 100     Call FrmMundo.Show
 
 End Sub
 
-Private Sub LvBToolsHaracin_Click(Index As Integer)
+Private Sub LvBToolsHaracin_Click(index As Integer)
 100     Radio = 1
 
 102     If Radio = 0 Then Radio = 1
@@ -5553,12 +5552,12 @@ Private Sub lvlMax_Change()
 
 100     If LoadingMap Then Exit Sub
 
-        Dim Value As Double
+        Dim value As Double
 
-102     Value = Val(lvlMax.Text)
+102     value = Val(lvlMax.Text)
 
-104     If Value < 0 Then lvlMax.Text = "0"
-106     If Value > 255 Then lvlMax.Text = "255"
+104     If value < 0 Then lvlMax.Text = "0"
+106     If value > 255 Then lvlMax.Text = "255"
 108     MapDat.level = (MapDat.level And &HFFFF00FF) Or (Val(lvlMax.Text) * &H100)
 110     MapInfo.Changed = 1
 
@@ -5568,12 +5567,12 @@ Private Sub lvlMin_Change()
 
 100     If LoadingMap Then Exit Sub
 
-        Dim Value As Double
+        Dim value As Double
 
-102     Value = Val(lvlMin.Text)
+102     value = Val(lvlMin.Text)
 
-104     If Value < 0 Then lvlMin.Text = "0"
-106     If Value > 255 Then lvlMin.Text = "255"
+104     If value < 0 Then lvlMin.Text = "0"
+106     If value > 255 Then lvlMin.Text = "255"
 108     MapDat.level = (MapDat.level And &HFFFFFF00) Or Val(lvlMin.Text)
 110     MapInfo.Changed = 1
 
@@ -5725,20 +5724,20 @@ Private Sub Command14_Click()
 
         On Error GoTo Command14_Click_Err
 
-        Dim y As Integer
+        Dim Y As Integer
 
         Dim X As Integer
 
-100     For y = YMinMapSize To YMaxMapSize
+100     For Y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
 
-104             If MapData(X, y).particle_Index = 180 Then
-106                 MapData(X, y).particle_Index = 0
+104             If MapData(X, Y).particle_Index = 180 Then
+106                 MapData(X, Y).particle_Index = 0
 
                 End If
 
 108         Next X
-110     Next y
+110     Next Y
 
         Exit Sub
 Command14_Click_Err:
@@ -5752,17 +5751,17 @@ Private Sub Command15_Click()
 
         On Error GoTo Command15_Click_Err
 
-        Dim y As Long
+        Dim Y As Long
 
         Dim X As Long
 
-100     For y = YMinMapSize To YMaxMapSize
+100     For Y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
                 'If MapData(X, Y).NPCIndex = Text1 Then
                 '     MapData(X, Y).NPCIndex = Text2
                 'End If
 104         Next X
-106     Next y
+106     Next Y
 
 108     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
         Exit Sub
@@ -5788,11 +5787,11 @@ Command4_Click_Err:
 
 End Sub
 
-Private Sub chkBloqueo_Click(Index As Integer)
+Private Sub chkBloqueo_Click(index As Integer)
 
         On Error GoTo chkBloqueo_Click_Err
 
-100     maskBloqueo = maskBloqueo Xor 2 ^ Index
+100     maskBloqueo = maskBloqueo Xor 2 ^ index
         Exit Sub
 chkBloqueo_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.chkBloqueo_Click", Erl)
@@ -5831,13 +5830,13 @@ cmdCovertitMap_Click_Err:
 
 End Sub
 
-Private Sub cmdDM_Click(Index As Integer)
+Private Sub cmdDM_Click(index As Integer)
 
         On Error GoTo cmdDM_Click_Err
 
-100     frmConfigSup.DespMosaic.Value = vbChecked
+100     frmConfigSup.DespMosaic.value = vbChecked
 
-102     Select Case Index
+102     Select Case index
 
             Case 0 'A
 104             frmConfigSup.DMLargo.Text = Val(frmConfigSup.DMLargo.Text) + 1
@@ -5869,7 +5868,7 @@ Private Sub Remplazograficos()
 
         On Error GoTo Remplazograficos_Err
 
-        Dim y As Integer
+        Dim Y As Integer
 
         Dim X As Integer
 
@@ -5877,7 +5876,7 @@ Private Sub Remplazograficos()
 
         Dim D As Integer
 
-100     For y = YMinMapSize To YMaxMapSize
+100     For Y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
                 '***************************************************************************
                 'ReyarB  comprobar bien antes de usar
@@ -5912,7 +5911,7 @@ Private Sub Remplazograficos()
                 ' End If
                 ' Next num
 104         Next X
-106     Next y
+106     Next Y
 
         Exit Sub
 Remplazograficos_Err:
@@ -5987,7 +5986,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '    End If
 100     If Not ShouldBypassGlobalNumericShortcuts Then
 
-            If MostrarNpcDesc = True And MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0) Then
+            If MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0 Or KeyCode = vbKeyAdd Or KeyCode = vbKeySubtract Or KeyCode = 187 Or KeyCode = 189) Then
                 Select Case KeyCode
                     Case vbKeyUp
                         If (Shift And vbCtrlMask) <> 0 Then
@@ -6021,31 +6020,27 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                         End If
                         KeyCode = 0
                         Exit Sub
-                End Select
-            End If
-
-            If MostrarNpcDesc = True And MostrarNpcDescBody > 0 Then
-                Select Case KeyCode
-                    Case vbKeyUp
-                        AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
+                    Case vbKeyAdd
+                        AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
                         KeyCode = 0
                         Exit Sub
-                    Case vbKeyRight
-                        AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                    Case 187
+                        If (Shift And vbShiftMask) <> 0 Then
+                            AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
+                            KeyCode = 0
+                            Exit Sub
+                        End If
+                    Case vbKeySubtract
+                        AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
                         KeyCode = 0
                         Exit Sub
-                    Case vbKeyDown
-                        AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
-                        KeyCode = 0
-                        Exit Sub
-                    Case vbKeyLeft
-                        AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                    Case 189
+                        AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
                         KeyCode = 0
                         Exit Sub
                 End Select
             End If
 
-102         Select Case KeyCode
 102         If Shift = 0 Then
                 Select Case KeyCode
 
@@ -6068,6 +6063,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                 End Select
             End If
 
+
         End If
 
 120     If (Shift And vbCtrlMask) <> 0 And (Shift And vbShiftMask) <> 0 Then
@@ -6077,7 +6073,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                 Case vbKeyS
 
 124                 If cSeleccionarSuperficie.Enabled = True Then
-126                     cSeleccionarSuperficie.Value = (cSeleccionarSuperficie.Value = False)
+126                     cSeleccionarSuperficie.value = (cSeleccionarSuperficie.value = False)
 128                     Call cSeleccionarSuperficie_Click
 130                     KeyCode = 0
 
@@ -6148,15 +6144,15 @@ Private Sub LuzMapa_Change()
     'MapInfo.Changed = 1
 End Sub
 
-Private Sub LvBOpcion_Click(Index As Integer)
+Private Sub LvBOpcion_Click(index As Integer)
 
         On Error GoTo LvBOpcion_Click_Err
 
-100     Select Case Index
+100     Select Case index
 
             Case 0
-102             cVerBloqueos.Value = (cVerBloqueos.Value = False)
-104             mnuVerBloqueos.Checked = cVerBloqueos.Value
+102             cVerBloqueos.value = (cVerBloqueos.value = False)
+104             mnuVerBloqueos.Checked = cVerBloqueos.value
 
 106             If mnuVerBloqueos.Checked = False Then
 108                 LvBOpcion(0).BackColor = &H80000000
@@ -6186,8 +6182,8 @@ Private Sub LvBOpcion_Click(Index As Integer)
                 End If
 
 132         Case 3
-134             cVerTriggers.Value = (cVerTriggers.Value = False)
-136             mnuVerTriggers.Checked = cVerTriggers.Value
+134             cVerTriggers.value = (cVerTriggers.value = False)
+136             mnuVerTriggers.Checked = cVerTriggers.value
 
 138             If mnuVerTriggers.Checked = False Then
 140                 LvBOpcion(3).BackColor = &H80000000
@@ -6335,8 +6331,8 @@ Private Sub LvBOpcion_Click(Index As Integer)
 
 328         Case 19
 330             Call DiaNoche
-332             cVerBloqueos.Value = False
-334             cVerTriggers.Value = False
+332             cVerBloqueos.value = False
+334             cVerTriggers.value = False
 336             mnuVerParticulas.Checked = True
 
 338         Case 20
@@ -6363,13 +6359,13 @@ LvBOpcion_Click_Err:
 
 End Sub
 
-Private Sub MapFlags_Click(Index As Integer)
+Private Sub MapFlags_Click(index As Integer)
 
 100     If Not LoadingMap Then
 
             Dim Flag As Integer
 
-102         Flag = 2 ^ Index
+102         Flag = 2 ^ index
 104         MapDat.restrict_mode = Val(MapDat.restrict_mode) Xor Flag
 106         MapInfo.Changed = 1
 
@@ -6458,17 +6454,17 @@ Private Sub mnuAbrirMapaLong_Click()
         On Error GoTo ErrHandler
 
 102     FormatoIAO = False
-104     DeseaGuardarMapa Dialog.FileName
+104     DeseaGuardarMapa Dialog.filename
 106     ObtenerNombreArchivo False
 
-108     If Len(Dialog.FileName) < 3 Then Exit Sub
+108     If Len(Dialog.filename) < 3 Then Exit Sub
 110     If WalkMode = True Then
 112         Call modGeneral.ToggleWalkMode
 
         End If
 
 114     Call modMapIO.NuevoMapa
-116     modMapIO.AbrirMapa Dialog.FileName
+116     modMapIO.AbrirMapa Dialog.filename
 118     DoEvents
 120     mnuReAbrirMapa.Enabled = True
 122     EngineRun = True
@@ -6503,35 +6499,35 @@ Private Sub mnuPegarCasa_Click()
 
 100     MapaOld = Label16.Caption
 
-102     If OptArghal(0).Value = True Then
+102     If OptArghal(0).value = True Then
 104         Mapa = 7
-106     ElseIf OptArghal(1).Value = True Then
+106     ElseIf OptArghal(1).value = True Then
 108         Mapa = 592
-110     ElseIf OptArghal(2).Value = True Then
+110     ElseIf OptArghal(2).value = True Then
 112         Mapa = 151
 
         End If
 
 114     If Mapa <> 0 Then
-116         Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
+116         Dialog.filename = PATH_Save & NameMap_Save & Mapa & ".csm"
 
-118         If FileExist(Dialog.FileName, vbArchive) = False Then Exit Sub
+118         If FileExist(Dialog.filename, vbArchive) = False Then Exit Sub
 120         Call modMapIO.NuevoMapa
 122         DoEvents
-124         modMapIO.AbrirMapa Dialog.FileName
+124         modMapIO.AbrirMapa Dialog.filename
 126         EngineRun = True
 
         End If
 
 128     Call CopiarSeleccionCasa
-130     Dialog.FileName = PATH_Save & NameMap_Save & MapaOld & ".csm"
-132     modMapIO.AbrirMapa Dialog.FileName
+130     Dialog.filename = PATH_Save & NameMap_Save & MapaOld & ".csm"
+132     modMapIO.AbrirMapa Dialog.filename
 134     Call modEdicion.Deshacer_Add("Pegar Selección")
 136     Call PegarSeleccionCasa
 
 End Sub
 
-Private Sub niebla_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub niebla_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         On Error GoTo niebla_MouseUp_Err
 
@@ -6553,7 +6549,7 @@ niebla_MouseUp_Err:
 
 End Sub
 
-Private Sub cInsertarFunc_Click(Index As Integer)
+Private Sub cInsertarFunc_Click(index As Integer)
 
         On Error GoTo cInsertarFunc_Click_Err
 
@@ -6561,18 +6557,18 @@ Private Sub cInsertarFunc_Click(Index As Integer)
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-100     If cInsertarFunc(Index).Value = True Then
-102         cQuitarFunc(Index).Enabled = False
-104         cAgregarFuncalAzar(Index).Enabled = False
+100     If cInsertarFunc(index).value = True Then
+102         cQuitarFunc(index).Enabled = False
+104         cAgregarFuncalAzar(index).Enabled = False
 
-106         If Index <> 2 Then cCantFunc(Index).Enabled = False
-108         Call modPaneles.EstSelectPanel((Index) + 3, True)
+106         If index <> 2 Then cCantFunc(index).Enabled = False
+108         Call modPaneles.EstSelectPanel((index) + 3, True)
         Else
-110         cQuitarFunc(Index).Enabled = True
-112         cAgregarFuncalAzar(Index).Enabled = True
+110         cQuitarFunc(index).Enabled = True
+112         cAgregarFuncalAzar(index).Enabled = True
 
-114         If Index <> 2 Then cCantFunc(Index).Enabled = True
-116         Call modPaneles.EstSelectPanel((Index) + 3, False)
+114         If index <> 2 Then cCantFunc(index).Enabled = True
+116         Call modPaneles.EstSelectPanel((index) + 3, False)
 
         End If
 
@@ -6592,7 +6588,7 @@ Private Sub cInsertarTrans_Click()
         'Author: ^[GS]^
         'Last modified: 22/05/06
         '*************************************************
-100     If cInsertarTrans.Value = True Then
+100     If cInsertarTrans.value = True Then
 102         cQuitarTrans.Enabled = False
 104         Call modPaneles.EstSelectPanel(1, True)
         Else
@@ -6617,7 +6613,7 @@ Private Sub cInsertarTrigger_Click()
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-100     If cInsertarTrigger.Value = True Then
+100     If cInsertarTrigger.value = True Then
 102         cQuitarTrigger.Enabled = False
 104         Call modPaneles.EstSelectPanel(6, True)
         Else
@@ -6736,7 +6732,7 @@ Private Sub cUnionManual_Click()
         '*************************************************
         On Error GoTo cUnionManual_Click_Err
 
-100     cInsertarTrans.Value = (cUnionManual.Value = True)
+100     cInsertarTrans.value = (cUnionManual.value = True)
 102     Call cInsertarTrans_Click
         Exit Sub
 cUnionManual_Click_Err:
@@ -6754,7 +6750,7 @@ Private Sub cverBloqueos_Click()
         '*************************************************
         On Error GoTo cverBloqueos_Click_Err
 
-100     mnuVerBloqueos.Checked = cVerBloqueos.Value
+100     mnuVerBloqueos.Checked = cVerBloqueos.value
         Exit Sub
 cverBloqueos_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cverBloqueos_Click", Erl)
@@ -6771,7 +6767,7 @@ Private Sub cverTriggers_Click()
         '*************************************************
         On Error GoTo cverTriggers_Click_Err
 
-100     mnuVerTriggers.Checked = cVerTriggers.Value
+100     mnuVerTriggers.Checked = cVerTriggers.value
         Exit Sub
 cverTriggers_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cverTriggers_Click", Erl)
@@ -6780,7 +6776,7 @@ cverTriggers_Click_Err:
 
 End Sub
 
-Private Sub cNumFunc_KeyPress(Index As Integer, KeyAscii As Integer)
+Private Sub cNumFunc_KeyPress(index As Integer, KeyAscii As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -6792,16 +6788,16 @@ Private Sub cNumFunc_KeyPress(Index As Integer, KeyAscii As Integer)
 
             Dim Cont As String
 
-102         Cont = FrmMain.cNumFunc(Index).Text
-104         Call cNumFunc_LostFocus(Index)
+102         Cont = FrmMain.cNumFunc(index).Text
+104         Call cNumFunc_LostFocus(index)
 
-106         If Cont <> FrmMain.cNumFunc(Index).Text Then Exit Sub
-108         If FrmMain.cNumFunc(Index).ListCount > 5 Then
-110             FrmMain.cNumFunc(Index).RemoveItem 0
+106         If Cont <> FrmMain.cNumFunc(index).Text Then Exit Sub
+108         If FrmMain.cNumFunc(index).ListCount > 5 Then
+110             FrmMain.cNumFunc(index).RemoveItem 0
 
             End If
 
-112         FrmMain.cNumFunc(Index).AddItem FrmMain.cNumFunc(Index).Text
+112         FrmMain.cNumFunc(index).AddItem FrmMain.cNumFunc(index).Text
             Exit Sub
 114     ElseIf KeyAscii = 8 Then
 116     ElseIf IsNumeric(Chr(KeyAscii)) = False Then
@@ -6818,7 +6814,7 @@ cNumFunc_KeyPress_Err:
 
 End Sub
 
-Private Sub cNumFunc_KeyUp(Index As Integer, KeyCode As Integer, Shift As Integer)
+Private Sub cNumFunc_KeyUp(index As Integer, KeyCode As Integer, Shift As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -6826,8 +6822,8 @@ Private Sub cNumFunc_KeyUp(Index As Integer, KeyCode As Integer, Shift As Intege
         '*************************************************
         On Error GoTo cNumFunc_KeyUp_Err
 
-100     If cNumFunc(Index).Text = vbNullString Then
-102         FrmMain.cNumFunc(Index).Text = IIf(Index = 1, 500, 1)
+100     If cNumFunc(index).Text = vbNullString Then
+102         FrmMain.cNumFunc(index).Text = IIf(index = 1, 500, 1)
 
         End If
 
@@ -6839,7 +6835,7 @@ cNumFunc_KeyUp_Err:
 
 End Sub
 
-Private Sub cNumFunc_LostFocus(Index As Integer)
+Private Sub cNumFunc_LostFocus(index As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -6847,23 +6843,23 @@ Private Sub cNumFunc_LostFocus(Index As Integer)
         '*************************************************
         On Error GoTo cNumFunc_LostFocus_Err
 
-100     If Index = 0 Then
-102         If FrmMain.cNumFunc(Index).Text > 499 Or FrmMain.cNumFunc(Index).Text < 1 Then
-104             FrmMain.cNumFunc(Index).Text = 1
+100     If index = 0 Then
+102         If FrmMain.cNumFunc(index).Text > 499 Or FrmMain.cNumFunc(index).Text < 1 Then
+104             FrmMain.cNumFunc(index).Text = 1
 
             End If
 
-106     ElseIf Index = 1 Then
+106     ElseIf index = 1 Then
 
-108         If FrmMain.cNumFunc(Index).Text < 500 Or FrmMain.cNumFunc(Index).Text > 32000 Then
-110             FrmMain.cNumFunc(Index).Text = 500
+108         If FrmMain.cNumFunc(index).Text < 500 Or FrmMain.cNumFunc(index).Text > 32000 Then
+110             FrmMain.cNumFunc(index).Text = 500
 
             End If
 
-112     ElseIf Index = 2 Then
+112     ElseIf index = 2 Then
 
-114         If FrmMain.cNumFunc(Index).Text < 1 Or FrmMain.cNumFunc(Index).Text > 32000 Then
-116             FrmMain.cNumFunc(Index).Text = 1
+114         If FrmMain.cNumFunc(index).Text < 1 Or FrmMain.cNumFunc(index).Text > 32000 Then
+116             FrmMain.cNumFunc(index).Text = 1
 
             End If
 
@@ -6887,7 +6883,7 @@ Private Sub cInsertarBloqueo_Click()
 
 100     cInsertarBloqueo.Tag = vbNullString
 
-102     If cInsertarBloqueo.Value = True Then
+102     If cInsertarBloqueo.value = True Then
 104         cQuitarBloqueo.Enabled = False
 106         Call modPaneles.EstSelectPanel(2, True)
         Else
@@ -6914,7 +6910,7 @@ Private Sub cQuitarBloqueo_Click()
 
 100     cInsertarBloqueo.Tag = vbNullString
 
-102     If cQuitarBloqueo.Value = True Then
+102     If cQuitarBloqueo.value = True Then
 104         cInsertarBloqueo.Enabled = False
 106         Call modPaneles.EstSelectPanel(2, True)
         Else
@@ -6939,7 +6935,7 @@ Private Sub cQuitarEnEstaCapa_Click()
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-100     If cQuitarEnEstaCapa.Value = True Then
+100     If cQuitarEnEstaCapa.value = True Then
 102         lListado(0).Enabled = False
 104         cFiltro(0).Enabled = False
 106         cGrh.Enabled = False
@@ -6972,7 +6968,7 @@ Private Sub cQuitarEnTodasLasCapas_Click()
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-100     If cQuitarEnTodasLasCapas.Value = True Then
+100     If cQuitarEnTodasLasCapas.value = True Then
 102         cCapas.Enabled = False
 104         lListado(0).Enabled = False
 106         cFiltro(0).Enabled = False
@@ -6999,7 +6995,7 @@ cQuitarEnTodasLasCapas_Click_Err:
 
 End Sub
 
-Private Sub cQuitarFunc_Click(Index As Integer)
+Private Sub cQuitarFunc_Click(index As Integer)
 
         On Error GoTo cQuitarFunc_Click_Err
 
@@ -7007,22 +7003,22 @@ Private Sub cQuitarFunc_Click(Index As Integer)
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-100     If cQuitarFunc(Index).Value = True Then
-102         cInsertarFunc(Index).Enabled = False
-104         cAgregarFuncalAzar(Index).Enabled = False
-106         cCantFunc(Index).Enabled = False
-108         cNumFunc(Index).Enabled = False
-110         cFiltro((Index) + 1).Enabled = False
-112         lListado((Index) + 1).Enabled = False
-114         Call modPaneles.EstSelectPanel((Index) + 3, True)
+100     If cQuitarFunc(index).value = True Then
+102         cInsertarFunc(index).Enabled = False
+104         cAgregarFuncalAzar(index).Enabled = False
+106         cCantFunc(index).Enabled = False
+108         cNumFunc(index).Enabled = False
+110         cFiltro((index) + 1).Enabled = False
+112         lListado((index) + 1).Enabled = False
+114         Call modPaneles.EstSelectPanel((index) + 3, True)
         Else
-116         cInsertarFunc(Index).Enabled = True
-118         cAgregarFuncalAzar(Index).Enabled = True
-120         cCantFunc(Index).Enabled = True
-122         cNumFunc(Index).Enabled = True
-124         cFiltro((Index) + 1).Enabled = True
-126         lListado((Index) + 1).Enabled = True
-128         Call modPaneles.EstSelectPanel((Index) + 3, False)
+116         cInsertarFunc(index).Enabled = True
+118         cAgregarFuncalAzar(index).Enabled = True
+120         cCantFunc(index).Enabled = True
+122         cNumFunc(index).Enabled = True
+124         cFiltro((index) + 1).Enabled = True
+126         lListado((index) + 1).Enabled = True
+128         Call modPaneles.EstSelectPanel((index) + 3, False)
 
         End If
 
@@ -7042,7 +7038,7 @@ Private Sub cQuitarTrans_Click()
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-100     If cQuitarTrans.Value = True Then
+100     If cQuitarTrans.value = True Then
 102         cInsertarTransOBJ.Enabled = False
 104         cInsertarTrans.Enabled = False
 106         cUnionManual.Enabled = False
@@ -7081,7 +7077,7 @@ Private Sub cQuitarTrigger_Click()
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-100     If cQuitarTrigger.Value = True Then
+100     If cQuitarTrigger.value = True Then
 102         lListado(4).Enabled = False
 104         cInsertarTrigger.Enabled = False
 106         Call modPaneles.EstSelectPanel(6, True)
@@ -7108,7 +7104,7 @@ Public Sub cSeleccionarSuperficie_Click()
         'Author: ^[GS]^
         'Last modified: 20/05/06
         '*************************************************
-100     If cSeleccionarSuperficie.Value = True Then
+100     If cSeleccionarSuperficie.value = True Then
 102         cQuitarEnTodasLasCapas.Enabled = False
 104         cQuitarEnEstaCapa.Enabled = False
 106         Call modPaneles.EstSelectPanel(0, True)
@@ -7224,12 +7220,12 @@ Private Sub Form_Activate()
     '    'mnuAbrirMapa_Click
 End Sub
 
-Private Sub Form_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub Form_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
     'If Seleccionando Then CopiarSeleccion
 End Sub
 
-Private Sub Frame2_DragDrop(Source As Control, X As Single, y As Single)
+Private Sub Frame2_DragDrop(Source As Control, X As Single, Y As Single)
 
     Rem Estado Climatico
 End Sub
@@ -7238,7 +7234,7 @@ Private Sub insertarLuz_Click()
 
         On Error GoTo insertarLuz_Click_Err
 
-100     If insertarLuz.Value = True Then
+100     If insertarLuz.value = True Then
 102         QuitarLuz.Enabled = False
         Else
 104         QuitarLuz.Enabled = True
@@ -7259,7 +7255,7 @@ Private Sub insertarParticula_Click()
 
 100     modEdicion.Deshacer_Add "Insertar Particula" ' Hago deshacer
 
-102     If insertarParticula.Value = True Then
+102     If insertarParticula.value = True Then
 104         quitarparticula.Enabled = False
         Else
 106         quitarparticula.Enabled = True
@@ -7289,7 +7285,7 @@ insnpcrandom_Click_Err:
 
 End Sub
 
-Private Sub lListado_Click(Index As Integer)
+Private Sub lListado_Click(index As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -7298,16 +7294,16 @@ Private Sub lListado_Click(Index As Integer)
         On Error GoTo lListado_Click_Err
 
 100     If HotKeysAllow = False Then
-102         lListado(Index).Tag = lListado(Index).ListIndex
+102         lListado(index).Tag = lListado(index).ListIndex
 
-104         Select Case Index
+104         Select Case index
 
                 Case 0
-106                 cGrh.Text = DameGrhIndex(ReadField(2, lListado(Index).Text, Asc("#")))
+106                 cGrh.Text = DameGrhIndex(ReadField(2, lListado(index).Text, Asc("#")))
 
-108                 If SupData(ReadField(2, lListado(Index).Text, Asc("#"))).Capa <> 0 Then
-110                     If LenB(ReadField(2, lListado(Index).Text, Asc("#"))) = 0 Then cCapas.Tag = cCapas.Text
-112                     cCapas.Text = SupData(ReadField(2, lListado(Index).Text, Asc("#"))).Capa
+108                 If SupData(ReadField(2, lListado(index).Text, Asc("#"))).Capa <> 0 Then
+110                     If LenB(ReadField(2, lListado(index).Text, Asc("#"))) = 0 Then cCapas.Tag = cCapas.Text
+112                     cCapas.Text = SupData(ReadField(2, lListado(index).Text, Asc("#"))).Capa
                     Else
 
 114                     If LenB(cCapas.Tag) <> 0 Then
@@ -7332,16 +7328,16 @@ Private Sub lListado_Click(Index As Integer)
 120                 Call fPreviewGrh(cGrh.Text)
 
 122             Case 1
-124                 cNumFunc(0).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-126                 Call Grh_Render_To_Hdc(picture1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhIndex, 0, 0, False)
+124                 cNumFunc(0).Text = ReadField(2, lListado(index).Text, Asc("#"))
+126                 Call Grh_Render_To_Hdc(picture1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhindex, 0, 0, False)
 
 128             Case 2
-130                 cNumFunc(1).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-132                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhIndex, 0, 0, False)
+130                 cNumFunc(1).Text = ReadField(2, lListado(index).Text, Asc("#"))
+132                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
 
 134             Case 3
-136                 cNumFunc(2).Text = ReadField(2, lListado(Index).Text, Asc("#"))
-138                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhIndex, 0, 0, False)
+136                 cNumFunc(2).Text = ReadField(2, lListado(index).Text, Asc("#"))
+138                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
 
 140             Case 4
 142                 TriggerBox = FrmMain.lListado(4).ListIndex
@@ -7362,7 +7358,7 @@ lListado_Click_Err:
 
 End Sub
 
-Private Sub lListado_MouseDown(Index As Integer, Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub lListado_MouseDown(index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         On Error GoTo lListado_MouseDown_Err
 
@@ -7370,7 +7366,7 @@ Private Sub lListado_MouseDown(Index As Integer, Button As Integer, Shift As Int
         'Author: ^[GS]^
         'Last modified: 29/05/06
         '*************************************************
-100     If Index = 3 And Button = 2 Then
+100     If index = 3 And Button = 2 Then
 102         If lListado(3).ListIndex > -1 Then Me.PopupMenu mnuObjSc
 
         End If
@@ -7383,7 +7379,7 @@ lListado_MouseDown_Err:
 
 End Sub
 
-Private Sub lListado_MouseMove(Index As Integer, Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub lListado_MouseMove(index As Integer, Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         '*************************************************
         'Author: ^[GS]^
@@ -7418,7 +7414,7 @@ Public Sub NextMap()
 
 End Sub
 
-Private Sub MapPest_Click(Index As Integer)
+Private Sub MapPest_Click(index As Integer)
 
         '*************************************************
         'Author: ^[GS]^
@@ -7426,7 +7422,7 @@ Private Sub MapPest_Click(Index As Integer)
         '*************************************************
         On Error GoTo MapPest_Click_Err
 
-100     If Index = 5 And Timer4.Enabled = True Then
+100     If index = 5 And Timer4.Enabled = True Then
 
             Dim e    As Byte
 
@@ -7477,7 +7473,7 @@ Private Sub MapPest_Click(Index As Integer)
 
         Dim Mapa As Integer
 
-140     Mapa = Index + NumMap_Save - 4
+140     Mapa = index + NumMap_Save - 4
 142     MapaActual = Mapa
 144     Call cmdNombreAuto_Click
 146     Form3.Label5.Caption = MapaActual
@@ -7491,12 +7487,12 @@ Private Sub MapPest_Click(Index As Integer)
 
         End If
 
-156     Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
+156     Dialog.filename = PATH_Save & NameMap_Save & Mapa & ".csm"
 
-158     If FileExist(Dialog.FileName, vbArchive) = False Then Exit Sub
+158     If FileExist(Dialog.filename, vbArchive) = False Then Exit Sub
 160     Call modMapIO.NuevoMapa
 162     DoEvents
-164     modMapIO.AbrirMapa Dialog.FileName
+164     modMapIO.AbrirMapa Dialog.filename
 166     EngineRun = True
         Exit Sub
         Exit Sub
@@ -7510,12 +7506,12 @@ MapPest_Click_Err:
 
 End Sub
 
-Private Sub MiniMap_MouseDown(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub MiniMap_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         On Error GoTo MiniMap_MouseDown_Err
 
 100     UserPos.X = CByte(X)
-102     UserPos.y = CByte(y)
+102     UserPos.Y = CByte(Y)
 104     bRefreshRadar = True
         Exit Sub
 MiniMap_MouseDown_Err:
@@ -7547,17 +7543,17 @@ Private Sub mnuAbrirMapa_Click()
 
         On Error GoTo ErrHandler
 
-102     DeseaGuardarMapa Dialog.FileName
+102     DeseaGuardarMapa Dialog.filename
 104     ObtenerNombreArchivo False
 
-106     If Len(Dialog.FileName) < 3 Then Exit Sub
+106     If Len(Dialog.filename) < 3 Then Exit Sub
 108     If WalkMode = True Then
 110         Call modGeneral.ToggleWalkMode
 
         End If
 
 112     Call modMapIO.NuevoMapa
-114     modMapIO.AbrirMapa Dialog.FileName
+114     modMapIO.AbrirMapa Dialog.filename
 116     DoEvents
 118     mnuReAbrirMapa.Enabled = True
 120     EngineRun = True
@@ -7689,7 +7685,7 @@ Private Sub mnuBloquear_Click()
 100     For i = 0 To 6
 
 102         If i <> 2 Then
-104             FrmMain.SelectPanel(i).Value = False
+104             FrmMain.SelectPanel(i).value = False
 106             Call VerFuncion(i, False)
 
             End If
@@ -8127,7 +8123,7 @@ Private Sub mnuNPCs_Click()
 100     For i = 0 To 6
 
 102         If i <> 3 Then
-104             FrmMain.SelectPanel(i).Value = False
+104             FrmMain.SelectPanel(i).value = False
 106             Call VerFuncion(i, False)
 
             End If
@@ -8166,12 +8162,12 @@ Private Sub mnuNuevoMapa_Click()
 
         Dim loopc As Integer
 
-100     DeseaGuardarMapa Dialog.FileName
+100     DeseaGuardarMapa Dialog.filename
 
 102     For loopc = 0 To FrmMain.MapPest.Count
 104         FrmMain.MapPest(loopc).visible = False
         Next
-106     FrmMain.Dialog.FileName = Empty
+106     FrmMain.Dialog.filename = Empty
 
 108     If WalkMode = True Then
 110         Call modGeneral.ToggleWalkMode
@@ -8201,7 +8197,7 @@ Private Sub mnuObjetos_Click()
 100     For i = 0 To 6
 
 102         If i <> 5 Then
-104             FrmMain.SelectPanel(i).Value = False
+104             FrmMain.SelectPanel(i).value = False
 106             Call VerFuncion(i, False)
 
             End If
@@ -8389,49 +8385,49 @@ Private Sub mnuQuitarFunciones_Click()
         On Error GoTo mnuQuitarFunciones_Click_Err
 
         ' Superficies
-100     cSeleccionarSuperficie.Value = False
+100     cSeleccionarSuperficie.value = False
 102     Call cSeleccionarSuperficie_Click
-104     cQuitarEnEstaCapa.Value = False
+104     cQuitarEnEstaCapa.value = False
 106     Call cQuitarEnEstaCapa_Click
-108     cQuitarEnTodasLasCapas.Value = False
+108     cQuitarEnTodasLasCapas.value = False
 110     Call cQuitarEnTodasLasCapas_Click
         ' Translados
-112     cQuitarTrans.Value = False
+112     cQuitarTrans.value = False
 114     Call cQuitarTrans_Click
-116     cInsertarTrans.Value = False
+116     cInsertarTrans.value = False
 118     Call cInsertarTrans_Click
         ' Bloqueos
-120     cQuitarBloqueo.Value = False
+120     cQuitarBloqueo.value = False
 122     Call cQuitarBloqueo_Click
-124     cInsertarBloqueo.Value = False
+124     cInsertarBloqueo.value = False
 126     Call cInsertarBloqueo_Click
         ' Otras funciones
-128     cInsertarFunc(0).Value = False
+128     cInsertarFunc(0).value = False
 130     Call cInsertarFunc_Click(0)
-132     cInsertarFunc(1).Value = False
+132     cInsertarFunc(1).value = False
 134     Call cInsertarFunc_Click(1)
-136     cInsertarFunc(2).Value = False
+136     cInsertarFunc(2).value = False
 138     Call cInsertarFunc_Click(2)
-140     cQuitarFunc(0).Value = False
+140     cQuitarFunc(0).value = False
 142     Call cQuitarFunc_Click(0)
-144     cQuitarFunc(1).Value = False
+144     cQuitarFunc(1).value = False
 146     Call cQuitarFunc_Click(1)
-148     cQuitarFunc(2).Value = False
+148     cQuitarFunc(2).value = False
 150     Call cQuitarFunc_Click(2)
         ' Triggers
-152     cInsertarTrigger.Value = False
+152     cInsertarTrigger.value = False
 154     Call cInsertarTrigger_Click
-156     cQuitarTrigger.Value = False
+156     cQuitarTrigger.value = False
 158     Call cQuitarTrigger_Click
         ' particulas
-160     insertarParticula.Value = False
+160     insertarParticula.value = False
 162     Call insertarParticula_Click
-164     quitarparticula.Value = False
+164     quitarparticula.value = False
 166     Call quitarparticula_Click
         ' Luces
-168     insertarLuz.Value = False
+168     insertarLuz.value = False
 170     Call insertarLuz_Click
-172     QuitarLuz.Value = False
+172     QuitarLuz.value = False
 174     Call QuitarLuz_Click
         Exit Sub
 mnuQuitarFunciones_Click_Err:
@@ -8575,7 +8571,7 @@ Private Sub mnuReAbrirMapa_Click()
         '*************************************************
         On Error GoTo ErrHandler
 
-100     If FileExist(Dialog.FileName, vbArchive) = False Then Exit Sub
+100     If FileExist(Dialog.filename, vbArchive) = False Then Exit Sub
 102     If MapInfo.Changed = 1 Then
 104         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
 106             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
@@ -8585,7 +8581,7 @@ Private Sub mnuReAbrirMapa_Click()
         End If
 
 108     Call modMapIO.NuevoMapa
-110     modMapIO.AbrirMapa Dialog.FileName
+110     modMapIO.AbrirMapa Dialog.filename
 112     DoEvents
 114     mnuReAbrirMapa.Enabled = True
 116     EngineRun = True
@@ -8643,7 +8639,7 @@ Private Sub mnuSuperficie_Click()
 100     For i = 0 To 6
 
 102         If i <> 0 Then
-104             FrmMain.SelectPanel(i).Value = False
+104             FrmMain.SelectPanel(i).value = False
 106             Call VerFuncion(i, False)
 
             End If
@@ -8671,7 +8667,7 @@ Private Sub mnuTranslados_Click()
 100     For i = 0 To 6
 
 102         If i <> 1 Then
-104             FrmMain.SelectPanel(i).Value = False
+104             FrmMain.SelectPanel(i).value = False
 106             Call VerFuncion(i, False)
 
             End If
@@ -8699,7 +8695,7 @@ Private Sub mnuTriggers_Click()
 100     For i = 0 To 6
 
 102         If i <> 6 Then
-104             FrmMain.SelectPanel(i).Value = False
+104             FrmMain.SelectPanel(i).value = False
 106             Call VerFuncion(i, False)
 
             End If
@@ -8756,8 +8752,8 @@ Private Sub mnuVerBloqueos_Click()
         '*************************************************
         On Error GoTo mnuVerBloqueos_Click_Err
 
-100     cVerBloqueos.Value = (cVerBloqueos.Value = False)
-102     mnuVerBloqueos.Checked = cVerBloqueos.Value
+100     cVerBloqueos.value = (cVerBloqueos.value = False)
+102     mnuVerBloqueos.Checked = cVerBloqueos.value
         Exit Sub
 mnuVerBloqueos_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerBloqueos_Click", Erl)
@@ -8933,8 +8929,8 @@ Private Sub mnuVerTriggers_Click()
         '*************************************************
         On Error GoTo mnuVerTriggers_Click_Err
 
-100     cVerTriggers.Value = (cVerTriggers.Value = False)
-102     mnuVerTriggers.Checked = cVerTriggers.Value
+100     cVerTriggers.value = (cVerTriggers.value = False)
+102     mnuVerTriggers.Checked = cVerTriggers.value
         Exit Sub
 mnuVerTriggers_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerTriggers_Click", Erl)
@@ -8943,7 +8939,7 @@ mnuVerTriggers_Click_Err:
 
 End Sub
 
-Private Sub picRadar_MouseDown(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub picRadar_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         On Error GoTo picRadar_MouseDown_Err
 
@@ -8953,10 +8949,10 @@ Private Sub picRadar_MouseDown(Button As Integer, Shift As Integer, X As Single,
         '*************************************************
 100     If X < 11 Then X = 11
 102     If X > 89 Then X = 89
-104     If y < 10 Then y = 10
-106     If y > 92 Then y = 92
+104     If Y < 10 Then Y = 10
+106     If Y > 92 Then Y = 92
 108     UserPos.X = X
-110     UserPos.y = y
+110     UserPos.Y = Y
 112     bRefreshRadar = True
         Exit Sub
 picRadar_MouseDown_Err:
@@ -8966,7 +8962,7 @@ picRadar_MouseDown_Err:
 
 End Sub
 
-Private Sub picRadar_MouseMove(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub picRadar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         '*************************************************
         'Author: ^[GS]^
@@ -8975,7 +8971,7 @@ Private Sub picRadar_MouseMove(Button As Integer, Shift As Integer, X As Single,
         On Error GoTo picRadar_MouseMove_Err
 
 100     MiRadarX = X
-102     MiRadarY = y
+102     MiRadarY = Y
         Exit Sub
 picRadar_MouseMove_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.picRadar_MouseMove", Erl)
@@ -8994,7 +8990,7 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
 
         ' Guardar configuración
         Rem WriteVar IniPath & "WorldEditor.ini", "CONFIGURACION", "GuardarConfig", IIf(FrmMain.mnuGuardarUltimaConfig.Checked = True, "1", "0")
-100     WriteVar IniPath & "WorldEditor.ini", "PATH", "UltimoMapa", Dialog.FileName
+100     WriteVar IniPath & "WorldEditor.ini", "PATH", "UltimoMapa", Dialog.filename
 102     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "ControlAutomatico", IIf(FrmMain.mnuVerAutomatico.Checked = True, "1", "0")
 104     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa2", IIf(FrmMain.mnuVerCapa2.Checked = True, "1", "0")
 106     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa3", IIf(FrmMain.mnuVerCapa3.Checked = True, "1", "0")
@@ -9006,7 +9002,7 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
 118     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Marco", IIf(FrmMain.mnuVerMarco.Checked = True, "1", "0")
 120     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Grilla", IIf(FrmMain.mnuVerGrilla.Checked = True, "1", "0")
 122     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Bloqueos", IIf(FrmMain.mnuVerBloqueos.Checked = True, "1", "0")
-124     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "LastPos", UserPos.X & "-" & UserPos.y
+124     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "LastPos", UserPos.X & "-" & UserPos.Y
 126     WriteVar IniPath & "WorldEditor.ini", "CONFIGURACION", "UtilizarDeshacer", IIf(FrmMain.mnuUtilizarDeshacer.Checked = True, "1", "0")
 128     WriteVar IniPath & "WorldEditor.ini", "CONFIGURACION", "AutoCapturarTrans", IIf(FrmMain.mnuAutoCapturarTranslados.Checked = True, "1", "0")
 130     WriteVar IniPath & "WorldEditor.ini", "CONFIGURACION", "AutoCapturarSup", IIf(FrmMain.mnuAutoCapturarSuperficie.Checked = True, "1", "0")
@@ -9037,7 +9033,7 @@ Private Sub Npcalazarpormapa_Click()
 
         Dim tmp      As String
 
-        Dim y        As Byte
+        Dim Y        As Byte
 
         Dim i        As Byte
 
@@ -9047,16 +9043,16 @@ Private Sub Npcalazarpormapa_Click()
 
 104     For i = 1 To CLng(tmp)
 106         X = RandomNumber(15, 87)
-108         y = RandomNumber(15, 87)
+108         Y = RandomNumber(15, 87)
 
-110         If (MapData(X, y).Blocked And &HF) <> &HF Then
+110         If (MapData(X, Y).Blocked And &HF) <> &HF Then
 112             npcIndex = FrmMain.cNumFunc(0).Text
 
-114             If npcIndex <> MapData(X, y).npcIndex Then
+114             If npcIndex <> MapData(X, Y).npcIndex Then
 116                 modEdicion.Deshacer_Add "Insertar NPC" ' Hago deshacer
 118                 MapInfo.Changed = 1 'Set changed flag
-120                 Call MakeChar(NextOpenChar(), NpcData(npcIndex).Body, NpcData(npcIndex).Head, NpcData(npcIndex).Heading, X, y)
-122                 MapData(X, y).npcIndex = npcIndex
+120                 Call MakeChar(NextOpenChar(), NpcData(npcIndex).Body, NpcData(npcIndex).Head, NpcData(npcIndex).Heading, X, Y)
+122                 MapData(X, Y).npcIndex = npcIndex
 
                 End If
 
@@ -9084,7 +9080,7 @@ Private Sub objalazar_Click()
 
         Dim X        As Byte
 
-        Dim y        As Byte
+        Dim Y        As Byte
 
         Dim i        As Long
 
@@ -9098,20 +9094,20 @@ Private Sub objalazar_Click()
 
 110     For i = 1 To cantidad
 112         X = RandomNumber(10, 91)
-114         y = RandomNumber(8, 93)
+114         Y = RandomNumber(8, 93)
 
-116         If MapData(X, y).Graphic(1).grhIndex < 1505 Or MapData(X, y).Graphic(1).grhIndex > 1520 Then
+116         If MapData(X, Y).Graphic(1).grhindex < 1505 Or MapData(X, Y).Graphic(1).grhindex > 1520 Then
 118             MapInfo.Changed = 1 'Set changed flag
-120             MapData(X, y).Blocked = bloquear * &HF
-122             InitGrh MapData(X, y).ObjGrh, ObjData(objeto).grhIndex
-124             MapData(X, y).OBJInfo.objindex = objeto
-126             MapData(X, y).OBJInfo.Amount = 1
+120             MapData(X, Y).Blocked = bloquear * &HF
+122             InitGrh MapData(X, Y).ObjGrh, ObjData(objeto).grhindex
+124             MapData(X, Y).OBJInfo.objindex = objeto
+126             MapData(X, Y).OBJInfo.Amount = 1
 
             End If
 
 128     Next i
 
-130     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Se agregaron " & cantidad & " " & ObjData(objeto).Name & " al mapa.", 255, 255, 255, False, True, False)
+130     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Se agregaron " & cantidad & " " & ObjData(objeto).name & " al mapa.", 255, 255, 255, False, True, False)
         Exit Sub
 objalazar_Click_Err:
 132     Call RegistrarError(Err.Number, Err.Description, "FrmMain.objalazar_Click", Erl)
@@ -9124,11 +9120,11 @@ Private Sub Objeto_Click()
 
         On Error GoTo Objeto_Click_Err
 
-        Dim y As Integer
+        Dim Y As Integer
 
         Dim X As Integer
 
-100     For y = YMinMapSize To YMaxMapSize
+100     For Y = YMinMapSize To YMaxMapSize
 102         For X = XMinMapSize To XMaxMapSize
                 'If MapData(X, Y).OBJInfo.objindex = Text1 Then
                 '         InitGrh MapData(X, Y).ObjGrh, 1
@@ -9136,7 +9132,7 @@ Private Sub Objeto_Click()
                 '         MapData(X, Y).OBJInfo.Amount = 1
                 ' End If
 104         Next X
-106     Next y
+106     Next Y
 
         Exit Sub
 Objeto_Click_Err:
@@ -9221,7 +9217,7 @@ Private Sub QuitarLuz_Click()
 
         On Error GoTo QuitarLuz_Click_Err
 
-100     If QuitarLuz.Value = True Then
+100     If QuitarLuz.value = True Then
 102         insertarLuz.Enabled = False
         Else
 104         insertarLuz.Enabled = True
@@ -9240,7 +9236,7 @@ Private Sub quitarparticula_Click()
 
         On Error GoTo quitarparticula_Click_Err
 
-100     If quitarparticula.Value = True Then
+100     If quitarparticula.value = True Then
 102         insertarParticula.Enabled = False
         Else
 104         insertarParticula.Enabled = True
@@ -9325,13 +9321,13 @@ renderer_DblClick_Err:
 
 End Sub
 
-Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         On Error GoTo renderer_MouseDown_Err
 
 100     If Not MapaCargado Then Exit Sub
 102     MouseX = X
-103     MouseY = y
+103     MouseY = Y
 104     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
 
         'If Shift = 1 And Button = 2 Then PegarSeleccion tX, tY: Exit Sub
@@ -9359,7 +9355,7 @@ renderer_MouseDown_Err:
 
 End Sub
 
-Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         On Error GoTo renderer_MouseMove_Err
 
@@ -9372,7 +9368,7 @@ Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single,
 
 104     If papelera <> FrmMain.cGrh.Text And papelera > "" Then
             'FrmMain.cCapas.Text = "3"
-106         frmConfigSup.MOSAICO.Value = vbUnchecked
+106         frmConfigSup.MOSAICO.value = vbUnchecked
 108         frmConfigSup.mAncho.Text = "0"
 110         frmConfigSup.mLargo.Text = "0"
 112         FrmMain.cGrh.Text = Clipboard.GetText()
@@ -9393,7 +9389,7 @@ Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single,
         End If
 
 124     MouseX = X
-126     MouseY = y
+126     MouseY = Y
 
         'Make sure map is loaded
 128     If Not MapaCargado Then Exit Sub
@@ -9431,7 +9427,7 @@ renderer_MouseMove_Err:
 
 End Sub
 
-Private Sub renderer_MouseUp(Button As Integer, Shift As Integer, X As Single, y As Single)
+Private Sub renderer_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
         AjustandoNpcDescOffset = MostrarNpcDesc
 
@@ -9454,7 +9450,7 @@ SaveAllMiniMap_Click_Err:
 
 End Sub
 
-Public Sub SelectPanel_Click(Index As Integer)
+Public Sub SelectPanel_Click(index As Integer)
 
         On Error GoTo SelectPanel_Click_Err
 
@@ -9466,8 +9462,8 @@ Public Sub SelectPanel_Click(Index As Integer)
 
 100     For i = 0 To 8
 
-102         If i <> Index Then
-104             SelectPanel(i).Value = False
+102         If i <> index Then
+104             SelectPanel(i).value = False
 106             Call VerFuncion(i, False)
 
             End If
@@ -9475,7 +9471,7 @@ Public Sub SelectPanel_Click(Index As Integer)
         Next
 
 108     If mnuAutoQuitarFunciones.Checked = True Then Call mnuQuitarFunciones_Click
-110     Call VerFuncion(Index, SelectPanel(Index).Value)
+110     Call VerFuncion(index, SelectPanel(index).value)
         Exit Sub
 SelectPanel_Click_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SelectPanel_Click", Erl)
@@ -9532,7 +9528,7 @@ Private Sub TiggerEspecial_Click()
         End If
 
 122     TriggerBox = n
-124     cInsertarTrigger.Value = True
+124     cInsertarTrigger.value = True
 126     Call cInsertarTrigger_Click
 
 128     MsgBox "Trigger elegido: " & n
@@ -9596,13 +9592,13 @@ Public Sub ObtenerNombreArchivo(ByVal Guardar As Boolean)
 108         If Guardar Then
 110             .DialogTitle = "Guardar"
 112             .DefaultExt = ".txt"
-114             .FileName = vbNullString
-116             .FLAGS = cdlOFNPathMustExist
+114             .filename = vbNullString
+116             .flags = cdlOFNPathMustExist
 118             .ShowSave
             Else
 120             .DialogTitle = "Cargar"
-122             .FileName = vbNullString
-124             .FLAGS = cdlOFNFileMustExist
+122             .filename = vbNullString
+124             .flags = cdlOFNFileMustExist
 126             .ShowOpen
 
             End If
@@ -9668,14 +9664,14 @@ Public Sub Todas_las_luces_Click()
 
         Dim X As Byte
 
-        Dim y As Byte
+        Dim Y As Byte
 
         Dim i As Long
 
 100     For X = 1 To 100
-102         For y = 1 To 100
-104             MapData(X, y).luz.Rango = 0
-106         Next y
+102         For Y = 1 To 100
+104             MapData(X, Y).luz.Rango = 0
+106         Next Y
 108     Next X
 
 110     engine.Light_Remove_All
@@ -9694,14 +9690,14 @@ Public Sub Todas_las_Particulas_Click()
 
         Dim X As Byte
 
-        Dim y As Byte
+        Dim Y As Byte
 
         Dim i As Long
 
 100     For X = 1 To 100
-102         For y = 1 To 100
-104             MapData(X, y).particle_Index = 0
-106         Next y
+102         For Y = 1 To 100
+104             MapData(X, Y).particle_Index = 0
+106         Next Y
 108     Next X
 
 110     engine.Particle_Group_Remove_All
@@ -9817,13 +9813,13 @@ vergraficoslistado_Click_Err:
 
 End Sub
 
-Public Function CopiarEspejado(ByVal IX As Integer, ByVal fX As Integer, ByVal IY As Integer, ByVal fY As Integer)
+Public Function CopiarEspejado(ByVal IX As Integer, ByVal fx As Integer, ByVal IY As Integer, ByVal fY As Integer)
 100     SeleccionIX = IX
-102     SeleccionFX = fX
+102     SeleccionFX = fx
 104     SeleccionIY = IY
 106     SeleccionFY = fY
         ' ? Cargar los GRHs necesarios antes de copiar
-108     Call CargarGrhDelSector(IX, fX, IY, fY)
+108     Call CargarGrhDelSector(IX, fx, IY, fY)
 110     Call CopiarSeleccion
 
 112     If MapInfo.Changed = 1 Then
@@ -9831,8 +9827,8 @@ Public Function CopiarEspejado(ByVal IX As Integer, ByVal fX As Integer, ByVal I
 116             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
             Else
 118             MapInfo.Changed = 0
-120             modMapIO.AbrirMapa FrmMain.Dialog.FileName
-122             Call CopiarEspejado(IX, fX, IY, fY)
+120             modMapIO.AbrirMapa FrmMain.Dialog.filename
+122             Call CopiarEspejado(IX, fx, IY, fY)
 
             End If
 
@@ -9842,7 +9838,7 @@ End Function
 
 Public Sub CargarGrhDelSector(ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1 As Integer, ByVal Y2 As Integer)
 
-        Dim X   As Integer, y As Integer, i As Byte
+        Dim X   As Integer, Y As Integer, i As Byte
 
         Dim Grh As Long
 
@@ -9852,10 +9848,10 @@ Public Sub CargarGrhDelSector(ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1
 104     If X2 > 100 Then X2 = 100
 106     If Y2 > 100 Then Y2 = 100
 
-108     For y = Y1 To Y2
+108     For Y = Y1 To Y2
 110         For X = X1 To X2
 112             For i = 1 To 4
-114                 Grh = MapData(X, y).Graphic(i).grhIndex
+114                 Grh = MapData(X, Y).Graphic(i).grhindex
 
 116                 If Grh > 0 Then
 118                     If Grh >= LBound(GrhData) And Grh <= UBound(GrhData) Then
@@ -9870,7 +9866,7 @@ Public Sub CargarGrhDelSector(ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1
 
 124             Next i
 126         Next X
-128     Next y
+128     Next Y
 
 End Sub
 
@@ -9947,12 +9943,12 @@ Public Function PegarEspejado(ByVal Direccion As String)
 116             If Form2.lblMapaNorte.Caption <> "Norte" Then
 118                 If FileExist(PATH_Save & NameMap_Save & CLng(Form2.lblMapaNorte.Caption) & ".csm", vbArchive) = True Then
 120                     Call modMapIO.NuevoMapa
-122                     FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Form2.lblMapaNorte.Caption) & ".csm"
-124                     modMapIO.AbrirMapa FrmMain.Dialog.FileName
+122                     FrmMain.Dialog.filename = PATH_Save & NameMap_Save & CLng(Form2.lblMapaNorte.Caption) & ".csm"
+124                     modMapIO.AbrirMapa FrmMain.Dialog.filename
 126                     FrmMain.mnuReAbrirMapa.Enabled = True
 128                     SobreX = 1
 130                     SobreY = 91
-132                     UserPos.y = 87
+132                     UserPos.Y = 87
 
                     End If
 
@@ -9966,12 +9962,12 @@ Public Function PegarEspejado(ByVal Direccion As String)
 136             If Form2.lblMapaSur.Caption <> "Sur" Then
 138                 If FileExist(PATH_Save & NameMap_Save & CLng(Form2.lblMapaSur.Caption) & ".csm", vbArchive) = True Then
 140                     Call modMapIO.NuevoMapa
-142                     FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Form2.lblMapaSur.Caption) & ".csm"
-144                     modMapIO.AbrirMapa FrmMain.Dialog.FileName
+142                     FrmMain.Dialog.filename = PATH_Save & NameMap_Save & CLng(Form2.lblMapaSur.Caption) & ".csm"
+144                     modMapIO.AbrirMapa FrmMain.Dialog.filename
 146                     FrmMain.mnuReAbrirMapa.Enabled = True
 148                     SobreX = 1
 150                     SobreY = 1
-152                     UserPos.y = 14
+152                     UserPos.Y = 14
 
                     End If
 
@@ -9985,8 +9981,8 @@ Public Function PegarEspejado(ByVal Direccion As String)
 156             If Form2.lblMapaEste.Caption <> "Este" Then
 158                 If FileExist(PATH_Save & NameMap_Save & CLng(Form2.lblMapaEste.Caption) & ".csm", vbArchive) = True Then
 160                     Call modMapIO.NuevoMapa
-162                     FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Form2.lblMapaEste.Caption) & ".csm"
-164                     modMapIO.AbrirMapa FrmMain.Dialog.FileName
+162                     FrmMain.Dialog.filename = PATH_Save & NameMap_Save & CLng(Form2.lblMapaEste.Caption) & ".csm"
+164                     modMapIO.AbrirMapa FrmMain.Dialog.filename
 166                     FrmMain.mnuReAbrirMapa.Enabled = True
 168                     SobreX = 1
 170                     SobreY = 1
@@ -10004,8 +10000,8 @@ Public Function PegarEspejado(ByVal Direccion As String)
 176             If Form2.lblMapaOeste.Caption <> "Oeste" Then
 178                 If FileExist(PATH_Save & NameMap_Save & CLng(Form2.lblMapaOeste.Caption) & ".csm", vbArchive) = True Then
 180                     Call modMapIO.NuevoMapa
-182                     FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & CLng(Form2.lblMapaOeste.Caption) & ".csm"
-184                     modMapIO.AbrirMapa FrmMain.Dialog.FileName
+182                     FrmMain.Dialog.filename = PATH_Save & NameMap_Save & CLng(Form2.lblMapaOeste.Caption) & ".csm"
+184                     modMapIO.AbrirMapa FrmMain.Dialog.filename
 186                     FrmMain.mnuReAbrirMapa.Enabled = True
 188                     SobreX = 88
 190                     SobreY = 1

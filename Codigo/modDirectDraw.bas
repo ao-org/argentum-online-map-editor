@@ -22,7 +22,7 @@ Attribute VB_Name = "modDirectDraw"
 Private Declare Function BitBlt _
                 Lib "gdi32" (ByVal hDestDC As Long, _
                              ByVal X As Long, _
-                             ByVal y As Long, _
+                             ByVal Y As Long, _
                              ByVal nWidth As Long, _
                              ByVal nHeight As Long, _
                              ByVal hSrcDC As Long, _
@@ -56,7 +56,7 @@ Sub ConvertCPtoTP(ByVal viewPortX As Integer, ByVal viewPortY As Integer, ByRef 
         Dim tempY As Long
 
 100     tempX = UserPos.X + viewPortX \ 32 - FrmMain.renderer.ScaleWidth \ 64
-102     tempY = UserPos.y + viewPortY \ 32 - FrmMain.renderer.ScaleHeight \ 64
+102     tempY = UserPos.Y + viewPortY \ 32 - FrmMain.renderer.ScaleHeight \ 64
 104     tempX = tempX - 1
 
         ' Asegurar que esté dentro del rango 0-255
@@ -116,7 +116,7 @@ Sub ConvertCPtoTPa(StartPixelLeft As Integer, StartPixelTop As Integer, ByVal cx
         End If
 
 132     tX = UserPos.X + cx
-134     tY = UserPos.y + cy
+134     tY = UserPos.Y + cy
         Exit Sub
 ConvertCPtoTPa_Err:
 136     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.ConvertCPtoTPa", Erl)
@@ -125,7 +125,7 @@ ConvertCPtoTPa_Err:
 
 End Sub
 
-Sub MakeChar(ByVal CharIndex As Integer, ByVal Body As Integer, ByVal Head As Integer, ByVal Heading As Byte, ByVal X As Integer, ByVal y As Integer)
+Sub MakeChar(ByVal CharIndex As Integer, ByVal Body As Integer, ByVal Head As Integer, ByVal Heading As Byte, ByVal X As Integer, ByVal Y As Integer)
 
         On Error Resume Next
 
@@ -136,8 +136,8 @@ Sub MakeChar(ByVal CharIndex As Integer, ByVal Body As Integer, ByVal Head As In
 
             'If the char wasn't allready active (we are rewritting it) don't increase char count
 104         If .active = 0 Then NumChars = NumChars + 1
-            '.iHead = Head
-            '.iBody = Body
+            .iHead = Head
+            .iBody = Body
 106         .Head = HeadData(Head)
 108         .Body = BodyData(Body)
 110         .Heading = Heading
@@ -146,15 +146,15 @@ Sub MakeChar(ByVal CharIndex As Integer, ByVal Body As Integer, ByVal Head As In
 114         .MoveOffsetX = 0
 116         .MoveOffsetY = 0
             'Update position
-118         .Pos.X = X
-120         .Pos.y = y
+118         .pos.X = X
+120         .pos.Y = Y
             'Make active
 122         .active = 1
 
         End With
 
         'Plot on map
-124     MapData(X, y).CharIndex = CharIndex
+124     MapData(X, Y).CharIndex = CharIndex
 126     bRefreshRadar = True ' GS
 
 End Sub
@@ -179,8 +179,8 @@ Sub EraseChar(CharIndex As Integer)
         ' Validar que X y Y estén en el rango permitido
         Dim cx As Integer, cy As Integer
 
-110     cx = CharList(CharIndex).Pos.X
-112     cy = CharList(CharIndex).Pos.y
+110     cx = CharList(CharIndex).pos.X
+112     cy = CharList(CharIndex).pos.Y
 
 114     If cx >= 1 And cx <= 100 And cy >= 1 And cy <= 100 Then
 116         MapData(cx, cy).CharIndex = 0
@@ -215,8 +215,8 @@ Sub ResetCharInfo(ByVal CharIndex As Integer)
 114         .muerto = False
 116         .Nombre = ""
 118         .pie = False
-120         .Pos.X = 0
-122         .Pos.y = 0
+120         .pos.X = 0
+122         .pos.Y = 0
 
         End With
 
@@ -274,14 +274,14 @@ Sub MoveCharbyHead(CharIndex As Integer, nHeading As Byte)
 
         Dim X    As Integer
 
-        Dim y    As Integer
+        Dim Y    As Integer
 
         Dim nX   As Integer
 
         Dim nY   As Integer
 
-100     X = CharList(CharIndex).Pos.X
-102     y = CharList(CharIndex).Pos.y
+100     X = CharList(CharIndex).pos.X
+102     Y = CharList(CharIndex).pos.Y
 
         'Figure out which way to move
 104     Select Case nHeading
@@ -301,11 +301,11 @@ Sub MoveCharbyHead(CharIndex As Integer, nHeading As Byte)
         End Select
 
 120     nX = X + addx
-122     nY = y + addy
+122     nY = Y + addy
 124     MapData(nX, nY).CharIndex = CharIndex
-126     CharList(CharIndex).Pos.X = nX
-128     CharList(CharIndex).Pos.y = nY
-130     MapData(X, y).CharIndex = 0
+126     CharList(CharIndex).pos.X = nX
+128     CharList(CharIndex).pos.Y = nY
+130     MapData(X, Y).CharIndex = 0
 132     CharList(CharIndex).Moving = 1
 134     CharList(CharIndex).Heading = nHeading
         Exit Sub
@@ -322,7 +322,7 @@ Sub MoveCharbyPos(ByVal CharIndex As Integer, ByVal nX As Integer, ByVal nY As I
 
         Dim X        As Integer
 
-        Dim y        As Integer
+        Dim Y        As Integer
 
         Dim addx     As Integer
 
@@ -331,10 +331,10 @@ Sub MoveCharbyPos(ByVal CharIndex As Integer, ByVal nX As Integer, ByVal nY As I
         Dim nHeading As E_Heading
 
 100     With CharList(CharIndex)
-102         X = .Pos.X
-104         y = .Pos.y
+102         X = .pos.X
+104         Y = .pos.Y
 106         addx = nX - X
-108         addy = nY - y
+108         addy = nY - Y
 
 110         If Sgn(addx) = 1 Then
 112             nHeading = E_Heading.EAST
@@ -357,9 +357,9 @@ Sub MoveCharbyPos(ByVal CharIndex As Integer, ByVal nX As Integer, ByVal nY As I
             End If
 
 126         MapData(nX, nY).CharIndex = CharIndex
-128         .Pos.X = nX
-130         .Pos.y = nY
-132         MapData(X, y).CharIndex = 0
+128         .pos.X = nX
+130         .pos.Y = nY
+132         MapData(X, Y).CharIndex = 0
 134         .Moving = 1
 136         .Heading = nHeading
 138         .scrollDirectionX = Sgn(addx)
@@ -393,7 +393,7 @@ NextOpenChar_Err:
 
 End Function
            
-Function LegalPos(X As Integer, y As Integer) As Boolean
+Function LegalPos(X As Integer, Y As Integer) As Boolean
 
         '*************************************************
         'Author: Unkwown
@@ -404,7 +404,7 @@ Function LegalPos(X As Integer, y As Integer) As Boolean
 100     LegalPos = True
 
         'Check to see if its out of bounds
-102     If X - 12 < YMinMapSize Or X - 12 > XMaxMapSize Or y - 9 < YMinMapSize Or y - 9 > YMaxMapSize Then
+102     If X - 12 < YMinMapSize Or X - 12 > XMaxMapSize Or Y - 9 < YMinMapSize Or Y - 9 > YMaxMapSize Then
 104         LegalPos = False
             Exit Function
 
@@ -412,21 +412,21 @@ Function LegalPos(X As Integer, y As Integer) As Boolean
 
         'Check to see if its blocked
 106     If X > XMaxMapSize Or X < XMinMapSize Then Exit Function
-108     If y > YMaxMapSize Or y < YMinMapSize Then Exit Function
+108     If Y > YMaxMapSize Or Y < YMinMapSize Then Exit Function
 
         'Check for character
-110     If MapData(X, y).CharIndex > 0 Then
+110     If MapData(X, Y).CharIndex > 0 Then
 112         LegalPos = False
             Exit Function
 
         End If
 
         'Tile bloqueado: respeta bloqueos parciales segun la direccion de avance.
-114     If MapData(X, y).Blocked > 0 Then
+114     If MapData(X, Y).Blocked > 0 Then
             Dim blockMask As Byte
             Dim directionalMask As Byte
 
-116         blockMask = (MapData(X, y).Blocked And &HF)
+116         blockMask = (MapData(X, Y).Blocked And &HF)
 
             'Bloqueo total
 118         If blockMask = &HF Then
@@ -436,7 +436,7 @@ Function LegalPos(X As Integer, y As Integer) As Boolean
             End If
 
             'Para caminata, validar solo la cara por donde se intenta entrar al tile.
-122         directionalMask = GetDirectionalBlockMask(UserPos.X, UserPos.y, X, y)
+122         directionalMask = GetDirectionalBlockMask(UserPos.X, UserPos.Y, X, Y)
 
 124         If directionalMask > 0 Then
 126             If (blockMask And directionalMask) <> 0 Then
@@ -493,7 +493,7 @@ Private Function GetDirectionalBlockMask(ByVal fromX As Integer, ByVal fromY As 
 
 End Function
 
-Function InMapLegalBounds(X As Integer, y As Integer) As Boolean
+Function InMapLegalBounds(X As Integer, Y As Integer) As Boolean
 
         '*************************************************
         'Author: Unkwown
@@ -501,7 +501,7 @@ Function InMapLegalBounds(X As Integer, y As Integer) As Boolean
         '*************************************************
         On Error GoTo InMapLegalBounds_Err
 
-100     If X < MinXBorder Or X > MaxXBorder Or y < MinYBorder Or y > MaxYBorder Then
+100     If X < MinXBorder Or X > MaxXBorder Or Y < MinYBorder Or Y > MaxYBorder Then
 102         InMapLegalBounds = False
             Exit Function
 
@@ -516,7 +516,7 @@ InMapLegalBounds_Err:
 
 End Function
 
-Function InMapBounds(X As Integer, y As Integer) As Boolean
+Function InMapBounds(X As Integer, Y As Integer) As Boolean
 
         '*************************************************
         'Author: Unkwown
@@ -524,7 +524,7 @@ Function InMapBounds(X As Integer, y As Integer) As Boolean
         '*************************************************
         On Error GoTo InMapBounds_Err
 
-100     If X < XMinMapSize Or X > XMaxMapSize Or y < YMinMapSize Or y > YMaxMapSize Then
+100     If X < XMinMapSize Or X > XMaxMapSize Or Y < YMinMapSize Or Y > YMaxMapSize Then
 102         InMapBounds = False
             Exit Function
 
@@ -553,7 +553,7 @@ Public Sub Grh_Render_To_Hdcok(ByRef pic As PictureBox, ByVal grhindex As Long, 
 
 102     With Piture
 104         .Left = 0
-106         .Top = 0
+106         .top = 0
 108         .Bottom = pic.ScaleHeight
 110         .Right = pic.ScaleWidth
 
@@ -593,7 +593,7 @@ Public Sub Grh_Render_To_HdcPNG(ByRef pic As PictureBox, ByVal grhindex As Long,
 
 102     With Piture
 104         .Left = 0
-106         .Top = 0
+106         .top = 0
 108         .Bottom = pic.ScaleHeight
 110         .Right = pic.ScaleWidth
 
@@ -634,7 +634,7 @@ Public Sub Grh_Render_To_Hdc(ByRef pic As PictureBox, _
 
 102     With Picture
 104         .Left = 0
-106         .Top = 0
+106         .top = 0
 108         .Bottom = pic.ScaleHeight
 110         .Right = pic.ScaleWidth
 
@@ -673,7 +673,7 @@ Public Sub Grh_Render_To_HdcSinBorrar(ByRef pic As PictureBox, _
 
 102     With Picture
 104         .Left = 0
-106         .Top = 0
+106         .top = 0
 108         .Bottom = pic.ScaleHeight
 110         .Right = pic.ScaleWidth
 
@@ -696,18 +696,18 @@ Public Sub DePegar()
 
         On Error GoTo DePegar_Err
 
-        Dim X As Integer, y As Integer
+        Dim X As Integer, Y As Integer
 
 100     For X = 0 To DeSeleccionAncho - 1
-102         For y = 0 To DeSeleccionAlto - 1
+102         For Y = 0 To DeSeleccionAlto - 1
 
-104             If X + DeSeleccionOX > 100 Or y + DeSeleccionOY > 100 Then Exit For
+104             If X + DeSeleccionOX > 100 Or Y + DeSeleccionOY > 100 Then Exit For
 
                 Dim bloque As MapBlock
 
-106             bloque = DeSeleccionMap(X, y)
-108             bloque.TileExit = MapData(X + DeSeleccionOX, y + DeSeleccionOY).TileExit
-110             MapData(X + DeSeleccionOX, y + DeSeleccionOY) = bloque
+106             bloque = DeSeleccionMap(X, Y)
+108             bloque.TileExit = MapData(X + DeSeleccionOX, Y + DeSeleccionOY).TileExit
+110             MapData(X + DeSeleccionOX, Y + DeSeleccionOY) = bloque
             Next
         Next
         Exit Sub
@@ -729,7 +729,7 @@ Public Sub PegarSeleccion()
 100     UltimoX = SobreX
 102     UltimoY = SobreY
 
-        Dim X As Integer, y As Integer
+        Dim X As Integer, Y As Integer
 
 104     DeSeleccionAncho = SeleccionAncho
 106     DeSeleccionAlto = SeleccionAlto
@@ -738,26 +738,26 @@ Public Sub PegarSeleccion()
 112     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 114     For X = 0 To DeSeleccionAncho - 1
-116         For y = 0 To DeSeleccionAlto - 1
+116         For Y = 0 To DeSeleccionAlto - 1
 
-118             If y + SobreY > 100 Then Exit For
+118             If Y + SobreY > 100 Then Exit For
 120             If X + SobreX > 100 Then Exit For
-122             DeSeleccionMap(X, y) = MapData(X + SobreX, y + SobreY)
+122             DeSeleccionMap(X, Y) = MapData(X + SobreX, Y + SobreY)
             Next
         Next
 
 124     For X = 0 To SeleccionAncho - 1
-126         For y = 0 To SeleccionAlto - 1
+126         For Y = 0 To SeleccionAlto - 1
 
-128             If y + SobreY > 100 Then Exit For
+128             If Y + SobreY > 100 Then Exit For
 130             If X + SobreX > 100 Then Exit For
 
                 ' Preservar traslados (TileExit)
                 Dim bloque As MapBlock
 
-132             bloque = SeleccionMap(X, y)
-134             bloque.TileExit = MapData(X + SobreX, y + SobreY).TileExit
-136             MapData(X + SobreX, y + SobreY) = bloque
+132             bloque = SeleccionMap(X, Y)
+134             bloque.TileExit = MapData(X + SobreX, Y + SobreY).TileExit
+136             MapData(X + SobreX, Y + SobreY) = bloque
             Next
         Next
 138     Seleccionando = False
@@ -786,7 +786,7 @@ Public Sub PegarSeleccionCapa1()
 
         Dim X As Integer
 
-        Dim y As Integer
+        Dim Y As Integer
 
 106     DeSeleccionAncho = SeleccionAncho
 108     DeSeleccionAlto = SeleccionAlto
@@ -795,34 +795,34 @@ Public Sub PegarSeleccionCapa1()
 114     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 116     For X = 0 To DeSeleccionAncho - 1
-118         For y = 0 To DeSeleccionAlto - 1
+118         For Y = 0 To DeSeleccionAlto - 1
 
-120             If y + SobreY > 100 Then Exit For
+120             If Y + SobreY > 100 Then Exit For
 122             If X + SobreX > 100 Then Exit For
-124             DeSeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
-126             DeSeleccionMap(X, y).OBJInfo.Amount = MapData(X + SobreX, y + SobreY).OBJInfo.Amount
-128             DeSeleccionMap(X, y).ObjGrh.grhindex = MapData(X + SobreX, y + SobreY).ObjGrh.grhindex
-130             DeSeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
-132             DeSeleccionMap(X, y).TileExit.X = MapData(X + SobreX, y + SobreY).TileExit.X
-134             DeSeleccionMap(X, y).TileExit.y = MapData(X + SobreX, y + SobreY).TileExit.y
-136             DeSeleccionMap(X, y) = MapData(X + SobreX, y + SobreY)
-138             MapData(X + SobreX, y + SobreY).npcIndex = 0 'NO copia NPC
+124             DeSeleccionMap(X, Y).OBJInfo.objindex = MapData(X + SobreX, Y + SobreY).OBJInfo.objindex
+126             DeSeleccionMap(X, Y).OBJInfo.Amount = MapData(X + SobreX, Y + SobreY).OBJInfo.Amount
+128             DeSeleccionMap(X, Y).ObjGrh.grhindex = MapData(X + SobreX, Y + SobreY).ObjGrh.grhindex
+130             DeSeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
+132             DeSeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
+134             DeSeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
+136             DeSeleccionMap(X, Y) = MapData(X + SobreX, Y + SobreY)
+138             MapData(X + SobreX, Y + SobreY).npcIndex = 0 'NO copia NPC
             Next
         Next
 
 140     For X = 0 To SeleccionAncho - 1
-142         For y = 0 To SeleccionAlto - 1
+142         For Y = 0 To SeleccionAlto - 1
 
-144             If y + SobreY > 100 Then Exit For
+144             If Y + SobreY > 100 Then Exit For
 146             If X + SobreX > 100 Then Exit For
-148             SeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
-150             SeleccionMap(X, y).TileExit.X = MapData(X + SobreX, y + SobreY).TileExit.X
-152             SeleccionMap(X, y).TileExit.y = MapData(X + SobreX, y + SobreY).TileExit.y
-154             SeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
-156             SeleccionMap(X, y).OBJInfo.Amount = MapData(X + SobreX, y + SobreY).OBJInfo.Amount
-158             SeleccionMap(X, y).ObjGrh.grhindex = MapData(X + SobreX, y + SobreY).ObjGrh.grhindex
-160             MapData(X + SobreX, y + SobreY).Graphic(1).grhindex = SeleccionMap(X, y).Graphic(1).grhindex
-162             MapData(X + SobreX, y + SobreY).npcIndex = 0
+148             SeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
+150             SeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
+152             SeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
+154             SeleccionMap(X, Y).OBJInfo.objindex = MapData(X + SobreX, Y + SobreY).OBJInfo.objindex
+156             SeleccionMap(X, Y).OBJInfo.Amount = MapData(X + SobreX, Y + SobreY).OBJInfo.Amount
+158             SeleccionMap(X, Y).ObjGrh.grhindex = MapData(X + SobreX, Y + SobreY).ObjGrh.grhindex
+160             MapData(X + SobreX, Y + SobreY).Graphic(1).grhindex = SeleccionMap(X, Y).Graphic(1).grhindex
+162             MapData(X + SobreX, Y + SobreY).npcIndex = 0
             Next
         Next
 164     MapInfo.Changed = 1
@@ -850,7 +850,7 @@ Public Sub PegarSeleccionCapa2()
 
         Dim X As Integer
 
-        Dim y As Integer
+        Dim Y As Integer
 
 106     DeSeleccionAncho = SeleccionAncho
 108     DeSeleccionAlto = SeleccionAlto
@@ -859,14 +859,14 @@ Public Sub PegarSeleccionCapa2()
 114     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 116     For X = 0 To DeSeleccionAncho - 1
-118         For y = 0 To DeSeleccionAlto - 1
+118         For Y = 0 To DeSeleccionAlto - 1
 
-120             If y + SobreY > 100 Then Exit For
+120             If Y + SobreY > 100 Then Exit For
 122             If X + SobreX > 100 Then Exit For
                 '124             DeSeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
                 '126             DeSeleccionMap(X, y).OBJInfo.Amount = MapData(X + SobreX, y + SobreY).OBJInfo.Amount
                 '128             DeSeleccionMap(X, y).ObjGrh.grhindex = MapData(X + SobreX, y + SobreY).ObjGrh.grhindex
-124             DeSeleccionMap(X, y).Graphic(1).grhindex = MapData(X + SobreX, y + SobreY).Graphic(1).grhindex
+124             DeSeleccionMap(X, Y).Graphic(1).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(1).grhindex
                 'DeSeleccionMap(X, y).Graphic(3).grhindex = MapData(X + SobreX, y + SobreY).Graphic(3).grhindex
                 'DeSeleccionMap(X, Y).Graphic(4).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(4).grhindex
                 '132             DeSeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
@@ -879,9 +879,9 @@ Public Sub PegarSeleccionCapa2()
         Next
 
 126     For X = 0 To SeleccionAncho - 1
-128         For y = 0 To SeleccionAlto - 1
+128         For Y = 0 To SeleccionAlto - 1
 
-130             If y + SobreY > 100 Then Exit For
+130             If Y + SobreY > 100 Then Exit For
 132             If X + SobreX > 100 Then Exit For
                 '152             SeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
                 '154             SeleccionMap(X, y).TileExit.X = MapData(X + SobreX, y + SobreY).TileExit.X
@@ -889,13 +889,13 @@ Public Sub PegarSeleccionCapa2()
                 '158             SeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
                 '160             SeleccionMap(X, y).OBJInfo.Amount = MapData(X + SobreX, y + SobreY).OBJInfo.Amount
                 '162             SeleccionMap(X, y).ObjGrh.grhindex = MapData(X + SobreX, y + SobreY).ObjGrh.grhindex
-134             SeleccionMap(X, y).Graphic(1).grhindex = MapData(X + SobreX, y + SobreY).Graphic(1).grhindex
+134             SeleccionMap(X, Y).Graphic(1).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(1).grhindex
                 'SeleccionMap(X, y).Graphic(3).grhindex = MapData(X + SobreX, y + SobreY).Graphic(3).grhindex
                 'SeleccionMap(X, Y).Graphic(4).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(4).grhindex
-136             MapData(X + SobreX, y + SobreY) = SeleccionMap(X, y)
+136             MapData(X + SobreX, Y + SobreY) = SeleccionMap(X, Y)
                 '168             MapData(X + SobreX, y + SobreY).NPCIndex = 0
                 '170             MapData(X + SobreX, y + SobreY).Blocked = 0
-138         Next y
+138         Next Y
 140     Next X
 
 142     MapInfo.Changed = 1
@@ -923,7 +923,7 @@ Public Sub PegarSeleccionCapa3()
 
         Dim X As Integer
 
-        Dim y As Integer
+        Dim Y As Integer
 
 106     DeSeleccionAncho = SeleccionAncho
 108     DeSeleccionAlto = SeleccionAlto
@@ -932,43 +932,43 @@ Public Sub PegarSeleccionCapa3()
 114     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 116     For X = 0 To DeSeleccionAncho - 1
-118         For y = 0 To DeSeleccionAlto - 1
+118         For Y = 0 To DeSeleccionAlto - 1
 
-120             If y + SobreY > 100 Then Exit For
+120             If Y + SobreY > 100 Then Exit For
 122             If X + SobreX > 100 Then Exit For
-124             DeSeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
-126             DeSeleccionMap(X, y).OBJInfo.Amount = MapData(X + SobreX, y + SobreY).OBJInfo.Amount
-128             DeSeleccionMap(X, y).ObjGrh.grhindex = MapData(X + SobreX, y + SobreY).ObjGrh.grhindex
-130             DeSeleccionMap(X, y).Graphic(1).grhindex = MapData(X + SobreX, y + SobreY).Graphic(1).grhindex
+124             DeSeleccionMap(X, Y).OBJInfo.objindex = MapData(X + SobreX, Y + SobreY).OBJInfo.objindex
+126             DeSeleccionMap(X, Y).OBJInfo.Amount = MapData(X + SobreX, Y + SobreY).OBJInfo.Amount
+128             DeSeleccionMap(X, Y).ObjGrh.grhindex = MapData(X + SobreX, Y + SobreY).ObjGrh.grhindex
+130             DeSeleccionMap(X, Y).Graphic(1).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(1).grhindex
                 '            DeSeleccionMap(X, y).Graphic(2).grhindex = MapData(X + SobreX, y + SobreY).Graphic(2).grhindex
                 'DeSeleccionMap(X, Y).Graphic(4).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(4).grhindex
-132             DeSeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
-134             DeSeleccionMap(X, y).TileExit.X = MapData(X + SobreX, y + SobreY).TileExit.X
-136             DeSeleccionMap(X, y).TileExit.y = MapData(X + SobreX, y + SobreY).TileExit.y
-138             DeSeleccionMap(X, y) = MapData(X + SobreX, y + SobreY)
-140             MapData(X + SobreX, y + SobreY).npcIndex = 0
-142             MapData(X + SobreX, y + SobreY).Blocked = 0
+132             DeSeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
+134             DeSeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
+136             DeSeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
+138             DeSeleccionMap(X, Y) = MapData(X + SobreX, Y + SobreY)
+140             MapData(X + SobreX, Y + SobreY).npcIndex = 0
+142             MapData(X + SobreX, Y + SobreY).Blocked = 0
             Next
         Next
 
 144     For X = 0 To SeleccionAncho - 1
-146         For y = 0 To SeleccionAlto - 1
+146         For Y = 0 To SeleccionAlto - 1
 
-148             If y + SobreY > 100 Then Exit For
+148             If Y + SobreY > 100 Then Exit For
 150             If X + SobreX > 100 Then Exit For
-152             SeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
-154             SeleccionMap(X, y).TileExit.X = MapData(X + SobreX, y + SobreY).TileExit.X
-156             SeleccionMap(X, y).TileExit.y = MapData(X + SobreX, y + SobreY).TileExit.y
-158             SeleccionMap(X, y).OBJInfo.objindex = MapData(X + SobreX, y + SobreY).OBJInfo.objindex
-160             SeleccionMap(X, y).OBJInfo.Amount = MapData(X + SobreX, y + SobreY).OBJInfo.Amount
-162             SeleccionMap(X, y).ObjGrh.grhindex = MapData(X + SobreX, y + SobreY).ObjGrh.grhindex
-164             SeleccionMap(X, y).Graphic(1).grhindex = MapData(X + SobreX, y + SobreY).Graphic(1).grhindex
+152             SeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
+154             SeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
+156             SeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
+158             SeleccionMap(X, Y).OBJInfo.objindex = MapData(X + SobreX, Y + SobreY).OBJInfo.objindex
+160             SeleccionMap(X, Y).OBJInfo.Amount = MapData(X + SobreX, Y + SobreY).OBJInfo.Amount
+162             SeleccionMap(X, Y).ObjGrh.grhindex = MapData(X + SobreX, Y + SobreY).ObjGrh.grhindex
+164             SeleccionMap(X, Y).Graphic(1).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(1).grhindex
                 '            SeleccionMap(X, y).Graphic(2).grhindex = MapData(X + SobreX, y + SobreY).Graphic(2).grhindex
                 'SeleccionMap(X, Y).Graphic(4).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(4).grhindex
-166             MapData(X + SobreX, y + SobreY) = SeleccionMap(X, y)
-168             MapData(X + SobreX, y + SobreY).npcIndex = 0
-170             MapData(X + SobreX, y + SobreY).Blocked = 0
-172         Next y
+166             MapData(X + SobreX, Y + SobreY) = SeleccionMap(X, Y)
+168             MapData(X + SobreX, Y + SobreY).npcIndex = 0
+170             MapData(X + SobreX, Y + SobreY).Blocked = 0
+172         Next Y
 174     Next X
 
 176     MapInfo.Changed = 1
@@ -996,7 +996,7 @@ Public Sub PegarSeleccionCapa4()
 
         Dim X As Integer
 
-        Dim y As Integer
+        Dim Y As Integer
 
 106     DeSeleccionAncho = SeleccionAncho
 108     DeSeleccionAlto = SeleccionAlto
@@ -1005,9 +1005,9 @@ Public Sub PegarSeleccionCapa4()
 114     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 116     For X = 0 To DeSeleccionAncho - 1
-118         For y = 0 To DeSeleccionAlto - 1
+118         For Y = 0 To DeSeleccionAlto - 1
 
-120             If y + SobreY > 100 Then Exit For
+120             If Y + SobreY > 100 Then Exit For
 122             If X + SobreX > 100 Then Exit For
                 '                DeSeleccionMap(X, Y).OBJInfo.objindex = MapData(X + SobreX, Y + SobreY).OBJInfo.objindex
                 '                DeSeleccionMap(X, Y).OBJInfo.Amount = MapData(X + SobreX, Y + SobreY).OBJInfo.Amount
@@ -1028,9 +1028,9 @@ Public Sub PegarSeleccionCapa4()
         Next
 
 124     For X = 0 To SeleccionAncho - 1
-126         For y = 0 To SeleccionAlto - 1
+126         For Y = 0 To SeleccionAlto - 1
 
-128             If y + SobreY > 100 Then Exit For
+128             If Y + SobreY > 100 Then Exit For
 130             If X + SobreX > 100 Then Exit For
                 '                SeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
                 '                SeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
@@ -1042,10 +1042,10 @@ Public Sub PegarSeleccionCapa4()
                 '                SeleccionMap(X, Y).Graphic(2).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(2).grhindex
                 '                SeleccionMap(X, Y).Graphic(3).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(3).grhindex
                 '                SeleccionMap(X, Y).Graphic(4).grhindex = MapData(X + SobreX, Y + SobreY).Graphic(4).grhindex
-132             MapData(X + SobreX, y + SobreY) = SeleccionMap(X, y)
+132             MapData(X + SobreX, Y + SobreY) = SeleccionMap(X, Y)
                 '                MapData(X + SobreX, Y + SobreY).NPCIndex = 0
                 '                MapData(X + SobreX, Y + SobreY).Blocked = 0
-134         Next y
+134         Next Y
 136     Next X
 
 138     MapInfo.Changed = 1
@@ -1077,7 +1077,7 @@ Public Sub PegarSeleccionCasa() '(mx As Integer, my As Integer)
 
         Dim X As Integer
 
-        Dim y As Integer
+        Dim Y As Integer
 
 104     DeSeleccionAncho = SeleccionAncho
 106     DeSeleccionAlto = SeleccionAlto
@@ -1088,30 +1088,30 @@ Public Sub PegarSeleccionCasa() '(mx As Integer, my As Integer)
 112     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 114     For X = 0 To DeSeleccionAncho - 1
-116         For y = 0 To DeSeleccionAlto - 1
+116         For Y = 0 To DeSeleccionAlto - 1
 
-118             If y + SobreY > 100 Then Exit For
+118             If Y + SobreY > 100 Then Exit For
 120             If X + SobreX > 100 Then Exit For
                 'NO copia tile exit - LADDER
-122             DeSeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
-124             DeSeleccionMap(X, y).TileExit.X = MapData(X + SobreX, y + SobreY).TileExit.X
-126             DeSeleccionMap(X, y).TileExit.y = MapData(X + SobreX, y + SobreY).TileExit.y
-128             DeSeleccionMap(X, y) = MapData(X + SobreX, y + SobreY)
-130             MapData(X + SobreX, y + SobreY).npcIndex = 0 'NO copia NPC
+122             DeSeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
+124             DeSeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
+126             DeSeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
+128             DeSeleccionMap(X, Y) = MapData(X + SobreX, Y + SobreY)
+130             MapData(X + SobreX, Y + SobreY).npcIndex = 0 'NO copia NPC
             Next
         Next
 
 132     For X = 0 To SeleccionAncho - 1
-134         For y = 0 To SeleccionAlto - 1
+134         For Y = 0 To SeleccionAlto - 1
 
-136             If y + SobreY > 100 Then Exit For
+136             If Y + SobreY > 100 Then Exit For
 138             If X + SobreX > 100 Then Exit For
                 'NO copia tile exit - LADDER
-140             SeleccionMap(X, y).TileExit.Map = MapData(X + SobreX, y + SobreY).TileExit.Map
-142             SeleccionMap(X, y).TileExit.X = MapData(X + SobreX, y + SobreY).TileExit.X
-144             SeleccionMap(X, y).TileExit.y = MapData(X + SobreX, y + SobreY).TileExit.y
-146             MapData(X + SobreX, y + SobreY) = SeleccionMap(X, y)
-148             MapData(X + SobreX, y + SobreY).npcIndex = 0 'NO copia NPC
+140             SeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
+142             SeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
+144             SeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
+146             MapData(X + SobreX, Y + SobreY) = SeleccionMap(X, Y)
+148             MapData(X + SobreX, Y + SobreY).npcIndex = 0 'NO copia NPC
             Next
         Next
 150     Seleccionando = False
@@ -1136,7 +1136,7 @@ Public Sub AccionSeleccion()
 
         Dim X As Integer
 
-        Dim y As Integer
+        Dim Y As Integer
 
 102     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
 104     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
@@ -1147,14 +1147,14 @@ Public Sub AccionSeleccion()
 114     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 116     For X = 0 To SeleccionAncho - 1
-118         For y = 0 To SeleccionAlto - 1
-120             DeSeleccionMap(X, y) = MapData(X + SeleccionIX, y + SeleccionIY)
+118         For Y = 0 To SeleccionAlto - 1
+120             DeSeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
             Next
         Next
 
 122     For X = 0 To SeleccionAncho - 1
-124         For y = 0 To SeleccionAlto - 1
-126             ClickEdit vbLeftButton, SeleccionIX + X, SeleccionIY + y, False
+124         For Y = 0 To SeleccionAlto - 1
+126             ClickEdit vbLeftButton, SeleccionIX + X, SeleccionIY + Y, False
             Next
         Next
 128     Seleccionando = False
@@ -1174,7 +1174,7 @@ Public Sub BlockearSeleccion()
 
         Dim X     As Integer
 
-        Dim y     As Integer
+        Dim Y     As Integer
 
         Dim vacio As MapBlock
 
@@ -1187,18 +1187,18 @@ Public Sub BlockearSeleccion()
 112     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 114     For X = 0 To SeleccionAncho - 1
-116         For y = 0 To SeleccionAlto - 1
-118             DeSeleccionMap(X, y) = MapData(X + SeleccionIX, y + SeleccionIY)
+116         For Y = 0 To SeleccionAlto - 1
+118             DeSeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
             Next
         Next
 
 120     For X = 0 To SeleccionAncho - 1
-122         For y = 0 To SeleccionAlto - 1
+122         For Y = 0 To SeleccionAlto - 1
 
-124             If MapData(X + SeleccionIX, y + SeleccionIY).Blocked > 0 Then
-126                 MapData(X + SeleccionIX, y + SeleccionIY).Blocked = 0
+124             If MapData(X + SeleccionIX, Y + SeleccionIY).Blocked > 0 Then
+126                 MapData(X + SeleccionIX, Y + SeleccionIY).Blocked = 0
                 Else
-128                 MapData(X + SeleccionIX, y + SeleccionIY).Blocked = &HF
+128                 MapData(X + SeleccionIX, Y + SeleccionIY).Blocked = &HF
 
                 End If
 
@@ -1225,7 +1225,7 @@ Public Sub CortarSeleccion()
 
         Dim X     As Integer
 
-        Dim y     As Integer
+        Dim Y     As Integer
 
         Dim vacio As MapBlock
 
@@ -1236,14 +1236,14 @@ Public Sub CortarSeleccion()
 110     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
 112     For X = 0 To SeleccionAncho - 1
-114         For y = 0 To SeleccionAlto - 1
-116             DeSeleccionMap(X, y) = MapData(X + SeleccionIX, y + SeleccionIY)
+114         For Y = 0 To SeleccionAlto - 1
+116             DeSeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
             Next
         Next
 
 118     For X = 0 To SeleccionAncho - 1
-120         For y = 0 To SeleccionAlto - 1
-122             MapData(X + SeleccionIX, y + SeleccionIY) = vacio
+120         For Y = 0 To SeleccionAlto - 1
+122             MapData(X + SeleccionIX, Y + SeleccionIY) = vacio
             Next
         Next
 124     Seleccionando = False
@@ -1265,17 +1265,17 @@ Public Sub CopiarSeleccionCasa()
         'podria usar copy mem , pero por las dudas no XD
         On Error GoTo CopiarSeleccionCasa_Err
 
-100     If FrmMain.OptArghal(0).Value = True Then
+100     If FrmMain.OptArghal(0).value = True Then
 102         SeleccionIX = 36
 104         SeleccionIY = 66
 106         SeleccionFX = 45
 108         SeleccionFY = 73
-110     ElseIf FrmMain.OptArghal(1).Value = True Then
+110     ElseIf FrmMain.OptArghal(1).value = True Then
 112         SeleccionIX = 17
 114         SeleccionIY = 56
 116         SeleccionFX = 30
 118         SeleccionFY = 66
-120     ElseIf FrmMain.OptArghal(2).Value = True Then
+120     ElseIf FrmMain.OptArghal(2).value = True Then
 122         SeleccionIX = 72
 124         SeleccionIY = 66
 126         SeleccionFX = 83
@@ -1285,7 +1285,7 @@ Public Sub CopiarSeleccionCasa()
 
         Dim X As Integer
 
-        Dim y As Integer
+        Dim Y As Integer
 
 130     Seleccionando = False
 132     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
@@ -1293,8 +1293,8 @@ Public Sub CopiarSeleccionCasa()
 136     ReDim SeleccionMap(SeleccionAncho, SeleccionAlto) As MapBlock
 
 138     For X = 0 To SeleccionAncho - 1
-140         For y = 0 To SeleccionAlto - 1
-142             SeleccionMap(X, y) = MapData(X + SeleccionIX, y + SeleccionIY)
+140         For Y = 0 To SeleccionAlto - 1
+142             SeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
             Next
         Next
 144     MapInfo.Changed = 1
@@ -1314,7 +1314,7 @@ Public Sub CopiarSeleccion()
         '*************************************************
         On Error GoTo CopiarSeleccion_Err
 
-        Dim X As Integer, y As Integer
+        Dim X As Integer, Y As Integer
 
 100     Seleccionando = False
 
@@ -1328,9 +1328,9 @@ Public Sub CopiarSeleccion()
 
         ' Copiamos los datos desde el mapa
 110     For X = 0 To SeleccionAncho - 1
-112         For y = 0 To SeleccionAlto - 1
-114             SeleccionMap(X, y) = MapData(X + SeleccionIX, y + SeleccionIY)
-116         Next y
+112         For Y = 0 To SeleccionAlto - 1
+114             SeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
+116         Next Y
 118     Next X
 
         'MapInfo.Changed = 1
@@ -1355,8 +1355,8 @@ Public Sub GenerarVista()
         ' q dibuja , Render mas rapido ;)
         On Error GoTo GenerarVista_Err
 
-100     VerBlockeados = FrmMain.cVerBloqueos.Value
-102     VerTriggers = FrmMain.cVerTriggers.Value
+100     VerBlockeados = FrmMain.cVerBloqueos.value
+102     VerTriggers = FrmMain.cVerTriggers.value
 104     VerCapa1 = FrmMain.mnuVerCapa1.Checked
 106     VerCapa2 = FrmMain.mnuVerCapa2.Checked
 108     VerCapa3 = FrmMain.mnuVerCapa3.Checked
@@ -1374,7 +1374,7 @@ GenerarVista_Err:
 
 End Sub
 
-Function HayUserAbajo(X As Integer, y As Integer, grhindex) As Boolean
+Function HayUserAbajo(X As Integer, Y As Integer, grhindex) As Boolean
 
         '*************************************************
         'Author: Unkwown
@@ -1382,8 +1382,8 @@ Function HayUserAbajo(X As Integer, y As Integer, grhindex) As Boolean
         '*************************************************
         On Error GoTo HayUserAbajo_Err
 
-100     HayUserAbajo = CharList(UserCharIndex).Pos.X >= X - (GrhData(grhindex).TileWidth \ 2) And CharList(UserCharIndex).Pos.X <= X + (GrhData(grhindex).TileWidth \ 2) And CharList( _
-                UserCharIndex).Pos.y >= y - (GrhData(grhindex).TileHeight - 1) And CharList(UserCharIndex).Pos.y <= y
+100     HayUserAbajo = CharList(UserCharIndex).pos.X >= X - (GrhData(grhindex).TileWidth \ 2) And CharList(UserCharIndex).pos.X <= X + (GrhData(grhindex).TileWidth \ 2) And CharList( _
+                UserCharIndex).pos.Y >= Y - (GrhData(grhindex).TileHeight - 1) And CharList(UserCharIndex).pos.Y <= Y
         Exit Function
 HayUserAbajo_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.HayUserAbajo", Erl)

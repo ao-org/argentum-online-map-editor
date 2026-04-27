@@ -126,7 +126,7 @@ Private Type Particle
 
     friction As Single
     X As Single
-    y As Single
+    Y As Single
     vector_x As Single
     vector_y As Single
     angle As Single
@@ -450,7 +450,7 @@ End Function
 
 Public Sub Text_Render(ByVal font As D3DXFont, _
                        ByVal Text As String, _
-                       ByVal Top As Long, _
+                       ByVal top As Long, _
                        ByVal Left As Long, _
                        ByVal Width As Long, _
                        ByVal Height As Long, _
@@ -467,15 +467,15 @@ Public Sub Text_Render(ByVal font As D3DXFont, _
 
         Dim ShadowRect As RECT
 
-100     TextRect.Top = Top
+100     TextRect.top = top
 102     TextRect.Left = Left
-104     TextRect.Bottom = Top + Height
+104     TextRect.Bottom = top + Height
 106     TextRect.Right = Left + Width
 
 108     If shadow Then
-110         ShadowRect.Top = Top - 1
+110         ShadowRect.top = top - 1
 112         ShadowRect.Left = Left - 2
-114         ShadowRect.Bottom = (Top + Height) - 1
+114         ShadowRect.Bottom = (top + Height) - 1
 116         ShadowRect.Right = (Left + Width) - 2
 118         D3DX.DrawText font, &HFF000000, Text, ShadowRect, Format
 
@@ -491,7 +491,7 @@ Text_Render_Err:
 End Sub
 
 Public Sub Text_Render_ext(ByVal Text As String, _
-                           ByVal Top As Long, _
+                           ByVal top As Long, _
                            ByVal Left As Long, _
                            ByVal Width As Long, _
                            ByVal Height As Long, _
@@ -502,9 +502,9 @@ Public Sub Text_Render_ext(ByVal Text As String, _
         On Error GoTo Text_Render_ext_Err
 
 100     If center = True Then
-102         Call Text_Render(font_list(1), Text, Top, Left, Width, Height, color, fa_center, shadow)
+102         Call Text_Render(font_list(1), Text, top, Left, Width, Height, color, fa_center, shadow)
         Else
-104         Call Text_Render(font_list(1), Text, Top, Left, Width, Height, color, DT_TOP Or DT_LEFT, shadow)
+104         Call Text_Render(font_list(1), Text, top, Left, Width, Height, color, DT_TOP Or DT_LEFT, shadow)
 
         End If
 
@@ -516,22 +516,22 @@ Text_Render_ext_Err:
 
 End Sub
 
-Private Function ContarLineas(ByVal Texto As String) As Long
+Private Function ContarLineas(ByVal texto As String) As Long
 
         Dim p As Long
 
         ContarLineas = 1
 
-        p = InStr(1, Texto, vbCrLf)
+        p = InStr(1, texto, vbCrLf)
 
         Do While p > 0
             ContarLineas = ContarLineas + 1
-            p = InStr(p + 2, Texto, vbCrLf)
+            p = InStr(p + 2, texto, vbCrLf)
         Loop
 
 End Function
 
-Private Function FormatearDescripcionNPC(ByVal Texto As String, ByVal MaxChars As Long) As String
+Private Function FormatearDescripcionNPC(ByVal texto As String, ByVal MaxChars As Long) As String
 
         Dim i           As Long
 
@@ -541,11 +541,11 @@ Private Function FormatearDescripcionNPC(ByVal Texto As String, ByVal MaxChars A
 
         If MaxChars < 1 Then MaxChars = 1
 
-        Texto = Replace(Texto, vbCrLf, vbLf)
+        texto = Replace(texto, vbCrLf, vbLf)
 
-        For i = 1 To Len(Texto)
+        For i = 1 To Len(texto)
 
-            c = Mid$(Texto, i, 1)
+            c = mid$(texto, i, 1)
 
             If c = vbLf Then
                 If Right$(FormatearDescripcionNPC, 2) <> vbCrLf Then
@@ -580,39 +580,39 @@ Continuar:
 
 End Function
 
-Private Function MedirAnchoTexto(ByVal Texto As String) As Long
+Private Function MedirAnchoTexto(ByVal texto As String) As Long
 
         Dim TextRect As RECT
 
-        If LenB(Texto) = 0 Then
+        If LenB(texto) = 0 Then
             MedirAnchoTexto = 0
             Exit Function
 
         End If
 
-        TextRect.Top = 0
+        TextRect.top = 0
         TextRect.Left = 0
         TextRect.Bottom = 0
         TextRect.Right = 0
 
-        D3DX.DrawText font_list(1), &HFFFFFFFF, Texto, TextRect, DT_TOP Or DT_LEFT Or &H400
+        D3DX.DrawText font_list(1), &HFFFFFFFF, texto, TextRect, DT_TOP Or DT_LEFT Or &H400
 
         MedirAnchoTexto = TextRect.Right - TextRect.Left
 
 End Function
 
-Private Function MedirAnchoMaximoLinea(ByVal Texto As String) As Long
+Private Function MedirAnchoMaximoLinea(ByVal texto As String) As Long
 
-        Dim Lineas() As String
+        Dim lineas() As String
 
         Dim i        As Long
 
         Dim w        As Long
 
-        Lineas = Split(Texto, vbCrLf)
+        lineas = Split(texto, vbCrLf)
 
-        For i = LBound(Lineas) To UBound(Lineas)
-            w = MedirAnchoTexto(Lineas(i))
+        For i = LBound(lineas) To UBound(lineas)
+            w = MedirAnchoTexto(lineas(i))
             If w > MedirAnchoMaximoLinea Then MedirAnchoMaximoLinea = w
         Next i
 
@@ -634,7 +634,7 @@ Private Sub Font_Make(ByVal font_index As Long, ByVal Style As String, ByVal bol
 
         Dim fnt       As New StdFont
 
-108     fnt.Name = Style
+108     fnt.name = Style
 110     fnt.Size = Size
 112     fnt.bold = bold
 114     fnt.italic = italic
@@ -692,7 +692,7 @@ Font_Check_Err:
 
 End Function
 
-Function MakeVector(ByVal X As Single, ByVal y As Single, ByVal Z As Single) As D3DVECTOR
+Function MakeVector(ByVal X As Single, ByVal Y As Single, ByVal z As Single) As D3DVECTOR
 
         '*****************************************************
         '****** Coded by Menduz (lord.yo.wo@gmail.com) *******
@@ -700,8 +700,8 @@ Function MakeVector(ByVal X As Single, ByVal y As Single, ByVal Z As Single) As 
         On Error GoTo MakeVector_Err
 
 100     MakeVector.X = X
-102     MakeVector.y = y
-104     MakeVector.Z = Z
+102     MakeVector.Y = Y
+104     MakeVector.z = z
         Exit Function
 MakeVector_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.MakeVector", Erl)
@@ -797,7 +797,7 @@ Public Sub Engine_Init()
 190     ScrollPixelsPerFrameX = 8
 192     ScrollPixelsPerFrameY = 8
 194     UserPos.X = 50
-196     UserPos.y = 50
+196     UserPos.Y = 50
 198     MinXBorder = XMinMapSize + (FrmMain.renderer.ScaleWidth / 64)
 200     MaxXBorder = XMaxMapSize - (FrmMain.renderer.ScaleWidth / 64)
 202     MinYBorder = YMinMapSize + (FrmMain.renderer.ScaleHeight / 64)
@@ -839,7 +839,7 @@ Engine_Deinit_Err:
 
 End Sub
 
-Private Function CreateTLVertex(X As Single, y As Single, Z As Single, rhw As Single, color As Long, Specular As Long, tu As Single, tv As Single) As TLVERTEX
+Private Function CreateTLVertex(X As Single, Y As Single, z As Single, rhw As Single, color As Long, Specular As Long, tu As Single, tv As Single) As TLVERTEX
 
         '*****************************************************
         '****** Coded by Menduz (lord.yo.wo@gmail.com) *******
@@ -847,8 +847,8 @@ Private Function CreateTLVertex(X As Single, y As Single, Z As Single, rhw As Si
         On Error GoTo CreateTLVertex_Err
 
 100     CreateTLVertex.X = X
-102     CreateTLVertex.y = y
-104     CreateTLVertex.Z = Z
+102     CreateTLVertex.Y = Y
+104     CreateTLVertex.z = z
 106     CreateTLVertex.rhw = rhw
 108     CreateTLVertex.color = color
 110     CreateTLVertex.Specular = Specular
@@ -881,14 +881,14 @@ Engine_ActFPS_Err:
 
 End Sub
 
-Function InMapBounds(ByVal X As Integer, ByVal y As Integer) As Boolean
+Function InMapBounds(ByVal X As Integer, ByVal Y As Integer) As Boolean
 
         On Error GoTo InMapBounds_Err
 
         '*****************************************************************
         'Checks to see if a tile position is in the maps bounds
         '*****************************************************************
-100     If X < XMinMapSize Or X > XMaxMapSize Or y < YMinMapSize Or y > YMaxMapSize Then
+100     If X < XMinMapSize Or X > XMaxMapSize Or Y < YMinMapSize Or Y > YMaxMapSize Then
             Exit Function
 
         End If
@@ -902,7 +902,7 @@ InMapBounds_Err:
 
 End Function
 
-Public Sub Draw_GrhIndex(ByVal grh_index As Long, ByVal X As Integer, ByVal y As Integer)
+Public Sub Draw_GrhIndex(ByVal grh_index As Long, ByVal X As Integer, ByVal Y As Integer)
 
         On Error GoTo Draw_GrhIndex_Err
 
@@ -914,7 +914,7 @@ Public Sub Draw_GrhIndex(ByVal grh_index As Long, ByVal X As Integer, ByVal y As
 104     rgb_list(1) = D3DColorXRGB(255, 255, 255)
 106     rgb_list(2) = D3DColorXRGB(255, 255, 255)
 108     rgb_list(3) = D3DColorXRGB(255, 255, 255)
-110     Device_Box_Textured_Render grh_index, X, y, GrhData(grh_index).pixelWidth, GrhData(grh_index).pixelHeight, rgb_list, GrhData(grh_index).sX, GrhData(grh_index).sY
+110     Device_Box_Textured_Render grh_index, X, Y, GrhData(grh_index).pixelWidth, GrhData(grh_index).pixelHeight, rgb_list, GrhData(grh_index).sX, GrhData(grh_index).sY
         Exit Sub
 Draw_GrhIndex_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Draw_GrhIndex", Erl)
@@ -923,7 +923,7 @@ Draw_GrhIndex_Err:
 
 End Sub
 
-Public Sub Draw_GrhIndexColor(ByVal grh_index As Integer, ByVal X As Integer, ByVal y As Integer)
+Public Sub Draw_GrhIndexColor(ByVal grh_index As Integer, ByVal X As Integer, ByVal Y As Integer)
 
         On Error GoTo Draw_GrhIndexColor_Err
 
@@ -935,7 +935,7 @@ Public Sub Draw_GrhIndexColor(ByVal grh_index As Integer, ByVal X As Integer, By
 104     rgb_list(1) = D3DColorXRGB(255, 255, 255)
 106     rgb_list(2) = D3DColorXRGB(255, 255, 255)
 108     rgb_list(3) = D3DColorXRGB(255, 255, 255)
-110     Device_Box_Textured_Render grh_index, X, y, GrhData(grh_index).pixelWidth, GrhData(grh_index).pixelHeight, rgb_list, GrhData(grh_index).sX, GrhData(grh_index).sY, True
+110     Device_Box_Textured_Render grh_index, X, Y, GrhData(grh_index).pixelWidth, GrhData(grh_index).pixelHeight, rgb_list, GrhData(grh_index).sX, GrhData(grh_index).sY, True
         Exit Sub
 Draw_GrhIndexColor_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Draw_GrhIndexColor", Erl)
@@ -946,7 +946,7 @@ End Sub
 
 Private Sub Draw_Grh(ByRef Grh As Grh, _
                      ByVal X As Integer, _
-                     ByVal y As Integer, _
+                     ByVal Y As Integer, _
                      ByVal center As Byte, _
                      ByVal Animate As Byte, _
                      ByRef rgb_list() As Long, _
@@ -997,7 +997,7 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
 
             On Error GoTo 0
 
-132         If FrmRender.chkReparar.Value = 1 Then
+132         If FrmRender.chkReparar.value = 1 Then
 
                 Dim g As Byte
 
@@ -1066,13 +1066,13 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
             End If
 
 178         If GrhData(Grh.grhindex).TileHeight <> 1 Then
-180             y = y - Int(GrhData(CurrentGrhIndex).TileHeight * 32) + 32
+180             Y = Y - Int(GrhData(CurrentGrhIndex).TileHeight * 32) + 32
 
             End If
 
         End If
 
-182     Device_Box_Textured_Render CurrentGrhIndex, X, y, GrhData(CurrentGrhIndex).pixelWidth, GrhData(CurrentGrhIndex).pixelHeight, rgb_list, GrhData(CurrentGrhIndex).sX, GrhData( _
+182     Device_Box_Textured_Render CurrentGrhIndex, X, Y, GrhData(CurrentGrhIndex).pixelWidth, GrhData(CurrentGrhIndex).pixelHeight, rgb_list, GrhData(CurrentGrhIndex).sX, GrhData( _
                 CurrentGrhIndex).sY, Alpha, angle
 
         'exits:
@@ -1138,7 +1138,7 @@ Public Function Map_Fill(ByVal grh_index As Long, _
 
         Dim X As Integer
 
-        Dim y As Integer
+        Dim Y As Integer
 
         'Base light color
 100     If light_base_color <> -1 Then
@@ -1173,7 +1173,7 @@ Public Sub Render()
 
 104     With RE
 106         .Left = 0
-108         .Top = 0
+108         .top = 0
 110         .Bottom = FrmMain.renderer.ScaleHeight
 112         .Right = FrmMain.renderer.ScaleWidth
 
@@ -1221,11 +1221,11 @@ Public Sub Render()
                 AltoDesc = ContarLineas(TextoDesc) * 14
                 If AltoDesc < 14 Then AltoDesc = 14
 
-                HeadOffsetY = BodyData(MostrarNpcDescBody).HeadOffset.y
+                HeadOffsetY = BodyData(MostrarNpcDescBody).HeadOffset.Y
                 AjusteDescX = -6 ' negativo = mueve el texto a la izquierda
                 AjusteDescX = -BodyData(MostrarNpcDescBody).HeadOffset.X
                 CharScreenX = ((MostrarNpcDescX - UserPos.X + 18) * 32) + BodyData(MostrarNpcDescBody).BodyOffset.X + BodyData(MostrarNpcDescBody).HeadOffset.X
-                CharScreenY = ((MostrarNpcDescY - UserPos.y + 13) * 32)
+                CharScreenY = ((MostrarNpcDescY - UserPos.Y + 13) * 32)
 
                 PosXDesc = CharScreenX + 14 - (AnchoDesc \ 2) + AjusteDescX
                 PosYDesc = CharScreenY + HeadOffsetY - AltoDesc - 16
@@ -1246,7 +1246,7 @@ Sub ShowNextFrame()
 
         On Error GoTo ShowNextFrame_Err
 
-100     Call RenderScreen(UserPos.X - AddtoUserPos.X, UserPos.y - AddtoUserPos.y, 0, 0)
+100     Call RenderScreen(UserPos.X - AddtoUserPos.X, UserPos.Y - AddtoUserPos.Y, 0, 0)
         Exit Sub
 ShowNextFrame_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.ShowNextFrame", Erl)
@@ -1265,7 +1265,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
         '**************************************************************
         On Error GoTo RenderScreen_Err
 
-        Dim y                As Integer     'Keeps track of where on map we are
+        Dim Y                As Integer     'Keeps track of where on map we are
 
         Dim X                As Integer     'Keeps track of where on map we are
 
@@ -1384,12 +1384,12 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
         End If
 
         'Draw floor layer
-170     For y = screenminY To screenmaxY
+170     For Y = screenminY To screenmaxY
 172         For X = screenminX To screenmaxX
 
                 'Layer 1 **********************************
 174             If VerCapa1 Then
-176                 Call Draw_Grh(MapData(X, y).Graphic(1), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
+176                 Call Draw_Grh(MapData(X, Y).Graphic(1), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, Y).light_value, False, X, Y)
 
                 End If
 
@@ -1404,23 +1404,23 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 184         ScreenX = ScreenX - X + screenminX
 186         ScreenY = ScreenY + 1
 
-188         If y > 99 Then Exit For
-190     Next y
+188         If Y > 99 Then Exit For
+190     Next Y
 
 192     ScreenY = minYOffset - TileBufferSize
 
-194     For y = miny To maxy
+194     For Y = miny To maxy
 196         ScreenX = minXOffset - TileBufferSize
 
 198         For X = minx To maxx
 200             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 202             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-204             With MapData(X, y)
+204             With MapData(X, Y)
 
                     '******************************************
-206                 If MapData(X, y).Graphic(2).grhindex <> 0 And VerCapa2 Then
-208                     Call Draw_Grh(MapData(X, y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, False, X, y)
+206                 If MapData(X, Y).Graphic(2).grhindex <> 0 And VerCapa2 Then
+208                     Call Draw_Grh(MapData(X, Y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, False, X, Y)
 
                     End If
 
@@ -1429,7 +1429,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                     'End If
                     'Object Layer **********************************
 210                 If .OBJInfo.objindex <> 0 And VerObjetos Then
-212                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
+212                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
 
                     End If
 
@@ -1448,11 +1448,11 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 216         Next X
 
 218         ScreenY = ScreenY + 1
-220     Next y
+220     Next Y
 
 222     ScreenY = minYOffset - TileBufferSize
 
-224     For y = miny To maxy
+224     For Y = miny To maxy
 226         ScreenX = minXOffset - TileBufferSize
 
 228         For X = minx To maxx
@@ -1461,9 +1461,9 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
                 'Re-draw capa 2 para cubrir diagonales del personaje/NPC
 234             If VerCapa2 And VerNpcs Then
-236                 If MapData(X, y).Graphic(2).grhindex <> 0 Then
-238                     If ShouldRenderOverDiagonalChar(X, y, 4) Then
-240                         Call Draw_Grh(MapData(X, y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, False, X, y)
+236                 If MapData(X, Y).Graphic(2).grhindex <> 0 Then
+238                     If ShouldRenderOverDiagonalChar(X, Y, 4) Then
+240                         Call Draw_Grh(MapData(X, Y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, False, X, Y)
                         End If
                     End If
                 End If
@@ -1472,12 +1472,12 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 244         Next X
 
 246         ScreenY = ScreenY + 1
-248     Next y
+248     Next Y
 
 250     ScreenY = minYOffset - 5
 252     ScreenY = minYOffset - TileBufferSize
 
-254     For y = miny To maxy
+254     For Y = miny To maxy
 256         ScreenX = minXOffset - TileBufferSize
 
 258         For X = minx To maxx
@@ -1485,8 +1485,8 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 262             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
                 'Layer 3 *****************************************
-264             If MapData(X, y).Graphic(3).grhindex <> 0 And VerCapa3 Then
-266                 Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
+264             If MapData(X, Y).Graphic(3).grhindex <> 0 And VerCapa3 Then
+266                 Call Draw_Grh(MapData(X, Y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
 
                 End If
 
@@ -1494,11 +1494,11 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 270         Next X
 
 272         ScreenY = ScreenY + 1
-274     Next y
+274     Next Y
 
 276     ScreenY = minYOffset - TileBufferSize
 
-278     For y = miny To maxy
+278     For Y = miny To maxy
 280         ScreenX = minXOffset - TileBufferSize
 
 282         For X = minx To maxx
@@ -1507,9 +1507,9 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
                 'Refuerzo capa 3 para diagonales (Y+1)
 288             If VerCapa3 And VerNpcs Then
-290                 If MapData(X, y).Graphic(3).grhindex <> 0 Then
-292                     If ShouldRenderOverDiagonalChar(X, y, 4) Then
-294                         Call Draw_Grh(MapData(X, y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, y).light_value, , X, y)
+290                 If MapData(X, Y).Graphic(3).grhindex <> 0 Then
+292                     If ShouldRenderOverDiagonalChar(X, Y, 4) Then
+294                         Call Draw_Grh(MapData(X, Y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
                         End If
                     End If
                 End If
@@ -1518,11 +1518,11 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 298         Next X
 
 300         ScreenY = ScreenY + 1
-302     Next y
+302     Next Y
 
 304     ScreenY = minYOffset - TileBufferSize
 
-306     For y = miny To maxy
+306     For Y = miny To maxy
 308         ScreenX = minXOffset - TileBufferSize
 
 310         For X = minx To maxx
@@ -1530,8 +1530,8 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 314             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
                 'Char layer **********************************
-316             If MapData(X, y).CharIndex <> 0 And VerNpcs Then
-318                 Call Char_Render(MapData(X, y).CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, y)
+316             If MapData(X, Y).CharIndex <> 0 And VerNpcs Then
+318                 Call Char_Render(MapData(X, Y).CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, Y)
 
                 End If
 
@@ -1539,22 +1539,22 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 322         Next X
 
 324         ScreenY = ScreenY + 1
-326     Next y
+326     Next Y
 
 328     ScreenY = minYOffset - TileBufferSize
 
-330     For y = miny To maxy
+330     For Y = miny To maxy
 332         ScreenX = minXOffset - TileBufferSize
 
 334         For X = minx To maxx
 336             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 338             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-340             If MapData(X, y).particle_group > 0 And VerParticulas Then
-342                 If Particle_Group_Check(MapData(X, y).particle_group) Then
-344                     Call Particle_Group_Render(MapData(X, y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
+340             If MapData(X, Y).particle_group > 0 And VerParticulas Then
+342                 If Particle_Group_Check(MapData(X, Y).particle_group) Then
+344                     Call Particle_Group_Render(MapData(X, Y).particle_group, ScreenX * 32 + PixelOffsetX + 15, ScreenY * 32 + PixelOffsetY + 15)
                     Else
-346                     MapData(X, y).particle_group = 0
+346                     MapData(X, Y).particle_group = 0
                     End If
 
                 End If
@@ -1563,7 +1563,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 350         Next X
 
 352         ScreenY = ScreenY + 1
-354     Next y
+354     Next Y
 
 356     ScreenY = minYOffset - 5
 
@@ -1578,7 +1578,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
         ScreenY = minYOffset - TileBufferSize
 
-        For y = miny To maxy
+        For Y = miny To maxy
             ScreenX = minXOffset - TileBufferSize
 
             For X = minx To maxx
@@ -1586,22 +1586,22 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                 PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
                 'Layer 4 *****************************************
-                If MapData(X, y).Graphic(4).grhindex <> 0 And (FrmMain.mnuVerCapa4.Checked = True) Then
-                    Call Draw_Grh(MapData(X, y).Graphic(4), ScreenX * 32 + PixelOffsetX, ScreenY * 32 + PixelOffsetY, 1, 1, MapData(X, y).light_value, AlphaTecho, X, y)
+                If MapData(X, Y).Graphic(4).grhindex <> 0 And (FrmMain.mnuVerCapa4.Checked = True) Then
+                    Call Draw_Grh(MapData(X, Y).Graphic(4), ScreenX * 32 + PixelOffsetX, ScreenY * 32 + PixelOffsetY, 1, 1, MapData(X, Y).light_value, AlphaTecho, X, Y)
 
                 End If
 
                 '************************************************
-                If MapData(X, y).TileExit.Map <> 0 And VerTranslados Then
+                If MapData(X, Y).TileExit.Map <> 0 And VerTranslados Then
                     Grh.grhindex = 3
                     Grh.FrameCounter = 1
                     Grh.Started = 0
-                    Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), True, X, y)
+                    Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), True, X, Y)
 
                 End If
 
                 If VerTriggers Then
-                    If MapData(X, y).Trigger <> 0 Then
+                    If MapData(X, Y).Trigger <> 0 Then
 
                         Dim cadena   As String
 
@@ -1612,7 +1612,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                         Dim jj       As Byte
 
                         POSX = 0
-                        cadena = str(MapData(X, y).Trigger)
+                        cadena = str(MapData(X, Y).Trigger)
 
                         For jj = 1 To Len(cadena)
                             caracter = mid(cadena, jj, 1)
@@ -1621,7 +1621,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                                 Grh.grhindex = caracter + 21452
                                 Grh.FrameCounter = 1
                                 Grh.Started = 0
-                                Call Draw_Grh(Grh, PixelOffsetXTemp - 6 + POSX, PixelOffsetYTemp - 12, 1, 1, TmpRGB(), False, X, y)
+                                Call Draw_Grh(Grh, PixelOffsetXTemp - 6 + POSX, PixelOffsetYTemp - 12, 1, 1, TmpRGB(), False, X, Y)
                                 POSX = POSX + 8
 
                             End If
@@ -1633,8 +1633,8 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                 End If
 
                 If Seleccionando Then
-                   If X >= SeleccionIX And y >= SeleccionIY Then
-                        If X <= SeleccionFX And y <= SeleccionFY Then
+                   If X >= SeleccionIX And Y >= SeleccionIY Then
+                        If X <= SeleccionFX And Y <= SeleccionFY Then
                             Engine_Draw_Box PixelOffsetXTemp, PixelOffsetYTemp, 30, 30, D3DColorARGB(75, 0, 200, 100)
 
                         End If
@@ -1646,7 +1646,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                 For i = 1 To NumZonas
 
                     If Zonas(i).Mapa = MapaActual Then
-                        If (Zonas(i).X1 <= X And Zonas(i).X2 >= X) And (Zonas(i).Y1 <= y And Zonas(i).Y2 >= y) Then
+                        If (Zonas(i).X1 <= X And Zonas(i).X2 >= X) And (Zonas(i).Y1 <= Y And Zonas(i).Y2 >= Y) Then
                             Call Draw_GrhIndex(15798, ScreenX * 32, ScreenY * 32)
 
                         End If
@@ -1659,12 +1659,12 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
             Next X
 
            ScreenY = ScreenY + 1
-        Next y
+        Next Y
 
         If VerBlockeados Then
             ScreenY = minYOffset - TileBufferSize
 
-            For y = miny To maxy
+            For Y = miny To maxy
                 ScreenX = minXOffset - TileBufferSize
 
                 For X = minx To maxx
@@ -1672,14 +1672,14 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                     PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
                     HeadingIt = 1
 
-                    If MapData(X, y).Blocked > 0 Then
+                    If MapData(X, Y).Blocked > 0 Then
                         For i = 1 To 4 ' Headings
 
-                            If (MapData(X, y).Blocked And HeadingIt) <> 0 Then
+                            If (MapData(X, Y).Blocked And HeadingIt) <> 0 Then
                                 Grh.grhindex = 1150 + i
                                 Grh.FrameCounter = 1
                                 Grh.Started = 0
-                                Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), False, X, y)
+                                Call Draw_Grh(Grh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, TmpRGB(), False, X, Y)
 
                             End If
 
@@ -1692,11 +1692,11 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                 Next X
 
                 ScreenY = ScreenY + 1
-            Next y
+            Next Y
 
         End If
 
-        If FrmMain.cSeleccionarSuperficie.Value = True Then
+        If FrmMain.cSeleccionarSuperficie.value = True Then
 
             Dim mGrh As Grh
 
@@ -1706,7 +1706,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
             Dim dX   As Integer
 
-358         If frmConfigSup.DespMosaic.Value = vbChecked Then
+358         If frmConfigSup.DespMosaic.value = vbChecked Then
 360             dy = Val(frmConfigSup.DMLargo.Text)
 362             dX = Val(frmConfigSup.DMAncho.Text)
             Else
@@ -1721,17 +1721,17 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 374             aux = Val(FrmMain.cGrh.Text) + (((SobreY + dy) Mod frmConfigSup.mLargo.Text) * frmConfigSup.mAncho.Text) + ((SobreX + dX) Mod frmConfigSup.mAncho.Text)
 376             mGrh.grhindex = aux
 378             InitGrh mGrh, aux
-380             Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, y)
+380             Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18) * 32 + PixelOffsetX, (SobreY - UserPos.Y + 13) * 32 + PixelOffsetY, 1, 1, MapData(1, 1).light_value, 0, X, Y)
             Else
 
 382             For X = 1 To frmConfigSup.mAncho.Text
-384                 For y = 1 To frmConfigSup.mLargo.Text
-386                     aux = Val(FrmMain.cGrh.Text) + (y - 1) * frmConfigSup.mAncho.Text + X - 1
+384                 For Y = 1 To frmConfigSup.mLargo.Text
+386                     aux = Val(FrmMain.cGrh.Text) + (Y - 1) * frmConfigSup.mAncho.Text + X - 1
 388                     mGrh.grhindex = aux
 390                     InitGrh mGrh, aux
-392                     Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.y + 13 + y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, _
-                                1).light_value, 0, X, y)
-394                 Next y
+392                     Call Draw_Grh(mGrh, (SobreX - UserPos.X + 18 + X - 1) * 32 + PixelOffsetX, (SobreY - UserPos.Y + 13 + Y - 1) * 32 + PixelOffsetY, 1, 1, MapData(1, _
+                                1).light_value, 0, X, Y)
+394                 Next Y
 396             Next X
 
             End If
@@ -1773,23 +1773,23 @@ RenderScreen_Err:
 
 End Sub
 
-Private Sub DrawBox(ByVal X As Long, ByVal y As Long, ByVal X2 As Long, ByVal Y2 As Long, ByVal color As Long)
+Private Sub DrawBox(ByVal X As Long, ByVal Y As Long, ByVal X2 As Long, ByVal Y2 As Long, ByVal color As Long)
 
         Dim Lines(7) As TLVERTEX
 
 100     If X < 0 Then X = -1
-102     If y < 0 Then y = -1
-104     If X > 2000 Or y > 2000 Then Exit Sub
+102     If Y < 0 Then Y = -1
+104     If X > 2000 Or Y > 2000 Then Exit Sub
 106     If X2 > 2000 Then X2 = 2000
 108     If Y2 > 2000 Then Y2 = 2000
-110     Lines(0) = Geometry_Create_TLVertex(X, y, 0, 1, color, 0, 0, 0)
-112     Lines(1) = Geometry_Create_TLVertex(X2, y, 0, 1, color, 0, 0, 0)
-114     Lines(2) = Geometry_Create_TLVertex(X2, y, 0, 1, color, 0, 0, 0)
+110     Lines(0) = Geometry_Create_TLVertex(X, Y, 0, 1, color, 0, 0, 0)
+112     Lines(1) = Geometry_Create_TLVertex(X2, Y, 0, 1, color, 0, 0, 0)
+114     Lines(2) = Geometry_Create_TLVertex(X2, Y, 0, 1, color, 0, 0, 0)
 116     Lines(3) = Geometry_Create_TLVertex(X2, Y2, 0, 1, color, 0, 0, 0)
 118     Lines(4) = Geometry_Create_TLVertex(X2, Y2, 0, 1, color, 0, 0, 0)
 120     Lines(5) = Geometry_Create_TLVertex(X, Y2, 0, 1, color, 0, 0, 0)
 122     Lines(6) = Geometry_Create_TLVertex(X, Y2, 0, 1, color, 0, 0, 0)
-124     Lines(7) = Geometry_Create_TLVertex(X, y, 0, 1, color, 0, 0, 0)
+124     Lines(7) = Geometry_Create_TLVertex(X, Y, 0, 1, color, 0, 0, 0)
 126     D3DDevice.SetTexture 0, Nothing
 128     D3DDevice.DrawPrimitiveUP D3DPT_LINELIST, 4, Lines(0), Len(Lines(0))
 
@@ -1817,7 +1817,7 @@ Convert_Tile_To_View_X_Err:
 
 End Function
 
-Private Function Convert_Tile_To_View_Y(ByVal y As Integer) As Integer
+Private Function Convert_Tile_To_View_Y(ByVal Y As Integer) As Integer
 
         '**************************************************************
         'Author: Aaron Perkins - Modified by Juan Martín Sotuyo Dodero
@@ -1827,7 +1827,7 @@ Private Function Convert_Tile_To_View_Y(ByVal y As Integer) As Integer
         ' If engine_windowed Then
         On Error GoTo Convert_Tile_To_View_Y_Err
 
-100     Convert_Tile_To_View_Y = ((y - 1) * 32)
+100     Convert_Tile_To_View_Y = ((Y - 1) * 32)
         'Else
         '   Convert_Tile_To_View_Y = view_screen_top + ((y - 1) * base_tile_size)
         'End If
@@ -1840,8 +1840,8 @@ Convert_Tile_To_View_Y_Err:
 End Function
 
 Private Function Geometry_Create_TLVertex(ByVal X As Single, _
-                                          ByVal y As Single, _
-                                          ByVal Z As Single, _
+                                          ByVal Y As Single, _
+                                          ByVal z As Single, _
                                           ByVal rhw As Single, _
                                           ByVal color As Long, _
                                           ByVal Specular As Long, _
@@ -1855,8 +1855,8 @@ Private Function Geometry_Create_TLVertex(ByVal X As Single, _
         On Error GoTo Geometry_Create_TLVertex_Err
 
 100     Geometry_Create_TLVertex.X = X
-102     Geometry_Create_TLVertex.y = y
-104     Geometry_Create_TLVertex.Z = Z
+102     Geometry_Create_TLVertex.Y = Y
+104     Geometry_Create_TLVertex.z = z
 106     Geometry_Create_TLVertex.rhw = rhw
 108     Geometry_Create_TLVertex.color = color
 110     Geometry_Create_TLVertex.Specular = Specular
@@ -1871,8 +1871,8 @@ Geometry_Create_TLVertex_Err:
 End Function
 
 Private Function Geometry_Create_TLVertex2(X As Single, _
-                                           y As Single, _
-                                           Z As Single, _
+                                           Y As Single, _
+                                           z As Single, _
                                            rhw As Single, _
                                            color As Long, _
                                            Specular As Long, _
@@ -1885,8 +1885,8 @@ Private Function Geometry_Create_TLVertex2(X As Single, _
         On Error GoTo Geometry_Create_TLVertex2_Err
 
 100     Geometry_Create_TLVertex2.X = X
-102     Geometry_Create_TLVertex2.y = y
-104     Geometry_Create_TLVertex2.Z = Z
+102     Geometry_Create_TLVertex2.Y = Y
+104     Geometry_Create_TLVertex2.z = z
 106     Geometry_Create_TLVertex2.rhw = rhw
 108     Geometry_Create_TLVertex2.color = color
 110     Geometry_Create_TLVertex2.Specular = Specular
@@ -1944,7 +1944,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 100     If angle > 0 Then
             'Center coordinates on screen of the square
 102         x_center = dest.Left + (dest.Right - dest.Left) / 2
-104         y_center = dest.Top + (dest.Bottom - dest.Top) / 2
+104         y_center = dest.top + (dest.Bottom - dest.top) / 2
             'Calculate radius
 106         radius = Sqr((dest.Right - x_center) ^ 2 + (dest.Bottom - y_center) ^ 2)
             'Calculate left and right points
@@ -1975,7 +1975,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
         'Calculate screen coordinates of sprite, and only rotate if necessary
 130     If angle = 0 Then
 132         x_Cor = dest.Left
-134         y_Cor = dest.Top
+134         y_Cor = dest.top
         Else
 136         x_Cor = x_center + Cos(left_point - angle) * radius
 138         y_Cor = y_center - Sin(left_point - angle) * radius
@@ -1984,7 +1984,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 
         '1 - Top left vertex
 140     If Textures_Width And Textures_Height Then
-142         verts(1) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(1), 0, src.Left / Textures_Width, src.Top / Textures_Height)
+142         verts(1) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(1), 0, src.Left / Textures_Width, src.top / Textures_Height)
         Else
 144         verts(1) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(1), 0, 0, 1)
 
@@ -2011,7 +2011,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
         'Calculate screen coordinates of sprite, and only rotate if necessary
 162     If angle = 0 Then
 164         x_Cor = dest.Right
-166         y_Cor = dest.Top
+166         y_Cor = dest.top
         Else
 168         x_Cor = x_center + Cos(right_point - angle) * radius
 170         y_Cor = y_center - Sin(right_point - angle) * radius
@@ -2020,7 +2020,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 
         '3 - Top right vertex
 172     If Textures_Width And Textures_Height Then
-174         verts(3) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, (src.Right + 1) / Textures_Width, src.Top / Textures_Height)
+174         verts(3) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, (src.Right + 1) / Textures_Width, src.top / Textures_Height)
         Else
 176         verts(3) = Geometry_Create_TLVertex(x_Cor, y_Cor, 0, 1, rgb_list(3), 0, 1, 1)
 
@@ -2088,7 +2088,7 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
 114         .Bottom = src_y + src_height
 116         .Left = src_x
 118         .Right = src_x + src_width
-120         .Top = src_y
+120         .top = src_y
 
         End With
 
@@ -2097,7 +2097,7 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
 124         .Bottom = dest_y + dest_height
 126         .Left = dest_x
 128         .Right = dest_x + dest_width
-130         .Top = dest_y
+130         .top = dest_y
 
         End With
 
@@ -2176,7 +2176,7 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
 122         .Bottom = src_y + src_height
 124         .Left = src_x
 126         .Right = src_x + src_width
-128         .Top = src_y
+128         .top = src_y
 
         End With
 
@@ -2185,7 +2185,7 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
 132         .Bottom = dest_y + src_height
 134         .Left = dest_x
 136         .Right = dest_x + src_width
-138         .Top = dest_y
+138         .top = dest_y
 
         End With
 
@@ -2228,7 +2228,7 @@ Public Sub Engine_MoveScreen(ByVal nHeading As E_Heading)
 
         Dim X  As Integer
 
-        Dim y  As Integer
+        Dim Y  As Integer
 
         Dim tX As Integer
 
@@ -2238,13 +2238,13 @@ Public Sub Engine_MoveScreen(ByVal nHeading As E_Heading)
 100     Select Case nHeading
 
             Case E_Heading.NORTH
-102             y = -1
+102             Y = -1
 
 104         Case E_Heading.EAST
 106             X = 1
 
 108         Case E_Heading.SOUTH
-110             y = 1
+110             Y = 1
 
 112         Case E_Heading.WEST
 114             X = -1
@@ -2253,7 +2253,7 @@ Public Sub Engine_MoveScreen(ByVal nHeading As E_Heading)
 
         'Fill temp pos
 116     tX = UserPos.X + X
-118     tY = UserPos.y + y
+118     tY = UserPos.Y + Y
 
         'Check to see if its out of bounds
 120     If tX < MinXBorder Or tX > MaxXBorder Or tY < MinYBorder Or tY > MaxYBorder Then
@@ -2262,8 +2262,8 @@ Public Sub Engine_MoveScreen(ByVal nHeading As E_Heading)
             'Start moving... MainLoop does the rest
 122         AddtoUserPos.X = X
 124         UserPos.X = tX
-126         AddtoUserPos.y = y
-128         UserPos.y = tY
+126         AddtoUserPos.Y = Y
+128         UserPos.Y = tY
 
         End If
 
@@ -2275,7 +2275,7 @@ Engine_MoveScreen_Err:
 
 End Sub
 
-Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer, ByVal X As Byte, ByVal y As Byte)
+Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer, ByVal X As Byte, ByVal Y As Byte)
 
         '***************************************************
         'Author: Juan Martín Sotuyo Dodero (Maraxus)
@@ -2286,51 +2286,74 @@ Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, 
 
         Dim Moved As Boolean
 
-        Dim Pos   As Integer
+        Dim pos   As Integer
 
         Dim line  As String
 
         Dim color As Long
 
         Dim i     As Long
+        
+        Dim BaseBodySpeed As Single
 
 100     With CharList(CharIndex)
 
 102         If .Heading = 0 Then Exit Sub
 
-            'If done moving stop animation
-104         If Not Moved Then
-                'Stop animations
-106             .Body.Walk(.Heading).Started = 0
-108             .Body.Walk(.Heading).FrameCounter = 1
-110             .Escudo.ShieldWalk(.Heading).Started = 0
-112             .Escudo.ShieldWalk(.Heading).FrameCounter = 1
-114             .Moving = False
+            ' Mantener animaciones de cuerpo en loop cuando tienen mas de 1 frame.
+            ' Esto permite que NPCs con body animado sigan animando aun sin moverse.
+104         If .Body.Walk(.Heading).grhindex > 0 Then
+106             BaseBodySpeed = .Body.Walk(.Heading).speed
+                If .iBody > 0 Then
+                    If .iBody <= UBound(BodyData) Then
+                        If BodyData(.iBody).Walk(.Heading).grhindex > 0 Then
+                            BaseBodySpeed = BodyData(.iBody).Walk(.Heading).speed
+                        End If
+                    End If
+                End If
+                .Body.Walk(.Heading).speed = BaseBodySpeed
+
+107             If GrhData(.Body.Walk(.Heading).grhindex).NumFrames > 1 And .Head.Head(.Heading).grhindex = 0 Then
+108                 .Body.Walk(.Heading).Started = 1
+110                 .Body.Walk(.Heading).Loops = INFINITE_LOOPS
+112                 If Cfg_NpcIdleAnimSpeed > 0 Then
+114                     .Body.Walk(.Heading).speed = .Body.Walk(.Heading).speed / Cfg_NpcIdleAnimSpeed
+                    End If
+                Else
+116                 .Body.Walk(.Heading).Started = 0
+118                 .Body.Walk(.Heading).FrameCounter = 1
+                End If
+            End If
+
+120         If Not .Moving Then
+122             .Escudo.ShieldWalk(.Heading).Started = 0
+124             .Escudo.ShieldWalk(.Heading).FrameCounter = 1
+126             .Moving = False
 
             End If
 
-116         PixelOffsetX = PixelOffsetX + .MoveOffsetX
-118         PixelOffsetY = PixelOffsetY + .MoveOffsetY
+128         PixelOffsetX = PixelOffsetX + .MoveOffsetX
+130         PixelOffsetY = PixelOffsetY + .MoveOffsetY
 
-120         If .Body.Walk(.Heading).grhindex Then
+132         If .Body.Walk(.Heading).grhindex Then
 
                 Dim colorz(3) As Long
 
                 'Draw Body
-122             colorz(0) = MapData(X, y).light_value(0)
-124             colorz(1) = MapData(X, y).light_value(1)
-126             colorz(2) = MapData(X, y).light_value(2)
-128             colorz(3) = MapData(X, y).light_value(3)
+134             colorz(0) = MapData(X, Y).light_value(0)
+136             colorz(1) = MapData(X, Y).light_value(1)
+138             colorz(2) = MapData(X, Y).light_value(2)
+140             colorz(3) = MapData(X, Y).light_value(3)
 
-130             If .Body.Walk(.Heading).grhindex Then
-132                 Call Draw_Grh(.Body.Walk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
+142             If .Body.Walk(.Heading).grhindex Then
+144                 Call Draw_Grh(.Body.Walk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.Y, 1, 1, MapData(X, Y).light_value, False, X, Y)
 
-134                 If .Head.Head(.Heading).grhindex Then Call Draw_Grh(.Head.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.y + .Body.HeadOffset.y, 1, 0, MapData(X, _
-                            y).light_value, False, X, y)
-136                 If .Casco.Head(.Heading).grhindex Then Call Draw_Grh(.Casco.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.y + .Body.HeadOffset.y, 1, 0, MapData( _
-                            X, y).light_value, False, X, y)
-138                 If .Arma.WeaponWalk(.Heading).grhindex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
-140                 If .Escudo.ShieldWalk(.Heading).grhindex Then Call Draw_Grh(.Escudo.ShieldWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.y, 1, 1, MapData(X, y).light_value, False, X, y)
+146                 If .Head.Head(.Heading).grhindex Then Call Draw_Grh(.Head.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.Y + .Body.HeadOffset.Y, 1, 0, MapData(X, _
+                            Y).light_value, False, X, Y)
+148                 If .Casco.Head(.Heading).grhindex Then Call Draw_Grh(.Casco.Head(.Heading), PixelOffsetX + .Body.BodyOffset.X + .Body.HeadOffset.X, PixelOffsetY + .Body.BodyOffset.Y + .Body.HeadOffset.Y, 1, 0, MapData( _
+                            X, Y).light_value, False, X, Y)
+150                 If .Arma.WeaponWalk(.Heading).grhindex Then Call Draw_Grh(.Arma.WeaponWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.Y, 1, 1, MapData(X, Y).light_value, False, X, Y)
+152                 If .Escudo.ShieldWalk(.Heading).grhindex Then Call Draw_Grh(.Escudo.ShieldWalk(.Heading), PixelOffsetX + .Body.BodyOffset.X, PixelOffsetY + .Body.BodyOffset.Y, 1, 1, MapData(X, Y).light_value, False, X, Y)
 
                     'Draw name over head
                 End If
@@ -2341,10 +2364,9 @@ Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, 
 
         Exit Sub
 Char_Render_Err:
-142     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Char_Render", Erl)
+        Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.Char_Render", Erl)
 
-144     Resume Next
-
+        Resume Next
 End Sub
 
 Private Function ShouldRenderOverDiagonalChar(ByVal TileX As Integer, ByVal TileY As Integer, Optional ByVal MaxDiagonalDistance As Integer = 4) As Boolean
@@ -2385,19 +2407,19 @@ Public Sub Start()
 
         On Error GoTo Start_Err
 
-100     day_r_old = luz_dia(Hour(Time)).r
-102     day_g_old = luz_dia(Hour(Time)).g
-104     day_b_old = luz_dia(Hour(Time)).b
+100     day_r_old = luz_dia(Hour(time)).r
+102     day_g_old = luz_dia(Hour(time)).g
+104     day_b_old = luz_dia(Hour(time)).b
 106     base_light = ARGB(day_r_old, day_g_old, day_b_old, 255)
 108     DoEvents
 110     vertList(0).X = 0
-112     vertList(0).y = 0
+112     vertList(0).Y = 0
 114     vertList(1).X = 800
-116     vertList(1).y = 0
+116     vertList(1).Y = 0
 118     vertList(2).X = 0
-120     vertList(2).y = 600
+120     vertList(2).Y = 600
 122     vertList(3).X = 800
-124     vertList(3).y = 600
+124     vertList(3).Y = 600
 126     vertList(0).rhw = 1
 128     vertList(1).rhw = 1
 130     vertList(2).rhw = 1
@@ -2449,7 +2471,7 @@ Start_Err:
 
 End Sub
 
-Public Sub SetCharacterFx(ByVal CharIndex As Integer, ByVal fX As Integer, ByVal Loops As Integer)
+Public Sub SetCharacterFx(ByVal CharIndex As Integer, ByVal fx As Integer, ByVal Loops As Integer)
 
     '***************************************************
     'Author: Juan Martín Sotuyo Dodero (Maraxus)
@@ -2471,15 +2493,15 @@ Public Sub Char_Move_by_Head(ByVal CharIndex As Integer, ByVal nHeading As E_Hea
 
         Dim X    As Integer
 
-        Dim y    As Integer
+        Dim Y    As Integer
 
         Dim nX   As Integer
 
         Dim nY   As Integer
 
 100     With CharList(CharIndex)
-102         X = .Pos.X
-104         y = .Pos.y
+102         X = .pos.X
+104         Y = .pos.Y
 
             'Figure out which way to move
 106         Select Case nHeading
@@ -2499,11 +2521,11 @@ Public Sub Char_Move_by_Head(ByVal CharIndex As Integer, ByVal nHeading As E_Hea
             End Select
 
 122         nX = X + addx
-124         nY = y + addy
+124         nY = Y + addy
 126         MapData(nX, nY).CharIndex = CharIndex
-128         .Pos.X = nX
-130         .Pos.y = nY
-132         MapData(X, y).CharIndex = 0
+128         .pos.X = nX
+130         .pos.Y = nY
+132         MapData(X, Y).CharIndex = 0
 134         .MoveOffsetX = -1 * (32 * addx)
 136         .MoveOffsetY = -1 * (32 * addy)
 138         .Moving = 1
@@ -2527,7 +2549,7 @@ Public Sub Char_Move_by_Pos(ByVal CharIndex As Integer, ByVal nX As Integer, ByV
 
         Dim X        As Integer
 
-        Dim y        As Integer
+        Dim Y        As Integer
 
         Dim addx     As Integer
 
@@ -2536,11 +2558,11 @@ Public Sub Char_Move_by_Pos(ByVal CharIndex As Integer, ByVal nX As Integer, ByV
         Dim nHeading As E_Heading
 
 100     With CharList(CharIndex)
-102         X = .Pos.X
-104         y = .Pos.y
-106         MapData(X, y).CharIndex = 0
+102         X = .pos.X
+104         Y = .pos.Y
+106         MapData(X, Y).CharIndex = 0
 108         addx = nX - X
-110         addy = nY - y
+110         addy = nY - Y
 
 112         If Sgn(addx) = 1 Then
 114             nHeading = E_Heading.EAST
@@ -2563,8 +2585,8 @@ Public Sub Char_Move_by_Pos(ByVal CharIndex As Integer, ByVal nX As Integer, ByV
             End If
 
 128         MapData(nX, nY).CharIndex = CharIndex
-130         .Pos.X = nX
-132         .Pos.y = nY
+130         .pos.X = nX
+132         .pos.Y = nY
 134         .MoveOffsetX = -1 * (32 * addx)
 136         .MoveOffsetY = -1 * (32 * addy)
 138         .Moving = 1
@@ -2581,8 +2603,8 @@ Private Function EstaPCarea(ByVal CharIndex As Integer) As Boolean
 
         On Error GoTo EstaPCarea_Err
 
-100     With CharList(CharIndex).Pos
-102         EstaPCarea = .X > UserPos.X - MinXBorder And .X < UserPos.X + MinXBorder And .y > UserPos.y - MinYBorder And .y < UserPos.y + MinYBorder
+100     With CharList(CharIndex).pos
+102         EstaPCarea = .X > UserPos.X - MinXBorder And .X < UserPos.X + MinXBorder And .Y > UserPos.Y - MinYBorder And .Y < UserPos.Y + MinYBorder
 
         End With
 
@@ -2619,8 +2641,8 @@ Private Function VectorToRGBA(Vec As D3DVECTOR, fHeight As Single) As Long
         Dim r As Integer, g As Integer, b As Integer, A As Integer
 
 100     r = 127 * Vec.X + 128
-102     g = 127 * Vec.y + 128
-104     b = 127 * Vec.Z + 128
+102     g = 127 * Vec.Y + 128
+104     b = 127 * Vec.z + 128
 106     A = 255 * fHeight
 108     VectorToRGBA = D3DColorARGB(A, r, g, b)
         Exit Function
@@ -2919,7 +2941,7 @@ Private Sub Light_Render(ByVal light_index As Long)
 
         Dim X     As Integer
 
-        Dim y     As Integer
+        Dim Y     As Integer
 
         Dim ia    As Single
 
@@ -2987,40 +3009,40 @@ Private Sub Light_Render(ByVal light_index As Long)
 152     Next X
 
         'Left border
-154     For y = min_y + 1 To max_y - 1
+154     For Y = min_y + 1 To max_y - 1
 
-156         If InMapBounds(min_x, y) Then
-158             MapData(min_x, y).light_value(2) = color
-160             MapData(min_x, y).light_value(3) = color
+156         If InMapBounds(min_x, Y) Then
+158             MapData(min_x, Y).light_value(2) = color
+160             MapData(min_x, Y).light_value(3) = color
 
             End If
 
-162     Next y
+162     Next Y
 
         'Right border
-164     For y = min_y + 1 To max_y - 1
+164     For Y = min_y + 1 To max_y - 1
 
-166         If InMapBounds(max_x, y) Then
-168             MapData(max_x, y).light_value(0) = color
-170             MapData(max_x, y).light_value(1) = color
+166         If InMapBounds(max_x, Y) Then
+168             MapData(max_x, Y).light_value(0) = color
+170             MapData(max_x, Y).light_value(1) = color
 
             End If
 
-172     Next y
+172     Next Y
 
         'Set the inner part of the light
 174     For X = min_x + 1 To max_x - 1
-176         For y = min_y + 1 To max_y - 1
+176         For Y = min_y + 1 To max_y - 1
 
-178             If InMapBounds(X, y) Then
-180                 MapData(X, y).light_value(0) = color
-182                 MapData(X, y).light_value(1) = color
-184                 MapData(X, y).light_value(2) = color
-186                 MapData(X, y).light_value(3) = color
+178             If InMapBounds(X, Y) Then
+180                 MapData(X, Y).light_value(0) = color
+182                 MapData(X, Y).light_value(1) = color
+184                 MapData(X, Y).light_value(2) = color
+186                 MapData(X, Y).light_value(3) = color
 
                 End If
 
-188         Next y
+188         Next Y
 190     Next X
 
         Exit Sub
@@ -3106,17 +3128,17 @@ Public Function Light_Remove_All() As Boolean
         '*****************************************************************
         On Error GoTo Light_Remove_All_Err
 
-        Dim Index As Long
+        Dim index As Long
 
-100     For Index = 1 To light_last
+100     For index = 1 To light_last
 
             'Make sure it's a legal index
-102         If Light_Check(Index) Then
-104             Light_Destroy Index
+102         If Light_Check(index) Then
+104             Light_Destroy index
 
             End If
 
-106     Next Index
+106     Next index
 
 108     Light_Remove_All = True
         Exit Function
@@ -3186,7 +3208,7 @@ Private Sub Light_Erase(ByVal light_index As Long)
 
         Dim X     As Integer
 
-        Dim y     As Integer
+        Dim Y     As Integer
 
         'Set up light borders
 100     min_x = light_list(light_index).map_x - light_list(light_index).range
@@ -3243,40 +3265,40 @@ Private Sub Light_Erase(ByVal light_index As Long)
 142     Next X
 
         'Left border
-144     For y = min_y + 1 To max_y - 1
+144     For Y = min_y + 1 To max_y - 1
 
-146         If InMapBounds(min_x, y) Then
-148             MapData(min_x, y).light_value(2) = 0
-150             MapData(min_x, y).light_value(3) = 0
+146         If InMapBounds(min_x, Y) Then
+148             MapData(min_x, Y).light_value(2) = 0
+150             MapData(min_x, Y).light_value(3) = 0
 
             End If
 
-152     Next y
+152     Next Y
 
         'Right border
-154     For y = min_y + 1 To max_y - 1
+154     For Y = min_y + 1 To max_y - 1
 
-156         If InMapBounds(max_x, y) Then
-158             MapData(max_x, y).light_value(0) = 0
-160             MapData(max_x, y).light_value(1) = 0
+156         If InMapBounds(max_x, Y) Then
+158             MapData(max_x, Y).light_value(0) = 0
+160             MapData(max_x, Y).light_value(1) = 0
 
             End If
 
-162     Next y
+162     Next Y
 
         'Set the inner part of the light
 164     For X = min_x + 1 To max_x - 1
-166         For y = min_y + 1 To max_y - 1
+166         For Y = min_y + 1 To max_y - 1
 
-168             If InMapBounds(X, y) Then
-170                 MapData(X, y).light_value(0) = 0
-172                 MapData(X, y).light_value(1) = 0
-174                 MapData(X, y).light_value(2) = 0
-176                 MapData(X, y).light_value(3) = 0
+168             If InMapBounds(X, Y) Then
+170                 MapData(X, Y).light_value(0) = 0
+172                 MapData(X, Y).light_value(1) = 0
+174                 MapData(X, Y).light_value(2) = 0
+176                 MapData(X, Y).light_value(3) = 0
 
                 End If
 
-178         Next y
+178         Next Y
 180     Next X
 
         Exit Sub
@@ -3291,7 +3313,7 @@ Public Sub DrawInv()
 
 End Sub
 
-Public Sub Draw_FilledBox(ByVal X As Integer, ByVal y As Integer, ByVal Width As Integer, ByVal Height As Integer, color As Long, outlinecolor As Long)
+Public Sub Draw_FilledBox(ByVal X As Integer, ByVal Y As Integer, ByVal Width As Integer, ByVal Height As Integer, color As Long, outlinecolor As Long)
 
         On Error GoTo Draw_FilledBox_Err
 
@@ -3317,18 +3339,18 @@ Public Sub Draw_FilledBox(ByVal X As Integer, ByVal y As Integer, ByVal Width As
 114     rgb_list2(3) = outlinecolor
 
 116     With box_rect
-118         .Bottom = y + Height
+118         .Bottom = Y + Height
 120         .Left = X
 122         .Right = X + Width
-124         .Top = y
+124         .top = Y
 
         End With
 
 126     With Outline
-128         .Bottom = y + Height + 2
+128         .Bottom = Y + Height + 2
 130         .Left = X - 2
 132         .Right = X + Width + 2
-134         .Top = y - 2
+134         .top = Y - 2
 
         End With
 
@@ -3677,17 +3699,17 @@ Public Function Particle_Group_Remove_All() As Boolean
         '*****************************************************************
         On Error GoTo Particle_Group_Remove_All_Err
 
-        Dim Index As Long
+        Dim index As Long
 
-100     For Index = 1 To particle_group_last
+100     For index = 1 To particle_group_last
 
             'Make sure it's a legal index
-102         If Particle_Group_Check(Index) Then
-104             Particle_Group_Destroy Index
+102         If Particle_Group_Check(index) Then
+104             Particle_Group_Destroy index
 
             End If
 
-106     Next Index
+106     Next index
 
 108     Particle_Group_Remove_All = True
         Exit Function
@@ -4015,7 +4037,7 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
                 'Start new particle
 104             InitGrh temp_particle.Grh, grh_index, alpha_blend
 106             temp_particle.X = RandomNumber(X1, X2) - (32 / 2)
-108             temp_particle.y = RandomNumber(Y1, Y2) - (32 / 2)
+108             temp_particle.Y = RandomNumber(Y1, Y2) - (32 / 2)
 110             temp_particle.vector_x = RandomNumber(vecx1, vecx2)
 112             temp_particle.vector_y = RandomNumber(vecy1, vecy2)
 114             temp_particle.angle = angle
@@ -4028,7 +4050,7 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
 120             If gravity = True Then
 122                 temp_particle.vector_y = temp_particle.vector_y + grav_strength
 
-124                 If temp_particle.y > 0 Then
+124                 If temp_particle.Y > 0 Then
                         'bounce
 126                     temp_particle.vector_y = bounce_strength
 
@@ -4050,7 +4072,7 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
 
             'Add in vector
 138         temp_particle.X = temp_particle.X + (temp_particle.vector_x \ temp_particle.friction)
-140         temp_particle.y = temp_particle.y + (temp_particle.vector_y \ temp_particle.friction)
+140         temp_particle.Y = temp_particle.Y + (temp_particle.vector_y \ temp_particle.friction)
             'decrement counter
 142         temp_particle.alive_counter = temp_particle.alive_counter - 1
 
@@ -4063,7 +4085,7 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
         'Draw i
 150     If grh_resize = True Then
 152         If temp_particle.Grh.grhindex Then
-154             Grh_Render_Advance temp_particle.Grh, temp_particle.X + screen_x, temp_particle.y + screen_y, grh_resizex, grh_resizey, rgb_list(), True, True, alpha_blend
+154             Grh_Render_Advance temp_particle.Grh, temp_particle.X + screen_x, temp_particle.Y + screen_y, grh_resizex, grh_resizey, rgb_list(), True, True, alpha_blend
                 Exit Sub
 
             End If
@@ -4071,7 +4093,7 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
         End If
 
 156     If temp_particle.Grh.grhindex Then
-158         Grh_Render temp_particle.Grh, temp_particle.X + screen_x, temp_particle.y + screen_y, rgb_list(), True, True, alpha_blend
+158         Grh_Render temp_particle.Grh, temp_particle.X + screen_x, temp_particle.Y + screen_y, rgb_list(), True, True, alpha_blend
 
         End If
 
@@ -4137,7 +4159,7 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
         '*************************************************
         Dim D3DWindow        As D3DPRESENT_PARAMETERS
 
-        Dim y                As Long     'Keeps track of where on map we are
+        Dim Y                As Long     'Keeps track of where on map we are
 
         Dim X                As Long     'Keeps track of where on map we are
 
@@ -4164,51 +4186,51 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 112     Call D3DDevice.BeginScene
 114     DoEvents
 
-116     For y = 1 To 100
+116     For Y = 1 To 100
 118         For X = 1 To 100
 
                 'Layer 1 **********************************
-120             If MapData(X, y).Graphic(1).grhindex <> 0 Then
-122                 Call Draw_Grh(MapData(X, y).Graphic(1), (X - 1) * 32 + TilePixelWidth - 35, (y - 1) * 32 + TilePixelHeight - 35, 0, 1, MapData(X, y).light_value())
+120             If MapData(X, Y).Graphic(1).grhindex <> 0 Then
+122                 Call Draw_Grh(MapData(X, Y).Graphic(1), (X - 1) * 32 + TilePixelWidth - 35, (Y - 1) * 32 + TilePixelHeight - 35, 0, 1, MapData(X, Y).light_value())
 
                 End If
 
                 '******************************************
 124         Next X
-126     Next y
+126     Next Y
 
         'Draw floor layer 2
-128     For y = 1 To 100
+128     For Y = 1 To 100
 130         For X = 1 To 100
 
                 'Layer 2 **********************************
-132             If (MapData(X, y).Graphic(2).grhindex <> 0) And VerCapa2 Then
-134                 Call Draw_Grh(MapData(X, y).Graphic(2), (X - 1) * 32 + TilePixelWidth - 35, (y - 1) * 32 + TilePixelHeight - 35, 1, 1, MapData(X, y).light_value())
+132             If (MapData(X, Y).Graphic(2).grhindex <> 0) And VerCapa2 Then
+134                 Call Draw_Grh(MapData(X, Y).Graphic(2), (X - 1) * 32 + TilePixelWidth - 35, (Y - 1) * 32 + TilePixelHeight - 35, 1, 1, MapData(X, Y).light_value())
 
                 End If
 
                 '******************************************
 136         Next X
-138     Next y
+138     Next Y
 
         'Draw Transparent Layers
-140     For y = 1 To 100
+140     For Y = 1 To 100
 142         For X = 1 To 100
 144             PixelOffsetXTemp = (X - 1) * 32 + TilePixelWidth
-146             PixelOffsetYTemp = (y - 1) * 32 + TilePixelHeight
+146             PixelOffsetYTemp = (Y - 1) * 32 + TilePixelHeight
 
-148             With MapData(X, y)
+148             With MapData(X, Y)
 
                     'Object Layer **********************************
 150                 If (.ObjGrh.grhindex <> 0) And VerObjetos Then
-152                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 1, MapData(X, y).light_value())
+152                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 1, MapData(X, Y).light_value())
 
                     End If
 
                     '***********************************************
                     'Layer 3 *****************************************
 154                 If (.Graphic(3).grhindex <> 0) And VerCapa3 Then
-156                     Call Draw_Grh(.Graphic(3), PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 1, MapData(X, y).light_value())
+156                     Call Draw_Grh(.Graphic(3), PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 1, MapData(X, Y).light_value())
 
                     End If
 
@@ -4216,18 +4238,18 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                 End With
 
 158         Next X
-160     Next y
+160     Next Y
 
         'Draw layer 4
-162     For y = 1 To 100
+162     For Y = 1 To 100
 164         For X = 1 To 100
 
-166             With MapData(X, y)
+166             With MapData(X, Y)
 
                     'Layer 4 **********************************
 168                 If (.Graphic(4).grhindex <> 0) And VerCapa4 Then
                         'Draw
-170                     Call Draw_Grh(.Graphic(4), (X - 1) * 32 + TilePixelWidth - 35, (y - 1) * 32 + TilePixelHeight - 35, 1, 1, MapData(X, y).light_value())
+170                     Call Draw_Grh(.Graphic(4), (X - 1) * 32 + TilePixelWidth - 35, (Y - 1) * 32 + TilePixelHeight - 35, 1, 1, MapData(X, Y).light_value())
 
                     End If
 
@@ -4235,22 +4257,22 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                 End With
 
 172         Next X
-174     Next y
+174     Next Y
 
         'Draw trans
-176     For y = 1 To 100
+176     For Y = 1 To 100
 178         For X = 1 To 100
 
-180             With MapData(X, y)
+180             With MapData(X, Y)
 182                 PixelOffsetXTemp = (X - 1) * 32 + TilePixelWidth
-184                 PixelOffsetYTemp = (y - 1) * 32 + TilePixelHeight
+184                 PixelOffsetYTemp = (Y - 1) * 32 + TilePixelHeight
                     '**********************************
 186                 Grh.FrameCounter = 1
 188                 Grh.Started = 0
 
 190                 If (.TileExit.Map <> 0) And VerTranslados Then
 192                     Grh.grhindex = 3
-194                     Call Draw_Grh(Grh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 0, MapData(X, y).light_value())
+194                     Call Draw_Grh(Grh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 0, MapData(X, Y).light_value())
 
                     End If
 
@@ -4258,28 +4280,28 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
                 End With
 
 196         Next X
-198     Next y
+198     Next Y
 
         If VerBlockeados Then
-            For y = 1 To 100
+            For Y = 1 To 100
                 For X = 1 To 100
                     PixelOffsetXTemp = (X - 1) * 32 + TilePixelWidth
-                    PixelOffsetYTemp = (y - 1) * 32 + TilePixelHeight
+                    PixelOffsetYTemp = (Y - 1) * 32 + TilePixelHeight
                     HeadingIt = 1
 
-                    If MapData(X, y).Blocked > 0 Then
+                    If MapData(X, Y).Blocked > 0 Then
                         For i = 1 To 4
-                            If (MapData(X, y).Blocked And HeadingIt) <> 0 Then
+                            If (MapData(X, Y).Blocked And HeadingIt) <> 0 Then
                                 Grh.grhindex = 1150 + i
                                 Grh.FrameCounter = 1
                                 Grh.Started = 0
-                                Call Draw_Grh(Grh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 0, MapData(X, y).light_value())
+                                Call Draw_Grh(Grh, PixelOffsetXTemp - 35, PixelOffsetYTemp - 35, 1, 0, MapData(X, Y).light_value())
                             End If
                             HeadingIt = HeadingIt * 2
                         Next i
                     End If
                 Next X
-            Next y
+            Next Y
         End If
 
 200     ToWorldMap2 = True
@@ -4290,12 +4312,12 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 
 208         If ConBordes Then
 210             .Left = 0
-212             .Top = 0
+212             .top = 0
 214             .Right = 3200
 216             .Bottom = 3200
             Else
 218             .Left = 13 * 32
-220             .Top = 10 * 32
+220             .top = 10 * 32
 222             .Right = (100 - 13) * 32
 224             .Bottom = (100 - 10) * 32
 
@@ -4305,7 +4327,7 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 
 226     With destRect
 228         .Left = 0
-230         .Top = 0
+230         .top = 0
 
 232         If ConBordes Then
 234             .Right = 3200
@@ -4323,19 +4345,19 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 246         FrmRender.picMap.Height = 1024 - 32
         Else
 
-248         If FrmRender.OptMapasMundo.Value = True Then
+248         If FrmRender.OptMapasMundo.value = True Then
 250             FrmRender.picMap.Width = (100 - 26) * 8
 252             FrmRender.picMap.Height = (100 - 20) * 8
 
             End If
 
-254         If FrmRender.OptMinimapasWE.Value = True Then
+254         If FrmRender.OptMinimapasWE.value = True Then
 256             FrmRender.picMap.Width = (100 - 26) * 0.36
 258             FrmRender.picMap.Height = (100 - 20) * 0.34
 
             End If
 
-260         If FrmRender.OptMinimapas100.Value = True Then
+260         If FrmRender.OptMinimapas100.value = True Then
 262             FrmRender.picMap.Width = (100 - 26) * 1.35
 264             FrmRender.picMap.Height = (100 - 20) * 1.25
 
@@ -4375,17 +4397,17 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 
         End If
 
-296     If FrmRender.OptMinimapasWE.Value = True Then
+296     If FrmRender.OptMinimapasWE.value = True Then
 298         SavePicture FrmRender.picMap.Picture, App.Path & "\Render\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
 
-300     If FrmRender.OptMapasMundo.Value = True Then
+300     If FrmRender.OptMapasMundo.value = True Then
 302         SavePicture FrmRender.picMap.Picture, App.Path & "\Mapas\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
 
-304     If FrmRender.OptMinimapas100.Value = True Then
+304     If FrmRender.OptMinimapas100.value = True Then
 306         SavePicture FrmRender.picMap.Picture, App.Path & "\recursos\minimapas\" & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If

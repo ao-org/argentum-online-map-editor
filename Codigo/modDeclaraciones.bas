@@ -41,7 +41,7 @@ Public UltimoClickY     As Byte
 
 Public map_base_light   As Long
 
-Public Declare Function SetPixel Lib "gdi32" (ByVal hdc As Long, ByVal X As Long, ByVal y As Long, ByVal crColor As Long)
+Public Declare Function SetPixel Lib "gdi32" (ByVal hdc As Long, ByVal X As Long, ByVal Y As Long, ByVal crColor As Long)
 
 Public formatoAo             As Boolean
 
@@ -66,6 +66,8 @@ Public Const MSGMod          As String = " há sido modificado." & vbCrLf & "Si 
 Public Const MSGDang         As String = "CUIDADO! Este comando puede arruinar el mapa." & vbCrLf & "¿Estas seguro que desea continuar?"
 
 Public Const ENDL            As String * 2 = vbCrLf
+
+Public Const INFINITE_LOOPS  As Integer = -1
 
 '[Loopzer]
 Public SeleccionIX           As Integer
@@ -217,7 +219,7 @@ End Type
 Public Type Position
 
     X As Integer
-    y As Integer
+    Y As Integer
 
 End Type
 
@@ -282,7 +284,7 @@ End Type
 
 Type SupData
 
-    Name As String
+    name As String
     Grh As Long
     Width As Byte
     Height As Byte
@@ -297,9 +299,10 @@ Public SupData() As SupData
 
 Public Type NpcData
 
-    Name As String
+    name As String
     Desc As String
     Body As Integer
+    BodyIdle As Integer
     Head As Integer
     Heading As Byte
     GiveExp As Long
@@ -328,11 +331,11 @@ Public dLastNpcDescAjuste As Double
 
 Public Type ObjData
 
-    Name As String 'Nombre del obj
+    name As String 'Nombre del obj
     ObjType As Integer 'Tipo enum que determina cuales son las caract del obj
     grhindex As Long ' Indice del grafico que representa el obj
     GrhSecundario As Integer
-    Info As String
+    info As String
     Ropaje As Integer 'Indice del grafico del ropaje
     WeaponAnim As Integer ' Apunta a una anim de armas
     ShieldAnim As Integer ' Apunta a una anim de escudo
@@ -361,6 +364,8 @@ Public MapaCargado As Boolean
 
 Public cFPS        As Long
 
+Public Cfg_NpcIdleAnimSpeed As Single
+
 Public dTiempoGT   As Double
 
 Public dLastWalk   As Double
@@ -369,7 +374,7 @@ Public dLastWalk   As Double
 Public Type MapInfo
 
     Music As String
-    Name As String
+    name As String
     MapVersion As Integer
     PK As Byte
     MagiaSinEfecto As Byte
@@ -462,7 +467,7 @@ Public Type WorldPos
 
     Map As Integer
     X As Integer
-    y As Integer
+    Y As Integer
 
 End Type
 
@@ -496,7 +501,7 @@ Public Type char
 
     active As Byte
     Heading As E_Heading
-    Pos As Position
+    pos As Position
     iHead As Integer
     iBody As Integer
     Body As BodyData
@@ -505,7 +510,7 @@ Public Type char
     Arma As WeaponAnimData
     Escudo As ShieldAnimData
     UsandoArma As Boolean
-    fX As Grh
+    fx As Grh
     FxIndex As Integer
     group_index As Integer
     Criminal As Byte
@@ -703,7 +708,7 @@ Public BackBufferRect      As RECT
 Public Declare Function BitBlt _
                Lib "gdi32" (ByVal hDestDC As Long, _
                             ByVal X As Long, _
-                            ByVal y As Long, _
+                            ByVal Y As Long, _
                             ByVal nWidth As Long, _
                             ByVal nHeight As Long, _
                             ByVal hSrcDC As Long, _
@@ -757,7 +762,7 @@ End Type
 
 Public Type Stream
 
-    Name As String
+    name As String
     NumOfParticles As Long
     NumGrhs As Long
     id As Long

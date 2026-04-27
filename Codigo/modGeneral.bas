@@ -147,14 +147,14 @@ Public Sub CheckKeys()
 100     If HotKeysAllow = False Then Exit Sub
         If MostrarNpcDesc = True And MostrarNpcDescBody > 0 Then Exit Sub
 102     If GetKeyState(vbKeyUp) < 0 Then
-104         If UserPos.y < 1 Then Exit Sub ' 15
-106         If LegalPos(UserPos.X, UserPos.y - 1) And WalkMode = True Then
+104         If UserPos.Y < 1 Then Exit Sub ' 15
+106         If LegalPos(UserPos.X, UserPos.Y - 1) And WalkMode = True Then
 108             If dLastWalk + 100 > GetTickCount Then Exit Sub
-110             UserPos.y = UserPos.y - 1
-112             MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
+110             UserPos.Y = UserPos.Y - 1
+112             MoveCharbyPos UserCharIndex, UserPos.X, UserPos.Y
 114             dLastWalk = GetTickCount
 116         ElseIf WalkMode = False Then
-118             UserPos.y = UserPos.y - 1
+118             UserPos.Y = UserPos.Y - 1
 
             End If
 
@@ -166,10 +166,10 @@ Public Sub CheckKeys()
 
 124     If GetKeyState(vbKeyRight) < 0 Then
 126         If UserPos.X > XMaxMapSize Then Exit Sub ' 82
-128         If LegalPos(UserPos.X + 1, UserPos.y) And WalkMode = True Then
+128         If LegalPos(UserPos.X + 1, UserPos.Y) And WalkMode = True Then
 130             If dLastWalk + 100 > GetTickCount Then Exit Sub
 132             UserPos.X = UserPos.X + 1
-134             MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
+134             MoveCharbyPos UserCharIndex, UserPos.X, UserPos.Y
 136             dLastWalk = GetTickCount
 138         ElseIf WalkMode = False Then
 140             UserPos.X = UserPos.X + 1
@@ -183,14 +183,14 @@ Public Sub CheckKeys()
         End If
 
 146     If GetKeyState(vbKeyDown) < 0 Then
-148         If UserPos.y > XMaxMapSize Then Exit Sub ' 86
-150         If LegalPos(UserPos.X, UserPos.y + 1) And WalkMode = True Then
+148         If UserPos.Y > XMaxMapSize Then Exit Sub ' 86
+150         If LegalPos(UserPos.X, UserPos.Y + 1) And WalkMode = True Then
 152             If dLastWalk + 100 > GetTickCount Then Exit Sub
-154             UserPos.y = UserPos.y + 1
-156             MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
+154             UserPos.Y = UserPos.Y + 1
+156             MoveCharbyPos UserCharIndex, UserPos.X, UserPos.Y
 158             dLastWalk = GetTickCount
 160         ElseIf WalkMode = False Then
-162             UserPos.y = UserPos.y + 1
+162             UserPos.Y = UserPos.Y + 1
 
             End If
 
@@ -202,10 +202,10 @@ Public Sub CheckKeys()
 
 168     If GetKeyState(vbKeyLeft) < 0 Then
 170         If UserPos.X < 1 Then Exit Sub ' 20
-172         If LegalPos(UserPos.X - 1, UserPos.y) And WalkMode = True Then
+172         If LegalPos(UserPos.X - 1, UserPos.Y) And WalkMode = True Then
 174             If dLastWalk + 100 > GetTickCount Then Exit Sub
 176             UserPos.X = UserPos.X - 1
-178             MoveCharbyPos UserCharIndex, UserPos.X, UserPos.y
+178             MoveCharbyPos UserCharIndex, UserPos.X, UserPos.Y
 180             dLastWalk = GetTickCount
 182         ElseIf WalkMode = False Then
 184             UserPos.X = UserPos.X - 1
@@ -236,12 +236,12 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
 
         If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
         BodyData(BodyIndex).HeadOffset.X = BodyData(BodyIndex).HeadOffset.X + DeltaX
-        BodyData(BodyIndex).HeadOffset.y = BodyData(BodyIndex).HeadOffset.y + DeltaY
+        BodyData(BodyIndex).HeadOffset.Y = BodyData(BodyIndex).HeadOffset.Y + DeltaY
         BodyKey = "BODY" & BodyIndex
         ArchivoDat = ObtenerRutaCuerposDat()
         Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyIndex).HeadOffset.X))
-        Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyIndex).HeadOffset.y))
-        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.y & " (" & ArchivoDat & ")"
+        Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyIndex).HeadOffset.Y))
+        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.Y & " (" & ArchivoDat & ")"
         Exit Sub
 AjustarOffsetBodyNPC_Err:
         Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarOffsetBodyNPC", Erl)
@@ -249,6 +249,55 @@ AjustarOffsetBodyNPC_Err:
         Resume Next
 
 End Sub
+Public Sub AjustarVelocidadBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaSpeed As Double)
+
+        On Error GoTo AjustarVelocidadBodyNPC_Err
+
+        Dim BodyKey      As String
+        Dim ArchivoDat   As String
+        Dim SpeedActual  As Double
+        Dim SpeedNueva   As Double
+
+        If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
+
+        SpeedActual = ObtenerMultiplicadorVelocidadBody(BodyIndex)
+        SpeedNueva = Round(SpeedActual + DeltaSpeed, 2)
+        If SpeedNueva < 0.1 Then SpeedNueva = 0.1
+
+        Call AplicarMultiplicadorVelocidadBody(BodyIndex, SpeedNueva)
+        Call ActualizarCharsVisualesPorBody(BodyIndex)
+
+        BodyKey = "BODY" & BodyIndex
+        ArchivoDat = ObtenerRutaCuerposDat()
+        Call WriteVar(ArchivoDat, BodyKey, "Speed", Replace(CStr(SpeedNueva), ",", "."))
+        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " Speed=" & Replace(CStr(SpeedNueva), ",", ".") & " (" & ArchivoDat & ")"
+        Exit Sub
+AjustarVelocidadBodyNPC_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarVelocidadBodyNPC", Erl)
+
+        Resume Next
+
+End Sub
+
+Private Sub ActualizarCharsVisualesPorBody(ByVal BodyIndex As Integer)
+
+        On Error GoTo ActualizarCharsVisualesPorBody_Err
+
+        Dim i As Long
+
+        For i = 1 To LastChar
+            If CharList(i).active = 1 Then
+                If CharList(i).iBody = BodyIndex Then
+                    CharList(i).Body = BodyData(BodyIndex)
+                End If
+            End If
+        Next i
+        Exit Sub
+ActualizarCharsVisualesPorBody_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.ActualizarCharsVisualesPorBody", Erl)
+
+End Sub
+
 
 Public Sub MoverNpcSeleccionadoDesc(ByVal DeltaX As Integer, ByVal DeltaY As Integer)
 
@@ -309,6 +358,73 @@ MoverNpcSeleccionadoDesc_Err:
         Resume Next
 
 End Sub
+Public Function ObtenerBodyNpcVisual(ByVal NpcIx As Integer) As Integer
+
+        On Error GoTo ObtenerBodyNpcVisual_Err
+
+        If NpcIx <= 0 Or NpcIx > UBound(NpcData) Then Exit Function
+
+        If NpcData(NpcIx).BodyIdle > 0 Then
+            ObtenerBodyNpcVisual = NpcData(NpcIx).BodyIdle
+        Else
+            ObtenerBodyNpcVisual = NpcData(NpcIx).Body
+        End If
+
+        Exit Function
+ObtenerBodyNpcVisual_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.ObtenerBodyNpcVisual", Erl)
+
+        ObtenerBodyNpcVisual = 0
+
+End Function
+
+Private Function ObtenerMultiplicadorVelocidadBody(ByVal BodyIndex As Integer) As Double
+
+        On Error GoTo ObtenerMultiplicadorVelocidadBody_Err
+
+        Dim BaseSpeed As Double
+
+        ObtenerMultiplicadorVelocidadBody = 1
+        If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Function
+        If BodyData(BodyIndex).Walk(1).grhindex <= 0 Then Exit Function
+
+        BaseSpeed = GrhData(BodyData(BodyIndex).Walk(1).grhindex).speed
+        If BaseSpeed <= 0 Then Exit Function
+
+        If BodyData(BodyIndex).Walk(1).speed <= 0 Then Exit Function
+        ObtenerMultiplicadorVelocidadBody = BaseSpeed / BodyData(BodyIndex).Walk(1).speed
+        If ObtenerMultiplicadorVelocidadBody <= 0 Then ObtenerMultiplicadorVelocidadBody = 1
+        Exit Function
+ObtenerMultiplicadorVelocidadBody_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.ObtenerMultiplicadorVelocidadBody", Erl)
+
+        ObtenerMultiplicadorVelocidadBody = 1
+
+End Function
+
+Private Sub AplicarMultiplicadorVelocidadBody(ByVal BodyIndex As Integer, ByVal Multiplicador As Double)
+
+        On Error GoTo AplicarMultiplicadorVelocidadBody_Err
+
+        Dim Heading As Integer
+        Dim BaseSpeed As Double
+
+        If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
+        If Multiplicador <= 0 Then Multiplicador = 1
+
+        For Heading = 1 To 4
+            If BodyData(BodyIndex).Walk(Heading).grhindex > 0 Then
+                BaseSpeed = GrhData(BodyData(BodyIndex).Walk(Heading).grhindex).speed
+                If BaseSpeed <= 0 Then BaseSpeed = BodyData(BodyIndex).Walk(Heading).speed
+                BodyData(BodyIndex).Walk(Heading).speed = BaseSpeed / Multiplicador
+            End If
+        Next Heading
+        Exit Sub
+AplicarMultiplicadorVelocidadBody_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.AplicarMultiplicadorVelocidadBody", Erl)
+
+End Sub
+
 
 Private Function ObtenerRutaCuerposDat() As String
 
@@ -367,7 +483,7 @@ ObtenerRutaCuerposDat_Err:
 
 End Function
 
-Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) As String
+Public Function ReadField(pos As Integer, Text As String, SepASCII As Integer) As String
 
         '*************************************************
         'Author: Unkwown
@@ -395,7 +511,7 @@ Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) A
 110         If CurChar = Seperator Then
 112             FieldNum = FieldNum + 1
 
-114             If FieldNum = Pos Then
+114             If FieldNum = pos Then
 116                 ReadField = mid(Text, LastPos + 1, (InStr(LastPos + 1, Text, Seperator, vbTextCompare) - 1) - (LastPos))
                     Exit Function
 
@@ -409,7 +525,7 @@ Public Function ReadField(Pos As Integer, Text As String, SepASCII As Integer) A
 
 122     FieldNum = FieldNum + 1
 
-124     If FieldNum = Pos Then
+124     If FieldNum = pos Then
 126         ReadField = mid(Text, LastPos + 1)
 
         End If
@@ -483,7 +599,7 @@ Private Sub CargarMapIni()
 110         frmMusica.fleMusicas.Path = DirMidi
 112         DirDats = IniPath & "..\Recursos\DAT\"
 114         UserPos.X = 50
-116         UserPos.y = 50
+116         UserPos.Y = 50
 118         PantallaX = 19
 120         PantallaY = 22
 122         MsgBox "Falta el archivo 'WorldEditor.ini' de configuración.", vbInformation
@@ -497,21 +613,24 @@ Private Sub CargarMapIni()
 128     FrmMain.mnuAutoCapturarTranslados.Checked = Val(Leer.GetValue("CONFIGURACION", "AutoCapturarTrans"))
 130     FrmMain.mnuAutoCapturarSuperficie.Checked = Val(Leer.GetValue("CONFIGURACION", "AutoCapturarSup"))
 132     FrmMain.mnuUtilizarDeshacer.Checked = Val(Leer.GetValue("CONFIGURACION", "UtilizarDeshacer"))
+        Cfg_NpcIdleAnimSpeed = Val(Leer.GetValue("CONFIGURACION", "NpcIdleAnimSpeed"))
+        If Cfg_NpcIdleAnimSpeed <= 0 Then Cfg_NpcIdleAnimSpeed = 1
+        Call WriteVar(IniPath & "WorldEditor.ini", "CONFIGURACION", "NpcIdleAnimSpeed", Replace(CStr(Cfg_NpcIdleAnimSpeed), ",", "."))
         ' Guardar Ultima Configuracion
         Rem FrmMain.mnuGuardarUltimaConfig.Checked = Val(Leer.GetValue("CONFIGURACION", "GuardarConfig"))
         'Reciente
 134     FrmMain.Dialog.InitDir = Leer.GetValue("PATH", "UltimoMapa")
 136     tStr = Leer.GetValue("MOSTRAR", "LastPos") ' x-y
 138     UserPos.X = Val(ReadField(1, tStr, Asc("-")))
-140     UserPos.y = Val(ReadField(2, tStr, Asc("-")))
+140     UserPos.Y = Val(ReadField(2, tStr, Asc("-")))
 
 142     If UserPos.X < XMinMapSize Or UserPos.X > XMaxMapSize Then
 144         UserPos.X = 50
 
         End If
 
-146     If UserPos.y < YMinMapSize Or UserPos.y > YMaxMapSize Then
-148         UserPos.y = 50
+146     If UserPos.Y < YMinMapSize Or UserPos.Y > YMaxMapSize Then
+148         UserPos.Y = 50
 
         End If
 
@@ -529,8 +648,8 @@ Private Sub CargarMapIni()
 170     VerMarco = FrmMain.mnuVerMarco.Checked
 172     VerGrilla = FrmMain.mnuVerGrilla.Checked
 174     FrmMain.mnuVerBloqueos.Checked = Val(Leer.GetValue("MOSTRAR", "Bloqueos"))
-176     FrmMain.cVerTriggers.Value = FrmMain.mnuVerTriggers.Checked
-178     FrmMain.cVerBloqueos.Value = FrmMain.mnuVerBloqueos.Checked
+176     FrmMain.cVerTriggers.value = FrmMain.mnuVerTriggers.Checked
+178     FrmMain.cVerBloqueos.value = FrmMain.mnuVerBloqueos.Checked
         ' Tamaño de visualizacion
 180     PantallaX = Val(Leer.GetValue("MOSTRAR", "PantallaX"))
 182     PantallaY = Val(Leer.GetValue("MOSTRAR", "PantallaY"))
@@ -544,14 +663,14 @@ Private Sub CargarMapIni()
 
 192     If ClienteHeight <= 0 Then ClienteHeight = 13
 194     If ClienteWidth <= 0 Then ClienteWidth = 17
-196     If FrmMain.cVerBloqueos.Value = False Then
+196     If FrmMain.cVerBloqueos.value = False Then
 198         FrmMain.LvBOpcion(0).BackColor = &H80000000
         Else
 200         FrmMain.LvBOpcion(0).BackColor = &H80FF80
 
         End If
 
-202     If FrmMain.cVerTriggers.Value = False Then
+202     If FrmMain.cVerTriggers.value = False Then
 204         FrmMain.LvBOpcion(1).BackColor = &H80000000
         Else
 206         FrmMain.LvBOpcion(1).BackColor = &H80FF80
@@ -692,12 +811,12 @@ Public Sub Main()
 108     ColorAmb = 0 'Luz Base por defecto
 110     FormatoIAO = True
 
-112     If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.PICTURE1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
+112     If FileExist(IniPath & "WorldEditor.jpg", vbArchive) Then frmCargando.picture1.Picture = LoadPicture(IniPath & "WorldEditor.jpg")
 114     frmCargando.verX = "v" & App.Major & "." & App.Minor & "." & App.Revision
 116     frmCargando.Show
 118     frmCargando.SetFocus
 120     DoEvents
-122     Call InitTileEngine(FrmMain.hWnd, FrmMain.MainViewShp.Top + 47, FrmMain.MainViewShp.Left + 4, 32, 32, PantallaX, PantallaY, 9)
+122     Call InitTileEngine(FrmMain.hWnd, FrmMain.MainViewShp.top + 47, FrmMain.MainViewShp.Left + 4, 32, 32, PantallaX, PantallaY, 9)
         'Display form handle, View window offset from 0,0 of display form, Tile Size, Display size in tiles, Screen buffer
 124     Call modIndices.CargarMoldes
 126     Call modIndices.CargarIndicesDeGraficos
@@ -756,17 +875,17 @@ Public Sub Main()
 
 222     With MainDestRect
 224         .Left = (TilePixelWidth * TileBufferSize) - TilePixelWidth
-226         .Top = (TilePixelHeight * TileBufferSize) - TilePixelHeight
+226         .top = (TilePixelHeight * TileBufferSize) - TilePixelHeight
 228         .Right = .Left + MainViewWidth
-230         .Bottom = .Top + MainViewHeight
+230         .Bottom = .top + MainViewHeight
 
         End With
 
 232     With MainViewRect
 234         .Left = (FrmMain.Left / Screen.TwipsPerPixelX) + MainViewLeft
-236         .Top = (FrmMain.Top / Screen.TwipsPerPixelY) + MainViewTop
+236         .top = (FrmMain.top / Screen.TwipsPerPixelY) + MainViewTop
 238         .Right = .Left + MainViewWidth
-240         .Bottom = .Top + MainViewHeight
+240         .Bottom = .top + MainViewHeight
 
         End With
 
@@ -798,7 +917,7 @@ Public Sub Main()
 
 End Sub
 
-Public Function GetVar(File As String, Main As String, var As String) As String
+Public Function GetVar(file As String, Main As String, var As String) As String
 
         '*************************************************
         'Author: Unkwown
@@ -816,7 +935,7 @@ Public Function GetVar(File As String, Main As String, var As String) As String
 
 100     szReturn = vbNullString
 102     sSpaces = Space(5000) ' This tells the computer how long the longest string can be. If you want, you can change the number 75 to any number you wish
-104     GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), File
+104     GetPrivateProfileString Main, var, szReturn, sSpaces, Len(sSpaces), file
 106     GetVar = RTrim(sSpaces)
 108     GetVar = Left(GetVar, Len(GetVar) - 1)
         Exit Function
@@ -827,7 +946,7 @@ GetVar_Err:
 
 End Function
 
-Public Sub WriteVar(File As String, Main As String, var As String, Value As String)
+Public Sub WriteVar(file As String, Main As String, var As String, value As String)
 
         '*************************************************
         'Author: Unkwown
@@ -835,7 +954,7 @@ Public Sub WriteVar(File As String, Main As String, var As String, Value As Stri
         '*************************************************
         On Error GoTo WriteVar_Err
 
-100     writeprivateprofilestring Main, var, Value, File
+100     writeprivateprofilestring Main, var, value, file
         Exit Sub
 WriteVar_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "modGeneral.WriteVar", Erl)
@@ -863,17 +982,17 @@ Public Sub ToggleWalkMode()
 108     If WalkMode = False Then
             'Erase character
 110         Call EraseChar(UserCharIndex)
-112         MapData(UserPos.X, UserPos.y).CharIndex = 0
+112         MapData(UserPos.X, UserPos.Y).CharIndex = 0
         Else
 
             'MakeCharacter
-114         If LegalPos(UserPos.X, UserPos.y) = False Then
+114         If LegalPos(UserPos.X, UserPos.Y) = False Then
                 Dim spawnX As Integer
                 Dim spawnY As Integer
 
-116             If FindNearestValidWalkPos(UserPos.X, UserPos.y, spawnX, spawnY) Then
+116             If FindNearestValidWalkPos(UserPos.X, UserPos.Y, spawnX, spawnY) Then
 118                 UserPos.X = spawnX
-120                 UserPos.y = spawnY
+120                 UserPos.Y = spawnY
                 Else
 122                 MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
 124                 WalkMode = False
@@ -883,9 +1002,9 @@ Public Sub ToggleWalkMode()
 
             End If
 
-126         If LegalPos(UserPos.X, UserPos.y) Then
-128             Call MakeChar(NextOpenChar(), 1, 1, SOUTH, UserPos.X, UserPos.y)
-130             UserCharIndex = MapData(UserPos.X, UserPos.y).CharIndex
+126         If LegalPos(UserPos.X, UserPos.Y) Then
+128             Call MakeChar(NextOpenChar(), 1, 1, SOUTH, UserPos.X, UserPos.Y)
+130             UserCharIndex = MapData(UserPos.X, UserPos.Y).CharIndex
 132             FrmMain.mnuModoCaminata.Checked = True
             Else
 134             MsgBox "ERROR: Ubicacion ilegal. mover el mapa para este modo"
@@ -899,7 +1018,7 @@ fin:
 
 End Sub
 
-Private Function FindNearestValidWalkPos(ByVal centerX As Integer, ByVal centerY As Integer, ByRef outX As Integer, ByRef outY As Integer) As Boolean
+Private Function FindNearestValidWalkPos(ByVal centerX As Integer, ByVal centerY As Integer, ByRef OutX As Integer, ByRef OutY As Integer) As Boolean
 
         On Error GoTo FindNearestValidWalkPos_Err
 
@@ -909,7 +1028,7 @@ Private Function FindNearestValidWalkPos(ByVal centerX As Integer, ByVal centerY
         Dim yStart As Integer
         Dim yEnd As Integer
         Dim X As Integer
-        Dim y As Integer
+        Dim Y As Integer
 
 100     For radius = 0 To 24
 102         xStart = centerX - radius
@@ -917,17 +1036,17 @@ Private Function FindNearestValidWalkPos(ByVal centerX As Integer, ByVal centerY
 106         yStart = centerY - radius
 108         yEnd = centerY + radius
 
-110         For y = yStart To yEnd
+110         For Y = yStart To yEnd
 112             For X = xStart To xEnd
-114                 If IsValidWalkSpawnTile(X, y) Then
-116                     outX = X
-118                     outY = y
+114                 If IsValidWalkSpawnTile(X, Y) Then
+116                     OutX = X
+118                     OutY = Y
 120                     FindNearestValidWalkPos = True
                         Exit Function
 
                     End If
                 Next X
-            Next y
+            Next Y
         Next radius
 
 122     FindNearestValidWalkPos = False
@@ -939,17 +1058,17 @@ FindNearestValidWalkPos_Err:
 
 End Function
 
-Private Function IsValidWalkSpawnTile(ByVal X As Integer, ByVal y As Integer) As Boolean
+Private Function IsValidWalkSpawnTile(ByVal X As Integer, ByVal Y As Integer) As Boolean
 
         On Error GoTo IsValidWalkSpawnTile_Err
 
 100     IsValidWalkSpawnTile = False
 
 102     If X < XMinMapSize Or X > XMaxMapSize Then Exit Function
-104     If y < YMinMapSize Or y > YMaxMapSize Then Exit Function
-106     If MapData(X, y).CharIndex > 0 Then Exit Function
+104     If Y < YMinMapSize Or Y > YMaxMapSize Then Exit Function
+106     If MapData(X, Y).CharIndex > 0 Then Exit Function
 
-108     If (MapData(X, y).Blocked And &HF) <> 0 Then Exit Function
+108     If (MapData(X, Y).Blocked And &HF) <> 0 Then Exit Function
 
 110     IsValidWalkSpawnTile = True
         Exit Function
@@ -958,7 +1077,7 @@ IsValidWalkSpawnTile_Err:
 
 End Function
 
-Public Sub FixCoasts(ByVal grhindex As Long, ByVal X As Integer, ByVal y As Integer)
+Public Sub FixCoasts(ByVal grhindex As Long, ByVal X As Integer, ByVal Y As Integer)
 
         '*************************************************
         'Author: Unkwown
@@ -972,7 +1091,7 @@ Public Sub FixCoasts(ByVal grhindex As Long, ByVal X As Integer, ByVal y As Inte
                 grhindex = 7339 Or grhindex = 7345 Or grhindex = 7348 Or grhindex = 7349 Or grhindex = 7350 Or grhindex = 7351 Or grhindex = 7352 Or grhindex = 7349 Or grhindex = _
                 7350 Or grhindex = 7351 Or grhindex = 7354 Or grhindex = 7357 Or grhindex = 7358 Or grhindex = 7360 Or grhindex = 7362 Or grhindex = 7363 Or grhindex = 7365 Or _
                 grhindex = 7366 Or grhindex = 7367 Or grhindex = 7368 Or grhindex = 7369 Or grhindex = 7371 Or grhindex = 7373 Or grhindex = 7375 Or grhindex = 7376 Then MapData(X, _
-                y).Graphic(2).grhindex = 0
+                Y).Graphic(2).grhindex = 0
         Exit Sub
 FixCoasts_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "modGeneral.FixCoasts", Erl)
@@ -1030,7 +1149,7 @@ Public Sub RefreshAllChars()
 
         Dim loopc As Integer
 
-100     FrmMain.ApuntadorRadar.Move UserPos.X - 12, UserPos.y - 10
+100     FrmMain.ApuntadorRadar.Move UserPos.X - 12, UserPos.Y - 10
 102     bRefreshRadar = False
 
 End Sub

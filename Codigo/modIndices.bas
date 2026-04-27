@@ -31,7 +31,7 @@ Option Explicit
 Private Type tMoldeCuerpo
 
     X As Long
-    y As Long
+    Y As Long
     Width As Long
     Height As Long
     DirCount(1 To 4) As Byte
@@ -424,7 +424,7 @@ Sub CargarMoldes()
 
 128         With MoldesBodies(i)
 130             .X = Val(Loader.GetValue(MoldeKey, "X"))
-132             .y = Val(Loader.GetValue(MoldeKey, "Y"))
+132             .Y = Val(Loader.GetValue(MoldeKey, "Y"))
 134             .Width = Val(Loader.GetValue(MoldeKey, "Width"))
 136             .Height = Val(Loader.GetValue(MoldeKey, "Height"))
 138             .DirCount(1) = Val(Loader.GetValue(MoldeKey, "Dir1"))
@@ -479,15 +479,15 @@ Public Sub CargarIndicesSuperficie()
 116     FrmMain.lListado(0).Clear
 
 118     For i = 0 To MaxSup
-120         SupData(i).Name = Leer.GetValue("REFERENCIA" & i, "Nombre")
+120         SupData(i).name = Leer.GetValue("REFERENCIA" & i, "Nombre")
 
-122         If LenB(SupData(i).Name) > 0 Then
+122         If LenB(SupData(i).name) > 0 Then
 124             SupData(i).Grh = Val(Leer.GetValue("REFERENCIA" & i, "GrhIndice"))
 126             SupData(i).Width = Val(Leer.GetValue("REFERENCIA" & i, "Ancho"))
 128             SupData(i).Height = Val(Leer.GetValue("REFERENCIA" & i, "Alto"))
 130             SupData(i).Block = IIf(Val(Leer.GetValue("REFERENCIA" & i, "Bloquear")) = 1, True, False)
 132             SupData(i).Capa = Val(Leer.GetValue("REFERENCIA" & i, "Capa"))
-134             FrmMain.lListado(0).AddItem SupData(i).Name & " - #" & i
+134             FrmMain.lListado(0).AddItem SupData(i).name & " - #" & i
 
             End If
 
@@ -531,20 +531,20 @@ Public Sub CargarIndicesOBJ()
 114     For Obj = 1 To NumOBJs
 116         frmCargando.X.Caption = "Cargando Datos de Objetos..." & Obj & "/" & NumOBJs
 118         DoEvents
-120         ObjData(Obj).Name = Leer.GetValue("OBJ" & Obj, "Name")
+120         ObjData(Obj).name = Leer.GetValue("OBJ" & Obj, "Name")
 
-122         If LenB(ObjData(Obj).Name) > 0 Then
+122         If LenB(ObjData(Obj).name) > 0 Then
 124             ObjData(Obj).grhindex = Val(Leer.GetValue("OBJ" & Obj, "GrhIndex"))
 126             ObjData(Obj).ObjType = Val(Leer.GetValue("OBJ" & Obj, "ObjType"))
 128             ObjData(Obj).Ropaje = Val(Leer.GetValue("OBJ" & Obj, "NumRopaje"))
-130             ObjData(Obj).Info = Leer.GetValue("OBJ" & Obj, "Info")
+130             ObjData(Obj).info = Leer.GetValue("OBJ" & Obj, "Info")
 132             ObjData(Obj).WeaponAnim = Val(Leer.GetValue("OBJ" & Obj, "Anim"))
 134             ObjData(Obj).texto = Leer.GetValue("OBJ" & Obj, "Texto")
 136             ObjData(Obj).GrhSecundario = Val(Leer.GetValue("OBJ" & Obj, "GrhSec"))
 138             ObjData(Obj).Cerrada = Val(Leer.GetValue("OBJ" & Obj, "Cerrada"))
 140             ObjData(Obj).Subtipo = Val(Leer.GetValue("OBJ" & Obj, "Subtipo"))
 142             ObjData(Obj).clave = Val(Leer.GetValue("OBJ" & Obj, "Clave"))
-144             FrmMain.lListado(3).AddItem ObjData(Obj).Name & " - #" & Obj
+144             FrmMain.lListado(3).AddItem ObjData(Obj).name & " - #" & Obj
 
             End If
 
@@ -634,9 +634,11 @@ Public Sub CargarIndicesDeCuerpos()
 
         Dim X          As Long
 
-        Dim y          As Long
+        Dim Y          As Long
 
         Dim fileNum    As Long
+        
+        Dim BodySpeed  As Double
 
 100     Set Loader = New clsIniManager
         #If Compresion = 1 Then
@@ -658,16 +660,22 @@ Public Sub CargarIndicesDeCuerpos()
 116     For i = 1 To NumCuerpos
 118         BodyKey = "BODY" & i
 120         Std = Val(Loader.GetValue(BodyKey, "Std"))
+            BodySpeed = Val(Loader.GetValue(BodyKey, "Speed"))
+            If BodySpeed <= 0 Then BodySpeed = 1
             BodyData(i).BodyOffset.X = Val(Loader.GetValue(BodyKey, "BodyOffsetX"))
-            BodyData(i).BodyOffset.y = Val(Loader.GetValue(BodyKey, "BodyOffsetY"))
+            BodyData(i).BodyOffset.Y = Val(Loader.GetValue(BodyKey, "BodyOffsetY"))
 122         BodyData(i).HeadOffset.X = Val(Loader.GetValue(BodyKey, "HeadOffsetX"))
-124         BodyData(i).HeadOffset.y = Val(Loader.GetValue(BodyKey, "HeadOffsetY"))
+124         BodyData(i).HeadOffset.Y = Val(Loader.GetValue(BodyKey, "HeadOffsetY"))
 
 126         If Std = 0 Then
 128             InitGrh BodyData(i).Walk(1), Val(Loader.GetValue(BodyKey, "Walk1")), 0
 130             InitGrh BodyData(i).Walk(2), Val(Loader.GetValue(BodyKey, "Walk2")), 0
 132             InitGrh BodyData(i).Walk(3), Val(Loader.GetValue(BodyKey, "Walk3")), 0
 134             InitGrh BodyData(i).Walk(4), Val(Loader.GetValue(BodyKey, "Walk4")), 0
+                If BodyData(i).Walk(1).grhindex > 0 Then BodyData(i).Walk(1).speed = BodyData(i).Walk(1).speed / BodySpeed
+                If BodyData(i).Walk(2).grhindex > 0 Then BodyData(i).Walk(2).speed = BodyData(i).Walk(2).speed / BodySpeed
+                If BodyData(i).Walk(3).grhindex > 0 Then BodyData(i).Walk(3).speed = BodyData(i).Walk(3).speed / BodySpeed
+                If BodyData(i).Walk(4).grhindex > 0 Then BodyData(i).Walk(4).speed = BodyData(i).Walk(4).speed / BodySpeed
             Else
 136             fileNum = Val(Loader.GetValue(BodyKey, "FileNum"))
 138             LastGrh = UBound(GrhData)
@@ -676,7 +684,7 @@ Public Sub CargarIndicesDeCuerpos()
 142             MaxGrhs = UBound(GrhData)
 144             LastGrh = LastGrh + 1
 146             X = MoldesBodies(Std).X
-148             y = MoldesBodies(Std).y
+148             Y = MoldesBodies(Std).Y
 
 150             For j = 1 To 4
 152                 AnimStart = LastGrh
@@ -687,7 +695,7 @@ Public Sub CargarIndicesDeCuerpos()
 158                         .fileNum = fileNum
 160                         .NumFrames = 1
 162                         .sX = X
-164                         .sY = y
+164                         .sY = Y
 166                         .pixelWidth = MoldesBodies(Std).Width
 168                         .pixelHeight = MoldesBodies(Std).Height
 170                         .TileWidth = .pixelWidth / TilePixelHeight
@@ -701,7 +709,7 @@ Public Sub CargarIndicesDeCuerpos()
 180                     X = X + MoldesBodies(Std).Width
                     Next
 182                 X = MoldesBodies(Std).X
-184                 y = y + MoldesBodies(Std).Height
+184                 Y = Y + MoldesBodies(Std).Height
 186                 Heading = BodiesHeading(j)
 
 188                 With GrhData(LastGrh)
@@ -720,6 +728,7 @@ Public Sub CargarIndicesDeCuerpos()
                     End With
 
 208                 InitGrh BodyData(i).Walk(Heading), LastGrh, 0
+                    If BodyData(i).Walk(Heading).grhindex > 0 Then BodyData(i).Walk(Heading).speed = BodyData(i).Walk(Heading).speed / BodySpeed
 210                 LastGrh = LastGrh + 1
                 Next
 
@@ -836,9 +845,10 @@ Public Sub CargarIndicesNPC()
 116     Trabajando = "Dats\NPCs.dat"
 
 118     For NPC = 1 To NumNPCs
-120         NpcData(NPC).Name = Leer.GetValue("NPC" & NPC, "Name")
+120         NpcData(NPC).name = Leer.GetValue("NPC" & NPC, "Name")
             NpcData(NPC).Desc = Leer.GetValue("NPC" & NPC, "Desc")
 122         NpcData(NPC).Body = Val(Leer.GetValue("NPC" & NPC, "Body"))
+            NpcData(NPC).BodyIdle = Val(Leer.GetValue("NPC" & NPC, "BodyIdle"))
 124         NpcData(NPC).Head = Val(Leer.GetValue("NPC" & NPC, "Head"))
 126         NpcData(NPC).Heading = Val(Leer.GetValue("NPC" & NPC, "Heading"))
 128         NpcData(NPC).GiveExp = Val(Leer.GetValue("NPC" & NPC, "GiveExp"))
@@ -850,7 +860,7 @@ Public Sub CargarIndicesNPC()
 140         NpcData(NPC).PoderAtaque = Val(Leer.GetValue("NPC" & NPC, "PoderAtaque"))
 142         NpcData(NPC).PoderEvasion = Val(Leer.GetValue("NPC" & NPC, "PoderEvasion"))
 
-144         If LenB(NpcData(NPC).Name) <> 0 Then FrmMain.lListado(1).AddItem NpcData(NPC).Name & " - #" & NPC
+144         If LenB(NpcData(NPC).name) <> 0 Then FrmMain.lListado(1).AddItem NpcData(NPC).name & " - #" & NPC
         Next
         Exit Sub
 Fallo:

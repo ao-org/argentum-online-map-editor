@@ -9,7 +9,7 @@ Public FormatoIAO As Boolean
 Private Type Position
 
     X As Integer
-    y As Integer
+    Y As Integer
 
 End Type
 
@@ -25,7 +25,7 @@ Private Type tWorldPos
 
     Map As Integer
     X As Integer
-    y As Integer
+    Y As Integer
 
 End Type
 
@@ -72,14 +72,14 @@ End Type
 Private Type tDatosBloqueadosOld
 
     X As Integer
-    y As Integer
+    Y As Integer
 
 End Type
 
 Private Type tDatosBloqueados
 
     X As Integer
-    y As Integer
+    Y As Integer
     lados As Byte
 
 End Type
@@ -87,7 +87,7 @@ End Type
 Private Type tDatosGrh
 
     X As Integer
-    y As Integer
+    Y As Integer
     grhindex As Long
 
 End Type
@@ -95,7 +95,7 @@ End Type
 Private Type tDatosTrigger
 
     X As Integer
-    y As Integer
+    Y As Integer
     Trigger As Integer
 
 End Type
@@ -103,7 +103,7 @@ End Type
 Private Type tDatosLuces
 
     X As Integer
-    y As Integer
+    Y As Integer
     color As Long
     Rango As Byte
 
@@ -112,7 +112,7 @@ End Type
 Private Type tDatosParticulas
 
     X As Integer
-    y As Integer
+    Y As Integer
     particula As Long
 
 End Type
@@ -120,7 +120,7 @@ End Type
 Private Type tDatosNPC
 
     X As Integer
-    y As Integer
+    Y As Integer
     npcIndex As Integer
 
 End Type
@@ -128,7 +128,7 @@ End Type
 Private Type tDatosObjs
 
     X As Integer
-    y As Integer
+    Y As Integer
     objindex As Integer
     ObjAmmount As Integer
 
@@ -137,7 +137,7 @@ End Type
 Private Type tDatosTE
 
     X As Integer
-    y As Integer
+    Y As Integer
     DestM As Integer
     DestX As Integer
     DestY As Integer
@@ -255,7 +255,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 134             Get #fh, , Blqs
 
 136             For i = 1 To .NumeroBloqueados
-138                 MapData(Blqs(i).X, Blqs(i).y).Blocked = Blqs(i).lados
+138                 MapData(Blqs(i).X, Blqs(i).Y).Blocked = Blqs(i).lados
 140             Next i
 
             End If
@@ -267,8 +267,8 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 148             Get #fh, , L1
 
 150             For i = 1 To .NumeroLayers(1)
-152                 MapData(L1(i).X, L1(i).y).Graphic(1).grhindex = L1(i).grhindex
-154                 InitGrh MapData(L1(i).X, L1(i).y).Graphic(1), MapData(L1(i).X, L1(i).y).Graphic(1).grhindex
+152                 MapData(L1(i).X, L1(i).Y).Graphic(1).grhindex = L1(i).grhindex
+154                 InitGrh MapData(L1(i).X, L1(i).Y).Graphic(1), MapData(L1(i).X, L1(i).Y).Graphic(1).grhindex
                     ' Call Map_Grh_Set(L2(i).x, L2(i).y, L2(i).GrhIndex, 2)
 156             Next i
 
@@ -281,8 +281,8 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 164             Get #fh, , L2
 
 166             For i = 1 To .NumeroLayers(2)
-168                 MapData(L2(i).X, L2(i).y).Graphic(2).grhindex = L2(i).grhindex
-170                 InitGrh MapData(L2(i).X, L2(i).y).Graphic(2), MapData(L2(i).X, L2(i).y).Graphic(2).grhindex
+168                 MapData(L2(i).X, L2(i).Y).Graphic(2).grhindex = L2(i).grhindex
+170                 InitGrh MapData(L2(i).X, L2(i).Y).Graphic(2), MapData(L2(i).X, L2(i).Y).Graphic(2).grhindex
                     ' Call Map_Grh_Set(L2(i).x, L2(i).y, L2(i).GrhIndex, 2)
 172             Next i
 
@@ -294,8 +294,8 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 180             Get #fh, , L3
 
 182             For i = 1 To .NumeroLayers(3)
-184                 MapData(L3(i).X, L3(i).y).Graphic(3).grhindex = L3(i).grhindex
-186                 InitGrh MapData(L3(i).X, L3(i).y).Graphic(3), MapData(L3(i).X, L3(i).y).Graphic(3).grhindex
+184                 MapData(L3(i).X, L3(i).Y).Graphic(3).grhindex = L3(i).grhindex
+186                 InitGrh MapData(L3(i).X, L3(i).Y).Graphic(3), MapData(L3(i).X, L3(i).Y).Graphic(3).grhindex
 188             Next i
 
             End If
@@ -306,8 +306,8 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 196             Get #fh, , L4
 
 198             For i = 1 To .NumeroLayers(4)
-200                 MapData(L4(i).X, L4(i).y).Graphic(4).grhindex = L4(i).grhindex
-202                 InitGrh MapData(L4(i).X, L4(i).y).Graphic(4), MapData(L4(i).X, L4(i).y).Graphic(4).grhindex
+200                 MapData(L4(i).X, L4(i).Y).Graphic(4).grhindex = L4(i).grhindex
+202                 InitGrh MapData(L4(i).X, L4(i).Y).Graphic(4), MapData(L4(i).X, L4(i).Y).Graphic(4).grhindex
 204             Next i
 
             End If
@@ -318,7 +318,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 212             Get #fh, , Triggers
 
 214             For i = 1 To .NumeroTriggers
-216                 MapData(Triggers(i).X, Triggers(i).y).Trigger = Triggers(i).Trigger
+216                 MapData(Triggers(i).X, Triggers(i).Y).Trigger = Triggers(i).Trigger
 218             Next i
 
             End If
@@ -329,8 +329,8 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 226             Get #fh, , Particulas
 
 228             For i = 1 To .NumeroParticulas
-230                 MapData(Particulas(i).X, Particulas(i).y).particle_Index = Particulas(i).particula
-232                 General_Particle_Create MapData(Particulas(i).X, Particulas(i).y).particle_Index, Particulas(i).X, Particulas(i).y
+230                 MapData(Particulas(i).X, Particulas(i).Y).particle_Index = Particulas(i).particula
+232                 General_Particle_Create MapData(Particulas(i).X, Particulas(i).Y).particle_Index, Particulas(i).X, Particulas(i).Y
                     'MapData(Particulas(i).x, Particulas(i).y).particle_group_index = General_Particle_Create(Particulas(i).Particula, Particulas(i).x, Particulas(i).y)
 234             Next i
 
@@ -342,20 +342,20 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 242             Get #fh, , Luces
 
 244             For i = 1 To .NumeroLuces
-246                 MapData(Luces(i).X, Luces(i).y).luz.color = Luces(i).color
-248                 MapData(Luces(i).X, Luces(i).y).luz.Rango = Luces(i).Rango
+246                 MapData(Luces(i).X, Luces(i).Y).luz.color = Luces(i).color
+248                 MapData(Luces(i).X, Luces(i).Y).luz.Rango = Luces(i).Rango
 
-250                 If MapData(Luces(i).X, Luces(i).y).luz.Rango <> 0 Then
-252                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
-254                         engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
+250                 If MapData(Luces(i).X, Luces(i).Y).luz.Rango <> 0 Then
+252                     If MapData(Luces(i).X, Luces(i).Y).luz.Rango < 100 Then
+254                         engine.Light_Create Luces(i).X, Luces(i).Y, MapData(Luces(i).X, Luces(i).Y).luz.color, MapData(Luces(i).X, Luces(i).Y).luz.Rango, Luces(i).X & Luces(i).Y
                         Else
 
                             Dim r, g, b As Byte
 
-256                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
-258                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
-260                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
-262                         LightA.Create_Light_To_Map Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.Rango - 99, b, g, r
+256                         b = (MapData(Luces(i).X, Luces(i).Y).luz.color And 16711680) / 65536
+258                         g = (MapData(Luces(i).X, Luces(i).Y).luz.color And 65280) / 256
+260                         r = MapData(Luces(i).X, Luces(i).Y).luz.color And 255
+262                         LightA.Create_Light_To_Map Luces(i).X, Luces(i).Y, MapData(Luces(i).X, Luces(i).Y).luz.Rango - 99, b, g, r
 
                         End If
 
@@ -373,12 +373,12 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 
 276                 For i = 1 To .NumeroOBJs
                         ' Map_Item_Add Objetos(i).x, Objetos(i).y, Objetos(i).ObjIndex, Objetos(i).ObjAmmount
-278                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex = Objetos(i).objindex
-280                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.Amount = Objetos(i).ObjAmmount
+278                     MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex = Objetos(i).objindex
+280                     MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.Amount = Objetos(i).ObjAmmount
 
                         ' Debug.Print ObjData(MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex).name
-282                     If MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex > 0 Then
-284                         InitGrh MapData(Objetos(i).X, Objetos(i).y).ObjGrh, ObjData(MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex).grhindex
+282                     If MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex > 0 Then
+284                         InitGrh MapData(Objetos(i).X, Objetos(i).Y).ObjGrh, ObjData(MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex).grhindex
 
                         End If
 
@@ -394,11 +394,11 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 296                 For i = 1 To .NumeroNPCs
                         '  Debug.Print .NumeroNPCs
                         'If NPCs(i).NPCIndex > 500 Then
-298                     MapData(NPCs(i).X, NPCs(i).y).npcIndex = NPCs(i).npcIndex
-300                     Body = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Body
-302                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Head
-304                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Heading
-306                     Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).y)
+298                     MapData(NPCs(i).X, NPCs(i).Y).npcIndex = NPCs(i).npcIndex
+300                     Body = ObtenerBodyNpcVisual(MapData(NPCs(i).X, NPCs(i).Y).npcIndex)
+302                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).Head
+304                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).Heading
+306                     Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).Y)
                         ' End If
                         'Map_NPC_Add NPCs(i).x, NPCs(i).y, NPCs(i).NpcIndex
 308                 Next i
@@ -411,9 +411,9 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 316                 Get #fh, , TEs
 
 318                 For i = 1 To .NumeroTE
-320                     MapData(TEs(i).X, TEs(i).y).TileExit.Map = TEs(i).DestM
-322                     MapData(TEs(i).X, TEs(i).y).TileExit.X = TEs(i).DestX
-324                     MapData(TEs(i).X, TEs(i).y).TileExit.y = TEs(i).DestY
+320                     MapData(TEs(i).X, TEs(i).Y).TileExit.Map = TEs(i).DestM
+322                     MapData(TEs(i).X, TEs(i).Y).TileExit.X = TEs(i).DestX
+324                     MapData(TEs(i).X, TEs(i).Y).TileExit.Y = TEs(i).DestY
 326                 Next i
 
                 End If
@@ -525,7 +525,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 128             Get #fh, , Blqs
 
 130             For i = 1 To .NumeroBloqueados
-132                 MapData(Blqs(i).X, Blqs(i).y).Blocked = Blqs(i).lados
+132                 MapData(Blqs(i).X, Blqs(i).Y).Blocked = Blqs(i).lados
 134             Next i
 
             End If
@@ -537,7 +537,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 142             Get #fh, , L1
 
 144             For i = 1 To .NumeroLayers(1)
-146                 MapData(L1(i).X, L1(i).y).Graphic(1).grhindex = L1(i).grhindex
+146                 MapData(L1(i).X, L1(i).Y).Graphic(1).grhindex = L1(i).grhindex
                     'InitGrh MapData(L1(i).X, L1(i).y).Graphic(1), MapData(L1(i).X, L1(i).y).Graphic(1).grhindex
                     ' Call Map_Grh_Set(L2(i).x, L2(i).y, L2(i).GrhIndex, 2)
 148             Next i
@@ -551,7 +551,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 156             Get #fh, , L2
 
 158             For i = 1 To .NumeroLayers(2)
-160                 MapData(L2(i).X, L2(i).y).Graphic(2).grhindex = L2(i).grhindex
+160                 MapData(L2(i).X, L2(i).Y).Graphic(2).grhindex = L2(i).grhindex
                     'InitGrh MapData(L2(i).X, L2(i).y).Graphic(2), MapData(L2(i).X, L2(i).y).Graphic(2).grhindex
                     ' Call Map_Grh_Set(L2(i).x, L2(i).y, L2(i).GrhIndex, 2)
 162             Next i
@@ -564,7 +564,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 170             Get #fh, , L3
 
 172             For i = 1 To .NumeroLayers(3)
-174                 MapData(L3(i).X, L3(i).y).Graphic(3).grhindex = L3(i).grhindex
+174                 MapData(L3(i).X, L3(i).Y).Graphic(3).grhindex = L3(i).grhindex
                     'InitGrh MapData(L3(i).X, L3(i).y).Graphic(3), MapData(L3(i).X, L3(i).y).Graphic(3).grhindex
 176             Next i
 
@@ -576,7 +576,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 184             Get #fh, , L4
 
 186             For i = 1 To .NumeroLayers(4)
-188                 MapData(L4(i).X, L4(i).y).Graphic(4).grhindex = L4(i).grhindex
+188                 MapData(L4(i).X, L4(i).Y).Graphic(4).grhindex = L4(i).grhindex
                     'InitGrh MapData(L4(i).X, L4(i).y).Graphic(4), MapData(L4(i).X, L4(i).y).Graphic(4).grhindex
 190             Next i
 
@@ -588,7 +588,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 198             Get #fh, , Triggers
 
 200             For i = 1 To .NumeroTriggers
-202                 MapData(Triggers(i).X, Triggers(i).y).Trigger = Triggers(i).Trigger
+202                 MapData(Triggers(i).X, Triggers(i).Y).Trigger = Triggers(i).Trigger
 204             Next i
 
             End If
@@ -599,7 +599,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 212             Get #fh, , Particulas
 
 214             For i = 1 To .NumeroParticulas
-216                 MapData(Particulas(i).X, Particulas(i).y).particle_Index = Particulas(i).particula
+216                 MapData(Particulas(i).X, Particulas(i).Y).particle_Index = Particulas(i).particula
                     'General_Particle_Create MapData(Particulas(i).X, Particulas(i).y).particle_Index, Particulas(i).X, Particulas(i).y
                     'MapData(Particulas(i).x, Particulas(i).y).particle_group_index = General_Particle_Create(Particulas(i).Particula, Particulas(i).x, Particulas(i).y)
 218             Next i
@@ -612,19 +612,19 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 226             Get #fh, , Luces
 
 228             For i = 1 To .NumeroLuces
-230                 MapData(Luces(i).X, Luces(i).y).luz.color = Luces(i).color
-232                 MapData(Luces(i).X, Luces(i).y).luz.Rango = Luces(i).Rango
+230                 MapData(Luces(i).X, Luces(i).Y).luz.color = Luces(i).color
+232                 MapData(Luces(i).X, Luces(i).Y).luz.Rango = Luces(i).Rango
 
-234                 If MapData(Luces(i).X, Luces(i).y).luz.Rango <> 0 Then
-236                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
+234                 If MapData(Luces(i).X, Luces(i).Y).luz.Rango <> 0 Then
+236                     If MapData(Luces(i).X, Luces(i).Y).luz.Rango < 100 Then
                             'engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
                         Else
 
                             Dim r, g, b As Byte
 
-238                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
-240                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
-242                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
+238                         b = (MapData(Luces(i).X, Luces(i).Y).luz.color And 16711680) / 65536
+240                         g = (MapData(Luces(i).X, Luces(i).Y).luz.color And 65280) / 256
+242                         r = MapData(Luces(i).X, Luces(i).Y).luz.color And 255
 
                             'LightA.Create_Light_To_Map Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.Rango - 99, b, g, r
                         End If
@@ -643,11 +643,11 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 
 256                 For i = 1 To .NumeroOBJs
                         ' Map_Item_Add Objetos(i).x, Objetos(i).y, Objetos(i).ObjIndex, Objetos(i).ObjAmmount
-258                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex = Objetos(i).objindex
-260                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.Amount = Objetos(i).ObjAmmount
+258                     MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex = Objetos(i).objindex
+260                     MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.Amount = Objetos(i).ObjAmmount
 
                         ' Debug.Print ObjData(MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex).name
-262                     If MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex > 0 Then
+262                     If MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex > 0 Then
 
                             'InitGrh MapData(Objetos(i).X, Objetos(i).y).ObjGrh, ObjData(MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex).grhindex
                         End If
@@ -664,10 +664,10 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 274                 For i = 1 To .NumeroNPCs
                         '  Debug.Print .NumeroNPCs
                         'If NPCs(i).NPCIndex > 500 Then
-276                     MapData(NPCs(i).X, NPCs(i).y).npcIndex = NPCs(i).npcIndex
-278                     Body = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Body
-280                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Head
-282                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Heading
+276                     MapData(NPCs(i).X, NPCs(i).Y).npcIndex = NPCs(i).npcIndex
+278                     Body = ObtenerBodyNpcVisual(MapData(NPCs(i).X, NPCs(i).Y).npcIndex)
+280                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).Head
+282                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).Heading
                         'Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).y)
                         ' End If
                         'Map_NPC_Add NPCs(i).x, NPCs(i).y, NPCs(i).NpcIndex
@@ -681,9 +681,9 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 292                 Get #fh, , TEs
 
 294                 For i = 1 To .NumeroTE
-296                     MapData(TEs(i).X, TEs(i).y).TileExit.Map = TEs(i).DestM
-298                     MapData(TEs(i).X, TEs(i).y).TileExit.X = TEs(i).DestX
-300                     MapData(TEs(i).X, TEs(i).y).TileExit.y = TEs(i).DestY
+296                     MapData(TEs(i).X, TEs(i).Y).TileExit.Map = TEs(i).DestM
+298                     MapData(TEs(i).X, TEs(i).Y).TileExit.X = TEs(i).DestX
+300                     MapData(TEs(i).X, TEs(i).Y).TileExit.Y = TEs(i).DestY
 302                 Next i
 
                 End If
@@ -773,7 +773,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 116                     MH.NumeroBloqueados = MH.NumeroBloqueados + 1
 118                     ReDim Preserve Blqs(1 To MH.NumeroBloqueados)
 120                     Blqs(MH.NumeroBloqueados).X = i
-122                     Blqs(MH.NumeroBloqueados).y = j
+122                     Blqs(MH.NumeroBloqueados).Y = j
 124                     Blqs(MH.NumeroBloqueados).lados = .Blocked
 
                     End If
@@ -783,7 +783,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 128                     MH.NumeroLayers(1) = MH.NumeroLayers(1) + 1
 130                     ReDim Preserve L1(1 To MH.NumeroLayers(1))
 132                     L1(MH.NumeroLayers(1)).X = i
-134                     L1(MH.NumeroLayers(1)).y = j
+134                     L1(MH.NumeroLayers(1)).Y = j
 136                     L1(MH.NumeroLayers(1)).grhindex = .Graphic(1).grhindex
 
                     End If
@@ -792,7 +792,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 140                     MH.NumeroLayers(2) = MH.NumeroLayers(2) + 1
 142                     ReDim Preserve L2(1 To MH.NumeroLayers(2))
 144                     L2(MH.NumeroLayers(2)).X = i
-146                     L2(MH.NumeroLayers(2)).y = j
+146                     L2(MH.NumeroLayers(2)).Y = j
 148                     L2(MH.NumeroLayers(2)).grhindex = .Graphic(2).grhindex
 
                     End If
@@ -801,7 +801,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 152                     MH.NumeroLayers(3) = MH.NumeroLayers(3) + 1
 154                     ReDim Preserve L3(1 To MH.NumeroLayers(3))
 156                     L3(MH.NumeroLayers(3)).X = i
-158                     L3(MH.NumeroLayers(3)).y = j
+158                     L3(MH.NumeroLayers(3)).Y = j
 160                     L3(MH.NumeroLayers(3)).grhindex = .Graphic(3).grhindex
 
                     End If
@@ -810,7 +810,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 164                     MH.NumeroLayers(4) = MH.NumeroLayers(4) + 1
 166                     ReDim Preserve L4(1 To MH.NumeroLayers(4))
 168                     L4(MH.NumeroLayers(4)).X = i
-170                     L4(MH.NumeroLayers(4)).y = j
+170                     L4(MH.NumeroLayers(4)).Y = j
 172                     L4(MH.NumeroLayers(4)).grhindex = .Graphic(4).grhindex
 
                     End If
@@ -819,7 +819,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 176                     MH.NumeroTriggers = MH.NumeroTriggers + 1
 178                     ReDim Preserve Triggers(1 To MH.NumeroTriggers)
 180                     Triggers(MH.NumeroTriggers).X = i
-182                     Triggers(MH.NumeroTriggers).y = j
+182                     Triggers(MH.NumeroTriggers).Y = j
 184                     Triggers(MH.NumeroTriggers).Trigger = .Trigger
 
                     End If
@@ -828,7 +828,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 188                     MH.NumeroParticulas = MH.NumeroParticulas + 1
 190                     ReDim Preserve Particulas(1 To MH.NumeroParticulas)
 192                     Particulas(MH.NumeroParticulas).X = i
-194                     Particulas(MH.NumeroParticulas).y = j
+194                     Particulas(MH.NumeroParticulas).Y = j
 196                     Particulas(MH.NumeroParticulas).particula = .particle_Index
 
                     End If
@@ -837,7 +837,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 200                     MH.NumeroLuces = MH.NumeroLuces + 1
 202                     ReDim Preserve Luces(1 To MH.NumeroLuces)
 204                     Luces(MH.NumeroLuces).X = i
-206                     Luces(MH.NumeroLuces).y = j
+206                     Luces(MH.NumeroLuces).Y = j
 208                     Luces(MH.NumeroLuces).color = .luz.color
 210                     Luces(MH.NumeroLuces).Rango = .luz.Rango
 
@@ -849,7 +849,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 218                     Objetos(MH.NumeroOBJs).objindex = .OBJInfo.objindex
 220                     Objetos(MH.NumeroOBJs).ObjAmmount = .OBJInfo.Amount
 222                     Objetos(MH.NumeroOBJs).X = i
-224                     Objetos(MH.NumeroOBJs).y = j
+224                     Objetos(MH.NumeroOBJs).Y = j
 
                     End If
 
@@ -858,7 +858,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 230                     ReDim Preserve NPCs(1 To MH.NumeroNPCs)
 232                     NPCs(MH.NumeroNPCs).npcIndex = .npcIndex
 234                     NPCs(MH.NumeroNPCs).X = i
-236                     NPCs(MH.NumeroNPCs).y = j
+236                     NPCs(MH.NumeroNPCs).Y = j
 
                     End If
 
@@ -867,9 +867,9 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 242                     ReDim Preserve TEs(1 To MH.NumeroTE)
 244                     TEs(MH.NumeroTE).DestM = .TileExit.Map
 246                     TEs(MH.NumeroTE).DestX = .TileExit.X
-248                     TEs(MH.NumeroTE).DestY = .TileExit.y
+248                     TEs(MH.NumeroTE).DestY = .TileExit.Y
 250                     TEs(MH.NumeroTE).X = i
-252                     TEs(MH.NumeroTE).y = j
+252                     TEs(MH.NumeroTE).Y = j
 
                     End If
 
@@ -960,7 +960,7 @@ Sub CargarVariables()
 102     Llueve = MapDat.lluvia
 104     Nieba = MapDat.nieve
 106     nieblaV = MapDat.niebla
-108     MapInfo.Name = MapDat.map_name
+108     MapInfo.name = MapDat.map_name
 110     MapInfo.invicata = MapDat.InviCata_mode
 112     MapInfo.Restringir = MapDat.restrict_mode
 114     MidiMusic = MapDat.music_numberLow
@@ -986,8 +986,8 @@ Sub CompletarForms()
 104     FrmMain.TxtMp3 = Mp3Music
 106     FrmMain.TxtWav = Ambiente
 108     FrmMain.ColorLuz = ColorAmb
-110     FrmMain.check1.Value = IIf((MapDat.lluvia = 1), 1, 0)
-112     FrmMain.Check2.Value = IIf((Nieba = 1), 1, 0)
+110     FrmMain.Check1.value = IIf((MapDat.lluvia = 1), 1, 0)
+112     FrmMain.Check2.value = IIf((Nieba = 1), 1, 0)
 114     FrmMain.niebla = IIf((nieblaV = 1), 1, 0)
 116     FrmMain.LuzMapa = ColorAmb
 118     FrmMain.txtnamemapa = MapDat.map_name
@@ -1008,18 +1008,18 @@ Sub CompletarForms()
         End If
 
         ' Usamos los flags
-        Dim FLAGS As Integer
+        Dim flags As Integer
 
-128     FLAGS = Val(MapDat.restrict_mode)
+128     flags = Val(MapDat.restrict_mode)
 
         Dim i As Integer
 
 130     For i = FrmMain.MapFlags.LBound To FrmMain.MapFlags.UBound
 
-132         If (FLAGS And 2 ^ i) <> 0 Then
-134             FrmMain.MapFlags(i).Value = vbChecked
+132         If (flags And 2 ^ i) <> 0 Then
+134             FrmMain.MapFlags(i).value = vbChecked
             Else
-136             FrmMain.MapFlags(i).Value = vbUnchecked
+136             FrmMain.MapFlags(i).value = vbUnchecked
 
             End If
 
@@ -1029,8 +1029,8 @@ Sub CompletarForms()
         'If MapDat.seguro = 1 Then
         ' MsgBox "Mapa seguro"
         ' End If
-142     FrmMain.Seguro.Value = MapDat.Seguro
-144     FrmMain.invicata.Value = MapDat.InviCata_mode
+142     FrmMain.Seguro.value = MapDat.Seguro
+144     FrmMain.invicata.value = MapDat.InviCata_mode
 
         ' Dim Rojo As Byte, Verde As Byte, Azul As Byte &HFFFFFF
         'Call Obtener_RGB(ColorAmb, Rojo, Verde, Azul)
@@ -1048,13 +1048,13 @@ Sub CompletarForms()
 156         FrmMain.Picture3.BackColor = BackC
 158         FrmMain.LuzMapa.Text = Hex(ColorAmb)
 160         engine.Map_Base_Light_Set ColorAmb
-162         FrmMain.Check3.Value = 0
+162         FrmMain.Check3.value = 0
         Else
             'ColorAmb = &HFFFFFF
 164         FrmMain.LuzMapa = ColorAmb
 166         FrmMain.Picture3.BackColor = ColorAmb
 168         engine.Map_Base_Light_Set ColorAmb
-170         FrmMain.Check3.Value = 1
+170         FrmMain.Check3.value = 1
 
         End If
 
@@ -1146,7 +1146,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 124             Get #fh, , Blqs
 
 126             For i = 1 To .NumeroBloqueados
-128                 MapData(Blqs(i).X, Blqs(i).y).Blocked = &HF
+128                 MapData(Blqs(i).X, Blqs(i).Y).Blocked = &HF
 130             Next i
 
             End If
@@ -1158,7 +1158,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 138             Get #fh, , L1
 
 140             For i = 1 To .NumeroLayers(1)
-142                 MapData(L1(i).X, L1(i).y).Graphic(1).grhindex = L1(i).grhindex
+142                 MapData(L1(i).X, L1(i).Y).Graphic(1).grhindex = L1(i).grhindex
                     'InitGrh MapData(L1(i).X, L1(i).y).Graphic(1), MapData(L1(i).X, L1(i).y).Graphic(1).grhindex
                     ' Call Map_Grh_Set(L2(i).x, L2(i).y, L2(i).GrhIndex, 2)
 144             Next i
@@ -1172,7 +1172,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 152             Get #fh, , L2
 
 154             For i = 1 To .NumeroLayers(2)
-156                 MapData(L2(i).X, L2(i).y).Graphic(2).grhindex = L2(i).grhindex
+156                 MapData(L2(i).X, L2(i).Y).Graphic(2).grhindex = L2(i).grhindex
                     'InitGrh MapData(L2(i).X, L2(i).y).Graphic(2), MapData(L2(i).X, L2(i).y).Graphic(2).grhindex
                     ' Call Map_Grh_Set(L2(i).x, L2(i).y, L2(i).GrhIndex, 2)
 158             Next i
@@ -1185,7 +1185,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 166             Get #fh, , L3
 
 168             For i = 1 To .NumeroLayers(3)
-170                 MapData(L3(i).X, L3(i).y).Graphic(3).grhindex = L3(i).grhindex
+170                 MapData(L3(i).X, L3(i).Y).Graphic(3).grhindex = L3(i).grhindex
                     'InitGrh MapData(L3(i).X, L3(i).y).Graphic(3), MapData(L3(i).X, L3(i).y).Graphic(3).grhindex
 172             Next i
 
@@ -1197,7 +1197,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 180             Get #fh, , L4
 
 182             For i = 1 To .NumeroLayers(4)
-184                 MapData(L4(i).X, L4(i).y).Graphic(4).grhindex = L4(i).grhindex
+184                 MapData(L4(i).X, L4(i).Y).Graphic(4).grhindex = L4(i).grhindex
                     'InitGrh MapData(L4(i).X, L4(i).y).Graphic(4), MapData(L4(i).X, L4(i).y).Graphic(4).grhindex
 186             Next i
 
@@ -1209,7 +1209,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 194             Get #fh, , Triggers
 
 196             For i = 1 To .NumeroTriggers
-198                 MapData(Triggers(i).X, Triggers(i).y).Trigger = Triggers(i).Trigger
+198                 MapData(Triggers(i).X, Triggers(i).Y).Trigger = Triggers(i).Trigger
 200             Next i
 
             End If
@@ -1220,7 +1220,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 208             Get #fh, , Particulas
 
 210             For i = 1 To .NumeroParticulas
-212                 MapData(Particulas(i).X, Particulas(i).y).particle_Index = Particulas(i).particula
+212                 MapData(Particulas(i).X, Particulas(i).Y).particle_Index = Particulas(i).particula
                     'General_Particle_Create MapData(Particulas(i).X, Particulas(i).y).particle_Index, Particulas(i).X, Particulas(i).y
                     'MapData(Particulas(i).x, Particulas(i).y).particle_group_index = General_Particle_Create(Particulas(i).Particula, Particulas(i).x, Particulas(i).y)
 214             Next i
@@ -1233,19 +1233,19 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 222             Get #fh, , Luces
 
 224             For i = 1 To .NumeroLuces
-226                 MapData(Luces(i).X, Luces(i).y).luz.color = Luces(i).color
-228                 MapData(Luces(i).X, Luces(i).y).luz.Rango = Luces(i).Rango
+226                 MapData(Luces(i).X, Luces(i).Y).luz.color = Luces(i).color
+228                 MapData(Luces(i).X, Luces(i).Y).luz.Rango = Luces(i).Rango
 
-230                 If MapData(Luces(i).X, Luces(i).y).luz.Rango <> 0 Then
-232                     If MapData(Luces(i).X, Luces(i).y).luz.Rango < 100 Then
+230                 If MapData(Luces(i).X, Luces(i).Y).luz.Rango <> 0 Then
+232                     If MapData(Luces(i).X, Luces(i).Y).luz.Rango < 100 Then
                             'engine.Light_Create Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango, Luces(i).X & Luces(i).y
                         Else
 
                             Dim r, g, b As Byte
 
-234                         b = (MapData(Luces(i).X, Luces(i).y).luz.color And 16711680) / 65536
-236                         g = (MapData(Luces(i).X, Luces(i).y).luz.color And 65280) / 256
-238                         r = MapData(Luces(i).X, Luces(i).y).luz.color And 255
+234                         b = (MapData(Luces(i).X, Luces(i).Y).luz.color And 16711680) / 65536
+236                         g = (MapData(Luces(i).X, Luces(i).Y).luz.color And 65280) / 256
+238                         r = MapData(Luces(i).X, Luces(i).Y).luz.color And 255
 
                             'LightA.Create_Light_To_Map Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.Rango - 99, b, g, r
                         End If
@@ -1264,8 +1264,8 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 
 252                 For i = 1 To .NumeroOBJs
                         ' Map_Item_Add Objetos(i).x, Objetos(i).y, Objetos(i).ObjIndex, Objetos(i).ObjAmmount
-254                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex = Objetos(i).objindex
-256                     MapData(Objetos(i).X, Objetos(i).y).OBJInfo.Amount = Objetos(i).ObjAmmount
+254                     MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex = Objetos(i).objindex
+256                     MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.Amount = Objetos(i).ObjAmmount
                         ' Debug.Print ObjData(MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex).name
                         'If MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex > 0 Then
                         '    InitGrh MapData(Objetos(i).X, Objetos(i).y).ObjGrh, ObjData(MapData(Objetos(i).X, Objetos(i).y).OBJInfo.objindex).grhindex
@@ -1282,11 +1282,11 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 268                 For i = 1 To .NumeroNPCs
                         '  Debug.Print .NumeroNPCs
                         'If NPCs(i).NPCIndex > 500 Then
-270                     MapData(NPCs(i).X, NPCs(i).y).npcIndex = NPCs(i).npcIndex
-272                     Body = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Body
-274                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Head
-276                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Heading
-278                     Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).y)
+270                     MapData(NPCs(i).X, NPCs(i).Y).npcIndex = NPCs(i).npcIndex
+272                     Body = ObtenerBodyNpcVisual(MapData(NPCs(i).X, NPCs(i).Y).npcIndex)
+274                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).Head
+276                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).Heading
+278                     Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).Y)
                         ' End If
                         'Map_NPC_Add NPCs(i).x, NPCs(i).y, NPCs(i).NpcIndex
 280                 Next i
@@ -1299,9 +1299,9 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 288                 Get #fh, , TEs
 
 290                 For i = 1 To .NumeroTE
-292                     MapData(TEs(i).X, TEs(i).y).TileExit.Map = TEs(i).DestM
-294                     MapData(TEs(i).X, TEs(i).y).TileExit.X = TEs(i).DestX
-296                     MapData(TEs(i).X, TEs(i).y).TileExit.y = TEs(i).DestY
+292                     MapData(TEs(i).X, TEs(i).Y).TileExit.Map = TEs(i).DestM
+294                     MapData(TEs(i).X, TEs(i).Y).TileExit.X = TEs(i).DestX
+296                     MapData(TEs(i).X, TEs(i).Y).TileExit.Y = TEs(i).DestY
 298                 Next i
 
                 End If
