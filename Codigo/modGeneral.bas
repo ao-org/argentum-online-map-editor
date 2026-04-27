@@ -145,7 +145,7 @@ Public Sub CheckKeys()
         On Error GoTo CheckKeys_Err
 
 100     If HotKeysAllow = False Then Exit Sub
-        If MostrarNpcDesc = True And MostrarNpcDescBody > 0 Then Exit Sub
+        If MostrarNpcDesc = True Then Exit Sub
 102     If GetKeyState(vbKeyUp) < 0 Then
 104         If UserPos.Y < 1 Then Exit Sub ' 15
 106         If LegalPos(UserPos.X, UserPos.Y - 1) And WalkMode = True Then
