@@ -395,7 +395,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
                         '  Debug.Print .NumeroNPCs
                         'If NPCs(i).NPCIndex > 500 Then
 298                     MapData(NPCs(i).X, NPCs(i).y).npcIndex = NPCs(i).npcIndex
-300                     Body = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Body
+300                     Body = ObtenerBodyNpcVisual(MapData(NPCs(i).X, NPCs(i).y).npcIndex)
 302                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Head
 304                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Heading
 306                     Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).y)
@@ -665,7 +665,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
                         '  Debug.Print .NumeroNPCs
                         'If NPCs(i).NPCIndex > 500 Then
 276                     MapData(NPCs(i).X, NPCs(i).y).npcIndex = NPCs(i).npcIndex
-278                     Body = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Body
+278                     Body = ObtenerBodyNpcVisual(MapData(NPCs(i).X, NPCs(i).y).npcIndex)
 280                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Head
 282                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Heading
                         'Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).y)
@@ -997,7 +997,7 @@ Sub CompletarForms()
         ' Lo pasamos al nuevo.
 120     If Not IsNumeric(MapDat.restrict_mode) Then
 
-            ' El único que se usaba era "NEWBIE"
+            ' El Ãºnico que se usaba era "NEWBIE"
 122         If UCase$(MapDat.restrict_mode) = "NEWBIE" Then
 124             MapDat.restrict_mode = "1"
             Else
@@ -1034,7 +1034,7 @@ Sub CompletarForms()
 
         ' Dim Rojo As Byte, Verde As Byte, Azul As Byte &HFFFFFF
         'Call Obtener_RGB(ColorAmb, Rojo, Verde, Azul)
-        'Colocamos el color de fondo pasandole a la función de vb RGB los valores
+        'Colocamos el color de fondo pasandole a la funciÃ³n de vb RGB los valores
 146     If Val(ColorAmb) <> 0 Then
 
             Dim BackC As Long
@@ -1283,7 +1283,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
                         '  Debug.Print .NumeroNPCs
                         'If NPCs(i).NPCIndex > 500 Then
 270                     MapData(NPCs(i).X, NPCs(i).y).npcIndex = NPCs(i).npcIndex
-272                     Body = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Body
+272                     Body = ObtenerBodyNpcVisual(MapData(NPCs(i).X, NPCs(i).y).npcIndex)
 274                     Head = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Head
 276                     Heading = NpcData(MapData(NPCs(i).X, NPCs(i).y).npcIndex).Heading
 278                     Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).y)

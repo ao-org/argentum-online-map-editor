@@ -226,7 +226,7 @@ Public Sub Deshacer_Recover()
 
 112                 If MapData_Deshacer(1, f, j).npcIndex <> 0 And MapData(f, j).npcIndex = 0 Then
                         ' Si ahi un NPC en el deshacer y en el no esta lo hacemos
-114                     Body = NpcData(MapData_Deshacer(1, f, j).npcIndex).Body
+114                     Body = ObtenerBodyNpcVisual(MapData_Deshacer(1, f, j).npcIndex)
 116                     Head = NpcData(MapData_Deshacer(1, f, j).npcIndex).Head
 118                     Heading = NpcData(MapData_Deshacer(1, f, j).npcIndex).Heading
 120                     Call MakeChar(NextOpenChar(), Body, Head, Heading, f, j)
@@ -1602,11 +1602,12 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
                 MostrarNpcDescTexto = NpcData(MapData(tX, tY).npcIndex).Desc
                 MostrarNpcDescX = tX
                 MostrarNpcDescY = tY
-                MostrarNpcDescBody = NpcData(MapData(tX, tY).npcIndex).Body
+                MostrarNpcDescBody = ObtenerBodyNpcVisual(MapData(tX, tY).npcIndex)
             Else
                 MostrarNpcDesc = False
                 MostrarNpcDescTitulo = ""
                 MostrarNpcDescTexto = ""
+                MostrarNpcDescBody = 0
 
             End If
 
@@ -1883,7 +1884,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 416                 If npcIndex <> MapData(tX, tY).npcIndex Then
 418                     If Deshacer Then modEdicion.Deshacer_Add "Insertar NPC" ' Hago deshacer
 420                     MapInfo.Changed = 1 'Set changed flag
-422                     Body = NpcData(npcIndex).Body
+422                     Body = ObtenerBodyNpcVisual(npcIndex)
 424                     Head = NpcData(npcIndex).Head
 426                     Heading = NpcData(npcIndex).Heading
 428                     Call MakeChar(NextOpenChar(), Body, Head, Heading, tX, tY)
@@ -1901,7 +1902,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 438                 If npcIndex <> (MapData(tX, tY).npcIndex) Then
 440                     If Deshacer Then modEdicion.Deshacer_Add "Insertar NPC Hostil' Hago deshacer"
 442                     MapInfo.Changed = 1 'Set changed flag
-444                     Body = NpcData(npcIndex).Body
+444                     Body = ObtenerBodyNpcVisual(npcIndex)
 446                     Head = NpcData(npcIndex).Head
 448                     Heading = NpcData(npcIndex).Heading
 450                     Call MakeChar(NextOpenChar(), Body, Head, Heading, tX, tY)
