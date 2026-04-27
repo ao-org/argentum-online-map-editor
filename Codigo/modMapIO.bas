@@ -556,7 +556,7 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
 210                     If .npcIndex < 0 Or .npcIndex > 592 Then
 212                         .npcIndex = 0
                         Else
-214                         Body = ObtenerBodyNpcVisual(.npcIndex)
+214                         Body = NpcData(.npcIndex).Body
 216                         Head = NpcData(.npcIndex).Head
 218                         Heading = NpcData(.npcIndex).Heading
 220                         Call MakeChar(NextOpenChar(), Body, Head, Heading, X, y)
@@ -779,7 +779,7 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 246                 If MapData(X, y).npcIndex > 0 Then
 248                     MapData(X, y).npcIndex = 0
                     Else
-250                     Body = ObtenerBodyNpcVisual(MapData(X, y).npcIndex)
+250                     Body = NpcData(MapData(X, y).npcIndex).Body
 252                     Head = NpcData(MapData(X, y).npcIndex).Head
 254                     Heading = NpcData(MapData(X, y).npcIndex).Heading
 256                     Call MakeChar(NextOpenChar(), Body, Head, Heading, X, y)
@@ -1123,3 +1123,4 @@ Pestanas_Err:
 160     Resume Next
 
 End Sub
+

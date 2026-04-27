@@ -20,7 +20,6 @@ Form=Codigo\frmUnionAdyasente.frm
 Module=modPaneles; Codigo\modPaneles.bas
 Form=Codigo\frmInformes.frm
 Module=modMapIO; Codigo\modMapIO.bas
-Module=modZoneManagement; Codigo\modZoneManagement.bas
 Form=Codigo\frmMapInfo.frm
 Form=Codigo\frmAutoGuardarMapa.frm
 Module=modEdicion; Codigo\modEdicion.bas
