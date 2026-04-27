@@ -24,17 +24,18 @@ Attribute VB_Name = "modMapIO"
 '
 ' @remarks Funciones Especificas al trabajo con Archivos de Mapas
 ' @author gshaxor@gmail.com
-' @version 0.1.15
+' @version 0.1.16
 ' @date 20060602
+
 Option Explicit
 
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
 ''
-' Obtener el tamaño de un archivo
+' Obtener el tamaÃ±o de un archivo
 '
 ' @param FileName Especifica el path del archivo
-' @return   Nos devuelve el tamaño
+' @return   Nos devuelve el tamaÃ±o
 Public Function FileSize(ByVal FileName As String) As Long
 
         '*************************************************
@@ -401,7 +402,7 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 244     Close FreeFileMap
         'Close .inf file
 246     Close FreeFileInf
-248     Call Pestañas(SaveAs)
+248     Call Pestania(SaveAs)
         'write .dat file
 250     SaveAs = Left$(SaveAs, Len(SaveAs) - 4) & ".dat"
 252     MapInfo_Guardar SaveAs
@@ -555,7 +556,7 @@ Public Sub MapaV3_Cargar(ByVal Map As String)
 210                     If .npcIndex < 0 Or .npcIndex > 592 Then
 212                         .npcIndex = 0
                         Else
-214                         Body = NpcData(.npcIndex).Body
+214                         Body = ObtenerBodyNpcVisual(.npcIndex)
 216                         Head = NpcData(.npcIndex).Head
 218                         Heading = NpcData(.npcIndex).Heading
 220                         Call MakeChar(NextOpenChar(), Body, Head, Heading, X, y)
@@ -778,7 +779,7 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 246                 If MapData(X, y).npcIndex > 0 Then
 248                     MapData(X, y).npcIndex = 0
                     Else
-250                     Body = NpcData(MapData(X, y).npcIndex).Body
+250                     Body = ObtenerBodyNpcVisual(MapData(X, y).npcIndex)
 252                     Head = NpcData(MapData(X, y).npcIndex).Head
 254                     Heading = NpcData(MapData(X, y).npcIndex).Heading
 256                     Call MakeChar(NextOpenChar(), Body, Head, Heading, X, y)
@@ -805,7 +806,7 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
         'Close files
 272     Close FreeFileMap
 274     Close FreeFileInf
-276     Call Pestañas(Map)
+276     Call Pestania(Map)
 278     Call DibujarMiniMapa
 280     engine.Light_Render_All
 282     bRefreshRadar = True ' Radar
@@ -879,51 +880,61 @@ Public Sub MapInfo_Guardar(ByVal Archivo As String)
 
         '*************************************************
         'Author: ^[GS]^
-        'Last modified: 28/05/06
+        'Last modified: 28/05/06 - Refactorizado 2026-04-25
         '*************************************************
         On Error GoTo MapInfo_Guardar_Err
+
+        Dim zonaBitArray As Long
 
 100     If LenB(MapTitulo) = 0 Then
 102         MapTitulo = NameMap_Save
 
         End If
 
-104     Call WriteVar(Archivo, MapTitulo, "Name", MapInfo.Name)
-106     Call WriteVar(Archivo, MapTitulo, "MusicNum", MapInfo.Music)
-108     Call WriteVar(Archivo, MapTitulo, "MagiaSinefecto", Val(MapInfo.MagiaSinEfecto))
-110     Call WriteVar(Archivo, MapTitulo, "InviSinEfecto", Val(MapInfo.InviSinEfecto))
-112     Call WriteVar(Archivo, MapTitulo, "ResuSinEfecto", Val(MapInfo.ResuSinEfecto))
-114     Call WriteVar(Archivo, MapTitulo, "NoEncriptarMP", Val(MapInfo.NoEncriptarMP))
-116     Call WriteVar(Archivo, MapTitulo, "Light", MapInfo.Light)
-118     Call WriteVar(Archivo, MapTitulo, "Terreno", MapInfo.Terreno)
-120     Call WriteVar(Archivo, MapTitulo, "Zona", MapInfo.Zona)
-122     Call WriteVar(Archivo, MapTitulo, "Restringir", MapInfo.Restringir)
-124     Call WriteVar(Archivo, MapTitulo, "KeepInviOnAttack", str(MapInfo.invicata))
+        ' Convertir zona String a BitArray para almacenamiento optimizado
+104     zonaBitArray = StringToZoneBitArray(MapInfo.Zona)
 
-126     If MapInfo.PK Then
-128         Call WriteVar(Archivo, MapTitulo, "Pk", "0")
+106     Call WriteVar(Archivo, MapTitulo, "Name", MapInfo.Name)
+108     Call WriteVar(Archivo, MapTitulo, "MusicNum", MapInfo.Music)
+110     Call WriteVar(Archivo, MapTitulo, "MagiaSinefecto", Val(MapInfo.MagiaSinEfecto))
+112     Call WriteVar(Archivo, MapTitulo, "InviSinEfecto", Val(MapInfo.InviSinEfecto))
+114     Call WriteVar(Archivo, MapTitulo, "ResuSinEfecto", Val(MapInfo.ResuSinEfecto))
+116     Call WriteVar(Archivo, MapTitulo, "NoEncriptarMP", Val(MapInfo.NoEncriptarMP))
+118     Call WriteVar(Archivo, MapTitulo, "Light", MapInfo.Light)
+120     Call WriteVar(Archivo, MapTitulo, "Terreno", MapInfo.Terreno)
+        
+        ' Guardar ambos formatos para compatibilidad
+122     Call WriteVar(Archivo, MapTitulo, "Zona", MapInfo.Zona)
+124     Call WriteVar(Archivo, MapTitulo, "ZonaBitArray", CLng(zonaBitArray))
+        
+126     Call WriteVar(Archivo, MapTitulo, "Restringir", MapInfo.Restringir)
+128     Call WriteVar(Archivo, MapTitulo, "KeepInviOnAttack", str(MapInfo.invicata))
+
+130     If MapInfo.PK Then
+132         Call WriteVar(Archivo, MapTitulo, "Pk", "0")
         Else
-130         Call WriteVar(Archivo, MapTitulo, "Pk", "1")
+134         Call WriteVar(Archivo, MapTitulo, "Pk", "1")
 
         End If
 
         Exit Sub
 MapInfo_Guardar_Err:
-132     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapInfo_Guardar", Erl)
+136     Call RegistrarError(Err.Number, Err.Description, "modMapIO.MapInfo_Guardar", Erl)
 
-134     Resume Next
+138     Resume Next
 
 End Sub
 
 ''
 ' Abrir Informacion del Mapa (.dat)
+' Carga zona desde BitArray si existe, sino usa String para compatibilidad
 '
 ' @param Archivo Especifica el Path del archivo .DAT
 Public Sub MapInfo_Cargar(ByVal Archivo As String)
 
         '*************************************************
         'Author: ^[GS]^
-        'Last modified: 02/06/06
+        'Last modified: 02/06/06 - Refactorizado 2026-04-25
         '*************************************************
         On Error Resume Next
 
@@ -932,6 +943,9 @@ Public Sub MapInfo_Cargar(ByVal Archivo As String)
         Dim loopc As Integer
 
         Dim Path  As String
+        
+        Dim zonaBitArray As Long
+        Dim zoneStringFromBitArray As String
 
 100     MapTitulo = Empty
 102     Leer.Initialize Archivo
@@ -963,18 +977,31 @@ Public Sub MapInfo_Cargar(ByVal Archivo As String)
         End If
 
 134     MapInfo.Terreno = Leer.GetValue(MapTitulo, "Terreno")
-136     MapInfo.Zona = Leer.GetValue(MapTitulo, "Zona")
-138     MapInfo.Restringir = Leer.GetValue(MapTitulo, "Restringir")
-140     MapInfo.invicata = Val(Leer.GetValue(MapTitulo, "KeepInviOnAttack"))
+        
+        ' Manejo implicito: Intenta cargar desde BitArray, sino usa String
+136     zonaBitArray = Val(Leer.GetValue(MapTitulo, "ZonaBitArray"))
+        
+138     If zonaBitArray > 0 Then
+            ' BitArray existe: convertir a String
+140         zoneStringFromBitArray = ZoneBitArrayToString(zonaBitArray)
+142         MapInfo.Zona = zoneStringFromBitArray
+        Else
+            ' Compatibilidad: cargar desde campo String original
+144         MapInfo.Zona = Leer.GetValue(MapTitulo, "Zona")
+        End If
+        
+146     MapInfo.Restringir = Leer.GetValue(MapTitulo, "Restringir")
+148     MapInfo.invicata = Val(Leer.GetValue(MapTitulo, "KeepInviOnAttack"))
+        
         'FORMATO IAO
-142     MapDat.map_name = MapInfo.Name
-144     MapDat.InviCata_mode = MapInfo.invicata
-146     MapDat.restrict_mode = MapInfo.Restringir
-148     MapDat.music_numberLow = MapInfo.Music
-150     MapDat.zone = MapInfo.Zona
-152     MapDat.terrain = MapInfo.Terreno
-154     MidiMusic = MapDat.music_numberLow
-156     Call MapInfo_Actualizar
+150     MapDat.map_name = MapInfo.Name
+152     MapDat.InviCata_mode = MapInfo.invicata
+154     MapDat.restrict_mode = MapInfo.Restringir
+156     MapDat.music_numberLow = MapInfo.Music
+158     MapDat.zone = MapInfo.Zona
+160     MapDat.terrain = MapInfo.Terreno
+162     MidiMusic = MapDat.music_numberLow
+164     Call MapInfo_Actualizar
 
 End Sub
 
@@ -998,23 +1025,19 @@ Public Sub MapInfo_Actualizar()
 110     frmMapInfo.chkMapMagiaSinEfecto.Value = MapInfo.MagiaSinEfecto
 112     frmMapInfo.chkMapInviSinEfecto.Value = MapInfo.InviSinEfecto
 114     frmMapInfo.chkMapResuSinEfecto.Value = MapInfo.ResuSinEfecto
-116     frmMapInfo.chkMapNoEncriptarMP.Value = MapInfo.NoEncriptarMP
-118     frmMapInfo.chkMapPK.Value = MapInfo.PK
-120     frmMapInfo.txtMapVersion = MapInfo.MapVersion
 
 End Sub
-
 ''
-' Calcula la orden de Pestañas
+' Calcula la orden de Pestanas
 '
 ' @param Map Especifica path del mapa
-Public Sub Pestañas(ByVal Map As String)
+Public Sub Pestania(ByVal Map As String)
 
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 28/05/06
         '*************************************************
-        On Error GoTo Pestañas_Err
+        On Error GoTo Pestanas_Err
 
         Dim loopc As Integer
 
@@ -1094,8 +1117,8 @@ Public Sub Pestañas(ByVal Map As String)
         End If
 
         Exit Sub
-Pestañas_Err:
-158     Call RegistrarError(Err.Number, Err.Description, "modMapIO.Pestañas", Erl)
+Pestanas_Err:
+158     Call RegistrarError(Err.Number, Err.Description, "modMapIO.Pestanas", Erl)
 
 160     Resume Next
 

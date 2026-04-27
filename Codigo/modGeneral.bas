@@ -250,6 +250,183 @@ AjustarOffsetBodyNPC_Err:
 
 End Sub
 
+Public Sub AjustarVelocidadBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaSpeed As Double)
+
+        On Error GoTo AjustarVelocidadBodyNPC_Err
+
+        Dim BodyKey      As String
+        Dim ArchivoDat   As String
+        Dim SpeedActual  As Double
+        Dim SpeedNueva   As Double
+
+        If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
+
+        SpeedActual = ObtenerMultiplicadorVelocidadBody(BodyIndex)
+        SpeedNueva = Round(SpeedActual + DeltaSpeed, 2)
+        If SpeedNueva < 0.1 Then SpeedNueva = 0.1
+
+        Call AplicarMultiplicadorVelocidadBody(BodyIndex, SpeedNueva)
+        Call ActualizarCharsVisualesPorBody(BodyIndex)
+
+        BodyKey = "BODY" & BodyIndex
+        ArchivoDat = ObtenerRutaCuerposDat()
+        Call WriteVar(ArchivoDat, BodyKey, "Speed", Replace(CStr(SpeedNueva), ",", "."))
+        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " Speed=" & Replace(CStr(SpeedNueva), ",", ".") & " (" & ArchivoDat & ")"
+        Exit Sub
+AjustarVelocidadBodyNPC_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarVelocidadBodyNPC", Erl)
+
+        Resume Next
+
+End Sub
+
+Private Sub ActualizarCharsVisualesPorBody(ByVal BodyIndex As Integer)
+
+        On Error GoTo ActualizarCharsVisualesPorBody_Err
+
+        Dim i As Long
+
+        For i = 1 To LastChar
+            If CharList(i).active = 1 Then
+                If CharList(i).iBody = BodyIndex Then
+                    CharList(i).Body = BodyData(BodyIndex)
+                End If
+            End If
+        Next i
+        Exit Sub
+ActualizarCharsVisualesPorBody_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.ActualizarCharsVisualesPorBody", Erl)
+
+End Sub
+
+Public Sub MoverNpcSeleccionadoDesc(ByVal DeltaX As Integer, ByVal DeltaY As Integer)
+
+        On Error GoTo MoverNpcSeleccionadoDesc_Err
+
+        Dim SourceX As Integer
+        Dim SourceY As Integer
+        Dim DestX   As Integer
+        Dim DestY   As Integer
+        Dim NpcIx   As Integer
+        Dim Body    As Integer
+        Dim Head    As Integer
+        Dim Heading As Byte
+
+        If MostrarNpcDesc = False Then Exit Sub
+
+        SourceX = MostrarNpcDescX
+        SourceY = MostrarNpcDescY
+        DestX = SourceX + DeltaX
+        DestY = SourceY + DeltaY
+
+        If DestX < XMinMapSize Or DestX > XMaxMapSize Then Exit Sub
+        If DestY < YMinMapSize Or DestY > YMaxMapSize Then Exit Sub
+
+        NpcIx = MapData(SourceX, SourceY).npcIndex
+        If NpcIx <= 0 Then
+            MostrarNpcDesc = False
+            Exit Sub
+        End If
+
+        If (MapData(DestX, DestY).Blocked And &HF) <> 0 Then Exit Sub
+        If MapData(DestX, DestY).CharIndex > 0 Then Exit Sub
+        If MapData(DestX, DestY).npcIndex > 0 Then Exit Sub
+
+        modEdicion.Deshacer_Add "Mover NPC"
+
+        If MapData(SourceX, SourceY).CharIndex > 0 Then
+            EraseChar MapData(SourceX, SourceY).CharIndex
+        End If
+
+        MapData(SourceX, SourceY).npcIndex = 0
+        MapData(SourceX, SourceY).CharIndex = 0
+
+        MapData(DestX, DestY).npcIndex = NpcIx
+        Body = ObtenerBodyNpcVisual(NpcIx)
+        Body = NpcData(NpcIx).Body
+        Head = NpcData(NpcIx).Head
+        Heading = NpcData(NpcIx).Heading
+        MakeChar NextOpenChar(), Body, Head, Heading, DestX, DestY
+
+        MostrarNpcDescX = DestX
+        MostrarNpcDescY = DestY
+        FrmMain.StatTxt.Text = "NPC movido a " & DestX & "," & DestY & " (Ctrl + Flechas para mover, Flechas para offset)"
+
+        Exit Sub
+MoverNpcSeleccionadoDesc_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.MoverNpcSeleccionadoDesc", Erl)
+
+        Resume Next
+
+End Sub
+
+Public Function ObtenerBodyNpcVisual(ByVal NpcIx As Integer) As Integer
+
+        On Error GoTo ObtenerBodyNpcVisual_Err
+
+        If NpcIx <= 0 Or NpcIx > UBound(NpcData) Then Exit Function
+
+        If NpcData(NpcIx).BodyIdle > 0 Then
+            ObtenerBodyNpcVisual = NpcData(NpcIx).BodyIdle
+        Else
+            ObtenerBodyNpcVisual = NpcData(NpcIx).Body
+        End If
+
+        Exit Function
+ObtenerBodyNpcVisual_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.ObtenerBodyNpcVisual", Erl)
+
+        ObtenerBodyNpcVisual = 0
+
+End Function
+
+Private Function ObtenerMultiplicadorVelocidadBody(ByVal BodyIndex As Integer) As Double
+
+        On Error GoTo ObtenerMultiplicadorVelocidadBody_Err
+
+        Dim BaseSpeed As Double
+
+        ObtenerMultiplicadorVelocidadBody = 1
+        If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Function
+        If BodyData(BodyIndex).Walk(1).grhindex <= 0 Then Exit Function
+
+        BaseSpeed = GrhData(BodyData(BodyIndex).Walk(1).grhindex).speed
+        If BaseSpeed <= 0 Then Exit Function
+
+        If BodyData(BodyIndex).Walk(1).speed <= 0 Then Exit Function
+        ObtenerMultiplicadorVelocidadBody = BaseSpeed / BodyData(BodyIndex).Walk(1).speed
+        If ObtenerMultiplicadorVelocidadBody <= 0 Then ObtenerMultiplicadorVelocidadBody = 1
+        Exit Function
+ObtenerMultiplicadorVelocidadBody_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.ObtenerMultiplicadorVelocidadBody", Erl)
+
+        ObtenerMultiplicadorVelocidadBody = 1
+
+End Function
+
+Private Sub AplicarMultiplicadorVelocidadBody(ByVal BodyIndex As Integer, ByVal Multiplicador As Double)
+
+        On Error GoTo AplicarMultiplicadorVelocidadBody_Err
+
+        Dim Heading As Integer
+        Dim BaseSpeed As Double
+
+        If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
+        If Multiplicador <= 0 Then Multiplicador = 1
+
+        For Heading = 1 To 4
+            If BodyData(BodyIndex).Walk(Heading).grhindex > 0 Then
+                BaseSpeed = GrhData(BodyData(BodyIndex).Walk(Heading).grhindex).speed
+                If BaseSpeed <= 0 Then BaseSpeed = BodyData(BodyIndex).Walk(Heading).speed
+                BodyData(BodyIndex).Walk(Heading).speed = BaseSpeed / Multiplicador
+            End If
+        Next Heading
+        Exit Sub
+AplicarMultiplicadorVelocidadBody_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.AplicarMultiplicadorVelocidadBody", Erl)
+
+End Sub
+
 Private Function ObtenerRutaCuerposDat() As String
 
         On Error GoTo ObtenerRutaCuerposDat_Err
@@ -299,6 +476,14 @@ Private Function ObtenerRutaCuerposDat() As String
             ObtenerRutaCuerposDat = Ruta
             Exit Function
         End If
+
+        #If Compresion = 1 Then
+            Ruta = Windows_Temp_Dir & "cuerpos.dat"
+            If LenB(Dir$(Ruta)) <> 0 Then
+                ObtenerRutaCuerposDat = Ruta
+                Exit Function
+            End If
+        #End If
 
         ObtenerRutaCuerposDat = App.Path & "\..\Recursos\init\cuerpos.dat"
         Exit Function
@@ -437,6 +622,9 @@ Private Sub CargarMapIni()
 128     FrmMain.mnuAutoCapturarTranslados.Checked = Val(Leer.GetValue("CONFIGURACION", "AutoCapturarTrans"))
 130     FrmMain.mnuAutoCapturarSuperficie.Checked = Val(Leer.GetValue("CONFIGURACION", "AutoCapturarSup"))
 132     FrmMain.mnuUtilizarDeshacer.Checked = Val(Leer.GetValue("CONFIGURACION", "UtilizarDeshacer"))
+        Cfg_NpcIdleAnimSpeed = Val(Leer.GetValue("CONFIGURACION", "NpcIdleAnimSpeed"))
+        If Cfg_NpcIdleAnimSpeed <= 0 Then Cfg_NpcIdleAnimSpeed = 1
+        Call WriteVar(IniPath & "WorldEditor.ini", "CONFIGURACION", "NpcIdleAnimSpeed", Replace(CStr(Cfg_NpcIdleAnimSpeed), ",", "."))
         ' Guardar Ultima Configuracion
         Rem FrmMain.mnuGuardarUltimaConfig.Checked = Val(Leer.GetValue("CONFIGURACION", "GuardarConfig"))
         'Reciente

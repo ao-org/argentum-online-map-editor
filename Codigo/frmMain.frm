@@ -5985,7 +5985,63 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '        End If
         '
         '    End If
-100     If Shift = 0 And Not ShouldBypassGlobalNumericShortcuts Then
+100     If Not ShouldBypassGlobalNumericShortcuts Then
+
+            If MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0 Or KeyCode = vbKeyAdd Or KeyCode = vbKeySubtract Or KeyCode = 187 Or KeyCode = 189) Then
+            If MostrarNpcDesc = True And MostrarNpcDescBody > 0 And (Shift = 0 Or (Shift And vbCtrlMask) <> 0) Then
+                Select Case KeyCode
+                    Case vbKeyUp
+                        If (Shift And vbCtrlMask) <> 0 Then
+                            MoverNpcSeleccionadoDesc 0, -1
+                        Else
+                            AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
+                        End If
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyRight
+                        If (Shift And vbCtrlMask) <> 0 Then
+                            MoverNpcSeleccionadoDesc 1, 0
+                        Else
+                            AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                        End If
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyDown
+                        If (Shift And vbCtrlMask) <> 0 Then
+                            MoverNpcSeleccionadoDesc 0, 1
+                        Else
+                            AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
+                        End If
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyLeft
+                        If (Shift And vbCtrlMask) <> 0 Then
+                            MoverNpcSeleccionadoDesc -1, 0
+                        Else
+                            AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                        End If
+                        KeyCode = 0
+                        Exit Sub
+                    Case vbKeyAdd
+                        AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
+                        KeyCode = 0
+                        Exit Sub
+                    Case 187
+                        If (Shift And vbShiftMask) <> 0 Then
+                            AjustarVelocidadBodyNPC MostrarNpcDescBody, 0.0555
+                            KeyCode = 0
+                            Exit Sub
+                        End If
+                    Case vbKeySubtract
+                        AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
+                        KeyCode = 0
+                        Exit Sub
+                    Case 189
+                        AjustarVelocidadBodyNPC MostrarNpcDescBody, -0.0555
+                        KeyCode = 0
+                        Exit Sub
+                End Select
+            End If
 
             If MostrarNpcDesc = True And MostrarNpcDescBody > 0 Then
                 Select Case KeyCode
@@ -6009,24 +6065,27 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
             End If
 
 102         Select Case KeyCode
+102         If Shift = 0 Then
+                Select Case KeyCode
 
-                Case vbKey1, vbKeyNumpad1
-104                 cCapas.Text = 1
-106                 KeyCode = 0
+                    Case vbKey1, vbKeyNumpad1
+104                     cCapas.Text = 1
+106                     KeyCode = 0
 
-                Case vbKey2, vbKeyNumpad2
-108                 cCapas.Text = 2
-110                 KeyCode = 0
+                    Case vbKey2, vbKeyNumpad2
+108                     cCapas.Text = 2
+110                     KeyCode = 0
 
-                Case vbKey3, vbKeyNumpad3
-112                 cCapas.Text = 3
-114                 KeyCode = 0
+                    Case vbKey3, vbKeyNumpad3
+112                     cCapas.Text = 3
+114                     KeyCode = 0
 
-                Case vbKey4, vbKeyNumpad4
-116                 cCapas.Text = 4
-118                 KeyCode = 0
+                    Case vbKey4, vbKeyNumpad4
+116                     cCapas.Text = 4
+118                     KeyCode = 0
 
-            End Select
+                End Select
+            End If
 
         End If
 

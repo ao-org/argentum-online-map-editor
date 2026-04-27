@@ -59,7 +59,7 @@ Sub ConvertCPtoTP(ByVal viewPortX As Integer, ByVal viewPortY As Integer, ByRef 
 102     tempY = UserPos.y + viewPortY \ 32 - FrmMain.renderer.ScaleHeight \ 64
 104     tempX = tempX - 1
 
-        ' Asegurar que esté dentro del rango 0-255
+        ' Asegurar que estÃ© dentro del rango 0-255
 106     If tempX < 0 Then tempX = 0
 108     If tempX > 255 Then tempX = 255
 110     If tempY < 0 Then tempY = 0
@@ -136,8 +136,8 @@ Sub MakeChar(ByVal CharIndex As Integer, ByVal Body As Integer, ByVal Head As In
 
             'If the char wasn't allready active (we are rewritting it) don't increase char count
 104         If .active = 0 Then NumChars = NumChars + 1
-            '.iHead = Head
-            '.iBody = Body
+            .iHead = Head
+            .iBody = Body
 106         .Head = HeadData(Head)
 108         .Body = BodyData(Body)
 110         .Heading = Heading
@@ -176,7 +176,7 @@ Sub EraseChar(CharIndex As Integer)
 
         End If
 
-        ' Validar que X y Y estén en el rango permitido
+        ' Validar que X y Y estÃ©n en el rango permitido
         Dim cx As Integer, cy As Integer
 
 110     cx = CharList(CharIndex).Pos.X
@@ -775,7 +775,7 @@ Public Sub PegarSeleccionCapa1()
 
         On Error GoTo PegarSeleccionCapa1_Err
 
-100     Call modEdicion.Deshacer_Add("Pegar Selección")
+100     Call modEdicion.Deshacer_Add("Pegar SelecciÃ³n")
 
         Static UltimoX As Integer
 
@@ -839,7 +839,7 @@ Public Sub PegarSeleccionCapa2()
 
         On Error GoTo PegarSeleccionCapa2_Err
 
-100     Call modEdicion.Deshacer_Add("Pegar Selección")
+100     Call modEdicion.Deshacer_Add("Pegar SelecciÃ³n")
 
         Static UltimoX As Integer
 
@@ -912,7 +912,7 @@ Public Sub PegarSeleccionCapa3()
 
         On Error GoTo PegarSeleccionCapa3_Err
 
-100     Call modEdicion.Deshacer_Add("Pegar Selección")
+100     Call modEdicion.Deshacer_Add("Pegar SelecciÃ³n")
 
         Static UltimoX As Integer
 
@@ -985,7 +985,7 @@ Public Sub PegarSeleccionCapa4()
 
         On Error GoTo PegarSeleccionCapa4_Err
 
-100     Call modEdicion.Deshacer_Add("Pegar Selección")
+100     Call modEdicion.Deshacer_Add("Pegar SelecciÃ³n")
 
         Static UltimoX As Integer
 
@@ -1318,12 +1318,12 @@ Public Sub CopiarSeleccion()
 
 100     Seleccionando = False
 
-        ' Si no hay selección, salir
+        ' Si no hay selecciÃ³n, salir
 102     If SeleccionFY = 0 And SeleccionIY = 0 And SeleccionFX = 0 And SeleccionIX = 0 Then Exit Sub
-        ' Dimensiones de la selección
+        ' Dimensiones de la selecciÃ³n
 104     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
 106     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
-        ' Redimensionamos buffer de selección
+        ' Redimensionamos buffer de selecciÃ³n
 108     ReDim SeleccionMap(SeleccionAncho, SeleccionAlto) As MapBlock
 
         ' Copiamos los datos desde el mapa
@@ -1334,7 +1334,7 @@ Public Sub CopiarSeleccion()
 118     Next X
 
         'MapInfo.Changed = 1
-        ' Aseguramos que los gráficos de la selección estén cargados
+        ' Aseguramos que los grÃ¡ficos de la selecciÃ³n estÃ©n cargados
 120     Call FrmMain.CargarGrhDelSector(SeleccionIX, SeleccionIX + SeleccionAncho - 1, SeleccionIY, SeleccionIY + SeleccionAlto - 1)
         Exit Sub
 CopiarSeleccion_Err:
