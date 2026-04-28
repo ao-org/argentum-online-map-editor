@@ -1626,6 +1626,10 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
                     Case 4
                         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 4 (SinDesc+SinHead)"
                 End Select
+                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Ayuda render NPC:"
+                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "- Mover NPC: Ctrl + Flechas"
+                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "- Ajustar offset: Flechas"
+                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "- Velocidad animacion: + / -"
                 MostrarNpcDescBaseOffsetX = 0
                 MostrarNpcDescBaseOffsetY = 0
                 If MostrarNpcDescCombo = 1 Or MostrarNpcDescCombo = 2 Then
