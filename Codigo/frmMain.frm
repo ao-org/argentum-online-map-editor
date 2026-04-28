@@ -5997,13 +5997,9 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                             If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
-                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0)
+                            BloquearAjusteOffset = False
                             If MostrarNpcDescBody > 0 Then
-                                If BloquearAjusteOffset Then
-                                    StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
-                                Else
-                                    AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
-                                End If
+                                AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
                             End If
                         End If
                         KeyCode = 0
@@ -6015,10 +6011,10 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                             If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
-                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0)
+                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head <= 0)
                             If MostrarNpcDescBody > 0 Then
                                 If BloquearAjusteOffset Then
-                                    StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
+                                    StatTxt.Text = "Sin Head: ajuste X bloqueado (Y permitido)"
                                 Else
                                     AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
                                 End If
@@ -6033,13 +6029,9 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                             If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
-                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0)
+                            BloquearAjusteOffset = False
                             If MostrarNpcDescBody > 0 Then
-                                If BloquearAjusteOffset Then
-                                    StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
-                                Else
-                                    AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
-                                End If
+                                AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
                             End If
                         End If
                         KeyCode = 0
@@ -6051,10 +6043,10 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                             If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
-                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head > 0)
+                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head <= 0)
                             If MostrarNpcDescBody > 0 Then
                                 If BloquearAjusteOffset Then
-                                    StatTxt.Text = "Head > 0: ajuste X, Y bloqueado"
+                                    StatTxt.Text = "Sin Head: ajuste X bloqueado (Y permitido)"
                                 Else
                                     AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
                                 End If
