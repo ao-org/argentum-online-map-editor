@@ -61,7 +61,7 @@ Public AmbienteNoche         As Integer
 
 Public ColorAmb              As Long
 
-Public Const MSGMod          As String = " há sido modificado." & vbCrLf & "Si no lo guardas perderas todos los cambios ¿Deseas guardarlo?"
+Public Const MSGMod          As String = " ha sido modificado." & vbCrLf & "Si no lo guardas perderas todos los cambios. Deseas guardarlo?"
 
 Public Const MSGDang         As String = "CUIDADO! Este comando puede arruinar el mapa." & vbCrLf & "¿Estas seguro que desea continuar?"
 
