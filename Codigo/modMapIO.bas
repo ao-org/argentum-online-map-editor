@@ -192,6 +192,17 @@ Public Sub NuevoMapa()
 102     FrmMain.mnuReAbrirMapa.Enabled = False
 104     FrmMain.TimAutoGuardarMapa.Enabled = False
 106     MapaCargado = False
+        MostrarNpcDesc = False
+        MostrarNpcDescTitulo = ""
+        MostrarNpcDescTexto = ""
+        MostrarNpcDescX = 0
+        MostrarNpcDescY = 0
+        MostrarNpcDescBody = 0
+        MostrarNpcDescTieneHead = False
+        MostrarNpcDescTieneTexto = False
+        MostrarNpcDescCombo = 0
+        MostrarNpcDescBaseOffsetX = 0
+        MostrarNpcDescBaseOffsetY = 0
 
 108     For loopc = 0 To FrmMain.MapPest.Count - 1
 110         FrmMain.MapPest(loopc).Enabled = False
@@ -1123,4 +1134,3 @@ Pestanas_Err:
 160     Resume Next
 
 End Sub
-
