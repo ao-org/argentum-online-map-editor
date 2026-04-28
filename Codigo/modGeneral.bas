@@ -235,6 +235,12 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
         Dim ArchivoDat As String
 
         If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
+
+        If MostrarNpcDesc = True And MostrarNpcDescTieneHead = False And DeltaX <> 0 Then
+            FrmMain.StatTxt.Text = "Sin Head: no se modifica HeadOffsetX en cuerpos.dat (HeadOffsetY permitido)"
+            Exit Sub
+        End If
+
         BodyData(BodyIndex).HeadOffset.X = BodyData(BodyIndex).HeadOffset.X + DeltaX
         BodyData(BodyIndex).HeadOffset.Y = BodyData(BodyIndex).HeadOffset.Y + DeltaY
         BodyKey = "BODY" & BodyIndex
