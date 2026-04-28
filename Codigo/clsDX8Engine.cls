@@ -1266,7 +1266,7 @@ Public Sub Render()
                 If MostrarNpcDescCombo = 1 Then
                     PosXDesc = BaseXDesc - (AnchoCentro \ 2) - HeadOffsetX
                 ElseIf MostrarNpcDescCombo = 2 Then
-                    PosXDesc = BaseXDesc - (AnchoDesc \ 2) - DeltaOffsetX
+                    PosXDesc = BaseXDesc - (AnchoDesc \ 2) + DeltaOffsetX
                 Else
                     PosXDesc = BaseXDesc - (AnchoCentro \ 2) + DeltaOffsetX
                 End If
