@@ -333,6 +333,7 @@ Public Sub MoverNpcSeleccionadoDesc(ByVal DeltaX As Integer, ByVal DeltaY As Int
         If MapData(DestX, DestY).npcIndex > 0 Then Exit Sub
 
         modEdicion.Deshacer_Add "Mover NPC"
+        MapInfo.Changed = 1
 
         If MapData(SourceX, SourceY).CharIndex > 0 Then
             EraseChar MapData(SourceX, SourceY).CharIndex
