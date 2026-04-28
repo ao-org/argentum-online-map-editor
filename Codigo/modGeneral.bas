@@ -609,7 +609,7 @@ Private Sub CargarMapIni()
 116         UserPos.Y = 50
 118         PantallaX = 19
 120         PantallaY = 22
-122         MsgBox "Falta el archivo 'WorldEditor.ini' de configuraciÃ³n.", vbInformation
+122         MsgBox "Falta el archivo 'WorldEditor.ini' de configuración.", vbInformation
             Exit Sub
 
         End If
@@ -657,14 +657,14 @@ Private Sub CargarMapIni()
 174     FrmMain.mnuVerBloqueos.Checked = Val(Leer.GetValue("MOSTRAR", "Bloqueos"))
 176     FrmMain.cVerTriggers.value = FrmMain.mnuVerTriggers.Checked
 178     FrmMain.cVerBloqueos.value = FrmMain.mnuVerBloqueos.Checked
-        ' TamaÃ±o de visualizacion
+        ' Tamaño de visualizacion
 180     PantallaX = Val(Leer.GetValue("MOSTRAR", "PantallaX"))
 182     PantallaY = Val(Leer.GetValue("MOSTRAR", "PantallaY"))
 
 184     If PantallaX > 23 Or PantallaX <= 2 Then PantallaX = 23
 186     If PantallaY > 32 Or PantallaY <= 2 Then PantallaY = 32
         ' [GS] 02/10/06
-        ' TamaÃ±o de visualizacion en el cliente
+        ' Tamaño de visualizacion en el cliente
 188     ClienteHeight = Val(Leer.GetValue("MOSTRAR", "ClienteHeight"))
 190     ClienteWidth = Val(Leer.GetValue("MOSTRAR", "ClienteWidth"))
 
@@ -767,7 +767,7 @@ Public Sub CambioDeVideo()
 
 102     If ModoDeVideo.dmPelsWidth < 1024 Or ModoDeVideo.dmPelsHeight < 768 Then
 
-104         Select Case MsgBox("La aplicacion necesita una resolucion minima de 1024 X 768 ,Â¿Acepta el Cambio de resolucion?", vbInformation + vbOKCancel, "World Editor")
+104         Select Case MsgBox("La aplicacion necesita una resolucion minima de 1024 X 768 ,¿Acepta el Cambio de resolucion?", vbInformation + vbOKCancel, "World Editor")
 
                 Case vbOK
 106                 ModoDeVideo.dmPelsWidth = 1024
@@ -865,7 +865,7 @@ Public Sub Main()
 198     frmCargando.L(5).visible = True
 200     DoEvents
         'frmCargando.SetFocus
-202     frmCargando.X.Caption = "Iniciando Ventana de EdiciÃ³n..."
+202     frmCargando.X.Caption = "Iniciando Ventana de Edición..."
 204     DoEvents
 
 206     If LenB(Dir(App.Path & "\manual\index.html", vbArchive)) = 0 Then
@@ -1197,7 +1197,7 @@ End Sub
 Private Sub LoadClientSetup()
 
         '**************************************************************
-        'Author: Juan MartÃ­n Sotuyo Dodero (Maraxus)
+        'Author: Juan Martín Sotuyo Dodero (Maraxus)
         'Last Modify Date: 26/05/2006
         '26/05/2005 - GS . DirIndex
         '**************************************************************

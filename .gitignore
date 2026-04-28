@@ -26,3 +26,29 @@ ListadoNPCs.txt
 *.bmp
 WorldEditor.ini
 /Mapas
+# VB6 temporales
+*.vbw
+*.log
+*.tmp
+*.bak
+*.obj
+*.exp
+*.lib
+
+# Compilados
+*.exe
+*.dll
+*.ocx
+
+# Carpetas comunes
+bin/
+obj/
+debug/
+release/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Backups del script
+*.encoding-bak

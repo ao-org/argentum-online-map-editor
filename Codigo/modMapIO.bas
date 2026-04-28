@@ -32,10 +32,10 @@ Option Explicit
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
 ''
-' Obtener el tamaÃ±o de un archivo
+' Obtener el tamaño de un archivo
 '
 ' @param FileName Especifica el path del archivo
-' @return   Nos devuelve el tamaÃ±o
+' @return   Nos devuelve el tamaño
 Public Function FileSize(ByVal filename As String) As Long
 
         '*************************************************

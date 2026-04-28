@@ -51,7 +51,7 @@ Private Declare Function GetTickCount Lib "kernel32" () As Long
 Private Sub Class_Terminate()
 
     '**************************************************************
-    'Author: Juan MartÃ­n Sotuyo Dodero
+    'Author: Juan Martín Sotuyo Dodero
     'Last Modify Date: 5/04/2005
     '
     '**************************************************************
@@ -128,7 +128,7 @@ End Function
 Public Function Init(ByRef D3D8 As D3DX8, ByRef d3d_device As Direct3DDevice8, ByVal MaxMemory As Long) As Boolean
 
         '**************************************************************
-        'Author: Juan MartÃ­n Sotuyo Dodero
+        'Author: Juan Martín Sotuyo Dodero
         'Last Modify Date: 5/04/2005
         '
         '**************************************************************
@@ -166,11 +166,11 @@ Public Sub MostrarHUDTexturas()
 108     With FrmMain.lblHUD
 110         .Caption = texto
 
-            ' Cambiar color segÃºn el uso de memoria
+            ' Cambiar color según el uso de memoria
 112         Select Case porcentaje
 
                 Case Is < 70
-114                 .ForeColor = RGB(0, 128, 0)     ' Verde oscuro clÃ¡sico
+114                 .ForeColor = RGB(0, 128, 0)     ' Verde oscuro clásico
 
 116             Case Is < 90
 118                 .ForeColor = vbYellow
@@ -233,7 +233,7 @@ Private Function CrearGrafico(ByVal Archivo As Integer, ByRef texwidth As Long, 
                 #If Compresion = 1 Then
 
 122                 If Not Extract_File_EX(Graphics, App.Path & "\..\Recursos\OUTPUT\", LTrim(str(Archivo)) & ".png", bytArr) Then
-124                     Err.Description = "Â¡No se puede cargar el archivo comprimido #" & Archivo & "!"
+124                     Err.Description = "¡No se puede cargar el archivo comprimido #" & Archivo & "!"
 126                     GoTo ErrHandler
 
                     End If
@@ -253,13 +253,13 @@ Private Function CrearGrafico(ByVal Archivo As Integer, ByRef texwidth As Long, 
 138                 PathToFile = App.Path & "\..\Recursos\Graficos\" & LTrim(str(Archivo)) & ".png"
 
 140                 If Not FileExist(PathToFile, vbArchive) Then
-142                     Err.Description = "Â¡No se puede cargar el archivo #" & Archivo & "!"
+142                     Err.Description = "¡No se puede cargar el archivo #" & Archivo & "!"
 144                     GoTo ErrHandler
 
                     End If
 
 146                 If FileLen(PathToFile) = 0 Then
-148                     Err.Description = "Â¡El archivo estÃ¡ vacÃ­o: " & PathToFile & "!"
+148                     Err.Description = "¡El archivo está vacío: " & PathToFile & "!"
 150                     GoTo ErrHandler
 
                     End If
@@ -304,7 +304,7 @@ ErrHandler:
 
 End Function
 
-' Devuelve cuÃ¡ntos bytes se estÃ¡n usando en texturas actualmente
+' Devuelve cuántos bytes se están usando en texturas actualmente
 Private Function CalcularUsoMemoria() As Currency
 
         Dim i As Long, j As Long, total As Currency
@@ -328,7 +328,7 @@ End Function
 Private Function RemoveLRU() As Boolean
 
         '**************************************************************
-        'Author: Juan MartÃ­n Sotuyo Dodero
+        'Author: Juan Martín Sotuyo Dodero
         'Last Modify Date: 3/06/2006
         'Removes the Least Recently Used surface to make some room for new ones
         '**************************************************************
@@ -374,15 +374,15 @@ ContinueFor:
 
 124     Debug.Print "Removida textura: index=" & LRUi & ", entrada=" & LRUj
 
-        ' Si no se encontrÃ³ nada vÃ¡lido
+        ' Si no se encontró nada válido
 126     If TexList(LRUi).surfaceCount = 0 Or LRUj = 0 Then
-128         Debug.Print "No se encontrÃ³ ninguna textura para liberar (RemoveLRU)"
+128         Debug.Print "No se encontró ninguna textura para liberar (RemoveLRU)"
             Exit Function
 
         End If
 
-        ' Guardar tamaÃ±o estimado antes de liberar la referencia COM.
-        ' Evitamos GetLevelDesc porque puede bloquearse con recursos invÃ¡lidos/perdidos.
+        ' Guardar tamaño estimado antes de liberar la referencia COM.
+        ' Evitamos GetLevelDesc porque puede bloquearse con recursos inválidos/perdidos.
 130     sizeLiberado = TexList(LRUi).SurfaceEntry(LRUj).Size
 132     Set TexList(LRUi).SurfaceEntry(LRUj).texture = Nothing
 134     TexList(LRUi).SurfaceEntry(LRUj).FileName = 0

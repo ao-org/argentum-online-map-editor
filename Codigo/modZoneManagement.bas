@@ -27,7 +27,7 @@ Attribute VB_Name = "modZoneManagement"
 
 Option Explicit
 
-' Enumeraci√≥n de Zonas - Mapeados como bits para BitArray
+' EnumeraciÛn de Zonas - Mapeados como bits para BitArray
 Public Enum E_Zone
     ZONE_NONE = 0
     ZONE_CAMPO = 1
@@ -45,12 +45,12 @@ Public Enum E_Zone
     ZONE_ABISMO = 4096
 End Enum
 
-' Cach√© privada para evitar conversiones repetidas
+' CachÈ privada para evitar conversiones repetidas
 Private m_ZoneCache As New Collection
 Private m_ZoneCacheLoaded As Boolean
 
 ''
-' Inicializa la cach√© de zonas (llamar una sola vez en startup)
+' Inicializa la cachÈ de zonas (llamar una sola vez en startup)
 '
 Public Sub InitializeZoneCache()
     
@@ -81,7 +81,7 @@ End Sub
 ' Convierte String de zona a BitArray (Long)
 ' Entrada: "CAMPO" -> Salida: 1 (ZONE_CAMPO)
 ' Entrada: "BOSQUE" -> Salida: 2 (ZONE_BOSQUE)
-' Soporta m√∫ltiples zonas: "CAMPO|BOSQUE" -> Salida: 3 (bitwise OR)
+' Soporta m˙ltiples zonas: "CAMPO|BOSQUE" -> Salida: 3 (bitwise OR)
 '
 ' @param zoneString Nombre de zona(s) en formato String
 ' @return BitArray comprimido en Long (flags binarios)
@@ -100,10 +100,10 @@ Public Function StringToZoneBitArray(ByVal zoneString As String) As Long
         Exit Function
     End If
     
-    ' Limpiar espacios y convertir a may√∫sculas
+    ' Limpiar espacios y convertir a may˙sculas
     zoneString = Trim(UCase(zoneString))
     
-    ' Soportar m√∫ltiples zonas separadas por | o ,
+    ' Soportar m˙ltiples zonas separadas por | o ,
     zones = Split(zoneString, "|")
     
     If UBound(zones) = 0 Then
@@ -129,7 +129,7 @@ End Function
 ''
 ' Convierte BitArray (Long) a String de zona legible
 ' Entrada: 1 -> Salida: "CAMPO"
-' Entrada: 3 -> Salida: "CAMPO|BOSQUE" (m√∫ltiples banderas)
+' Entrada: 3 -> Salida: "CAMPO|BOSQUE" (m˙ltiples banderas)
 '
 ' @param bitArray BitArray comprimido en Long
 ' @return Nombre de zona(s) en formato String
@@ -316,11 +316,11 @@ Public Function ZoneEnumToName(ByVal zoneEnum As E_Zone) As String
 End Function
 
 ''
-' Verifica si una zona espec√≠fica est√° activa en el BitArray
+' Verifica si una zona especÌfica est· activa en el BitArray
 '
 ' @param bitArray BitArray de zonas
 ' @param zoneEnum Zona a verificar
-' @return True si la zona est√° activa en el BitArray
+' @return True si la zona est· activa en el BitArray
 '
 Public Function IsZoneActive(ByVal bitArray As Long, ByVal zoneEnum As E_Zone) As Boolean
     
@@ -387,10 +387,10 @@ Public Function CountActivZones(ByVal bitArray As Long) As Integer
 End Function
 
 ''
-' Valida que una zona exista en el cat√°logo
+' Valida que una zona exista en el cat·logo
 '
 ' @param zoneName Nombre de zona a validar
-' @return True si la zona es v√°lida
+' @return True si la zona es v·lida
 '
 Public Function IsValidZone(ByVal zoneName As String) As Boolean
     

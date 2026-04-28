@@ -70,7 +70,7 @@ Public Sub CargarIndicesDeGraficos()
         #If Compresion = 1 Then
 
 106         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "Graficos.ini", Windows_Temp_Dir, ResourcesPassword, False) Then
-108             Err.Description = "Â¡No se puede cargar el archivo de recurso!"
+108             Err.Description = "¡No se puede cargar el archivo de recurso!"
 110             GoTo ErrorHandler
 
             End If
@@ -210,7 +210,7 @@ hErr:
         #If Compresion = 1 Then
 
 218         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "minimap.bin", Windows_Temp_Dir, False) Then
-220             Err.Description = "Â¡No se puede cargar el archivo de recursos (minimap.bin)!"
+220             Err.Description = "¡No se puede cargar el archivo de recursos (minimap.bin)!"
 222             GoTo ErrorHandler
 
             End If
@@ -261,7 +261,7 @@ Public Sub CargarIndicesDeGraficosIND()
         #If Compresion = 1 Then
 
 102         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "graficos.ind", Windows_Temp_Dir, False) Then
-104             Err.Description = "Â¡No se puede cargar el archivo de recurso!"
+104             Err.Description = "¡No se puede cargar el archivo de recurso!"
 106             GoTo ErrorHandler
 
             End If
@@ -358,7 +358,7 @@ Public Sub CargarIndicesDeGraficosIND()
         #If Compresion = 1 Then
 
 200         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "minimap.bin", Windows_Temp_Dir, False) Then
-202             Err.Description = "Â¡No se puede cargar el archivo de recursos (minimap.bin)!"
+202             Err.Description = "¡No se puede cargar el archivo de recursos (minimap.bin)!"
 204             GoTo ErrorHandler
 
             End If
@@ -402,7 +402,7 @@ Sub CargarMoldes()
         #If Compresion = 1 Then
 
 110         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "moldes.ini", Windows_Temp_Dir, False) Then
-112             Err.Description = "Â¡No se puede cargar el archivo de moldes.ini!"
+112             Err.Description = "¡No se puede cargar el archivo de moldes.ini!"
 114             MsgBox Err.Description
 
             End If
@@ -459,7 +459,7 @@ Public Sub CargarIndicesSuperficie()
         #If Compresion = 1 Then
 
 100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "indices.ini", Windows_Temp_Dir, False) Then
-102             Err.Description = "Â¡No se puede cargar el archivo de superficies (indices.ini)!"
+102             Err.Description = "¡No se puede cargar el archivo de superficies (indices.ini)!"
 104             GoTo ErrorHandler
 
             End If
@@ -572,7 +572,7 @@ Public Sub CargarIndicesTriggers()
         #If Compresion = 1 Then
 
 100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT", "triggers.ini", Windows_Temp_Dir, False) Then
-102             Err.Description = "Â¡No se puede cargar el archivo de triggers (triggers.ini)!"
+102             Err.Description = "¡No se puede cargar el archivo de triggers (triggers.ini)!"
 104             GoTo Fallo
 
             End If
@@ -644,7 +644,7 @@ Public Sub CargarIndicesDeCuerpos()
         #If Compresion = 1 Then
 
 102         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "cuerpos.dat", Windows_Temp_Dir, False) Then
-104             Err.Description = "Â¡No se puede cargar el archivo de cuerpos.dat!"
+104             Err.Description = "¡No se puede cargar el archivo de cuerpos.dat!"
 106             MsgBox Err.Description
 
             End If
@@ -767,7 +767,7 @@ Public Sub CargarIndicesDeCabezas()
         #If Compresion = 1 Then
 
 102         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "cabezas.ind", Windows_Temp_Dir, False) Then
-104             Err.Description = "Â¡No se puede cargar el archivo de Cabezas.ind!"
+104             Err.Description = "¡No se puede cargar el archivo de Cabezas.ind!"
 106             MsgBox Err.Description
 
             End If

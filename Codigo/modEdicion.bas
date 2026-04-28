@@ -782,7 +782,7 @@ Sub ModificarMapa(X As Integer, Y As Integer)
                 End If
 
                 ' Modificaciones para otros valores de grhindex
-                ' Agrega aquÃ­ las modificaciones correspondientes para cada valor de grhindex
+                ' Agrega aquí las modificaciones correspondientes para cada valor de grhindex
 580         Case Else
 
                 ' No se realizan modificaciones para otros valores de grhindex
