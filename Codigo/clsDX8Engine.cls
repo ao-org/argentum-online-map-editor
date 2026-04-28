@@ -48,7 +48,7 @@ Private Declare Function QueryPerformanceCounter Lib "kernel32" (lpPerformanceCo
 
 Public FPS                     As Integer
 
-Private FramesPerSecCounter    As Integer
+Private FramesPerSecCounter    As Long
 
 Private timerElapsedTime       As Single
 
