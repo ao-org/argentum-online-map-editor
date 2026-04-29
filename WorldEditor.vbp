@@ -16,6 +16,7 @@ Module=modDirectSound; Codigo\modDirectSound.bas
 Form=Codigo\frmMusica.frm
 Module=modGameIni; Codigo\modGameIni.bas
 Form=Codigo\frmConfigSup.frm
+Form=Codigo\frmEditarSuperficie.frm
 Form=Codigo\frmUnionAdyasente.frm
 Module=modPaneles; Codigo\modPaneles.bas
 Form=Codigo\frmInformes.frm
