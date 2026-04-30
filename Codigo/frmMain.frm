@@ -1028,6 +1028,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -4588,7 +4589,7 @@ Begin VB.Form FrmMain
          Caption         =   "Borrar bordes negros"
       End
       Begin VB.Menu abrirmapn 
-         Caption         =   "Abrir mapa N°"
+         Caption         =   "Abrir mapa Nro"
       End
       Begin VB.Menu vergraficoslistado 
          Caption         =   "Ver Graficos"
@@ -4604,22 +4605,6 @@ Begin VB.Form FrmMain
       End
       Begin VB.Menu desptranslados 
          Caption         =   "Desplazar Translados"
-      End
-      Begin VB.Menu mnuCapa1 
-         Caption         =   "Pegar solo capa 1"
-         Shortcut        =   ^{F1}
-      End
-      Begin VB.Menu mnuCapa2 
-         Caption         =   "Pegar solo capa 2"
-         Shortcut        =   ^{F2}
-      End
-      Begin VB.Menu mnuCapa3 
-         Caption         =   "Pegar solo capa 3"
-         Shortcut        =   ^{F3}
-      End
-      Begin VB.Menu mnuCapa4 
-         Caption         =   "Pegar solo capa 4"
-         Shortcut        =   ^{F4}
       End
    End
    Begin VB.Menu MiniMap_ 
@@ -4637,7 +4622,7 @@ Begin VB.Form FrmMain
          Caption         =   "Particulas"
       End
       Begin VB.Menu MiniMap_ndemapa 
-         Caption         =   "N° de mapa"
+         Caption         =   "Nro de mapa"
       End
       Begin VB.Menu Dibujarmini 
          Caption         =   "Dibujar"
