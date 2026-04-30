@@ -769,6 +769,7 @@ Set wsh = CreateObject("WScript.Shell")
     exitCode = proc.ExitCode
     ActualizarEstadoConBarra statusPath, iTick
     FrmMain.StatTxt.Text = "[Buscar grfico] Finalizado"
+    FrmMain.Caption = "WorldEditor - [Buscar grfico] Finalizado"
 
 If Dir(outPath) = "" Then
 106         MsgBox "El script termin (exit code=" & CStr(exitCode) & ") pero no gener el informe." & vbCrLf & _
@@ -872,17 +873,20 @@ Private Sub ActualizarEstadoConBarra(ByVal statusPath As String, ByRef iTick As 
 
         Dim estado As String
         Dim barra As String
+        Dim msg As String
 
 100     estado = LeerUltimaLinea(statusPath)
 102     barra = ConstruirBarraBusqueda(iTick)
+104     If LenB(estado) = 0 Then
+106         msg = "[Buscar grfico] Procesando " & barra
+            Else
+108         msg = "[Buscar grfico] " & estado & " " & barra
+            End If
 
         On Error Resume Next
-104     If LenB(estado) = 0 Then
-106         FrmMain.StatTxt.Text = "[Buscar grfico] " & barra
-            Else
-108         FrmMain.StatTxt.Text = "[Buscar grfico] " & estado & " " & barra
-            End If
-110     On Error GoTo 0
+110     FrmMain.StatTxt.Text = msg
+112     FrmMain.Caption = "WorldEditor - " & msg
+114     On Error GoTo 0
 
 End Sub
 
