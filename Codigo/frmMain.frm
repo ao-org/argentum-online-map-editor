@@ -4594,6 +4594,9 @@ Begin VB.Form FrmMain
       Begin VB.Menu vergraficoslistado 
          Caption         =   "Ver Graficos"
       End
+      Begin VB.Menu mnuBuscarGraficoEliminar 
+         Caption         =   "Buscar grfico para eliminar"
+      End
       Begin VB.Menu Ambientacones 
          Caption         =   "Ambientaciones"
       End
@@ -10107,5 +10110,28 @@ Sub CerrarProceso(ByVal nombreVentana As String)
 104         SendMessage hWnd, WM_CLOSE, 0, 0 ' Cierra la ventana del proceso
 
         End If
+
+End Sub
+
+
+Private Sub mnuBuscarGraficoEliminar_Click()
+
+        Dim valor As String
+        Dim graphicId As Long
+
+100     valor = InputBox("Ingrese el nmero de grfico base a validar:", "Buscar grfico para eliminar")
+102     If Len(Trim$(valor)) = 0 Then Exit Sub
+104     If Not IsNumeric(valor) Then
+106         MsgBox "Debe ingresar un nmero vlido.", vbExclamation
+            Exit Sub
+        End If
+
+108     graphicId = CLng(valor)
+110     If graphicId <= 0 Then
+112         MsgBox "El nmero debe ser mayor a cero.", vbExclamation
+            Exit Sub
+        End If
+
+114     Call BuscarReferenciasGrafico(graphicId)
 
 End Sub
