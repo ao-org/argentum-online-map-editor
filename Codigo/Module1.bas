@@ -13,7 +13,7 @@ Public Declare Function SetPixel Lib "gdi32" (ByVal hdc As Long, ByVal X As Long
 Public Function General_Field_Read(ByVal field_pos As Long, ByVal Text As String, ByVal delimiter As String) As String
 
         '*****************************************************************
-        'Author: Juan Martín Sotuyo Dodero
+        'Author: Juan MartÃ­n Sotuyo Dodero
         'Last Modify Date: 11/15/2004
         'Gets a field from a delimited string
         '*****************************************************************
@@ -224,7 +224,7 @@ Public Sub CargarParticulasBinary()
         'Coded by OneZero (onezero_ss@hotmail.com)
         'Last Modified: 6/4/03
         'Loads the Particles.ini file to the ComboBox
-        'Edited by Juan Martín Sotuyo Dodero to add speed and life
+        'Edited by Juan MartÃ­n Sotuyo Dodero to add speed and life
         '*************************************
         On Error GoTo CargarParticulasBinary_Err
 
@@ -250,7 +250,7 @@ Public Sub CargarParticulasBinary()
         #If Compresion = 1 Then
 
 102         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ind", Windows_Temp_Dir, False) Then
-104             Err.Description = "¡No se puede cargar el archivo de particles.ind!"
+104             Err.Description = "Â¡No se puede cargar el archivo de particles.ind!"
 106             MsgBox Err.Description
 
             End If
@@ -322,7 +322,7 @@ Public Sub CargarParticulas()
         'Coded by OneZero (onezero_ss@hotmail.com)
         'Last Modified: 6/4/03
         'Loads the Particles.ini file to the ComboBox
-        'Edited by Juan Martín Sotuyo Dodero to add speed and life
+        'Edited by Juan MartÃ­n Sotuyo Dodero to add speed and life
         '*************************************
         On Error GoTo CargarParticulas_Err
 
@@ -343,7 +343,7 @@ Public Sub CargarParticulas()
         #If Compresion = 1 Then
 
 100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ini", Windows_Temp_Dir, False) Then
-102             Err.Description = "¡No se puede cargar el archivo de particles.ini!"
+102             Err.Description = "Â¡No se puede cargar el archivo de particles.ini!"
 104             MsgBox Err.Description
 
             End If
@@ -523,11 +523,11 @@ Public Sub ConvertirTodosLosMapas()
 
             Dim r As VbMsgBoxResult
 
-102         r = MsgBox("? Python no está instalado o no está en el PATH. ¿Deseás abrir el sitio oficial para descargarlo?", vbYesNo + vbQuestion, "Instalar Python")
+102         r = MsgBox("? Python no estÃ¡ instalado o no estÃ¡ en el PATH. Â¿DeseÃ¡s abrir el sitio oficial para descargarlo?", vbYesNo + vbQuestion, "Instalar Python")
 
 104         If r = vbYes Then
 106             Shell "cmd /c start https://www.python.org/downloads/", vbNormalFocus
-108             MsgBox "Descargá e instalá Python, y luego volvé a ejecutar esta acción.", vbInformation
+108             MsgBox "DescargÃ¡ e instalÃ¡ Python, y luego volvÃ© a ejecutar esta acciÃ³n.", vbInformation
 
             End If
 
@@ -545,13 +545,13 @@ Public Sub ConvertirTodosLosMapas()
 
             Dim respuesta As VbMsgBoxResult
 
-116         respuesta = MsgBox("?? El módulo 'Pillow' de Python no está instalado. ¿Deseás instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
+116         respuesta = MsgBox("?? El mÃ³dulo 'Pillow' de Python no estÃ¡ instalado. Â¿DeseÃ¡s instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
 
 118         If respuesta = vbYes Then
 120             InstalarPillow
 
 122             If Not PillowDisponible() Then
-124                 MsgBox "? Falló la instalación de Pillow. Intentá hacerlo manualmente con: pip install pillow", vbCritical
+124                 MsgBox "? FallÃ³ la instalaciÃ³n de Pillow. IntentÃ¡ hacerlo manualmente con: pip install pillow", vbCritical
                     Exit Sub
 
                 End If
@@ -572,7 +572,7 @@ Public Sub ConvertirTodosLosMapas()
 
 End Sub
 
-' === Verifica si Python está en el PATH correctamente ===
+' === Verifica si Python estÃ¡ en el PATH correctamente ===
 Public Function PythonDisponible() As Boolean
 
         Dim objShell  As Object
@@ -609,13 +609,13 @@ Public Function PythonDisponible() As Boolean
 
 End Function
 
-' === Verifica si el script convertir_mapas.py está presente ===
+' === Verifica si el script convertir_mapas.py estÃ¡ presente ===
 Public Function ScriptExiste() As Boolean
 100     ScriptExiste = (Dir(App.Path & "\convertir_mapas.py") <> "")
 
 End Function
 
-' === Verifica si Pillow está instalado ===
+' === Verifica si Pillow estÃ¡ instalado ===
 Public Function PillowDisponible() As Boolean
 
         Dim objShell As Object
@@ -643,5 +643,287 @@ Public Sub InstalarPillow()
 102     objShell.Run "cmd /c pip install pillow", 1, True
 
         On Error GoTo 0
+
+End Sub
+
+
+Public Sub BuscarReferenciasGrafico(ByVal graphicId As Long)
+
+        Dim q As String
+        Dim scriptPath As String
+        Dim outPath As String
+        Dim cmd As String
+        Dim rutaGraficos As String
+        Dim rutaNpcs As String
+        Dim rutaCuerpos As String
+        Dim rutaObj As String
+        Dim rutaMapas As String
+        Dim statusPath As String
+        Dim errPath As String
+
+100     q = Chr$(34)
+102     scriptPath = App.Path & "\buscar_referencias_grafico.py"
+104     outPath = App.Path & "\grafico_referencias.txt"
+105     statusPath = App.Path & "\grafico_referencias.status.txt"
+106     errPath = App.Path & "\grafico_referencias.error.txt"
+
+107     If Dir(scriptPath) = "" Then
+108         MsgBox "No se encontr el script: " & scriptPath, vbExclamation
+            Exit Sub
+        End If
+
+110     If Not PythonDisponible() Then
+112         MsgBox "Python no est disponible en PATH.", vbExclamation
+            Exit Sub
+        End If
+
+114     rutaGraficos = ResolverPrimerArchivoExistente(Array( _
+            App.Path & "\..\Recurso\init\graficos.ini", _
+            App.Path & "\..\Recursos\init\graficos.ini"))
+
+116     rutaNpcs = ResolverPrimerArchivoExistente(Array( _
+            App.Path & "\..\Recurso\dat\npcs.dat", _
+            App.Path & "\..\Recursos\dat\npcs.dat"))
+
+118     rutaCuerpos = ResolverPrimerArchivoExistente(Array( _
+            App.Path & "\..\Recurso\init\cuerpos.dat", _
+            App.Path & "\..\Recursos\init\cuerpos.dat", _
+            App.Path & "\..\Recurso\dat\cuerpos.dat", _
+            App.Path & "\..\Recursos\dat\cuerpos.dat"))
+
+120     rutaObj = ResolverPrimerArchivoExistente(Array( _
+            App.Path & "\..\Recurso\dat\obj.dat", _
+            App.Path & "\..\Recursos\dat\obj.dat"))
+
+122     rutaMapas = ResolverPrimerCarpetaExistente(Array( _
+            App.Path & "\..\Recurso\Mapas", _
+            App.Path & "\..\Recursos\Mapas", _
+            App.Path & "\..\Recurso\dat\mapas", _
+            App.Path & "\..\Recursos\dat\mapas"))
+
+124     If LenB(rutaGraficos) = 0 Or LenB(rutaNpcs) = 0 Or LenB(rutaCuerpos) = 0 Or LenB(rutaObj) = 0 Or LenB(rutaMapas) = 0 Then
+126         MsgBox "No se pudieron resolver todas las rutas de datos (Recurso/Recursos, init/dat/mapas).", vbExclamation
+            Exit Sub
+        End If
+
+cmd = "pythonw " & q & scriptPath & q & " " & CStr(graphicId) & _
+              " --graficos " & q & rutaGraficos & q & _
+              " --npcs " & q & rutaNpcs & q & _
+              " --cuerpos " & q & rutaCuerpos & q & _
+              " --obj " & q & rutaObj & q & _
+              " --mapas " & q & rutaMapas & q & _
+              " --out " & q & outPath & q & _
+              " --status " & q & statusPath & q
+
+MsgBox "Procesando bsqueda de referencias. Esto puede tardar unos segundos...", vbInformation, "Buscar grfico"
+EjecutarBusquedaGrafico cmd, outPath, statusPath, errPath
+
+End Sub
+
+Private Function ResolverPrimerArchivoExistente(ByVal rutas As Variant) As String
+        Dim i As Long
+
+100     For i = LBound(rutas) To UBound(rutas)
+102         If Dir(CStr(rutas(i))) <> "" Then
+104             ResolverPrimerArchivoExistente = CStr(rutas(i))
+106             Exit Function
+            End If
+108     Next i
+
+End Function
+
+Private Function ResolverPrimerCarpetaExistente(ByVal rutas As Variant) As String
+        Dim i As Long
+
+100     For i = LBound(rutas) To UBound(rutas)
+102         If Dir(CStr(rutas(i)), vbDirectory) <> "" Then
+104             ResolverPrimerCarpetaExistente = CStr(rutas(i))
+106             Exit Function
+            End If
+108     Next i
+
+End Function
+
+Private Sub EjecutarBusquedaGrafico(ByVal cmd As String, ByVal outPath As String, ByVal statusPath As String, ByVal errPath As String)
+
+        Dim wsh As Object
+        Dim proc As Object
+        Dim exitCode As Long
+        Dim resumen As String
+        Dim iTick As Long
+
+Set wsh = CreateObject("WScript.Shell")
+102     Set proc = wsh.Exec(cmd)
+
+    Do While proc.Status = 0
+        If Not proc.StdOut.AtEndOfStream Then proc.StdOut.ReadAll
+        If Not proc.StdErr.AtEndOfStream Then proc.StdErr.ReadAll
+        ActualizarEstadoConBarra statusPath, iTick
+        DoEvents
+        Sleep 150
+    Loop
+
+    If Not proc.StdOut.AtEndOfStream Then proc.StdOut.ReadAll
+    If Not proc.StdErr.AtEndOfStream Then proc.StdErr.ReadAll
+
+    exitCode = proc.ExitCode
+    ActualizarEstadoConBarra statusPath, iTick
+    FrmMain.StatTxt.Text = "[Buscar grfico] Finalizado"
+    FrmMain.Caption = "WorldEditor - [Buscar grfico] Finalizado"
+
+If Dir(outPath) = "" Then
+106         MsgBox "El script termin (exit code=" & CStr(exitCode) & ") pero no gener el informe." & vbCrLf & _
+                "Revise la consola para ver errores.", vbExclamation, "Buscar grfico"
+            Exit Sub
+        End If
+
+resumen = LeerResumenBusqueda(outPath)
+110     MsgBox "Anlisis finalizado (exit code=" & CStr(exitCode) & ")." & vbCrLf & resumen, vbInformation, "Buscar grfico"
+Shell "notepad.exe " & Chr$(34) & outPath & Chr$(34), vbNormalFocus
+
+End Sub
+
+Private Function LeerResumenBusqueda(ByVal outPath As String) As String
+
+        Dim f As Integer
+        Dim linea As String
+
+100     On Error GoTo LeerResumenBusqueda_Err
+f = FreeFile
+104     Open outPath For Input As #f
+Do While Not EOF(f)
+    Line Input #f, linea
+110         If InStr(1, linea, "Resultado:", vbTextCompare) > 0 Then
+112             LeerResumenBusqueda = linea
+114             Exit Do
+            End If
+116     Loop
+118     Close #f
+120     If LenB(LeerResumenBusqueda) = 0 Then LeerResumenBusqueda = "No se encontr lnea de resultado en el informe."
+122     Exit Function
+
+LeerResumenBusqueda_Err:
+124     LeerResumenBusqueda = "No se pudo leer el resumen del informe."
+
+End Function
+
+Private Sub ActualizarEstadoBusqueda(ByVal statusPath As String)
+
+        Dim estado As String
+
+estado = LeerUltimaLinea(statusPath)
+If LenB(estado) = 0 Then Exit Sub
+
+        On Error Resume Next
+FrmMain.StatTxt.Text = "[Buscar grfico] " & estado
+FrmMain.Caption = "WorldEditor - " & estado
+        On Error GoTo 0
+
+End Sub
+
+Private Function LeerUltimaLinea(ByVal filePath As String) As String
+
+        Dim f As Integer
+        Dim linea As String
+
+If Dir(filePath) = "" Then Exit Function
+f = FreeFile
+Open filePath For Input As #f
+Do While Not EOF(f)
+    Line Input #f, linea
+    If LenB(linea) <> 0 Then LeerUltimaLinea = linea
+Loop
+Close #f
+
+End Function
+
+
+Private Function LeerResumenError(ByVal errPath As String) As String
+
+        Dim f As Integer
+        Dim linea As String
+
+100     On Error GoTo LeerResumenError_Err
+102     If Dir(errPath) = "" Then
+104         LeerResumenError = "Sin detalle de error (archivo no generado)."
+106         Exit Function
+        End If
+
+108     f = FreeFile
+110     Open errPath For Input As #f
+112     Do While Not EOF(f)
+114         Line Input #f, linea
+116         If LenB(Trim$(linea)) <> 0 Then
+118             LeerResumenError = linea
+120             Exit Do
+            End If
+122     Loop
+124     Close #f
+
+126     If LenB(LeerResumenError) = 0 Then LeerResumenError = "Sin detalle de error en stderr."
+128     Exit Function
+
+LeerResumenError_Err:
+130     LeerResumenError = "No se pudo leer el archivo de error."
+
+End Function
+
+
+Private Sub ActualizarEstadoConBarra(ByVal statusPath As String, ByRef iTick As Long)
+
+        Dim estado As String
+        Dim barra As String
+        Dim msg As String
+
+100     estado = LeerUltimaLinea(statusPath)
+102     barra = ConstruirBarraBusqueda(iTick)
+104     If LenB(estado) = 0 Then
+106         msg = "[Buscar grfico] Procesando " & barra
+            Else
+108         msg = "[Buscar grfico] " & estado & " " & barra
+            End If
+
+        On Error Resume Next
+110     AjustarContrasteStatTxt
+112     FrmMain.StatTxt.Text = msg
+114     FrmMain.Caption = "WorldEditor - " & msg
+116     On Error GoTo 0
+
+End Sub
+
+Private Function ConstruirBarraBusqueda(ByRef iTick As Long) As String
+
+        Dim ancho As Long
+        Dim llenos As Long
+
+100     ancho = 20
+102     iTick = iTick + 1
+104     llenos = (iTick Mod (ancho + 1))
+106     ConstruirBarraBusqueda = "[" & String$(llenos, "=") & String$(ancho - llenos, ".") & "]"
+
+End Function
+
+
+Private Sub AnimarBarraBusqueda(ByRef iTick As Long)
+
+    'Deprecated: se mantiene por compatibilidad.
+    Dim dummy As String
+    dummy = ConstruirBarraBusqueda(iTick)
+
+End Sub
+
+
+Private Sub AjustarContrasteStatTxt()
+
+        Dim bg As Long
+
+100     bg = FrmMain.StatTxt.BackColor
+
+        ' Si fondo es oscuro, usar texto claro; si no, texto oscuro.
+102     If bg = vbBlack Or bg = &H0& Or bg = &H80000008 Then
+104         FrmMain.StatTxt.ForeColor = vbWhite
+        Else
+106         FrmMain.StatTxt.ForeColor = vbBlack
+        End If
 
 End Sub
