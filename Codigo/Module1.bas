@@ -13,7 +13,7 @@ Public Declare Function SetPixel Lib "gdi32" (ByVal hdc As Long, ByVal X As Long
 Public Function General_Field_Read(ByVal field_pos As Long, ByVal Text As String, ByVal delimiter As String) As String
 
         '*****************************************************************
-        'Author: Juan Martín Sotuyo Dodero
+        'Author: Juan Martn Sotuyo Dodero
         'Last Modify Date: 11/15/2004
         'Gets a field from a delimited string
         '*****************************************************************
@@ -224,7 +224,7 @@ Public Sub CargarParticulasBinary()
         'Coded by OneZero (onezero_ss@hotmail.com)
         'Last Modified: 6/4/03
         'Loads the Particles.ini file to the ComboBox
-        'Edited by Juan Martín Sotuyo Dodero to add speed and life
+        'Edited by Juan Martn Sotuyo Dodero to add speed and life
         '*************************************
         On Error GoTo CargarParticulasBinary_Err
 
@@ -250,7 +250,7 @@ Public Sub CargarParticulasBinary()
         #If Compresion = 1 Then
 
 102         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ind", Windows_Temp_Dir, False) Then
-104             Err.Description = "¡No se puede cargar el archivo de particles.ind!"
+104             Err.Description = "No se puede cargar el archivo de particles.ind!"
 106             MsgBox Err.Description
 
             End If
@@ -322,7 +322,7 @@ Public Sub CargarParticulas()
         'Coded by OneZero (onezero_ss@hotmail.com)
         'Last Modified: 6/4/03
         'Loads the Particles.ini file to the ComboBox
-        'Edited by Juan Martín Sotuyo Dodero to add speed and life
+        'Edited by Juan Martn Sotuyo Dodero to add speed and life
         '*************************************
         On Error GoTo CargarParticulas_Err
 
@@ -343,7 +343,7 @@ Public Sub CargarParticulas()
         #If Compresion = 1 Then
 
 100         If Not Extract_File(Scripts, App.Path & "\..\Recursos\OUTPUT\", "particles.ini", Windows_Temp_Dir, False) Then
-102             Err.Description = "¡No se puede cargar el archivo de particles.ini!"
+102             Err.Description = "No se puede cargar el archivo de particles.ini!"
 104             MsgBox Err.Description
 
             End If
@@ -523,11 +523,11 @@ Public Sub ConvertirTodosLosMapas()
 
             Dim r As VbMsgBoxResult
 
-102         r = MsgBox("? Python no está instalado o no está en el PATH. ¿Deseás abrir el sitio oficial para descargarlo?", vbYesNo + vbQuestion, "Instalar Python")
+102         r = MsgBox("? Python no est instalado o no est en el PATH. Deses abrir el sitio oficial para descargarlo?", vbYesNo + vbQuestion, "Instalar Python")
 
 104         If r = vbYes Then
 106             Shell "cmd /c start https://www.python.org/downloads/", vbNormalFocus
-108             MsgBox "Descargá e instalá Python, y luego volvé a ejecutar esta acción.", vbInformation
+108             MsgBox "Descarg e instal Python, y luego volv a ejecutar esta accin.", vbInformation
 
             End If
 
@@ -545,13 +545,13 @@ Public Sub ConvertirTodosLosMapas()
 
             Dim respuesta As VbMsgBoxResult
 
-116         respuesta = MsgBox("?? El módulo 'Pillow' de Python no está instalado. ¿Deseás instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
+116         respuesta = MsgBox("?? El mdulo 'Pillow' de Python no est instalado. Deses instalarlo ahora?", vbYesNo + vbQuestion, "Instalar Pillow")
 
 118         If respuesta = vbYes Then
 120             InstalarPillow
 
 122             If Not PillowDisponible() Then
-124                 MsgBox "? Falló la instalación de Pillow. Intentá hacerlo manualmente con: pip install pillow", vbCritical
+124                 MsgBox "? Fall la instalacin de Pillow. Intent hacerlo manualmente con: pip install pillow", vbCritical
                     Exit Sub
 
                 End If
@@ -572,7 +572,7 @@ Public Sub ConvertirTodosLosMapas()
 
 End Sub
 
-' === Verifica si Python está en el PATH correctamente ===
+' === Verifica si Python est en el PATH correctamente ===
 Public Function PythonDisponible() As Boolean
 
         Dim objShell  As Object
@@ -609,13 +609,13 @@ Public Function PythonDisponible() As Boolean
 
 End Function
 
-' === Verifica si el script convertir_mapas.py está presente ===
+' === Verifica si el script convertir_mapas.py est presente ===
 Public Function ScriptExiste() As Boolean
 100     ScriptExiste = (Dir(App.Path & "\convertir_mapas.py") <> "")
 
 End Function
 
-' === Verifica si Pillow está instalado ===
+' === Verifica si Pillow est instalado ===
 Public Function PillowDisponible() As Boolean
 
         Dim objShell As Object

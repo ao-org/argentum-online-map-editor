@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin VB.Form frmRemplazo 
    BorderStyle     =   1  'Fixed Single
-   Caption         =   "Reemplazo de gráficos"
+   Caption         =   "Reemplazo de grficos"
    ClientHeight    =   4980
    ClientLeft      =   9345
    ClientTop       =   6180
@@ -107,7 +107,7 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Gráfico"
+         Caption         =   "Grfico"
          Height          =   270
          Index           =   4
          Left            =   2040
@@ -419,7 +419,7 @@ Begin VB.Form frmRemplazo
       Top             =   120
       Width           =   4095
       Begin VB.OptionButton OptRemplazarGrafico 
-         Caption         =   "Reemplazar X Gráfico"
+         Caption         =   "Reemplazar X Grfico"
          Height          =   255
          Left            =   1800
          TabIndex        =   49
@@ -503,7 +503,7 @@ Begin VB.Form frmRemplazo
       End
    End
    Begin VB.Frame FraObjetos 
-      Caption         =   "Gráfico"
+      Caption         =   "Grfico"
       Height          =   1335
       Index           =   0
       Left            =   120
@@ -511,7 +511,7 @@ Begin VB.Form frmRemplazo
       Top             =   120
       Width           =   4455
       Begin VB.CheckBox SameGrh 
-         Caption         =   "Mismo gráfico"
+         Caption         =   "Mismo grfico"
          Height          =   255
          Left            =   2520
          TabIndex        =   28
@@ -594,7 +594,7 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Gráfico"
+         Caption         =   "Grfico"
          Height          =   195
          Index           =   0
          Left            =   120
@@ -811,7 +811,7 @@ Private Sub Reemplazar_Click(index As Integer)
 122             changeabletext = " reemplazar "
             End If
 
-124         If MsgBox("¿Está seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o Búsqueda") = vbYes Then
+124         If MsgBox("Est seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o Bsqueda") = vbYes Then
 
                 Dim filename As String
 
@@ -819,7 +819,7 @@ Private Sub Reemplazar_Click(index As Integer)
 
 128             If FileExist(filename, vbArchive) = False Then
 130                 Unload Me
-132                 MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+132                 MsgBox "Primero abre algn mapa de la carpeta a convertir.", vbOKOnly, "Error"
                     Exit Sub
 
                 End If
@@ -841,7 +841,7 @@ Private Sub Reemplazar_Click(index As Integer)
 
 ReportFileInUse:
 144     If fileNum <> 0 Then Close #fileNum
-146     MsgBox "No se pudo preparar el archivo de informe. Verifique que no esté en uso.", vbExclamation, "Archivo de informe"
+146     MsgBox "No se pudo preparar el archivo de informe. Verifique que no est en uso.", vbExclamation, "Archivo de informe"
 
 End Sub
 
@@ -861,7 +861,7 @@ End Sub
 '
 '    ' Verificar si el archivo de informe existe
 '    If Dir(informeFilePath) = "" Then
-'        MsgBox "No se encontró el archivo Informes.txt.", vbExclamation, "Error"
+'        MsgBox "No se encontr el archivo Informes.txt.", vbExclamation, "Error"
 '        Exit Sub
 '    End If
 '
@@ -879,21 +879,21 @@ End Sub
 '    Open csvFilePath For Output As #csvFileNum
 '
 '    ' Escribir el encabezado en el archivo CSV
-'      encabezado = "Mapa, Posición X,Posición Y, NPC, Exp/HP,Factor, Valores, Exp/Oro,Factor, Valores, Nombre del NPC, Resultado"
+'      encabezado = "Mapa, Posicin X,Posicin Y, NPC, Exp/HP,Factor, Valores, Exp/Oro,Factor, Valores, Nombre del NPC, Resultado"
 '
 '    Print #csvFileNum, encabezado
 '
-'    ' Leer el archivo de informe línea por línea
+'    ' Leer el archivo de informe lnea por lnea
 '    Do While Not EOF(informeFileNum)
 '        Line Input #informeFileNum, linea
 '
-'        ' Separar la línea por ";"
+'        ' Separar la lnea por ";"
 '        columnas = Split(linea, ";")
 '
 '        ' Recorrer las columnas y escribirlas en el CSV, separadas por comas
 '        For i = LBound(columnas) To UBound(columnas)
 '            If i = UBound(columnas) Then
-'                ' Si es la última columna, no agregar la coma al final
+'                ' Si es la ltima columna, no agregar la coma al final
 '                Print #csvFileNum, columnas(i);
 '            Else
 '                ' Agregar la coma entre columnas
@@ -901,7 +901,7 @@ End Sub
 '            End If
 '        Next i
 '
-'        ' Agregar una nueva línea en el archivo CSV
+'        ' Agregar una nueva lnea en el archivo CSV
 '        Print #csvFileNum,
 '
 '    Loop
@@ -910,7 +910,7 @@ End Sub
 '    Close #informeFileNum
 ''    Close #csvFileNum
 ''
-''    ' Llamar a la función para abrir y agregar filtros en Excel
+''    ' Llamar a la funcin para abrir y agregar filtros en Excel
 ''    AbrirCSVConFiltros csvFilePath
 ''
 '    MsgBox "Informe convertido a CSV correctamente y abierto en Excel con filtros.", vbInformation, "Proceso completado"
@@ -929,19 +929,19 @@ End Sub
 '    ' Abrir el archivo CSV en Excel
 '    Set xlBook = xlApp.Workbooks.Open(csvFilePath)
 '
-'    ' Seleccionar la primera hoja de cálculo
+'    ' Seleccionar la primera hoja de clculo
 '    Set xlSheet = xlBook.Sheets(1)
 '
 '    ' Agregar filtros a las columnas (1:7 cubre desde la columna A hasta G, ajustar si es necesario)
 '    xlSheet.Rows("1:1").AutoFilter
 '
 '    ' Guardar el archivo como un archivo de Excel (.xlsx)
-'    xlBook.SaveAs Replace(csvFilePath, ".csv", ".xlsx"), 51 ' 51 es el código para XLSX
+'    xlBook.SaveAs Replace(csvFilePath, ".csv", ".xlsx"), 51 ' 51 es el cdigo para XLSX
 '
 '    ' Cerrar el libro de Excel
 '    xlBook.Close SaveChanges:=True
 '
-'    ' Cerrar la aplicación de Excel
+'    ' Cerrar la aplicacin de Excel
 ''    xlApp.Quit
 '
 '    ' Liberar los objetos
@@ -1102,7 +1102,7 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
 142                                 MapInfo.Changed = 1
 144                                 Call InitGrh(.Graphic(3), valueTo)
 146                                 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                            " X=" & X & ", Y= " & Y & ", Se reemplaza el gráfico = " & valueFrom & " por el " & valueTo
+                                            " X=" & X & ", Y= " & Y & ", Se reemplaza el grfico = " & valueFrom & " por el " & valueTo
                                 End If
                             Else
 148                             .Graphic(3).grhindex = 0
@@ -1110,7 +1110,7 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
 152                             .Blocked = 0
 154                             MapInfo.Changed = 1
 156                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                        " X=" & X & ", Y= " & Y & ", Se quitó el objeto = " & valueFrom
+                                        " X=" & X & ", Y= " & Y & ", Se quit el objeto = " & valueFrom
                             End If
 
 158                         If OptRemplazarObjeto.value = True Then
@@ -1151,7 +1151,7 @@ Private Sub ShowInvalidObjectMessage(ByVal objectIndex As Long, ByVal fieldDescr
 
         Dim message As String
 
-100     message = "El valor ingresado en " & fieldDescription & " (#" & objectIndex & ") no corresponde a ningún objeto cargado." & _
+100     message = "El valor ingresado en " & fieldDescription & " (#" & objectIndex & ") no corresponde a ningn objeto cargado." & _
                 vbCrLf & "Verifique los datos del archivo OBJ.dat."
 
 102     MsgBox message, vbExclamation, "Objeto inexistente"
@@ -1254,7 +1254,7 @@ Private Sub ReplaceNpcs(ByVal reportFileNum As Integer)
                     End If
 
 172                 If .npcIndex = valueFrom And .npcIndex <> 0 Then
-174                     Print #reportFileNum, "NPC buscado Nº " & valueFrom & "  Nombre " & NpcData(.npcIndex).name & ". Se encuentra en el " & _
+174                     Print #reportFileNum, "NPC buscado N " & valueFrom & "  Nombre " & NpcData(.npcIndex).name & ". Se encuentra en el " & _
                                 FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & Y
                     End If
 
@@ -1283,12 +1283,12 @@ Private Sub ReplaceTriggers(ByVal reportFileNum As Integer, ByVal BordeX As Inte
 110                 If .Trigger = valueFrom Then
 112                     If ReportOnly.value = vbChecked Then
 114                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & X & ", Y=" & Y & ", Triggers del gráfico " & valueFrom & " es " & .Trigger
+                                    " X=" & X & ", Y=" & Y & ", Triggers del grfico " & valueFrom & " es " & .Trigger
                         Else
 116                         .Trigger = valueTo
 118                         MapInfo.Changed = 1
 120                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & X & ", Y=" & Y & ", Triggers del gráfico " & valueFrom & " se cambió a " & valueTo
+                                    " X=" & X & ", Y=" & Y & ", Triggers del grfico " & valueFrom & " se cambi a " & valueTo
                         End If
                     End If
 
@@ -1319,12 +1319,12 @@ Private Sub AssignTriggerToGraphic(ByVal reportFileNum As Integer, ByVal BordeX 
 112                 If .Graphic(layerFrom).grhindex = valueFrom Then
 114                     If ReportOnly.value = vbChecked Then
 116                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & X & ", Y=" & Y & ", Triggers del gráfico " & valueFrom & " es " & .Trigger
+                                    " X=" & X & ", Y=" & Y & ", Triggers del grfico " & valueFrom & " es " & .Trigger
                         Else
 118                         .Trigger = valueTo
 120                         MapInfo.Changed = 1
 122                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & X & ", Y=" & Y & ", Triggers del gráfico " & valueFrom & " se cambió a " & valueTo
+                                    " X=" & X & ", Y=" & Y & ", Triggers del grfico " & valueFrom & " se cambi a " & valueTo
                         End If
                     End If
 
@@ -1352,12 +1352,12 @@ Private Sub ReplaceBlocks(ByVal reportFileNum As Integer, ByVal BordeX As Intege
 
 110                 If .Graphic(layerFrom).grhindex = valueFrom Then
 112                     If ReportOnly.value = vbChecked Then
-114                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & Y & ", Bloqueo encontrado en el gráfico " & _
+114                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & Y & ", Bloqueo encontrado en el grfico " & _
                                     valueFrom & " es " & .Blocked
                         Else
 116                         .Blocked = Val(txtNumBloq.Text)
 118                         MapInfo.Changed = 1
-120                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & Y & ", Bloqueo del gráfico " & valueFrom & _
+120                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & Y & ", Bloqueo del grfico " & valueFrom & _
                                     " Se cambia a  " & txtNumBloq.Text
                         End If
                     End If
