@@ -782,7 +782,7 @@ Sub ModificarMapa(X As Integer, Y As Integer)
                 End If
 
                 ' Modificaciones para otros valores de grhindex
-                ' Agrega aquí las modificaciones correspondientes para cada valor de grhindex
+                ' Agrega aquÃ­ las modificaciones correspondientes para cada valor de grhindex
 580         Case Else
 
                 ' No se realizan modificaciones para otros valores de grhindex
@@ -1536,6 +1536,8 @@ End Sub
 ' @param tX Especifica la posicion X en el mapa
 ' @param tY Especifica la posicion Y en el mapa
 Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer As Boolean = True)
+
+        If Working Then Exit Sub
 
         '*************************************************
         'Author: ^[GS]^
