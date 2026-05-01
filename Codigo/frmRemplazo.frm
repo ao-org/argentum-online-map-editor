@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin VB.Form frmRemplazo 
    BorderStyle     =   1  'Fixed Single
-   Caption         =   "Reemplazo de gráficos"
+   Caption         =   "Reemplazo de grÃ¡ficos"
    ClientHeight    =   4980
    ClientLeft      =   9345
    ClientTop       =   6180
@@ -107,7 +107,7 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Gráfico"
+         Caption         =   "GrÃ¡fico"
          Height          =   270
          Index           =   4
          Left            =   2040
@@ -236,6 +236,31 @@ Begin VB.Form frmRemplazo
       TabIndex        =   29
       Top             =   4080
       Width           =   1575
+   End
+   Begin WorldEditor.lvButtons_H btnVerInforme 
+      Height          =   375
+      Left            =   6720
+      TabIndex        =   48
+      Top             =   4440
+      Width           =   2055
+      _ExtentX        =   3625
+      _ExtentY        =   661
+      Caption         =   "Leer informe"
+      CapAlign        =   2
+      BackStyle       =   2
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      cGradient       =   0
+      Mode            =   0
+      Value           =   0   'False
+      cBack           =   -2147483633
    End
    Begin VB.Frame Frame1 
       Caption         =   "Triggers"
@@ -394,7 +419,7 @@ Begin VB.Form frmRemplazo
       Top             =   120
       Width           =   4095
       Begin VB.OptionButton OptRemplazarGrafico 
-         Caption         =   "Reemplazar X Gráfico"
+         Caption         =   "Reemplazar X GrÃ¡fico"
          Height          =   255
          Left            =   1800
          TabIndex        =   49
@@ -478,7 +503,7 @@ Begin VB.Form frmRemplazo
       End
    End
    Begin VB.Frame FraObjetos 
-      Caption         =   "Gráfico"
+      Caption         =   "GrÃ¡fico"
       Height          =   1335
       Index           =   0
       Left            =   120
@@ -486,7 +511,7 @@ Begin VB.Form frmRemplazo
       Top             =   120
       Width           =   4455
       Begin VB.CheckBox SameGrh 
-         Caption         =   "Mismo gráfico"
+         Caption         =   "Mismo grÃ¡fico"
          Height          =   255
          Left            =   2520
          TabIndex        =   28
@@ -569,7 +594,7 @@ Begin VB.Form frmRemplazo
       Begin VB.Label lblGrafico 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
-         Caption         =   "Gráfico"
+         Caption         =   "GrÃ¡fico"
          Height          =   195
          Index           =   0
          Left            =   120
@@ -625,7 +650,7 @@ End Sub
 
 Private Function GetReportFilePath() As String
 
-100     GetReportFilePath = App.Path & "\..\WE2024\Informes.txt"
+100     GetReportFilePath = App.Path & "\Informes.txt"
 
 End Function
 
@@ -646,6 +671,30 @@ Private Sub CloseReportFile(ByRef fileNum As Integer)
 102         Close #fileNum
 104         fileNum = 0
         End If
+
+End Sub
+
+Private Sub btnVerInforme_Click()
+
+        Dim reportPath As String
+        Dim commandLine As String
+
+100     reportPath = GetReportFilePath()
+
+102     If Dir(reportPath) = vbNullString Then
+104         MsgBox "No existe el archivo de informe todavia: " & reportPath, vbExclamation, "Leer informe"
+            Exit Sub
+        End If
+
+106     If LenB(Dir("C:\Program Files\Notepad++\notepad++.exe")) > 0 Then
+108         commandLine = Chr$(34) & "C:\Program Files\Notepad++\notepad++.exe" & Chr$(34) & " " & Chr$(34) & reportPath & Chr$(34)
+110     ElseIf LenB(Dir("C:\Program Files (x86)\Notepad++\notepad++.exe")) > 0 Then
+112         commandLine = Chr$(34) & "C:\Program Files (x86)\Notepad++\notepad++.exe" & Chr$(34) & " " & Chr$(34) & reportPath & Chr$(34)
+        Else
+114         commandLine = "notepad.exe " & Chr$(34) & reportPath & Chr$(34)
+        End If
+
+116     Call Shell(commandLine, vbNormalFocus)
 
 End Sub
 
@@ -762,7 +811,7 @@ Private Sub Reemplazar_Click(Index As Integer)
 122             changeabletext = " reemplazar "
             End If
 
-124         If MsgBox("¿Está seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o Búsqueda") = vbYes Then
+124         If MsgBox("Â¿EstÃ¡ seguro que desea" & changeabletext & "en todos los mapas?", vbYesNo, "Reemplazar o BÃºsqueda") = vbYes Then
 
                 Dim FileName As String
 
@@ -770,7 +819,7 @@ Private Sub Reemplazar_Click(Index As Integer)
 
 128             If FileExist(FileName, vbArchive) = False Then
 130                 Unload Me
-132                 MsgBox "Primero abre algún mapa de la carpeta a convertir.", vbOKOnly, "Error"
+132                 MsgBox "Primero abre algÃºn mapa de la carpeta a convertir.", vbOKOnly, "Error"
                     Exit Sub
 
                 End If
@@ -792,7 +841,7 @@ Private Sub Reemplazar_Click(Index As Integer)
 
 ReportFileInUse:
 144     If fileNum <> 0 Then Close #fileNum
-146     MsgBox "No se pudo preparar el archivo de informe. Verifique que no esté en uso.", vbExclamation, "Archivo de informe"
+146     MsgBox "No se pudo preparar el archivo de informe. Verifique que no estÃ© en uso.", vbExclamation, "Archivo de informe"
 
 End Sub
 
@@ -812,7 +861,7 @@ End Sub
 '
 '    ' Verificar si el archivo de informe existe
 '    If Dir(informeFilePath) = "" Then
-'        MsgBox "No se encontró el archivo Informes.txt.", vbExclamation, "Error"
+'        MsgBox "No se encontrÃ³ el archivo Informes.txt.", vbExclamation, "Error"
 '        Exit Sub
 '    End If
 '
@@ -830,21 +879,21 @@ End Sub
 '    Open csvFilePath For Output As #csvFileNum
 '
 '    ' Escribir el encabezado en el archivo CSV
-'      encabezado = "Mapa, Posición X,Posición Y, NPC, Exp/HP,Factor, Valores, Exp/Oro,Factor, Valores, Nombre del NPC, Resultado"
+'      encabezado = "Mapa, PosiciÃ³n X,PosiciÃ³n Y, NPC, Exp/HP,Factor, Valores, Exp/Oro,Factor, Valores, Nombre del NPC, Resultado"
 '
 '    Print #csvFileNum, encabezado
 '
-'    ' Leer el archivo de informe línea por línea
+'    ' Leer el archivo de informe lÃ­nea por lÃ­nea
 '    Do While Not EOF(informeFileNum)
 '        Line Input #informeFileNum, linea
 '
-'        ' Separar la línea por ";"
+'        ' Separar la lÃ­nea por ";"
 '        columnas = Split(linea, ";")
 '
 '        ' Recorrer las columnas y escribirlas en el CSV, separadas por comas
 '        For i = LBound(columnas) To UBound(columnas)
 '            If i = UBound(columnas) Then
-'                ' Si es la última columna, no agregar la coma al final
+'                ' Si es la Ãºltima columna, no agregar la coma al final
 '                Print #csvFileNum, columnas(i);
 '            Else
 '                ' Agregar la coma entre columnas
@@ -852,7 +901,7 @@ End Sub
 '            End If
 '        Next i
 '
-'        ' Agregar una nueva línea en el archivo CSV
+'        ' Agregar una nueva lÃ­nea en el archivo CSV
 '        Print #csvFileNum,
 '
 '    Loop
@@ -861,7 +910,7 @@ End Sub
 '    Close #informeFileNum
 ''    Close #csvFileNum
 ''
-''    ' Llamar a la función para abrir y agregar filtros en Excel
+''    ' Llamar a la funciÃ³n para abrir y agregar filtros en Excel
 ''    AbrirCSVConFiltros csvFilePath
 ''
 '    MsgBox "Informe convertido a CSV correctamente y abierto en Excel con filtros.", vbInformation, "Proceso completado"
@@ -880,19 +929,19 @@ End Sub
 '    ' Abrir el archivo CSV en Excel
 '    Set xlBook = xlApp.Workbooks.Open(csvFilePath)
 '
-'    ' Seleccionar la primera hoja de cálculo
+'    ' Seleccionar la primera hoja de cÃ¡lculo
 '    Set xlSheet = xlBook.Sheets(1)
 '
 '    ' Agregar filtros a las columnas (1:7 cubre desde la columna A hasta G, ajustar si es necesario)
 '    xlSheet.Rows("1:1").AutoFilter
 '
 '    ' Guardar el archivo como un archivo de Excel (.xlsx)
-'    xlBook.SaveAs Replace(csvFilePath, ".csv", ".xlsx"), 51 ' 51 es el código para XLSX
+'    xlBook.SaveAs Replace(csvFilePath, ".csv", ".xlsx"), 51 ' 51 es el cÃ³digo para XLSX
 '
 '    ' Cerrar el libro de Excel
 '    xlBook.Close SaveChanges:=True
 '
-'    ' Cerrar la aplicación de Excel
+'    ' Cerrar la aplicaciÃ³n de Excel
 ''    xlApp.Quit
 '
 '    ' Liberar los objetos
@@ -983,7 +1032,7 @@ Private Sub ReplaceGraphics(ByVal reportFileNum As Integer)
 114                     If .Graphic(layerIndex).grhIndex = valueFrom Then
 116                         If ReportOnly.Value = vbChecked Then
 118                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                        " X=" & X & ", Y= " & y & ", Gráfico buscado = " & valueFrom
+                                        " X=" & X & ", Y= " & y & ", Capa= " & layerIndex & ", Grfico buscado = " & valueFrom
                             Else
 120                             .Graphic(layerIndex).grhIndex = 0
 122                             Call InitGrh(.Graphic(targetLayer), valueTo)
@@ -995,7 +1044,7 @@ Private Sub ReplaceGraphics(ByVal reportFileNum As Integer)
 128                             MapInfo.Changed = 1
 
 130                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                        " X=" & X & ", Y= " & y & ", cambio de capa al gráfico = " & valueFrom
+                                        " X=" & X & ", Y= " & y & ", Capa origen= " & layerIndex & ", cambio de capa al grfico = " & valueFrom
                             End If
                         End If
 
@@ -1053,7 +1102,7 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
 142                                 MapInfo.Changed = 1
 144                                 Call InitGrh(.Graphic(3), valueTo)
 146                                 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                            " X=" & X & ", Y= " & y & ", Se reemplaza el gráfico = " & valueFrom & " por el " & valueTo
+                                            " X=" & X & ", Y= " & y & ", Se reemplaza el grÃ¡fico = " & valueFrom & " por el " & valueTo
                                 End If
                             Else
 148                             .Graphic(3).grhIndex = 0
@@ -1061,7 +1110,7 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
 152                             .Blocked = 0
 154                             MapInfo.Changed = 1
 156                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                        " X=" & X & ", Y= " & y & ", Se quitó el objeto = " & valueFrom
+                                        " X=" & X & ", Y= " & y & ", Se quitÃ³ el objeto = " & valueFrom
                             End If
 
 158                         If OptRemplazarObjeto.Value = True Then
@@ -1102,7 +1151,7 @@ Private Sub ShowInvalidObjectMessage(ByVal objectIndex As Long, ByVal fieldDescr
 
         Dim message As String
 
-100     message = "El valor ingresado en " & fieldDescription & " (#" & objectIndex & ") no corresponde a ningún objeto cargado." & _
+100     message = "El valor ingresado en " & fieldDescription & " (#" & objectIndex & ") no corresponde a ningÃºn objeto cargado." & _
                 vbCrLf & "Verifique los datos del archivo OBJ.dat."
 
 102     MsgBox message, vbExclamation, "Objeto inexistente"
@@ -1205,7 +1254,7 @@ Private Sub ReplaceNpcs(ByVal reportFileNum As Integer)
                     End If
 
 172                 If .npcIndex = valueFrom And .npcIndex <> 0 Then
-174                     Print #reportFileNum, "NPC buscado Nº " & valueFrom & "  Nombre " & NpcData(.npcIndex).Name & ". Se encuentra en el " & _
+174                     Print #reportFileNum, "NPC buscado NÂº " & valueFrom & "  Nombre " & NpcData(.npcIndex).Name & ". Se encuentra en el " & _
                                 FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y
                     End If
 
@@ -1234,12 +1283,12 @@ Private Sub ReplaceTriggers(ByVal reportFileNum As Integer, ByVal BordeX As Inte
 110                 If .Trigger = valueFrom Then
 112                     If ReportOnly.Value = vbChecked Then
 114                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & X & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " es " & .Trigger
+                                    " X=" & X & ", Y=" & y & ", Triggers del grÃ¡fico " & valueFrom & " es " & .Trigger
                         Else
 116                         .Trigger = valueTo
 118                         MapInfo.Changed = 1
 120                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & X & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " se cambió a " & valueTo
+                                    " X=" & X & ", Y=" & y & ", Triggers del grÃ¡fico " & valueFrom & " se cambiÃ³ a " & valueTo
                         End If
                     End If
 
@@ -1270,12 +1319,12 @@ Private Sub AssignTriggerToGraphic(ByVal reportFileNum As Integer, ByVal BordeX 
 112                 If .Graphic(layerFrom).grhIndex = valueFrom Then
 114                     If ReportOnly.Value = vbChecked Then
 116                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & X & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " es " & .Trigger
+                                    " X=" & X & ", Y=" & y & ", Triggers del grÃ¡fico " & valueFrom & " es " & .Trigger
                         Else
 118                         .Trigger = valueTo
 120                         MapInfo.Changed = 1
 122                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
-                                    " X=" & X & ", Y=" & y & ", Triggers del gráfico " & valueFrom & " se cambió a " & valueTo
+                                    " X=" & X & ", Y=" & y & ", Triggers del grÃ¡fico " & valueFrom & " se cambiÃ³ a " & valueTo
                         End If
                     End If
 
@@ -1303,12 +1352,12 @@ Private Sub ReplaceBlocks(ByVal reportFileNum As Integer, ByVal BordeX As Intege
 
 110                 If .Graphic(layerFrom).grhIndex = valueFrom Then
 112                     If ReportOnly.Value = vbChecked Then
-114                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Bloqueo encontrado en el gráfico " & _
+114                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Bloqueo encontrado en el grÃ¡fico " & _
                                     valueFrom & " es " & .Blocked
                         Else
 116                         .Blocked = Val(txtNumBloq.Text)
 118                         MapInfo.Changed = 1
-120                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Bloqueo del gráfico " & valueFrom & _
+120                         Print #reportFileNum, FrmMain.MapPest(4).Caption & " X=" & X & ", Y=" & y & ", Bloqueo del grÃ¡fico " & valueFrom & _
                                     " Se cambia a  " & txtNumBloq.Text
                         End If
                     End If
