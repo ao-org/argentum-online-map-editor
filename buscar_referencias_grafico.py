@@ -178,6 +178,78 @@ def buscar_filenum_en_cuerpos(path: pathlib.Path, graphic_id: int) -> List[str]:
     return refs
 
 
+def _normalizar_body_id(raw: str) -> Optional[int]:
+    raw = raw.strip()
+    if not raw:
+        return None
+    if raw.lower().startswith("body"):
+        raw = raw[4:]
+    try:
+        return int(raw)
+    except ValueError:
+        return None
+
+
+def obtener_bodys_por_filenum(path: pathlib.Path, graphic_id: int) -> set:
+    bodys = set()
+    seccion_actual = ""
+    patron_sec = re.compile(r"^\s*\[(.+?)\]\s*$")
+    patron_fn = re.compile(r"^\s*FileNum\s*=\s*(-?\d+)\s*$", re.IGNORECASE)
+
+    for raw in read_lines(path):
+        msec = patron_sec.match(raw)
+        if msec:
+            seccion_actual = msec.group(1)
+            continue
+
+        mfn = patron_fn.match(raw)
+        if not mfn:
+            continue
+
+        try:
+            val = int(mfn.group(1))
+        except ValueError:
+            continue
+
+        if val != graphic_id:
+            continue
+
+        body_id = _normalizar_body_id(seccion_actual)
+        if body_id is not None:
+            bodys.add(body_id)
+    return bodys
+
+
+def buscar_npcs_por_body(path: pathlib.Path, body_ids: set) -> List[str]:
+    refs = []
+    seccion_actual = ""
+    patron_sec = re.compile(r"^\s*\[(.+?)\]\s*$")
+    patron_kv = re.compile(r"^\s*([A-Za-z0-9_]+)\s*=\s*(.+?)\s*$")
+    campos = {"body", "bodyidle", "ataque1"}
+
+    for raw in read_lines(path):
+        msec = patron_sec.match(raw)
+        if msec:
+            seccion_actual = msec.group(1)
+            continue
+
+        mkv = patron_kv.match(raw)
+        if not mkv:
+            continue
+
+        campo = mkv.group(1)
+        if campo.lower() not in campos:
+            continue
+
+        body_id = _normalizar_body_id(mkv.group(2))
+        if body_id is not None and body_id in body_ids:
+            if seccion_actual:
+                refs.append(f"[{seccion_actual}] {campo}={body_id}")
+            else:
+                refs.append(f"{campo}={body_id}")
+    return refs
+
+
 def buscar_en_mapas(mdir: pathlib.Path, grh_set: set) -> List[str]:
     refs = []
     files = [p for p in sorted(mdir.glob("*")) if p.is_file()]
@@ -380,17 +452,10 @@ def main():
         lines.extend([f"    {r}" for r in grh_anim_refs])
 
     lines.append("")
-    lines.append(f"npcs.dat: {npcs}")
-    if grh_ids:
-        write_status(status_path, "Buscando referencias en npcs.dat")
-        lines.extend(["  " + r for r in buscar_en_dat(npcs, ["Body", "BodyIdle", "Ataque1"], grh_ids)] or ["  Sin referencias."])
-    else:
-        lines.append("  Omitido (sin Grh asociados).")
-
-    lines.append("")
     lines.append(f"cuerpos.dat: {cuerpos}")
     write_status(status_path, "Buscando referencias en cuerpos.dat")
     direct_file_refs = buscar_filenum_en_cuerpos(cuerpos, args.graphic_id)
+    body_refs_desde_filenum = obtener_bodys_por_filenum(cuerpos, args.graphic_id)
     refs_fuera_graficos = 0
     if direct_file_refs:
         lines.append("  Coincidencias directas de FileNum (gráfico base):")
@@ -404,6 +469,16 @@ def main():
         lines.extend(["  " + r for r in c_refs] or ["  Sin referencias por GRH."])
     else:
         lines.append("  Omitido búsqueda por GRH (sin Grh asociados).")
+
+    lines.append("")
+    lines.append(f"npcs.dat: {npcs}")
+    if body_refs_desde_filenum:
+        write_status(status_path, "Buscando NPCs por Body/BodyIdle/Ataque1 en npcs.dat")
+        npc_refs = buscar_npcs_por_body(npcs, body_refs_desde_filenum)
+        lines.append("  Referencias por Body (resuelto desde cuerpos.dat -> FileNum):")
+        lines.extend(["    " + r for r in npc_refs] or ["    Sin referencias."])
+    else:
+        lines.append("  Omitido (sin Body asociados al FileNum buscado).")
 
     lines.append("")
     lines.append(f"obj.dat: {obj}")
