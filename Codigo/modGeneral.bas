@@ -596,7 +596,7 @@ Private Sub CargarMapIni()
 
         Dim Leer As New clsIniReader
 
-100     IniPath = App.Path & "\"
+100     IniPath = ResolverRutaWorldEditorIni()
 
 102     If FileExist(IniPath & "WorldEditor.ini", vbArchive) = False Then
             Rem  FrmMain.mnuGuardarUltimaConfig.Checked = True
@@ -609,7 +609,7 @@ Private Sub CargarMapIni()
 116         UserPos.Y = 50
 118         PantallaX = 19
 120         PantallaY = 22
-122         MsgBox "Falta el archivo 'WorldEditor.ini' de configuración.", vbInformation
+122         MsgBox "Falta el archivo 'WorldEditor.ini' de configuraciÃ³n.", vbInformation
             Exit Sub
 
         End If
@@ -657,14 +657,14 @@ Private Sub CargarMapIni()
 174     FrmMain.mnuVerBloqueos.Checked = Val(Leer.GetValue("MOSTRAR", "Bloqueos"))
 176     FrmMain.cVerTriggers.value = FrmMain.mnuVerTriggers.Checked
 178     FrmMain.cVerBloqueos.value = FrmMain.mnuVerBloqueos.Checked
-        ' Tamaño de visualizacion
+        ' TamaÃ±o de visualizacion
 180     PantallaX = Val(Leer.GetValue("MOSTRAR", "PantallaX"))
 182     PantallaY = Val(Leer.GetValue("MOSTRAR", "PantallaY"))
 
 184     If PantallaX > 23 Or PantallaX <= 2 Then PantallaX = 23
 186     If PantallaY > 32 Or PantallaY <= 2 Then PantallaY = 32
         ' [GS] 02/10/06
-        ' Tamaño de visualizacion en el cliente
+        ' TamaÃ±o de visualizacion en el cliente
 188     ClienteHeight = Val(Leer.GetValue("MOSTRAR", "ClienteHeight"))
 190     ClienteWidth = Val(Leer.GetValue("MOSTRAR", "ClienteWidth"))
 
@@ -734,6 +734,34 @@ Fallo:
 
 End Sub
 
+Private Function ResolverRutaWorldEditorIni() As String
+    On Error GoTo ResolverRutaWorldEditorIni_Err
+
+    Dim rutas As Variant
+    Dim i As Long
+    Dim rutaBase As String
+
+    rutas = Array( _
+        App.Path & "\", _
+        App.Path & "\..\", _
+        App.Path & "\..\..\" _
+    )
+
+    For i = LBound(rutas) To UBound(rutas)
+        rutaBase = autoCompletaPath(CStr(rutas(i)))
+        If FileExist(rutaBase & "WorldEditor.ini", vbArchive) Then
+            ResolverRutaWorldEditorIni = rutaBase
+            Exit Function
+        End If
+    Next i
+
+    ResolverRutaWorldEditorIni = autoCompletaPath(App.Path & "\")
+    Exit Function
+
+ResolverRutaWorldEditorIni_Err:
+    ResolverRutaWorldEditorIni = autoCompletaPath(App.Path & "\")
+End Function
+
 Public Function TomarBPP() As Integer
 
         On Error GoTo TomarBPP_Err
@@ -767,7 +795,7 @@ Public Sub CambioDeVideo()
 
 102     If ModoDeVideo.dmPelsWidth < 1024 Or ModoDeVideo.dmPelsHeight < 768 Then
 
-104         Select Case MsgBox("La aplicacion necesita una resolucion minima de 1024 X 768 ,¿Acepta el Cambio de resolucion?", vbInformation + vbOKCancel, "World Editor")
+104         Select Case MsgBox("La aplicacion necesita una resolucion minima de 1024 X 768 ,Â¿Acepta el Cambio de resolucion?", vbInformation + vbOKCancel, "World Editor")
 
                 Case vbOK
 106                 ModoDeVideo.dmPelsWidth = 1024
@@ -865,7 +893,7 @@ Public Sub Main()
 198     frmCargando.L(5).visible = True
 200     DoEvents
         'frmCargando.SetFocus
-202     frmCargando.X.Caption = "Iniciando Ventana de Edición..."
+202     frmCargando.X.Caption = "Iniciando Ventana de EdiciÃ³n..."
 204     DoEvents
 
 206     If LenB(Dir(App.Path & "\manual\index.html", vbArchive)) = 0 Then
@@ -1197,7 +1225,7 @@ End Sub
 Private Sub LoadClientSetup()
 
         '**************************************************************
-        'Author: Juan Martín Sotuyo Dodero (Maraxus)
+        'Author: Juan MartÃ­n Sotuyo Dodero (Maraxus)
         'Last Modify Date: 26/05/2006
         '26/05/2005 - GS . DirIndex
         '**************************************************************
