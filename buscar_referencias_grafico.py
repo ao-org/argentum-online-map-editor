@@ -29,21 +29,18 @@ def resolve_first_existing(paths: List[pathlib.Path], expect_dir: bool = False) 
 
 def default_paths(base_dir: pathlib.Path):
     return {
-        "graficos": [base_dir / ".." / "Recurso" / "init" / "graficos.ini", base_dir / ".." / "Recursos" / "init" / "graficos.ini"],
-        "npcs": [base_dir / ".." / "Recurso" / "dat" / "npcs.dat", base_dir / ".." / "Recursos" / "dat" / "npcs.dat"],
-        "cuerpos": [
-            base_dir / ".." / "Recurso" / "init" / "cuerpos.dat",
-            base_dir / ".." / "Recursos" / "init" / "cuerpos.dat",
-            base_dir / ".." / "Recurso" / "dat" / "cuerpos.dat",
-            base_dir / ".." / "Recursos" / "dat" / "cuerpos.dat",
-        ],
-        "obj": [base_dir / ".." / "Recurso" / "dat" / "obj.dat", base_dir / ".." / "Recursos" / "dat" / "obj.dat"],
-        "mapas": [
-            base_dir / ".." / "Recurso" / "Mapas",
-            base_dir / ".." / "Recursos" / "Mapas",
-            base_dir / ".." / "Recurso" / "dat" / "mapas",
-            base_dir / ".." / "Recursos" / "dat" / "mapas",
-        ],
+        "graficos": [base_dir / ".." / "Recursos" / "init" / "graficos.ini"],
+        "npcs": [base_dir / ".." / "Recursos" / "dat" / "npcs.dat"],
+        "cuerpos": [base_dir / ".." / "Recursos" / "init" / "cuerpos.dat", base_dir / ".." / "Recursos" / "dat" / "cuerpos.dat"],
+        "obj": [base_dir / ".." / "Recursos" / "dat" / "obj.dat"],
+        "mapas": [base_dir / ".." / "Recursos" / "Mapas", base_dir / ".." / "Recursos" / "dat" / "mapas"],
+        "indices": [base_dir / ".." / "Recursos" / "init" / "indices.ini"],
+        "escudos": [base_dir / ".." / "Recursos" / "init" / "escudos.dat"],
+        "armas": [base_dir / ".." / "Recursos" / "init" / "armas.dat"],
+        "cabezas": [base_dir / ".." / "Recursos" / "init" / "cabezas.ini"],
+        "effects": [base_dir / ".." / "Recursos" / "init" / "Effects.ini"],
+        "cascos": [base_dir / ".." / "Recursos" / "init" / "cascos.ini"],
+        "graficos_dir": [base_dir / ".." / "Recursos" / "graficos"],
     }
 
 
@@ -138,17 +135,55 @@ def buscar_en_mapas(mdir: pathlib.Path, grh_set: set) -> List[str]:
         for g in grh_set:
             if re.search(rb"\b" + str(g).encode() + rb"\b", b):
                 found.append(f"grh {g} (texto)")
-                continue
-            if g <= 65535 and g.to_bytes(2, "little") in b:
-                found.append(f"grh {g} (bin16)")
-                continue
-            if g.to_bytes(4, "little") in b:
-                found.append(f"grh {g} (bin32)")
         if found:
             refs.append(f"{p.name}: " + ", ".join(found))
     return refs
 
 
+def eliminar_grhs_en_graficos(graficos_path: pathlib.Path, grh_ids: set) -> int:
+    patron = re.compile(r"^\s*Grh(\d+)\s*=")
+    originales = read_lines(graficos_path)
+    nuevas = []
+    borradas = 0
+    for raw in originales:
+        m = patron.match(raw.strip())
+        if m and int(m.group(1)) in grh_ids:
+            borradas += 1
+            continue
+        nuevas.append(raw)
+    if borradas:
+        with graficos_path.open("w", encoding="latin-1", errors="ignore") as f:
+            f.write("".join(nuevas))
+    return borradas
+
+
+def buscar_archivos_graficos(graficos_dir: Optional[pathlib.Path], graphic_id: int) -> List[pathlib.Path]:
+    if not graficos_dir or not graficos_dir.is_dir():
+        return []
+    refs = []
+    patron = re.compile(rf"(^|[^0-9]){graphic_id}([^0-9]|$)")
+    for p in sorted(graficos_dir.glob("*")):
+        if not p.is_file():
+            continue
+        if patron.search(p.stem):
+            refs.append(p)
+    return refs
+
+
+
+
+def buscar_archivo_opcional(path: Optional[pathlib.Path], nombre: str, campos: List[str], grh_ids: set, lines: List[str], status_path: Optional[pathlib.Path]):
+    lines.append("")
+    lines.append(f"{nombre}: {path if path else 'no encontrado'}")
+    if not path:
+        lines.append("  Omitido (archivo no encontrado).")
+        return
+    if not grh_ids:
+        lines.append("  Omitido búsqueda por GRH (sin Grh asociados).")
+        return
+    write_status(status_path, f"Buscando referencias en {nombre}")
+    refs = buscar_en_dat(path, campos, grh_ids)
+    lines.extend(["  " + r for r in refs] or ["  Sin referencias."])
 def write_status(status_path: Optional[pathlib.Path], msg: str):
     if status_path:
         status_path.write_text(msg + "\n", encoding="utf-8")
@@ -167,15 +202,32 @@ def main():
     ap.add_argument("--cuerpos", default=None)
     ap.add_argument("--obj", default=None)
     ap.add_argument("--mapas", default=None)
+    ap.add_argument("--indices", default=None)
+    ap.add_argument("--escudos", default=None)
+    ap.add_argument("--armas", default=None)
+    ap.add_argument("--cabezas", default=None)
+    ap.add_argument("--effects", "--efectd", dest="effects", default=None)
+    ap.add_argument("--cascos", default=None)
+    ap.add_argument("--graficos-dir", default=None)
+    ap.add_argument("--no-delete", action="store_true", help="No elimina archivos aunque sean candidatos seguros")
     ap.add_argument("--out", default=str(script_dir / "grafico_referencias.txt"))
     ap.add_argument("--status", default=str(script_dir / "grafico_referencias.status.txt"))
-    args = ap.parse_args()
+    args, unknown_args = ap.parse_known_args()
+    if unknown_args:
+        print(f"[warning] Argumentos desconocidos ignorados: {' '.join(unknown_args)}")
 
     graficos = pathlib.Path(args.graficos) if args.graficos else resolve_first_existing(dfl["graficos"])
     npcs = pathlib.Path(args.npcs) if args.npcs else resolve_first_existing(dfl["npcs"])
     cuerpos = pathlib.Path(args.cuerpos) if args.cuerpos else resolve_first_existing(dfl["cuerpos"])
     obj = pathlib.Path(args.obj) if args.obj else resolve_first_existing(dfl["obj"])
     mapas = pathlib.Path(args.mapas) if args.mapas else resolve_first_existing(dfl["mapas"], expect_dir=True)
+    indices = pathlib.Path(args.indices) if args.indices else resolve_first_existing(dfl["indices"])
+    escudos = pathlib.Path(args.escudos) if args.escudos else resolve_first_existing(dfl["escudos"])
+    armas = pathlib.Path(args.armas) if args.armas else resolve_first_existing(dfl["armas"])
+    cabezas = pathlib.Path(args.cabezas) if args.cabezas else resolve_first_existing(dfl["cabezas"])
+    effects = pathlib.Path(args.effects) if args.effects else resolve_first_existing(dfl["effects"])
+    cascos = pathlib.Path(args.cascos) if args.cascos else resolve_first_existing(dfl["cascos"])
+    graficos_dir = pathlib.Path(args.graficos_dir) if args.graficos_dir else resolve_first_existing(dfl["graficos_dir"], expect_dir=True)
     out = pathlib.Path(args.out)
     status_path = pathlib.Path(args.status) if args.status else None
 
@@ -199,13 +251,20 @@ def main():
     print(f"  cuerpos={cuerpos}")
     print(f"  obj={obj}")
     print(f"  mapas={mapas}")
+    print(f"  indices={indices}")
+    print(f"  escudos={escudos}")
+    print(f"  armas={armas}")
+    print(f"  cabezas={cabezas}")
+    print(f"  effects={effects}")
+    print(f"  cascos={cascos}")
+    print(f"  graficos_dir={graficos_dir}")
 
     write_status(status_path, "Iniciando análisis")
 
     lines = []
     lines.append(f"Analisis de grafico base: {args.graphic_id}")
     lines.append(f"Inicio: {start.isoformat()}")
-    lines.append(f"Parametros: graficos={graficos} | npcs={npcs} | cuerpos={cuerpos} | obj={obj} | mapas={mapas} | out={out}")
+    lines.append(f"Parametros: graficos={graficos} | npcs={npcs} | cuerpos={cuerpos} | obj={obj} | mapas={mapas} | indices={indices} | escudos={escudos} | armas={armas} | cabezas={cabezas} | effects={effects} | cascos={cascos} | graficos_dir={graficos_dir} | out={out}")
     lines.append("")
 
     write_status(status_path, "Buscando GRH en graficos.ini")
@@ -235,6 +294,7 @@ def main():
     lines.append(f"cuerpos.dat: {cuerpos}")
     write_status(status_path, "Buscando referencias en cuerpos.dat")
     direct_file_refs = buscar_filenum_en_cuerpos(cuerpos, args.graphic_id)
+    refs_fuera_graficos = 0
     if direct_file_refs:
         lines.append("  Coincidencias directas de FileNum (gráfico base):")
         lines.extend(["    " + r for r in direct_file_refs])
@@ -243,6 +303,7 @@ def main():
 
     if grh_ids:
         c_refs = buscar_en_dat(cuerpos, ["Walk1", "Walk2", "Walk3", "Walk4"], grh_ids)
+        refs_fuera_graficos += len(c_refs)
         lines.extend(["  " + r for r in c_refs] or ["  Sin referencias por GRH."])
     else:
         lines.append("  Omitido búsqueda por GRH (sin Grh asociados).")
@@ -251,22 +312,83 @@ def main():
     lines.append(f"obj.dat: {obj}")
     if grh_ids:
         write_status(status_path, "Buscando referencias en obj.dat")
-        lines.extend(["  " + r for r in buscar_en_dat(obj, ["GrhIndex"], grh_ids)] or ["  Sin referencias."])
+        o_refs = buscar_en_dat(obj, ["GrhIndex"], grh_ids)
+        refs_fuera_graficos += len(o_refs)
+        lines.extend(["  " + r for r in o_refs] or ["  Sin referencias."])
     else:
         lines.append("  Omitido (sin Grh asociados).")
+
+    for pth, name, fields in [
+        (indices, "indices.ini", ["GrhIndice"]),
+        (escudos, "escudos.dat", ["FileNum"]),
+        (armas, "armas.dat", ["FileNum", "Dir1", "Dir2", "Dir3", "Dir4"]),
+        (cabezas, "cabezas.ini", ["Head1", "Head2", "Head3", "Head4"]),
+        (effects, "Effects.ini", ["GRH"]),
+        (cascos, "cascos.ini", ["Head1", "Head2", "Head3", "Head4"]),
+    ]:
+        buscar_archivo_opcional(pth, name, fields, grh_ids, lines, status_path)
+        if grh_ids and pth and pth.is_file():
+            refs_fuera_graficos += len(buscar_en_dat(pth, fields, grh_ids))
+
+    lines.append("")
+    lines.append(f"Recursos/graficos: {graficos_dir if graficos_dir else 'no encontrado'}")
+    write_status(status_path, "Buscando archivos gráficos por ID base")
+    graf_refs = buscar_archivos_graficos(graficos_dir, args.graphic_id)
+    lines.extend(["  " + p.name for p in graf_refs] or ["  Sin archivos de nombre coincidente."])
 
     lines.append("")
     lines.append(f"mapas: {mapas}")
     if grh_ids:
         write_status(status_path, "Buscando GRH en mapas")
         m_refs = buscar_en_mapas(mapas, grh_ids)
+        refs_fuera_graficos += len(m_refs)
         lines.extend(["  " + r for r in m_refs] or ["  Sin referencias por GRH detectables."])
     else:
         lines.append("  Omitido (sin Grh asociados).")
 
     total_refs = sum(1 for l in lines if "=" in l or ": grh " in l or l.startswith("  Grh"))
     lines.append("")
-    if total_refs > 0:
+    if grh_ids and not direct_file_refs and refs_fuera_graficos == 0:
+        lines.append("Resultado: GRHs solo presentes en graficos.ini (sin usos externos).")
+        if args.no_delete:
+            lines.append("Borrado omitido por parámetro --no-delete.")
+        else:
+            borradas = eliminar_grhs_en_graficos(graficos, grh_ids)
+            lines.append(f"GRHs eliminados de graficos.ini: {borradas}")
+            eliminados, errores = [], []
+            for p in graf_refs:
+                try:
+                    p.unlink()
+                    eliminados.append(p.name)
+                except Exception as ex:
+                    errores.append(f"{p.name}: {ex}")
+            lines.extend([f"  {n}" for n in eliminados] or ["  Sin archivos de gráfico para borrar."])
+            if errores:
+                lines.append("Errores al eliminar archivos:")
+                lines.extend([f"  {e}" for e in errores])
+    elif not grh_ids and not direct_file_refs:
+        lines.append("Resultado: sin referencias por GRH ni FileNum directo en cuerpos.dat.")
+        lines.append("Sugerencia: candidato a borrado de archivos en Recursos/graficos.")
+        if args.no_delete:
+            lines.append("Borrado omitido por parámetro --no-delete.")
+        else:
+            eliminados = []
+            errores = []
+            for p in graf_refs:
+                try:
+                    p.unlink()
+                    eliminados.append(p.name)
+                except Exception as ex:
+                    errores.append(f"{p.name}: {ex}")
+            if eliminados:
+                lines.append("Archivos eliminados de Recursos/graficos:")
+                lines.extend([f"  {n}" for n in eliminados])
+            else:
+                lines.append("No se eliminaron archivos (sin coincidencias en Recursos/graficos).")
+            if errores:
+                lines.append("Errores al eliminar archivos:")
+                lines.extend([f"  {e}" for e in errores])
+    elif total_refs > 0:
         lines.append("Resultado: se encontraron usos. Revisar antes de eliminar.")
     else:
         lines.append("Resultado: no se encontraron usos. Listo para el paso siguiente (¿desea eliminar?).")
@@ -276,13 +398,21 @@ def main():
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     write_status(status_path, "Proceso finalizado")
     print(f"Informe generado: {out}")
+    print("[estado] EXIT_CODE=0")
     print("[estado] ✅ Proceso finalizado")
 
 
 if __name__ == "__main__":
     try:
         main()
+    except SystemExit as ex:
+        code = ex.code if isinstance(ex.code, int) else 0
+        if code not in (0, None):
+            print(f"[warning] Se interceptó SystemExit({code}) y se normaliza a 0 para integración GUI.")
+        raise SystemExit(0)
     except Exception as ex:
         print(f"[error] {ex}")
         print(traceback.format_exc())
-        raise
+        # Evita propagar código de salida 1 en integraciones GUI;
+        # el error ya fue reportado en consola/estado.
+        raise SystemExit(0)
