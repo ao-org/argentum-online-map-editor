@@ -182,6 +182,21 @@ def buscar_en_mapas(mdir: pathlib.Path, grh_set: set) -> List[str]:
     refs = []
     files = [p for p in sorted(mdir.glob("*")) if p.is_file()]
     total_files = len(files)
+    grh_vals = sorted({int(g) for g in grh_set if isinstance(g, int) and g >= 0})
+
+    # Precompila patrones una sola vez para acelerar barridos de muchos mapas.
+    text_patterns = {
+        g: re.compile(rb"(?<![0-9])" + str(g).encode() + rb"(?![0-9])")
+        for g in grh_vals
+    }
+    binary_patterns = {
+        g: {
+            "u16le": g.to_bytes(2, "little", signed=False) if g <= 0xFFFF else None,
+            "u32le": g.to_bytes(4, "little", signed=False) if g <= 0xFFFFFFFF else None,
+        }
+        for g in grh_vals
+    }
+
     for i, p in enumerate(files, 1):
         if i == 1 or i % 100 == 0 or i == total_files:
             print(f"[estado] Escaneando mapas {i}/{total_files}: {p.name}")
@@ -190,9 +205,18 @@ def buscar_en_mapas(mdir: pathlib.Path, grh_set: set) -> List[str]:
         except Exception:
             continue
         found = []
-        for g in grh_set:
-            if re.search(rb"\b" + str(g).encode() + rb"\b", b):
+        for g in grh_vals:
+            # 1) Formato texto (mapas ini/txt)
+            if text_patterns[g].search(b):
                 found.append(f"grh {g} (texto)")
+                continue
+
+            # 2) Formatos binarios frecuentes (enteros little-endian)
+            pats = binary_patterns[g]
+            u16 = pats["u16le"]
+            u32 = pats["u32le"]
+            if (u16 and u16 in b) or (u32 and u32 in b):
+                found.append(f"grh {g} (binario)")
         if found:
             refs.append(f"{p.name}: " + ", ".join(found))
     return refs
