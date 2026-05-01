@@ -39,6 +39,7 @@ def default_paths(base_dir: pathlib.Path):
         "armas": [base_dir / ".." / "Recursos" / "init" / "armas.dat"],
         "cabezas": [base_dir / ".." / "Recursos" / "init" / "cabezas.ini"],
         "effects": [base_dir / ".." / "Recursos" / "init" / "Effects.ini"],
+        "fxs": [base_dir / ".." / "Recursos" / "init" / "FXs.ini", base_dir / ".." / "Recursos" / "init" / "Fxs.ini"],
         "cascos": [base_dir / ".." / "Recursos" / "init" / "cascos.ini"],
         "graficos_dir": [base_dir / ".." / "Recursos" / "graficos"],
     }
@@ -62,6 +63,63 @@ def buscar_grh_en_graficos(graficos: pathlib.Path, graphic_id: int) -> List[Tupl
             if base == graphic_id:
                 hallados.append((grh_idx, ln, raw.rstrip("\n")))
     return hallados
+
+
+def expandir_grhs_por_animacion(graficos: pathlib.Path, grh_iniciales: set) -> Tuple[set, List[str]]:
+    """
+    A partir de un set de GRH base, suma GRHs de animación que los referencien.
+    Se aplica de forma iterativa para cubrir animaciones anidadas.
+    """
+    if not grh_iniciales:
+        return set(), []
+
+    patron = re.compile(r"^\s*Grh(\d+)\s*=\s*(.+)$", re.IGNORECASE)
+    animaciones = []
+    for ln, raw in enumerate(read_lines(graficos), 1):
+        m = patron.match(raw.strip())
+        if not m:
+            continue
+        try:
+            grh_idx = int(m.group(1))
+        except ValueError:
+            continue
+        data = m.group(2)
+        partes = [p.strip() for p in data.split("-") if p.strip() != ""]
+        if len(partes) < 3:
+            continue
+        try:
+            cant_frames = int(partes[0])
+        except ValueError:
+            continue
+        if cant_frames <= 1:
+            continue
+        if len(partes) < cant_frames + 2:
+            continue
+        frames = []
+        valido = True
+        for tok in partes[1:1 + cant_frames]:
+            try:
+                frames.append(int(tok))
+            except ValueError:
+                valido = False
+                break
+        if not valido:
+            continue
+        animaciones.append((grh_idx, ln, frames, raw.rstrip("\n")))
+
+    usados = set(grh_iniciales)
+    resumen = []
+    cambio = True
+    while cambio:
+        cambio = False
+        for grh_idx, ln, frames, raw in animaciones:
+            if grh_idx in usados:
+                continue
+            if any(frame in usados for frame in frames):
+                usados.add(grh_idx)
+                resumen.append(f"Grh{grh_idx} (línea {ln}) -> {raw}")
+                cambio = True
+    return usados, resumen
 
 
 def contar_coincidencias_texto(path: pathlib.Path, graphic_id: int) -> int:
@@ -207,6 +265,7 @@ def main():
     ap.add_argument("--armas", default=None)
     ap.add_argument("--cabezas", default=None)
     ap.add_argument("--effects", "--efectd", dest="effects", default=None)
+    ap.add_argument("--fxs", default=None)
     ap.add_argument("--cascos", default=None)
     ap.add_argument("--graficos-dir", default=None)
     ap.add_argument("--no-delete", action="store_true", help="No elimina archivos aunque sean candidatos seguros")
@@ -226,6 +285,7 @@ def main():
     armas = pathlib.Path(args.armas) if args.armas else resolve_first_existing(dfl["armas"])
     cabezas = pathlib.Path(args.cabezas) if args.cabezas else resolve_first_existing(dfl["cabezas"])
     effects = pathlib.Path(args.effects) if args.effects else resolve_first_existing(dfl["effects"])
+    fxs = pathlib.Path(args.fxs) if args.fxs else resolve_first_existing(dfl["fxs"])
     cascos = pathlib.Path(args.cascos) if args.cascos else resolve_first_existing(dfl["cascos"])
     graficos_dir = pathlib.Path(args.graficos_dir) if args.graficos_dir else resolve_first_existing(dfl["graficos_dir"], expect_dir=True)
     out = pathlib.Path(args.out)
@@ -256,6 +316,7 @@ def main():
     print(f"  armas={armas}")
     print(f"  cabezas={cabezas}")
     print(f"  effects={effects}")
+    print(f"  fxs={fxs}")
     print(f"  cascos={cascos}")
     print(f"  graficos_dir={graficos_dir}")
 
@@ -264,14 +325,17 @@ def main():
     lines = []
     lines.append(f"Analisis de grafico base: {args.graphic_id}")
     lines.append(f"Inicio: {start.isoformat()}")
-    lines.append(f"Parametros: graficos={graficos} | npcs={npcs} | cuerpos={cuerpos} | obj={obj} | mapas={mapas} | indices={indices} | escudos={escudos} | armas={armas} | cabezas={cabezas} | effects={effects} | cascos={cascos} | graficos_dir={graficos_dir} | out={out}")
+    lines.append(f"Parametros: graficos={graficos} | npcs={npcs} | cuerpos={cuerpos} | obj={obj} | mapas={mapas} | indices={indices} | escudos={escudos} | armas={armas} | cabezas={cabezas} | effects={effects} | fxs={fxs} | cascos={cascos} | graficos_dir={graficos_dir} | out={out}")
     lines.append("")
 
     write_status(status_path, "Buscando GRH en graficos.ini")
     grhs = buscar_grh_en_graficos(graficos, args.graphic_id)
-    grh_ids = {g[0] for g in grhs}
+    grh_base_ids = {g[0] for g in grhs}
+    grh_ids, grh_anim_refs = expandir_grhs_por_animacion(graficos, grh_base_ids)
     print(f"[info] GRH encontrados para gráfico base {args.graphic_id}: {len(grh_ids)}")
-    if not grh_ids:
+    if grh_anim_refs:
+        print(f"[info] GRH de animación derivados encontrados: {len(grh_anim_refs)}")
+    if not grh_base_ids:
         raw_hits = contar_coincidencias_texto(graficos, args.graphic_id)
         print(f"[warning] Coincidencias de texto -{args.graphic_id}- en graficos.ini: {raw_hits}")
 
@@ -281,6 +345,9 @@ def main():
             lines.append(f"  Grh{grh_idx} -> {raw}")
     else:
         lines.append("  Sin Grh que usen este grafico base.")
+    if grh_anim_refs:
+        lines.append("  GRH de animación detectados que dependen de los anteriores:")
+        lines.extend([f"    {r}" for r in grh_anim_refs])
 
     lines.append("")
     lines.append(f"npcs.dat: {npcs}")
@@ -324,6 +391,7 @@ def main():
         (armas, "armas.dat", ["FileNum", "Dir1", "Dir2", "Dir3", "Dir4"]),
         (cabezas, "cabezas.ini", ["Head1", "Head2", "Head3", "Head4"]),
         (effects, "Effects.ini", ["GRH"]),
+        (fxs, "FXs.ini", ["Animacion", "Animacion2", "Animacion3", "Animacion4", "Animacion5", "Animacion6", "Animacion7", "Animacion8", "Animacion9", "Animacion10"]),
         (cascos, "cascos.ini", ["Head1", "Head2", "Head3", "Head4"]),
     ]:
         buscar_archivo_opcional(pth, name, fields, grh_ids, lines, status_path)
