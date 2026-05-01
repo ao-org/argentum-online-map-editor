@@ -133,11 +133,27 @@ def contar_coincidencias_texto(path: pathlib.Path, graphic_id: int) -> int:
     return total
 
 
-def buscar_en_dat(path: pathlib.Path, campos: List[str], grh_set: set) -> List[str]:
+def buscar_en_dat(path: pathlib.Path, campos: List[str], grh_set: set, incluir_contexto: bool = False) -> List[str]:
     refs = []
     patron = re.compile(r"^\s*([A-Za-z0-9_]+)\s*=\s*(-?\d+)")
+    patron_kv = re.compile(r"^\s*([A-Za-z0-9_]+)\s*=\s*(.+?)\s*$")
+    patron_sec = re.compile(r"^\s*\[(.+?)\]\s*$")
     campos_set = {c.lower() for c in campos}
+    seccion_actual = ""
+    nombre_actual = ""
+
     for _, raw in enumerate(read_lines(path), 1):
+        if incluir_contexto:
+            msec = patron_sec.match(raw)
+            if msec:
+                seccion_actual = msec.group(1)
+                nombre_actual = ""
+                continue
+
+            mkv = patron_kv.match(raw)
+            if mkv and mkv.group(1).lower() == "name":
+                nombre_actual = mkv.group(2).strip()
+
         m = patron.match(raw)
         if not m:
             continue
@@ -146,7 +162,13 @@ def buscar_en_dat(path: pathlib.Path, campos: List[str], grh_set: set) -> List[s
             continue
         val = int(m.group(2))
         if val in grh_set:
-            refs.append(f"{campo}={val}")
+            base = f"{campo}={val}"
+            if incluir_contexto:
+                if seccion_actual:
+                    base += f"  [{seccion_actual}]"
+                if nombre_actual:
+                    base += f"  Name={nombre_actual}"
+            refs.append(base)
     return refs
 
 
@@ -338,7 +360,7 @@ def buscar_archivo_opcional(path: Optional[pathlib.Path], nombre: str, campos: L
         lines.append("  Omitido búsqueda por GRH (sin Grh asociados).")
     else:
         write_status(status_path, f"Buscando referencias en {nombre}")
-        refs = buscar_en_dat(path, campos, grh_ids)
+        refs = buscar_en_dat(path, campos, grh_ids, incluir_contexto=True)
         lines.extend(["  " + r for r in refs] or ["  Sin referencias."])
 
     if graphic_id is not None and any(c.lower() == "filenum" for c in campos):
@@ -560,7 +582,7 @@ def main():
         lines.append(f"obj.dat: {obj}")
         if grh_ids:
             set_status("Buscando referencias en obj.dat")
-            o_refs = buscar_en_dat(obj, ["GrhIndex"], grh_ids)
+            o_refs = buscar_en_dat(obj, ["GrhIndex"], grh_ids, incluir_contexto=True)
             refs_fuera_graficos += len(o_refs)
             lines.extend(["  " + r for r in o_refs] or ["  Sin referencias."])
         else:
