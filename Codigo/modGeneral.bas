@@ -147,7 +147,7 @@ Public Sub CheckKeys()
 100     If Working Then Exit Sub
 102     If HotKeysAllow = False Then Exit Sub
         If MostrarNpcDesc = True Then Exit Sub
-102     If GetKeyState(vbKeyUp) < 0 Then
+103     If GetKeyState(vbKeyUp) < 0 Then
 104         If UserPos.Y < 1 Then Exit Sub ' 15
 106         If LegalPos(UserPos.X, UserPos.Y - 1) And WalkMode = True Then
 108             If dLastWalk + 100 > GetTickCount Then Exit Sub
