@@ -2,7 +2,6 @@
 import argparse
 import pathlib
 import re
-import threading
 import time
 import traceback
 from datetime import datetime
@@ -274,7 +273,7 @@ def buscar_npcs_por_body(path: pathlib.Path, body_ids: set) -> List[str]:
     return refs
 
 
-def buscar_en_mapas(mdir: pathlib.Path, grh_set: set) -> List[str]:
+def buscar_en_mapas(mdir: pathlib.Path, grh_set: set, on_progress=None) -> List[str]:
     refs = []
     files = [p for p in sorted(mdir.glob("*")) if p.is_file()]
     total_files = len(files)
@@ -295,7 +294,10 @@ def buscar_en_mapas(mdir: pathlib.Path, grh_set: set) -> List[str]:
 
     for i, p in enumerate(files, 1):
         if i == 1 or i % 100 == 0 or i == total_files:
-            print(f"[estado] Escaneando mapas {i}/{total_files}: {p.name}")
+            msg = f"Escaneando mapas {i}/{total_files}: {p.name}"
+            print(f"[estado] {msg}")
+            if on_progress:
+                on_progress(msg)
         try:
             b = p.read_bytes()
         except Exception:
@@ -379,7 +381,6 @@ class StatusWindow:
         self.enabled = enabled
         self.root = None
         self.label_var = None
-        self._thread = None
 
         if not enabled:
             return
@@ -388,7 +389,7 @@ class StatusWindow:
             import tkinter as tk
             self.root = tk.Tk()
             self.root.title("Análisis de gráfico en proceso")
-            self.root.geometry("520x140")
+            self.root.geometry("560x180")
             self.root.resizable(False, False)
             self.root.attributes("-topmost", True)
             self.label_var = tk.StringVar(value="Iniciando...")
@@ -397,31 +398,36 @@ class StatusWindow:
                 textvariable=self.label_var,
                 justify="left",
                 anchor="w",
-                wraplength=490,
+                wraplength=530,
                 padx=12,
                 pady=12,
             ).pack(fill="both", expand=True)
+            tk.Label(
+                self.root,
+                text="No interactuar con el WE hasta que finalice este proceso.",
+                fg="#aa0000",
+                padx=12,
+                pady=6,
+            ).pack(fill="x")
             self.root.protocol("WM_DELETE_WINDOW", lambda: None)
-            self._thread = threading.Thread(target=self._loop, daemon=True)
-            self._thread.start()
+            self._pump()
         except Exception as ex:
             print(f"[warning] No se pudo iniciar ventana de estado: {ex}")
             self.enabled = False
 
-    def _loop(self):
-        if not self.root:
-            return
-        while True:
+    def _pump(self):
+        if self.enabled and self.root:
             try:
+                self.root.update_idletasks()
                 self.root.update()
-                time.sleep(0.05)
             except Exception:
-                return
+                self.enabled = False
 
     def set_status(self, msg: str):
         if self.enabled and self.label_var:
             try:
                 self.label_var.set(msg)
+                self._pump()
             except Exception:
                 pass
 
@@ -611,7 +617,7 @@ def main():
         lines.append(f"mapas: {mapas}")
         if grh_ids:
             set_status("Buscando GRH en mapas")
-            m_refs = buscar_en_mapas(mapas, grh_ids)
+            m_refs = buscar_en_mapas(mapas, grh_ids, on_progress=set_status)
             refs_fuera_graficos += len(m_refs)
             lines.extend(["  " + r for r in m_refs] or ["  Sin referencias por GRH detectables."])
         else:
