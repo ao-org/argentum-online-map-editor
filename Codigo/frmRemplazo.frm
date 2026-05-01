@@ -793,7 +793,7 @@ Private Sub Reemplazar_Click(index As Integer)
 100     informeFilePath = GetReportFilePath()
 102     reportOnlyMode = (ReportOnly.value = vbChecked)
 
-104     If Not reportOnlyMode Then
+104     If reportOnlyMode Then
 106         If Dir(informeFilePath) <> "" Then
                 On Error GoTo ReportFileInUse
 108             fileNum = FreeFile
