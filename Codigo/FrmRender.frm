@@ -3601,7 +3601,7 @@ Public Sub SaveallMapaFix_Timer()
 
 End Sub
 
-Public Sub HogarLeña(ByVal X As Integer, ByVal y As Integer, ByVal grafico As Long, ByVal part As Long)
+Public Sub HogarLe�a(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Long, ByVal part As Long)
 
         '*********************************************************************
         'Hogar a leña de casas grh 2407,2408 by ReyarB
