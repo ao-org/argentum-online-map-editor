@@ -286,7 +286,6 @@ def buscar_en_mapas(mdir: pathlib.Path, grh_set: set, on_progress=None) -> List[
     }
     binary_patterns = {
         g: {
-            "u16le": g.to_bytes(2, "little", signed=False) if g <= 0xFFFF else None,
             "u32le": g.to_bytes(4, "little", signed=False) if g <= 0xFFFFFFFF else None,
         }
         for g in grh_vals
@@ -309,11 +308,10 @@ def buscar_en_mapas(mdir: pathlib.Path, grh_set: set, on_progress=None) -> List[
                 found.append(f"grh {g} (texto)")
                 continue
 
-            # 2) Formatos binarios frecuentes (enteros little-endian)
+            # 2) Formato binario CSM: GRH se serializa como Long (u32 little-endian)
             pats = binary_patterns[g]
-            u16 = pats["u16le"]
             u32 = pats["u32le"]
-            if (u16 and u16 in b) or (u32 and u32 in b):
+            if u32 and u32 in b:
                 found.append(f"grh {g} (binario)")
         if found:
             refs.append(f"{p.name}: " + ", ".join(found))
