@@ -230,7 +230,7 @@ def buscar_archivos_graficos(graficos_dir: Optional[pathlib.Path], graphic_id: i
 
 
 
-def buscar_archivo_opcional(path: Optional[pathlib.Path], nombre: str, campos: List[str], grh_ids: set, lines: List[str], status_path: Optional[pathlib.Path]):
+def buscar_archivo_opcional(path: Optional[pathlib.Path], nombre: str, campos: List[str], grh_ids: set, lines: List[str], status_path: Optional[pathlib.Path], graphic_id: Optional[int] = None):
     lines.append("")
     lines.append(f"{nombre}: {path if path else 'no encontrado'}")
     if not path:
@@ -238,10 +238,16 @@ def buscar_archivo_opcional(path: Optional[pathlib.Path], nombre: str, campos: L
         return
     if not grh_ids:
         lines.append("  Omitido búsqueda por GRH (sin Grh asociados).")
-        return
-    write_status(status_path, f"Buscando referencias en {nombre}")
-    refs = buscar_en_dat(path, campos, grh_ids)
-    lines.extend(["  " + r for r in refs] or ["  Sin referencias."])
+    else:
+        write_status(status_path, f"Buscando referencias en {nombre}")
+        refs = buscar_en_dat(path, campos, grh_ids)
+        lines.extend(["  " + r for r in refs] or ["  Sin referencias."])
+
+    if graphic_id is not None and any(c.lower() == "filenum" for c in campos):
+        direct_refs = buscar_filenum_en_cuerpos(path, graphic_id)
+        if direct_refs:
+            lines.append("  Coincidencias directas de FileNum (gráfico base):")
+            lines.extend(["    " + r for r in direct_refs])
 def write_status(status_path: Optional[pathlib.Path], msg: str):
     if status_path:
         status_path.write_text(msg + "\n", encoding="utf-8")
@@ -394,7 +400,7 @@ def main():
         (fxs, "FXs.ini", ["Animacion", "Animacion2", "Animacion3", "Animacion4", "Animacion5", "Animacion6", "Animacion7", "Animacion8", "Animacion9", "Animacion10"]),
         (cascos, "cascos.ini", ["Head1", "Head2", "Head3", "Head4"]),
     ]:
-        buscar_archivo_opcional(pth, name, fields, grh_ids, lines, status_path)
+        buscar_archivo_opcional(pth, name, fields, grh_ids, lines, status_path, args.graphic_id)
         if grh_ids and pth and pth.is_file():
             refs_fuera_graficos += len(buscar_en_dat(pth, fields, grh_ids))
 
