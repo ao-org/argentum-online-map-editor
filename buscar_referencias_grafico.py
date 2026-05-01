@@ -2,6 +2,8 @@
 import argparse
 import pathlib
 import re
+import threading
+import time
 import traceback
 from datetime import datetime
 from typing import List, Tuple, Optional
@@ -350,6 +352,66 @@ def write_status(status_path: Optional[pathlib.Path], msg: str):
     print(f"[estado] {msg}")
 
 
+class StatusWindow:
+    def __init__(self, enabled: bool):
+        self.enabled = enabled
+        self.root = None
+        self.label_var = None
+        self._thread = None
+
+        if not enabled:
+            return
+
+        try:
+            import tkinter as tk
+            self.root = tk.Tk()
+            self.root.title("Análisis de gráfico en proceso")
+            self.root.geometry("520x140")
+            self.root.resizable(False, False)
+            self.root.attributes("-topmost", True)
+            self.label_var = tk.StringVar(value="Iniciando...")
+            tk.Label(
+                self.root,
+                textvariable=self.label_var,
+                justify="left",
+                anchor="w",
+                wraplength=490,
+                padx=12,
+                pady=12,
+            ).pack(fill="both", expand=True)
+            self.root.protocol("WM_DELETE_WINDOW", lambda: None)
+            self._thread = threading.Thread(target=self._loop, daemon=True)
+            self._thread.start()
+        except Exception as ex:
+            print(f"[warning] No se pudo iniciar ventana de estado: {ex}")
+            self.enabled = False
+
+    def _loop(self):
+        if not self.root:
+            return
+        while True:
+            try:
+                self.root.update()
+                time.sleep(0.05)
+            except Exception:
+                return
+
+    def set_status(self, msg: str):
+        if self.enabled and self.label_var:
+            try:
+                self.label_var.set(msg)
+            except Exception:
+                pass
+
+    def close(self):
+        if self.enabled and self.root:
+            try:
+                self.root.destroy()
+            except Exception:
+                pass
+            self.root = None
+
+
 def main():
     start = datetime.now()
     script_dir = pathlib.Path(__file__).resolve().parent
@@ -373,6 +435,8 @@ def main():
     ap.add_argument("--no-delete", action="store_true", help="No elimina archivos aunque sean candidatos seguros")
     ap.add_argument("--out", default=str(script_dir / "grafico_referencias.txt"))
     ap.add_argument("--status", default=str(script_dir / "grafico_referencias.status.txt"))
+    ap.add_argument("--ui-lock", default=str(script_dir / "grafico_referencias.lock"))
+    ap.add_argument("--sin-ventana-estado", action="store_true", help="No muestra la ventana de estado.")
     args, unknown_args = ap.parse_known_args()
     if unknown_args:
         print(f"[warning] Argumentos desconocidos ignorados: {' '.join(unknown_args)}")
@@ -392,187 +456,206 @@ def main():
     graficos_dir = pathlib.Path(args.graficos_dir) if args.graficos_dir else resolve_first_existing(dfl["graficos_dir"], expect_dir=True)
     out = pathlib.Path(args.out)
     status_path = pathlib.Path(args.status) if args.status else None
+    lock_path = pathlib.Path(args.ui_lock) if args.ui_lock else None
+    status_window = StatusWindow(enabled=not args.sin_ventana_estado)
 
-    missing = []
-    if not graficos:
-        missing.append("graficos.ini")
-    if not npcs:
-        missing.append("npcs.dat")
-    if not cuerpos:
-        missing.append("cuerpos.dat")
-    if not obj:
-        missing.append("obj.dat")
-    if not mapas:
-        missing.append("mapas/")
-    if missing:
-        raise FileNotFoundError("No se pudieron resolver rutas: " + ", ".join(missing))
+    def set_status(msg: str):
+        write_status(status_path, msg)
+        status_window.set_status(msg)
 
-    print("[info] Rutas resueltas:")
-    print(f"  graficos={graficos}")
-    print(f"  npcs={npcs}")
-    print(f"  cuerpos={cuerpos}")
-    print(f"  obj={obj}")
-    print(f"  mapas={mapas}")
-    print(f"  indices={indices}")
-    print(f"  escudos={escudos}")
-    print(f"  armas={armas}")
-    print(f"  cabezas={cabezas}")
-    print(f"  effects={effects}")
-    print(f"  fxs={fxs}")
-    print(f"  cascos={cascos}")
-    print(f"  graficos_dir={graficos_dir}")
+    try:
+        if lock_path:
+            lock_path.write_text(
+                f"RUNNING|pid={__import__('os').getpid()}|start={start.isoformat()}\n",
+                encoding="utf-8",
+            )
+        missing = []
+        if not graficos:
+            missing.append("graficos.ini")
+        if not npcs:
+            missing.append("npcs.dat")
+        if not cuerpos:
+            missing.append("cuerpos.dat")
+        if not obj:
+            missing.append("obj.dat")
+        if not mapas:
+            missing.append("mapas/")
+        if missing:
+            raise FileNotFoundError("No se pudieron resolver rutas: " + ", ".join(missing))
 
-    write_status(status_path, "Iniciando análisis")
+        print("[info] Rutas resueltas:")
+        print(f"  graficos={graficos}")
+        print(f"  npcs={npcs}")
+        print(f"  cuerpos={cuerpos}")
+        print(f"  obj={obj}")
+        print(f"  mapas={mapas}")
+        print(f"  indices={indices}")
+        print(f"  escudos={escudos}")
+        print(f"  armas={armas}")
+        print(f"  cabezas={cabezas}")
+        print(f"  effects={effects}")
+        print(f"  fxs={fxs}")
+        print(f"  cascos={cascos}")
+        print(f"  graficos_dir={graficos_dir}")
 
-    lines = []
-    lines.append(f"Analisis de grafico base: {args.graphic_id}")
-    lines.append(f"Inicio: {start.isoformat()}")
-    lines.append(f"Parametros: graficos={graficos} | npcs={npcs} | cuerpos={cuerpos} | obj={obj} | mapas={mapas} | indices={indices} | escudos={escudos} | armas={armas} | cabezas={cabezas} | effects={effects} | fxs={fxs} | cascos={cascos} | graficos_dir={graficos_dir} | out={out}")
-    lines.append("")
+        set_status("Iniciando análisis")
 
-    write_status(status_path, "Buscando GRH en graficos.ini")
-    grhs = buscar_grh_en_graficos(graficos, args.graphic_id)
-    grh_base_ids = {g[0] for g in grhs}
-    grh_ids, grh_anim_refs = expandir_grhs_por_animacion(graficos, grh_base_ids)
-    print(f"[info] GRH encontrados para gráfico base {args.graphic_id}: {len(grh_ids)}")
-    if grh_anim_refs:
-        print(f"[info] GRH de animación derivados encontrados: {len(grh_anim_refs)}")
-    if not grh_base_ids:
-        raw_hits = contar_coincidencias_texto(graficos, args.graphic_id)
-        print(f"[warning] Coincidencias de texto -{args.graphic_id}- en graficos.ini: {raw_hits}")
+        lines = []
+        lines.append(f"Analisis de grafico base: {args.graphic_id}")
+        lines.append(f"Inicio: {start.isoformat()}")
+        lines.append(f"Parametros: graficos={graficos} | npcs={npcs} | cuerpos={cuerpos} | obj={obj} | mapas={mapas} | indices={indices} | escudos={escudos} | armas={armas} | cabezas={cabezas} | effects={effects} | fxs={fxs} | cascos={cascos} | graficos_dir={graficos_dir} | out={out}")
+        lines.append("")
 
-    lines.append(f"graficos.ini: {graficos}")
-    if grhs:
-        for grh_idx, _, raw in grhs:
-            lines.append(f"  Grh{grh_idx} -> {raw}")
-    else:
-        lines.append("  Sin Grh que usen este grafico base.")
-    if grh_anim_refs:
-        lines.append("  GRH de animación detectados que dependen de los anteriores:")
-        lines.extend([f"    {r}" for r in grh_anim_refs])
+        set_status("Buscando GRH en graficos.ini")
+        grhs = buscar_grh_en_graficos(graficos, args.graphic_id)
+        grh_base_ids = {g[0] for g in grhs}
+        grh_ids, grh_anim_refs = expandir_grhs_por_animacion(graficos, grh_base_ids)
+        print(f"[info] GRH encontrados para gráfico base {args.graphic_id}: {len(grh_ids)}")
+        if grh_anim_refs:
+            print(f"[info] GRH de animación derivados encontrados: {len(grh_anim_refs)}")
+        if not grh_base_ids:
+            raw_hits = contar_coincidencias_texto(graficos, args.graphic_id)
+            print(f"[warning] Coincidencias de texto -{args.graphic_id}- en graficos.ini: {raw_hits}")
 
-    lines.append("")
-    lines.append(f"cuerpos.dat: {cuerpos}")
-    write_status(status_path, "Buscando referencias en cuerpos.dat")
-    direct_file_refs = buscar_filenum_en_cuerpos(cuerpos, args.graphic_id)
-    body_refs_desde_filenum = obtener_bodys_por_filenum(cuerpos, args.graphic_id)
-    refs_fuera_graficos = 0
-    if direct_file_refs:
-        lines.append("  Coincidencias directas de FileNum (gráfico base):")
-        lines.extend(["    " + r for r in direct_file_refs])
-    else:
-        lines.append("  Sin coincidencias directas de FileNum.")
-
-    if grh_ids:
-        c_refs = buscar_en_dat(cuerpos, ["Walk1", "Walk2", "Walk3", "Walk4"], grh_ids)
-        refs_fuera_graficos += len(c_refs)
-        lines.extend(["  " + r for r in c_refs] or ["  Sin referencias por GRH."])
-    else:
-        lines.append("  Omitido búsqueda por GRH (sin Grh asociados).")
-
-    lines.append("")
-    lines.append(f"npcs.dat: {npcs}")
-    if body_refs_desde_filenum:
-        write_status(status_path, "Buscando NPCs por Body/BodyIdle/Ataque1 en npcs.dat")
-        npc_refs = buscar_npcs_por_body(npcs, body_refs_desde_filenum)
-        lines.append("  Referencias por Body (resuelto desde cuerpos.dat -> FileNum):")
-        lines.extend(["    " + r for r in npc_refs] or ["    Sin referencias."])
-    else:
-        lines.append("  Omitido (sin Body asociados al FileNum buscado).")
-
-    lines.append("")
-    lines.append(f"obj.dat: {obj}")
-    if grh_ids:
-        write_status(status_path, "Buscando referencias en obj.dat")
-        o_refs = buscar_en_dat(obj, ["GrhIndex"], grh_ids)
-        refs_fuera_graficos += len(o_refs)
-        lines.extend(["  " + r for r in o_refs] or ["  Sin referencias."])
-    else:
-        lines.append("  Omitido (sin Grh asociados).")
-
-    for pth, name, fields in [
-        (indices, "indices.ini", ["GrhIndice"]),
-        (escudos, "escudos.dat", ["FileNum"]),
-        (armas, "armas.dat", ["FileNum", "Dir1", "Dir2", "Dir3", "Dir4"]),
-        (cabezas, "cabezas.ini", ["Head1", "Head2", "Head3", "Head4"]),
-        (effects, "Effects.ini", ["GRH"]),
-        (fxs, "FXs.ini", ["Animacion", "Animacion2", "Animacion3", "Animacion4", "Animacion5", "Animacion6", "Animacion7", "Animacion8", "Animacion9", "Animacion10"]),
-        (cascos, "cascos.ini", ["Head1", "Head2", "Head3", "Head4"]),
-    ]:
-        buscar_archivo_opcional(pth, name, fields, grh_ids, lines, status_path, args.graphic_id)
-        if grh_ids and pth and pth.is_file():
-            refs_fuera_graficos += len(buscar_en_dat(pth, fields, grh_ids))
-
-    lines.append("")
-    lines.append(f"Recursos/graficos: {graficos_dir if graficos_dir else 'no encontrado'}")
-    write_status(status_path, "Buscando archivos gráficos por ID base")
-    graf_refs = buscar_archivos_graficos(graficos_dir, args.graphic_id)
-    lines.extend(["  " + p.name for p in graf_refs] or ["  Sin archivos de nombre coincidente."])
-
-    lines.append("")
-    lines.append(f"mapas: {mapas}")
-    if grh_ids:
-        write_status(status_path, "Buscando GRH en mapas")
-        m_refs = buscar_en_mapas(mapas, grh_ids)
-        refs_fuera_graficos += len(m_refs)
-        lines.extend(["  " + r for r in m_refs] or ["  Sin referencias por GRH detectables."])
-    else:
-        lines.append("  Omitido (sin Grh asociados).")
-
-    total_refs = sum(1 for l in lines if "=" in l or ": grh " in l or l.startswith("  Grh"))
-    lines.append("")
-    if grh_ids and not direct_file_refs and refs_fuera_graficos == 0:
-        lines.append("Resultado: GRHs solo presentes en graficos.ini (sin usos externos).")
-        if args.no_delete:
-            lines.append("Borrado omitido por parámetro --no-delete.")
+        lines.append(f"graficos.ini: {graficos}")
+        if grhs:
+            for grh_idx, _, raw in grhs:
+                lines.append(f"  Grh{grh_idx} -> {raw}")
         else:
-            borradas = eliminar_grhs_en_graficos(graficos, grh_ids)
-            lines.append(f"GRHs eliminados de graficos.ini: {borradas}")
-            eliminados, errores = [], []
-            for p in graf_refs:
-                try:
-                    p.unlink()
-                    eliminados.append(p.name)
-                except Exception as ex:
-                    errores.append(f"{p.name}: {ex}")
-            lines.extend([f"  {n}" for n in eliminados] or ["  Sin archivos de gráfico para borrar."])
-            if errores:
-                lines.append("Errores al eliminar archivos:")
-                lines.extend([f"  {e}" for e in errores])
-    elif not grh_ids and not direct_file_refs:
-        lines.append("Resultado: sin referencias por GRH ni FileNum directo en cuerpos.dat.")
-        lines.append("Sugerencia: candidato a borrado de archivos en Recursos/graficos.")
-        if args.no_delete:
-            lines.append("Borrado omitido por parámetro --no-delete.")
+            lines.append("  Sin Grh que usen este grafico base.")
+        if grh_anim_refs:
+            lines.append("  GRH de animación detectados que dependen de los anteriores:")
+            lines.extend([f"    {r}" for r in grh_anim_refs])
+
+        lines.append("")
+        lines.append(f"cuerpos.dat: {cuerpos}")
+        set_status("Buscando referencias en cuerpos.dat")
+        direct_file_refs = buscar_filenum_en_cuerpos(cuerpos, args.graphic_id)
+        body_refs_desde_filenum = obtener_bodys_por_filenum(cuerpos, args.graphic_id)
+        refs_fuera_graficos = 0
+        if direct_file_refs:
+            lines.append("  Coincidencias directas de FileNum (gráfico base):")
+            lines.extend(["    " + r for r in direct_file_refs])
         else:
-            eliminados = []
-            errores = []
-            for p in graf_refs:
-                try:
-                    p.unlink()
-                    eliminados.append(p.name)
-                except Exception as ex:
-                    errores.append(f"{p.name}: {ex}")
-            if eliminados:
-                lines.append("Archivos eliminados de Recursos/graficos:")
-                lines.extend([f"  {n}" for n in eliminados])
+            lines.append("  Sin coincidencias directas de FileNum.")
+
+        if grh_ids:
+            c_refs = buscar_en_dat(cuerpos, ["Walk1", "Walk2", "Walk3", "Walk4"], grh_ids)
+            refs_fuera_graficos += len(c_refs)
+            lines.extend(["  " + r for r in c_refs] or ["  Sin referencias por GRH."])
+        else:
+            lines.append("  Omitido búsqueda por GRH (sin Grh asociados).")
+
+        lines.append("")
+        lines.append(f"npcs.dat: {npcs}")
+        if body_refs_desde_filenum:
+            set_status("Buscando NPCs por Body/BodyIdle/Ataque1 en npcs.dat")
+            npc_refs = buscar_npcs_por_body(npcs, body_refs_desde_filenum)
+            lines.append("  Referencias por Body (resuelto desde cuerpos.dat -> FileNum):")
+            lines.extend(["    " + r for r in npc_refs] or ["    Sin referencias."])
+        else:
+            lines.append("  Omitido (sin Body asociados al FileNum buscado).")
+
+        lines.append("")
+        lines.append(f"obj.dat: {obj}")
+        if grh_ids:
+            set_status("Buscando referencias en obj.dat")
+            o_refs = buscar_en_dat(obj, ["GrhIndex"], grh_ids)
+            refs_fuera_graficos += len(o_refs)
+            lines.extend(["  " + r for r in o_refs] or ["  Sin referencias."])
+        else:
+            lines.append("  Omitido (sin Grh asociados).")
+
+        for pth, name, fields in [
+            (indices, "indices.ini", ["GrhIndice"]),
+            (escudos, "escudos.dat", ["FileNum"]),
+            (armas, "armas.dat", ["FileNum", "Dir1", "Dir2", "Dir3", "Dir4"]),
+            (cabezas, "cabezas.ini", ["Head1", "Head2", "Head3", "Head4"]),
+            (effects, "Effects.ini", ["GRH"]),
+            (fxs, "FXs.ini", ["Animacion", "Animacion2", "Animacion3", "Animacion4", "Animacion5", "Animacion6", "Animacion7", "Animacion8", "Animacion9", "Animacion10"]),
+            (cascos, "cascos.ini", ["Head1", "Head2", "Head3", "Head4"]),
+        ]:
+            buscar_archivo_opcional(pth, name, fields, grh_ids, lines, status_path, args.graphic_id)
+            if grh_ids and pth and pth.is_file():
+                refs_fuera_graficos += len(buscar_en_dat(pth, fields, grh_ids))
+
+        lines.append("")
+        lines.append(f"Recursos/graficos: {graficos_dir if graficos_dir else 'no encontrado'}")
+        set_status("Buscando archivos gráficos por ID base")
+        graf_refs = buscar_archivos_graficos(graficos_dir, args.graphic_id)
+        lines.extend(["  " + p.name for p in graf_refs] or ["  Sin archivos de nombre coincidente."])
+
+        lines.append("")
+        lines.append(f"mapas: {mapas}")
+        if grh_ids:
+            set_status("Buscando GRH en mapas")
+            m_refs = buscar_en_mapas(mapas, grh_ids)
+            refs_fuera_graficos += len(m_refs)
+            lines.extend(["  " + r for r in m_refs] or ["  Sin referencias por GRH detectables."])
+        else:
+            lines.append("  Omitido (sin Grh asociados).")
+
+        total_refs = sum(1 for l in lines if "=" in l or ": grh " in l or l.startswith("  Grh"))
+        lines.append("")
+        if grh_ids and not direct_file_refs and refs_fuera_graficos == 0:
+            lines.append("Resultado: GRHs solo presentes en graficos.ini (sin usos externos).")
+            if args.no_delete:
+                lines.append("Borrado omitido por parámetro --no-delete.")
             else:
-                lines.append("No se eliminaron archivos (sin coincidencias en Recursos/graficos).")
-            if errores:
-                lines.append("Errores al eliminar archivos:")
-                lines.extend([f"  {e}" for e in errores])
-    elif total_refs > 0:
-        lines.append("Resultado: se encontraron usos. Revisar antes de eliminar.")
-    else:
-        lines.append("Resultado: no se encontraron usos. Listo para el paso siguiente (¿desea eliminar?).")
+                borradas = eliminar_grhs_en_graficos(graficos, grh_ids)
+                lines.append(f"GRHs eliminados de graficos.ini: {borradas}")
+                eliminados, errores = [], []
+                for p in graf_refs:
+                    try:
+                        p.unlink()
+                        eliminados.append(p.name)
+                    except Exception as ex:
+                        errores.append(f"{p.name}: {ex}")
+                lines.extend([f"  {n}" for n in eliminados] or ["  Sin archivos de gráfico para borrar."])
+                if errores:
+                    lines.append("Errores al eliminar archivos:")
+                    lines.extend([f"  {e}" for e in errores])
+        elif not grh_ids and not direct_file_refs:
+            lines.append("Resultado: sin referencias por GRH ni FileNum directo en cuerpos.dat.")
+            lines.append("Sugerencia: candidato a borrado de archivos en Recursos/graficos.")
+            if args.no_delete:
+                lines.append("Borrado omitido por parámetro --no-delete.")
+            else:
+                eliminados = []
+                errores = []
+                for p in graf_refs:
+                    try:
+                        p.unlink()
+                        eliminados.append(p.name)
+                    except Exception as ex:
+                        errores.append(f"{p.name}: {ex}")
+                if eliminados:
+                    lines.append("Archivos eliminados de Recursos/graficos:")
+                    lines.extend([f"  {n}" for n in eliminados])
+                else:
+                    lines.append("No se eliminaron archivos (sin coincidencias en Recursos/graficos).")
+                if errores:
+                    lines.append("Errores al eliminar archivos:")
+                    lines.extend([f"  {e}" for e in errores])
+        elif total_refs > 0:
+            lines.append("Resultado: se encontraron usos. Revisar antes de eliminar.")
+        else:
+            lines.append("Resultado: no se encontraron usos. Listo para el paso siguiente (¿desea eliminar?).")
 
-    write_status(status_path, "Finalizando informe")
-    lines.append(f"Fin: {datetime.now().isoformat()}")
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    write_status(status_path, "Proceso finalizado")
-    print(f"Informe generado: {out}")
-    print("[estado] EXIT_CODE=0")
-    print("[estado] ✅ Proceso finalizado")
+        set_status("Finalizando informe")
+        lines.append(f"Fin: {datetime.now().isoformat()}")
+        out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        set_status("Proceso finalizado")
+        print(f"Informe generado: {out}")
+        print("[estado] EXIT_CODE=0")
+        print("[estado] ✅ Proceso finalizado")
+    finally:
+        if lock_path and lock_path.exists():
+            try:
+                lock_path.unlink()
+            except Exception:
+                pass
+        status_window.close()
 
 
 if __name__ == "__main__":
