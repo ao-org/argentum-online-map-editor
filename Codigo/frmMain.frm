@@ -4592,7 +4592,7 @@ Begin VB.Form FrmMain
          Caption         =   "Abrir mapa Nro"
       End
       Begin VB.Menu vergraficoslistado 
-         Caption         =   "Ver Graficos"
+         Caption         =   "Ver Grficos"
       End
       Begin VB.Menu mnuBuscarGraficoEliminar 
          Caption         =   "Buscar grfico para eliminar"
