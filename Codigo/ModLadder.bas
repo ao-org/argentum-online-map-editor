@@ -90,7 +90,7 @@ End Sub
 Public Function General_Get_Temp_Dir() As String
 
         '**************************************************************
-        'Author: Augusto José Rando
+        'Author: Augusto JosÃ© Rando
         'Last Modify Date: 6/11/2005
         'Gets windows temporary directory
         '**************************************************************
@@ -121,6 +121,32 @@ General_Get_Temp_Dir_Err:
 
 End Function
 
+Public Sub SetWorkingState(ByVal IsWorking As Boolean, Optional ByVal StatusMessage As String = "")
+
+        On Error GoTo SetWorkingState_Err
+
+100     Working = IsWorking
+102     FrmMain.MousePointer = IIf(IsWorking, 11, 0)
+
+104     If IsWorking Then
+106         If Len(StatusMessage) = 0 Then StatusMessage = "Procesando script... por favor espere."
+108         FrmMain.StatTxt.Text = StatusMessage
+110         Call AddtoRichTextBox(FrmMain.RichTextBox1, StatusMessage, 255, 255, 0, True, False, False)
+        Else
+112         If Len(StatusMessage) = 0 Then StatusMessage = "Tarea finalizada."
+114         FrmMain.StatTxt.Text = StatusMessage
+116         Call AddtoRichTextBox(FrmMain.RichTextBox1, StatusMessage, 0, 255, 0, False, True, False)
+
+        End If
+
+        Exit Sub
+SetWorkingState_Err:
+118     Call RegistrarError(Err.Number, Err.Description, "ModLadder.SetWorkingState", Erl)
+
+120     Resume Next
+
+End Sub
+
 Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
                      ByVal Text As String, _
                      Optional ByVal red As Integer = -1, _
@@ -138,7 +164,7 @@ Sub AddtoRichTextBox(ByRef RichTextBox As RichTextBox, _
         'Text box MUST be multiline and have a 3D
         'apperance!
         'Pablo (ToxicWaste) 01/26/2007 : Now the list refeshes properly.
-        'Juan Martín Sotuyo Dodero (Maraxus) 03/29/2007 : Replaced ToxicWaste's code for extra performance.
+        'Juan MartÃ­n Sotuyo Dodero (Maraxus) 03/29/2007 : Replaced ToxicWaste's code for extra performance.
         '******************************************r
 100     With RichTextBox
 
