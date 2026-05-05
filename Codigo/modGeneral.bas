@@ -264,20 +264,28 @@ Public Sub AjustarVelocidadBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaSpeed 
         Dim ArchivoDat   As String
         Dim SpeedActual  As Double
         Dim SpeedNueva   As Double
+        Dim SpeedTexto   As String
 
         If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
 
-        SpeedActual = ObtenerMultiplicadorVelocidadBody(BodyIndex)
-        SpeedNueva = Round(SpeedActual + DeltaSpeed, 2)
-        If SpeedNueva < 0.1 Then SpeedNueva = 0.1
-
-        Call AplicarMultiplicadorVelocidadBody(BodyIndex, SpeedNueva)
-        Call ActualizarCharsVisualesPorBody(BodyIndex)
-
         BodyKey = "BODY" & BodyIndex
         ArchivoDat = ObtenerRutaCuerposDat()
-        Call WriteVar(ArchivoDat, BodyKey, "Speed", Replace(CStr(SpeedNueva), ",", "."))
-        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " Speed=" & Replace(CStr(SpeedNueva), ",", ".") & " (" & ArchivoDat & ")"
+        SpeedTexto = Trim$(GetVar(ArchivoDat, BodyKey, "Speed"))
+
+        If LenB(SpeedTexto) > 0 Then
+            SpeedActual = ObtenerMultiplicadorVelocidadBody(BodyIndex)
+            SpeedNueva = Round(SpeedActual + DeltaSpeed, 2)
+            If SpeedNueva < 0.1 Then SpeedNueva = 0.1
+
+            Call AplicarMultiplicadorVelocidadBody(BodyIndex, SpeedNueva)
+            Call ActualizarCharsVisualesPorBody(BodyIndex)
+
+            Call WriteVar(ArchivoDat, BodyKey, "Speed", Replace(CStr(SpeedNueva), ",", "."))
+            FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " Speed=" & Replace(CStr(SpeedNueva), ",", ".") & " (" & ArchivoDat & ")"
+        Else
+            Call AjustarVelocidadAnimacionesBodyEnGraficos(BodyIndex, DeltaSpeed)
+        End If
+
         Exit Sub
 AjustarVelocidadBodyNPC_Err:
         Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarVelocidadBodyNPC", Erl)
@@ -433,6 +441,125 @@ AplicarMultiplicadorVelocidadBody_Err:
 
 End Sub
 
+
+Private Sub AjustarVelocidadAnimacionesBodyEnGraficos(ByVal BodyIndex As Integer, ByVal DeltaSpeed As Double)
+
+        On Error GoTo AjustarVelocidadAnimacionesBodyEnGraficos_Err
+
+        Dim ArchivoGraficos As String
+        Dim Heading         As Integer
+        Dim GrhIndex        As Long
+        Dim GrhKey          As String
+        Dim GrhTexto        As String
+        Dim Campos()        As String
+        Dim UltimoCampo     As Long
+        Dim VelocidadActual As Long
+        Dim VelocidadNueva  As Long
+        Dim GrhsEditados    As String
+
+        ArchivoGraficos = ObtenerRutaGraficosIni()
+        If LenB(ArchivoGraficos) = 0 Then Exit Sub
+
+        For Heading = 1 To 4
+            GrhIndex = BodyData(BodyIndex).Walk(Heading).grhindex
+            If GrhIndex > 0 Then
+                GrhKey = "Grh" & GrhIndex
+
+                If InStr(1, GrhsEditados, "|" & GrhKey & "|", vbTextCompare) = 0 Then
+                    GrhTexto = Trim$(GetVar(ArchivoGraficos, "GRAPHICS", GrhKey))
+                    If LenB(GrhTexto) > 0 Then
+                        Campos = Split(GrhTexto, "-")
+                        UltimoCampo = UBound(Campos)
+                        VelocidadActual = Val(Campos(UltimoCampo))
+                        If VelocidadActual <= 0 Then VelocidadActual = 111
+
+                        VelocidadNueva = VelocidadActual - CLng(Sgn(DeltaSpeed) * 111)
+                        If VelocidadNueva < 111 Then VelocidadNueva = 111
+
+                        Campos(UltimoCampo) = CStr(VelocidadNueva)
+                        Call WriteVar(ArchivoGraficos, "GRAPHICS", GrhKey, Join(Campos, "-"))
+
+                        GrhData(GrhIndex).speed = VelocidadNueva
+                        GrhsEditados = GrhsEditados & "|" & GrhKey & "|"
+                    End If
+                End If
+
+                BodyData(BodyIndex).Walk(Heading).speed = GrhData(GrhIndex).speed
+            End If
+        Next Heading
+
+        Call ActualizarCharsVisualesPorBody(BodyIndex)
+        FrmMain.StatTxt.Text = "Ajustando velocidad de Grh en " & ArchivoGraficos & " (" & BodyIndex & ")"
+        Exit Sub
+AjustarVelocidadAnimacionesBodyEnGraficos_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarVelocidadAnimacionesBodyEnGraficos", Erl)
+
+        Resume Next
+
+End Sub
+
+Private Function ObtenerRutaGraficosIni() As String
+
+        On Error GoTo ObtenerRutaGraficosIni_Err
+
+        Dim Ruta As String
+
+        #If Compresion = 1 Then
+            Ruta = Windows_Temp_Dir & "graficos.ini"
+            If LenB(Dir$(Ruta)) <> 0 Then
+                ObtenerRutaGraficosIni = Ruta
+                Exit Function
+            End If
+        #End If
+
+        Ruta = App.Path & "\..\..\Recursos\init\graficos.ini"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaGraficosIni = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\..\..\Recursos\INIT\graficos.ini"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaGraficosIni = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\..\Recursos\init\graficos.ini"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaGraficosIni = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\Recursos\init\graficos.ini"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaGraficosIni = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\..\..\Recurso\init\graficos.ini"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaGraficosIni = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\..\Recurso\init\graficos.ini"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaGraficosIni = Ruta
+            Exit Function
+        End If
+
+        Ruta = App.Path & "\Recurso\init\graficos.ini"
+        If LenB(Dir$(Ruta)) <> 0 Then
+            ObtenerRutaGraficosIni = Ruta
+            Exit Function
+        End If
+
+        ObtenerRutaGraficosIni = App.Path & "\..\Recursos\init\graficos.ini"
+        Exit Function
+ObtenerRutaGraficosIni_Err:
+        ObtenerRutaGraficosIni = App.Path & "\..\Recursos\init\graficos.ini"
+
+End Function
 
 Private Function ObtenerRutaCuerposDat() As String
 
