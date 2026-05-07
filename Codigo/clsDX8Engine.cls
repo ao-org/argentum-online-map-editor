@@ -206,7 +206,7 @@ Private Type particle_group
     move_y1 As Integer
     move_y2 As Integer
     rgb_list(0 To 3) As Long
-    'Added by Juan MartÌn Sotuyo Dodero
+    'Added by Juan Mart√≠n Sotuyo Dodero
     speed As Single
     life_counter As Long
     'Added by David Justus
@@ -255,7 +255,7 @@ Dim bump_map_supported    As Boolean
 Dim bump_map_powa         As Boolean
 
 'Sets a Grh animation to loop indefinitely.
-#Const HARDCODED = False 'True ' == M√ÅS FPS ^^
+#Const HARDCODED = False 'True ' == M√É¬ÅS FPS ^^
 Public Function change_day_effect(ByVal o_r As Long, ByVal og As Long, ByVal ob As Long, ByVal r_ As Long, ByVal g_ As Long, ByVal b_ As Long) As Long
 
         On Error GoTo change_day_effect_Err
@@ -1081,7 +1081,7 @@ End Sub
 Public Function Map_Base_Light_Get() As Long
 
         '**************************************************************
-        'Author: Aaron Perkins - Modified by Augusto JosÈ Rando
+        'Author: Aaron Perkins - Modified by Augusto Jos√© Rando
         'Last Modify Date: 6/12/2005
         '
         '**************************************************************
@@ -1130,7 +1130,7 @@ Public Function Map_Fill(ByVal grh_index As Long, _
                          Optional ByVal angle As Single) As Boolean
 
         '**************************************************************
-        'Author: Aaron Perkins - Modified by Juan MartÌn Sotuyo Dodero
+        'Author: Aaron Perkins - Modified by Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 1/04/2003
         '
         '**************************************************************
@@ -1275,7 +1275,7 @@ Public Sub Render()
                 ElseIf MostrarNpcDescCombo = 2 Then
                     PosYDesc = (BaseYDesc - 32) - AltoDesc + HeadOffsetY
                 Else
-                    PosYDesc = BaseYDesc - AltoDesc + DeltaOffsetY
+                    PosYDesc = BaseYDesc - AltoDesc + HeadOffsetY
                 End If
 
                 Text_Render font_list(1), TextoDesc, PosYDesc, PosXDesc, AnchoDesc, AltoDesc + 2, ColorTextoDesc, DT_TOP Or DT_LEFT, True
@@ -1308,7 +1308,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
         '**************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 8/14/2007
-        'Last modified by: Juan MartÌn Sotuyo Dodero (Maraxus) ver ReyarB
+        'Last modified by: Juan Mart√≠n Sotuyo Dodero (Maraxus) ver ReyarB
         'Renders everything to the viewport
         '**************************************************************
         On Error GoTo RenderScreen_Err
@@ -1846,7 +1846,7 @@ End Sub
 Private Function Convert_Tile_To_View_X(ByVal X As Integer) As Integer
 
         '**************************************************************
-        'Author: Aaron Perkins - Modified by Juan MartÌn Sotuyo Dodero
+        'Author: Aaron Perkins - Modified by Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 10/07/2002
         'Convert tile position into position in view area
         '**************************************************************
@@ -1868,7 +1868,7 @@ End Function
 Private Function Convert_Tile_To_View_Y(ByVal Y As Integer) As Integer
 
         '**************************************************************
-        'Author: Aaron Perkins - Modified by Juan MartÌn Sotuyo Dodero
+        'Author: Aaron Perkins - Modified by Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 10/07/2002
         'Convert tile position into position in view area
         '**************************************************************
@@ -1960,7 +1960,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, _
 
         '**************************************************************
         'Author: Aaron Perkins
-        'Modified by Juan MartÌn Sotuyo Dodero
+        'Modified by Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 11/17/2002
         '
         ' * v1      * v3
@@ -2099,7 +2099,7 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
         'Author: Aaron Perkins
         'Last Modify Date: 5/15/2003
         'Copies the Textures allowing resizing
-        'Modified by Juan MartÌn Sotuyo Dodero
+        'Modified by Juan Mart√≠n Sotuyo Dodero
         '**************************************************************
         On Error GoTo Device_Box_Textured_Render_Advance_Err
 
@@ -2191,7 +2191,7 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
                                       Optional ByVal angle As Single)
 
         '**************************************************************
-        'Author: Juan MartÌn Sotuyo Dodero
+        'Author: Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 2/12/2004
         'Just copies the Textures
         '**************************************************************
@@ -2326,7 +2326,7 @@ End Sub
 Private Sub Char_Render(ByVal CharIndex As Long, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer, ByVal X As Byte, ByVal Y As Byte)
 
         '***************************************************
-        'Author: Juan MartÌn Sotuyo Dodero (Maraxus)
+        'Author: Juan Mart√≠n Sotuyo Dodero (Maraxus)
         'Last Modify Date: 12/03/04
         'Draw char's to screen without offcentering them
         '***************************************************
@@ -2522,7 +2522,7 @@ End Sub
 Public Sub SetCharacterFx(ByVal CharIndex As Integer, ByVal fx As Integer, ByVal Loops As Integer)
 
     '***************************************************
-    'Author: Juan MartÌn Sotuyo Dodero (Maraxus)
+    'Author: Juan Mart√≠n Sotuyo Dodero (Maraxus)
     'Last Modify Date: 12/03/04
     'Sets an FX to the character.
     '***************************************************
@@ -2761,7 +2761,7 @@ Public Function Light_Create(ByVal map_x As Integer, _
         'Author: Aaron Perkins
         'Last Modify Date: 10/07/2002
         'Returns the light_index if successful, else 0
-        'Edited by Juan MartÌn Sotuyo Dodero
+        'Edited by Juan Mart√≠n Sotuyo Dodero
         '**************************************************************
 100     If InMapBounds(map_x, map_y) Then
             'Make sure there is no light in the given map pos
@@ -2817,7 +2817,7 @@ End Function
 Public Function Light_Move_By_Head(ByVal light_index As Long, ByVal Heading As Byte) As Boolean
 
         '**************************************************************
-        'Author: Juan MartÌn Sotuyo Dodero
+        'Author: Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 15/05/2002
         'Returns true if successful, else false
         '**************************************************************
@@ -3240,7 +3240,7 @@ End Sub
 Private Sub Light_Erase(ByVal light_index As Long)
 
         '***************************************'
-        'Author: Juan MartÌn Sotuyo Dodero
+        'Author: Juan Mart√≠n Sotuyo Dodero
         'Last modified: 3/31/2003
         'Correctly erases a light
         '***************************************'
@@ -3426,9 +3426,9 @@ Private Sub Grh_Render_Advance(ByRef Grh As Grh, _
                                Optional ByVal alpha_blend As Boolean = False)
 
         '**************************************************************
-        'Author: Juan MartÌn Sotuyo Dodero (juansotuyo@hotmail.com)
+        'Author: Juan Mart√≠n Sotuyo Dodero (juansotuyo@hotmail.com)
         'Last Modify Date: 11/19/2003
-        'Similar to Grh_Render, but let¬¥s you resize the Grh
+        'Similar to Grh_Render, but let√Ç¬¥s you resize the Grh
         '**************************************************************
         On Error Resume Next
 
@@ -3487,7 +3487,7 @@ Private Sub Grh_Render(ByRef Grh As Grh, _
         '**************************************************************
         'Author: Aaron Perkins
         'Last Modify Date: 2/28/2003
-        'Modified by Juan MartÌn Sotuyo Dodero
+        'Modified by Juan Mart√≠n Sotuyo Dodero
         'Added centering
         '**************************************************************
         Dim tile_width  As Integer
@@ -3521,7 +3521,7 @@ Private Sub Grh_Render(ByRef Grh As Grh, _
 116     If grh_index <= 0 Then Exit Sub
 118     If GrhData(grh_index).fileNum = 0 Then Exit Sub
 
-        'Modified by Augusto JosÈ Rando
+        'Modified by Augusto Jos√© Rando
         'Simplier function - according to basic ORE engine
 120     If h_centered Then
 122         If GrhData(Grh.grhindex).TileWidth <> 1 Then
@@ -3550,7 +3550,7 @@ Private Function Grh_Check(ByVal grh_index As Long) As Boolean
         On Error GoTo Grh_Check_Err
 
         '**************************************************************
-        'Author: Aaron Perkins - Modified by Juan MartÌn Sotuyo Dodero
+        'Author: Aaron Perkins - Modified by Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 1/04/2003
         '
         '**************************************************************
@@ -3573,7 +3573,7 @@ Private Function Char_Check(ByVal char_index As Integer) As Boolean
         On Error GoTo Char_Check_Err
 
         '**************************************************************
-        'Author: Aaron Perkins - Modified by Juan MartÌn Sotuyo Dodero
+        'Author: Aaron Perkins - Modified by Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 1/04/2003
         '
         '**************************************************************
@@ -3684,8 +3684,8 @@ Public Function Particle_Group_Create(ByVal map_x As Integer, _
         'Modified by: Ryan Cain (Onezero)
         'Last Modify Date: 5/14/2003
         'Returns the particle_group_index if successful, else 0
-        'Modified by Juan MartÌn Sotuyo Dodero
-        'Modified by Augusto JosÈ Rando
+        'Modified by Juan Mart√≠n Sotuyo Dodero
+        'Modified by Augusto Jos√© Rando
         '**************************************************************
         On Error GoTo Particle_Group_Create_Err
 
@@ -3871,7 +3871,7 @@ Private Sub Particle_Group_Make(ByVal particle_group_index As Long, _
         'Modified by: Ryan Cain (Onezero)
         'Last Modify Date: 5/15/2003
         'Makes a new particle effect
-        'Modified by Juan MartÌn Sotuyo Dodero
+        'Modified by Juan Mart√≠n Sotuyo Dodero
         '*****************************************************************
         'Update array size
 100     If particle_group_index > particle_group_last Then
@@ -3971,7 +3971,7 @@ Private Sub Particle_Group_Render(ByVal particle_group_index As Long, ByVal scre
         '*****************************************************************
         'Author: Aaron Perkins
         'Modified by: Ryan Cain (Onezero)
-        'Modified by: Juan MartÌn Sotuyo Dodero
+        'Modified by: Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 5/15/2003
         'Renders a particle stream at a paticular screen point
         '*****************************************************************
@@ -4077,7 +4077,7 @@ Private Sub Particle_Render(ByRef temp_particle As Particle, _
         '**************************************************************
         'Author: Aaron Perkins
         'Modified by: Ryan Cain (Onezero)
-        'Modified by: Juan MartÌn Sotuyo Dodero
+        'Modified by: Juan Mart√≠n Sotuyo Dodero
         'Last Modify Date: 5/15/2003
         '**************************************************************
 100     If no_move = False Then
@@ -4158,7 +4158,7 @@ Public Function Particle_Type_Get(ByVal particle_Index As Long) As Long
         On Error GoTo Particle_Type_Get_Err
 
         '*****************************************************************
-        'Author: Juan MartÌn Sotuyo Dodero (juansotuyo@hotmail.com)
+        'Author: Juan Mart√≠n Sotuyo Dodero (juansotuyo@hotmail.com)
         'Last Modify Date: 8/27/2003
         'Returns the stream type of a particle stream
         '*****************************************************************
