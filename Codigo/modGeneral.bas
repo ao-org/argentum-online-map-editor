@@ -694,7 +694,6 @@ Private Function ObtenerBodySectionKey(ByVal ArchivoDat As String, ByVal BodyInd
         Dim seccion             As String
         Dim bodyEsperado        As String
         Dim seccionNormalizada  As String
-        Dim posBody             As Integer
         Dim sufijo              As String
         Dim i                   As Integer
 
@@ -718,9 +717,14 @@ Private Function ObtenerBodySectionKey(ByVal ArchivoDat As String, ByVal BodyInd
                         Exit Do
                     End If
 
-                    posBody = InStr(1, seccionNormalizada, "BODY", vbBinaryCompare)
-                    If posBody > 0 Then
-                        sufijo = Mid$(seccionNormalizada, posBody + 4)
+                    i = 1
+                    Do While i <= Len(seccionNormalizada)
+                        If Mid$(seccionNormalizada, i, 1) <> "_" And Mid$(seccionNormalizada, i, 1) <> "-" And Mid$(seccionNormalizada, i, 1) <> " " Then Exit Do
+                        i = i + 1
+                    Loop
+
+                    If Mid$(seccionNormalizada, i, 4) = "BODY" Then
+                        sufijo = Mid$(seccionNormalizada, i + 4)
                         For i = 1 To Len(sufijo)
                             If Mid$(sufijo, i, 1) <> "_" And Mid$(sufijo, i, 1) <> "-" And Mid$(sufijo, i, 1) <> " " Then Exit For
                         Next i
