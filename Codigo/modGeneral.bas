@@ -231,9 +231,14 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
 
         On Error GoTo AjustarOffsetBodyNPC_Err
 
-        Dim BodyKey    As String
-
-        Dim ArchivoDat As String
+        Dim BodyKey     As String
+        Dim ArchivoDat  As String
+        Dim NpcIx       As Integer
+        Dim BodyObjetivo(1 To 3) As Integer
+        Dim i           As Integer
+        Dim j           As Integer
+        Dim Ataque1Body As Integer
+        Dim Repetido    As Boolean
 
         If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
 
@@ -242,13 +247,44 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
             Exit Sub
         End If
 
-        BodyData(BodyIndex).HeadOffset.X = BodyData(BodyIndex).HeadOffset.X + DeltaX
-        BodyData(BodyIndex).HeadOffset.Y = BodyData(BodyIndex).HeadOffset.Y + DeltaY
-        BodyKey = "BODY" & BodyIndex
         ArchivoDat = ObtenerRutaCuerposDat()
-        Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyIndex).HeadOffset.X))
-        Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyIndex).HeadOffset.Y))
-        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.Y & " (" & ArchivoDat & ")"
+
+        If MostrarNpcDesc = True Then
+            NpcIx = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
+            If NpcIx > 0 And NpcIx <= UBound(NpcData) Then
+                BodyObjetivo(1) = NpcData(NpcIx).Body
+                BodyObjetivo(2) = NpcData(NpcIx).BodyIdle
+                Ataque1Body = Val(GetVar(App.Path & "\..\Recursos\dat\NPCs.dat", "NPC" & NpcIx, "Ataque1"))
+                BodyObjetivo(3) = Ataque1Body
+            End If
+        End If
+
+        If BodyObjetivo(1) <= 0 And BodyObjetivo(2) <= 0 And BodyObjetivo(3) <= 0 Then
+            BodyObjetivo(1) = BodyIndex
+        End If
+
+        For i = 1 To 3
+            If BodyObjetivo(i) > 0 And BodyObjetivo(i) <= UBound(BodyData) Then
+                Repetido = False
+                For j = 1 To i - 1
+                    If BodyObjetivo(i) = BodyObjetivo(j) Then
+                        Repetido = True
+                        Exit For
+                    End If
+                Next j
+
+                If Repetido = False Then
+                    BodyData(BodyObjetivo(i)).HeadOffset.X = BodyData(BodyObjetivo(i)).HeadOffset.X + DeltaX
+                    BodyData(BodyObjetivo(i)).HeadOffset.Y = BodyData(BodyObjetivo(i)).HeadOffset.Y + DeltaY
+                    BodyKey = "BODY" & BodyObjetivo(i)
+                    Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyObjetivo(i)).HeadOffset.X))
+                    Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyObjetivo(i)).HeadOffset.Y))
+                End If
+            End If
+        Next i
+
+        BodyKey = "BODY" & BodyObjetivo(1)
+        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " y asociados (Body/BodyIdle/Ataque1) en " & ArchivoDat
         Exit Sub
 AjustarOffsetBodyNPC_Err:
         Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarOffsetBodyNPC", Erl)
