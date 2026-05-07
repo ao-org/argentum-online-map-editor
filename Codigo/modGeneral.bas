@@ -248,6 +248,9 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
         BodyKey = ObtenerBodySectionKey(ArchivoDat, BodyIndex)
         Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyIndex).HeadOffset.X))
         Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyIndex).HeadOffset.Y))
+        Call CargarIndicesDeCuerpos
+        Call ActualizarCharsVisualesPorBody(BodyIndex)
+        Call ActualizarPreviewOffsetBody(BodyIndex)
         FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.Y & " (" & ArchivoDat & ")"
         Exit Sub
 AjustarOffsetBodyNPC_Err:
@@ -282,6 +285,24 @@ AjustarOffsetNpcSeleccionado_Err:
         Resume Next
 
 End Sub
+Private Sub ActualizarPreviewOffsetBody(ByVal BodyIndex As Integer)
+
+        On Error GoTo ActualizarPreviewOffsetBody_Err
+
+        If MostrarNpcDesc = False Then Exit Sub
+        If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
+
+        If MostrarNpcDescBody = BodyIndex Then
+            MostrarNpcDescBaseOffsetX = BodyData(BodyIndex).HeadOffset.X
+            MostrarNpcDescBaseOffsetY = BodyData(BodyIndex).HeadOffset.Y
+        End If
+
+        Exit Sub
+ActualizarPreviewOffsetBody_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.ActualizarPreviewOffsetBody", Erl)
+
+End Sub
+
 Public Sub AjustarVelocidadBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaSpeed As Double)
 
         On Error GoTo AjustarVelocidadBodyNPC_Err
@@ -668,10 +689,14 @@ Private Function ObtenerBodySectionKey(ByVal ArchivoDat As String, ByVal BodyInd
 
         On Error GoTo ObtenerBodySectionKey_Err
 
-        Dim ff              As Integer
-        Dim linea           As String
-        Dim seccion         As String
-        Dim bodyEsperado    As String
+        Dim ff                  As Integer
+        Dim linea               As String
+        Dim seccion             As String
+        Dim bodyEsperado        As String
+        Dim seccionNormalizada  As String
+        Dim posBody             As Integer
+        Dim sufijo              As String
+        Dim i                   As Integer
 
         bodyEsperado = UCase$("BODY" & CStr(BodyIndex))
         ObtenerBodySectionKey = "BODY" & CStr(BodyIndex)
@@ -686,9 +711,29 @@ Private Function ObtenerBodySectionKey(ByVal ArchivoDat As String, ByVal BodyInd
             If LenB(linea) > 2 Then
                 If Left$(linea, 1) = "[" And Right$(linea, 1) = "]" Then
                     seccion = Mid$(linea, 2, Len(linea) - 2)
-                    If UCase$(Trim$(seccion)) = bodyEsperado Then
+                    seccionNormalizada = UCase$(Trim$(seccion))
+
+                    If seccionNormalizada = bodyEsperado Then
                         ObtenerBodySectionKey = seccion
                         Exit Do
+                    End If
+
+                    posBody = InStr(1, seccionNormalizada, "BODY", vbBinaryCompare)
+                    If posBody > 0 Then
+                        sufijo = Mid$(seccionNormalizada, posBody + 4)
+                        For i = 1 To Len(sufijo)
+                            If Mid$(sufijo, i, 1) <> "_" And Mid$(sufijo, i, 1) <> "-" And Mid$(sufijo, i, 1) <> " " Then Exit For
+                        Next i
+
+                        If i <= Len(sufijo) Then
+                            sufijo = Mid$(sufijo, i)
+                            If Val(sufijo) = BodyIndex Then
+                                If CStr(Val(sufijo)) = CStr(BodyIndex) Then
+                                    ObtenerBodySectionKey = seccion
+                                    Exit Do
+                                End If
+                            End If
+                        End If
                     End If
                 End If
             End If
