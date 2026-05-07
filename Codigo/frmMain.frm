@@ -9368,6 +9368,7 @@ Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single,
 114         cmdInformacionDelMapa.Caption = "Crear Nueva Zona"
         Else
             If Button <> vbRightButton Then
+                Call GuardarOffsetsPendientesBodyNPC
                 MostrarNpcDesc = False
                 AjustandoNpcDescOffset = False
             End If

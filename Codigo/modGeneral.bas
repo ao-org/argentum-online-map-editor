@@ -84,6 +84,8 @@ Public Declare Sub Sleep Lib "kernel32" (ByVal dwMilliseconds As Long)
 
 Private Const CP_UTF8 As Long = 65001
 Private Declare Function MultiByteToWideChar Lib "kernel32" (ByVal CodePage As Long, ByVal dwFlags As Long, ByVal lpMultiByteStr As Long, ByVal cbMultiByte As Long, ByVal lpWideCharStr As Long, ByVal cchWideChar As Long) As Long
+Private BodyOffsetsPendientes() As Boolean
+Private HayBodyOffsetPendiente As Boolean
 
 ''
 ' Convierte texto codificado en UTF-8 a Unicode para visualizarlo correctamente.
@@ -232,7 +234,6 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
         On Error GoTo AjustarOffsetBodyNPC_Err
 
         Dim BodyKey     As String
-        Dim ArchivoDat  As String
         Dim NpcIx       As Integer
         Dim BodyObjetivo(1 To 3) As Integer
         Dim i           As Integer
@@ -246,8 +247,6 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
             FrmMain.StatTxt.Text = "Sin Head: no se modifica HeadOffsetX en cuerpos.dat (HeadOffsetY permitido)"
             Exit Sub
         End If
-
-        ArchivoDat = ObtenerRutaCuerposDat()
 
         If MostrarNpcDesc = True Then
             NpcIx = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
@@ -276,21 +275,72 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
                 If Repetido = False Then
                     BodyData(BodyObjetivo(i)).HeadOffset.X = BodyData(BodyObjetivo(i)).HeadOffset.X + DeltaX
                     BodyData(BodyObjetivo(i)).HeadOffset.Y = BodyData(BodyObjetivo(i)).HeadOffset.Y + DeltaY
-                    BodyKey = "BODY" & BodyObjetivo(i)
-                    Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyObjetivo(i)).HeadOffset.X))
-                    Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyObjetivo(i)).HeadOffset.Y))
+                    Call MarcarBodyOffsetPendiente(BodyObjetivo(i))
                 End If
             End If
         Next i
 
         BodyKey = "BODY" & BodyObjetivo(1)
-        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " y asociados (Body/BodyIdle/Ataque1) en " & ArchivoDat
+        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " y asociados (se guardará al cambiar NPC o cerrar selección)"
         Exit Sub
 AjustarOffsetBodyNPC_Err:
         Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarOffsetBodyNPC", Erl)
 
         Resume Next
 
+End Sub
+
+Private Sub MarcarBodyOffsetPendiente(ByVal BodyIndex As Integer)
+
+        On Error GoTo MarcarBodyOffsetPendiente_Err
+
+        If BodyIndex <= 0 Then Exit Sub
+        If UBound(BodyData) <= 0 Then Exit Sub
+
+        If (Not Not BodyOffsetsPendientes) = 0 Then
+            ReDim BodyOffsetsPendientes(1 To UBound(BodyData)) As Boolean
+        ElseIf UBound(BodyOffsetsPendientes) <> UBound(BodyData) Then
+            ReDim Preserve BodyOffsetsPendientes(1 To UBound(BodyData)) As Boolean
+        End If
+
+        BodyOffsetsPendientes(BodyIndex) = True
+        HayBodyOffsetPendiente = True
+        Exit Sub
+MarcarBodyOffsetPendiente_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.MarcarBodyOffsetPendiente", Erl)
+End Sub
+
+Public Sub GuardarOffsetsPendientesBodyNPC()
+
+        On Error GoTo GuardarOffsetsPendientesBodyNPC_Err
+
+        Dim i As Integer
+        Dim BodyKey As String
+        Dim ArchivoDat As String
+        Dim CantGuardados As Integer
+
+        If HayBodyOffsetPendiente = False Then Exit Sub
+        If (Not Not BodyOffsetsPendientes) = 0 Then Exit Sub
+
+        ArchivoDat = ObtenerRutaCuerposDat()
+
+        For i = 1 To UBound(BodyOffsetsPendientes)
+            If BodyOffsetsPendientes(i) = True Then
+                BodyKey = "BODY" & i
+                Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(i).HeadOffset.X))
+                Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(i).HeadOffset.Y))
+                BodyOffsetsPendientes(i) = False
+                CantGuardados = CantGuardados + 1
+            End If
+        Next i
+
+        HayBodyOffsetPendiente = False
+        If CantGuardados > 0 Then
+            FrmMain.StatTxt.Text = "Guardados " & CStr(CantGuardados) & " BODY en " & ArchivoDat
+        End If
+        Exit Sub
+GuardarOffsetsPendientesBodyNPC_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.GuardarOffsetsPendientesBodyNPC", Erl)
 End Sub
 Public Sub AjustarVelocidadBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaSpeed As Double)
 
