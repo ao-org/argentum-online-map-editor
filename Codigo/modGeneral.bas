@@ -227,12 +227,11 @@ CheckKeys_Err:
 
 End Sub
 
-Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Integer, ByVal DeltaY As Integer)
+Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Integer, ByVal DeltaY As Integer, Optional ByVal GuardarEnDisco As Boolean = True)
 
         On Error GoTo AjustarOffsetBodyNPC_Err
 
         Dim BodyKey    As String
-
         Dim ArchivoDat As String
 
         If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
@@ -244,14 +243,21 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
 
         BodyData(BodyIndex).HeadOffset.X = BodyData(BodyIndex).HeadOffset.X + DeltaX
         BodyData(BodyIndex).HeadOffset.Y = BodyData(BodyIndex).HeadOffset.Y + DeltaY
+
         ArchivoDat = ObtenerRutaCuerposDat()
         BodyKey = ObtenerBodySectionKey(ArchivoDat, BodyIndex)
-        Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyIndex).HeadOffset.X))
-        Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyIndex).HeadOffset.Y))
-        Call CargarIndicesDeCuerpos
+
+        If GuardarEnDisco Then
+            Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyIndex).HeadOffset.X))
+            Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyIndex).HeadOffset.Y))
+            Call CargarIndicesDeCuerpos
+            FrmMain.StatTxt.Text = "Guardado " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.Y & " (" & ArchivoDat & ")"
+        Else
+            FrmMain.StatTxt.Text = "Preview " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.Y & " (se guarda al cambiar NPC)"
+        End If
+
         Call ActualizarCharsVisualesPorBody(BodyIndex)
         Call ActualizarPreviewOffsetBody(BodyIndex)
-        FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.Y & " (" & ArchivoDat & ")"
         Exit Sub
 AjustarOffsetBodyNPC_Err:
         Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarOffsetBodyNPC", Erl)
@@ -274,9 +280,9 @@ Public Sub AjustarOffsetNpcSeleccionado(ByVal NpcIndex As Integer, ByVal DeltaX 
         BodyIdle = NpcData(NpcIndex).BodyIdle
         BodyAtaque1 = ObtenerBodyAtaque1Npc(NpcIndex)
 
-        If BodyPrincipal > 0 Then AjustarOffsetBodyNPC BodyPrincipal, DeltaX, DeltaY
-        If BodyIdle > 0 And BodyIdle <> BodyPrincipal Then AjustarOffsetBodyNPC BodyIdle, DeltaX, DeltaY
-        If BodyAtaque1 > 0 And BodyAtaque1 <> BodyPrincipal And BodyAtaque1 <> BodyIdle Then AjustarOffsetBodyNPC BodyAtaque1, DeltaX, DeltaY
+        If BodyPrincipal > 0 Then AjustarOffsetBodyNPC BodyPrincipal, DeltaX, DeltaY, False
+        If BodyIdle > 0 And BodyIdle <> BodyPrincipal Then AjustarOffsetBodyNPC BodyIdle, DeltaX, DeltaY, False
+        If BodyAtaque1 > 0 And BodyAtaque1 <> BodyPrincipal And BodyAtaque1 <> BodyIdle Then AjustarOffsetBodyNPC BodyAtaque1, DeltaX, DeltaY, False
 
         Exit Sub
 AjustarOffsetNpcSeleccionado_Err:
@@ -285,6 +291,33 @@ AjustarOffsetNpcSeleccionado_Err:
         Resume Next
 
 End Sub
+
+Public Sub GuardarOffsetsNpcSeleccionado(ByVal NpcIndex As Integer)
+
+        On Error GoTo GuardarOffsetsNpcSeleccionado_Err
+
+        Dim BodyPrincipal As Integer
+        Dim BodyIdle      As Integer
+        Dim BodyAtaque1   As Integer
+
+        If NpcIndex <= 0 Or NpcIndex > UBound(NpcData) Then Exit Sub
+
+        BodyPrincipal = NpcData(NpcIndex).Body
+        BodyIdle = NpcData(NpcIndex).BodyIdle
+        BodyAtaque1 = ObtenerBodyAtaque1Npc(NpcIndex)
+
+        If BodyPrincipal > 0 Then AjustarOffsetBodyNPC BodyPrincipal, 0, 0, True
+        If BodyIdle > 0 And BodyIdle <> BodyPrincipal Then AjustarOffsetBodyNPC BodyIdle, 0, 0, True
+        If BodyAtaque1 > 0 And BodyAtaque1 <> BodyPrincipal And BodyAtaque1 <> BodyIdle Then AjustarOffsetBodyNPC BodyAtaque1, 0, 0, True
+
+        Exit Sub
+GuardarOffsetsNpcSeleccionado_Err:
+        Call RegistrarError(Err.Number, Err.Description, "modGeneral.GuardarOffsetsNpcSeleccionado", Erl)
+
+        Resume Next
+
+End Sub
+
 Private Sub ActualizarPreviewOffsetBody(ByVal BodyIndex As Integer)
 
         On Error GoTo ActualizarPreviewOffsetBody_Err
