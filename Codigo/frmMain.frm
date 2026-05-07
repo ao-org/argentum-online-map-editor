@@ -5986,8 +5986,8 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
                             BloquearAjusteOffset = False
-                            If MostrarNpcDescBody > 0 Then
-                                AjustarOffsetBodyNPC MostrarNpcDescBody, 0, -1
+                            If NpcSeleccionadoIndex > 0 Then
+                                AjustarOffsetNpcSeleccionado NpcSeleccionadoIndex, 0, -1
                             End If
                         End If
                         KeyCode = 0
@@ -6000,11 +6000,11 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
                             BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head <= 0)
-                            If MostrarNpcDescBody > 0 Then
+                            If NpcSeleccionadoIndex > 0 Then
                                 If BloquearAjusteOffset Then
                                     StatTxt.Text = "Sin Head: ajuste X bloqueado (Y permitido)"
                                 Else
-                                    AjustarOffsetBodyNPC MostrarNpcDescBody, 1, 0
+                                    AjustarOffsetNpcSeleccionado NpcSeleccionadoIndex, 1, 0
                                 End If
                             End If
                         End If
@@ -6018,8 +6018,8 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
                             BloquearAjusteOffset = False
-                            If MostrarNpcDescBody > 0 Then
-                                AjustarOffsetBodyNPC MostrarNpcDescBody, 0, 1
+                            If NpcSeleccionadoIndex > 0 Then
+                                AjustarOffsetNpcSeleccionado NpcSeleccionadoIndex, 0, 1
                             End If
                         End If
                         KeyCode = 0
@@ -6032,11 +6032,11 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
                             BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head <= 0)
-                            If MostrarNpcDescBody > 0 Then
+                            If NpcSeleccionadoIndex > 0 Then
                                 If BloquearAjusteOffset Then
                                     StatTxt.Text = "Sin Head: ajuste X bloqueado (Y permitido)"
                                 Else
-                                    AjustarOffsetBodyNPC MostrarNpcDescBody, -1, 0
+                                    AjustarOffsetNpcSeleccionado NpcSeleccionadoIndex, -1, 0
                                 End If
                             End If
                         End If
