@@ -244,8 +244,8 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
 
         BodyData(BodyIndex).HeadOffset.X = BodyData(BodyIndex).HeadOffset.X + DeltaX
         BodyData(BodyIndex).HeadOffset.Y = BodyData(BodyIndex).HeadOffset.Y + DeltaY
-        BodyKey = "BODY" & BodyIndex
         ArchivoDat = ObtenerRutaCuerposDat()
+        BodyKey = ObtenerBodySectionKey(ArchivoDat, BodyIndex)
         Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetX", CStr(BodyData(BodyIndex).HeadOffset.X))
         Call WriteVar(ArchivoDat, BodyKey, "HeadOffsetY", CStr(BodyData(BodyIndex).HeadOffset.Y))
         FrmMain.StatTxt.Text = "Ajustando " & BodyKey & " HeadOffsetX=" & BodyData(BodyIndex).HeadOffset.X & " HeadOffsetY=" & BodyData(BodyIndex).HeadOffset.Y & " (" & ArchivoDat & ")"
@@ -661,6 +661,44 @@ Private Function ObtenerBodyAtaque1Npc(ByVal NpcIndex As Integer) As Integer
         Exit Function
 ObtenerBodyAtaque1Npc_Err:
         ObtenerBodyAtaque1Npc = 0
+
+End Function
+
+Private Function ObtenerBodySectionKey(ByVal ArchivoDat As String, ByVal BodyIndex As Integer) As String
+
+        On Error GoTo ObtenerBodySectionKey_Err
+
+        Dim ff              As Integer
+        Dim linea           As String
+        Dim seccion         As String
+        Dim bodyEsperado    As String
+
+        bodyEsperado = UCase$("BODY" & CStr(BodyIndex))
+        ObtenerBodySectionKey = "BODY" & CStr(BodyIndex)
+
+        If LenB(Dir$(ArchivoDat)) = 0 Then Exit Function
+
+        ff = FreeFile
+        Open ArchivoDat For Input As #ff
+        Do While Not EOF(ff)
+            Line Input #ff, linea
+            linea = Trim$(linea)
+            If LenB(linea) > 2 Then
+                If Left$(linea, 1) = "[" And Right$(linea, 1) = "]" Then
+                    seccion = Mid$(linea, 2, Len(linea) - 2)
+                    If UCase$(Trim$(seccion)) = bodyEsperado Then
+                        ObtenerBodySectionKey = seccion
+                        Exit Do
+                    End If
+                End If
+            End If
+        Loop
+        Close #ff
+        Exit Function
+ObtenerBodySectionKey_Err:
+        On Error Resume Next
+        If ff > 0 Then Close #ff
+        ObtenerBodySectionKey = "BODY" & CStr(BodyIndex)
 
 End Function
 
