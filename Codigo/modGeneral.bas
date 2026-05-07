@@ -256,32 +256,6 @@ AjustarOffsetBodyNPC_Err:
         Resume Next
 
 End Sub
-
-Public Sub AjustarOffsetNpcSeleccionado(ByVal NpcIndex As Integer, ByVal DeltaX As Integer, ByVal DeltaY As Integer)
-
-        On Error GoTo AjustarOffsetNpcSeleccionado_Err
-
-        Dim BodyPrincipal As Integer
-        Dim BodyIdle      As Integer
-        Dim BodyAtaque1   As Integer
-
-        If NpcIndex <= 0 Or NpcIndex > UBound(NpcData) Then Exit Sub
-
-        BodyPrincipal = NpcData(NpcIndex).Body
-        BodyIdle = NpcData(NpcIndex).BodyIdle
-        BodyAtaque1 = ObtenerBodyAtaque1Npc(NpcIndex)
-
-        If BodyPrincipal > 0 Then AjustarOffsetBodyNPC BodyPrincipal, DeltaX, DeltaY
-        If BodyIdle > 0 And BodyIdle <> BodyPrincipal Then AjustarOffsetBodyNPC BodyIdle, DeltaX, DeltaY
-        If BodyAtaque1 > 0 And BodyAtaque1 <> BodyPrincipal And BodyAtaque1 <> BodyIdle Then AjustarOffsetBodyNPC BodyAtaque1, DeltaX, DeltaY
-
-        Exit Sub
-AjustarOffsetNpcSeleccionado_Err:
-        Call RegistrarError(Err.Number, Err.Description, "modGeneral.AjustarOffsetNpcSeleccionado", Erl)
-
-        Resume Next
-
-End Sub
 Public Sub AjustarVelocidadBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaSpeed As Double)
 
         On Error GoTo AjustarVelocidadBodyNPC_Err
@@ -641,26 +615,6 @@ Private Function ObtenerRutaCuerposDat() As String
         Exit Function
 ObtenerRutaCuerposDat_Err:
         ObtenerRutaCuerposDat = App.Path & "\..\Recursos\init\cuerpos.dat"
-
-End Function
-
-Private Function ObtenerBodyAtaque1Npc(ByVal NpcIndex As Integer) As Integer
-
-        On Error GoTo ObtenerBodyAtaque1Npc_Err
-
-        Dim ArchivoNpcsDat As String
-        Dim ValorAtaque1   As String
-
-        ArchivoNpcsDat = App.Path & "\..\Recursos\dat\NPCs.dat"
-        If FileExist(ArchivoNpcsDat, vbArchive) = False Then Exit Function
-
-        ValorAtaque1 = Trim$(GetVar(ArchivoNpcsDat, "NPC" & NpcIndex, "Ataque1"))
-        If LenB(ValorAtaque1) = 0 Then Exit Function
-
-        ObtenerBodyAtaque1Npc = Val(ValorAtaque1)
-        Exit Function
-ObtenerBodyAtaque1Npc_Err:
-        ObtenerBodyAtaque1Npc = 0
 
 End Function
 
