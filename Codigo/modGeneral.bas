@@ -243,14 +243,14 @@ Public Sub AjustarOffsetBodyNPC(ByVal BodyIndex As Integer, ByVal DeltaX As Inte
 
         If BodyIndex <= 0 Or BodyIndex > UBound(BodyData) Then Exit Sub
 
-        If MostrarNpcDesc = True And MostrarNpcDescTieneHead = False And DeltaX <> 0 Then
-            FrmMain.StatTxt.Text = "Sin Head: no se modifica HeadOffsetX en cuerpos.dat (HeadOffsetY permitido)"
-            Exit Sub
-        End If
-
         If MostrarNpcDesc = True Then
             NpcIx = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
+
             If NpcIx > 0 And NpcIx <= UBound(NpcData) Then
+                If NpcData(NpcIx).Head > 0 And (DeltaX <> 0 Or DeltaY <> 0) Then
+                    FrmMain.StatTxt.Text = "Con Head: no se modifica HeadOffset en cuerpos.dat (X/Y bloqueados)"
+                    Exit Sub
+                End If
                 BodyObjetivo(1) = NpcData(NpcIx).Body
                 BodyObjetivo(2) = NpcData(NpcIx).BodyIdle
                 Ataque1Body = Val(GetVar(App.Path & "\..\Recursos\dat\NPCs.dat", "NPC" & NpcIx, "Ataque1"))
