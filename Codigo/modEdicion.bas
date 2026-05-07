@@ -1599,6 +1599,10 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 
                 End If
 
+                If MostrarNpcDesc = True Then
+                    Call GuardarOffsetsPendientesBodyNPC
+                End If
+
                 MostrarNpcDesc = True
                 MostrarNpcDescTitulo = Split(NpcData(MapData(tX, tY).npcIndex).name, " <")(0)
                 MostrarNpcDescTexto = Trim$(NpcData(MapData(tX, tY).npcIndex).Desc)
@@ -1647,6 +1651,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
                     MostrarNpcDescBaseOffsetY = BodyData(MostrarNpcDescBody).HeadOffset.Y
                 End If
             Else
+                Call GuardarOffsetsPendientesBodyNPC
                 MostrarNpcDesc = False
                 MostrarNpcDescTitulo = ""
                 MostrarNpcDescTexto = ""
