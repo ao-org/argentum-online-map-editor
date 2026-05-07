@@ -9367,6 +9367,11 @@ Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single,
 112         SeleccionIY = tY '+ UserPos.Y
 114         cmdInformacionDelMapa.Caption = "Crear Nueva Zona"
         Else
+            If MostrarNpcDesc = True Then
+                If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
+                    Call GuardarOffsetsNpcSeleccionado(MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex)
+                End If
+            End If
             If Button <> vbRightButton Then
                 MostrarNpcDesc = False
                 AjustandoNpcDescOffset = False
