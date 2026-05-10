@@ -2,7 +2,6 @@
 import argparse
 import pathlib
 import re
-import time
 import traceback
 from datetime import datetime
 from typing import List, Tuple, Optional
@@ -290,6 +289,9 @@ def buscar_en_mapas(mdir: pathlib.Path, grh_set: set, on_progress=None) -> List[
         }
         for g in grh_vals
     }
+    # Nota: el escaneo binario crudo de .csm genera falsos positivos (bytes coincidentes fuera de campos GRH).
+    # Hasta tener un parser estructural del formato, no se reportan coincidencias binarias para .csm.
+    csm_omitidos = []
 
     for i, p in enumerate(files, 1):
         if i == 1 or i % 100 == 0 or i == total_files:
@@ -302,21 +304,141 @@ def buscar_en_mapas(mdir: pathlib.Path, grh_set: set, on_progress=None) -> List[
         except Exception:
             continue
         found = []
+        if p.suffix.lower() == ".csm":
+            csm_found = _scan_csm_grh_matches(b, grh_set)
+            if csm_found:
+                found.extend([f"grh {g} (binario csm)" for g in csm_found])
+            else:
+                # Fallback: búsqueda binaria directa para no perder verdaderos positivos.
+                for g in grh_vals:
+                    u32 = g.to_bytes(4, "little", signed=False) if g <= 0xFFFFFFFF else None
+                    if u32 and u32 in b:
+                        found.append(f"grh {g} (binario csm fallback)")
+                if not found:
+                    csm_omitidos.append(p.name)
+            if found:
+                refs.append(f"{p.name}: " + ", ".join(found))
+            continue
         for g in grh_vals:
             # 1) Formato texto (mapas ini/txt)
             if text_patterns[g].search(b):
                 found.append(f"grh {g} (texto)")
                 continue
 
-            # 2) Formato binario CSM: GRH se serializa como Long (u32 little-endian)
+            # 2) Formato binario genérico (no CSM)
             pats = binary_patterns[g]
             u32 = pats["u32le"]
             if u32 and u32 in b:
                 found.append(f"grh {g} (binario)")
         if found:
             refs.append(f"{p.name}: " + ", ".join(found))
+    if csm_omitidos:
+        refs.append(f"[nota] mapas .csm sin coincidencias detectables: {len(csm_omitidos)}")
     return refs
 
+
+
+
+def _scan_csm_grh_matches(data: bytes, grh_set: set) -> List[int]:
+    """Lee mapas .csm siguiendo el esquema de Load_Map_Data_CSM (formato sparse por arrays).
+    Intenta variantes de tamaño para campos con padding de VB6.
+    """
+    targets = {int(x) for x in grh_set if isinstance(x, int) and x >= 0}
+    if not data or len(data) < 64 or not targets:
+        return []
+
+    # tMapHeader: 8 Long
+    if len(data) < 32:
+        return []
+    mh = [int.from_bytes(data[i:i+4], 'little', signed=True) for i in range(0, 32, 4)]
+    num_bloq = mh[0]
+    num_layers = mh[1:5]
+    num_trig, num_luces, num_part, num_npcs, num_objs, num_te = mh[5], mh[6], mh[7], 0, 0, 0
+
+    # En algunos forks el orden final puede variar; mantenemos límites sanos.
+    counts = [num_bloq] + num_layers + [num_trig, num_luces, num_part]
+    if any(c < 0 or c > 200000 for c in counts):
+        return []
+
+    def read_i16(pos):
+        if pos + 2 > len(data):
+            return None, pos
+        return int.from_bytes(data[pos:pos+2], 'little', signed=True), pos + 2
+
+    def read_i32(pos):
+        if pos + 4 > len(data):
+            return None, pos
+        return int.from_bytes(data[pos:pos+4], 'little', signed=True), pos + 4
+
+    def parse_layer_entries(pos, n, max_items=None):
+        found = set()
+        valid = 0
+        items = n if max_items is None else min(n, max_items)
+        for _ in range(items):
+            x, pos = read_i16(pos)
+            y, pos = read_i16(pos)
+            g, pos = read_i32(pos)
+            if x is None or y is None or g is None:
+                return None, None, None
+            if 1 <= x <= 100 and 1 <= y <= 100:
+                valid += 1
+            if g in targets:
+                found.add(g)
+        # si se pidió muestreo, saltamos el resto lógico de entradas
+        if max_items is not None and n > items:
+            pos += (n - items) * 8
+            if pos > len(data):
+                return None, None, None
+        return pos, found, valid
+
+    best_candidate = None
+    best_score = -1
+    best_hits = -1
+    total_entries = sum(max(0, c) for c in num_layers)
+    sample_n = 200
+
+    # Fase 1: ranking rápido por muestreo de entradas.
+    for mapdat_guess in range(24, 200, 4):
+        for bloq_sz in (5, 6):
+            pos = 32 + 8 + mapdat_guess + max(0, num_bloq) * bloq_sz
+            if pos >= len(data):
+                continue
+            ok = True
+            total_valid = 0
+            sample_hits = 0
+            for layer_count in num_layers:
+                pos2, sample_found, valid = parse_layer_entries(pos, max(0, layer_count), max_items=sample_n)
+                if pos2 is None:
+                    ok = False
+                    break
+                pos = pos2
+                total_valid += valid
+                sample_hits += len(sample_found)
+            if not ok:
+                continue
+            score = (total_valid * 1000 // max(1, min(total_entries, sample_n * 4)))
+            if (sample_hits > best_hits) or (sample_hits == best_hits and score > best_score):
+                best_hits = sample_hits
+                best_score = score
+                best_candidate = (mapdat_guess, bloq_sz)
+            if score >= 980:
+                break
+
+    if not best_candidate:
+        return []
+
+    # Fase 2: parseo completo solo del mejor candidato.
+    mapdat_guess, bloq_sz = best_candidate
+    pos = 32 + 8 + mapdat_guess + max(0, num_bloq) * bloq_sz
+    total_found = set()
+    for layer_count in num_layers:
+        pos2, found, _valid = parse_layer_entries(pos, max(0, layer_count))
+        if pos2 is None:
+            return []
+        pos = pos2
+        total_found.update(found)
+
+    return sorted(total_found)
 
 def eliminar_grhs_en_graficos(graficos_path: pathlib.Path, grh_ids: set) -> int:
     patron = re.compile(r"^\s*Grh(\d+)\s*=")
