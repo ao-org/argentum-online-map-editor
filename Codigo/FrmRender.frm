@@ -3805,6 +3805,7 @@ Public Sub SaveallMapaFix_Timer()
 
 End Sub
 
+' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ñ en distintos codepages.
 Public Sub HogarLena(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Long, ByVal part As Long)
 
         '*********************************************************************
