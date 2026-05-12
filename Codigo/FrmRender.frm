@@ -555,6 +555,34 @@ Begin VB.Form FrmRender
          Visible         =   0   'False
          Width           =   1455
       End
+      Begin VB.Frame fraTrabajosSotanos 
+         BackColor       =   &H80000016&
+         Caption         =   "Trabajos en sotanos"
+         Height          =   2295
+         Left            =   120
+         TabIndex        =   52
+         Top             =   4680
+         Visible         =   0   'False
+         Width           =   4335
+         Begin VB.CheckBox chkCambiosSotanosNPC 
+            BackColor       =   &H80000016&
+            Caption         =   "Remplazar NPC"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   50
+            Top             =   360
+            Width           =   2055
+         End
+         Begin VB.CheckBox chkMoverNPCSotanos 
+            BackColor       =   &H80000016&
+            Caption         =   "Mover NPC (XY)"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   51
+            Top             =   720
+            Width           =   1935
+         End
+      End
       Begin VB.Label lblRemplazarPor 
          AutoSize        =   -1  'True
          BackStyle       =   0  'Transparent
@@ -624,34 +652,6 @@ Begin VB.Form FrmRender
          Top             =   3240
          Visible         =   0   'False
          Width           =   255
-      End
-      Begin VB.Frame fraTrabajosSotanos 
-         BackColor       =   &H80000016&
-         Caption         =   "Trabajos en sotanos"
-         Height          =   2295
-         Left            =   120
-         TabIndex        =   52
-         Top             =   4680
-         Visible         =   0   'False
-         Width           =   4335
-         Begin VB.CheckBox chkCambiosSotanosNPC 
-            BackColor       =   &H80000016&
-            Caption         =   "Remplazar NPC"
-            Height          =   255
-            Left            =   120
-            TabIndex        =   53
-            Top             =   360
-            Width           =   2055
-         End
-         Begin VB.CheckBox chkMoverNPCSotanos 
-            BackColor       =   &H80000016&
-            Caption         =   "Mover NPC (XY)"
-            Height          =   255
-            Left            =   120
-            TabIndex        =   54
-            Top             =   720
-            Width           =   1935
-         End
       End
       Begin VB.Label lblHerramienta 
          AutoSize        =   -1  'True
@@ -1254,9 +1254,9 @@ Private Sub cmdArbolesFix_Click()
         End If
 
         ' Comprobar si el archivo existe
-112     If Not FileExist(FileName, vbArchive) Then
+        If Not FileExist(filename, vbArchive) Then
             ' Si el archivo no existe, mostrar un mensaje y salir
-114         Unload Me
+            Unload Me
 116         MsgBox "Primero abre algÃºn mapa de la carpeta a convertir.", vbOKOnly, "Error"
             Exit Sub
 
@@ -1324,9 +1324,9 @@ Private Sub cmdBuscarErrores_Click()
         End If
 
         ' Comprobar si el archivo existe
-112     If Not FileExist(FileName, vbArchive) Then
+        If Not FileExist(filename, vbArchive) Then
             ' Si el archivo no existe, mostrar un mensaje y salir
-114         Unload Me
+            Unload Me
 116         MsgBox "Primero abre algÃºn mapa de la carpeta a convertir.", vbOKOnly, "Error"
             Exit Sub
 
