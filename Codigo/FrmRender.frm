@@ -731,6 +731,8 @@ Private Declare Function BitBlt _
 Private gSotanoNPCOriginal As Integer
 Private gSotanoNPCNuevo As Integer
 Private gSotanoNPCConfigValida As Boolean
+Private Const SOTANO_MAPA_MIN As Long = 600
+Private Const SOTANO_MAPA_MAX As Long = 749
 Private gSotanoMoverXOrigen As Integer
 Private gSotanoMoverYOrigen As Integer
 Private gSotanoMoverXDestino As Integer
@@ -1234,13 +1236,20 @@ Private Sub cmdArbolesFix_Click()
 
         End If
 
+        If Not ConfigurarReemplazoNPCSotanos() Then Exit Sub
+        If Not ConfigurarMoverNPCSotanos() Then Exit Sub
+
         ' Definir el nombre del archivo del mapa
         Dim FileName As String
 
 106     If chkSoloMapa.Value = 0 Then
-108         FileName = PATH_Save & NameMap_Save & "1.csm"
+108         If chkCambiosSotanosNPC.Value = 1 Or chkMoverNPCSotanos.Value = 1 Then
+110             FileName = PATH_Save & NameMap_Save & CStr(SOTANO_MAPA_MIN) & ".csm"
+            Else
+112             FileName = PATH_Save & NameMap_Save & "1.csm"
+            End If
         Else
-110         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
+114         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
 
         End If
 
@@ -1297,13 +1306,20 @@ Private Sub cmdBuscarErrores_Click()
 
         End If
 
+        If Not ConfigurarReemplazoNPCSotanos() Then Exit Sub
+        If Not ConfigurarMoverNPCSotanos() Then Exit Sub
+
         ' Definir el nombre del archivo del mapa
         Dim FileName As String
 
 106     If chkSoloMapa.Value = 0 Then
-108         FileName = PATH_Save & NameMap_Save & "1.csm"
+108         If chkCambiosSotanosNPC.Value = 1 Or chkMoverNPCSotanos.Value = 1 Then
+110             FileName = PATH_Save & NameMap_Save & CStr(SOTANO_MAPA_MIN) & ".csm"
+            Else
+112             FileName = PATH_Save & NameMap_Save & "1.csm"
+            End If
         Else
-110         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
+114         FileName = PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
 
         End If
 
@@ -1774,7 +1790,7 @@ Private Sub AplicarReemplazoNPCSotanosEnMapa(ByRef handleArchivo As Integer)
     Dim mapaActual As Long
     mapaActual = Val(FrmMain.Label16.Caption)
 
-    If mapaActual < 600 Or mapaActual > 749 Then Exit Sub
+    If mapaActual < SOTANO_MAPA_MIN Or mapaActual > SOTANO_MAPA_MAX Then Exit Sub
 
     Dim X As Integer
     Dim y As Integer
@@ -1797,7 +1813,7 @@ Private Sub AplicarMoverNPCSotanosEnMapa(ByRef handleArchivo As Integer)
 
     Dim mapaActual As Long
     mapaActual = Val(FrmMain.Label16.Caption)
-    If mapaActual < 600 Or mapaActual > 749 Then Exit Sub
+    If mapaActual < SOTANO_MAPA_MIN Or mapaActual > SOTANO_MAPA_MAX Then Exit Sub
 
     If MapData(gSotanoMoverXOrigen, gSotanoMoverYOrigen).npcIndex > 0 Then
         If MapData(gSotanoMoverXDestino, gSotanoMoverYDestino).npcIndex = 0 Then

@@ -467,7 +467,6 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                     End If
 
 514                 If MapData(X - 3, Y - 2).particle_Index <> 180 Then
-532             ' VB6/encoding-safe: mantener identificador ASCII (HogarLena).
                 Call FrmRender.HogarLena(X, Y, MapData(X, Y).Graphic(3).grhindex, MapData(X, Y).particle_Index)
 518                     MapData(X - 3, Y - 2).particle_Index = 180
 520                     MapInfo.Changed = 1
