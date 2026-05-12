@@ -454,20 +454,20 @@ Public Sub FixCasas(ByVal X As Integer, ByVal y As Integer, ByVal handle As Inte
             End If
 
             '*********************************************************************
-            'Hogar a le馻 de casas grh 49546,12213 by ReyarB
+            'Hogar a le帽a de casas grh 49546,12213 by ReyarB
             '*********************************************************************
 502         If ((MapData(X, y).Graphic(3).grhindex = 49546 Or MapData(X, y).Graphic(3).grhindex = 9205 Or MapData(X, y).Graphic(3).grhindex = 12213 Or MapData(X, y).Graphic( _
                     3).grhindex = 12137) And MapData(X, y + 1).Trigger < 50) Then
 504             If FrmRender.chkCasas.Value = 1 Then
 506                 If MapData(X - 3, y).particle_Index <> 250 Then
-508                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici髇 del Particula: " & X - 3 & ", " & y & " :::: Se puso la Particula = 250"
+508                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici贸n del Particula: " & X - 3 & ", " & y & " :::: Se puso la Particula = 250"
 510                     MapData(X - 3, y).particle_Index = 250
 512                     MapInfo.Changed = 1
 
                     End If
 
 514                 If MapData(X - 3, y - 2).particle_Index <> 180 Then
-516                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici髇 del Particula: " & X - 3 & ", " & y - 2 & " :::: Se puso la Particula = 180"
+532             Call FrmRender.HogarLena(X, y, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
 518                     MapData(X - 3, y - 2).particle_Index = 180
 520                     MapInfo.Changed = 1
 
@@ -476,12 +476,12 @@ Public Sub FixCasas(ByVal X As Integer, ByVal y As Integer, ByVal handle As Inte
                 Else
 
 522                 If MapData(X - 3, y).particle_Index <> 250 Then
-524                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici髇 del Particula: " & X - 3 & ", " & y & " :::: FALTA la Particula = 250"
+524                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici贸n del Particula: " & X - 3 & ", " & y & " :::: FALTA la Particula = 250"
 
                     End If
 
 526                 If MapData(X - 3, y - 2).particle_Index <> 180 Then
-528                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici髇 del Particula: " & X - 3 & ", " & y - 2 & " :::: FALTA la Particula = 180"
+528                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici贸n del Particula: " & X - 3 & ", " & y - 2 & " :::: FALTA la Particula = 180"
 
                     End If
 
@@ -490,7 +490,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal y As Integer, ByVal handle As Inte
             End If
 
 530         If ((MapData(X, y).Graphic(3).grhindex = 2407 Or MapData(X, y).Graphic(3).grhindex = 2408) And MapData(X, y).Trigger < 50) Then
-532             Call FrmRender.HogarLe馻(X, y, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
+532             Call FrmRender.HogarLe帽a(X, y, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
 
             End If
 
@@ -509,7 +509,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal y As Integer, ByVal handle As Inte
 548                     If (MapData(X, y).Blocked <> 1 + iz) Then
 550                         MapData(X, y).Blocked = 1 + iz
 552                         MapInfo.Changed = 1
-554                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici髇 del Cartel: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & _
+554                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici贸n del Cartel: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & _
                                     " ya fue puesto."
 
                         End If
@@ -520,7 +520,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal y As Integer, ByVal handle As Inte
 560                     If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
 562                     If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
 564                     If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-566                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici髇 del Cartel: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic( _
+566                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici贸n del Cartel: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic( _
                                     3).grhindex & " ya fue puesto."
 568                         MapData(X, y + 1).Blocked = 4 + iz
 570                         MapInfo.Changed = 1
@@ -534,7 +534,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal y As Integer, ByVal handle As Inte
 576                     If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
 578                     If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
 580                     If (MapData(X, y).Blocked <> 1 + iz) Then
-582                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici髇 del Cartel: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
+582                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici贸n del Cartel: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
@@ -544,7 +544,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal y As Integer, ByVal handle As Inte
 588                     If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
 590                     If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
 592                     If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-594                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici髇 del Cartel: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
+594                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posici贸n del Cartel: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
