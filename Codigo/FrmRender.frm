@@ -969,13 +969,9 @@ Private Sub chkReparar_Click()
                 ' Ocultar herramientas de reparacin
 106             SetControlVisibility False, lblHerramienta, chkBuscarGrafico, txtBuscoGrafico, lblEn(0), lblEn(1), lblEn(2), lblEn(3)
 107             SetControlVisibility False, chkCapa1, chkCapa2, chkCapa3, chkCapa4, chkRemplazobloqdegrh, lblPrimerGRH, lblRemplazarPor, Primergrhnuevo, txtPrimergrh
-108             SetControlVisibility False, chkBloqueosSin, chkArboles, chkQuitarNPCs, chkRemplazoCostas, chkLuzFalor, chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo, fraTrabajosSotanos
-                        chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo
-                SetControlVisibility False, fraTrabajosSotanos
-                        chkArreglarTodo, chkLuzFalor, chkCambiosSotanosNPC, chkMoverNPCSotanos
-                        chkRemplazobloqdegrh, lblPrimerGRH, lblRemplazarPor, Primergrhnuevo, txtPrimergrh, chkBloqueosSin, chkArboles, chkQuitarNPCs, chkRemplazoCostas, chkLuzFalor, _
-                        chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo
-                SetControlVisibility True, fraTrabajosSotanos
+108             SetControlVisibility False, chkBloqueosSin, chkArboles, chkQuitarNPCs, chkRemplazoCostas, chkLuzFalor, _
+                        chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo, _
+                        fraTrabajosSotanos, chkCambiosSotanosNPC, chkMoverNPCSotanos
                 ' Resetear checkboxes
 109             ResetCheckboxes chkBloqueosSin, chkRemplazoCostas, chkArboles, chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkQuitarNPCs, chkArreglarTodo, chkLuzFalor, chkCambiosSotanosNPC, chkMoverNPCSotanos
                 ' Botones
@@ -988,11 +984,9 @@ Private Sub chkReparar_Click()
                 ' Mostrar herramientas de reparacin
 118             SetControlVisibility True, lblHerramienta, chkBuscarGrafico, txtBuscoGrafico, lblEn(0), lblEn(1), lblEn(2), lblEn(3)
 119             SetControlVisibility True, chkCapa1, chkCapa2, chkCapa3, chkCapa4, chkRemplazobloqdegrh, lblPrimerGRH, lblRemplazarPor, Primergrhnuevo, txtPrimergrh
-120             SetControlVisibility True, chkBloqueosSin, chkArboles, chkQuitarNPCs, chkRemplazoCostas, chkLuzFalor, chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo, fraTrabajosSotanos
-                ' Mostrar herramientas de reparaciÃ³n
-118             SetControlVisibility True, lblHerramienta, chkBuscarGrafico, txtBuscoGrafico, lblEn(0), lblEn(1), lblEn(2), lblEn(3), chkCapa1, chkCapa2, chkCapa3, chkCapa4, _
-                        chkRemplazobloqdegrh, lblPrimerGRH, lblRemplazarPor, Primergrhnuevo, txtPrimergrh, chkBloqueosSin, chkArboles, chkQuitarNPCs, chkRemplazoCostas, chkLuzFalor, _
-                        chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo
+120             SetControlVisibility True, chkBloqueosSin, chkArboles, chkQuitarNPCs, chkRemplazoCostas, chkLuzFalor, _
+                        chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkArreglarTodo, _
+                        fraTrabajosSotanos, chkCambiosSotanosNPC, chkMoverNPCSotanos
                 ' Botones
 121             cmdBuscarErrores.Caption = "Reparar Errores"
 122             cmdArbolesFix.Caption = "Informar error del mapa"
@@ -1088,6 +1082,26 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
 
         ' Captura el Ã¡rea de pantalla correspondiente al control
 116     hdc = GetWindowDC(Control.hWnd)
+
+        If Control.Name = "picMap" Then
+120         Call BitBlt(Destino.hdc, 0, 0, Ancho, Alto, hdc, 0, 0, vbSrcCopy)
+        Else
+122         Call BitBlt(Destino.hdc, 0, 0, 3000, 3000, hdc, 0, 0, vbSrcCopy)
+        End If
+
+        ' Convierte la imagen anterior en un Mapa de bits
+124     Destino.Picture = Destino.image
+        ' Borra la imagen ya que ahora usa el Picture
+126     Call Destino.Cls
+
+        On Error Resume Next
+
+128     If Err.Number = 0 Then
+            ' Si el control no estÃ¡ en un  Frame, restaura la escala del contenedor
+130         Control.Container.ScaleMode = Escala_Anterior
+        End If
+
+End Sub
 
 Private Function ConfigurarReemplazoNPCSotanos() As Boolean
 
@@ -1202,35 +1216,6 @@ Private Function ConfigurarMoverNPCSotanos() As Boolean
     End If
 
 End Function
-
-108         FileName = PATH_Save & NameMap_Save & IIf(chkCambiosSotanosNPC.Value = 1 Or chkMoverNPCSotanos.Value = 1, "600", "1") & ".csm"
-
-        If Not ConfigurarReemplazoNPCSotanos() Then Exit Sub
-        If Not ConfigurarMoverNPCSotanos() Then Exit Sub
-108         FileName = PATH_Save & NameMap_Save & IIf(chkCambiosSotanosNPC.Value = 1 Or chkMoverNPCSotanos.Value = 1, "600", "1") & ".csm"
-        If Not ConfigurarReemplazoNPCSotanos() Then Exit Sub
-        If Not ConfigurarMoverNPCSotanos() Then Exit Sub
-150     Call AbrirMapa(FileName)
-120         Call BitBlt(Destino.hdc, 0, 0, Ancho, Alto, hdc, 0, 0, vbSrcCopy)
-        Else
-122         Call BitBlt(Destino.hdc, 0, 0, 3000, 3000, hdc, 0, 0, vbSrcCopy)
-
-        End If
-
-        ' Convierte la imagen anterior en un Mapa de bits
-124     Destino.Picture = Destino.image
-        ' Borra la imagen ya que ahora usa el Picture
-126     Call Destino.Cls
-
-        On Error Resume Next
-
-128     If Err.Number = 0 Then
-            ' Si el control no estÃ¡ en un  Frame, restaura la escala del contenedor
-130         Control.Container.ScaleMode = Escala_Anterior
-
-        End If
-
-End Sub
 
 Private Sub cmdArbolesFix_Click()
 
@@ -3820,7 +3805,8 @@ Public Sub SaveallMapaFix_Timer()
 
 End Sub
 
-Public Sub HogarLeña(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Long, ByVal part As Long)
+' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ñ en distintos codepages.
+Public Sub HogarLena(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Long, ByVal part As Long)
 
         '*********************************************************************
         'Hogar a leÃ±a de casas grh 2407,2408 by ReyarB
