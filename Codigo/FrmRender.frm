@@ -1156,6 +1156,12 @@ Private Function ConfigurarMoverNPCSotanos() As Boolean
         gSotanoMoverYOrigen = CInt(Val(txtYO))
     End If
 
+    If gSotanoMoverXOrigen < 1 Or gSotanoMoverXOrigen > 100 Or gSotanoMoverYOrigen < 1 Or gSotanoMoverYOrigen > 100 Then
+        MsgBox "Las coordenadas de origen deben estar entre 1 y 100.", vbExclamation, "Mover NPC en Sotanos"
+        ConfigurarMoverNPCSotanos = False
+        Exit Function
+    End If
+
     Dim npcOrigenIndex As Integer
     Dim nombreNPC As String
 
