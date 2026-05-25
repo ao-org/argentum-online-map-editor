@@ -634,6 +634,58 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Dim Replacing As Integer
+Dim MultiSearchInitialized As Boolean
+Dim MultiSearchList() As Long
+Dim MultiSearchFound() As Boolean
+
+Private Sub ResetMultiSearchTracking()
+
+    MultiSearchInitialized = False
+
+End Sub
+
+Private Sub InitMultiSearchTracking(ByRef objectIndexes() As Long)
+
+        Dim i As Long
+
+    ReDim MultiSearchList(LBound(objectIndexes) To UBound(objectIndexes))
+    ReDim MultiSearchFound(LBound(objectIndexes) To UBound(objectIndexes))
+
+    For i = LBound(objectIndexes) To UBound(objectIndexes)
+        MultiSearchList(i) = objectIndexes(i)
+        MultiSearchFound(i) = False
+    Next i
+
+    MultiSearchInitialized = True
+
+End Sub
+
+Private Sub MarkMultiSearchFound(ByVal objectIndex As Long)
+
+        Dim pos As Long
+
+    If Not MultiSearchInitialized Then Exit Sub
+
+    pos = FindObjectIndexPosition(MultiSearchList, objectIndex)
+    If pos >= 0 Then MultiSearchFound(pos) = True
+
+End Sub
+
+Private Sub WriteMultiSearchNotFoundReport(ByVal reportFileNum As Integer)
+
+        Dim reportIndex As Long
+
+    If Not MultiSearchInitialized Then Exit Sub
+
+    For reportIndex = LBound(MultiSearchList) To UBound(MultiSearchList)
+        If Not MultiSearchFound(reportIndex) Then
+            Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - Objeto buscado no encontrado en ningun mapa = " & MultiSearchList(reportIndex)
+        End If
+    Next reportIndex
+
+    MultiSearchInitialized = False
+
+End Sub
 
 Private Sub UpdateActionButtonsCaption(ByVal reportMode As Boolean)
 
@@ -702,6 +754,7 @@ Private Sub Form_Load()
 
         ' Otros cdigos de inicializacin del formulario
 100     Call UpdateActionButtonsCaption(ReportOnly.value = vbChecked)
+102     Call ResetMultiSearchTracking
 
 End Sub
 
@@ -709,6 +762,7 @@ Private Sub ReportOnly_Click()
 
         ' Verificar el nuevo valor de ReportOnly.Value
 100     Call UpdateActionButtonsCaption(ReportOnly.value = vbChecked)
+102     Call ResetMultiSearchTracking
 
 End Sub
 
@@ -755,6 +809,15 @@ Private Sub IterateMaps_Timer()
 
     If Not FrmMain.MapPest(5).visible Then
         IterateMaps.Enabled = False
+
+        If ReportOnly.value = vbChecked Then
+            Dim finalReportFile As Integer
+            finalReportFile = OpenReportFile()
+            Call WriteMultiSearchNotFoundReport(finalReportFile)
+            Call CloseReportFile(finalReportFile)
+        End If
+
+        Call MsgBox("Tarea finalizada")
         Exit Sub
 
     End If
@@ -774,7 +837,10 @@ Private Sub NpcReplaceTo_Change()
 End Sub
 
 Private Sub ObjReplaceFrom_Change()
-100     ObjReplaceFrom.Text = Val(ObjReplaceFrom.Text)
+
+If InStr(ObjReplaceFrom.Text, ",") = 0 Then
+ObjReplaceFrom.Text = Val(ObjReplaceFrom.Text)
+        End If
 
 End Sub
 
@@ -792,6 +858,7 @@ Private Sub Reemplazar_Click(index As Integer)
 
 100     informeFilePath = GetReportFilePath()
 102     reportOnlyMode = (ReportOnly.value = vbChecked)
+103     Call ResetMultiSearchTracking
 
 104     If reportOnlyMode Then
 106         If Dir(informeFilePath) <> "" Then
@@ -833,9 +900,16 @@ Private Sub Reemplazar_Click(index As Integer)
         Else
 140         Call ReplaceOnMap(index)
 
-        End If
+            If reportOnlyMode Then
+                Dim finalReportFile As Integer
+                finalReportFile = OpenReportFile()
+                Call WriteMultiSearchNotFoundReport(finalReportFile)
+                Call CloseReportFile(finalReportFile)
+            End If
 
-142     Call MsgBox("Tarea finalizada")
+142         Call MsgBox("Tarea finalizada")
+
+        End If
 
         Exit Sub
 
@@ -1056,6 +1130,86 @@ Private Sub ReplaceGraphics(ByVal reportFileNum As Integer)
 
 End Sub
 
+Private Function ParseObjectSearchList(ByVal rawValue As String, ByRef objectIndexes() As Long) As Boolean
+
+        Dim cleanedValue As String
+        Dim values()      As String
+        Dim valueText     As String
+        Dim i             As Long
+        Dim objectIndex   As Long
+
+cleanedValue = Replace(rawValue, " ", "")
+If LenB(cleanedValue) = 0 Then Exit Function
+
+Do While Right$(cleanedValue, 1) = ","
+    cleanedValue = Left$(cleanedValue, Len(cleanedValue) - 1)
+Loop
+
+If LenB(cleanedValue) = 0 Then Exit Function
+
+values = Split(cleanedValue, ",")
+ReDim objectIndexes(0 To UBound(values))
+
+For i = LBound(values) To UBound(values)
+valueText = Trim$(values(i))
+If LenB(valueText) = 0 Or Not IsNumeric(valueText) Then
+Exit Function
+            End If
+
+objectIndex = CLng(valueText)
+If objectIndex <= 0 Then
+Exit Function
+            End If
+
+objectIndexes(i) = objectIndex
+Next i
+
+If cleanedValue <> Replace(rawValue, " ", "") Then ObjReplaceFrom.Text = cleanedValue
+
+ParseObjectSearchList = True
+
+End Function
+
+
+Private Function FindObjectIndexPosition(ByRef objectIndexes() As Long, ByVal targetObjectIndex As Long) As Long
+
+        Dim i As Long
+
+    FindObjectIndexPosition = -1
+
+    For i = LBound(objectIndexes) To UBound(objectIndexes)
+        If objectIndexes(i) = targetObjectIndex Then
+            FindObjectIndexPosition = i
+            Exit Function
+        End If
+    Next i
+
+End Function
+
+Private Function ValidateObjectSearchList(ByRef objectIndexes() As Long) As Boolean
+
+        Dim i            As Long
+        Dim invalidItems As String
+
+    For i = LBound(objectIndexes) To UBound(objectIndexes)
+        If objectIndexes(i) <= 0 Or objectIndexes(i) > NumOBJs Then
+            If LenB(invalidItems) > 0 Then invalidItems = invalidItems & ", "
+            invalidItems = invalidItems & CStr(objectIndexes(i))
+        ElseIf LenB(ObjData(objectIndexes(i)).name) = 0 Then
+            If LenB(invalidItems) > 0 Then invalidItems = invalidItems & ", "
+            invalidItems = invalidItems & CStr(objectIndexes(i))
+        End If
+    Next i
+
+    If LenB(invalidItems) > 0 Then
+        MsgBox "Los siguientes IDs no existen en OBJ.dat: " & invalidItems, vbExclamation, "Objetos inexistentes"
+        Exit Function
+    End If
+
+    ValidateObjectSearchList = True
+
+End Function
+
 Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
 
         Dim valueFrom As Long
@@ -1063,71 +1217,106 @@ Private Sub ReplaceObjects(ByVal reportFileNum As Integer)
         Dim X         As Integer
         Dim Y         As Integer
         Dim replacingWithObject As Boolean
+        Dim searchList() As Long
+        Dim hasSearchList As Boolean
 
-100     valueFrom = Val(ObjReplaceFrom.Text)
-102     valueTo = Val(ObjReplaceTo.Text)
-104     replacingWithObject = (OptRemplazarObjeto.value = True)
+valueFrom = Val(ObjReplaceFrom.Text)
+valueTo = Val(ObjReplaceTo.Text)
+replacingWithObject = (OptRemplazarObjeto.value = True)
+hasSearchList = ParseObjectSearchList(ObjReplaceFrom.Text, searchList)
 
-106     If Not ValidateObjectIndex(valueFrom, "ObjReplaceFrom") Then
+If ReportOnly.value = vbChecked And valueTo = 0 Then
+
+If Not hasSearchList Then
+MsgBox "Para informar varios objetos, ingrese IDs numricos separados por comas en ObjReplaceFrom.", vbExclamation, "Lista de objetos invlida"
+                Exit Sub
+            End If
+
+        If Not ValidateObjectSearchList(searchList) Then
             Exit Sub
         End If
 
-108     If replacingWithObject And valueTo <> 0 Then
-110         If Not ValidateObjectIndex(valueTo, "ObjReplaceTo") Then
+        If Not MultiSearchInitialized Then
+            Call InitMultiSearchTracking(searchList)
+        End If
+
+For Y = YMinMapSize To YMaxMapSize
+For X = XMinMapSize To XMaxMapSize
+With MapData(X, Y)
+If .OBJInfo.objindex > 0 Then
+                If FindObjectIndexPosition(searchList, .OBJInfo.objindex) >= 0 Then
+                    Call MarkMultiSearchFound(.OBJInfo.objindex)
+Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+                                        " X=" & X & ", Y= " & Y & ", Objeto buscado = " & .OBJInfo.objindex
+                End If
+                        End If
+                    End With
+Next X
+Next Y
+
+            Exit Sub
+        End If
+
+If Not ValidateObjectIndex(valueFrom, "ObjReplaceFrom") Then
+            Exit Sub
+        End If
+
+If replacingWithObject And valueTo <> 0 Then
+If Not ValidateObjectIndex(valueTo, "ObjReplaceTo") Then
                 Exit Sub
             End If
         End If
 
-112     For Y = YMinMapSize To YMaxMapSize
-114         For X = XMinMapSize To XMaxMapSize
+For Y = YMinMapSize To YMaxMapSize
+For X = XMinMapSize To XMaxMapSize
 
-116             With MapData(X, Y)
+With MapData(X, Y)
 
-118                 If .OBJInfo.objindex = valueFrom And .OBJInfo.objindex > 0 Then
-120                     If ReportOnly.value = vbChecked Then
-122                         Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+If .OBJInfo.objindex = valueFrom And .OBJInfo.objindex > 0 Then
+If ReportOnly.value = vbChecked Then
+Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                     " X=" & X & ", Y= " & Y & ", Objeto buscado = " & valueFrom
                         Else
-124                         If valueTo <> 0 Then
-126                             .Graphic(3).grhindex = 0
+If valueTo <> 0 Then
+.Graphic(3).grhindex = 0
 
-128                             If replacingWithObject Then
-130                                 Call InitGrh(.ObjGrh, ObjData(valueTo).grhindex)
-132                                 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+If replacingWithObject Then
+Call InitGrh(.ObjGrh, ObjData(valueTo).grhindex)
+Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                             " X=" & X & ", Y= " & Y & ", Se reemplaza el objeto = " & valueFrom & " por el " & valueTo
-134                             ElseIf OptRemplazarGrafico.value = True Then
-136                                 .Graphic(3).grhindex = 0
-138                                 .ObjGrh.grhindex = 0
-140                                 .OBJInfo.objindex = 0
-142                                 MapInfo.Changed = 1
-144                                 Call InitGrh(.Graphic(3), valueTo)
-146                                 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+ElseIf OptRemplazarGrafico.value = True Then
+.Graphic(3).grhindex = 0
+.ObjGrh.grhindex = 0
+.OBJInfo.objindex = 0
+MapInfo.Changed = 1
+Call InitGrh(.Graphic(3), valueTo)
+Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                             " X=" & X & ", Y= " & Y & ", Se reemplaza el grfico = " & valueFrom & " por el " & valueTo
                                 End If
                             Else
-148                             .Graphic(3).grhindex = 0
-150                             .ObjGrh.grhindex = 0
-152                             .Blocked = 0
-154                             MapInfo.Changed = 1
-156                             Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
+.Graphic(3).grhindex = 0
+.ObjGrh.grhindex = 0
+.Blocked = 0
+MapInfo.Changed = 1
+Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                         " X=" & X & ", Y= " & Y & ", Se quit el objeto = " & valueFrom
                             End If
 
-158                         If OptRemplazarObjeto.value = True Then
-160                             .OBJInfo.objindex = valueTo
-162                             MapInfo.Changed = 1
+If OptRemplazarObjeto.value = True Then
+.OBJInfo.objindex = valueTo
+MapInfo.Changed = 1
                             End If
                         End If
-164                 ElseIf .OBJInfo.objindex > 0 And valueFrom = 0 Then
-166                     Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & " Y=" & Y & "; Obj: " & .OBJInfo.objindex & _
+ElseIf .OBJInfo.objindex > 0 And valueFrom = 0 Then
+Print #reportFileNum, FrmMain.MapPest(4).Caption & "; X=" & X & " Y=" & Y & "; Obj: " & .OBJInfo.objindex & _
                                 " ; ObjType= " & ObjData(.OBJInfo.objindex).ObjType & "; Nombre:" & ObjData(.OBJInfo.objindex).name & _
                                 " ; Cant.:" & .OBJInfo.Amount
                     End If
 
                 End With
 
-168         Next X
-170     Next Y
+Next X
+Next Y
 
 End Sub
 
