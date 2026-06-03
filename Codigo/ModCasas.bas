@@ -460,7 +460,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                     3).grhindex = 12137) And MapData(X, Y + 1).Trigger < 50) Then
 504             If FrmRender.chkCasas.value = 1 Then
 506                 If MapData(X - 3, Y).particle_Index <> 250 Then
-508                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y & " :::: Se puso la Particula = 250"
+508                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Particula: " & X - 3 & ", " & Y & " :::: Se puso la Particula = 250"
 510                     MapData(X - 3, Y).particle_Index = 250
 512                     MapInfo.Changed = 1
 
@@ -476,12 +476,12 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                 Else
 
 522                 If MapData(X - 3, Y).particle_Index <> 250 Then
-524                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y & " :::: FALTA la Particula = 250"
+524                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Particula: " & X - 3 & ", " & Y & " :::: FALTA la Particula = 250"
 
                     End If
 
 526                 If MapData(X - 3, Y - 2).particle_Index <> 180 Then
-528                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y - 2 & " :::: FALTA la Particula = 180"
+528                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Particula: " & X - 3 & ", " & Y - 2 & " :::: FALTA la Particula = 180"
 
                     End If
 
@@ -509,7 +509,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 548                     If (MapData(X, Y).Blocked <> 1 + iz) Then
 550                         MapData(X, Y).Blocked = 1 + iz
 552                         MapInfo.Changed = 1
-554                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
+554                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & Y & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
                                     " ya fue puesto."
 
                         End If
@@ -520,7 +520,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 560                     If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
 562                     If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
 564                     If (MapData(X, Y + 1).Blocked <> 4 + iz) Then
-566                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y + 1 & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic( _
+566                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & Y + 1 & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic( _
                                     3).grhindex & " ya fue puesto."
 568                         MapData(X, Y + 1).Blocked = 4 + iz
 570                         MapInfo.Changed = 1
@@ -534,7 +534,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 576                     If FrmRender.IsEste(X + 1, Y) Then iz = iz + Este
 578                     If FrmRender.IsOeste(X - 1, Y) Then iz = iz + Oeste
 580                     If (MapData(X, Y).Blocked <> 1 + iz) Then
-582                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
+582                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & Y & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
 
                         End If
 
@@ -544,7 +544,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 588                     If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
 590                     If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
 592                     If (MapData(X, Y + 1).Blocked <> 4 + iz) Then
-594                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y + 1 & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
+594                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & Y + 1 & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
 
                         End If
 

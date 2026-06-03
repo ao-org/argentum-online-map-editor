@@ -1,7 +1,7 @@
 Attribute VB_Name = "modBloqEspecial"
 
 Public Sub Particulas(ByVal X As Integer, _
-                      ByVal y As Integer, _
+                      ByVal Y As Integer, _
                       ByVal handle As Integer, _
                       Rango, _
                       color, _
@@ -33,90 +33,90 @@ Public Sub Particulas(ByVal X As Integer, _
         '112     Debug.Print "    rango=" & Rango
         'Print #handle, FrmMain.MapPest(4).Caption & " ::: encontre el grafico " & MapData(X, y).Graphic(3).grhindex & " en : " & X & ", " & y
         '************32001*************
-100     If (MapData(X, y).Graphic(3).grhIndex = 32001) Then
-102         If FrmRender.chkFaroles.Value = 1 Then
-104             If MapData(X - 1, y - 2).particle_Index <> 319 Then
-106                 MapData(X - 1, y - 2).particle_Index = 319
-108                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X - 1 & ", " & y - 2 & " :::: : 319"
+100     If (MapData(X, Y).Graphic(3).grhindex = 32001) Then
+102         If FrmRender.chkFaroles.value = 1 Then
+104             If MapData(X - 1, Y - 2).particle_Index <> 319 Then
+106                 MapData(X - 1, Y - 2).particle_Index = 319
+108                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X - 1 & ", " & Y - 2 & " :::: : 319"
 110                 MapInfo.Changed = 1
 
                 End If
 
-112             If MapData(X - 1, y - 1).particle_Index <> 320 Then
-114                 MapData(X - 1, y - 1).particle_Index = 320
-116                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X - 1 & ", " & y - 1 & " :::: : 320"
+112             If MapData(X - 1, Y - 1).particle_Index <> 320 Then
+114                 MapData(X - 1, Y - 1).particle_Index = 320
+116                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X - 1 & ", " & Y - 1 & " :::: : 320"
 118                 MapInfo.Changed = 1
 
                 End If
 
-120             If MapData(X, y + 1).particle_Index <> 313 Then
-122                 MapData(X, y + 1).particle_Index = 313
-124                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X + 2 & ", " & y + 1 & " :::: : 313"
+120             If MapData(X, Y + 1).particle_Index <> 313 Then
+122                 MapData(X, Y + 1).particle_Index = 313
+124                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X + 2 & ", " & Y + 1 & " :::: : 313"
 126                 MapInfo.Changed = 1
 
                 End If
 
-128             If MapData(X + 1, y).luz.Rango = 0 Or MapData(X - 2, y).luz.Rango = 0 Then
+128             If MapData(X + 1, Y).luz.Rango = 0 Or MapData(X - 2, Y).luz.Rango = 0 Then
 
-130                 With MapData(X + 1, y).luz
+130                 With MapData(X + 1, Y).luz
 132                     .Rango = 101
 134                     .color = 16777215
 
                     End With
 
-136                 With MapData(X - 2, y).luz
+136                 With MapData(X - 2, Y).luz
 138                     .Rango = 101
 140                     .color = 16777215
 
                     End With
 
 142                 MapInfo.Changed = 1
-144                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 101"
+144                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-146             If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
-148                 MapData(X, y).Blocked = 15
-150                 MapData(X - 1, y).Blocked = 15
-152                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & y & "y en " & X - 1 & ", " & y
+146             If MapData(X, Y).Blocked <> 15 Or MapData(X - 1, Y).Blocked <> 15 Then
+148                 MapData(X, Y).Blocked = 15
+150                 MapData(X - 1, Y).Blocked = 15
+152                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & Y & "y en " & X - 1 & ", " & Y
 154                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-156             If MapData(X - 1, y - 2).particle_Index <> 319 Then
-158                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X - 1 & ", " & y - 2 & " :::: : 319"
+156             If MapData(X - 1, Y - 2).particle_Index <> 319 Then
+158                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X - 1 & ", " & Y - 2 & " :::: : 319"
 
                 End If
 
-160             If MapData(X, y + 1).particle_Index <> 313 Then
-162                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y + 1 & " :::: : 313"
+160             If MapData(X, Y + 1).particle_Index <> 313 Then
+162                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y + 1 & " :::: : 313"
 
                 End If
 
-164             If MapData(X - 1, y - 1).particle_Index <> 320 Then
-166                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X - 1 & ", " & y - 1 & " :::: : 320"
+164             If MapData(X - 1, Y - 1).particle_Index <> 320 Then
+166                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X - 1 & ", " & Y - 1 & " :::: : 320"
 
                 End If
 
-168             If MapData(X + 1, y).luz.Rango = 0 Then
-170                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X + 1 & ", " & y & " :::: Rango de: 101"
+168             If MapData(X + 1, Y).luz.Rango = 0 Then
+170                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X + 1 & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-172             If MapData(X - 2, y).luz.Rango = 0 Then
-174                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X - 2 & ", " & y & " :::: Rango de: 101"
+172             If MapData(X - 2, Y).luz.Rango = 0 Then
+174                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X - 2 & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-176             If MapData(X, y).Blocked <> 15 Then
-178                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+176             If MapData(X, Y).Blocked <> 15 Then
+178                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
-180             If MapData(X - 1, y).Blocked <> 15 Then
-182                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+180             If MapData(X - 1, Y).Blocked <> 15 Then
+182                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
 
@@ -125,90 +125,90 @@ Public Sub Particulas(ByVal X As Integer, _
         End If
 
         '************32000*************
-184     If (MapData(X, y).Graphic(3).grhIndex = 32000) Then
-186         If FrmRender.chkFaroles.Value = 1 Then
-188             If MapData(X, y - 2).particle_Index <> 319 Then
-190                 MapData(X, y - 2).particle_Index = 319
-192                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 2 & " :::: : 319"
+184     If (MapData(X, Y).Graphic(3).grhindex = 32000) Then
+186         If FrmRender.chkFaroles.value = 1 Then
+188             If MapData(X, Y - 2).particle_Index <> 319 Then
+190                 MapData(X, Y - 2).particle_Index = 319
+192                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 2 & " :::: : 319"
 194                 MapInfo.Changed = 1
 
                 End If
 
-196             If MapData(X, y - 1).particle_Index <> 320 Then
-198                 MapData(X, y - 1).particle_Index = 320
-200                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 320"
+196             If MapData(X, Y - 1).particle_Index <> 320 Then
+198                 MapData(X, Y - 1).particle_Index = 320
+200                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 320"
 202                 MapInfo.Changed = 1
 
                 End If
 
-204             If MapData(X - 2, y + 1).particle_Index <> 313 Then
-206                 MapData(X - 2, y + 1).particle_Index = 313
-208                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X - 2 & ", " & y + 1 & " :::: : 313"
+204             If MapData(X - 2, Y + 1).particle_Index <> 313 Then
+206                 MapData(X - 2, Y + 1).particle_Index = 313
+208                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X - 2 & ", " & Y + 1 & " :::: : 313"
 210                 MapInfo.Changed = 1
 
                 End If
 
-212             If MapData(X + 1, y).luz.Rango = 0 Or MapData(X - 2, y).luz.Rango = 0 Then
+212             If MapData(X + 1, Y).luz.Rango = 0 Or MapData(X - 2, Y).luz.Rango = 0 Then
 
-214                 With MapData(X + 1, y).luz
+214                 With MapData(X + 1, Y).luz
 216                     .Rango = 101
 218                     .color = 16777215
 
                     End With
 
-220                 With MapData(X - 2, y).luz
+220                 With MapData(X - 2, Y).luz
 222                     .Rango = 101
 224                     .color = 16777215
 
                     End With
 
 226                 MapInfo.Changed = 1
-228                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 101"
+228                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-230             If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
-232                 MapData(X, y).Blocked = 15
-234                 MapData(X - 1, y).Blocked = 15
-236                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & y & "y en " & X - 1 & ", " & y
+230             If MapData(X, Y).Blocked <> 15 Or MapData(X - 1, Y).Blocked <> 15 Then
+232                 MapData(X, Y).Blocked = 15
+234                 MapData(X - 1, Y).Blocked = 15
+236                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & Y & "y en " & X - 1 & ", " & Y
 238                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-240             If MapData(X, y - 2).particle_Index <> 319 Then
-242                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 2 & " :::: : 319"
+240             If MapData(X, Y - 2).particle_Index <> 319 Then
+242                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 2 & " :::: : 319"
 
                 End If
 
-244             If MapData(X - 2, y + 1).particle_Index <> 313 Then
-246                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X - 2 & ", " & y + 1 & " :::: : 313"
+244             If MapData(X - 2, Y + 1).particle_Index <> 313 Then
+246                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X - 2 & ", " & Y + 1 & " :::: : 313"
 
                 End If
 
-248             If MapData(X, y - 1).particle_Index <> 320 Then
-250                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 320"
+248             If MapData(X, Y - 1).particle_Index <> 320 Then
+250                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 320"
 
                 End If
 
-252             If MapData(X + 1, y).luz.Rango = 0 Then
-254                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X + 1 & ", " & y & " :::: Rango de: 101"
+252             If MapData(X + 1, Y).luz.Rango = 0 Then
+254                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X + 1 & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-256             If MapData(X - 2, y).luz.Rango = 0 Then
-258                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X - 2 & ", " & y & " :::: Rango de: 101"
+256             If MapData(X - 2, Y).luz.Rango = 0 Then
+258                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X - 2 & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-260             If MapData(X, y).Blocked <> 15 Then
-262                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+260             If MapData(X, Y).Blocked <> 15 Then
+262                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
-264             If MapData(X - 1, y).Blocked <> 15 Then
-266                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+264             If MapData(X - 1, Y).Blocked <> 15 Then
+266                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
 
@@ -218,90 +218,90 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************31999*************
-268     If (MapData(X, y).Graphic(3).grhIndex = 31999) Then
-270         If FrmRender.chkFaroles.Value = 1 Then
-272             If MapData(X + 1, y - 2).particle_Index <> 317 Then
-274                 MapData(X + 1, y - 2).particle_Index = 317
-276                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X + 1 & ", " & y - 2 & " :::: : 317"
+268     If (MapData(X, Y).Graphic(3).grhindex = 31999) Then
+270         If FrmRender.chkFaroles.value = 1 Then
+272             If MapData(X + 1, Y - 2).particle_Index <> 317 Then
+274                 MapData(X + 1, Y - 2).particle_Index = 317
+276                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X + 1 & ", " & Y - 2 & " :::: : 317"
 278                 MapInfo.Changed = 1
 
                 End If
 
-280             If MapData(X - 2, y - 2).particle_Index <> 318 Then
-282                 MapData(X - 2, y - 2).particle_Index = 318
-284                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X - 2 & ", " & y - 2 & " :::: : 318"
+280             If MapData(X - 2, Y - 2).particle_Index <> 318 Then
+282                 MapData(X - 2, Y - 2).particle_Index = 318
+284                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X - 2 & ", " & Y - 2 & " :::: : 318"
 286                 MapInfo.Changed = 1
 
                 End If
 
-288             If MapData(X - 2, y + 1).particle_Index <> 313 Then
-290                 MapData(X - 2, y + 1).particle_Index = 313
-292                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X - 2 & ", " & y + 1 & " :::: : 313"
+288             If MapData(X - 2, Y + 1).particle_Index <> 313 Then
+290                 MapData(X - 2, Y + 1).particle_Index = 313
+292                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X - 2 & ", " & Y + 1 & " :::: : 313"
 294                 MapInfo.Changed = 1
 
                 End If
 
-296             If MapData(X + 1, y).luz.Rango = 0 Or MapData(X - 2, y).luz.Rango = 0 Then
+296             If MapData(X + 1, Y).luz.Rango = 0 Or MapData(X - 2, Y).luz.Rango = 0 Then
 
-298                 With MapData(X + 1, y).luz
+298                 With MapData(X + 1, Y).luz
 300                     .Rango = 101
 302                     .color = 16777215
 
                     End With
 
-304                 With MapData(X - 2, y).luz
+304                 With MapData(X - 2, Y).luz
 306                     .Rango = 101
 308                     .color = 16777215
 
                     End With
 
 310                 MapInfo.Changed = 1
-312                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 101"
+312                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-314             If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
-316                 MapData(X, y).Blocked = 15
-318                 MapData(X - 1, y).Blocked = 15
-320                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & y & "y en " & X - 1 & ", " & y
+314             If MapData(X, Y).Blocked <> 15 Or MapData(X - 1, Y).Blocked <> 15 Then
+316                 MapData(X, Y).Blocked = 15
+318                 MapData(X - 1, Y).Blocked = 15
+320                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & Y & "y en " & X - 1 & ", " & Y
 322                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-324             If MapData(X + 1, y - 2).particle_Index <> 317 Then
-326                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X + 1 & ", " & y - 2 & " :::: : 317"
+324             If MapData(X + 1, Y - 2).particle_Index <> 317 Then
+326                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X + 1 & ", " & Y - 2 & " :::: : 317"
 
                 End If
 
-328             If MapData(X - 2, y + 1).particle_Index <> 313 Then
-330                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X - 2 & ", " & y + 1 & " :::: : 313"
+328             If MapData(X - 2, Y + 1).particle_Index <> 313 Then
+330                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X - 2 & ", " & Y + 1 & " :::: : 313"
 
                 End If
 
-332             If MapData(X - 2, y - 2).particle_Index <> 318 Then
-334                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X - 2 & ", " & y - 2 & " :::: : 319"
+332             If MapData(X - 2, Y - 2).particle_Index <> 318 Then
+334                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X - 2 & ", " & Y - 2 & " :::: : 319"
 
                 End If
 
-336             If MapData(X + 1, y).luz.Rango = 0 Then
-338                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X + 1 & ", " & y & " :::: Rango de: 101"
+336             If MapData(X + 1, Y).luz.Rango = 0 Then
+338                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X + 1 & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-340             If MapData(X - 2, y).luz.Rango = 0 Then
-342                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X - 2 & ", " & y & " :::: Rango de: 101"
+340             If MapData(X - 2, Y).luz.Rango = 0 Then
+342                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X - 2 & ", " & Y & " :::: Rango de: 101"
 
                 End If
 
-344             If MapData(X, y).Blocked <> 15 Then
-346                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+344             If MapData(X, Y).Blocked <> 15 Then
+346                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
-348             If MapData(X - 1, y).Blocked <> 15 Then
-350                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+348             If MapData(X - 1, Y).Blocked <> 15 Then
+350                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
 
@@ -311,51 +311,51 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************28085*************
-352     If (MapData(X, y).Graphic(3).grhIndex = 28085) Then
-354         If FrmRender.chkFaroles.Value = 1 Then
-356             If MapData(X - 1, y - 2).particle_Index <> 311 Or MapData(X, y - 3).particle_Index <> 303 Then
-358                 MapData(X - 1, y - 2).particle_Index = 311
-360                 MapData(X + 1, y - 2).particle_Index = 310
-362                 MapData(X, y - 3).particle_Index = 303
-364                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 311"
+352     If (MapData(X, Y).Graphic(3).grhindex = 28085) Then
+354         If FrmRender.chkFaroles.value = 1 Then
+356             If MapData(X - 1, Y - 2).particle_Index <> 311 Or MapData(X, Y - 3).particle_Index <> 303 Then
+358                 MapData(X - 1, Y - 2).particle_Index = 311
+360                 MapData(X + 1, Y - 2).particle_Index = 310
+362                 MapData(X, Y - 3).particle_Index = 303
+364                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 311"
 366                 MapInfo.Changed = 1
 
                 End If
 
-368             If MapData(X, y).luz.Rango = 0 Then
+368             If MapData(X, Y).luz.Rango = 0 Then
 
-370                 With MapData(X, y).luz
+370                 With MapData(X, Y).luz
 372                     .Rango = 103
 374                     .color = 16777215
 
                     End With
 
 376                 MapInfo.Changed = 1
-378                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+378                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-380             If MapData(X, y).Blocked <> 15 Then
-382                 MapData(X, y).Blocked = 15
-384                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+380             If MapData(X, Y).Blocked <> 15 Then
+382                 MapData(X, Y).Blocked = 15
+384                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 386                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-388             If MapData(X - 1, y - 2).particle_Index <> 311 Then
-390                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 311"
+388             If MapData(X - 1, Y - 2).particle_Index <> 311 Then
+390                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 311"
 
                 End If
 
-392             If MapData(X, y).luz.Rango = 0 Then
-394                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+392             If MapData(X, Y).luz.Rango = 0 Then
+394                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-396             If MapData(X, y).Blocked <> 15 Then
-398                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+396             If MapData(X, Y).Blocked <> 15 Then
+398                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
@@ -365,50 +365,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************4603*************
-400     If (MapData(X, y).Graphic(3).grhIndex = 4603) Then
-402         If FrmRender.chkFaroles.Value = 1 Then
-404             If MapData(X, y - 2).particle_Index <> 309 Or MapData(X, y - 3).particle_Index <> 303 Then
-406                 MapData(X, y - 2).particle_Index = 309
-408                 MapData(X, y - 3).particle_Index = 303
-410                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 309"
+400     If (MapData(X, Y).Graphic(3).grhindex = 4603) Then
+402         If FrmRender.chkFaroles.value = 1 Then
+404             If MapData(X, Y - 2).particle_Index <> 309 Or MapData(X, Y - 3).particle_Index <> 303 Then
+406                 MapData(X, Y - 2).particle_Index = 309
+408                 MapData(X, Y - 3).particle_Index = 303
+410                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 309"
 412                 MapInfo.Changed = 1
 
                 End If
 
-414             If MapData(X, y).luz.Rango = 0 Then
+414             If MapData(X, Y).luz.Rango = 0 Then
 
-416                 With MapData(X, y).luz
+416                 With MapData(X, Y).luz
 418                     .Rango = 103
 420                     .color = 16777215
 
                     End With
 
 422                 MapInfo.Changed = 1
-424                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+424                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-426             If MapData(X, y).Blocked <> 15 Then
-428                 MapData(X, y).Blocked = 15
-430                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+426             If MapData(X, Y).Blocked <> 15 Then
+428                 MapData(X, Y).Blocked = 15
+430                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 432                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-434             If MapData(X, y - 2).particle_Index <> 309 Then
-436                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 309"
+434             If MapData(X, Y - 2).particle_Index <> 309 Then
+436                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 309"
 
                 End If
 
-438             If MapData(X, y).luz.Rango = 0 Then
-440                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+438             If MapData(X, Y).luz.Rango = 0 Then
+440                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-442             If MapData(X, y).Blocked <> 15 Then
-444                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+442             If MapData(X, Y).Blocked <> 15 Then
+444                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
@@ -418,50 +418,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************4602*************
-446     If (MapData(X, y).Graphic(3).grhIndex = 4602) Then
-448         If FrmRender.chkFaroles.Value = 1 Then
-450             If MapData(X, y - 2).particle_Index <> 309 Or MapData(X, y - 3).particle_Index <> 303 Then
-452                 MapData(X, y - 2).particle_Index = 309
-454                 MapData(X, y - 3).particle_Index = 303
-456                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 309"
+446     If (MapData(X, Y).Graphic(3).grhindex = 4602) Then
+448         If FrmRender.chkFaroles.value = 1 Then
+450             If MapData(X, Y - 2).particle_Index <> 309 Or MapData(X, Y - 3).particle_Index <> 303 Then
+452                 MapData(X, Y - 2).particle_Index = 309
+454                 MapData(X, Y - 3).particle_Index = 303
+456                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 309"
 458                 MapInfo.Changed = 1
 
                 End If
 
-460             If MapData(X, y).luz.Rango = 0 Then
+460             If MapData(X, Y).luz.Rango = 0 Then
 
-462                 With MapData(X, y).luz
+462                 With MapData(X, Y).luz
 464                     .Rango = 103
 466                     .color = 16777215
 
                     End With
 
 468                 MapInfo.Changed = 1
-470                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+470                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-472             If MapData(X, y).Blocked <> 15 Then
-474                 MapData(X, y).Blocked = 15
-476                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+472             If MapData(X, Y).Blocked <> 15 Then
+474                 MapData(X, Y).Blocked = 15
+476                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 478                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-480             If MapData(X, y - 2).particle_Index <> 309 Then
-482                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 309"
+480             If MapData(X, Y - 2).particle_Index <> 309 Then
+482                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 309"
 
                 End If
 
-484             If MapData(X, y).luz.Rango = 0 Then
-486                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+484             If MapData(X, Y).luz.Rango = 0 Then
+486                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-488             If MapData(X, y).Blocked <> 15 Then
-490                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+488             If MapData(X, Y).Blocked <> 15 Then
+490                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
@@ -471,50 +471,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************5627*************
-492     If (MapData(X, y).Graphic(3).grhIndex = 5627) Then
-494         If FrmRender.chkFaroles.Value = 1 Then
-496             If MapData(X, y - 1).particle_Index <> 236 Or MapData(X, y).particle_Index <> 303 Then
-498                 MapData(X, y - 1).particle_Index = 236
-500                 MapData(X, y).particle_Index = 303
-502                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 236"
+492     If (MapData(X, Y).Graphic(3).grhindex = 5627) Then
+494         If FrmRender.chkFaroles.value = 1 Then
+496             If MapData(X, Y - 1).particle_Index <> 236 Or MapData(X, Y).particle_Index <> 303 Then
+498                 MapData(X, Y - 1).particle_Index = 236
+500                 MapData(X, Y).particle_Index = 303
+502                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 236"
 504                 MapInfo.Changed = 1
 
                 End If
 
-506             If MapData(X, y).luz.Rango = 0 Then
+506             If MapData(X, Y).luz.Rango = 0 Then
 
-508                 With MapData(X, y).luz
+508                 With MapData(X, Y).luz
 510                     .Rango = 103
 512                     .color = 16777215
 
                     End With
 
 514                 MapInfo.Changed = 1
-516                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+516                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-518             If MapData(X, y).Blocked <> 15 Then
-520                 MapData(X, y).Blocked = 15
-522                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+518             If MapData(X, Y).Blocked <> 15 Then
+520                 MapData(X, Y).Blocked = 15
+522                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 524                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-526             If MapData(X, y - 1).particle_Index <> 236 Then
-528                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 236"
+526             If MapData(X, Y - 1).particle_Index <> 236 Then
+528                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 236"
 
                 End If
 
-530             If MapData(X, y).luz.Rango = 0 Then
-532                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+530             If MapData(X, Y).luz.Rango = 0 Then
+532                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-534             If MapData(X, y).Blocked <> 15 Then
-536                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+534             If MapData(X, Y).Blocked <> 15 Then
+536                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
@@ -524,74 +524,74 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************5624*************
-538     If (MapData(X, y).Graphic(3).grhIndex = 5624) Then
-540         If FrmRender.chkFaroles.Value = 1 Then
-542             If MapData(X - 1, y - 2).particle_Index <> 235 Or MapData(X - 1, y - 1).particle_Index <> 303 Then
-544                 MapData(X - 1, y - 2).particle_Index = 235
-546                 MapData(X - 1, y - 1).particle_Index = 303
-548                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 235"
+538     If (MapData(X, Y).Graphic(3).grhindex = 5624) Then
+540         If FrmRender.chkFaroles.value = 1 Then
+542             If MapData(X - 1, Y - 2).particle_Index <> 235 Or MapData(X - 1, Y - 1).particle_Index <> 303 Then
+544                 MapData(X - 1, Y - 2).particle_Index = 235
+546                 MapData(X - 1, Y - 1).particle_Index = 303
+548                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 235"
 550                 MapInfo.Changed = 1
 
                 End If
 
-552             If MapData(X + 1, y).luz.Rango = 0 Then
+552             If MapData(X + 1, Y).luz.Rango = 0 Then
 
-554                 With MapData(X + 1, y).luz
+554                 With MapData(X + 1, Y).luz
 556                     .Rango = 103
 558                     .color = 16777215
 
                     End With
 
 560                 MapInfo.Changed = 1
-562                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+562                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-564             If FrmRender.IsNorte(X, y - 1) Then iz = iz + 4
-566             If FrmRender.IsSur(X, y + 1) Then iz = iz + 1
-568             If FrmRender.IsEste(X + 2, y) Then iz = iz + 8
-570             If FrmRender.IsNorte(X, y - 1) Then de = de + 4
-572             If FrmRender.IsSur(X - 1, y + 1) Then de = de + 1
-574             If FrmRender.IsOeste(X - 1, y) Then de = de + 2
-576             If MapData(X, y).Blocked <> 8 + de Then
-578                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & y
-580                 MapData(X, y).Blocked = 8 + de
+564             If FrmRender.IsNorte(X, Y - 1) Then iz = iz + 4
+566             If FrmRender.IsSur(X, Y + 1) Then iz = iz + 1
+568             If FrmRender.IsEste(X + 2, Y) Then iz = iz + 8
+570             If FrmRender.IsNorte(X, Y - 1) Then de = de + 4
+572             If FrmRender.IsSur(X - 1, Y + 1) Then de = de + 1
+574             If FrmRender.IsOeste(X - 1, Y) Then de = de + 2
+576             If MapData(X, Y).Blocked <> 8 + de Then
+578                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & Y
+580                 MapData(X, Y).Blocked = 8 + de
 582                 MapInfo.Changed = 1
 
                 End If
 
-584             If MapData(X + 1, y).Blocked <> 2 + iz Then
-586                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X + 1 & ", " & y
-588                 MapData(X + 1, y).Blocked = 2 + iz
+584             If MapData(X + 1, Y).Blocked <> 2 + iz Then
+586                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X + 1 & ", " & Y
+588                 MapData(X + 1, Y).Blocked = 2 + iz
 590                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-592             If MapData(X - 1, y - 2).particle_Index <> 235 Then
-594                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 235"
+592             If MapData(X - 1, Y - 2).particle_Index <> 235 Then
+594                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 235"
 
                 End If
 
-596             If MapData(X + 1, y).luz.Rango = 0 Then
-598                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+596             If MapData(X + 1, Y).luz.Rango = 0 Then
+598                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-600             If FrmRender.IsNorte(X, y - 1) Then iz = iz + 4
-602             If FrmRender.IsSur(X, y + 1) Then iz = iz + 1
-604             If FrmRender.IsEste(X + 2, y) Then iz = iz + 8
-606             If FrmRender.IsNorte(X, y - 1) Then de = de + 4
-608             If FrmRender.IsSur(X - 1, y + 1) Then de = de + 1
-610             If FrmRender.IsOeste(X - 1, y) Then de = de + 2
-612             If MapData(X, y).Blocked <> 8 + de Then
-614                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+600             If FrmRender.IsNorte(X, Y - 1) Then iz = iz + 4
+602             If FrmRender.IsSur(X, Y + 1) Then iz = iz + 1
+604             If FrmRender.IsEste(X + 2, Y) Then iz = iz + 8
+606             If FrmRender.IsNorte(X, Y - 1) Then de = de + 4
+608             If FrmRender.IsSur(X - 1, Y + 1) Then de = de + 1
+610             If FrmRender.IsOeste(X - 1, Y) Then de = de + 2
+612             If MapData(X, Y).Blocked <> 8 + de Then
+614                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
-616             If MapData(X + 1, y).Blocked <> 2 + iz Then
-618                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X + 1 & ", " & y
+616             If MapData(X + 1, Y).Blocked <> 2 + iz Then
+618                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X + 1 & ", " & Y
 
                 End If
 
@@ -601,74 +601,74 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************5625*************
-620     If (MapData(X, y).Graphic(3).grhIndex = 5625) Then
-622         If FrmRender.chkFaroles.Value = 1 Then
-624             If MapData(X + 1, y - 2).particle_Index <> 234 Or MapData(X, y - 1).particle_Index <> 303 Then
-626                 MapData(X + 1, y - 2).particle_Index = 234
-628                 MapData(X, y - 1).particle_Index = 303
-630                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 234"
+620     If (MapData(X, Y).Graphic(3).grhindex = 5625) Then
+622         If FrmRender.chkFaroles.value = 1 Then
+624             If MapData(X + 1, Y - 2).particle_Index <> 234 Or MapData(X, Y - 1).particle_Index <> 303 Then
+626                 MapData(X + 1, Y - 2).particle_Index = 234
+628                 MapData(X, Y - 1).particle_Index = 303
+630                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 234"
 632                 MapInfo.Changed = 1
 
                 End If
 
-634             If MapData(X + 1, y).luz.Rango = 0 Then
+634             If MapData(X + 1, Y).luz.Rango = 0 Then
 
-636                 With MapData(X + 1, y).luz
+636                 With MapData(X + 1, Y).luz
 638                     .Rango = 103
 640                     .color = 16777215
 
                     End With
 
 642                 MapInfo.Changed = 1
-644                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+644                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-646             If FrmRender.IsNorte(X, y - 1) Then iz = iz + 4
-648             If FrmRender.IsSur(X, y + 1) Then iz = iz + 1
-650             If FrmRender.IsEste(X + 1, y) Then iz = iz + 8
-652             If FrmRender.IsNorte(X - 1, y - 1) Then de = de + 4
-654             If FrmRender.IsSur(X - 1, y + 1) Then de = de + 1
-656             If FrmRender.IsOeste(X - 2, y) Then de = de + 2
-658             If MapData(X, y).Blocked <> 2 + iz Then
-660                 MapData(X, y).Blocked = 2 + iz
-662                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & y
+646             If FrmRender.IsNorte(X, Y - 1) Then iz = iz + 4
+648             If FrmRender.IsSur(X, Y + 1) Then iz = iz + 1
+650             If FrmRender.IsEste(X + 1, Y) Then iz = iz + 8
+652             If FrmRender.IsNorte(X - 1, Y - 1) Then de = de + 4
+654             If FrmRender.IsSur(X - 1, Y + 1) Then de = de + 1
+656             If FrmRender.IsOeste(X - 2, Y) Then de = de + 2
+658             If MapData(X, Y).Blocked <> 2 + iz Then
+660                 MapData(X, Y).Blocked = 2 + iz
+662                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & Y
 664                 MapInfo.Changed = 1
 
                 End If
 
-666             If MapData(X - 1, y).Blocked <> 8 + de Then
-668                 MapData(X - 1, y).Blocked = 8 + de
-670                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+666             If MapData(X - 1, Y).Blocked <> 8 + de Then
+668                 MapData(X - 1, Y).Blocked = 8 + de
+670                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 672                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-674             If FrmRender.IsNorte(X, y - 1) Then iz = iz + 4
-676             If FrmRender.IsSur(X, y + 1) Then iz = iz + 1
-678             If FrmRender.IsEste(X + 1, y) Then iz = iz + 8
-680             If FrmRender.IsNorte(X - 1, y - 1) Then de = de + 4
-682             If FrmRender.IsSur(X - 1, y + 1) Then de = de + 1
-684             If FrmRender.IsOeste(X - 2, y) Then de = de + 2
-686             If MapData(X + 1, y - 2).particle_Index <> 234 Then
-688                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 234"
+674             If FrmRender.IsNorte(X, Y - 1) Then iz = iz + 4
+676             If FrmRender.IsSur(X, Y + 1) Then iz = iz + 1
+678             If FrmRender.IsEste(X + 1, Y) Then iz = iz + 8
+680             If FrmRender.IsNorte(X - 1, Y - 1) Then de = de + 4
+682             If FrmRender.IsSur(X - 1, Y + 1) Then de = de + 1
+684             If FrmRender.IsOeste(X - 2, Y) Then de = de + 2
+686             If MapData(X + 1, Y - 2).particle_Index <> 234 Then
+688                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 234"
 
                 End If
 
-690             If MapData(X + 1, y).luz.Rango = 0 Then
-692                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+690             If MapData(X + 1, Y).luz.Rango = 0 Then
+692                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-694             If MapData(X, y).Blocked <> 2 + iz Then
-696                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+694             If MapData(X, Y).Blocked <> 2 + iz Then
+696                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
-698             If MapData(X - 1, y).Blocked <> 8 + de Then
-700                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+698             If MapData(X - 1, Y).Blocked <> 8 + de Then
+700                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
 
@@ -678,50 +678,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************5626*************
-702     If (MapData(X, y).Graphic(3).grhIndex = 5626) Then
-704         If FrmRender.chkFaroles.Value = 1 Then
-706             If MapData(X, y - 2).particle_Index <> 237 Or MapData(X, y - 1).particle_Index <> 303 Then
-708                 MapData(X, y - 2).particle_Index = 237
-710                 MapData(X, y - 1).particle_Index = 303
-712                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 237"
+702     If (MapData(X, Y).Graphic(3).grhindex = 5626) Then
+704         If FrmRender.chkFaroles.value = 1 Then
+706             If MapData(X, Y - 2).particle_Index <> 237 Or MapData(X, Y - 1).particle_Index <> 303 Then
+708                 MapData(X, Y - 2).particle_Index = 237
+710                 MapData(X, Y - 1).particle_Index = 303
+712                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 237"
 714                 MapInfo.Changed = 1
 
                 End If
 
-716             If MapData(X, y).luz.Rango = 0 Then
+716             If MapData(X, Y).luz.Rango = 0 Then
 
-718                 With MapData(X, y).luz
+718                 With MapData(X, Y).luz
 720                     .Rango = 103
 722                     .color = 16777215
 
                     End With
 
 724                 MapInfo.Changed = 1
-726                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+726                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-728             If MapData(X, y).Blocked <> 15 Then
-730                 MapData(X, y).Blocked = 15
-732                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+728             If MapData(X, Y).Blocked <> 15 Then
+730                 MapData(X, Y).Blocked = 15
+732                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 734                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-736             If MapData(X, y - 2).particle_Index <> 237 Then
-738                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 237"
+736             If MapData(X, Y - 2).particle_Index <> 237 Then
+738                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 237"
 
                 End If
 
-740             If MapData(X, y).luz.Rango = 0 Then
-742                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+740             If MapData(X, Y).luz.Rango = 0 Then
+742                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-744             If MapData(X, y).Blocked <> 15 Then
-746                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+744             If MapData(X, Y).Blocked <> 15 Then
+746                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
@@ -731,50 +731,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************12748*************
-748     If (MapData(X, y).Graphic(3).grhIndex = 12748) Then
-750         If FrmRender.chkFaroles.Value = 1 Then
-752             If MapData(X, y - 1).particle_Index <> 272 Or MapData(X, y).particle_Index <> 303 Then
-754                 MapData(X, y - 1).particle_Index = 272
-756                 MapData(X, y).particle_Index = 303
-758                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 272"
+748     If (MapData(X, Y).Graphic(3).grhindex = 12748) Then
+750         If FrmRender.chkFaroles.value = 1 Then
+752             If MapData(X, Y - 1).particle_Index <> 272 Or MapData(X, Y).particle_Index <> 303 Then
+754                 MapData(X, Y - 1).particle_Index = 272
+756                 MapData(X, Y).particle_Index = 303
+758                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 272"
 760                 MapInfo.Changed = 1
 
                 End If
 
-762             If MapData(X, y + 1).luz.Rango = 0 Then
+762             If MapData(X, Y + 1).luz.Rango = 0 Then
 
-764                 With MapData(X, y + 1).luz
+764                 With MapData(X, Y + 1).luz
 766                     .Rango = 103
 768                     .color = 16777215
 
                     End With
 
 770                 MapInfo.Changed = 1
-772                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+772                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-774             If MapData(X, y).Blocked <> 15 Then
-776                 MapData(X, y).Blocked = 15
-778                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+774             If MapData(X, Y).Blocked <> 15 Then
+776                 MapData(X, Y).Blocked = 15
+778                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 780                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-782             If MapData(X, y - 1).particle_Index <> 272 Then
-784                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 272"
+782             If MapData(X, Y - 1).particle_Index <> 272 Then
+784                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 272"
 
                 End If
 
-786             If MapData(X, y + 1).luz.Rango = 0 Then
-788                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+786             If MapData(X, Y + 1).luz.Rango = 0 Then
+788                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-790             If MapData(X, y).Blocked <> 15 Then
-792                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+790             If MapData(X, Y).Blocked <> 15 Then
+792                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
@@ -784,50 +784,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************30904*************
-794     If (MapData(X, y).Graphic(3).grhIndex = 30904) Then
-796         If FrmRender.chkFaroles.Value = 1 Then
-798             If MapData(X, y - 1).particle_Index <> 247 Or MapData(X, y).particle_Index <> 303 Then
-800                 MapData(X, y - 1).particle_Index = 247
-802                 MapData(X, y).particle_Index = 303
-804                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 247"
+794     If (MapData(X, Y).Graphic(3).grhindex = 30904) Then
+796         If FrmRender.chkFaroles.value = 1 Then
+798             If MapData(X, Y - 1).particle_Index <> 247 Or MapData(X, Y).particle_Index <> 303 Then
+800                 MapData(X, Y - 1).particle_Index = 247
+802                 MapData(X, Y).particle_Index = 303
+804                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 247"
 806                 MapInfo.Changed = 1
 
                 End If
 
-808             If MapData(X, y).luz.Rango = 0 Then
+808             If MapData(X, Y).luz.Rango = 0 Then
 
-810                 With MapData(X, y).luz
+810                 With MapData(X, Y).luz
 812                     .Rango = 103
 814                     .color = 16777215
 
                     End With
 
 816                 MapInfo.Changed = 1
-818                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+818                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-820             If MapData(X, y).Blocked <> 15 Then
-822                 MapData(X, y).Blocked = 15
-824                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+820             If MapData(X, Y).Blocked <> 15 Then
+822                 MapData(X, Y).Blocked = 15
+824                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 826                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-828             If MapData(X, y - 1).particle_Index <> 247 Then
-830                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 247"
+828             If MapData(X, Y - 1).particle_Index <> 247 Then
+830                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 1 & " :::: : 247"
 
                 End If
 
-832             If MapData(X, y).luz.Rango = 0 Then
-834                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+832             If MapData(X, Y).luz.Rango = 0 Then
+834                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-836             If MapData(X, y).Blocked <> 15 Then
-838                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+836             If MapData(X, Y).Blocked <> 15 Then
+838                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
@@ -837,50 +837,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************30905*************
-840     If (MapData(X, y).Graphic(3).grhIndex = 30905) Then
-842         If FrmRender.chkFaroles.Value = 1 Then
-844             If MapData(X, y - 1).particle_Index <> 247 Or MapData(X, y).particle_Index <> 303 Then
-846                 MapData(X, y - 1).particle_Index = 247
-848                 MapData(X, y).particle_Index = 303
-850                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 1 & " :::: : 247"
+840     If (MapData(X, Y).Graphic(3).grhindex = 30905) Then
+842         If FrmRender.chkFaroles.value = 1 Then
+844             If MapData(X, Y - 1).particle_Index <> 247 Or MapData(X, Y).particle_Index <> 303 Then
+846                 MapData(X, Y - 1).particle_Index = 247
+848                 MapData(X, Y).particle_Index = 303
+850                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 1 & " :::: : 247"
 852                 MapInfo.Changed = 1
 
                 End If
 
-854             If MapData(X, y).luz.Rango = 0 Then
+854             If MapData(X, Y).luz.Rango = 0 Then
 
-856                 With MapData(X, y).luz
+856                 With MapData(X, Y).luz
 858                     .Rango = 103
 860                     .color = 16777215
 
                     End With
 
 862                 MapInfo.Changed = 1
-864                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+864                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-866             If MapData(X, y).Blocked <> 15 Then
-868                 MapData(X, y).Blocked = 15
-870                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+866             If MapData(X, Y).Blocked <> 15 Then
+868                 MapData(X, Y).Blocked = 15
+870                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 872                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-874             If MapData(X, y - 1).particle_Index <> 247 Then
-876                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 1 & " :::: : 247"
+874             If MapData(X, Y - 1).particle_Index <> 247 Then
+876                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & Y - 1 & " :::: : 247"
 
                 End If
 
-878             If MapData(X, y).luz.Rango = 0 Then
-880                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+878             If MapData(X, Y).luz.Rango = 0 Then
+880                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-882             If MapData(X, y).Blocked <> 15 Then
-884                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+882             If MapData(X, Y).Blocked <> 15 Then
+884                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
@@ -890,51 +890,51 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************953*************
-886     If (MapData(X, y).Graphic(3).grhIndex = 953) Then
-888         If FrmRender.chkFaroles.Value = 1 Then
-890             If MapData(X + 1, y - 2).particle_Index <> 315 Or MapData(X - 1, y - 1).particle_Index <> 313 Then
-892                 MapData(X + 1, y - 2).particle_Index = 315
-894                 MapData(X - 1, y - 1).particle_Index = 313
-896                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 3 & " :::: : 315"
+886     If (MapData(X, Y).Graphic(3).grhindex = 953) Then
+888         If FrmRender.chkFaroles.value = 1 Then
+890             If MapData(X + 1, Y - 2).particle_Index <> 315 Or MapData(X - 1, Y - 1).particle_Index <> 313 Then
+892                 MapData(X + 1, Y - 2).particle_Index = 315
+894                 MapData(X - 1, Y - 1).particle_Index = 313
+896                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 3 & " :::: : 315"
 898                 MapInfo.Changed = 1
 
                 End If
 
-900             If MapData(X, y).luz.Rango = 0 Then
+900             If MapData(X, Y).luz.Rango = 0 Then
 
-902                 With MapData(X, y).luz
+902                 With MapData(X, Y).luz
 904                     .Rango = 103
 906                     .color = 16777215
 
                     End With
 
 908                 MapInfo.Changed = 1
-910                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+910                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-912             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
-914                 MapData(X, y).Blocked = 2
-916                 MapData(X - 1, y).Blocked = 8
-918                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+912             If MapData(X, Y).Blocked <> 2 Or MapData(X - 1, Y).Blocked <> 8 Then
+914                 MapData(X, Y).Blocked = 2
+916                 MapData(X - 1, Y).Blocked = 8
+918                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 920                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-922             If MapData(X + 1, y - 2).particle_Index <> 315 Then
-924                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 315"
+922             If MapData(X + 1, Y - 2).particle_Index <> 315 Then
+924                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 3 & " :::: : 315"
 
                 End If
 
-926             If MapData(X, y).luz.Rango = 0 Then
-928                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+926             If MapData(X, Y).luz.Rango = 0 Then
+928                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-930             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
-932                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+930             If MapData(X, Y).Blocked <> 2 Or MapData(X - 1, Y).Blocked <> 8 Then
+932                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
 
@@ -944,51 +944,51 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************952*************
-934     If (MapData(X, y).Graphic(3).grhIndex = 952) Then
-936         If FrmRender.chkFaroles.Value = 1 Then
-938             If MapData(X, y - 2).particle_Index <> 314 Or MapData(X - 2, y - 1).particle_Index <> 313 Then
-940                 MapData(X, y - 2).particle_Index = 314
-942                 MapData(X - 2, y - 1).particle_Index = 313
-944                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 3 & " :::: : 314"
+934     If (MapData(X, Y).Graphic(3).grhindex = 952) Then
+936         If FrmRender.chkFaroles.value = 1 Then
+938             If MapData(X, Y - 2).particle_Index <> 314 Or MapData(X - 2, Y - 1).particle_Index <> 313 Then
+940                 MapData(X, Y - 2).particle_Index = 314
+942                 MapData(X - 2, Y - 1).particle_Index = 313
+944                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 3 & " :::: : 314"
 946                 MapInfo.Changed = 1
 
                 End If
 
-948             If MapData(X, y).luz.Rango = 0 Then
+948             If MapData(X, Y).luz.Rango = 0 Then
 
-950                 With MapData(X, y).luz
+950                 With MapData(X, Y).luz
 952                     .Rango = 103
 954                     .color = 16777215
 
                     End With
 
 956                 MapInfo.Changed = 1
-958                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+958                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-960             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
-962                 MapData(X, y).Blocked = 2
-964                 MapData(X - 1, y).Blocked = 8
-966                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+960             If MapData(X, Y).Blocked <> 2 Or MapData(X - 1, Y).Blocked <> 8 Then
+962                 MapData(X, Y).Blocked = 2
+964                 MapData(X - 1, Y).Blocked = 8
+966                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 968                 MapInfo.Changed = 1
 
                 End If
 
             Else
 
-970             If MapData(X, y - 2).particle_Index <> 314 Then
-972                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 314"
+970             If MapData(X, Y - 2).particle_Index <> 314 Then
+972                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 3 & " :::: : 314"
 
                 End If
 
-974             If MapData(X, y).luz.Rango = 0 Then
-976                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+974             If MapData(X, Y).luz.Rango = 0 Then
+976                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                 End If
 
-978             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
-980                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+978             If MapData(X, Y).Blocked <> 2 Or MapData(X - 1, Y).Blocked <> 8 Then
+980                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
 
@@ -998,51 +998,51 @@ Public Sub Particulas(ByVal X As Integer, _
 
         '**********************************
         '************951*************
-982     If (MapData(X, y).Graphic(3).grhIndex = 951) Then
-984         If FrmRender.chkFaroles.Value = 1 Then
-986             If MapData(X - 1, y - 2).particle_Index <> 312 Or MapData(X - 2, y - 1).particle_Index <> 313 Then
-988                 MapData(X - 1, y - 2).particle_Index = 312
-990                 MapData(X - 2, y - 1).particle_Index = 313
-992                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 3 & " :::: : 312"
+982     If (MapData(X, Y).Graphic(3).grhindex = 951) Then
+984         If FrmRender.chkFaroles.value = 1 Then
+986             If MapData(X - 1, Y - 2).particle_Index <> 312 Or MapData(X - 2, Y - 1).particle_Index <> 313 Then
+988                 MapData(X - 1, Y - 2).particle_Index = 312
+990                 MapData(X - 2, Y - 1).particle_Index = 313
+992                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 3 & " :::: : 312"
 994                 MapInfo.Changed = 1
 
                 End If
 
-996             If MapData(X, y).luz.Rango = 0 Then
+996             If MapData(X, Y).luz.Rango = 0 Then
 
-998                 With MapData(X, y).luz
+998                 With MapData(X, Y).luz
 1000                     .Rango = 103
 1002                     .color = 16777215
 
                      End With
 
 1004                 MapInfo.Changed = 1
-1006                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+1006                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                  End If
 
-1008             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
-1010                 MapData(X, y).Blocked = 2
-1012                 MapData(X - 1, y).Blocked = 8
-1014                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+1008             If MapData(X, Y).Blocked <> 2 Or MapData(X - 1, Y).Blocked <> 8 Then
+1010                 MapData(X, Y).Blocked = 2
+1012                 MapData(X - 1, Y).Blocked = 8
+1014                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 1016                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1018             If MapData(X - 1, y - 2).particle_Index <> 312 Then
-1020                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 312"
+1018             If MapData(X - 1, Y - 2).particle_Index <> 312 Then
+1020                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 3 & " :::: : 312"
 
                  End If
 
-1022             If MapData(X, y).luz.Rango = 0 Then
-1024                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+1022             If MapData(X, Y).luz.Rango = 0 Then
+1024                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                  End If
 
-1026             If MapData(X, y).Blocked <> 2 Or MapData(X - 1, y).Blocked <> 8 Then
-1028                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+1026             If MapData(X, Y).Blocked <> 2 Or MapData(X - 1, Y).Blocked <> 8 Then
+1028                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                  End If
 
@@ -1052,50 +1052,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '**********************************
          '************12750*************
-1030     If (MapData(X, y).Graphic(3).grhIndex = 12750) Then
-1032         If FrmRender.chkFaroles.Value = 1 Then
-1034             If MapData(X, y - 2).particle_Index <> 274 Or MapData(X - 2, y - 1).particle_Index <> 313 Then
-1036                 MapData(X, y - 2).particle_Index = 274
-1038                 MapData(X - 2, y - 1).particle_Index = 313
-1040                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 3 & " :::: : 274"
+1030     If (MapData(X, Y).Graphic(3).grhindex = 12750) Then
+1032         If FrmRender.chkFaroles.value = 1 Then
+1034             If MapData(X, Y - 2).particle_Index <> 274 Or MapData(X - 2, Y - 1).particle_Index <> 313 Then
+1036                 MapData(X, Y - 2).particle_Index = 274
+1038                 MapData(X - 2, Y - 1).particle_Index = 313
+1040                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 3 & " :::: : 274"
 1042                 MapInfo.Changed = 1
 
                  End If
 
-1044             If MapData(X, y).luz.Rango = 0 Then
+1044             If MapData(X, Y).luz.Rango = 0 Then
 
-1046                 With MapData(X, y).luz
+1046                 With MapData(X, Y).luz
 1048                     .Rango = 103
 1050                     .color = 16777215
 
                      End With
 
 1052                 MapInfo.Changed = 1
-1054                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+1054                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                  End If
 
-1056             If MapData(X + 1, y).Blocked <> 15 Then
-1058                 MapData(X + 1, y).Blocked = 15
-1060                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+1056             If MapData(X + 1, Y).Blocked <> 15 Then
+1058                 MapData(X + 1, Y).Blocked = 15
+1060                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 1062                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1064             If MapData(X, y - 2).particle_Index <> 274 Then
-1066                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 274"
+1064             If MapData(X, Y - 2).particle_Index <> 274 Then
+1066                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 3 & " :::: : 274"
 
                  End If
 
-1068             If MapData(X, y).luz.Rango = 0 Then
-1070                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+1068             If MapData(X, Y).luz.Rango = 0 Then
+1070                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                  End If
 
-1072             If MapData(X + 1, y).Blocked <> 15 Then
-1074                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+1072             If MapData(X + 1, Y).Blocked <> 15 Then
+1074                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                  End If
 
@@ -1105,50 +1105,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '**********************************
          '************12749*************
-1076     If (MapData(X, y).Graphic(3).grhIndex = 12749) Then
-1078         If FrmRender.chkFaroles.Value = 1 Then
-1080             If MapData(X, y - 2).particle_Index <> 273 Or MapData(X - 1, y - 1).particle_Index <> 313 Then
-1082                 MapData(X, y - 2).particle_Index = 273
-1084                 MapData(X - 1, y - 1).particle_Index = 313
-1086                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 3 & " :::: : 273"
+1076     If (MapData(X, Y).Graphic(3).grhindex = 12749) Then
+1078         If FrmRender.chkFaroles.value = 1 Then
+1080             If MapData(X, Y - 2).particle_Index <> 273 Or MapData(X - 1, Y - 1).particle_Index <> 313 Then
+1082                 MapData(X, Y - 2).particle_Index = 273
+1084                 MapData(X - 1, Y - 1).particle_Index = 313
+1086                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 3 & " :::: : 273"
 1088                 MapInfo.Changed = 1
 
                  End If
 
-1090             If MapData(X, y - 1).luz.Rango = 0 Then
+1090             If MapData(X, Y - 1).luz.Rango = 0 Then
 
-1092                 With MapData(X, y - 1).luz
+1092                 With MapData(X, Y - 1).luz
 1094                     .Rango = 103
 1096                     .color = 16777215
 
                      End With
 
 1098                 MapInfo.Changed = 1
-1100                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+1100                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                  End If
 
-1102             If MapData(X - 1, y).Blocked <> 15 Then
-1104                 MapData(X - 1, y).Blocked = 15
-1106                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+1102             If MapData(X - 1, Y).Blocked <> 15 Then
+1104                 MapData(X - 1, Y).Blocked = 15
+1106                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 1108                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1110             If MapData(X, y - 2).particle_Index <> 273 Then
-1112                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 273"
+1110             If MapData(X, Y - 2).particle_Index <> 273 Then
+1112                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 3 & " :::: : 273"
 
                  End If
 
-1114             If MapData(X, y - 1).luz.Rango = 0 Then
-1116                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+1114             If MapData(X, Y - 1).luz.Rango = 0 Then
+1116                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                  End If
 
-1118             If MapData(X - 1, y).Blocked <> 15 Then
-1120                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & y
+1118             If MapData(X - 1, Y).Blocked <> 15 Then
+1120                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                  End If
 
@@ -1158,50 +1158,50 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '**********************************
          '************12747*************
-1122     If (MapData(X, y).Graphic(3).grhIndex = 12747) Then
-1124         If FrmRender.chkFaroles.Value = 1 Then
-1126             If MapData(X, y - 3).particle_Index <> 271 Or MapData(X - 1, y - 2).particle_Index <> 313 Then
-1128                 MapData(X, y - 3).particle_Index = 271
-1130                 MapData(X - 1, y - 2).particle_Index = 313
-1132                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Partícula en: " & X & ", " & y - 3 & " :::: : 271"
+1122     If (MapData(X, Y).Graphic(3).grhindex = 12747) Then
+1124         If FrmRender.chkFaroles.value = 1 Then
+1126             If MapData(X, Y - 3).particle_Index <> 271 Or MapData(X - 1, Y - 2).particle_Index <> 313 Then
+1128                 MapData(X, Y - 3).particle_Index = 271
+1130                 MapData(X - 1, Y - 2).particle_Index = 313
+1132                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Particula en: " & X & ", " & Y - 3 & " :::: : 271"
 1134                 MapInfo.Changed = 1
 
                  End If
 
-1136             If MapData(X, y - 1).luz.Rango = 0 Then
+1136             If MapData(X, Y - 1).luz.Rango = 0 Then
 
-1138                 With MapData(X, y - 1).luz
+1138                 With MapData(X, Y - 1).luz
 1140                     .Rango = 103
 1142                     .color = 16777215
 
                      End With
 
 1144                 MapInfo.Changed = 1
-1146                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & y & " :::: Rango de: 103"
+1146                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                  End If
 
-1148             If MapData(X, y).Blocked <> 15 Then
-1150                 MapData(X, y).Blocked = 15
-1152                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & y
+1148             If MapData(X, Y).Blocked <> 15 Then
+1150                 MapData(X, Y).Blocked = 15
+1152                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & Y
 1154                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1156             If MapData(X, y - 3).particle_Index <> 271 Then
-1158                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Partícula en: " & X & ", " & y - 3 & " :::: : 271"
+1156             If MapData(X, Y - 3).particle_Index <> 271 Then
+1158                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Particula en: " & X & ", " & Y - 3 & " :::: : 271"
 
                  End If
 
-1160             If MapData(X, y).Blocked <> 15 Then
-1162                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & y
+1160             If MapData(X, Y).Blocked <> 15 Then
+1162                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                  End If
 
-1164             If MapData(X, y - 1).luz.Rango = 0 Then
-1166                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & y & " :::: Rango de: 103"
+1164             If MapData(X, Y - 1).luz.Rango = 0 Then
+1166                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta Luz en: " & X & ", " & Y & " :::: Rango de: 103"
 
                  End If
 
@@ -1211,19 +1211,19 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '**********************************
          '******************2913****************
-1168     If MapData(X, y).Graphic(3).grhIndex = 2913 Then
-1170         If FrmRender.chkFaroles.Value = 1 Then
-1172             If MapData(X, y).particle_Index <> 249 Then
-1174                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 249"
-1176                 MapData(X, y).particle_Index = 249
+1168     If MapData(X, Y).Graphic(3).grhindex = 2913 Then
+1170         If FrmRender.chkFaroles.value = 1 Then
+1172             If MapData(X, Y).particle_Index <> 249 Then
+1174                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Se puso la Particula = 249"
+1176                 MapData(X, Y).particle_Index = 249
 1178                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1180             If MapData(X, y).particle_Index <> 249 Then
-1182                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 249"
+1180             If MapData(X, Y).particle_Index <> 249 Then
+1182                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: FALTA la Particula = 249"
 
                  End If
 
@@ -1233,19 +1233,19 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '*************************************************
          '******************2909****************
-1184     If MapData(X, y).Graphic(3).grhIndex = 2909 Then
-1186         If FrmRender.chkFaroles.Value = 1 Then
-1188             If MapData(X, y).particle_Index <> 249 Then
-1190                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 249"
-1192                 MapData(X, y).particle_Index = 249
+1184     If MapData(X, Y).Graphic(3).grhindex = 2909 Then
+1186         If FrmRender.chkFaroles.value = 1 Then
+1188             If MapData(X, Y).particle_Index <> 249 Then
+1190                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Se puso la Particula = 249"
+1192                 MapData(X, Y).particle_Index = 249
 1194                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1196             If MapData(X, y).particle_Index <> 249 Then
-1198                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 249"
+1196             If MapData(X, Y).particle_Index <> 249 Then
+1198                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: FALTA la Particula = 249"
 
                  End If
 
@@ -1255,19 +1255,19 @@ Public Sub Particulas(ByVal X As Integer, _
 
          '*************************************************
          '******************2917****************
-1200     If MapData(X, y).Graphic(3).grhIndex = 2917 Then
-1202         If FrmRender.chkFaroles.Value = 1 Then
-1204             If MapData(X, y).particle_Index <> 249 Then
-1206                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 249"
-1208                 MapData(X, y).particle_Index = 249
+1200     If MapData(X, Y).Graphic(3).grhindex = 2917 Then
+1202         If FrmRender.chkFaroles.value = 1 Then
+1204             If MapData(X, Y).particle_Index <> 249 Then
+1206                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Se puso la Particula = 249"
+1208                 MapData(X, Y).particle_Index = 249
 1210                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1212             If MapData(X, y).particle_Index <> 249 Then
-1214                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: FALTA la Particula = 249"
+1212             If MapData(X, Y).particle_Index <> 249 Then
+1214                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: FALTA la Particula = 249"
 
                  End If
 
@@ -1279,55 +1279,55 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros Iglesia 49407 183 By ReyarB
          '*********************************************************************
-1216     If (MapData(X, y).Graphic(3).grhIndex = 49407) Then
-1218         If FrmRender.chkFaroles.Value = 1 Then
-1220             If MapData(X, y).particle_Index <> 239 Then
-1222                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 239"
-1224                 MapData(X, y).particle_Index = 239
+1216     If (MapData(X, Y).Graphic(3).grhindex = 49407) Then
+1218         If FrmRender.chkFaroles.value = 1 Then
+1220             If MapData(X, Y).particle_Index <> 239 Then
+1222                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Se puso la Particula = 239"
+1224                 MapData(X, Y).particle_Index = 239
 1226                 MapInfo.Changed = 1
 
                  End If
 
-1228             If MapData(X - 1, y).particle_Index <> 240 Then
-1230                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 1 & " :::: Se puso la Particula = 240"
-1232                 MapData(X - 1, y).particle_Index = 240
+1228             If MapData(X - 1, Y).particle_Index <> 240 Then
+1230                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 1 & " :::: Se puso la Particula = 240"
+1232                 MapData(X - 1, Y).particle_Index = 240
 1234                 MapInfo.Changed = 1
 
                  End If
 
-1236             If MapData(X + 1, y - 1).particle_Index <> 241 Then
-1238                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X + 1 & ", " & y - 2 & " :::: Se puso la Particula = 241"
-1240                 MapData(X + 1, y - 1).particle_Index = 241
+1236             If MapData(X + 1, Y - 1).particle_Index <> 241 Then
+1238                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X + 1 & ", " & Y - 2 & " :::: Se puso la Particula = 241"
+1240                 MapData(X + 1, Y - 1).particle_Index = 241
 1242                 MapInfo.Changed = 1
 
                  End If
 
-1244             If MapData(X - 1, y - 1).particle_Index <> 240 Then
-1246                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 2 & " :::: Se puso la Particula = 240"
-1248                 MapData(X - 1, y - 1).particle_Index = 240
+1244             If MapData(X - 1, Y - 1).particle_Index <> 240 Then
+1246                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 2 & " :::: Se puso la Particula = 240"
+1248                 MapData(X - 1, Y - 1).particle_Index = 240
 1250                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1252             If MapData(X, y).particle_Index <> 239 Then
-1254                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 239"
+1252             If MapData(X, Y).particle_Index <> 239 Then
+1254                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Falta la Particula = 239"
 
                  End If
 
-1256             If MapData(X - 1, y).particle_Index <> 240 Then
-1258                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 1 & " :::: Falta la Particula = 240"
+1256             If MapData(X - 1, Y).particle_Index <> 240 Then
+1258                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 1 & " :::: Falta la Particula = 240"
 
                  End If
 
-1260             If MapData(X + 1, y - 1).particle_Index <> 241 Then
-1262                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X + 1 & ", " & y - 2 & " :::: Falta la Particula = 241"
+1260             If MapData(X + 1, Y - 1).particle_Index <> 241 Then
+1262                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X + 1 & ", " & Y - 2 & " :::: Falta la Particula = 241"
 
                  End If
 
-1264             If MapData(X - 1, y - 1).particle_Index <> 240 Then
-1266                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 2 & " :::: Falta la Particula = 240"
+1264             If MapData(X - 1, Y - 1).particle_Index <> 240 Then
+1266                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 2 & " :::: Falta la Particula = 240"
 
                  End If
 
@@ -1339,55 +1339,55 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros Iglesia 12716 By ReyarB
          '*********************************************************************
-1268     If (MapData(X, y).Graphic(3).grhIndex = 12716) Or (MapData(X, y).Graphic(4).grhIndex = 12716) Then
-1270         If FrmRender.chkFaroles.Value = 1 Then
-1272             If MapData(X, y - 1).particle_Index <> 239 Then
-1274                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 239"
-1276                 MapData(X, y - 1).particle_Index = 239
+1268     If (MapData(X, Y).Graphic(3).grhindex = 12716) Or (MapData(X, Y).Graphic(4).grhindex = 12716) Then
+1270         If FrmRender.chkFaroles.value = 1 Then
+1272             If MapData(X, Y - 1).particle_Index <> 239 Then
+1274                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Se puso la Particula = 239"
+1276                 MapData(X, Y - 1).particle_Index = 239
 1278                 MapInfo.Changed = 1
 
                  End If
 
-1280             If MapData(X - 1, y - 1).particle_Index <> 240 Then
-1282                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 1 & " :::: Se puso la Particula = 240"
-1284                 MapData(X - 1, y - 1).particle_Index = 240
+1280             If MapData(X - 1, Y - 1).particle_Index <> 240 Then
+1282                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 1 & " :::: Se puso la Particula = 240"
+1284                 MapData(X - 1, Y - 1).particle_Index = 240
 1286                 MapInfo.Changed = 1
 
                  End If
 
-1288             If MapData(X + 1, y - 2).particle_Index <> 241 Then
-1290                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X + 1 & ", " & y - 2 & " :::: Se puso la Particula = 241"
-1292                 MapData(X + 1, y - 2).particle_Index = 241
+1288             If MapData(X + 1, Y - 2).particle_Index <> 241 Then
+1290                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X + 1 & ", " & Y - 2 & " :::: Se puso la Particula = 241"
+1292                 MapData(X + 1, Y - 2).particle_Index = 241
 1294                 MapInfo.Changed = 1
 
                  End If
 
-1296             If MapData(X - 1, y - 2).particle_Index <> 240 Then
-1298                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 2 & " :::: Se puso la Particula = 240"
-1300                 MapData(X - 1, y - 2).particle_Index = 240
+1296             If MapData(X - 1, Y - 2).particle_Index <> 240 Then
+1298                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 2 & " :::: Se puso la Particula = 240"
+1300                 MapData(X - 1, Y - 2).particle_Index = 240
 1302                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1304             If MapData(X, y - 1).particle_Index <> 239 Then
-1306                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 239"
+1304             If MapData(X, Y - 1).particle_Index <> 239 Then
+1306                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Falta la Particula = 239"
 
                  End If
 
-1308             If MapData(X - 1, y - 1).particle_Index <> 240 Then
-1310                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 1 & " :::: Falta la Particula = 240"
+1308             If MapData(X - 1, Y - 1).particle_Index <> 240 Then
+1310                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 1 & " :::: Falta la Particula = 240"
 
                  End If
 
-1312             If MapData(X + 1, y - 2).particle_Index <> 241 Then
-1314                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X + 1 & ", " & y - 2 & " :::: Falta la Particula = 241"
+1312             If MapData(X + 1, Y - 2).particle_Index <> 241 Then
+1314                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X + 1 & ", " & Y - 2 & " :::: Falta la Particula = 241"
 
                  End If
 
-1316             If MapData(X - 1, y - 2).particle_Index <> 240 Then
-1318                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 2 & " :::: Falta la Particula = 240"
+1316             If MapData(X - 1, Y - 2).particle_Index <> 240 Then
+1318                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 2 & " :::: Falta la Particula = 240"
 
                  End If
 
@@ -1399,19 +1399,19 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros Iglesia 4242 4243 183 By ReyarB
          '*********************************************************************
-1320     If (MapData(X, y).Graphic(3).grhIndex = 4243) Or (MapData(X, y).Graphic(4).grhIndex = 4243) Then
-1322         If FrmRender.chkFaroles.Value = 1 Then
-1324             If MapData(X, y - 1).particle_Index <> 255 Then
-1326                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 255"
-1328                 MapData(X, y - 1).particle_Index = 255
+1320     If (MapData(X, Y).Graphic(3).grhindex = 4243) Or (MapData(X, Y).Graphic(4).grhindex = 4243) Then
+1322         If FrmRender.chkFaroles.value = 1 Then
+1324             If MapData(X, Y - 1).particle_Index <> 255 Then
+1326                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Se puso la Particula = 255"
+1328                 MapData(X, Y - 1).particle_Index = 255
 1330                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1332             If MapData(X, y - 1).particle_Index <> 255 Then
-1334                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 255"
+1332             If MapData(X, Y - 1).particle_Index <> 255 Then
+1334                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Falta la Particula = 255"
 
                  End If
 
@@ -1419,19 +1419,19 @@ Public Sub Particulas(ByVal X As Integer, _
 
          End If
 
-1336     If (MapData(X, y).Graphic(3).grhIndex = 4242) Or (MapData(X, y).Graphic(4).grhIndex = 4242) Then
-1338         If FrmRender.chkFaroles.Value = 1 Then
-1340             If MapData(X, y - 1).particle_Index <> 256 Then
-1342                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1&; " :::: Se puso la Particula = 256"
-1344                 MapData(X, y - 1).particle_Index = 256
+1336     If (MapData(X, Y).Graphic(3).grhindex = 4242) Or (MapData(X, Y).Graphic(4).grhindex = 4242) Then
+1338         If FrmRender.chkFaroles.value = 1 Then
+1340             If MapData(X, Y - 1).particle_Index <> 256 Then
+1342                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1&; " :::: Se puso la Particula = 256"
+1344                 MapData(X, Y - 1).particle_Index = 256
 1346                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1348             If MapData(X, y - 1).particle_Index <> 256 Then
-1350                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1&; " :::: Falta la Particula = 256"
+1348             If MapData(X, Y - 1).particle_Index <> 256 Then
+1350                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1&; " :::: Falta la Particula = 256"
 
                  End If
 
@@ -1442,54 +1442,54 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros 3 velas Iglesia 49390 257 258 259 By ReyarB
          '*********************************************************************
-1352     If (MapData(X, y).Graphic(3).grhIndex = 49390) Or (MapData(X, y).Graphic(4).grhIndex = 49390) Or (MapData(X, y).Graphic(3).grhIndex = 49395) Or (MapData(X, y).Graphic( _
-                 4).grhIndex = 49395) Then
-1354         If FrmRender.chkFaroles.Value = 1 Then
-1356             If MapData(X, y - 2).particle_Index <> 258 Then
-1358                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 258"
-1360                 MapData(X, y - 2).particle_Index = 258
+1352     If (MapData(X, Y).Graphic(3).grhindex = 49390) Or (MapData(X, Y).Graphic(4).grhindex = 49390) Or (MapData(X, Y).Graphic(3).grhindex = 49395) Or (MapData(X, Y).Graphic( _
+                 4).grhindex = 49395) Then
+1354         If FrmRender.chkFaroles.value = 1 Then
+1356             If MapData(X, Y - 2).particle_Index <> 258 Then
+1358                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Se puso la Particula = 258"
+1360                 MapData(X, Y - 2).particle_Index = 258
 1362                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1364             If MapData(X, y - 2).particle_Index <> 258 Then
-1366                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 258"
+1364             If MapData(X, Y - 2).particle_Index <> 258 Then
+1366                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Falta la Particula = 258"
 
                  End If
 
              End If
 
-1368         If FrmRender.chkFaroles.Value = 1 Then
-1370             If MapData(X, y - 3).particle_Index <> 259 Then
-1372                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 259"
-1374                 MapData(X, y - 3).particle_Index = 259
+1368         If FrmRender.chkFaroles.value = 1 Then
+1370             If MapData(X, Y - 3).particle_Index <> 259 Then
+1372                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Se puso la Particula = 259"
+1374                 MapData(X, Y - 3).particle_Index = 259
 1376                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1378             If MapData(X, y - 3).particle_Index <> 259 Then
-1380                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 259"
+1378             If MapData(X, Y - 3).particle_Index <> 259 Then
+1380                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Falta la Particula = 259"
 
                  End If
 
              End If
 
-1382         If FrmRender.chkFaroles.Value = 1 Then
-1384             If MapData(X, y - 1).particle_Index <> 257 Then
-1386                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 257"
-1388                 MapData(X, y - 1).particle_Index = 257
+1382         If FrmRender.chkFaroles.value = 1 Then
+1384             If MapData(X, Y - 1).particle_Index <> 257 Then
+1386                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Se puso la Particula = 257"
+1388                 MapData(X, Y - 1).particle_Index = 257
 1390                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1392             If MapData(X, y - 1).particle_Index <> 257 Then
-1394                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 257"
+1392             If MapData(X, Y - 1).particle_Index <> 257 Then
+1394                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Falta la Particula = 257"
 
                  End If
 
@@ -1500,53 +1500,53 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros 3 velas Iglesia 49390 257 258 259 By ReyarB
          '*********************************************************************
-1396     If (MapData(X, y).Graphic(3).grhIndex = 50806) Then
-1398         If FrmRender.chkFaroles.Value = 1 Then
-1400             If MapData(X, y - 2).particle_Index <> 260 Then
-1402                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 2 & " :::: Se puso la Particula = 260"
-1404                 MapData(X, y - 2).particle_Index = 260
+1396     If (MapData(X, Y).Graphic(3).grhindex = 50806) Then
+1398         If FrmRender.chkFaroles.value = 1 Then
+1400             If MapData(X, Y - 2).particle_Index <> 260 Then
+1402                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 2 & " :::: Se puso la Particula = 260"
+1404                 MapData(X, Y - 2).particle_Index = 260
 1406                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1408             If MapData(X, y - 2).particle_Index <> 260 Then
-1410                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 2 & " :::: Falta la Particula = 260"
+1408             If MapData(X, Y - 2).particle_Index <> 260 Then
+1410                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 2 & " :::: Falta la Particula = 260"
 
                  End If
 
              End If
 
-1412         If FrmRender.chkFaroles.Value = 1 Then
-1414             If MapData(X, y - 3).particle_Index <> 261 Then
-1416                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Se puso la Particula = 261"
-1418                 MapData(X, y - 3).particle_Index = 261
+1412         If FrmRender.chkFaroles.value = 1 Then
+1414             If MapData(X, Y - 3).particle_Index <> 261 Then
+1416                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 3 & " :::: Se puso la Particula = 261"
+1418                 MapData(X, Y - 3).particle_Index = 261
 1420                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1422             If MapData(X, y - 3).particle_Index <> 261 Then
-1424                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Falta la Particula = 261"
+1422             If MapData(X, Y - 3).particle_Index <> 261 Then
+1424                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 3 & " :::: Falta la Particula = 261"
 
                  End If
 
              End If
 
-1426         If FrmRender.chkFaroles.Value = 1 Then
-1428             If MapData(X, y - 1).particle_Index <> 262 Then
-1430                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 262"
-1432                 MapData(X, y - 1).particle_Index = 262
+1426         If FrmRender.chkFaroles.value = 1 Then
+1428             If MapData(X, Y - 1).particle_Index <> 262 Then
+1430                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Se puso la Particula = 262"
+1432                 MapData(X, Y - 1).particle_Index = 262
 1434                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1436             If MapData(X, y - 1).particle_Index <> 262 Then
-1438                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 262"
+1436             If MapData(X, Y - 1).particle_Index <> 262 Then
+1438                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Falta la Particula = 262"
 
                  End If
 
@@ -1557,53 +1557,53 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros 3 velas Iglesia 50808 263 264 265 By ReyarB
          '*********************************************************************
-1440     If (MapData(X, y).Graphic(3).grhIndex = 50808) Then
-1442         If FrmRender.chkFaroles.Value = 1 Then
-1444             If MapData(X, y - 2).particle_Index <> 263 Then
-1446                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 2 & " :::: Se puso la Particula = 263"
-1448                 MapData(X, y - 2).particle_Index = 263
+1440     If (MapData(X, Y).Graphic(3).grhindex = 50808) Then
+1442         If FrmRender.chkFaroles.value = 1 Then
+1444             If MapData(X, Y - 2).particle_Index <> 263 Then
+1446                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 2 & " :::: Se puso la Particula = 263"
+1448                 MapData(X, Y - 2).particle_Index = 263
 1450                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1452             If MapData(X, y - 2).particle_Index <> 263 Then
-1454                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 2 & " :::: Falta la Particula = 263"
+1452             If MapData(X, Y - 2).particle_Index <> 263 Then
+1454                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 2 & " :::: Falta la Particula = 263"
 
                  End If
 
              End If
 
-1456         If FrmRender.chkFaroles.Value = 1 Then
-1458             If MapData(X, y - 1).particle_Index <> 264 Then
-1460                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 264"
-1462                 MapData(X, y - 1).particle_Index = 264
+1456         If FrmRender.chkFaroles.value = 1 Then
+1458             If MapData(X, Y - 1).particle_Index <> 264 Then
+1460                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Se puso la Particula = 264"
+1462                 MapData(X, Y - 1).particle_Index = 264
 1464                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1466             If MapData(X, y - 1).particle_Index <> 264 Then
-1468                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 264"
+1466             If MapData(X, Y - 1).particle_Index <> 264 Then
+1468                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Falta la Particula = 264"
 
                  End If
 
              End If
 
-1470         If FrmRender.chkFaroles.Value = 1 Then
-1472             If MapData(X, y - 3).particle_Index <> 265 Then
-1474                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Se puso la Particula = 265"
-1476                 MapData(X, y - 3).particle_Index = 265
+1470         If FrmRender.chkFaroles.value = 1 Then
+1472             If MapData(X, Y - 3).particle_Index <> 265 Then
+1474                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 3 & " :::: Se puso la Particula = 265"
+1476                 MapData(X, Y - 3).particle_Index = 265
 1478                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1480             If MapData(X, y - 3).particle_Index <> 265 Then
-1482                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Falta la Particula = 265"
+1480             If MapData(X, Y - 3).particle_Index <> 265 Then
+1482                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 3 & " :::: Falta la Particula = 265"
 
                  End If
 
@@ -1614,19 +1614,19 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Candelabros 3 velas Iglesia 49404 49405  By ReyarB
          '*********************************************************************
-1484     If (MapData(X, y).Graphic(3).grhIndex = 49405) Then
-1486         If FrmRender.chkFaroles.Value = 1 Then
-1488             If MapData(X, y).particle_Index <> 266 Then
-1490                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 266"
-1492                 MapData(X, y).particle_Index = 266
+1484     If (MapData(X, Y).Graphic(3).grhindex = 49405) Then
+1486         If FrmRender.chkFaroles.value = 1 Then
+1488             If MapData(X, Y).particle_Index <> 266 Then
+1490                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Se puso la Particula = 266"
+1492                 MapData(X, Y).particle_Index = 266
 1494                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1496             If MapData(X, y).particle_Index <> 266 Then
-1498                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 266"
+1496             If MapData(X, Y).particle_Index <> 266 Then
+1498                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Falta la Particula = 266"
 
                  End If
 
@@ -1634,19 +1634,19 @@ Public Sub Particulas(ByVal X As Integer, _
 
          End If
 
-1500     If (MapData(X, y).Graphic(3).grhIndex = 49404) Then
-1502         If FrmRender.chkFaroles.Value = 1 Then
-1504             If MapData(X, y).particle_Index <> 268 Then
-1506                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Se puso la Particula = 268"
-1508                 MapData(X, y).particle_Index = 268
+1500     If (MapData(X, Y).Graphic(3).grhindex = 49404) Then
+1502         If FrmRender.chkFaroles.value = 1 Then
+1504             If MapData(X, Y).particle_Index <> 268 Then
+1506                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Se puso la Particula = 268"
+1508                 MapData(X, Y).particle_Index = 268
 1510                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1512             If MapData(X, y).particle_Index <> 268 Then
-1514                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y & " :::: Falta la Particula = 268"
+1512             If MapData(X, Y).particle_Index <> 268 Then
+1514                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y & " :::: Falta la Particula = 268"
 
                  End If
 
@@ -1657,38 +1657,38 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Farol Bander 2640 by ReyarB
          '*********************************************************************
-1516     If MapData(X, y).Graphic(3).grhIndex = 2460 Then
-1518         If FrmRender.chkFaroles.Value = 1 Then
-1520             If MapData(X, y - 3).particle_Index <> 269 Then
-1522                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Se puso la Particula = 269"
-1524                 MapData(X, y - 3).particle_Index = 269
+1516     If MapData(X, Y).Graphic(3).grhindex = 2460 Then
+1518         If FrmRender.chkFaroles.value = 1 Then
+1520             If MapData(X, Y - 3).particle_Index <> 269 Then
+1522                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 3 & " :::: Se puso la Particula = 269"
+1524                 MapData(X, Y - 3).particle_Index = 269
 1526                 MapInfo.Changed = 1
 
                  End If
 
-1528             If MapData(X - 1, y - 3).particle_Index <> 270 Then
-1530                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 3 & " :::: Se puso la Particula = 270"
-1532                 MapData(X - 1, y - 3).particle_Index = 270
+1528             If MapData(X - 1, Y - 3).particle_Index <> 270 Then
+1530                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 3 & " :::: Se puso la Particula = 270"
+1532                 MapData(X - 1, Y - 3).particle_Index = 270
 1534                 MapInfo.Changed = 1
 
                  End If
 
-1536             If MapData(X, y).Blocked <> 15 Then
-1538                 MapData(X, y).Blocked = 15
-1540                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & y
+1536             If MapData(X, Y).Blocked <> 15 Then
+1538                 MapData(X, Y).Blocked = 15
+1540                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 1542                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1544             If MapData(X, y - 3).particle_Index <> 269 Then
-1546                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 3 & " :::: Falta la Particula = 269"
+1544             If MapData(X, Y - 3).particle_Index <> 269 Then
+1546                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 3 & " :::: Falta la Particula = 269"
 
                  End If
 
-1548             If MapData(X - 1, y - 3).particle_Index <> 270 Then
-1550                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & y - 3 & " :::: Falta la Particula = 270"
+1548             If MapData(X - 1, Y - 3).particle_Index <> 270 Then
+1550                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 1 & ", " & Y - 3 & " :::: Falta la Particula = 270"
 
                  End If
 
@@ -1699,26 +1699,26 @@ Public Sub Particulas(ByVal X As Integer, _
          '*********************************************************************
          'Gas de Pociones 2093 by ReyarB
          '*********************************************************************
-1552     If MapData(X, y).Graphic(3).grhIndex = 2093 Or MapData(X, y).Graphic(3).grhIndex = 28223 Then
-1554         If FrmRender.chkFaroles.Value = 1 Then
-1556             If MapData(X, y - 1).particle_Index <> 275 Then
-1558                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 275"
-1560                 MapData(X, y - 1).particle_Index = 275
+1552     If MapData(X, Y).Graphic(3).grhindex = 2093 Or MapData(X, Y).Graphic(3).grhindex = 28223 Then
+1554         If FrmRender.chkFaroles.value = 1 Then
+1556             If MapData(X, Y - 1).particle_Index <> 275 Then
+1558                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Se puso la Particula = 275"
+1560                 MapData(X, Y - 1).particle_Index = 275
 1562                 MapInfo.Changed = 1
 
                  End If
 
-1564             If MapData(X, y).particle_Index <> 276 Then
-1566                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Se puso la Particula = 276"
-1568                 MapData(X, y).particle_Index = 276
+1564             If MapData(X, Y).particle_Index <> 276 Then
+1566                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Se puso la Particula = 276"
+1568                 MapData(X, Y).particle_Index = 276
 1570                 MapInfo.Changed = 1
 
                  End If
 
              Else
 
-1572             If MapData(X, y - 1).particle_Index <> 275 Then
-1574                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & y - 1 & " :::: Falta la Particula = 275"
+1572             If MapData(X, Y - 1).particle_Index <> 275 Then
+1574                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X & ", " & Y - 1 & " :::: Falta la Particula = 275"
 
                  End If
 
