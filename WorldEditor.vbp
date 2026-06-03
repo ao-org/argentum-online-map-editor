@@ -63,7 +63,6 @@ Module=FixMapas; Codigo\FixMapas.bas
 Form=Codigo\AutoReparacion.frm
 Module=ModCasas; Codigo\ModCasas.bas
 Module=modBloqEspecial; Codigo\modBloqEspecial.bas
-Module=modReporteErrores; Codigo\modReporteErrores.bas
 Module=modBass; Codigo\bass.bas
 IconForm="FrmMain"
 Startup="Sub Main"

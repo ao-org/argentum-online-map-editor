@@ -48,7 +48,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 116                     If FrmRender.IsEste(X + 5 - i, Y) Then iz = iz + Este
 118                     If FrmRender.IsOeste(X + 3 - i, Y) Then iz = iz + Oeste
 120                     If MapData(X + 4 - i, Y).Blocked <> (1 + iz) And Not MapData(X + 4 - i, Y).Blocked = 15 Then
-122                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
+122                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
                                     " ::::  SE PUEDE SALIR POR ATRAS. Falta bloqueo atras de la casa."
 124                         MapData(X + 4 - i, Y).Blocked = (1 + iz)
 126                         MapInfo.Changed = 1
@@ -61,7 +61,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 132                     If FrmRender.IsEste(X + 5 - i, Y + 1) Then iz = iz + Este
 134                     If FrmRender.IsOeste(X + 3 - i, Y + 1) Then iz = iz + Oeste
 136                     If MapData(X + 4 - i, Y + 1).Blocked <> (4 + iz) And Not MapData(X + 4 - i, Y + 1).Blocked = 15 Then
-138                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
+138                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
                                     " ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa."
 140                         MapData(X + 4 - i, Y + 1).Blocked = 4 + iz
 142                         MapInfo.Changed = 1
@@ -80,7 +80,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 154                     If FrmRender.IsEste(X + 5 - i, Y) Then iz = iz + Este
 156                     If FrmRender.IsOeste(X + 3 - i, Y) Then iz = iz + Oeste
 158                     If MapData(X + 4 - i, Y).Blocked <> (1 + iz) And Not MapData(X + 4 - i, Y).Blocked = 15 Then
-160                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
+160                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
                                     " ::::  SE PUEDE SALIR POR ATRAS. Falta bloqueo atras de la casa."
 
                         End If
@@ -92,7 +92,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 168                     If FrmRender.IsOeste(X + 3 - i, Y + 1) Then iz = iz + Oeste
 170                     If MapData(X + 4 - i, Y + 1).Blocked <> (4 + iz) And Not MapData(X + 4 - i, Y + 1).Blocked = 15 And Not MapData(X + 4 - i, Y + 1).Blocked = 12 And Not _
                                 MapData(X + 4 - i, Y + 1).Blocked = 6 Then
-172                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
+172                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
                                     " ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa."
 
                         End If
@@ -119,7 +119,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 190                     If FrmRender.IsEste(X + 1, Y + 4 - i) Then iz = iz + Este
 192                     If iz = 16 Then iz = 0
 194                     If MapData(X, Y + 4 - i).Blocked <> (2 + iz) And Not MapData(X, Y + 4 - i).Blocked = 15 Then
-196                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & Y + 4 - i & _
+196                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & Y + 4 - i & _
                                     " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
 198                         MapData(X, Y + 4 - i).Blocked = (2 + iz)
 200                         MapInfo.Changed = 1
@@ -137,7 +137,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 212                     If FrmRender.IsOeste(X - 2, Y + 3 - i) Then iz = iz + Oeste
 214                     If iz = 16 Then iz = 0
 216                     If MapData(X - 1, Y + 3 - i).Blocked <> (8 + iz) And Not MapData(X - 1, Y + 3 - i).Blocked = 15 Then
-218                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & Y + 3 - i & _
+218                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & Y + 3 - i & _
                                     " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
 220                         MapData(X - 1, Y + 3 - i).Blocked = 8 + iz
 222                         MapInfo.Changed = 1
@@ -157,7 +157,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 236                     If iz = 16 Then iz = 0
 238                     If MapData(X, Y + 4 - i).Blocked <> (2 + iz) Then
 240                         If MapData(X, Y + 4 - i).Blocked = 15 Then Exit Sub
-242                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & Y + 4 - i & _
+242                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & Y + 4 - i & _
                                     " ::::  SE Puede entrar faltaba bloqueo en la Pared de la casa."
 
                         End If
@@ -174,7 +174,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 256                     If iz = 16 Then iz = 0
 258                     If MapData(X - 1, Y + 3 - i).Blocked <> (8 + iz) Then
 260                         If MapData(X - 1, Y + 3 - i).Blocked <> 15 Then
-262                             PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & Y + 3 - i & _
+262                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X - 1 & ", " & Y + 3 - i & _
                                         " ::::  SE podia entrar faltaba bloqueo en la Pared de la casa."
 
                             End If
@@ -203,7 +203,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 278                     If FrmRender.IsOeste(X - 1, Y + 4 - i) Then iz = iz + Oeste
 280                     If iz = 16 Then iz = 0
 282                     If MapData(X, Y + 4 - i).Blocked <> (8 + iz) And Not MapData(X, Y + 4 - i).Blocked = 15 Then
-284                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & Y + 4 - i & _
+284                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & Y + 4 - i & _
                                     " ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa."
 286                         MapData(X, Y + 4 - i).Blocked = 8 + iz
 288                         MapInfo.Changed = 1
@@ -220,7 +220,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 298                     If FrmRender.IsSur(X + 1, Y + 4 - i) Then iz = iz + Sur
 300                     If FrmRender.IsEste(X + 2, Y + 3 - i) Then iz = iz + Este
 302                     If MapData(X + 1, Y + 3 - i).Blocked <> (2 + iz) And Not MapData(X + 1, Y + 3 - i).Blocked = 15 Then
-304                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & Y + 3 - i & _
+304                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & Y + 3 - i & _
                                     " ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa."
 306                         MapData(X + 1, Y + 3 - i).Blocked = 2 + iz
 308                         MapInfo.Changed = 1
@@ -239,7 +239,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 320                     If FrmRender.IsOeste(X - 1, Y + 4 - i) Then iz = iz + Oeste
 322                     If iz = 16 Then iz = 0
 324                     If MapData(X, Y + 4 - i).Blocked <> (8 + iz) And Not MapData(X, Y + 4 - i).Blocked = 15 And Not MapData(X, Y + 4 - i).Blocked > 8 Then
-326                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & Y + 4 - i & _
+326                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X & ", " & Y + 4 - i & _
                                     " ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa."
 
                         End If
@@ -254,7 +254,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 336                     If FrmRender.IsEste(X + 2, Y + 3 - i) Then iz = iz + Este
 338                     If FrmRender.IsNorte(X + 1, Y + 2 - i) Then iz = iz + Norte
 340                     If MapData(X + 1, Y + 3 - i).Blocked <> (2 + iz) And Not MapData(X + 1, Y + 3 - i).Blocked = 15 Then
-342                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & Y + 3 - i & _
+342                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 1 & ", " & Y + 3 - i & _
                                     " ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa."
 
                         End If
@@ -307,13 +307,13 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                                     1).Blocked = 7 Or MapData(X + 4 - i, Y + 1).Blocked = 12 Or MapData(X + 4 - i, Y + 1).Blocked = 13 Or MapData(X + 4 - i, Y + 1).Blocked = 14 Or _
                                     MapData(X + 4 - i, Y + 1).Blocked = 15) Then
 384                             If (ObjData(MapData(X + 2, Y).OBJInfo.objindex).Cerrada = 1 And (i <> 2 Or i <> 3)) Then
-386                                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
+386                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
                                             " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
 388                                 MapData(X + 4 - i, Y + 1).Blocked = (BloqAbajo + iz)
 390                                 MapInfo.Changed = 1
                                 Else
 
-392                                 If Not (i = 2 Or i = 3) Then PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
+392                                 If Not (i = 2 Or i = 3) Then Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
                                             " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
 394                                 If Not (i = 2 Or i = 3) Then
 396                                     MapData(X + 4 - i, Y + 1).Blocked = (BloqAbajo + iz)
@@ -353,10 +353,10 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                                     Y).Blocked = 3 Or MapData(X + 4 - i, Y + 1).Blocked = 5 Or MapData(X + 4 - i, Y).Blocked = 6 Or MapData(X + 4 - i, Y + 1).Blocked = 4 Or MapData( _
                                     X + 4 - i, Y + 1).Blocked = 7 Or MapData(X + 4 - i, Y + 1).Blocked = 12 Or MapData(X + 4 - i, Y + 1).Blocked = 13 Or MapData(X + 4 - i, Y + _
                                     1).Blocked = 14 Or MapData(X + 4 - i, Y + 1).Blocked = 15) Then
-426                             PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
+426                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
                                         " ::::  SE PUEDE ENTRAR POR ADELANTE. Se coloca bloqueo "
 428                             MapInfo.Changed = 1
-430                             PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
+430                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
                                         " ::::  SE PUEDE ENTRAR POR ADELANTE. Se coloca bloqueo "
                             Else
 
@@ -370,7 +370,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                                         Y).Blocked = 3 Or MapData(X + 4 - i, Y + 1).Blocked = 5 Or MapData(X + 4 - i, Y).Blocked = 6 Or MapData(X + 4 - i, Y + 1).Blocked = 4 Or _
                                         MapData(X + 4 - i, Y + 1).Blocked = 7 Or MapData(X + 4 - i, Y + 1).Blocked = 12 Or MapData(X + 4 - i, Y + 1).Blocked = 13 Or MapData(X + 4 - _
                                         i, Y + 1).Blocked = 14 Or MapData(X + 4 - i, Y + 1).Blocked = 15) Then
-440                                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
+440                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
                                             " ::::  SE PUEDE ENTRAR POR ADELANTE. Falta bloqueo dentro de la casa."
 
                                 End If
@@ -412,11 +412,11 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                                     1).Blocked = 7 Or MapData(X + 4 - i, Y + 1).Blocked = 12 Or MapData(X + 4 - i, Y + 1).Blocked = 13 Or MapData(X + 4 - i, Y + 1).Blocked = 14 Or _
                                     MapData(X + 4 - i, Y + 1).Blocked = 15) Then
 476                             If (ObjData(MapData(X + 2, Y).OBJInfo.objindex).Cerrada = 1 And (i <> 2 Or i <> 3)) Then
-478                                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
+478                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
                                             " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
                                 Else
 
-480                                 If Not (i = 2 Or i = 3) Then PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
+480                                 If Not (i = 2 Or i = 3) Then Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
                                             " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
 
                                 End If
@@ -440,7 +440,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                                     Y).Blocked = 3 Or MapData(X + 4 - i, Y + 1).Blocked = 5 Or MapData(X + 4 - i, Y).Blocked = 6 Or MapData(X + 4 - i, Y + 1).Blocked = 4 Or MapData( _
                                     X + 4 - i, Y + 1).Blocked = 7 Or MapData(X + 4 - i, Y + 1).Blocked = 12 Or MapData(X + 4 - i, Y + 1).Blocked = 13 Or MapData(X + 4 - i, Y + _
                                     1).Blocked = 14 Or MapData(X + 4 - i, Y + 1).Blocked = 15) Then
-498                             PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
+498                             Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
                                         " ::::  SE PUEDE ENTRAR POR ADELANTE. Falta bloqueo dentro de la casa."
 
                             End If
@@ -460,7 +460,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                     3).grhindex = 12137) And MapData(X, Y + 1).Trigger < 50) Then
 504             If FrmRender.chkCasas.value = 1 Then
 506                 If MapData(X - 3, Y).particle_Index <> 250 Then
-508                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y & " :::: Se puso la Particula = 250"
+508                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y & " :::: Se puso la Particula = 250"
 510                     MapData(X - 3, Y).particle_Index = 250
 512                     MapInfo.Changed = 1
 
@@ -476,12 +476,12 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                 Else
 
 522                 If MapData(X - 3, Y).particle_Index <> 250 Then
-524                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y & " :::: FALTA la Particula = 250"
+524                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y & " :::: FALTA la Particula = 250"
 
                     End If
 
 526                 If MapData(X - 3, Y - 2).particle_Index <> 180 Then
-528                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y - 2 & " :::: FALTA la Particula = 180"
+528                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Particula: " & X - 3 & ", " & Y - 2 & " :::: FALTA la Particula = 180"
 
                     End If
 
@@ -509,7 +509,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 548                     If (MapData(X, Y).Blocked <> 1 + iz) Then
 550                         MapData(X, Y).Blocked = 1 + iz
 552                         MapInfo.Changed = 1
-554                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
+554                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
                                     " ya fue puesto."
 
                         End If
@@ -520,7 +520,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 560                     If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
 562                     If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
 564                     If (MapData(X, Y + 1).Blocked <> 4 + iz) Then
-566                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y + 1 & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic( _
+566                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y + 1 & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic( _
                                     3).grhindex & " ya fue puesto."
 568                         MapData(X, Y + 1).Blocked = 4 + iz
 570                         MapInfo.Changed = 1
@@ -534,7 +534,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 576                     If FrmRender.IsEste(X + 1, Y) Then iz = iz + Este
 578                     If FrmRender.IsOeste(X - 1, Y) Then iz = iz + Oeste
 580                     If (MapData(X, Y).Blocked <> 1 + iz) Then
-582                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
+582                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
 
                         End If
 
@@ -544,7 +544,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 588                     If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
 590                     If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
 592                     If (MapData(X, Y + 1).Blocked <> 4 + iz) Then
-594                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y + 1 & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
+594                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posición del Cartel: " & X & ", " & Y + 1 & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
 
                         End If
 
@@ -563,7 +563,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 
 604     If MapData(X, Y).Graphic(2).grhindex = 14294 Then
 
-            '            PrintErrorLine handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, y).TileExit.Map
+            '            Print #handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, y).TileExit.Map
 606         If FrmRender.chkCasas = 1 Then 'ReyarB Casas Escalera
                 ''                MapData(X - 1, y - 2).Graphic(3).grhindex = 0
                 ''                MapData(X - 1, y - 3).Graphic(3).grhindex = 0
@@ -598,7 +598,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 
                 'informe de traslados de sotanos
 636             If FrmRender.InfoTrasladoSotano.value = True Then
-638                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, Y).TileExit.Map & " X=" & MapData(X - 1, Y).TileExit.X & " X=" & MapData(X - _
+638                 Print #handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, Y).TileExit.Map & " X=" & MapData(X - 1, Y).TileExit.X & " X=" & MapData(X - _
                             1, Y).TileExit.Y
 
                 End If
