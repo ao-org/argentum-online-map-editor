@@ -32,10 +32,10 @@ Option Explicit
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
 ''
-' Obtener el tamaño de un archivo
+' Obtener el tamaÃ±o de un archivo
 '
 ' @param FileName Especifica el path del archivo
-' @return   Nos devuelve el tamaño
+' @return   Nos devuelve el tamaÃ±o
 Public Function FileSize(ByVal filename As String) As Long
 
         '*************************************************
@@ -294,9 +294,15 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 
         Dim ByFlags     As Byte
 
-100     If FormatoIAO Then
-102         Save_Map_Data (SaveAs)
-104         MapInfo.Changed = 0
+        Dim AutoIndexPath As String
+
+100     AutoIndexPath = SaveAs
+
+102     If FormatoIAO Then
+            If Save_Map_Data(SaveAs) Then
+                MapInfo.Changed = 0
+                Call modMapSQLiteIndex.ActualizarMapaActualEnSQLite(AutoIndexPath, True)
+            End If
             Exit Sub
 
         End If
@@ -420,6 +426,7 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
         'Change mouse icon
 254     FrmMain.MousePointer = 0
 256     MapInfo.Changed = 0
+        Call modMapSQLiteIndex.ActualizarMapaActualEnSQLite(AutoIndexPath, True)
         Exit Sub
 ErrorSave:
 258     MsgBox "Error en GuardarV2, nro. " & Err.Number & " - " & Err.Description
