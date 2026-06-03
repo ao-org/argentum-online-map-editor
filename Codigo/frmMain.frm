@@ -4563,6 +4563,9 @@ Begin VB.Form FrmMain
       Begin VB.Menu mnuActualizarIndices 
          Caption         =   "Actualizar ndices..."
       End
+      Begin VB.Menu mnuExportarIndiceSQLite
+         Caption         =   "Exportar indice SQLite de mapas"
+      End
    End
    Begin VB.Menu mnuObjSc 
       Caption         =   "mnuObjSc"
@@ -6510,6 +6513,23 @@ End Sub
 
 Private Sub mnuEditarIndices_Click()
 100     Shell "C:\WINDOWS\System32\notepad.exe " & App.Path & "\..\Recursos\init\indices.ini", vbNormalFocus
+
+End Sub
+
+Private Sub mnuExportarIndiceSQLite_Click()
+
+        On Error GoTo mnuExportarIndiceSQLite_Click_Err
+
+If MsgBox("Se va a generar el indice SQLite de todos los mapas de la carpeta actual." & vbCrLf & _
+                  "El editor cargara los mapas uno por uno y al finalizar intentara restaurar el mapa actual.", _
+                  vbInformation + vbOKCancel, "Indice SQLite de mapas") = vbCancel Then Exit Sub
+
+Call modMapSQLiteIndex.ExportarIndiceSQLite
+        Exit Sub
+
+mnuExportarIndiceSQLite_Click_Err:
+Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuExportarIndiceSQLite_Click", Erl)
+Resume Next
 
 End Sub
 
