@@ -1799,7 +1799,7 @@ Private Sub AplicarReemplazoNPCSotanosEnMapa(ByRef handleArchivo As Integer)
         For y = 1 To 100
             If MapData(X, y).npcIndex = gSotanoNPCOriginal Then
                 MapData(X, y).npcIndex = gSotanoNPCNuevo
-                Print #handleArchivo, FrmMain.MapPest(4).Caption & " ::: NPC remplazado en " & X & "," & y & " de " & gSotanoNPCOriginal & " a " & gSotanoNPCNuevo
+                PrintErrorLine handleArchivo, FrmMain.MapPest(4).Caption & " ::: NPC remplazado en " & X & "," & y & " de " & gSotanoNPCOriginal & " a " & gSotanoNPCNuevo
                 MapInfo.Changed = 1
             End If
         Next y
@@ -1819,13 +1819,13 @@ Private Sub AplicarMoverNPCSotanosEnMapa(ByRef handleArchivo As Integer)
         If MapData(gSotanoMoverXDestino, gSotanoMoverYDestino).npcIndex = 0 Then
             MapData(gSotanoMoverXDestino, gSotanoMoverYDestino).npcIndex = MapData(gSotanoMoverXOrigen, gSotanoMoverYOrigen).npcIndex
             MapData(gSotanoMoverXOrigen, gSotanoMoverYOrigen).npcIndex = 0
-            Print #handleArchivo, FrmMain.MapPest(4).Caption & " ::: NPC movido de " & gSotanoMoverXOrigen & "," & gSotanoMoverYOrigen & " a " & gSotanoMoverXDestino & "," & gSotanoMoverYDestino
+            PrintErrorLine handleArchivo, FrmMain.MapPest(4).Caption & " ::: NPC movido de " & gSotanoMoverXOrigen & "," & gSotanoMoverYOrigen & " a " & gSotanoMoverXDestino & "," & gSotanoMoverYDestino
             MapInfo.Changed = 1
         Else
-            Print #handleArchivo, FrmMain.MapPest(4).Caption & " ::: No se movio NPC, destino ocupado en " & gSotanoMoverXDestino & "," & gSotanoMoverYDestino
+            PrintErrorLine handleArchivo, FrmMain.MapPest(4).Caption & " ::: No se movio NPC, destino ocupado en " & gSotanoMoverXDestino & "," & gSotanoMoverYDestino
         End If
     Else
-        Print #handleArchivo, FrmMain.MapPest(4).Caption & " ::: No se movio NPC, origen vacio en " & gSotanoMoverXOrigen & "," & gSotanoMoverYOrigen
+        PrintErrorLine handleArchivo, FrmMain.MapPest(4).Caption & " ::: No se movio NPC, origen vacio en " & gSotanoMoverXOrigen & "," & gSotanoMoverYOrigen
     End If
 
 End Sub
@@ -2427,7 +2427,7 @@ Private Sub SaveAllErrores_Timer()
             '**********************************************************************************************************************
             If MapData(X, y).OBJInfo.objindex Then
                 If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 6 And InfoClaves.Value = True Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " ," & "Clave ," & ObjData(MapData(X, y).OBJInfo.objindex).clave & ", " & _
+                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " ," & "Clave ," & ObjData(MapData(X, y).OBJInfo.objindex).clave & ", " & _
                             ObjData(MapData(X, y).OBJInfo.objindex).Name
 
                 End If
@@ -2455,14 +2455,14 @@ Private Sub SaveAllErrores_Timer()
 
                             If ObjData(MapData(X, y).OBJInfo.objindex).Cerrada = 1 Then
                                 If MapData(X, y).Blocked <> 1 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Falto bloqueo parcial al Norte"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Falto bloqueo parcial al Norte"
                                     MapData(X, y).Blocked = 1
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If MapData(X - 1, y).Blocked <> 1 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: Falto bloqueo parcial al Norte"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: Falto bloqueo parcial al Norte"
                                     MapData(X - 1, y).Blocked = 1
                                     MapInfo.Changed = 1
 
@@ -2471,10 +2471,10 @@ Private Sub SaveAllErrores_Timer()
                                 If Not (MapData(X - 1, y + 1).Blocked = 6 Or MapData(X - 1, y + 1).Blocked = 4) Then
                                     If MapData(X - 1, y + 1).Blocked < 0 Then
                                         MapData(X - 1, y + 1).Blocked = 6
-                                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
+                                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
                                     Else
                                         MapData(X - 1, y + 1).Blocked = 4
-                                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
+                                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
 
                                     End If
 
@@ -2483,7 +2483,7 @@ Private Sub SaveAllErrores_Timer()
                                 End If
 
                                 If Not (MapData(X, y + 1).Blocked = 12 Or MapData(X, y + 1).Blocked = 4) Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
 
                                     If MapData(X, y + 1).Blocked < 0 Then
                                         MapData(X, y + 1).Blocked = 12
@@ -2497,7 +2497,7 @@ Private Sub SaveAllErrores_Timer()
                                 End If
 
                                 If Not (MapData(X + 1, y + 1).Blocked = 15 Or MapData(X + 1, y + 1).Blocked = 4) Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y + 1 & " :::: Falto bloqueo parcial al Sur"
 
                                     If MapData(X + 1, y + 1).Blocked < 0 Then
                                         MapData(X + 1, y + 1).Blocked = 15
@@ -2514,28 +2514,28 @@ Private Sub SaveAllErrores_Timer()
 
                                 If MapData(X, y).Blocked <> 0 Then
                                     MapData(X, y).Blocked = 16
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If MapData(X - 1, y).Blocked <> 0 Then
                                     MapData(X - 1, y).Blocked = 0
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If MapData(X - 1, y + 1).Blocked <> 0 Then
                                     MapData(X - 1, y + 1).Blocked = 0
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If MapData(X, y + 1).Blocked <> 0 Then
                                     MapData(X, y + 1).Blocked = 0
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
                                     MapInfo.Changed = 1
 
                                 End If
@@ -2548,55 +2548,55 @@ Private Sub SaveAllErrores_Timer()
 
                         If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
                             If Not FrmRender.IsBlock(X + 1, y) And Not (MapData(X + 1, y).Blocked And 1) <> 0 And ((MapData(X + 1, y + 1).Blocked And 4) <> 0) Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
 
                             End If
 
                             If ObjData(MapData(X, y).OBJInfo.objindex).Cerrada = 1 Then
                                 If (MapData(X, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X - 1, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X - 1, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                             Else
 
                                 If (MapData(X, y).Blocked And 1) <> 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: HAY BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: HAY BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X - 1, y).Blocked And 1) <> 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: HAY BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: HAY BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X - 1, y + 1).Blocked And 4) <> 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: HAY BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: HAY BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X, y + 1).Blocked And 4) <> 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: HAY BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: HAY BLOQUEO PARCIAL"
 
                                 End If
 
                                 If Not (MapData(X, y + 1).Blocked = 4 Or Not MapData(X, y + 1).Blocked = 15) Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y + 1 & " :::: HAY BLOQUEO "
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y + 1 & " :::: HAY BLOQUEO "
 
                                 End If
 
@@ -2623,14 +2623,14 @@ Private Sub SaveAllErrores_Timer()
                     If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And y > (YMinMapSize + BordeY) And y < (YMaxMapSize - BordeY) Then
                         If FrmRender.chkPuertas.Value = 1 Then
                             If Not FrmRender.IsBlock(X + 2, y) And Not ((MapData(X + 2, y).Blocked And 1) <> 0 And (MapData(X + 2, y).Blocked And 4) <> 0) Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
                                 MapData(X + 2, y).Blocked = 15
                                 MapInfo.Changed = 1
 
                             End If
 
                             If Not FrmRender.IsBlock(X - 2, y) And Not ((MapData(X - 2, y).Blocked And 1) <> 0 And (MapData(X - 2, y).Blocked And 4) <> 0) Then
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
                                 MapData(X - 2, y).Blocked = 15
                                 MapInfo.Changed = 1
 
@@ -2638,42 +2638,42 @@ Private Sub SaveAllErrores_Timer()
 
                             If ObjData(MapData(X, y).OBJInfo.objindex).Cerrada = 1 Then
                                 If (MapData(X - 1, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
                                     MapData(X - 1, y).Blocked = 1
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If (MapData(X, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
                                     MapData(X, y).Blocked = 1
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If (MapData(X + 1, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
                                     MapData(X + 1, y).Blocked = 1
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If (MapData(X - 1, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
                                     MapData(X - 1, y + 1).Blocked = 4
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If (MapData(X, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
                                     MapData(X, y + 1).Blocked = 4
                                     MapInfo.Changed = 1
 
                                 End If
 
                                 If (MapData(X + 1, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
                                     MapData(X + 1, y + 1).Blocked = 4
                                     MapInfo.Changed = 1
 
@@ -2682,42 +2682,42 @@ Private Sub SaveAllErrores_Timer()
                             Else
 
                                 If Not FrmRender.IsBlock(X + 2, y) And Not ((MapData(X + 2, y).Blocked And 1) <> 0 And (MapData(X + 2, y).Blocked And 4) <> 0) Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
 
                                 End If
 
                                 If Not FrmRender.IsBlock(X - 2, y) And Not ((MapData(X - 2, y).Blocked And 1) <> 0 And (MapData(X - 2, y).Blocked And 4) <> 0) Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 2 & ", " & y & " :::: FALTA BLOQUEO TOTAL"
 
                                 End If
 
                                 If (MapData(X - 1, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X + 1, y).Blocked And 1) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X - 1, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
                                 If (MapData(X + 1, y + 1).Blocked And 4) = 0 Then
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
+                                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y + 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                                 End If
 
@@ -2746,14 +2746,14 @@ Private Sub SaveAllErrores_Timer()
                             MapData(X, y).Blocked = 15
                             MapData(X - 1, y).Blocked = 15
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
                     Else
 
                         If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
@@ -2775,14 +2775,14 @@ Private Sub SaveAllErrores_Timer()
                             MapData(X, y - 1).Blocked = 15
                             MapData(X - 1, y - 1).Blocked = 15
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba un bloq "
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba un bloq "
 
                         End If
 
                     Else
 
                         If MapData(X, y).Blocked <> 15 Or MapData(X - 1, y).Blocked <> 15 Or MapData(X, y - 1).Blocked <> 15 Or MapData(X - 1, y - 1).Blocked <> 15 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Falta un bloq "
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Falta un bloq "
 
                         End If
 
@@ -2800,12 +2800,12 @@ Private Sub SaveAllErrores_Timer()
                         y).Graphic(3).grhindex <> 55627) Then
 
                     If FrmRender.chkArboles.Value = 1 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Saco Ãrbol con doble GrÃ¡fico :" & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Saco Ãrbol con doble GrÃ¡fico :" & MapData(X, y).Graphic( _
                                 3).grhindex
                         MapData(X, y).Graphic(3).grhindex = 0
                         MapInfo.Changed = 1
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol con doble GrÃ¡fico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol con doble GrÃ¡fico " & MapData(X, y).Graphic( _
                                 3).grhindex
 
                     End If
@@ -2819,7 +2819,7 @@ Private Sub SaveAllErrores_Timer()
             '******************************************************************************************
             If MapData(X, y).Blocked = 16 Then
                 If chkReparar.Value = 1 Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
+                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: BLOQUEO 16"
                     MapData(X, y).Blocked = 0
                     MapInfo.Changed = 1
 
@@ -2841,7 +2841,7 @@ Private Sub SaveAllErrores_Timer()
             '               For igraf = 0 To 1023
             '
             '                           If MapData(X, y).Graphic(1).grhindex = (PrimerGraficoOLD + igraf) Then
-            '                                   Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n camino : " & X & ", " & y & " ; " & MapData(X, y).Graphic(1).grhindex
+            '                                   PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n camino : " & X & ", " & y & " ; " & MapData(X, y).Graphic(1).grhindex
             '                                   Debug.Print igraf
             '
             '                                   MapData(X, y).Graphic(1).grhindex = (PrimerGraficoNEW + igraf)
@@ -2854,7 +2854,7 @@ Private Sub SaveAllErrores_Timer()
             '***************************************************************************************************
             '            If MapData(X, y).Trigger = 8 Then
             ''                If (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520) Then
-            ''                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del TriggerÂ´s: " & X & ", " & y
+            ''                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del TriggerÂ´s: " & X & ", " & y
             ''                End If
             '                MapData(X, y).Trigger = 11
             '                MapInfo.Changed = 1
@@ -2871,7 +2871,7 @@ Private Sub SaveAllErrores_Timer()
                 For Capa = 1 To 4
 
                     If MapData(X, y).Graphic(Capa).grhindex = txtBuscoGrafico.Text And controls("chkCapa" & Capa).Value = 1 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & " se encuentra en: " & X & ", " & y & " y en Capa " & Capa
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: El Grh " & txtBuscoGrafico.Text & " se encuentra en: " & X & ", " & y & " y en Capa " & Capa
 
                     End If
 
@@ -2890,14 +2890,14 @@ Private Sub SaveAllErrores_Timer()
                         If (X - 3 > 0 And y > 0) Then MapData(X - 3, y).Blocked = 15
                         MapData(X, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ã¡rbol: " & X - 4 & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ã¡rbol: " & X - 4 & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex & " ya fue puesto."
                     Else
 
                         If (X - 1 > 0 And y > 0) Then MapData(X - 1, y).Blocked = 15
                         If (X - 2 > 0 And y > 0) Then MapData(X - 2, y).Blocked = 15
                         If (X - 3 > 0 And y > 0) Then MapData(X - 3, y).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ã¡rbol: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ã¡rbol: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex & "."
 
                     End If
@@ -2918,14 +2918,14 @@ Private Sub SaveAllErrores_Timer()
                         If (X - 2 > 0 And y > 0) Then MapData(X - 2, y).Blocked = 15
                         MapData(X, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex & " ya fue puesto."
                     Else
 
                         If (X - 1 > 0 And y > 0) Then MapData(X - 1, y).Blocked = 15
                         If (X - 2 > 0 And y > 0) Then MapData(X - 2, y).Blocked = 15
                         If (X - 3 > 0 And y > 0) Then MapData(X - 3, y).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex & "."
 
                     End If
@@ -2943,10 +2943,10 @@ Private Sub SaveAllErrores_Timer()
                     If FrmRender.chkArboles.Value = 1 Then
                         MapData(X - 3, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 3 & ", " & y & " :::: Falta bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 3 & ", " & y & " :::: Falta bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 3 & ", " & y & " :::: Falta bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 3 & ", " & y & " :::: Falta bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex
 
                     End If
@@ -2969,7 +2969,7 @@ Private Sub SaveAllErrores_Timer()
                         If (X - 2 > 0 And y - 2 > 0) Then MapData(X - 2, y - 2).Blocked = 15
                         If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
                         If (X - 1 > 0 And y - 2 > 0) Then MapData(X - 1, y - 2).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex & " ya fue puesto."
                     Else
 
@@ -2977,7 +2977,7 @@ Private Sub SaveAllErrores_Timer()
                         If (X - 2 > 0 And y - 2 > 0) Then MapData(X - 2, y - 2).Blocked = 15
                         If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
                         If (X - 1 > 0 And y - 2 > 0) Then MapData(X - 1, y - 2).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex & "."
 
                     End If
@@ -2996,10 +2996,10 @@ Private Sub SaveAllErrores_Timer()
                     If FrmRender.chkArboles.Value = 1 Then
                         MapData(X - 1, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Palmera: " & X - 1 & ", " & y & " :::: Faltaba el bloqueos al grafico " & MapData(X, _
                                 y).Graphic(3).grhindex
 
                     End If
@@ -3029,7 +3029,7 @@ Private Sub SaveAllErrores_Timer()
                         If X + 1 < 100 And MapData(X + 1, y - 1).Blocked = 0 Then MapData(X + 1, y - 1).Blocked = 15
                         If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then MapData(X, y - 1).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban varios Bloqueos al grÃ¡fico " & _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltaban varios Bloqueos al grÃ¡fico " & _
                                 MapData(X, y).Graphic(3).grhindex & " ya fue puesto."
                     Else
 
@@ -3038,42 +3038,42 @@ Private Sub SaveAllErrores_Timer()
                         If X - 1 > 0 And MapData(X - 1, y).Blocked = 0 Then
                             printString = FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Pino: " & X - 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al grÃ¡fico " & _
                                     MapData(X, y).Graphic(3).grhindex & "."
-                            Print #handle, printString
+                            PrintErrorLine handle, printString
 
                         End If
 
                         If X + 1 < 100 And MapData(X + 1, y).Blocked = 0 Then
                             printString = FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Pino: " & X + 1 & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al grÃ¡fico " & _
                                     MapData(X, y).Graphic(3).grhindex & "."
-                            Print #handle, printString
+                            PrintErrorLine handle, printString
 
                         End If
 
                         If y - 1 > 0 And MapData(X, y).Blocked = 0 Then
                             printString = FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Pino: " & X & ", " & y & " :::: Pinos del Polo Faltan Bloqueos al grÃ¡fico " & MapData( _
                                     X, y).Graphic(3).grhindex & "."
-                            Print #handle, printString
+                            PrintErrorLine handle, printString
 
                         End If
 
                         If X - 1 > 0 And MapData(X - 1, y - 1).Blocked = 0 Then
                             printString = FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Pino: " & X - 1 & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al grÃ¡fico " & _
                                     MapData(X, y).Graphic(3).grhindex & "."
-                            Print #handle, printString
+                            PrintErrorLine handle, printString
 
                         End If
 
                         If X + 1 < 100 And MapData(X + 1, y - 1).Blocked = 0 Then
                             printString = FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Pino: " & X + 1 & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al grÃ¡fico " & _
                                     MapData(X, y).Graphic(3).grhindex & "."
-                            Print #handle, printString
+                            PrintErrorLine handle, printString
 
                         End If
 
                         If y - 1 > 0 And MapData(X, y - 1).Blocked = 0 Then
                             printString = FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Pino: " & X & ", " & y - 1 & " :::: Pinos del Polo Faltan Bloqueos al grÃ¡fico " & _
                                     MapData(X, y).Graphic(3).grhindex & "."
-                            Print #handle, printString
+                            PrintErrorLine handle, printString
 
                         End If
 
@@ -3094,10 +3094,10 @@ Private Sub SaveAllErrores_Timer()
                         If FrmRender.chkArboles.Value = 1 Then
                             MapData(X, y).Blocked = 15
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Ãrbol o arbusto: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData( _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Ãrbol o arbusto: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData( _
                                     X, y).Graphic(3).grhindex & " ya fue puesto."
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Ãrbol o arbusto: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData( _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n de la Ãrbol o arbusto: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData( _
                                     X, y).Graphic(3).grhindex
 
                         End If
@@ -3123,10 +3123,10 @@ Private Sub SaveAllErrores_Timer()
                         If y - 1 > 0 Then MapData(X, y - 1).Blocked = 15
                         If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
                         If (X + 1 < 100 And y - 1 > 0) Then MapData(X + 1, y - 1).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaban bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA Bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA Bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex
 
                     End If
@@ -3147,10 +3147,10 @@ Private Sub SaveAllErrores_Timer()
                         If y - 1 > 0 Then MapData(X, y - 1).Blocked = 15
                         If (X - 1 > 0 And y - 1 > 0) Then MapData(X - 1, y - 1).Blocked = 15
                         If (X - 2 > 0 And y - 1 > 0) Then MapData(X - 2, y - 1).Blocked = 15
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaban Bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA Bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA Bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex & "."
 
                     End If
@@ -3166,10 +3166,10 @@ Private Sub SaveAllErrores_Timer()
                         MapData(X, y).Blocked = 15
                         MapData(X + 1, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex & "."
 
                     End If
@@ -3186,10 +3186,10 @@ Private Sub SaveAllErrores_Timer()
                         MapData(X, y).Blocked = 15
                         MapData(X - 1, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex & " ya fue puesto."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic( _
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA bloqueos al grafico " & MapData(X, y).Graphic( _
                                 3).grhindex & "."
 
                     End If
@@ -3214,14 +3214,14 @@ Private Sub SaveAllErrores_Timer()
                             MapData(X, y).Blocked = MapData(X, y).Blocked Or 2
                             MapData(X - 1, y).Blocked = MapData(X - 1, y).Blocked Or 8
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicin del rbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posicin del rbol: " & X & ", " & y & " :::: Faltaba un bloq :" & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
                     Else
 
                         If needsUpdate Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicin del rbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: Posicin del rbol: " & X & ", " & y & " :::: Falta un bloq " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
@@ -3241,10 +3241,10 @@ Private Sub SaveAllErrores_Timer()
                             If FrmRender.chkArboles.Value = 1 Then
                                 MapData(X, y).Blocked = 15
                                 MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic( _
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic( _
                                         3).grhindex&; " ya fue puesto."
                             Else
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
                             End If
 
@@ -3266,10 +3266,10 @@ Private Sub SaveAllErrores_Timer()
                         If FrmRender.chkArboles.Value = 1 Then
                             MapData(X, y).Blocked = 15
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n Sin Bloq : " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n Sin Bloq : " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex _
                                     & " ya fue puesto."
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n Sin Bloq : " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n Sin Bloq : " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
@@ -3287,9 +3287,9 @@ Private Sub SaveAllErrores_Timer()
                     If chkBloqueosSin.Value = 1 Then
                         MapData(X, y).Blocked = 15
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Fue bloqueado el title sin acceso se Bloqueo ."
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Fue bloqueado el title sin acceso se Bloqueo ."
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Falta Bloqueo."
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Falta Bloqueo."
 
                     End If
 
@@ -3305,7 +3305,7 @@ Private Sub SaveAllErrores_Timer()
                     If NpcData(MapData(X, y).npcIndex).Body = 0 Then
                         Call EraseChar(MapData(X, y).CharIndex)
                         MapInfo.Changed = 1
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: NPC BODY 0 "; MapData(X, y).npcIndex & " se borro."
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: NPC BODY 0 "; MapData(X, y).npcIndex & " se borro."
 
                     End If
 
@@ -3314,7 +3314,7 @@ Private Sub SaveAllErrores_Timer()
                     If BodyData(NpcData(MapData(X, y).npcIndex).Body).Walk(1).grhindex = 0 Then
 
                         '                        Call EraseChar(MapData(X, y).CharIndex)
-                        '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: NPC BODY SIN GRH "; MapData(X, y).NPCIndex
+                        '                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: NPC BODY SIN GRH "; MapData(X, y).NPCIndex
                     End If
 
                 End If
@@ -3335,20 +3335,20 @@ Private Sub SaveAllErrores_Timer()
                                 MapData(X, y - 2).Blocked = 15
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Subo el Ãrbol para que no desaparesca " & MapData( _
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Subo el Ãrbol para que no desaparesca " & MapData( _
                                         X, y).OBJInfo.objindex
                                 MapInfo.Changed = 1
                             Else
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
                                 MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ãrbol para que no desaparesca " & _
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ãrbol para que no desaparesca " & _
                                         MapData(X, y).OBJInfo.objindex
 
                             End If
 
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
                                     " :::: Mover o borrar este Ã¡rbol desaparece al cambiar de mapa, Ã¡rbol = " & MapData(X, y).OBJInfo.objindex
 
                         End If
@@ -3369,20 +3369,20 @@ Private Sub SaveAllErrores_Timer()
                                 MapData(X, y - 2).Blocked = 15
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: subo el Ã¡rbol para que no desaparesca " & MapData( _
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: subo el Ã¡rbol para que no desaparesca " & MapData( _
                                         X, y).OBJInfo.objindex
                                 MapInfo.Changed = 1
                             Else
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
                                 MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ã¡rbol para que no desaparesca " & _
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ã¡rbol para que no desaparesca " & _
                                         MapData(X, y).OBJInfo.objindex
 
                             End If
 
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
                                     " :::: Mover o borrar este Ã¡rbol desaparece al cambiar de mapa, Ã¡rbol = " & MapData(X, y).OBJInfo.objindex
 
                         End If
@@ -3404,20 +3404,20 @@ Private Sub SaveAllErrores_Timer()
                                 MapData(X, y + 3).Blocked = 15
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Bajo el Ã¡rbol para que no desaparesca " & MapData( _
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Bajo el Ã¡rbol para que no desaparesca " & MapData( _
                                         X, y).OBJInfo.objindex
                                 MapInfo.Changed = 1
                             Else
                                 MapData(X, y).Blocked = 0
                                 MapData(X, y).OBJInfo.objindex = 0
                                 MapInfo.Changed = 1
-                                Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ã¡rbol para que no desaparesca " & _
+                                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ã¡rbol para que no desaparesca " & _
                                         MapData(X, y).OBJInfo.objindex
 
                             End If
 
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
                                     " :::: Mover o borrar este Ã¡rbol desaparece al cambiar de mapa, Ã¡rbol = " & MapData(X, y).OBJInfo.objindex
 
                         End If
@@ -3435,12 +3435,12 @@ Private Sub SaveAllErrores_Timer()
                 If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520) And MapData( _
                         X, y).Graphic(2).grhindex = 0) Then
                     If FrmRender.chkArboles.Value = 1 Then
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol en el agua lo saco :" & MapData(X, y).OBJInfo.objindex
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol en el agua lo saco :" & MapData(X, y).OBJInfo.objindex
                         MapData(X, y).Blocked = 0
                         MapData(X, y).OBJInfo.objindex = 0
                         MapInfo.Changed = 1
                     Else
-                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol en el agua " & MapData(X, y).OBJInfo.objindex
+                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol en el agua " & MapData(X, y).OBJInfo.objindex
 
                     End If
 
@@ -3458,10 +3458,10 @@ Private Sub SaveAllErrores_Timer()
                             MapData(X, y).Blocked = 15
                             MapInfo.Changed = 1
                             'espejar
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic( _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic( _
                                     3).grhindex&; " ya fue puesto."
                         Else
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: FALTA Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
                         End If
 
@@ -3484,14 +3484,14 @@ Private Sub SaveAllErrores_Timer()
                             MapData(X, y - 2).Blocked = 15
                             MapData(X, y).Blocked = 0
                             MapData(X, y).Graphic(3).grhindex = 0
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Subo el Ãrbol para que no desaparesca " & MapData(X, _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Subo el Ãrbol para que no desaparesca " & MapData(X, _
                                     y).Graphic(3).grhindex
                             MapInfo.Changed = 1
                         Else
                             MapData(X, y).Blocked = 0
                             MapData(X, y).Graphic(3).grhindex = 0
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ãrbol para que no desaparesca " & MapData(X, _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ãrbol para que no desaparesca " & MapData(X, _
                                     y).Graphic(3).grhindex
 
                         End If
@@ -3499,7 +3499,7 @@ Private Sub SaveAllErrores_Timer()
                     Else
 
                         If MapSup = 1 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
                                     " :::: Mover o borrar este Ã¡rbol desaparece al cambiar de mapa, Ã¡rbol = " & MapData(X, y).Graphic(3).grhindex
 
                         End If
@@ -3520,14 +3520,14 @@ Private Sub SaveAllErrores_Timer()
                             MapData(X, y + 3).Blocked = 15
                             MapData(X, y).Blocked = 0
                             MapData(X, y).Graphic(3).grhindex = 0
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Bajo el Ã¡rbol para que no desaparesca " & MapData(X, _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Bajo el Ã¡rbol para que no desaparesca " & MapData(X, _
                                     y).Graphic(3).grhindex
                             MapInfo.Changed = 1
                         Else
                             MapData(X, y).Blocked = 0
                             MapData(X, y).Graphic(3).grhindex = 0
                             MapInfo.Changed = 1
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ã¡rbol para que no desaparesca " & MapData(X, _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Borro el Ã¡rbol para que no desaparesca " & MapData(X, _
                                     y).Graphic(3).grhindex
 
                         End If
@@ -3535,7 +3535,7 @@ Private Sub SaveAllErrores_Timer()
                     Else
 
                         If MapSup = 1 Then
-                            Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
+                            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & _
                                     " :::: Mover o borrar este Ã¡rbol desaparece al cambiar de mapa, Ã¡rbol = " & MapData(X, y).Graphic(3).grhindex
 
                         End If
@@ -3612,10 +3612,10 @@ Public Sub ListadoNpcs_Timer()
 
             If npcIndex > 0 Then
                 If npcIndex <= UBound(NpcData) Then
-                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";PosiciÃ³n;" & X & "," & y & ";NPC NÂº;" & npcIndex & ";Nombre;" & NpcData( _
+                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";PosiciÃ³n;" & X & "," & y & ";NPC NÂº;" & npcIndex & ";Nombre;" & NpcData( _
                             npcIndex).Name
                 Else
-                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";PosiciÃ³n;" & X & "," & y & ";NPC NÂº invÃ¡lido:" & npcIndex
+                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";PosiciÃ³n;" & X & "," & y & ";NPC NÂº invÃ¡lido:" & npcIndex
 
                 End If
 
@@ -3624,7 +3624,7 @@ Public Sub ListadoNpcs_Timer()
         Next
     Next
     ' Separador
-    Print #handle, FrmMain.MapPest(4).Caption & " :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"
+    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"
 
     ' Cierre del proceso si no se requiere mÃ¡s
     If Not FrmMain.MapPest(5).visible Then
@@ -3656,17 +3656,17 @@ Public Sub SaveallMapaFix_Timer()
 
     If OptInformarSonidos.Value = True Then
         If FrmMain.TxtWav.Text <> "" Then
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa tiene Sonido ambiente y es wav " & FrmMain.TxtWav.Text
+            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa tiene Sonido ambiente y es wav " & FrmMain.TxtWav.Text
 
         End If
 
         If FrmMain.TxtMp3.Text <> "0" Then
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa tiene Sonido y es el mp3 " & FrmMain.TxtMp3.Text
+            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa tiene Sonido y es el mp3 " & FrmMain.TxtMp3.Text
 
         End If
 
         If FrmMain.TxtMidi.Text <> "0" Then
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa tiene midi y es mid  " & FrmMain.TxtMidi.Text
+            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa tiene midi y es mid  " & FrmMain.TxtMidi.Text
 
         End If
 
@@ -3723,45 +3723,45 @@ Public Sub SaveallMapaFix_Timer()
     '    End If
     '    If FrmMain.InviCata.Value = 1 Then
     '        FrmMain.InviCata.Value = 0
-    '        Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Saco el Back up de mapa."
+    '        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Saco el Back up de mapa."
     '        MapInfo.Changed = 1
     '    End If
     '
     '    If FrmMain.Seguro = 1 Then
-    '        Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Mapas Seguros donde se permite /Sum a usuarios."
+    '        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Mapas Seguros donde se permite /Sum a usuarios."
     '    End If
     Call AplicarReemplazoNPCSotanosEnMapa(handle)
     Call AplicarMoverNPCSotanosEnMapa(handle)
 
     If OptVerError.Value = True Then
         If FrmMain.txtnamemapa.Text = "" Then
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa no tiene Nombre."
+            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa no tiene Nombre."
 
         End If
 
         If (FrmMain.txtMapZona.Text = "CAMPO" And FrmMain.txtMapTerreno.Text = "BOSQUE") And FrmMain.check1.Value = 0 Then
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es Campo de Bosque y no llueve?"
+            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es Campo de Bosque y no llueve?"
 
             If FrmMain.check1.Value = 0 Then
-                Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Deberia tener luz Climatica?"
+                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Deberia tener luz Climatica?"
 
             End If
 
         End If
 
         If (FrmMain.txtMapZona.Text = "CAMPO" And FrmMain.txtMapTerreno.Text = "NIEVE") And FrmMain.Check2.Value = 0 Then
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es Campo con Nieve y no cae Nieve?"
+            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es Campo con Nieve y no cae Nieve?"
 
         End If
 
         If FrmMain.txtMapZona.Text = "DUNGEON" And FrmMain.check1.Value = 1 Then
-            Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es dungueon y llueve"
+            PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es dungueon y llueve"
 
         End If
 
         If FrmMain.lvlMax > 0 Then
             If FrmMain.OutMap = 0 Then
-                Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Nivel Maximo = " & FrmMain.lvlMax & " y no tiene Mapa de salida."
+                PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Nivel Maximo = " & FrmMain.lvlMax & " y no tiene Mapa de salida."
 
             End If
 
@@ -3770,22 +3770,22 @@ Public Sub SaveallMapaFix_Timer()
         If FrmMain.lvlMax > 0 Then
             If FrmMain.OutMap <> 0 Then
                 If FrmMain.OutX.Text < XMinMapSize + (BordeX + 2) Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Salida por Nivel Maximo al mapa" & FrmMain.OutMap.Text & " pero X esta fuera de rango"
+                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Salida por Nivel Maximo al mapa" & FrmMain.OutMap.Text & " pero X esta fuera de rango"
 
                 End If
 
                 If FrmMain.OutX.Text > XMaxMapSize - (BordeX + 2) Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Salida por Nivel Maximo al mapa" & FrmMain.OutMap.Text & " pero X esta fuera de rango"
+                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Salida por Nivel Maximo al mapa" & FrmMain.OutMap.Text & " pero X esta fuera de rango"
 
                 End If
 
                 If FrmMain.OutY.Text < YMinMapSize + (BordeY + 2) Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Salida por Nivel Maximo al mapa" & FrmMain.OutMap.Text & " pero Y esta fuera de rango"
+                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Salida por Nivel Maximo al mapa" & FrmMain.OutMap.Text & " pero Y esta fuera de rango"
 
                 End If
 
                 If FrmMain.OutY.Text > YMaxMapSize - (BordeY + 2) Then
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Salida por Nivel Maximo al mapa" & FrmMain.OutMap.Text & " pero Y esta fuera de rango"
+                    PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: " & "Salida por Nivel Maximo al mapa" & FrmMain.OutMap.Text & " pero Y esta fuera de rango"
 
                 End If
 
@@ -3830,14 +3830,14 @@ Public Sub HogarLena(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Lo
 100     If ((MapData(X, y).Graphic(3).grhindex = 2407 Or MapData(X, y).Graphic(3).grhindex = 2408) And MapData(X, y).Trigger < 50) Then
 102         If FrmRender.chkCasas.Value = 1 Then
 104             If MapData(X, y).particle_Index <> 250 Then
-106                 Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Particula: " & X & ", " & y & " :::: Se puso la Particula = 250"
+106                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Particula: " & X & ", " & y & " :::: Se puso la Particula = 250"
 108                 MapData(X, y).particle_Index = 250
 110                 MapInfo.Changed = 1
 
                 End If
 
 112             If MapData(X, y - 4).particle_Index <> 180 Then
-114                 Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Particula: " & X & ", " & y - 4 & " :::: Se puso la Particula = 180"
+114                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Particula: " & X & ", " & y - 4 & " :::: Se puso la Particula = 180"
 116                 MapData(X, y - 4).particle_Index = 180
 118                 MapInfo.Changed = 1
 
@@ -3846,12 +3846,12 @@ Public Sub HogarLena(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Lo
             Else
 
 120             If MapData(X, y).particle_Index <> 250 Then
-122                 Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Particula: " & X & ", " & y & " :::: FALTA la Particula = 250"
+122                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Particula: " & X & ", " & y & " :::: FALTA la Particula = 250"
 
                 End If
 
 124             If MapData(X, y - 4).particle_Index <> 180 Then
-126                 Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Particula: " & X & ", " & y - 4 & " :::: FALTA la Particula = 180"
+126                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Particula: " & X & ", " & y - 4 & " :::: FALTA la Particula = 180"
 128                 MapData(X, y - 4).particle_Index = 180
 
                 End If
@@ -3892,75 +3892,75 @@ Private Sub Puertatipo2(ByVal X As Integer, ByVal y As Integer, ByVal ObjetoType
 100     If ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 6 And ObjData(MapData(X, y).OBJInfo.objindex).Subtipo = 2 Then
 102         If X > (XMinMapSize) And X < (XMaxMapSize) And y > (YMinMapSize) And y < (YMaxMapSize) Then
 104             If Not FrmRender.IsBlock(X + 2, y - 1) And Not ((MapData(X + 2, y - 1).Blocked And 1) <> 0 And (MapData(X + 2, y + 2).Blocked And 4) <> 0) Then
-106                 Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 2 & ", " & y - 1 & " :::: FALTA BLOQUEO TOTAL"
+106                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 2 & ", " & y - 1 & " :::: FALTA BLOQUEO TOTAL"
 
                 End If
 
 108             If Not FrmRender.IsBlock(X - 2, y - 1) And Not ((MapData(X - 2, y - 1).Blocked And 1) <> 0 And (MapData(X - 2, y + 2).Blocked And 4) <> 0) Then
-110                 Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 2 & ", " & y - 1 & " :::: FALTA BLOQUEO TOTAL"
+110                 PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 2 & ", " & y - 1 & " :::: FALTA BLOQUEO TOTAL"
 
                 End If
 
 112             If ObjData(MapData(X, y).OBJInfo.objindex).Cerrada = 1 Then
 114                 If (MapData(X - 1, y - 1).Blocked And 1) = 0 Then
-116                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
+116                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                     End If
 
 118                 If (MapData(X, y - 1).Blocked And 1) = 0 Then
-120                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
+120                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                     End If
 
 122                 If (MapData(X + 1, y - 1).Blocked And 1) = 0 Then
-124                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
+124                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                     End If
 
 126                 If (MapData(X - 1, y).Blocked And 4) = 0 Then
-128                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+128                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                     End If
 
 130                 If (MapData(X, y).Blocked And 4) = 0 Then
-132                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+132                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                     End If
 
 134                 If (MapData(X + 1, y).Blocked And 4) = 0 Then
-136                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+136                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                     End If
 
                 Else
 
 138                 If (MapData(X, y - 1).Blocked And 1) <> 0 Then
-140                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
+140                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
 
                     End If
 
 142                 If (MapData(X - 1, y - 1).Blocked And 1) <> 0 Then
-144                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
+144                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y - 1 & " :::: HAY BLOQUEO PARCIAL"
 
                     End If
 
 146                 If (MapData(X - 1, y).Blocked And 4) <> 0 Then
-148                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: HAY BLOQUEO PARCIAL"
+148                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X - 1 & ", " & y & " :::: HAY BLOQUEO PARCIAL"
 
                     End If
 
 150                 If (MapData(X + 1, y - 1).Blocked And 1) <> 0 Then
-152                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
+152                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y - 1 & " :::: FALTA BLOQUEO PARCIAL"
 
                     End If
 
 154                 If (MapData(X + 1, y).Blocked And 4) <> 0 Then
-156                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
+156                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X + 1 & ", " & y & " :::: FALTA BLOQUEO PARCIAL"
 
                     End If
 
 158                 If (MapData(X, y).Blocked And 4) <> 0 Then
-160                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: HAY BLOQUEO PARCIAL"
+160                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: HAY BLOQUEO PARCIAL"
 
                     End If
 
@@ -3983,7 +3983,7 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 110         If (MapData(X, y).Blocked <> 1 + iz) And Not MapData(X, y).Blocked = 15 Then
 112             MapData(X, y).Blocked = 1 + iz
 114             MapInfo.Changed = 1
-116             Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Grafico: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & _
+116             PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Grafico: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & _
                         " ya fue puesto."
 
             End If
@@ -3994,7 +3994,7 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 122         If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
 124         If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
 126         If (MapData(X, y + 1).Blocked <> 4 + iz) Then
-128             Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Grafico: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & _
+128             PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Grafico: " & X & ", " & y + 1 & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(3).grhindex & _
                         " ya fue puesto."
 130             MapData(X, y + 1).Blocked = 4 + iz
 132             MapInfo.Changed = 1
@@ -4008,7 +4008,7 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 138         If FrmRender.IsEste(X + 1, y) Then iz = iz + Este
 140         If FrmRender.IsOeste(X - 1, y) Then iz = iz + Oeste
 142         If (MapData(X, y).Blocked <> 1 + iz) And Not MapData(X, y).Blocked = 15 Then
-144             Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Grafico: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
+144             PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Grafico: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
             End If
 
@@ -4018,7 +4018,7 @@ Private Sub FloresPlantas(ByVal X As Integer, ByVal y As Integer)
 150         If FrmRender.IsOeste(X - 1, y + 1) Then iz = iz + Oeste
 152         If FrmRender.IsEste(X + 1, y + 1) Then iz = iz + Este
 154         If (MapData(X, y + 1).Blocked <> 4 + iz) And Not MapData(X, y + 1).Blocked = 15 Then
-156             Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Grafico: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
+156             PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Grafico: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(3).grhindex
 
             End If
 
@@ -4040,11 +4040,11 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
                 '            If MapData(X, y).OBJInfo.objindex Then
                 '                If (ObjData(MapData(X, y).OBJInfo.objindex).ObjType = 4 And (MapData(X, y).Graphic(3).grhindex = 0)) Then
                 '                    If  frmrender.chkArboles.Value = 1 Then
-                '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol con doble Grafico :" & MapData(X, y).Graphic(3).grhindex
+                '                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol con doble Grafico :" & MapData(X, y).Graphic(3).grhindex
                 '                        MapData(X, y).Graphic(3).grhindex = MapData(X, y).ObjGrh.grhindex
                 '                        MapInfo.Changed = 1
                 '                    Else
-                '                        Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol Falta el doble Grafico " & MapData(X, y).Graphic(3).grhindex
+                '                        PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Ãrbol: " & X & ", " & y & " :::: Ãrbol Falta el doble Grafico " & MapData(X, y).Graphic(3).grhindex
                 '
                 '                    End If
                 '                End If
@@ -4065,7 +4065,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 110                 For igraf = 0 To 15
 
 112                     If MapData(X, y).Graphic(1).grhindex = (PrimerGraficoOLD + igraf) Then
-114                         Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n camino : " & X & ", " & y & " ; " & MapData(X, y).Graphic(1).grhindex
+114                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n camino : " & X & ", " & y & " ; " & MapData(X, y).Graphic(1).grhindex
                             '116                         Debug.Print igraf
 116                         MapData(X, y).Graphic(1).grhindex = 0
 118                         MapData(X, y).Graphic(3).grhindex = (PrimerGraficoNEW + igraf)
@@ -4083,7 +4083,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
                     '128                 If FrmRender.chkQuitarNPCs.Value = 1 Then
                     'Quitar NPCs
 126                 If MapData(X, y).npcIndex > 0 Then
-128                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del NPC: " & X & ", " & y & " :::: Saco el NPC fuera del Mapa." & MapData(X, y).npcIndex
+128                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del NPC: " & X & ", " & y & " :::: Saco el NPC fuera del Mapa." & MapData(X, y).npcIndex
 130                     EraseChar MapData(X, y).CharIndex
 132                     MapData(X, y).npcIndex = 0
 134                     MapInfo.Changed = 1
@@ -4096,7 +4096,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
                     '                MapData(X, Y).ObjGrh.grhindex = 0
                     ' Quitar Translado
 136                 If MapData(X, y).TileExit.Map > 0 Then
-138                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a :" & MapData(X, _
+138                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a :" & MapData(X, _
                                 y).TileExit.Map & ", " & MapData(X, y).TileExit.X & ", " & MapData(X, y).TileExit.y & " Eliminado"
 140                     MapData(X, y).TileExit.Map = 0
 142                     MapData(X, y).TileExit.X = 0
@@ -4107,7 +4107,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
                     ' Quitar Triggers
 148                 If MapData(X, y).Trigger > 0 Then
-150                     Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger & " Eliminado"
+150                     PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger & " Eliminado"
 152                     MapData(X, y).Trigger = 0
 154                     MapInfo.Changed = 1
 
@@ -4115,17 +4115,17 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal y As Integer) 'Mapa completo
 
                     '                    Else
                     '160                     If MapData(X, y).NPCIndex > 0 Then
-                    '162                         Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del NPC: " & X + 1 & ", " & y & " :::: NPC fuera del Mapa." & MapData(X, y).NPCIndex
+                    '162                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del NPC: " & X + 1 & ", " & y & " :::: NPC fuera del Mapa." & MapData(X, y).NPCIndex
                     '
                     '                        End If
                     '
                     '164                     If MapData(X, y).TileExit.Map > 0 Then
-                    '166                         Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a : & MapData(X, Y).TileExit.Map & ", " & MapData(X, Y).TileExit.X & ", " & MapData(X, Y).TileExit.Y"
+                    '166                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del transaldo fuera del mapa: " & X & ", " & y & " :::: Translado a : & MapData(X, Y).TileExit.Map & ", " & MapData(X, Y).TileExit.X & ", " & MapData(X, Y).TileExit.Y"
                     '
                     '                        End If
                     '
                     '168                     If MapData(X, y).Trigger > 0 Then
-                    '170                         Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Trigger fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger
+                    '170                         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n del Trigger fuera del mapa: " & X & ", " & y & " :::: Trigger's :" & MapData(X, y).Trigger
                     '
                     '                        End If
                     '                    End If
@@ -4141,7 +4141,7 @@ Public Sub RepararBloqueo(ByVal X As Long, ByVal y As Long, ByVal handle As Inte
 100     If MapData(X, y).Blocked <> 15 Then
 102         MapData(X, y).Blocked = 15
 104         MapInfo.Changed = 1
-106         Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Se coloca bloqueo" & IIf(mostrarGrh, " en el grÃ¡fico " & MapData(X, y).Graphic( _
+106         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Se coloca bloqueo" & IIf(mostrarGrh, " en el grÃ¡fico " & MapData(X, y).Graphic( _
                     3).grhindex, "")
 
         End If
@@ -4151,7 +4151,7 @@ End Sub
 Public Sub VerificarBloqueo(ByVal X As Long, ByVal y As Long, ByVal handle As Integer, ByVal tipo As String)
 
 100     If MapData(X, y).Blocked <> 15 Then
-102         Print #handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Falta bloqueo en el grÃ¡fico " & MapData(X, y).Graphic(3).grhindex
+102         PrintErrorLine handle, FrmMain.MapPest(4).Caption & " ::: PosiciÃ³n: " & X & ", " & y & " :::: Falta bloqueo en el grÃ¡fico " & MapData(X, y).Graphic(3).grhindex
 
         End If
 
