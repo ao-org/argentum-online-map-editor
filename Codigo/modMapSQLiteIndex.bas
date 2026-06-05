@@ -18,7 +18,6 @@ Private mOriginalFormatoIAO As Boolean
 Private mOriginalMapFile As String
 
 Public Sub ExportarIndiceSQLite(Optional ByVal MapsPath As String = vbNullString, Optional ByVal SQLitePath As String = vbNullString, Optional ByVal Silent As Boolean = False)
-Public Sub ExportarIndiceSQLite(Optional ByVal MapsPath As String = vbNullString, Optional ByVal SQLitePath As String = vbNullString)
 
         On Error GoTo ExportarIndiceSQLite_Err
 
@@ -37,6 +36,7 @@ batchPath = Left$(SQLitePath, Len(SQLitePath) - Len(GetFileExtension(SQLitePath)
 
 mOriginalFormatoIAO = FormatoIAO
 mOriginalMapFile = CurrentMapFileName()
+If Not GuardCurrentMapForIndex(Silent) Then Exit Sub
 ResetStats
 
 mSqlFile = FreeFile
@@ -50,8 +50,7 @@ WriteSQLiteFooter
 Close #mSqlFile
 mSqlFile = 0
 
-If FileExist(SQLitePath, vbNormal Or vbArchive) Then Kill SQLitePath
-sqliteOk = BuildSQLiteDatabase(SQLitePath, scriptPath, batchPath)
+sqliteOk = RebuildSQLiteDatabaseAtomically(SQLitePath, scriptPath, batchPath)
 
 RestoreOriginalMap
 FormatoIAO = mOriginalFormatoIAO
@@ -76,7 +75,6 @@ If sqliteOk Then
         End If
 
 If Not Silent Then MsgBox message, vbInformation, "Indice SQLite de mapas"
-MsgBox message, vbInformation, "Indice SQLite de mapas"
         Exit Sub
 
 ExportarIndiceSQLite_Err:
@@ -84,7 +82,6 @@ If mSqlFile <> 0 Then Close #mSqlFile
 FormatoIAO = mOriginalFormatoIAO
 Call RegistrarError(Err.Number, Err.Description, "modMapSQLiteIndex.ExportarIndiceSQLite", Erl)
 If Not Silent Then MsgBox "Error al generar el indice SQLite: " & Err.Description, vbExclamation, "Indice SQLite de mapas"
-MsgBox "Error al generar el indice SQLite: " & Err.Description, vbExclamation, "Indice SQLite de mapas"
 
 End Sub
 
@@ -280,9 +277,6 @@ fileName = GetFileNameOnly(fullPath)
 fmt = UCase$(GetFileExtension(fullPath))
 Set grhUsage = CreateObject("Scripting.Dictionary")
 
-fileName = GetFileNameOnly(fullPath)
-fmt = UCase$(GetFileExtension(fullPath))
-
 Print #mSqlFile, "INSERT INTO maps (map_id, file_name, file_path, map_name, terrain, zone, music, pk, restrict_mode, format) VALUES (" & _
                         mapId & ", " & SqlText(fileName) & ", " & SqlText(fullPath) & ", " & SqlText(MapInfo.name) & ", " & _
                         SqlText(MapInfo.Terreno) & ", " & SqlText(MapInfo.Zona) & ", " & SqlText(MapInfo.Music) & ", " & _
@@ -308,9 +302,6 @@ For Y = YMinMapSize To YMaxMapSize
 Next Y
 
 WriteGraphicUsageRows mapId, fileName, grhUsage
-                End With
-    Next X
-Next Y
         Exit Sub
 
 WriteLoadedMap_Err:
@@ -507,6 +498,103 @@ If mSqlFile = 0 Then Exit Sub
 Print #mSqlFile, "INSERT INTO map_index_errors (file_path, error_message) VALUES (" & SqlText(fullPath) & ", " & SqlText(errorMessage) & ");"
 
 End Sub
+
+
+Private Function GuardCurrentMapForIndex(ByVal Silent As Boolean) As Boolean
+
+        Dim response As VbMsgBoxResult
+        Dim savePath As String
+
+GuardCurrentMapForIndex = True
+If Not MapaCargado Then Exit Function
+If MapInfo.Changed <> 1 Then Exit Function
+
+savePath = mOriginalMapFile
+
+If Silent Then
+    GuardCurrentMapForIndex = False
+    Exit Function
+End If
+
+response = MsgBox("El mapa actual tiene cambios sin guardar." & vbCrLf & _
+                        "El indice SQLite debe abrir otros mapas y se perderan esos cambios si continua sin guardarlos." & vbCrLf & vbCrLf & _
+                        "Si: guardar el mapa y continuar." & vbCrLf & _
+                        "No: continuar sin guardar los cambios." & vbCrLf & _
+                        "Cancelar: no generar el indice.", _
+                        vbExclamation + vbYesNoCancel, "Indice SQLite de mapas")
+
+Select Case response
+    Case vbYes
+        If LenB(savePath) > 0 Then
+            Call modMapIO.GuardarMapa(savePath)
+        Else
+            Call modMapIO.GuardarMapa
+        End If
+        GuardCurrentMapForIndex = (MapInfo.Changed <> 1)
+        If GuardCurrentMapForIndex Then
+            mOriginalMapFile = CurrentMapFileName()
+            If LenB(mOriginalMapFile) = 0 Then mOriginalMapFile = savePath
+        Else
+            MsgBox "No se pudo guardar el mapa actual. No se generara el indice SQLite.", vbExclamation, "Indice SQLite de mapas"
+        End If
+    Case vbNo
+        GuardCurrentMapForIndex = True
+    Case Else
+        GuardCurrentMapForIndex = False
+End Select
+
+End Function
+
+Private Function RebuildSQLiteDatabaseAtomically(ByVal SQLitePath As String, ByVal scriptPath As String, ByVal batchPath As String) As Boolean
+
+        Dim tempPath As String
+
+If LenB(SQLitePath) = 0 Then Exit Function
+
+tempPath = SQLitePath & ".tmp"
+If FileExist(tempPath, vbNormal Or vbArchive) Then Kill tempPath
+
+If BuildSQLiteDatabase(tempPath, scriptPath, batchPath) Then
+    RebuildSQLiteDatabaseAtomically = ReplaceSQLiteDatabase(SQLitePath, tempPath)
+End If
+
+If Not RebuildSQLiteDatabaseAtomically Then
+    On Error Resume Next
+    If FileExist(tempPath, vbNormal Or vbArchive) Then Kill tempPath
+    On Error GoTo 0
+End If
+
+End Function
+
+Private Function ReplaceSQLiteDatabase(ByVal SQLitePath As String, ByVal tempPath As String) As Boolean
+
+        On Error GoTo ReplaceSQLiteDatabase_Err
+
+        Dim backupPath As String
+        Dim oldMoved   As Boolean
+
+backupPath = SQLitePath & ".bak"
+If FileExist(backupPath, vbNormal Or vbArchive) Then Kill backupPath
+If FileExist(SQLitePath, vbNormal Or vbArchive) Then
+    Name SQLitePath As backupPath
+    oldMoved = True
+End If
+Name tempPath As SQLitePath
+If FileExist(backupPath, vbNormal Or vbArchive) Then Kill backupPath
+ReplaceSQLiteDatabase = True
+        Exit Function
+
+ReplaceSQLiteDatabase_Err:
+On Error Resume Next
+If oldMoved Then
+    If FileExist(SQLitePath, vbNormal Or vbArchive) Then Kill SQLitePath
+    If FileExist(backupPath, vbNormal Or vbArchive) Then Name backupPath As SQLitePath
+End If
+If FileExist(tempPath, vbNormal Or vbArchive) Then Kill tempPath
+ReplaceSQLiteDatabase = False
+Err.Clear
+
+End Function
 
 Private Function BuildSQLiteDatabase(ByVal SQLitePath As String, ByVal scriptPath As String, ByVal batchPath As String) As Boolean
 
