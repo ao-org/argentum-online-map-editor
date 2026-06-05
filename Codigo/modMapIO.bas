@@ -295,16 +295,9 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 
         Dim ByFlags     As Byte
 
-        Dim AutoIndexPath As String
-
-100     AutoIndexPath = SaveAs
-
-102     If FormatoIAO Then
-            If Save_Map_Data(SaveAs) Then
-                MapInfo.Changed = 0
-                Call Pestania(SaveAs)
-                Call modMapSQLiteIndex.ActualizarMapaActualEnSQLite(AutoIndexPath, True)
-            End If
+100     If FormatoIAO Then
+102         Save_Map_Data (SaveAs)
+104         MapInfo.Changed = 0
             Exit Sub
 
         End If
@@ -428,7 +421,6 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
         'Change mouse icon
 254     FrmMain.MousePointer = 0
 256     MapInfo.Changed = 0
-        Call modMapSQLiteIndex.ActualizarMapaActualEnSQLite(AutoIndexPath, True)
         Exit Sub
 ErrorSave:
 258     MsgBox "Error en GuardarV2, nro. " & Err.Number & " - " & Err.Description
