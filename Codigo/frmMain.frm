@@ -1028,7 +1028,6 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -4288,7 +4287,7 @@ Begin VB.Form FrmMain
       End
    End
    Begin VB.Menu mnuEdicion 
-      Caption         =   "&Edicin"
+      Caption         =   "&Edicion"
       Begin VB.Menu mnuCortar 
          Caption         =   "C&ortar Seleccin"
          Shortcut        =   ^X
@@ -4563,7 +4562,7 @@ Begin VB.Form FrmMain
       Begin VB.Menu mnuActualizarIndices 
          Caption         =   "Actualizar ndices..."
       End
-      Begin VB.Menu mnuExportarIndiceSQLite
+      Begin VB.Menu mnuExportarIndiceSQLite 
          Caption         =   "Exportar indice SQLite de mapas"
       End
    End
@@ -4722,7 +4721,7 @@ Private clicY     As Long
 
 Private shlShell  As Shell32.Shell
 
-Private shlFolder As Shell32.Folder
+Private shlFolder As Shell32.folder
 
 Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
@@ -4738,11 +4737,11 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
         Dim X, Y, i
 
-        Dim Head    As Integer
+        Dim head    As Integer
 
-        Dim Body    As Integer
+        Dim body    As Integer
 
-        Dim Heading As Byte
+        Dim heading As Byte
 
         Dim Leer    As New clsIniReader
 
@@ -4757,26 +4756,26 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
                 Case 0
 
-112                 If MapData(X, Y).OBJInfo.objindex = 0 Then
+112                 If MapData(X, Y).objInfo.objindex = 0 Then
 114                     i = i - 1
 
 116                     If cInsertarBloqueo.value = True Then
-118                         MapData(X, Y).Blocked = 1
+118                         MapData(X, Y).blocked = 1
                         Else
-120                         MapData(X, Y).Blocked = 0
+120                         MapData(X, Y).blocked = 0
 
                         End If
 
 122                     If cNumFunc(2).Text > 0 Then
 124                         objindex = cNumFunc(2).Text
-126                         InitGrh MapData(X, Y).ObjGrh, ObjData(objindex).grhindex
-128                         MapData(X, Y).OBJInfo.objindex = objindex
-130                         MapData(X, Y).OBJInfo.Amount = Val(cCantFunc(2).Text)
+126                         InitGrh MapData(X, Y).objGrh, ObjData(objindex).grhindex
+128                         MapData(X, Y).objInfo.objindex = objindex
+130                         MapData(X, Y).objInfo.amount = Val(cCantFunc(2).Text)
 
-132                         Select Case ObjData(objindex).ObjType ' GS
+132                         Select Case ObjData(objindex).objType ' GS
 
                                 Case 4, 8, 10, 22 ' Arboles, Carteles, Foros, Yacimientos
-134                                 MapData(X, Y).Graphic(3) = MapData(X, Y).ObjGrh
+134                                 MapData(X, Y).Graphic(3) = MapData(X, Y).objGrh
 
                             End Select
 
@@ -4786,15 +4785,15 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
 136             Case 1
 
-138                 If (MapData(X, Y).Blocked And &HF) <> &HF Then
+138                 If (MapData(X, Y).blocked And &HF) <> &HF Then
 140                     i = i - 1
 
 142                     If cNumFunc(T - 1).Text > 0 Then
 144                         npcIndex = cNumFunc(T - 1).Text
-146                         Body = NpcData(npcIndex).Body
-148                         Head = NpcData(npcIndex).Head
-150                         Heading = NpcData(npcIndex).Heading
-152                         Call MakeChar(NextOpenChar(), Body, Head, Heading, CInt(X), CInt(Y))
+146                         body = NpcData(npcIndex).body
+148                         head = NpcData(npcIndex).head
+150                         heading = NpcData(npcIndex).heading
+152                         Call MakeChar(NextOpenChar(), body, head, heading, CInt(X), CInt(Y))
 154                         MapData(X, Y).npcIndex = npcIndex
 
                         End If
@@ -4803,15 +4802,15 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
 156             Case 2
 
-158                 If (MapData(X, Y).Blocked And &HF) <> &HF Then
+158                 If (MapData(X, Y).blocked And &HF) <> &HF Then
 160                     i = i - 1
 
 162                     If cNumFunc(T - 1).Text >= 0 Then
 164                         npcIndex = cNumFunc(T - 1).Text
-166                         Body = NpcData(npcIndex).Body
-168                         Head = NpcData(npcIndex).Head
-170                         Heading = NpcData(npcIndex).Heading
-172                         Call MakeChar(NextOpenChar(), Body, Head, Heading, CInt(X), CInt(Y))
+166                         body = NpcData(npcIndex).body
+168                         head = NpcData(npcIndex).head
+170                         heading = NpcData(npcIndex).heading
+172                         Call MakeChar(NextOpenChar(), body, head, heading, CInt(X), CInt(Y))
 174                         MapData(X, Y).npcIndex = npcIndex
 
                         End If
@@ -4844,7 +4843,7 @@ Private Sub bloqqq_Click()
 102         For Y = 1 To 100
 
 104             If MapData(X, Y).Graphic(1).grhindex = 1 Then
-106                 MapData(X, Y).Blocked = 1
+106                 MapData(X, Y).blocked = 1
 
                 End If
 
@@ -5013,7 +5012,7 @@ Private Sub blqspaciosvacios_Click()
 102         For X = XMinMapSize To XMaxMapSize
 
 104             If MapData(X, Y).Graphic(1).grhindex = 0 Or MapData(X, Y).Graphic(1).grhindex = 1 Then
-106                 MapData(X, Y).Blocked = 1
+106                 MapData(X, Y).blocked = 1
 
                 End If
 
@@ -5999,7 +5998,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                             If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
-                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head <= 0)
+                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).head <= 0)
                             If MostrarNpcDescBody > 0 Then
                                 If BloquearAjusteOffset Then
                                     StatTxt.Text = "Sin Head: ajuste X bloqueado (Y permitido)"
@@ -6031,7 +6030,7 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                             If MostrarNpcDescX >= XMinMapSize And MostrarNpcDescX <= XMaxMapSize And MostrarNpcDescY >= YMinMapSize And MostrarNpcDescY <= YMaxMapSize Then
                                 NpcSeleccionadoIndex = MapData(MostrarNpcDescX, MostrarNpcDescY).npcIndex
                             End If
-                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).Head <= 0)
+                            BloquearAjusteOffset = (NpcSeleccionadoIndex > 0 And NpcData(NpcSeleccionadoIndex).head <= 0)
                             If MostrarNpcDescBody > 0 Then
                                 If BloquearAjusteOffset Then
                                     StatTxt.Text = "Sin Head: ajuste X bloqueado (Y permitido)"
@@ -6724,7 +6723,7 @@ Private Sub Command1_Click()
         'Timer1.Enabled = True
         On Error Resume Next
 
-        Dim Folder As String
+        Dim folder As String
 
 100     If shlShell Is Nothing Then
 102         Set shlShell = New Shell32.Shell
@@ -7368,15 +7367,15 @@ Private Sub lListado_Click(index As Integer)
 
 122             Case 1
 124                 cNumFunc(0).Text = ReadField(2, lListado(index).Text, Asc("#"))
-126                 Call Grh_Render_To_Hdc(picture1, BodyData(NpcData(cNumFunc(0).Text).Body).Walk(3).grhindex, 0, 0, False)
+126                 Call Grh_Render_To_Hdc(Picture1, BodyData(NpcData(cNumFunc(0).Text).body).Walk(3).grhindex, 0, 0, False)
 
 128             Case 2
 130                 cNumFunc(1).Text = ReadField(2, lListado(index).Text, Asc("#"))
-132                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
+132                 Call Grh_Render_To_Hdc(Picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
 
 134             Case 3
 136                 cNumFunc(2).Text = ReadField(2, lListado(index).Text, Asc("#"))
-138                 Call Grh_Render_To_Hdc(picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
+138                 Call Grh_Render_To_Hdc(Picture1, ObjData(cNumFunc(2).Text).grhindex, 0, 0, False)
 
 140             Case 4
 142                 TriggerBox = FrmMain.lListado(4).ListIndex
@@ -9092,13 +9091,13 @@ Private Sub Npcalazarpormapa_Click()
 106         X = RandomNumber(15, 87)
 108         Y = RandomNumber(15, 87)
 
-110         If (MapData(X, Y).Blocked And &HF) <> &HF Then
+110         If (MapData(X, Y).blocked And &HF) <> &HF Then
 112             npcIndex = FrmMain.cNumFunc(0).Text
 
 114             If npcIndex <> MapData(X, Y).npcIndex Then
 116                 modEdicion.Deshacer_Add "Insertar NPC" ' Hago deshacer
 118                 MapInfo.Changed = 1 'Set changed flag
-120                 Call MakeChar(NextOpenChar(), NpcData(npcIndex).Body, NpcData(npcIndex).Head, NpcData(npcIndex).Heading, X, Y)
+120                 Call MakeChar(NextOpenChar(), NpcData(npcIndex).body, NpcData(npcIndex).head, NpcData(npcIndex).heading, X, Y)
 122                 MapData(X, Y).npcIndex = npcIndex
 
                 End If
@@ -9145,10 +9144,10 @@ Private Sub objalazar_Click()
 
 116         If MapData(X, Y).Graphic(1).grhindex < 1505 Or MapData(X, Y).Graphic(1).grhindex > 1520 Then
 118             MapInfo.Changed = 1 'Set changed flag
-120             MapData(X, Y).Blocked = bloquear * &HF
-122             InitGrh MapData(X, Y).ObjGrh, ObjData(objeto).grhindex
-124             MapData(X, Y).OBJInfo.objindex = objeto
-126             MapData(X, Y).OBJInfo.Amount = 1
+120             MapData(X, Y).blocked = bloquear * &HF
+122             InitGrh MapData(X, Y).objGrh, ObjData(objeto).grhindex
+124             MapData(X, Y).objInfo.objindex = objeto
+126             MapData(X, Y).objInfo.amount = 1
 
             End If
 

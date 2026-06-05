@@ -13,6 +13,7 @@ frmUnionAdyacente = 0, 0, 0, 0, C, 200, 200, 1586, 690, C
 modPaneles = 0, 0, 1386, 490, 
 frmInformes = 100, 0, 1486, 490, , 225, 225, 1611, 715, C
 modMapIO = 125, 0, 1523, 604, 
+modMapSQLiteIndex = 0, 0, 0, 0, C
 modZoneManagement = 182, 182, 1326, 654, 
 frmMapInfo = 0, 0, 0, 0, C, 0, 0, 1386, 490, C
 frmAutoGuardarMapa = 0, 0, 0, 0, C, 25, 25, 1411, 515, C
