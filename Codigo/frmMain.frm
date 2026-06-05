@@ -4563,6 +4563,9 @@ Begin VB.Form FrmMain
       Begin VB.Menu mnuActualizarIndices 
          Caption         =   "Actualizar ndices..."
       End
+      Begin VB.Menu mnuExportarIndiceSQLite
+         Caption         =   "Exportar indice SQLite de mapas"
+      End
    End
    Begin VB.Menu mnuObjSc 
       Caption         =   "mnuObjSc"
@@ -4593,9 +4596,6 @@ Begin VB.Form FrmMain
       End
       Begin VB.Menu vergraficoslistado 
          Caption         =   "Ver Grficos"
-      End
-      Begin VB.Menu mnuBuscarGraficoEliminar 
-         Caption         =   "Buscar grfico para eliminar"
       End
       Begin VB.Menu Ambientacones 
          Caption         =   "Ambientaciones"
@@ -6510,6 +6510,23 @@ End Sub
 
 Private Sub mnuEditarIndices_Click()
 100     Shell "C:\WINDOWS\System32\notepad.exe " & App.Path & "\..\Recursos\init\indices.ini", vbNormalFocus
+
+End Sub
+
+Private Sub mnuExportarIndiceSQLite_Click()
+
+        On Error GoTo mnuExportarIndiceSQLite_Click_Err
+
+If MsgBox("Se va a generar el indice SQLite de todos los mapas de la carpeta actual." & vbCrLf & _
+                  "El editor cargara los mapas uno por uno y al finalizar intentara restaurar el mapa actual.", _
+                  vbInformation + vbOKCancel, "Indice SQLite de mapas") = vbCancel Then Exit Sub
+
+Call modMapSQLiteIndex.ExportarIndiceSQLite
+        Exit Sub
+
+mnuExportarIndiceSQLite_Click_Err:
+Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuExportarIndiceSQLite_Click", Erl)
+Resume Next
 
 End Sub
 
@@ -10111,28 +10128,5 @@ Sub CerrarProceso(ByVal nombreVentana As String)
 104         SendMessage hWnd, WM_CLOSE, 0, 0 ' Cierra la ventana del proceso
 
         End If
-
-End Sub
-
-
-Private Sub mnuBuscarGraficoEliminar_Click()
-
-        Dim valor As String
-        Dim graphicId As Long
-
-100     valor = InputBox("Ingrese el nmero de grfico base a validar:", "Buscar grfico para eliminar")
-102     If Len(Trim$(valor)) = 0 Then Exit Sub
-104     If Not IsNumeric(valor) Then
-106         MsgBox "Debe ingresar un nmero vlido.", vbExclamation
-            Exit Sub
-        End If
-
-108     graphicId = CLng(valor)
-110     If graphicId <= 0 Then
-112         MsgBox "El nmero debe ser mayor a cero.", vbExclamation
-            Exit Sub
-        End If
-
-114     Call BuscarReferenciasGrafico(graphicId)
 
 End Sub
