@@ -1984,6 +1984,11 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 466         If FrmMain.cInsertarFunc(2).value = True Then ' Insertar Objeto
 468             If FrmMain.cNumFunc(2).Text > 0 Then
 470                 objindex = FrmMain.cNumFunc(2).Text
+                    If ObjData(objindex).ObjType = 4 And tY >= 21 And tY <= 26 Then
+                        FrmMain.StatTxt.Text = "No se coloca arbol en Y=21..26 para evitar moverlo o borrarlo al reparar."
+                        Exit Sub
+
+                    End If
 
 472                 If MapData(tX, tY).OBJInfo.objindex <> objindex Or MapData(tX, tY).OBJInfo.Amount <> Val(FrmMain.cCantFunc(2).Text) Then
 474                     If Deshacer Then modEdicion.Deshacer_Add "Insertar Objeto" ' Hago deshacer
