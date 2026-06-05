@@ -119,7 +119,7 @@ End Sub
 ' Guarda el Mapa
 '
 ' @param Path Especifica el path del mapa
-Public Sub GuardarMapa(Optional Path As String)
+Public Function GuardarMapa(Optional Path As String) As String
         '*************************************************
         'Author: ^[GS]^
         'Last modified: 01/11/08
@@ -132,14 +132,15 @@ Public Sub GuardarMapa(Optional Path As String)
 104         FrmMain.ObtenerNombreArchivo True
 106         Path = FrmMain.Dialog.filename
 
-108         If LenB(Path) = 0 Then Exit Sub
+108         If LenB(Path) = 0 Then Exit Function
 
         End If
 
 110     Call MapaV2_Guardar(Path)
+112     If MapInfo.Changed <> 1 Then GuardarMapa = Path
 ErrHandler:
 
-End Sub
+End Function
 
 ''
 ' Nos pregunta donde guardar el mapa en caso de modificarlo
@@ -301,6 +302,7 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 102     If FormatoIAO Then
             If Save_Map_Data(SaveAs) Then
                 MapInfo.Changed = 0
+                Call Pestania(SaveAs)
                 Call modMapSQLiteIndex.ActualizarMapaActualEnSQLite(AutoIndexPath, True)
             End If
             Exit Sub
