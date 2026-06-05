@@ -6,6 +6,9 @@ Private Type tMapIndexStats
     NPCs As Long
     Objects As Long
     Exits As Long
+    Blocks As Long
+    Triggers As Long
+    Graphics As Long
     Errors As Long
 End Type
 
@@ -14,6 +17,7 @@ Private mStats As tMapIndexStats
 Private mOriginalFormatoIAO As Boolean
 Private mOriginalMapFile As String
 
+Public Sub ExportarIndiceSQLite(Optional ByVal MapsPath As String = vbNullString, Optional ByVal SQLitePath As String = vbNullString, Optional ByVal Silent As Boolean = False)
 Public Sub ExportarIndiceSQLite(Optional ByVal MapsPath As String = vbNullString, Optional ByVal SQLitePath As String = vbNullString)
 
         On Error GoTo ExportarIndiceSQLite_Err
@@ -57,6 +61,9 @@ message = "Indice de mapas finalizado." & vbCrLf & vbCrLf & _
                 "NPCs encontrados: " & mStats.NPCs & vbCrLf & _
                 "Objetos encontrados: " & mStats.Objects & vbCrLf & _
                 "Salidas encontradas: " & mStats.Exits & vbCrLf & _
+                "Bloqueos encontrados: " & mStats.Blocks & vbCrLf & _
+                "Triggers encontrados: " & mStats.Triggers & vbCrLf & _
+                "GRHs usados por mapa: " & mStats.Graphics & vbCrLf & _
                 "Errores: " & mStats.Errors & vbCrLf & vbCrLf & _
                 "SQL generado: " & scriptPath
 
@@ -68,6 +75,7 @@ If sqliteOk Then
                     "Coloque sqlite3.exe junto al WorldEditor o en el PATH y vuelva a ejecutar."
         End If
 
+If Not Silent Then MsgBox message, vbInformation, "Indice SQLite de mapas"
 MsgBox message, vbInformation, "Indice SQLite de mapas"
         Exit Sub
 
@@ -75,6 +83,7 @@ ExportarIndiceSQLite_Err:
 If mSqlFile <> 0 Then Close #mSqlFile
 FormatoIAO = mOriginalFormatoIAO
 Call RegistrarError(Err.Number, Err.Description, "modMapSQLiteIndex.ExportarIndiceSQLite", Erl)
+If Not Silent Then MsgBox "Error al generar el indice SQLite: " & Err.Description, vbExclamation, "Indice SQLite de mapas"
 MsgBox "Error al generar el indice SQLite: " & Err.Description, vbExclamation, "Indice SQLite de mapas"
 
 End Sub
@@ -195,6 +204,12 @@ Print #mSqlFile, "PRAGMA synchronous = OFF;"
 If DropExistingTables Then
     Print #mSqlFile, "BEGIN TRANSACTION;"
     Print #mSqlFile, "DROP TABLE IF EXISTS map_index_errors;"
+    Print #mSqlFile, "DROP TABLE IF EXISTS map_graphics;"
+    Print #mSqlFile, "DROP TABLE IF EXISTS map_triggers;"
+    Print #mSqlFile, "DROP TABLE IF EXISTS map_blocks;"
+    Print #mSqlFile, "DROP TABLE IF EXISTS map_object_details;"
+    Print #mSqlFile, "DROP TABLE IF EXISTS map_npc_details;"
+    Print #mSqlFile, "DROP TABLE IF EXISTS map_flags;"
     Print #mSqlFile, "DROP TABLE IF EXISTS map_exits;"
     Print #mSqlFile, "DROP TABLE IF EXISTS map_objects;"
     Print #mSqlFile, "DROP TABLE IF EXISTS map_npcs;"
@@ -206,11 +221,23 @@ Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_npcs (id INTEGER PRIMARY KEY AU
 Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_objects (id INTEGER PRIMARY KEY AUTOINCREMENT, map_id INTEGER NOT NULL, file_name TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, obj_id INTEGER NOT NULL, obj_name TEXT, amount INTEGER, obj_type INTEGER, info TEXT, subtype INTEGER);"
 Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_exits (id INTEGER PRIMARY KEY AUTOINCREMENT, map_id INTEGER NOT NULL, file_name TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, to_map INTEGER NOT NULL, to_x INTEGER NOT NULL, to_y INTEGER NOT NULL);"
 Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_index_errors (id INTEGER PRIMARY KEY AUTOINCREMENT, file_path TEXT NOT NULL, error_message TEXT NOT NULL);"
+Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_flags (map_id INTEGER, file_name TEXT NOT NULL, map_version INTEGER, magia_sin_efecto INTEGER, invi_sin_efecto INTEGER, resu_sin_efecto INTEGER, no_encriptar_mp INTEGER, invicata INTEGER, light TEXT, PRIMARY KEY (map_id, file_name));"
+Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_npc_details (id INTEGER PRIMARY KEY AUTOINCREMENT, map_id INTEGER NOT NULL, file_name TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, npc_id INTEGER NOT NULL, body INTEGER, body_idle INTEGER, head INTEGER, heading INTEGER, max_hit INTEGER, min_hit INTEGER, attack_power INTEGER, evasion_power INTEGER);"
+Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_object_details (id INTEGER PRIMARY KEY AUTOINCREMENT, map_id INTEGER NOT NULL, file_name TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, obj_id INTEGER NOT NULL, obj_grh_index INTEGER, obj_grh_secondary INTEGER, obj_text TEXT, obj_closed INTEGER, obj_key INTEGER, ropaje INTEGER, weapon_anim INTEGER, shield_anim INTEGER, tile_obj_grh INTEGER);"
+Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_blocks (id INTEGER PRIMARY KEY AUTOINCREMENT, map_id INTEGER NOT NULL, file_name TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, blocked INTEGER NOT NULL);"
+Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_triggers (id INTEGER PRIMARY KEY AUTOINCREMENT, map_id INTEGER NOT NULL, file_name TEXT NOT NULL, x INTEGER NOT NULL, y INTEGER NOT NULL, trigger INTEGER NOT NULL);"
+Print #mSqlFile, "CREATE TABLE IF NOT EXISTS map_graphics (id INTEGER PRIMARY KEY AUTOINCREMENT, map_id INTEGER NOT NULL, file_name TEXT NOT NULL, grh_index INTEGER NOT NULL, usage_count INTEGER NOT NULL);"
 
 End Sub
 
 Private Sub WriteDeleteMapRows(ByVal mapId As Long, ByVal fileName As String)
 
+Print #mSqlFile, "DELETE FROM map_flags WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
+Print #mSqlFile, "DELETE FROM map_npc_details WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
+Print #mSqlFile, "DELETE FROM map_object_details WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
+Print #mSqlFile, "DELETE FROM map_blocks WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
+Print #mSqlFile, "DELETE FROM map_triggers WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
+Print #mSqlFile, "DELETE FROM map_graphics WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
 Print #mSqlFile, "DELETE FROM map_npcs WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
 Print #mSqlFile, "DELETE FROM map_objects WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
 Print #mSqlFile, "DELETE FROM map_exits WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
@@ -227,6 +254,13 @@ Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_objects_obj_id ON map_objec
 Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_objects_map_id ON map_objects(map_id);"
 Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_exits_map_id ON map_exits(map_id);"
 Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_exits_to_map ON map_exits(to_map);"
+Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_graphics_grh_index ON map_graphics(grh_index);"
+Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_graphics_map_id ON map_graphics(map_id);"
+Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_blocks_map_id ON map_blocks(map_id);"
+Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_triggers_trigger ON map_triggers(trigger);"
+Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_object_details_grh ON map_object_details(obj_grh_index);"
+Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_object_details_grh_sec ON map_object_details(obj_grh_secondary);"
+Print #mSqlFile, "CREATE INDEX IF NOT EXISTS idx_map_object_details_tile_grh ON map_object_details(tile_obj_grh);"
 Print #mSqlFile, "COMMIT;"
 
 End Sub
@@ -239,6 +273,12 @@ Private Sub WriteLoadedMap(ByVal fullPath As String, ByVal mapId As Long)
         Dim Y        As Integer
         Dim fileName As String
         Dim fmt      As String
+        Dim layer    As Byte
+        Dim grhUsage As Object
+
+fileName = GetFileNameOnly(fullPath)
+fmt = UCase$(GetFileExtension(fullPath))
+Set grhUsage = CreateObject("Scripting.Dictionary")
 
 fileName = GetFileNameOnly(fullPath)
 fmt = UCase$(GetFileExtension(fullPath))
@@ -248,12 +288,26 @@ Print #mSqlFile, "INSERT INTO maps (map_id, file_name, file_path, map_name, terr
                         SqlText(MapInfo.Terreno) & ", " & SqlText(MapInfo.Zona) & ", " & SqlText(MapInfo.Music) & ", " & _
                         CLng(MapInfo.PK) & ", " & SqlText(MapInfo.Restringir) & ", " & SqlText(fmt) & ");"
 
+WriteMapFlags mapId, fileName
+
 For Y = YMinMapSize To YMaxMapSize
     For X = XMinMapSize To XMaxMapSize
         With MapData(X, Y)
             If .npcIndex > 0 Then WriteNpcRow mapId, fileName, X, Y, .npcIndex
             If .OBJInfo.objindex > 0 Then WriteObjectRow mapId, fileName, X, Y, .OBJInfo.objindex, .OBJInfo.Amount
             If .TileExit.Map <> 0 Then WriteExitRow mapId, fileName, X, Y, .TileExit.Map, .TileExit.X, .TileExit.Y
+            If .Blocked <> 0 Then WriteBlockRow mapId, fileName, X, Y, .Blocked
+            If .Trigger <> 0 Then WriteTriggerRow mapId, fileName, X, Y, .Trigger
+            For layer = 1 To 8
+                If .Graphic(layer).grhindex > 0 Then AddGraphicUsage grhUsage, .Graphic(layer).grhindex
+            Next layer
+            If .ObjGrh.grhindex > 0 Then AddGraphicUsage grhUsage, .ObjGrh.grhindex
+            If .OBJInfo.objindex > 0 Then AddObjectGraphicUsage grhUsage, .OBJInfo.objindex
+                End With
+    Next X
+Next Y
+
+WriteGraphicUsageRows mapId, fileName, grhUsage
                 End With
     Next X
 Next Y
@@ -288,6 +342,7 @@ Print #mSqlFile, "INSERT INTO map_npcs (map_id, file_name, x, y, npc_id, npc_nam
                         mapId & ", " & SqlText(fileName) & ", " & X & ", " & Y & ", " & npcId & ", " & _
                         SqlText(npcName) & ", " & SqlText(npcDesc) & ", " & giveExp & ", " & giveGold & ", " & minHp & ", " & maxHp & ");"
 mStats.NPCs = mStats.NPCs + 1
+WriteNpcDetailRow mapId, fileName, X, Y, npcId
 
 End Sub
 
@@ -309,6 +364,7 @@ Print #mSqlFile, "INSERT INTO map_objects (map_id, file_name, x, y, obj_id, obj_
                         mapId & ", " & SqlText(fileName) & ", " & X & ", " & Y & ", " & objId & ", " & _
                         SqlText(objName) & ", " & amount & ", " & objType & ", " & SqlText(objInfo) & ", " & subtype & ");"
 mStats.Objects = mStats.Objects + 1
+WriteObjectDetailRow mapId, fileName, X, Y, objId, MapData(X, Y).ObjGrh.grhindex
 
 End Sub
 
@@ -317,6 +373,131 @@ Private Sub WriteExitRow(ByVal mapId As Long, ByVal fileName As String, ByVal X 
 Print #mSqlFile, "INSERT INTO map_exits (map_id, file_name, x, y, to_map, to_x, to_y) VALUES (" & _
                         mapId & ", " & SqlText(fileName) & ", " & X & ", " & Y & ", " & toMap & ", " & toX & ", " & toY & ");"
 mStats.Exits = mStats.Exits + 1
+
+End Sub
+
+
+Private Sub WriteMapFlags(ByVal mapId As Long, ByVal fileName As String)
+
+Print #mSqlFile, "INSERT INTO map_flags (map_id, file_name, map_version, magia_sin_efecto, invi_sin_efecto, resu_sin_efecto, no_encriptar_mp, invicata, light) VALUES (" & _
+                        mapId & ", " & SqlText(fileName) & ", " & MapInfo.MapVersion & ", " & _
+                        MapInfo.MagiaSinEfecto & ", " & MapInfo.InviSinEfecto & ", " & MapInfo.ResuSinEfecto & ", " & _
+                        MapInfo.NoEncriptarMP & ", " & MapInfo.invicata & ", " & SqlText(MapInfo.Light) & ");"
+
+End Sub
+
+Private Sub WriteNpcDetailRow(ByVal mapId As Long, ByVal fileName As String, ByVal X As Integer, ByVal Y As Integer, ByVal npcId As Integer)
+
+        Dim body         As Integer
+        Dim bodyIdle     As Integer
+        Dim head         As Integer
+        Dim heading      As Byte
+        Dim maxHit       As Long
+        Dim minHit       As Long
+        Dim attackPower  As Integer
+        Dim evasionPower As Integer
+
+If npcId > 0 And npcId <= NumNPCs Then
+    body = NpcData(npcId).Body
+    bodyIdle = NpcData(npcId).BodyIdle
+    head = NpcData(npcId).Head
+    heading = NpcData(npcId).Heading
+    maxHit = NpcData(npcId).MaxHIT
+    minHit = NpcData(npcId).MinHIT
+    attackPower = NpcData(npcId).PoderAtaque
+    evasionPower = NpcData(npcId).PoderEvasion
+        End If
+
+Print #mSqlFile, "INSERT INTO map_npc_details (map_id, file_name, x, y, npc_id, body, body_idle, head, heading, max_hit, min_hit, attack_power, evasion_power) VALUES (" & _
+                        mapId & ", " & SqlText(fileName) & ", " & X & ", " & Y & ", " & npcId & ", " & _
+                        body & ", " & bodyIdle & ", " & head & ", " & heading & ", " & maxHit & ", " & minHit & ", " & _
+                        attackPower & ", " & evasionPower & ");"
+
+End Sub
+
+Private Sub WriteObjectDetailRow(ByVal mapId As Long, ByVal fileName As String, ByVal X As Integer, ByVal Y As Integer, ByVal objId As Integer, ByVal tileObjGrh As Long)
+
+        Dim objGrh       As Long
+        Dim objGrhSec    As Integer
+        Dim objText      As String
+        Dim objClosed    As Byte
+        Dim objKey       As Integer
+        Dim ropaje       As Integer
+        Dim weaponAnim   As Integer
+        Dim shieldAnim   As Integer
+
+If objId > 0 And objId <= NumOBJs Then
+    objGrh = ObjData(objId).grhindex
+    objGrhSec = ObjData(objId).GrhSecundario
+    objText = ObjData(objId).texto
+    objClosed = ObjData(objId).Cerrada
+    objKey = ObjData(objId).clave
+    ropaje = ObjData(objId).Ropaje
+    weaponAnim = ObjData(objId).WeaponAnim
+    shieldAnim = ObjData(objId).ShieldAnim
+        End If
+
+Print #mSqlFile, "INSERT INTO map_object_details (map_id, file_name, x, y, obj_id, obj_grh_index, obj_grh_secondary, obj_text, obj_closed, obj_key, ropaje, weapon_anim, shield_anim, tile_obj_grh) VALUES (" & _
+                        mapId & ", " & SqlText(fileName) & ", " & X & ", " & Y & ", " & objId & ", " & _
+                        objGrh & ", " & objGrhSec & ", " & SqlText(objText) & ", " & objClosed & ", " & objKey & ", " & _
+                        ropaje & ", " & weaponAnim & ", " & shieldAnim & ", " & tileObjGrh & ");"
+
+End Sub
+
+Private Sub WriteBlockRow(ByVal mapId As Long, ByVal fileName As String, ByVal X As Integer, ByVal Y As Integer, ByVal blocked As Byte)
+
+Print #mSqlFile, "INSERT INTO map_blocks (map_id, file_name, x, y, blocked) VALUES (" & _
+                        mapId & ", " & SqlText(fileName) & ", " & X & ", " & Y & ", " & blocked & ");"
+mStats.Blocks = mStats.Blocks + 1
+
+End Sub
+
+Private Sub WriteTriggerRow(ByVal mapId As Long, ByVal fileName As String, ByVal X As Integer, ByVal Y As Integer, ByVal trigger As Integer)
+
+Print #mSqlFile, "INSERT INTO map_triggers (map_id, file_name, x, y, trigger) VALUES (" & _
+                        mapId & ", " & SqlText(fileName) & ", " & X & ", " & Y & ", " & trigger & ");"
+mStats.Triggers = mStats.Triggers + 1
+
+End Sub
+
+Private Sub AddGraphicUsage(ByVal grhUsage As Object, ByVal grhIndex As Long)
+
+        Dim key As String
+
+key = CStr(grhIndex)
+If grhUsage.Exists(key) Then
+    grhUsage(key) = CLng(grhUsage(key)) + 1
+Else
+    grhUsage.Add key, 1
+End If
+
+End Sub
+
+
+Private Sub AddObjectGraphicUsage(ByVal grhUsage As Object, ByVal objId As Integer)
+
+        Dim objGrh    As Long
+        Dim objGrhSec As Integer
+
+If objId <= 0 Or objId > NumOBJs Then Exit Sub
+
+objGrh = ObjData(objId).grhindex
+objGrhSec = ObjData(objId).GrhSecundario
+
+If objGrh > 0 Then AddGraphicUsage grhUsage, objGrh
+If objGrhSec > 0 Then AddGraphicUsage grhUsage, objGrhSec
+
+End Sub
+
+Private Sub WriteGraphicUsageRows(ByVal mapId As Long, ByVal fileName As String, ByVal grhUsage As Object)
+
+        Dim key As Variant
+
+For Each key In grhUsage.Keys
+    Print #mSqlFile, "INSERT INTO map_graphics (map_id, file_name, grh_index, usage_count) VALUES (" & _
+                            mapId & ", " & SqlText(fileName) & ", " & CLng(key) & ", " & CLng(grhUsage(key)) & ");"
+    mStats.Graphics = mStats.Graphics + 1
+Next key
 
 End Sub
 
@@ -462,6 +643,9 @@ mStats.Maps = 0
 mStats.NPCs = 0
 mStats.Objects = 0
 mStats.Exits = 0
+mStats.Blocks = 0
+mStats.Triggers = 0
+mStats.Graphics = 0
 mStats.Errors = 0
 
 End Sub
