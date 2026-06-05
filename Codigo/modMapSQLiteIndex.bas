@@ -502,8 +502,9 @@ End Sub
 
 Private Function GuardCurrentMapForIndex(ByVal Silent As Boolean) As Boolean
 
-        Dim response As VbMsgBoxResult
-        Dim savePath As String
+        Dim response  As VbMsgBoxResult
+        Dim savePath  As String
+        Dim savedPath As String
 
 GuardCurrentMapForIndex = True
 If Not MapaCargado Then Exit Function
@@ -526,13 +527,14 @@ response = MsgBox("El mapa actual tiene cambios sin guardar." & vbCrLf & _
 Select Case response
     Case vbYes
         If LenB(savePath) > 0 Then
-            Call modMapIO.GuardarMapa(savePath)
+            savedPath = modMapIO.GuardarMapa(savePath)
         Else
-            Call modMapIO.GuardarMapa
+            savedPath = modMapIO.GuardarMapa
         End If
         GuardCurrentMapForIndex = (MapInfo.Changed <> 1)
         If GuardCurrentMapForIndex Then
-            mOriginalMapFile = CurrentMapFileName()
+            mOriginalMapFile = savedPath
+            If LenB(mOriginalMapFile) = 0 Then mOriginalMapFile = CurrentMapFileName()
             If LenB(mOriginalMapFile) = 0 Then mOriginalMapFile = savePath
         Else
             MsgBox "No se pudo guardar el mapa actual. No se generara el indice SQLite.", vbExclamation, "Indice SQLite de mapas"
