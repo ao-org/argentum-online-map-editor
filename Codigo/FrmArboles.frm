@@ -87,7 +87,7 @@ Begin VB.Form FrmArboles
       Width           =   1695
    End
    Begin VB.Label Label5 
-      Caption         =   "Index n°4:"
+      Caption         =   "Index nÂ°4:"
       Height          =   255
       Left            =   120
       TabIndex        =   9
@@ -95,7 +95,7 @@ Begin VB.Form FrmArboles
       Width           =   975
    End
    Begin VB.Label Label4 
-      Caption         =   "Index n°3:"
+      Caption         =   "Index nÂ°3:"
       Height          =   255
       Left            =   120
       TabIndex        =   5
@@ -103,7 +103,7 @@ Begin VB.Form FrmArboles
       Width           =   975
    End
    Begin VB.Label Label3 
-      Caption         =   "Index n°2:"
+      Caption         =   "Index nÂ°2:"
       Height          =   255
       Left            =   120
       TabIndex        =   4
@@ -111,7 +111,7 @@ Begin VB.Form FrmArboles
       Width           =   975
    End
    Begin VB.Label Label2 
-      Caption         =   "Index n°1:"
+      Caption         =   "Index nÂ°1:"
       Height          =   255
       Left            =   120
       TabIndex        =   3
@@ -148,6 +148,14 @@ Form_Load_Err:
 104     Resume Next
 
 End Sub
+
+Private Function RandomTreeY() As Byte
+
+100     Do
+102         RandomTreeY = RandomNumber(12, 89)
+104     Loop While RandomTreeY >= 21 And RandomTreeY <= 26
+
+End Function
 
 Private Sub Insertar_Click()
 
@@ -194,7 +202,7 @@ Private Sub Insertar_Click()
 
 118         For i = 1 To cantidad
 120             X = RandomNumber(14, 86)
-122             y = RandomNumber(12, 89)
+122             y = RandomTreeY()
 
 124             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
 126                 poner = True
@@ -238,7 +246,7 @@ Private Sub Insertar_Click()
 
 164         For i = 1 To cantidad
 166             X = RandomNumber(14, 86)
-168             y = RandomNumber(12, 89)
+168             y = RandomTreeY()
 
 170             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
 172                 poner = True
@@ -282,7 +290,7 @@ Private Sub Insertar_Click()
 
 210         For i = 1 To cantidad
 212             X = RandomNumber(14, 86)
-214             y = RandomNumber(12, 89)
+214             y = RandomTreeY()
 
 216             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
 218                 poner = True
@@ -324,7 +332,7 @@ Private Sub Insertar_Click()
 
 254         For i = 1 To cantidad
 256             X = RandomNumber(14, 86)
-258             y = RandomNumber(12, 89)
+258             y = RandomTreeY()
 
 260             If MapData(X, y).Graphic(1).grhindex < 1505 Or MapData(X, y).Graphic(1).grhindex > 1520 Then
 262                 poner = True
