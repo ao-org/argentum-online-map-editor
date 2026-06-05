@@ -18,6 +18,7 @@ Private mOriginalFormatoIAO As Boolean
 Private mOriginalMapFile As String
 
 Public Sub ExportarIndiceSQLite(Optional ByVal MapsPath As String = vbNullString, Optional ByVal SQLitePath As String = vbNullString, Optional ByVal Silent As Boolean = False)
+Public Sub ExportarIndiceSQLite(Optional ByVal MapsPath As String = vbNullString, Optional ByVal SQLitePath As String = vbNullString)
 
         On Error GoTo ExportarIndiceSQLite_Err
 
@@ -75,6 +76,7 @@ If sqliteOk Then
         End If
 
 If Not Silent Then MsgBox message, vbInformation, "Indice SQLite de mapas"
+MsgBox message, vbInformation, "Indice SQLite de mapas"
         Exit Sub
 
 ExportarIndiceSQLite_Err:
@@ -82,6 +84,7 @@ If mSqlFile <> 0 Then Close #mSqlFile
 FormatoIAO = mOriginalFormatoIAO
 Call RegistrarError(Err.Number, Err.Description, "modMapSQLiteIndex.ExportarIndiceSQLite", Erl)
 If Not Silent Then MsgBox "Error al generar el indice SQLite: " & Err.Description, vbExclamation, "Indice SQLite de mapas"
+MsgBox "Error al generar el indice SQLite: " & Err.Description, vbExclamation, "Indice SQLite de mapas"
 
 End Sub
 
@@ -277,6 +280,9 @@ fileName = GetFileNameOnly(fullPath)
 fmt = UCase$(GetFileExtension(fullPath))
 Set grhUsage = CreateObject("Scripting.Dictionary")
 
+fileName = GetFileNameOnly(fullPath)
+fmt = UCase$(GetFileExtension(fullPath))
+
 Print #mSqlFile, "INSERT INTO maps (map_id, file_name, file_path, map_name, terrain, zone, music, pk, restrict_mode, format) VALUES (" & _
                         mapId & ", " & SqlText(fileName) & ", " & SqlText(fullPath) & ", " & SqlText(MapInfo.name) & ", " & _
                         SqlText(MapInfo.Terreno) & ", " & SqlText(MapInfo.Zona) & ", " & SqlText(MapInfo.Music) & ", " & _
@@ -302,6 +308,9 @@ For Y = YMinMapSize To YMaxMapSize
 Next Y
 
 WriteGraphicUsageRows mapId, fileName, grhUsage
+                End With
+    Next X
+Next Y
         Exit Sub
 
 WriteLoadedMap_Err:
