@@ -613,6 +613,13 @@ Private Sub MostrarSpriteBloqueo()
 
         Call CargarPatronBloqueos(grhIndex)
         Call DibujarSpriteYPatron
+
+        Call CalcularPreviewDesdeBase
+
+        Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
+
+        Call CargarPatronBloqueos(grhIndex)
+        Call DibujarSpriteYPatron
 120     mCurrentPreviewGrh = grhIndex
 122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhIndex & ")"
 124     mPreviewWidth = GrhData(grhIndex).pixelWidth

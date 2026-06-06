@@ -1267,7 +1267,7 @@ End Function
 
 Private Sub cmdArbolesFix_Click()
 
-        On Error GoTo ErrorHandler
+        On Error GoTo cmdArbolesFix_Click_Err
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
@@ -1329,8 +1329,12 @@ ErrorHandler:
 126     Call AbrirArchivoErrores(True)
 128     SaveallMapaFix.Enabled = True
         Exit Sub
-ErrorHandler:
+cmdArbolesFix_Click_Err:
         ' Capturar cualquier error y mostrar un mensaje
+        MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+
+        ' Asegurarse de cerrar el archivo si se ha abierto
+        Call CerrarArchivoErrores
 130     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
         ' Asegurarse de cerrar el archivo si se ha abierto
@@ -1340,7 +1344,7 @@ End Sub
 
 Private Sub cmdBuscarErrores_Click()
 
-        On Error GoTo ErrorHandler
+        On Error GoTo cmdBuscarErrores_Click_Err
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
@@ -1396,7 +1400,7 @@ Private Sub cmdBuscarErrores_Click()
 128     SaveAllErrores.Enabled = True
         ' Salir sin errores
         Exit Sub
-ErrorHandler:
+cmdBuscarErrores_Click_Err:
         ' Capturar cualquier error y mostrar un mensaje
         MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
