@@ -606,6 +606,17 @@ Private Sub MostrarSpriteBloqueo()
 132     Call CargarPatronBloqueos(grhIndex)
 134     Call DibujarSpriteYPatron
 
+128     mPreviewOffsetX = (GRHBloq.ScaleWidth - mPreviewWidth) \ 2
+130     mPreviewOffsetY = GRHBloq.ScaleHeight - mPreviewHeight
+
+132     If mPreviewOffsetX < 0 Then mPreviewOffsetX = 0
+134     If mPreviewOffsetY < 0 Then mPreviewOffsetY = 0
+
+136     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & mPreviewWidth & "x" & mPreviewHeight
+
+138     Call CargarPatronBloqueos(grhIndex)
+140     Call DibujarSpriteYPatron
+
 End Sub
 
 Private Sub LimpiarSpriteBloqueo()
