@@ -1921,6 +1921,13 @@ Private Sub AplicarMoverNPCSotanosEnMapa(ByRef handleArchivo As Integer)
 
 End Sub
 
+Private Sub MostrarTareaFinalizadaYCerrarReparador()
+
+    Call MsgBox("Tarea finalizada")
+    Unload Me
+
+End Sub
+
 Private Sub SaveAllErrores_Timer()
 
     '<EhHeader>
@@ -3636,8 +3643,8 @@ Private Sub SaveAllErrores_Timer()
     '
     If Not FrmMain.MapPest(5).visible Then
         SaveAllErrores.Enabled = False
-        Call MsgBox("Tarea finalizada")
         Call CerrarArchivoErrores
+        Call MostrarTareaFinalizadaYCerrarReparador
         Exit Sub
 
     End If
@@ -3652,8 +3659,8 @@ Private Sub SaveAllErrores_Timer()
     Else
         modMapIO.AbrirMapa PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
         FrmRender.SaveAllErrores.Enabled = False
-        Call MsgBox("Tarea finalizada")
         Call CerrarArchivoErrores
+        Call MostrarTareaFinalizadaYCerrarReparador
         Exit Sub
 
     End If
@@ -3693,7 +3700,7 @@ Public Sub ListadoNpcs_Timer()
     If Not FrmMain.MapPest(5).visible Then
         ListadoNPCs.Enabled = False
         Close #handle
-        MsgBox "Tarea finalizada", vbInformation
+        Call MostrarTareaFinalizadaYCerrarReparador
         Exit Sub
 
     End If
@@ -3860,8 +3867,8 @@ Public Sub SaveallMapaFix_Timer()
 
     If Not FrmMain.MapPest(5).visible Then
         SaveallMapaFix.Enabled = False
-        Call MsgBox("Tarea finalizada")
         Call CerrarArchivoErrores
+        Call MostrarTareaFinalizadaYCerrarReparador
         Exit Sub
 
     End If
@@ -3876,8 +3883,8 @@ Public Sub SaveallMapaFix_Timer()
     Else
         modMapIO.AbrirMapa PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
         SaveallMapaFix.Enabled = False
-        Call MsgBox("Tarea finalizada")
         Call CerrarArchivoErrores
+        Call MostrarTareaFinalizadaYCerrarReparador
         Exit Sub
 
     End If
