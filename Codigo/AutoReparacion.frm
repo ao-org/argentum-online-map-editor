@@ -196,6 +196,11 @@ Private mUpdatingBlockSide As Boolean
 
 
 
+
+
+
+
+
 Private Sub Form_Load()
 
 100     GRHBloq.ScaleMode = vbPixels
@@ -253,6 +258,13 @@ Private Function SelectedMask() As Byte
 102         If chkBloqSide(i).Value = vbChecked Then SelectedMask = SelectedMask Or (2 ^ i)
 104     Next i
 
+
+        Dim i As Integer
+
+100     For i = 0 To 3
+102         If chkBloqSide(i).Value = vbChecked Then SelectedMask = SelectedMask Or (2 ^ i)
+104     Next i
+
 End Function
 
 Private Sub SetSelectedMask(ByVal blockMask As Byte)
@@ -274,6 +286,13 @@ Private Sub SetSelectedMask(ByVal blockMask As Byte)
 End Sub
 
 Private Sub MostrarMascaraSeleccionada()
+
+        Dim blockMask As Byte
+
+100     blockMask = mBloqPattern(mSelectedRelX, mSelectedRelY)
+102     If blockMask = 0 Then blockMask = SelectedMask()
+104     Call SetSelectedMask(blockMask)
+106     lblSelectedBlock.Caption = "Bloqueo " & mSelectedRelX & "," & mSelectedRelY & " = " & CStr(mBloqPattern(mSelectedRelX, mSelectedRelY))
 
         Dim blockMask As Byte
 
@@ -329,6 +348,10 @@ Private Sub GRHBloq_MouseDown(Button As Integer, Shift As Integer, X As Single, 
 
 104     If relX < BLOQ_EDITOR_MIN_OFFSET Or relX > BLOQ_EDITOR_MAX_OFFSET Then Exit Sub
 106     If relY < BLOQ_EDITOR_MIN_OFFSET_Y Or relY > BLOQ_EDITOR_MAX_OFFSET_Y Then Exit Sub
+
+108     mSelectedRelX = relX
+110     mSelectedRelY = relY
+
 
 108     mSelectedRelX = relX
 110     mSelectedRelY = relY
