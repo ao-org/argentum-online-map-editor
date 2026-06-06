@@ -117,7 +117,6 @@ Public Function AplicarPatronBloqueo(ByVal X As Long, _
                     End If
                 End If
             End If
-        End If
 154     Next i
 
 End Function
