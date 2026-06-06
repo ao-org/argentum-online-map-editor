@@ -33,6 +33,14 @@ Begin VB.Form AutoReparacion
          Top             =   7920
          Width           =   1215
       End
+      Begin VB.TextBox txtTrigger
+         Height          =   375
+         Left            =   4920
+         TabIndex        =   11
+         Text            =   "0"
+         Top             =   7920
+         Width           =   735
+      End
       Begin VB.CommandButton Command1 
          Caption         =   "Grabar patron"
          Height          =   360
@@ -104,6 +112,14 @@ Begin VB.Form AutoReparacion
          Top             =   360
          Width           =   6375
       End
+      Begin VB.Label lblTrigger
+         Caption         =   "Trigger"
+         Height          =   255
+         Left            =   4320
+         TabIndex        =   12
+         Top             =   7980
+         Width           =   615
+      End
       Begin VB.Label lblSelectedBlock 
          Caption         =   "Bloqueo seleccionado: X,Y"
          Height          =   255
@@ -167,8 +183,8 @@ Private Sub Form_Load()
 100     GRHBloq.ScaleMode = vbPixels
 102     GRHBloq.AutoRedraw = False
 104     GRHBloq.BackColor = vbWhite
-106     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Azul: tile del GRH. Bloqueos: mismos graficos que en el mapa."
-108     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos)"
+106     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Azul: tile del GRH. Bloqueos: mismos graficos que en el mapa. Trigger: se graba para el tile del GRH."
+108     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
 110     mSelectedRelX = 0
 112     mSelectedRelY = 0
 114     Call SetSelectedMask(BLOQ_DEFAULT_MASK)
@@ -265,11 +281,18 @@ Private Sub TxtAgregar_Change()
 
 End Sub
 
+Private Sub txtTrigger_Change()
+
+100     Call DibujarSpriteYPatron
+
+End Sub
+
 
 Private Sub Command1_Click()
 
-        Dim grhindex As Long
-        Dim Blocks   As String
+        Dim grhindex     As Long
+        Dim Blocks       As String
+        Dim triggerValue As Integer
 
 100     grhindex = ObtenerGrhPreview()
 102     If grhindex <= 0 Then
@@ -278,14 +301,35 @@ Private Sub Command1_Click()
         End If
 
 106     Blocks = SerializarPatronBloqueos()
-108     If LenB(Blocks) = 0 Then
-110         If MsgBox("No hay bloqueos marcados para el GRH " & grhindex & ". Deseas grabar el patron vacio?", vbQuestion + vbYesNo) = vbNo Then Exit Sub
+108     If LenB(Trim$(txtTrigger.Text)) > 0 And IsNumeric(Trim$(txtTrigger.Text)) = False Then
+110         MsgBox "Ingrese un trigger valido para grabar el patron.", vbInformation
+112         txtTrigger.SetFocus
+            Exit Sub
         End If
 
-112     Call SaveBloqPattern(grhindex, Blocks, BLOQ_DEFAULT_MASK, "BlockMask", "Grabado desde AutoReparacion")
-114     MsgBox "Patron de bloqueo grabado para el GRH " & grhindex & ".", vbInformation
+114     triggerValue = ObtenerTriggerPatron()
+
+116     If LenB(Blocks) = 0 And triggerValue = 0 Then
+118         If MsgBox("No hay bloqueos ni trigger marcados para el GRH " & grhindex & ". Deseas grabar el patron vacio?", vbQuestion + vbYesNo) = vbNo Then Exit Sub
+        End If
+
+120     Call SaveBloqPattern(grhindex, Blocks, BLOQ_DEFAULT_MASK, "BlockMask", "Grabado desde AutoReparacion", triggerValue)
+122     MsgBox "Patron de bloqueo/trigger grabado para el GRH " & grhindex & ".", vbInformation
 
 End Sub
+
+Private Function ObtenerTriggerPatron() As Integer
+
+        Dim triggerText As String
+
+100     triggerText = Trim$(txtTrigger.Text)
+102     If LenB(triggerText) = 0 Then Exit Function
+104     If IsNumeric(triggerText) = False Then Exit Function
+
+110     ObtenerTriggerPatron = CInt(Val(triggerText))
+112     If ObtenerTriggerPatron < 0 Then ObtenerTriggerPatron = 0
+
+End Function
 
 Private Sub GRHBloq_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
@@ -342,7 +386,7 @@ Private Sub MostrarSpriteBloqueo()
         End If
 
 120     mCurrentPreviewGrh = grhindex
-122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhindex & ", rojo = bloqueos)"
+122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhindex & ", rojo = bloqueos, trigger = tile GRH)"
 124     mPreviewWidth = GrhData(grhindex).pixelWidth
 126     mPreviewHeight = GrhData(grhindex).pixelHeight
 
@@ -359,9 +403,10 @@ Private Sub LimpiarSpriteBloqueo()
 
 100     On Error Resume Next
 102     mCurrentPreviewGrh = 0
-104     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos)"
-106     Call LimpiarPatronBloqueos
-108     GRHBloq.Cls
+104     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
+106     txtTrigger.Text = "0"
+108     Call LimpiarPatronBloqueos
+110     GRHBloq.Cls
 
 End Sub
 
@@ -392,39 +437,42 @@ End Sub
 
 Private Sub CargarPatronBloqueos(ByVal grhindex As Long)
 
-        Dim Blocks    As String
-        Dim offsets() As String
-        Dim parts()   As String
-        Dim i         As Long
-        Dim relX      As Long
-        Dim relY      As Long
+        Dim Blocks       As String
+        Dim offsets()    As String
+        Dim parts()      As String
+        Dim i            As Long
+        Dim relX         As Long
+        Dim relY         As Long
+        Dim triggerValue As Integer
 
 100     mLoadingPattern = True
 102     Call LimpiarPatronBloqueos
 104     Blocks = BloqPatternBlocks(grhindex)
+106     triggerValue = BloqPatternTrigger(grhindex)
+108     txtTrigger.Text = CStr(triggerValue)
 
-106     If LenB(Blocks) = 0 Then
-108         Call CargarPatronDesdeMapaActual(grhindex)
+110     If LenB(Blocks) = 0 Then
+112         If triggerValue = 0 Then Call CargarPatronDesdeMapaActual(grhindex)
         Else
-110         offsets = Split(Blocks, ";")
-112         For i = 0 To UBound(offsets)
-114             If LenB(Trim$(offsets(i))) > 0 Then
-116                 parts = Split(Trim$(offsets(i)), ",")
-118                 If UBound(parts) >= 1 Then
-120                     If IsNumeric(Trim$(parts(0))) And IsNumeric(Trim$(parts(1))) Then
-122                         relX = CLng(Trim$(parts(0)))
-124                         relY = CLng(Trim$(parts(1)))
-126                         If relX >= BLOQ_EDITOR_MIN_OFFSET And relX <= BLOQ_EDITOR_MAX_OFFSET And relY >= BLOQ_EDITOR_MIN_OFFSET_Y And relY <= BLOQ_EDITOR_MAX_OFFSET_Y Then
-128                             mBloqPattern(relX, relY) = LeerMascaraBloqueo(parts)
+114         offsets = Split(Blocks, ";")
+116         For i = 0 To UBound(offsets)
+118             If LenB(Trim$(offsets(i))) > 0 Then
+120                 parts = Split(Trim$(offsets(i)), ",")
+122                 If UBound(parts) >= 1 Then
+124                     If IsNumeric(Trim$(parts(0))) And IsNumeric(Trim$(parts(1))) Then
+126                         relX = CLng(Trim$(parts(0)))
+128                         relY = CLng(Trim$(parts(1)))
+130                         If relX >= BLOQ_EDITOR_MIN_OFFSET And relX <= BLOQ_EDITOR_MAX_OFFSET And relY >= BLOQ_EDITOR_MIN_OFFSET_Y And relY <= BLOQ_EDITOR_MAX_OFFSET_Y Then
+132                             mBloqPattern(relX, relY) = LeerMascaraBloqueo(parts)
                             End If
                         End If
                     End If
                 End If
-130         Next i
+134         Next i
         End If
 
-132     mLoadingPattern = False
-134     Call MostrarMascaraSeleccionada
+136     mLoadingPattern = False
+138     Call MostrarMascaraSeleccionada
 
 End Sub
 
@@ -441,21 +489,22 @@ Private Sub CargarPatronDesdeMapaActual(ByVal grhindex As Long)
 100     For mapY = YMinMapSize To YMaxMapSize
 102         For mapX = XMinMapSize To XMaxMapSize
 104             If MapData(mapX, mapY).Graphic(3).grhindex = grhindex Then
-106                 For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
-108                     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-110                         targetX = mapX + relX
-112                         targetY = mapY + relY
+106                 txtTrigger.Text = CStr(MapData(mapX, mapY).Trigger)
+108                 For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+110                     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+112                         targetX = mapX + relX
+114                         targetY = mapY + relY
 
-114                         If targetX >= XMinMapSize And targetX <= XMaxMapSize And targetY >= YMinMapSize And targetY <= YMaxMapSize Then
-116                             blockMask = MapData(targetX, targetY).blocked And BLOQ_DEFAULT_MASK
-118                             If blockMask <> 0 Then mBloqPattern(relX, relY) = blockMask
+116                         If targetX >= XMinMapSize And targetX <= XMaxMapSize And targetY >= YMinMapSize And targetY <= YMaxMapSize Then
+118                             blockMask = MapData(targetX, targetY).blocked And BLOQ_DEFAULT_MASK
+120                             If blockMask <> 0 Then mBloqPattern(relX, relY) = blockMask
                             End If
-120                     Next relX
-122                 Next relY
+122                     Next relX
+124                 Next relY
                     Exit Sub
                 End If
-124         Next mapX
-126     Next mapY
+126         Next mapX
+128     Next mapY
 
 End Sub
 
@@ -527,7 +576,29 @@ Private Sub DibujarSpriteYPatron()
     GRHBloq.Cls
     If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
     Call DibujarGraficosBloqueos
+    Call DibujarTriggerPatron
     Call DibujarGrillaBloqueos
+
+End Sub
+
+Private Sub DibujarTriggerPatron()
+
+    Dim triggerValue As Integer
+    Dim leftPx       As Long
+    Dim topPx        As Long
+
+100     triggerValue = ObtenerTriggerPatron()
+102     If triggerValue <= 0 Then Exit Sub
+
+104     leftPx = BloqOffsetToPixelX(0)
+106     topPx = BloqOffsetToPixelY(0)
+
+108     GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + 16), vbYellow, BF
+110     GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + 16), vbRed, B
+112     GRHBloq.CurrentX = leftPx + 4
+114     GRHBloq.CurrentY = topPx + 2
+116     GRHBloq.ForeColor = vbBlack
+118     GRHBloq.Print "T" & CStr(triggerValue)
 
 End Sub
 
