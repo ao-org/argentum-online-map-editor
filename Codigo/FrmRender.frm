@@ -7,6 +7,7 @@ Begin VB.Form FrmRender
    ClientLeft      =   10980
    ClientTop       =   4320
    ClientWidth     =   12450
+   KeyPreview      =   -1  'True
    LinkTopic       =   "Form4"
    MaxButton       =   0   'False
    MinButton       =   0   'False
@@ -881,6 +882,42 @@ Public Function IndexOf(arr As Variant, value As Variant) As Long
 108     IndexOf = -1 ' Valor no encontrado
 
 End Function
+
+Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
+
+    On Error GoTo Form_KeyDown_Err
+
+    If KeyCode = vbKeyB And (Shift And vbCtrlMask) <> 0 And (Shift And vbShiftMask) = 0 And (Shift And vbAltMask) = 0 Then
+        KeyCode = 0
+        Call RepararBloqueosConAtajo
+    End If
+
+    Exit Sub
+Form_KeyDown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmRender.Form_KeyDown", Erl)
+
+End Sub
+
+Public Sub RepararBloqueosConAtajo()
+
+    On Error GoTo RepararBloqueosConAtajo_Err
+
+    If chkReparar.value = 0 Then chkReparar.value = 1
+
+    Call ResetCheckboxes(chkBloqueosSin, chkRemplazoCostas, chkArboles, chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkQuitarNPCs, chkArreglarTodo, chkLuzFalor, chkCambiosSotanosNPC, chkMoverNPCSotanos)
+
+    chkSoloMapa.value = 1
+    chkBloqueosSin.value = 1
+    cmdBuscarErrores.Caption = "Reparar Errores"
+
+    If Not FrmRender.Visible Then FrmRender.Show
+    Call cmdBuscarErrores_Click
+
+    Exit Sub
+RepararBloqueosConAtajo_Err:
+    Call RegistrarError(Err.Number, Err.Description, "FrmRender.RepararBloqueosConAtajo", Erl)
+
+End Sub
 
 Private Sub chkArreglarTodo_Click()
 

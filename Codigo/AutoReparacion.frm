@@ -5,6 +5,7 @@ Begin VB.Form AutoReparacion
    ClientLeft      =   20160
    ClientTop       =   8460
    ClientWidth     =   7120
+   KeyPreview      =   -1  'True
    LinkTopic       =   "Form4"
    ScaleHeight     =   9600
    ScaleWidth      =   7120
@@ -184,6 +185,21 @@ End Sub
 Private Sub GRHBloq_Paint()
 
 100     Call DibujarSpriteYPatron
+
+End Sub
+
+Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
+
+    On Error GoTo Form_KeyDown_Err
+
+    If KeyCode = vbKeyB And (Shift And vbCtrlMask) <> 0 And (Shift And vbShiftMask) = 0 And (Shift And vbAltMask) = 0 Then
+        KeyCode = 0
+        Call FrmRender.RepararBloqueosConAtajo
+    End If
+
+    Exit Sub
+Form_KeyDown_Err:
+    Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.Form_KeyDown", Erl)
 
 End Sub
 
