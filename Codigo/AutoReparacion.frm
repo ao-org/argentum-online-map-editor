@@ -143,8 +143,6 @@ Private Const BLOQ_EDITOR_MIN_OFFSET_Y As Long = -4
 Private Const BLOQ_EDITOR_MAX_OFFSET_Y As Long = 5
 Private Const BLOQ_DEFAULT_MASK As Byte = &HF
 Private Const BLOQ_RENDER_GRH_BASE As Long = 1150
-Private Const BLOQ_BLOCK_ANCHOR_OFFSET_Y_TILES As Long = 2
-Private Const BLOQ_PREVIEW_OFFSET_Y_TILES As Long = 2
 
 Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y) As Byte
 Private mCurrentPreviewGrh As Long
@@ -476,92 +474,91 @@ End Function
 
 Private Sub DibujarMascaraBloqueo(ByVal leftPx As Long, ByVal topPx As Long, ByVal blockMask As Byte, ByVal color As Long)
 
-100     Call DibujarGraficoBloqueoMapa(leftPx, topPx, blockMask)
+    Call DibujarGraficoBloqueoMapa(leftPx, topPx, blockMask)
 
 End Sub
 
 Private Sub DibujarGraficoBloqueoMapa(ByVal leftPx As Long, ByVal topPx As Long, ByVal blockMask As Byte)
 
-        Dim headingIndex As Integer
-        Dim headingMask  As Byte
-        Dim grhIndex     As Long
+    Dim headingIndex As Integer
+    Dim headingMask  As Byte
+    Dim grhIndex     As Long
 
-100     headingMask = 1
+    headingMask = 1
 
-102     For headingIndex = 1 To 4
-104         If (blockMask And headingMask) <> 0 Then
-106             grhIndex = BLOQ_RENDER_GRH_BASE + headingIndex
-108             If grhIndex > 0 And grhIndex <= MaxGrhs Then
-110                 Call Grh_Render_To_HdcSinBorrar(GRHBloq, grhIndex, leftPx, topPx, True)
-                End If
+    For headingIndex = 1 To 4
+        If (blockMask And headingMask) <> 0 Then
+            grhIndex = BLOQ_RENDER_GRH_BASE + headingIndex
+            If grhIndex > 0 And grhIndex <= MaxGrhs Then
+                Call Grh_Render_To_HdcSinBorrar(GRHBloq, grhIndex, leftPx, topPx, True)
             End If
+        End If
 
-112         headingMask = headingMask * 2
-114     Next headingIndex
+        headingMask = headingMask * 2
+    Next headingIndex
 
 End Sub
 
 Private Sub CalcularPreviewDesdeBase()
 
-100     mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
-102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight - (BLOQ_BLOCK_ANCHOR_OFFSET_Y_TILES * BLOQ_EDITOR_CELL_SIZE)
-102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight + (BLOQ_PREVIEW_OFFSET_Y_TILES * BLOQ_EDITOR_CELL_SIZE)
+    mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
+    mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight
 
 End Sub
 
 Private Sub DibujarSpriteYPatron()
 
-100     GRHBloq.Cls
-102     If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
-104     Call DibujarGraficosBloqueos
-106     Call DibujarGrillaBloqueos
+    GRHBloq.Cls
+    If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
+    Call DibujarGraficosBloqueos
+    Call DibujarGrillaBloqueos
 
 End Sub
 
 Private Sub DibujarGraficosBloqueos()
 
-        Dim relX   As Long
-        Dim relY   As Long
-        Dim leftPx As Long
-        Dim topPx  As Long
+    Dim relX   As Long
+    Dim relY   As Long
+    Dim leftPx As Long
+    Dim topPx  As Long
 
-100     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-102         For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
-104             If mBloqPattern(relX, relY) <> 0 Then
-106                 leftPx = BloqOffsetToPixelX(relX)
-108                 topPx = BloqOffsetToPixelY(relY)
-110                 Call DibujarMascaraBloqueo(leftPx, topPx, mBloqPattern(relX, relY), vbRed)
-                End If
-112         Next relY
-114     Next relX
+    For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+        For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+            If mBloqPattern(relX, relY) <> 0 Then
+                leftPx = BloqOffsetToPixelX(relX)
+                topPx = BloqOffsetToPixelY(relY)
+                Call DibujarMascaraBloqueo(leftPx, topPx, mBloqPattern(relX, relY), vbRed)
+            End If
+        Next relY
+    Next relX
 
 End Sub
 
 Private Sub DibujarGrillaBloqueos()
 
-        Dim relX   As Long
-        Dim relY   As Long
-        Dim leftPx As Long
-        Dim topPx  As Long
-        Dim color  As Long
+    Dim relX   As Long
+    Dim relY   As Long
+    Dim leftPx As Long
+    Dim topPx  As Long
+    Dim color  As Long
 
-100     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-102         For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
-104             leftPx = BloqOffsetToPixelX(relX)
-106             topPx = BloqOffsetToPixelY(relY)
+    For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+        For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+            leftPx = BloqOffsetToPixelX(relX)
+            topPx = BloqOffsetToPixelY(relY)
 
-108             color = RGB(180, 180, 180)
-110             GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
+            color = RGB(180, 180, 180)
+            GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
 
-112             If relX = 0 And relY = 0 Then
-114                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbBlue, B
-                End If
+            If relX = 0 And relY = 0 Then
+                GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbBlue, B
+            End If
 
-116             If relX = mSelectedRelX And relY = mSelectedRelY Then
-118                 GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + BLOQ_EDITOR_CELL_SIZE - 2), vbGreen, B
-                End If
-120         Next relY
-122     Next relX
+            If relX = mSelectedRelX And relY = mSelectedRelY Then
+                GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + BLOQ_EDITOR_CELL_SIZE - 2), vbGreen, B
+            End If
+        Next relY
+    Next relX
 
 End Sub
 
@@ -573,9 +570,8 @@ End Function
 
 Private Function BloqAnchorPixelY() As Long
 
-100     BloqAnchorPixelY = ((GRHBloq.ScaleHeight - ((BLOQ_EDITOR_MAX_OFFSET_Y - BLOQ_EDITOR_MIN_OFFSET_Y + 1) * BLOQ_EDITOR_CELL_SIZE)) \ 2) _
-                    + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y + BLOQ_BLOCK_ANCHOR_OFFSET_Y_TILES) * BLOQ_EDITOR_CELL_SIZE)
-                    + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y + BLOQ_PREVIEW_OFFSET_Y_TILES) * BLOQ_EDITOR_CELL_SIZE)
+    BloqAnchorPixelY = ((GRHBloq.ScaleHeight - ((BLOQ_EDITOR_MAX_OFFSET_Y - BLOQ_EDITOR_MIN_OFFSET_Y + 1) * BLOQ_EDITOR_CELL_SIZE)) \ 2) _
+                    + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y) * BLOQ_EDITOR_CELL_SIZE)
 
 End Function
 
