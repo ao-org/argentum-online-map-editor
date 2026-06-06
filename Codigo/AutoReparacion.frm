@@ -498,6 +498,18 @@ Private Sub Form_Load()
 
 End Sub
 
+Private Sub Form_Activate()
+
+100     Call DibujarSpriteYPatron
+
+End Sub
+
+Private Sub GRHBloq_Paint()
+
+100     Call DibujarSpriteYPatron
+
+End Sub
+
 Private Sub TxtAgregar_Change()
 
 100     Call MostrarSpriteBloqueo
@@ -586,6 +598,13 @@ Private Sub MostrarSpriteBloqueo()
 122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhIndex & ")"
 124     mPreviewWidth = GrhData(grhIndex).pixelWidth
 126     mPreviewHeight = GrhData(grhIndex).pixelHeight
+
+128     Call CalcularPreviewDesdeBase
+
+130     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
+
+132     Call CargarPatronBloqueos(grhIndex)
+134     Call DibujarSpriteYPatron
 
 128     mPreviewOffsetX = (GRHBloq.ScaleWidth - mPreviewWidth) \ 2
 130     mPreviewOffsetY = GRHBloq.ScaleHeight - mPreviewHeight
@@ -688,6 +707,13 @@ Private Function SerializarPatronBloqueos() As String
 114     SerializarPatronBloqueos = blocks
 
 End Function
+
+Private Sub CalcularPreviewDesdeBase()
+
+100     mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
+102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight
+
+End Sub
 
 Private Sub DibujarSpriteYPatron()
 
