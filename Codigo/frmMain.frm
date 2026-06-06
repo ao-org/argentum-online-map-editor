@@ -1,7 +1,7 @@
 VERSION 5.00
 Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
 Object = "{3B7C8863-D78F-101B-B9B5-04021C009402}#1.2#0"; "RICHTX32.OCX"
-Begin VB.Form FrmMain 
+Begin VB.Form FrmMain
    Appearance      =   0  'Flat
    BackColor       =   &H80000000&
    Caption         =   "TxtWav.Text = ""508-509"""
@@ -17,7 +17,7 @@ Begin VB.Form FrmMain
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   1617
    Visible         =   0   'False
-   Begin VB.Frame FraCasas 
+   Begin VB.Frame FraCasas
       BackColor       =   &H80000000&
       Caption         =   "Casas"
       Height          =   375
@@ -25,7 +25,7 @@ Begin VB.Form FrmMain
       TabIndex        =   195
       Top             =   1080
       Width           =   3255
-      Begin VB.OptionButton OptArghal 
+      Begin VB.OptionButton OptArghal
          BackColor       =   &H80000000&
          Caption         =   "Arghal"
          Height          =   190
@@ -35,7 +35,7 @@ Begin VB.Form FrmMain
          Top             =   120
          Width           =   975
       End
-      Begin VB.OptionButton OptArghal 
+      Begin VB.OptionButton OptArghal
          BackColor       =   &H80000000&
          Caption         =   "Elfos"
          Height          =   190
@@ -46,7 +46,7 @@ Begin VB.Form FrmMain
          Value           =   -1  'True
          Width           =   735
       End
-      Begin VB.OptionButton OptArghal 
+      Begin VB.OptionButton OptArghal
          BackColor       =   &H80000000&
          Caption         =   "Nix"
          Height          =   190
@@ -57,7 +57,7 @@ Begin VB.Form FrmMain
          Width           =   615
       End
    End
-   Begin VB.PictureBox Picture4 
+   Begin VB.PictureBox Picture4
       BackColor       =   &H8000000B&
       Height          =   1095
       Left            =   22680
@@ -69,11 +69,11 @@ Begin VB.Form FrmMain
       Top             =   3360
       Width           =   1095
    End
-   Begin VB.TextBox StatTxt 
+   Begin VB.TextBox StatTxt
       Alignment       =   2  'Center
       Appearance      =   0  'Flat
       BackColor       =   &H80000000&
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -94,7 +94,7 @@ Begin VB.Form FrmMain
       Top             =   6360
       Width           =   4395
    End
-   Begin VB.PictureBox Picture2 
+   Begin VB.PictureBox Picture2
       Appearance      =   0  'Flat
       AutoRedraw      =   -1  'True
       AutoSize        =   -1  'True
@@ -111,7 +111,7 @@ Begin VB.Form FrmMain
       TabStop         =   0   'False
       Top             =   6240
       Width           =   4395
-      Begin VB.PictureBox PreviewGrh 
+      Begin VB.PictureBox PreviewGrh
          Appearance      =   0  'Flat
          BackColor       =   &H00000000&
          BorderStyle     =   0  'None
@@ -126,7 +126,7 @@ Begin VB.Form FrmMain
          Top             =   240
          Visible         =   0   'False
          Width           =   4395
-         Begin VB.Shape Cual 
+         Begin VB.Shape Cual
             BorderColor     =   &H0000FF00&
             BorderStyle     =   3  'Dot
             DrawMode        =   7  'Invert
@@ -139,7 +139,7 @@ Begin VB.Form FrmMain
          End
       End
    End
-   Begin WorldEditor.lvButtons_H LvBMundo 
+   Begin WorldEditor.lvButtons_H LvBMundo
       Height          =   375
       Index           =   23
       Left            =   22320
@@ -151,7 +151,7 @@ Begin VB.Form FrmMain
       Caption         =   "Mundo"
       CapAlign        =   2
       BackStyle       =   2
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Tahoma"
          Size            =   9.75
          Charset         =   0
@@ -165,7 +165,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       cBack           =   -2147483633
    End
-   Begin VB.PictureBox renderer 
+   Begin VB.PictureBox renderer
       Appearance      =   0  'Flat
       BackColor       =   &H00000000&
       BorderStyle     =   0  'None
@@ -179,7 +179,7 @@ Begin VB.Form FrmMain
       Top             =   1560
       Width           =   17175
    End
-   Begin VB.CommandButton BloqAll 
+   Begin VB.CommandButton BloqAll
       Caption         =   "X"
       Height          =   255
       Left            =   2040
@@ -188,7 +188,7 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   255
    End
-   Begin VB.CheckBox chkBloqueo 
+   Begin VB.CheckBox chkBloqueo
       BackColor       =   &H80000000&
       Caption         =   "N"
       Height          =   255
@@ -200,7 +200,7 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   495
    End
-   Begin VB.CheckBox chkBloqueo 
+   Begin VB.CheckBox chkBloqueo
       Alignment       =   1  'Right Justify
       BackColor       =   &H80000000&
       Caption         =   "O"
@@ -213,7 +213,7 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   495
    End
-   Begin VB.CheckBox chkBloqueo 
+   Begin VB.CheckBox chkBloqueo
       BackColor       =   &H80000000&
       Caption         =   "S"
       Height          =   255
@@ -225,7 +225,7 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   495
    End
-   Begin VB.CheckBox chkBloqueo 
+   Begin VB.CheckBox chkBloqueo
       BackColor       =   &H80000000&
       Caption         =   "E"
       Height          =   255
@@ -237,7 +237,7 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   495
    End
-   Begin VB.Frame Frame1 
+   Begin VB.Frame Frame1
       BackColor       =   &H80000000&
       Caption         =   "Opcin Grh"
       Height          =   1095
@@ -245,7 +245,7 @@ Begin VB.Form FrmMain
       TabIndex        =   166
       Top             =   0
       Width           =   5655
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   18
          Left            =   120
@@ -257,7 +257,7 @@ Begin VB.Form FrmMain
          Caption         =   "Grh Normal"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -271,7 +271,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   19
          Left            =   120
@@ -283,7 +283,7 @@ Begin VB.Form FrmMain
          Caption         =   "Dia / Noche"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -297,7 +297,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   21
          Left            =   2040
@@ -309,7 +309,7 @@ Begin VB.Form FrmMain
          Caption         =   "Reemplazo GRH"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -323,7 +323,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   22
          Left            =   2040
@@ -335,7 +335,7 @@ Begin VB.Form FrmMain
          Caption         =   "Limpiar Luz,Particula,Trigger's"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -349,7 +349,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBToolsHaracin 
+      Begin WorldEditor.lvButtons_H LvBToolsHaracin
          Height          =   375
          Index           =   23
          Left            =   3720
@@ -361,7 +361,7 @@ Begin VB.Form FrmMain
          Caption         =   "Tools Haracin"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -376,10 +376,10 @@ Begin VB.Form FrmMain
          cBack           =   -2147483633
       End
    End
-   Begin VB.Frame FraOpciones 
+   Begin VB.Frame FraOpciones
       BackColor       =   &H80000000&
       Caption         =   "Opciones"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Tahoma"
          Size            =   8.25
          Charset         =   0
@@ -393,9 +393,9 @@ Begin VB.Form FrmMain
       TabIndex        =   142
       Top             =   120
       Width           =   2175
-      Begin VB.CommandButton cmdDM 
+      Begin VB.CommandButton cmdDM
          Caption         =   "O"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -412,8 +412,8 @@ Begin VB.Form FrmMain
          Top             =   480
          Width           =   240
       End
-      Begin VB.CommandButton cmdDM 
-         BeginProperty Font 
+      Begin VB.CommandButton cmdDM
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -431,8 +431,8 @@ Begin VB.Form FrmMain
          Top             =   720
          Width           =   240
       End
-      Begin VB.CommandButton cmdDM 
-         BeginProperty Font 
+      Begin VB.CommandButton cmdDM
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -450,8 +450,8 @@ Begin VB.Form FrmMain
          Top             =   480
          Width           =   240
       End
-      Begin VB.CommandButton cmdDM 
-         BeginProperty Font 
+      Begin VB.CommandButton cmdDM
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -469,8 +469,8 @@ Begin VB.Form FrmMain
          Top             =   480
          Width           =   240
       End
-      Begin VB.CommandButton cmdDM 
-         BeginProperty Font 
+      Begin VB.CommandButton cmdDM
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -488,7 +488,7 @@ Begin VB.Form FrmMain
          Top             =   240
          Width           =   240
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   0
          Left            =   240
@@ -499,7 +499,7 @@ Begin VB.Form FrmMain
          _ExtentY        =   661
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -514,7 +514,7 @@ Begin VB.Form FrmMain
          Image           =   "frmMain.frx":9EC6
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   1
          Left            =   720
@@ -525,7 +525,7 @@ Begin VB.Form FrmMain
          _ExtentY        =   661
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -540,7 +540,7 @@ Begin VB.Form FrmMain
          Image           =   "frmMain.frx":AB18
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   2
          Left            =   240
@@ -551,7 +551,7 @@ Begin VB.Form FrmMain
          _ExtentY        =   661
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -566,7 +566,7 @@ Begin VB.Form FrmMain
          Image           =   "frmMain.frx":B76A
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   3
          Left            =   720
@@ -577,7 +577,7 @@ Begin VB.Form FrmMain
          _ExtentY        =   661
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -592,7 +592,7 @@ Begin VB.Form FrmMain
          Image           =   "frmMain.frx":C3BC
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   4
          Left            =   1200
@@ -604,7 +604,7 @@ Begin VB.Form FrmMain
          Caption         =   "1"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -618,7 +618,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   5
          Left            =   1680
@@ -630,7 +630,7 @@ Begin VB.Form FrmMain
          Caption         =   "2"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -644,7 +644,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   6
          Left            =   1200
@@ -656,7 +656,7 @@ Begin VB.Form FrmMain
          Caption         =   "3"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -670,7 +670,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   7
          Left            =   1680
@@ -682,7 +682,7 @@ Begin VB.Form FrmMain
          Caption         =   "4"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -696,7 +696,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   8
          Left            =   240
@@ -709,7 +709,7 @@ Begin VB.Form FrmMain
          Caption         =   "Magic Mapas"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -723,7 +723,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   9
          Left            =   240
@@ -735,7 +735,7 @@ Begin VB.Form FrmMain
          Caption         =   "Ins Traslados"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -749,7 +749,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   10
          Left            =   240
@@ -762,7 +762,7 @@ Begin VB.Form FrmMain
          Caption         =   "Copy  manual"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -776,7 +776,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   11
          Left            =   1200
@@ -788,7 +788,7 @@ Begin VB.Form FrmMain
          Caption         =   "Ir Map"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -802,7 +802,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   12
          Left            =   240
@@ -814,7 +814,7 @@ Begin VB.Form FrmMain
          Caption         =   "Visor GRHs"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -828,7 +828,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   13
          Left            =   240
@@ -840,7 +840,7 @@ Begin VB.Form FrmMain
          Caption         =   "Copy Norte"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -854,7 +854,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   855
          Index           =   14
          Left            =   240
@@ -866,7 +866,7 @@ Begin VB.Form FrmMain
          Caption         =   "Copy Oeste"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -880,7 +880,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   855
          Index           =   15
          Left            =   1200
@@ -892,7 +892,7 @@ Begin VB.Form FrmMain
          Caption         =   "Copy  Este"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -906,7 +906,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   16
          Left            =   240
@@ -918,7 +918,7 @@ Begin VB.Form FrmMain
          Caption         =   "Copy  Sur"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -932,7 +932,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   17
          Left            =   1200
@@ -944,7 +944,7 @@ Begin VB.Form FrmMain
          Caption         =   "Bloq"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -958,7 +958,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
+      Begin WorldEditor.lvButtons_H LvBOpcion
          Height          =   375
          Index           =   20
          Left            =   240
@@ -971,7 +971,7 @@ Begin VB.Form FrmMain
          Caption         =   "Sup x Bloques"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -986,7 +986,7 @@ Begin VB.Form FrmMain
          cBack           =   -2147483633
       End
    End
-   Begin VB.PictureBox Picture1 
+   Begin VB.PictureBox Picture1
       Appearance      =   0  'Flat
       BackColor       =   &H00000000&
       BorderStyle     =   0  'None
@@ -1000,7 +1000,7 @@ Begin VB.Form FrmMain
       Top             =   10440
       Width           =   4335
    End
-   Begin VB.PictureBox MiniMapas2 
+   Begin VB.PictureBox MiniMapas2
       AutoRedraw      =   -1  'True
       AutoSize        =   -1  'True
       BackColor       =   &H00000000&
@@ -1017,7 +1017,7 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   1155
    End
-   Begin RichTextLib.RichTextBox RichTextBox1 
+   Begin RichTextLib.RichTextBox RichTextBox1
       Height          =   1215
       Left            =   1680
       TabIndex        =   125
@@ -1029,7 +1029,7 @@ Begin VB.Form FrmMain
       BackColor       =   0
       BorderStyle     =   0
       TextRTF         =   $"frmMain.frx":D00E
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -1039,10 +1039,10 @@ Begin VB.Form FrmMain
          Strikethrough   =   0   'False
       EndProperty
    End
-   Begin VB.Frame Frame2 
+   Begin VB.Frame Frame2
       BackColor       =   &H80000000&
       Caption         =   "Informacin del Mapa"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Verdana"
          Size            =   8.25
          Charset         =   0
@@ -1056,7 +1056,7 @@ Begin VB.Form FrmMain
       TabIndex        =   107
       Top             =   6480
       Width           =   2175
-      Begin VB.CommandButton cmdNombreAuto 
+      Begin VB.CommandButton cmdNombreAuto
          Caption         =   "AutoName"
          Height          =   300
          Left            =   1150
@@ -1064,10 +1064,10 @@ Begin VB.Form FrmMain
          Top             =   6720
          Width           =   900
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "Patreon"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1083,10 +1083,10 @@ Begin VB.Form FrmMain
          Top             =   5400
          Width           =   1215
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "Solo grupos"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1102,10 +1102,10 @@ Begin VB.Form FrmMain
          Top             =   6120
          Width           =   1935
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "Sin mascotas/invocar"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1121,7 +1121,7 @@ Begin VB.Form FrmMain
          Top             =   5880
          Width           =   1935
       End
-      Begin VB.TextBox OutY 
+      Begin VB.TextBox OutY
          Alignment       =   2  'Center
          Height          =   285
          Left            =   1080
@@ -1130,7 +1130,7 @@ Begin VB.Form FrmMain
          Top             =   7200
          Width           =   495
       End
-      Begin VB.TextBox OutX 
+      Begin VB.TextBox OutX
          Alignment       =   2  'Center
          Height          =   285
          Left            =   600
@@ -1139,7 +1139,7 @@ Begin VB.Form FrmMain
          Top             =   7200
          Width           =   495
       End
-      Begin VB.TextBox OutMap 
+      Begin VB.TextBox OutMap
          Alignment       =   2  'Center
          Height          =   285
          Left            =   120
@@ -1148,7 +1148,7 @@ Begin VB.Form FrmMain
          Top             =   7200
          Width           =   495
       End
-      Begin VB.TextBox lvlMax 
+      Begin VB.TextBox lvlMax
          Alignment       =   2  'Center
          Height          =   285
          Left            =   600
@@ -1157,7 +1157,7 @@ Begin VB.Form FrmMain
          Top             =   6700
          Width           =   495
       End
-      Begin VB.TextBox lvlMin 
+      Begin VB.TextBox lvlMin
          Alignment       =   2  'Center
          Height          =   285
          Left            =   120
@@ -1166,10 +1166,10 @@ Begin VB.Form FrmMain
          Top             =   6700
          Width           =   495
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "Solo clan"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1185,10 +1185,10 @@ Begin VB.Form FrmMain
          Top             =   5400
          Width           =   1215
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "Sin Invi / ocultarse"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1204,10 +1204,10 @@ Begin VB.Form FrmMain
          Top             =   5640
          Width           =   1815
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "NoCiud"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1223,10 +1223,10 @@ Begin VB.Form FrmMain
          Top             =   5160
          Width           =   855
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "NoPKs"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1242,10 +1242,10 @@ Begin VB.Form FrmMain
          Top             =   4920
          Width           =   825
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "Newbie"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1261,10 +1261,10 @@ Begin VB.Form FrmMain
          Top             =   4920
          Width           =   1095
       End
-      Begin VB.CheckBox MapFlags 
+      Begin VB.CheckBox MapFlags
          BackColor       =   &H80000000&
          Caption         =   "Sin Magia"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1280,10 +1280,10 @@ Begin VB.Form FrmMain
          Top             =   5160
          Width           =   1095
       End
-      Begin VB.CheckBox Seguro 
+      Begin VB.CheckBox Seguro
          BackColor       =   &H80000000&
          Caption         =   "Seguro"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1298,10 +1298,10 @@ Begin VB.Form FrmMain
          Top             =   4680
          Width           =   975
       End
-      Begin VB.CheckBox invicata 
+      Begin VB.CheckBox invicata
          BackColor       =   &H80000000&
          Caption         =   "InviCata"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1316,9 +1316,9 @@ Begin VB.Form FrmMain
          Top             =   4680
          Width           =   890
       End
-      Begin VB.TextBox txtnamemapa 
+      Begin VB.TextBox txtnamemapa
          Alignment       =   2  'Center
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -1333,8 +1333,8 @@ Begin VB.Form FrmMain
          Top             =   7680
          Width           =   1935
       End
-      Begin VB.ComboBox txtMapZona 
-         BeginProperty Font 
+      Begin VB.ComboBox txtMapZona
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1351,8 +1351,8 @@ Begin VB.Form FrmMain
          Top             =   3960
          Width           =   1095
       End
-      Begin VB.ComboBox txtMapTerreno 
-         BeginProperty Font 
+      Begin VB.ComboBox txtMapTerreno
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1369,10 +1369,10 @@ Begin VB.Form FrmMain
          Top             =   4320
          Width           =   1095
       End
-      Begin VB.Frame Frame5 
+      Begin VB.Frame Frame5
          BackColor       =   &H80000000&
          Caption         =   "Luz base"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Verdana"
             Size            =   8.25
             Charset         =   0
@@ -1386,9 +1386,9 @@ Begin VB.Form FrmMain
          TabIndex        =   121
          Top             =   240
          Width           =   1935
-         Begin VB.TextBox LuzMapa 
+         Begin VB.TextBox LuzMapa
             Enabled         =   0   'False
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1403,7 +1403,7 @@ Begin VB.Form FrmMain
             Top             =   580
             Width           =   1095
          End
-         Begin VB.PictureBox Picture3 
+         Begin VB.PictureBox Picture3
             BackColor       =   &H00FFFFFF&
             Height          =   375
             Left            =   120
@@ -1413,10 +1413,10 @@ Begin VB.Form FrmMain
             Top             =   480
             Width           =   375
          End
-         Begin VB.CheckBox Check3 
+         Begin VB.CheckBox Check3
             BackColor       =   &H80000000&
             Caption         =   "Luz climatica"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1434,10 +1434,10 @@ Begin VB.Form FrmMain
             Width           =   1575
          End
       End
-      Begin VB.Frame Frame4 
+      Begin VB.Frame Frame4
          BackColor       =   &H80000000&
          Caption         =   "Audio"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Verdana"
             Size            =   8.25
             Charset         =   0
@@ -1451,9 +1451,9 @@ Begin VB.Form FrmMain
          TabIndex        =   111
          Top             =   2040
          Width           =   1935
-         Begin VB.CommandButton ProbarMidi 
+         Begin VB.CommandButton ProbarMidi
             Caption         =   "Probar"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1468,8 +1468,8 @@ Begin VB.Form FrmMain
             Top             =   370
             Width           =   855
          End
-         Begin VB.TextBox TxtMidi 
-            BeginProperty Font 
+         Begin VB.TextBox TxtMidi
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1485,9 +1485,9 @@ Begin VB.Form FrmMain
             Top             =   360
             Width           =   375
          End
-         Begin VB.CommandButton ProbarMp3 
+         Begin VB.CommandButton ProbarMp3
             Caption         =   "Probar"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1502,8 +1502,8 @@ Begin VB.Form FrmMain
             Top             =   960
             Width           =   855
          End
-         Begin VB.TextBox TxtMp3 
-            BeginProperty Font 
+         Begin VB.TextBox TxtMp3
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1519,9 +1519,9 @@ Begin VB.Form FrmMain
             Top             =   940
             Width           =   375
          End
-         Begin VB.CommandButton ProbarAmbiental 
+         Begin VB.CommandButton ProbarAmbiental
             Caption         =   "Elegir"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1536,9 +1536,9 @@ Begin VB.Form FrmMain
             Top             =   1440
             Width           =   855
          End
-         Begin VB.TextBox TxtWav 
+         Begin VB.TextBox TxtWav
             Alignment       =   2  'Center
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1554,10 +1554,10 @@ Begin VB.Form FrmMain
             Top             =   1440
             Width           =   735
          End
-         Begin VB.Label Label7 
+         Begin VB.Label Label7
             BackStyle       =   0  'Transparent
             Caption         =   "Musica Midi:"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Calibri"
                Size            =   8.25
                Charset         =   0
@@ -1572,10 +1572,10 @@ Begin VB.Form FrmMain
             Top             =   190
             Width           =   1575
          End
-         Begin VB.Label Label6 
+         Begin VB.Label Label6
             BackStyle       =   0  'Transparent
             Caption         =   "Musica MP3:"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Calibri"
                Size            =   8.25
                Charset         =   0
@@ -1590,10 +1590,10 @@ Begin VB.Form FrmMain
             Top             =   720
             Width           =   1575
          End
-         Begin VB.Label Label5 
+         Begin VB.Label Label5
             BackStyle       =   0  'Transparent
             Caption         =   "Wav Ambiental:"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Calibri"
                Size            =   8.25
                Charset         =   0
@@ -1609,10 +1609,10 @@ Begin VB.Form FrmMain
             Width           =   1575
          End
       End
-      Begin VB.Frame Frame3 
+      Begin VB.Frame Frame3
          BackColor       =   &H80000000&
          Caption         =   "Estado Climatico"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Verdana"
             Size            =   8.25
             Charset         =   0
@@ -1626,10 +1626,10 @@ Begin VB.Form FrmMain
          TabIndex        =   108
          Top             =   1320
          Width           =   1935
-         Begin VB.CheckBox niebla 
+         Begin VB.CheckBox niebla
             BackColor       =   &H80000000&
             Caption         =   "Niebla"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1646,10 +1646,10 @@ Begin VB.Form FrmMain
             Top             =   480
             Width           =   855
          End
-         Begin VB.CheckBox Check1 
+         Begin VB.CheckBox Check1
             BackColor       =   &H80000000&
             Caption         =   "Lluvia"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1666,10 +1666,10 @@ Begin VB.Form FrmMain
             Top             =   240
             Width           =   855
          End
-         Begin VB.CheckBox Check2 
+         Begin VB.CheckBox Check2
             BackColor       =   &H80000000&
             Caption         =   "Nieve"
-            BeginProperty Font 
+            BeginProperty Font
                Name            =   "Verdana"
                Size            =   8.25
                Charset         =   0
@@ -1687,10 +1687,10 @@ Begin VB.Form FrmMain
             Width           =   855
          End
       End
-      Begin VB.Label Lbl_fuera_del_mapa 
+      Begin VB.Label Lbl_fuera_del_mapa
          BackStyle       =   0  'Transparent
          Caption         =   "Afuera del mapa"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Calibri"
             Size            =   8.25
             Charset         =   0
@@ -1705,10 +1705,10 @@ Begin VB.Form FrmMain
          Top             =   7000
          Width           =   1215
       End
-      Begin VB.Label Lbl_maplvl 
+      Begin VB.Label Lbl_maplvl
          BackStyle       =   0  'Transparent
          Caption         =   "Nivel mapa (min/max)     (0 ignorar)"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Calibri"
             Size            =   8.25
             Charset         =   0
@@ -1723,10 +1723,10 @@ Begin VB.Form FrmMain
          Top             =   6500
          Width           =   1815
       End
-      Begin VB.Label Label12 
+      Begin VB.Label Label12
          BackStyle       =   0  'Transparent
          Caption         =   "Nombre del mapa"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Calibri"
             Size            =   8.25
             Charset         =   0
@@ -1741,10 +1741,10 @@ Begin VB.Form FrmMain
          Top             =   7500
          Width           =   1575
       End
-      Begin VB.Label Label11 
+      Begin VB.Label Label11
          BackColor       =   &H80000000&
          Caption         =   "Zona:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1759,10 +1759,10 @@ Begin VB.Form FrmMain
          Top             =   3960
          Width           =   495
       End
-      Begin VB.Label Label10 
+      Begin VB.Label Label10
          BackColor       =   &H80000000&
          Caption         =   "Terreno:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -1778,7 +1778,7 @@ Begin VB.Form FrmMain
          Width           =   735
       End
    End
-   Begin VB.CommandButton Command3 
+   Begin VB.CommandButton Command3
       Caption         =   "Complear"
       Height          =   375
       Left            =   22200
@@ -1786,7 +1786,7 @@ Begin VB.Form FrmMain
       Top             =   6480
       Width           =   1695
    End
-   Begin VB.PictureBox MiniMap 
+   Begin VB.PictureBox MiniMap
       AutoRedraw      =   -1  'True
       AutoSize        =   -1  'True
       BackColor       =   &H00000000&
@@ -1801,7 +1801,7 @@ Begin VB.Form FrmMain
       TabIndex        =   101
       Top             =   120
       Width           =   1500
-      Begin VB.Shape ApuntadorRadar 
+      Begin VB.Shape ApuntadorRadar
          BackColor       =   &H00FFFFFF&
          BorderColor     =   &H00FFFFFF&
          BorderStyle     =   6  'Inside Solid
@@ -1813,7 +1813,7 @@ Begin VB.Form FrmMain
          Width           =   375
       End
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   1035
       Index           =   6
       Left            =   11040
@@ -1825,7 +1825,7 @@ Begin VB.Form FrmMain
       Caption         =   "Tri&gger's (F12)"
       CapAlign        =   2
       BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -1844,7 +1844,7 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   1035
       Index           =   5
       Left            =   10080
@@ -1856,7 +1856,7 @@ Begin VB.Form FrmMain
       Caption         =   "&Objetos (F11)"
       CapAlign        =   2
       BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -1875,7 +1875,7 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   1035
       Index           =   3
       Left            =   9120
@@ -1887,7 +1887,7 @@ Begin VB.Form FrmMain
       Caption         =   "&NPC's (F8)"
       CapAlign        =   2
       BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -1906,7 +1906,7 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   1035
       Index           =   2
       Left            =   8160
@@ -1918,7 +1918,7 @@ Begin VB.Form FrmMain
       Caption         =   "&Bloqueos (F7)"
       CapAlign        =   2
       BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "MS Sans Serif"
          Size            =   8.25
          Charset         =   0
@@ -1937,7 +1937,7 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   1035
       Index           =   1
       Left            =   7200
@@ -1949,7 +1949,7 @@ Begin VB.Form FrmMain
       Caption         =   "&Translados (F6)"
       CapAlign        =   2
       BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -1967,7 +1967,7 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   1035
       Index           =   0
       Left            =   6240
@@ -1979,7 +1979,7 @@ Begin VB.Form FrmMain
       Caption         =   "&Superficie (F5)"
       CapAlign        =   2
       BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -1998,7 +1998,7 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin WorldEditor.lvButtons_H cmdQuitarFunciones 
+   Begin WorldEditor.lvButtons_H cmdQuitarFunciones
       Height          =   435
       Left            =   13920
       TabIndex        =   34
@@ -2010,7 +2010,7 @@ Begin VB.Form FrmMain
       Caption         =   "&Quitar Funciones (F4)"
       CapAlign        =   2
       BackStyle       =   2
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "MS Sans Serif"
          Size            =   8.25
          Charset         =   0
@@ -2024,13 +2024,13 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       cBack           =   12632319
    End
-   Begin VB.Timer TimAutoGuardarMapa 
+   Begin VB.Timer TimAutoGuardarMapa
       Enabled         =   0   'False
       Interval        =   40000
       Left            =   1440
       Top             =   2400
    End
-   Begin VB.PictureBox pPaneles 
+   Begin VB.PictureBox pPaneles
       Appearance      =   0  'Flat
       AutoSize        =   -1  'True
       BackColor       =   &H80000000&
@@ -2042,7 +2042,7 @@ Begin VB.Form FrmMain
       TabIndex        =   4
       Top             =   1800
       Width           =   4395
-      Begin WorldEditor.lvButtons_H cSeleccionarSuperficie 
+      Begin WorldEditor.lvButtons_H cSeleccionarSuperficie
          Height          =   735
          Left            =   2400
          TabIndex        =   69
@@ -2054,7 +2054,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Grafico"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2068,13 +2068,13 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.Timer Timer4 
+      Begin VB.Timer Timer4
          Enabled         =   0   'False
          Interval        =   600
          Left            =   1320
          Top             =   120
       End
-      Begin WorldEditor.lvButtons_H insertarParticula 
+      Begin WorldEditor.lvButtons_H insertarParticula
          Height          =   375
          Left            =   120
          TabIndex        =   96
@@ -2086,7 +2086,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Particula"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2100,14 +2100,14 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.Timer Timer2 
+      Begin VB.Timer Timer2
          Interval        =   1000
          Left            =   240
          Top             =   3120
       End
-      Begin VB.TextBox ColorLuz 
+      Begin VB.TextBox ColorLuz
          BackColor       =   &H00000000&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -2125,7 +2125,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   615
       End
-      Begin VB.PictureBox LuzColor 
+      Begin VB.PictureBox LuzColor
          BackColor       =   &H00FFFFFF&
          Height          =   375
          Left            =   600
@@ -2136,7 +2136,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   375
       End
-      Begin WorldEditor.lvButtons_H quitarparticula 
+      Begin WorldEditor.lvButtons_H quitarparticula
          Height          =   375
          Left            =   2280
          TabIndex        =   95
@@ -2148,7 +2148,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Particula"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2162,22 +2162,22 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin MSComDlg.CommonDialog CommonDialog1 
+      Begin MSComDlg.CommonDialog CommonDialog1
          Left            =   120
          Top             =   600
          _ExtentX        =   847
          _ExtentY        =   847
          _Version        =   393216
       End
-      Begin VB.Timer Timer1 
+      Begin VB.Timer Timer1
          Enabled         =   0   'False
          Interval        =   1000
          Left            =   240
          Top             =   120
       End
-      Begin VB.TextBox RangoLuz 
+      Begin VB.TextBox RangoLuz
          BackColor       =   &H00000000&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -2195,9 +2195,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   2055
       End
-      Begin VB.TextBox numerodeparticula 
+      Begin VB.TextBox numerodeparticula
          BackColor       =   &H00000000&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -2215,7 +2215,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1335
       End
-      Begin VB.PictureBox Picture5 
+      Begin VB.PictureBox Picture5
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -2224,7 +2224,7 @@ Begin VB.Form FrmMain
          Top             =   0
          Width           =   0
       End
-      Begin VB.PictureBox Picture6 
+      Begin VB.PictureBox Picture6
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -2233,7 +2233,7 @@ Begin VB.Form FrmMain
          Top             =   0
          Width           =   0
       End
-      Begin VB.PictureBox Picture7 
+      Begin VB.PictureBox Picture7
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -2242,7 +2242,7 @@ Begin VB.Form FrmMain
          Top             =   0
          Width           =   0
       End
-      Begin VB.PictureBox Picture8 
+      Begin VB.PictureBox Picture8
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -2251,7 +2251,7 @@ Begin VB.Form FrmMain
          Top             =   0
          Width           =   0
       End
-      Begin VB.PictureBox Picture9 
+      Begin VB.PictureBox Picture9
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -2260,7 +2260,7 @@ Begin VB.Form FrmMain
          Top             =   0
          Width           =   0
       End
-      Begin VB.PictureBox Picture11 
+      Begin VB.PictureBox Picture11
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -2269,7 +2269,7 @@ Begin VB.Form FrmMain
          Top             =   0
          Width           =   0
       End
-      Begin WorldEditor.lvButtons_H cAgregarFuncalAzar 
+      Begin WorldEditor.lvButtons_H cAgregarFuncalAzar
          Height          =   375
          Index           =   0
          Left            =   120
@@ -2282,7 +2282,7 @@ Begin VB.Form FrmMain
          Caption         =   "Insetar NPC's al &Azar"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2296,7 +2296,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cQuitarFunc 
+      Begin WorldEditor.lvButtons_H cQuitarFunc
          Height          =   375
          Index           =   0
          Left            =   120
@@ -2309,7 +2309,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2323,7 +2323,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cInsertarFunc 
+      Begin WorldEditor.lvButtons_H cInsertarFunc
          Height          =   735
          Index           =   0
          Left            =   2400
@@ -2336,7 +2336,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2350,7 +2350,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cAgregarFuncalAzar 
+      Begin WorldEditor.lvButtons_H cAgregarFuncalAzar
          Height          =   375
          Index           =   2
          Left            =   120
@@ -2363,7 +2363,7 @@ Begin VB.Form FrmMain
          Caption         =   "Insetar OBJ's al &Azar"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2377,7 +2377,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cQuitarFunc 
+      Begin WorldEditor.lvButtons_H cQuitarFunc
          Height          =   375
          Index           =   2
          Left            =   120
@@ -2390,7 +2390,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar OBJ's"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2404,7 +2404,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cInsertarFunc 
+      Begin WorldEditor.lvButtons_H cInsertarFunc
          Height          =   735
          Index           =   2
          Left            =   2400
@@ -2417,7 +2417,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Objetos"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2431,7 +2431,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cInsertarFunc 
+      Begin WorldEditor.lvButtons_H cInsertarFunc
          Height          =   735
          Index           =   1
          Left            =   240
@@ -2444,7 +2444,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2458,7 +2458,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cQuitarFunc 
+      Begin WorldEditor.lvButtons_H cQuitarFunc
          Height          =   375
          Index           =   1
          Left            =   120
@@ -2471,7 +2471,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2485,7 +2485,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cAgregarFuncalAzar 
+      Begin WorldEditor.lvButtons_H cAgregarFuncalAzar
          Height          =   375
          Index           =   1
          Left            =   120
@@ -2498,7 +2498,7 @@ Begin VB.Form FrmMain
          Caption         =   "Insetar NPC's al &Azar"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2512,10 +2512,10 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.ComboBox cNumFunc 
+      Begin VB.ComboBox cNumFunc
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2536,7 +2536,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   855
       End
-      Begin WorldEditor.lvButtons_H insertarLuz 
+      Begin WorldEditor.lvButtons_H insertarLuz
          Height          =   375
          Left            =   240
          TabIndex        =   93
@@ -2548,7 +2548,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Luz"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2562,7 +2562,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H QuitarLuz 
+      Begin WorldEditor.lvButtons_H QuitarLuz
          Height          =   375
          Left            =   240
          TabIndex        =   94
@@ -2574,7 +2574,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Luz"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2588,9 +2588,9 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.ComboBox cFiltro 
+      Begin VB.ComboBox cFiltro
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2608,10 +2608,10 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   3615
       End
-      Begin VB.ComboBox cCapas 
+      Begin VB.ComboBox cCapas
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2632,10 +2632,10 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   855
       End
-      Begin VB.ComboBox cCantFunc 
+      Begin VB.ComboBox cCantFunc
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2656,10 +2656,10 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1215
       End
-      Begin VB.ComboBox cGrh 
+      Begin VB.ComboBox cGrh
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2677,10 +2677,10 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1335
       End
-      Begin VB.ComboBox cCantFunc 
+      Begin VB.ComboBox cCantFunc
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2701,10 +2701,10 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1215
       End
-      Begin VB.ComboBox cCantFunc 
+      Begin VB.ComboBox cCantFunc
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2725,9 +2725,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1215
       End
-      Begin VB.ComboBox cFiltro 
+      Begin VB.ComboBox cFiltro
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2745,10 +2745,10 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   3615
       End
-      Begin VB.ComboBox cNumFunc 
+      Begin VB.ComboBox cNumFunc
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2769,9 +2769,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   855
       End
-      Begin VB.ListBox lListado 
+      Begin VB.ListBox lListado
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2793,9 +2793,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   4095
       End
-      Begin VB.ComboBox cFiltro 
+      Begin VB.ComboBox cFiltro
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2813,7 +2813,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   3615
       End
-      Begin WorldEditor.lvButtons_H cQuitarEnEstaCapa 
+      Begin WorldEditor.lvButtons_H cQuitarEnEstaCapa
          Height          =   375
          Left            =   120
          TabIndex        =   68
@@ -2825,7 +2825,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar en esta Capa"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2839,7 +2839,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cQuitarEnTodasLasCapas 
+      Begin WorldEditor.lvButtons_H cQuitarEnTodasLasCapas
          Height          =   375
          Left            =   120
          TabIndex        =   67
@@ -2851,7 +2851,7 @@ Begin VB.Form FrmMain
          Caption         =   "Quitar en &Capas 2 y 3"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2865,7 +2865,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cUnionManual 
+      Begin WorldEditor.lvButtons_H cUnionManual
          Height          =   375
          Left            =   240
          TabIndex        =   82
@@ -2877,7 +2877,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Union con Mapa Adyacente (manual)"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2891,9 +2891,9 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.ComboBox cFiltro 
+      Begin VB.ComboBox cFiltro
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2911,10 +2911,10 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   3615
       End
-      Begin VB.ComboBox cNumFunc 
+      Begin VB.ComboBox cNumFunc
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2935,7 +2935,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   855
       End
-      Begin WorldEditor.lvButtons_H cInsertarTrans 
+      Begin WorldEditor.lvButtons_H cInsertarTrans
          Height          =   375
          Left            =   240
          TabIndex        =   80
@@ -2947,7 +2947,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Translado"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2961,9 +2961,9 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.TextBox tTMapa 
+      Begin VB.TextBox tTMapa
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -2981,9 +2981,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   2900
       End
-      Begin VB.TextBox tTX 
+      Begin VB.TextBox tTX
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3001,9 +3001,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   2900
       End
-      Begin VB.TextBox tTY 
+      Begin VB.TextBox tTY
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3021,7 +3021,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   2900
       End
-      Begin WorldEditor.lvButtons_H cVerBloqueos 
+      Begin WorldEditor.lvButtons_H cVerBloqueos
          Height          =   495
          Left            =   120
          TabIndex        =   55
@@ -3033,7 +3033,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Mostrar Bloqueos"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3047,7 +3047,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cQuitarBloqueo 
+      Begin WorldEditor.lvButtons_H cQuitarBloqueo
          Height          =   975
          Left            =   120
          TabIndex        =   57
@@ -3059,7 +3059,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Bloqueos"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3073,7 +3073,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cInsertarTransOBJ 
+      Begin WorldEditor.lvButtons_H cInsertarTransOBJ
          Height          =   375
          Left            =   240
          TabIndex        =   81
@@ -3085,7 +3085,7 @@ Begin VB.Form FrmMain
          Caption         =   "Colocar automaticamente &Objeto"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3099,7 +3099,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cUnionAuto 
+      Begin WorldEditor.lvButtons_H cUnionAuto
          Height          =   375
          Left            =   240
          TabIndex        =   83
@@ -3111,7 +3111,7 @@ Begin VB.Form FrmMain
          Caption         =   "Union con Mapas &Adyacentes (auto)"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3125,7 +3125,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cQuitarTrans 
+      Begin WorldEditor.lvButtons_H cQuitarTrans
          Height          =   375
          Left            =   240
          TabIndex        =   84
@@ -3137,7 +3137,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Translados"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3151,9 +3151,9 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.ListBox lListado 
+      Begin VB.ListBox lListado
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3175,9 +3175,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   4095
       End
-      Begin VB.ListBox lListado 
+      Begin VB.ListBox lListado
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3199,9 +3199,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   4095
       End
-      Begin VB.ListBox lListado 
+      Begin VB.ListBox lListado
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3223,9 +3223,9 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   4095
       End
-      Begin VB.ListBox lListado 
+      Begin VB.ListBox lListado
          BackColor       =   &H80000012&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3246,7 +3246,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   4095
       End
-      Begin WorldEditor.lvButtons_H cInsertarBloqueo 
+      Begin WorldEditor.lvButtons_H cInsertarBloqueo
          Height          =   615
          Left            =   120
          TabIndex        =   56
@@ -3258,7 +3258,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Bloqueos"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3272,7 +3272,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cInsertarTrigger 
+      Begin WorldEditor.lvButtons_H cInsertarTrigger
          Height          =   375
          Left            =   2400
          TabIndex        =   46
@@ -3284,7 +3284,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Trigger"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3298,7 +3298,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cVerTriggers 
+      Begin WorldEditor.lvButtons_H cVerTriggers
          Height          =   375
          Left            =   120
          TabIndex        =   45
@@ -3310,7 +3310,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Mostrar Trigger's"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3324,7 +3324,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H cQuitarTrigger 
+      Begin WorldEditor.lvButtons_H cQuitarTrigger
          Height          =   375
          Left            =   120
          TabIndex        =   44
@@ -3336,7 +3336,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Trigger's"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3350,7 +3350,7 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin WorldEditor.lvButtons_H TiggerEspecial 
+      Begin WorldEditor.lvButtons_H TiggerEspecial
          Height          =   375
          Left            =   2400
          TabIndex        =   137
@@ -3362,7 +3362,7 @@ Begin VB.Form FrmMain
          Caption         =   "&Trigger Especial"
          CapAlign        =   2
          BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3376,10 +3376,10 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
-      Begin VB.ListBox ListaParticulas 
+      Begin VB.ListBox ListaParticulas
          Appearance      =   0  'Flat
          BackColor       =   &H80000001&
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   9.75
             Charset         =   0
@@ -3397,10 +3397,10 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   4335
       End
-      Begin VB.Label Label8 
+      Begin VB.Label Label8
          BackStyle       =   0  'Transparent
          Caption         =   "Si el rango es mayor a 100 la luz se convierte en redonda."
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
@@ -3416,11 +3416,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   3135
       End
-      Begin VB.Label lYver 
+      Begin VB.Label lYver
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Y vertical:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3437,11 +3437,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   735
       End
-      Begin VB.Label lXhor 
+      Begin VB.Label lXhor
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "X horizontal:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3458,11 +3458,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   900
       End
-      Begin VB.Label lMapN 
+      Begin VB.Label lMapN
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Mapa:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3479,11 +3479,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   435
       End
-      Begin VB.Label lbFiltrar 
+      Begin VB.Label lbFiltrar
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Filtrar:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3501,11 +3501,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   450
       End
-      Begin VB.Label lbCapas 
+      Begin VB.Label lbCapas
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Capa Actual:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3522,11 +3522,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   930
       End
-      Begin VB.Label lbGrh 
+      Begin VB.Label lbGrh
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Sup Actual:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3543,11 +3543,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   840
       End
-      Begin VB.Label lNumFunc 
+      Begin VB.Label lNumFunc
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Numero de NPC:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3565,11 +3565,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1170
       End
-      Begin VB.Label lCantFunc 
+      Begin VB.Label lCantFunc
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Cantidad:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3587,11 +3587,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   675
       End
-      Begin VB.Label lbFiltrar 
+      Begin VB.Label lbFiltrar
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Filtrar:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3609,11 +3609,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   450
       End
-      Begin VB.Label lNumFunc 
+      Begin VB.Label lNumFunc
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Numero de OBJ:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3631,11 +3631,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1170
       End
-      Begin VB.Label lCantFunc 
+      Begin VB.Label lCantFunc
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Cantidad:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3653,11 +3653,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   675
       End
-      Begin VB.Label lbFiltrar 
+      Begin VB.Label lbFiltrar
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Filtrar:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3675,11 +3675,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   450
       End
-      Begin VB.Label lCantFunc 
+      Begin VB.Label lCantFunc
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Cantidad:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3697,11 +3697,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   675
       End
-      Begin VB.Label lNumFunc 
+      Begin VB.Label lNumFunc
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Numero de NPC:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3719,11 +3719,11 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1170
       End
-      Begin VB.Label lbFiltrar 
+      Begin VB.Label lbFiltrar
          AutoSize        =   -1  'True
          BackColor       =   &H80000012&
          Caption         =   "Filtrar:"
-         BeginProperty Font 
+         BeginProperty Font
             Name            =   "Arial"
             Size            =   8.25
             Charset         =   0
@@ -3742,14 +3742,14 @@ Begin VB.Form FrmMain
          Width           =   450
       End
    End
-   Begin MSComDlg.CommonDialog Dialog 
+   Begin MSComDlg.CommonDialog Dialog
       Left            =   2565
       Top             =   2025
       _ExtentX        =   847
       _ExtentY        =   847
       _Version        =   393216
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   675
       Index           =   4
       Left            =   10080
@@ -3763,7 +3763,7 @@ Begin VB.Form FrmMain
       CapAlign        =   2
       BackStyle       =   3
       Shape           =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -3782,7 +3782,7 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   1035
       Index           =   7
       Left            =   12000
@@ -3794,7 +3794,7 @@ Begin VB.Form FrmMain
       Caption         =   "Particulas"
       CapAlign        =   2
       BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -3813,7 +3813,7 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin WorldEditor.lvButtons_H SelectPanel 
+   Begin WorldEditor.lvButtons_H SelectPanel
       Height          =   1035
       Index           =   8
       Left            =   12960
@@ -3825,7 +3825,7 @@ Begin VB.Form FrmMain
       Caption         =   "Luces"
       CapAlign        =   2
       BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -3844,14 +3844,14 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
-   Begin MSComDlg.CommonDialog CommonDialog2 
+   Begin MSComDlg.CommonDialog CommonDialog2
       Left            =   480
       Top             =   1800
       _ExtentX        =   847
       _ExtentY        =   847
       _Version        =   393216
    End
-   Begin WorldEditor.lvButtons_H cmdInformacionDelMapa 
+   Begin WorldEditor.lvButtons_H cmdInformacionDelMapa
       Height          =   375
       Left            =   13920
       TabIndex        =   127
@@ -3862,7 +3862,7 @@ Begin VB.Form FrmMain
       Caption         =   "&Informacin del Mapa"
       CapAlign        =   2
       BackStyle       =   2
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851}
          Name            =   "Tahoma"
          Size            =   9.75
          Charset         =   0
@@ -3876,7 +3876,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       cBack           =   -2147483633
    End
-   Begin VB.Label lblHUD 
+   Begin VB.Label lblHUD
       AutoSize        =   -1  'True
       BackStyle       =   0  'Transparent
       Caption         =   "memoria"
@@ -3886,11 +3886,11 @@ Begin VB.Form FrmMain
       Top             =   1080
       Width           =   2145
    End
-   Begin VB.Label Label16 
+   Begin VB.Label Label16
       Alignment       =   2  'Center
       BackColor       =   &H80000000&
       Caption         =   "Mapa"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "MS Sans Serif"
          Size            =   18
          Charset         =   0
@@ -3905,7 +3905,7 @@ Begin VB.Form FrmMain
       Top             =   120
       Width           =   1215
    End
-   Begin VB.Label Label15 
+   Begin VB.Label Label15
       Alignment       =   2  'Center
       BackColor       =   &H80000000&
       Caption         =   "Label15"
@@ -3916,7 +3916,7 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   855
    End
-   Begin VB.Label Label4 
+   Begin VB.Label Label4
       Caption         =   "Label1"
       Height          =   255
       Left            =   22320
@@ -3924,7 +3924,7 @@ Begin VB.Form FrmMain
       Top             =   6120
       Width           =   1335
    End
-   Begin VB.Label Label3 
+   Begin VB.Label Label3
       Caption         =   "Label1"
       Height          =   255
       Left            =   22320
@@ -3932,7 +3932,7 @@ Begin VB.Form FrmMain
       Top             =   5880
       Width           =   1335
    End
-   Begin VB.Label Label2 
+   Begin VB.Label Label2
       Caption         =   "Label1"
       Height          =   255
       Left            =   22320
@@ -3940,7 +3940,7 @@ Begin VB.Form FrmMain
       Top             =   5640
       Width           =   1335
    End
-   Begin VB.Label Label1 
+   Begin VB.Label Label1
       Caption         =   "Label1"
       Height          =   255
       Left            =   22320
@@ -3948,11 +3948,11 @@ Begin VB.Form FrmMain
       Top             =   5400
       Width           =   1335
    End
-   Begin VB.Label POSX 
+   Begin VB.Label POSX
       Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "Label1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Verdana"
          Size            =   14.25
          Charset         =   0
@@ -3968,7 +3968,7 @@ Begin VB.Form FrmMain
       Top             =   1320
       Width           =   2895
    End
-   Begin VB.Shape MainViewShp 
+   Begin VB.Shape MainViewShp
       BackColor       =   &H000000FF&
       BorderColor     =   &H00C0C0C0&
       FillColor       =   &H00C0E0FF&
@@ -3977,11 +3977,11 @@ Begin VB.Form FrmMain
       Top             =   1440
       Width           =   11325
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -3998,11 +3998,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4019,11 +4019,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4040,11 +4040,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4061,11 +4061,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4082,12 +4082,12 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BackColor       =   &H00C0FFC0&
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4104,11 +4104,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4125,11 +4125,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4146,11 +4146,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4167,11 +4167,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4188,11 +4188,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4209,11 +4209,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4230,11 +4230,11 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Label MapPest 
+   Begin VB.Label MapPest
       Alignment       =   2  'Center
       BorderStyle     =   1  'Fixed Single
       Caption         =   "Mapa1"
-      BeginProperty Font 
+      BeginProperty Font
          Name            =   "Arial"
          Size            =   8.25
          Charset         =   0
@@ -4251,406 +4251,406 @@ Begin VB.Form FrmMain
       Visible         =   0   'False
       Width           =   750
    End
-   Begin VB.Menu FileMnu 
+   Begin VB.Menu FileMnu
       Caption         =   "&Archivo"
-      Begin VB.Menu mnuNuevoMapa 
+      Begin VB.Menu mnuNuevoMapa
          Caption         =   "&Nuevo Mapa"
          Shortcut        =   ^N
       End
-      Begin VB.Menu mnuAbrirMapa 
+      Begin VB.Menu mnuAbrirMapa
          Caption         =   "&Abrir Mapa"
          Shortcut        =   ^A
       End
-      Begin VB.Menu mnuAbrirMapaLong 
+      Begin VB.Menu mnuAbrirMapaLong
          Caption         =   "&Abrir Mapa Long"
          Enabled         =   0   'False
          Visible         =   0   'False
       End
-      Begin VB.Menu mnuReAbrirMapa 
+      Begin VB.Menu mnuReAbrirMapa
          Caption         =   "&Re-Abrir Mapa"
       End
-      Begin VB.Menu mnuArchivoLine3 
+      Begin VB.Menu mnuArchivoLine3
          Caption         =   "-"
       End
-      Begin VB.Menu render_mapa 
+      Begin VB.Menu render_mapa
          Caption         =   "Haracin Tools"
       End
-      Begin VB.Menu mnuGuardarMapa 
+      Begin VB.Menu mnuGuardarMapa
          Caption         =   "&Guardar Mapa"
          Shortcut        =   ^G
       End
-      Begin VB.Menu mnuGuardarMapaComo 
+      Begin VB.Menu mnuGuardarMapaComo
          Caption         =   "Guardar Mapa &como..."
       End
-      Begin VB.Menu mnuSalir 
+      Begin VB.Menu mnuSalir
          Caption         =   "&Salir"
       End
    End
-   Begin VB.Menu mnuEdicion 
+   Begin VB.Menu mnuEdicion
       Caption         =   "&Edicion"
-      Begin VB.Menu mnuCortar 
+      Begin VB.Menu mnuCortar
          Caption         =   "C&ortar Seleccin"
          Shortcut        =   ^X
       End
-      Begin VB.Menu mnuCopiar 
+      Begin VB.Menu mnuCopiar
          Caption         =   "&Copiar Seleccin"
          Shortcut        =   ^C
       End
-      Begin VB.Menu mnuPegar 
+      Begin VB.Menu mnuPegar
          Caption         =   "&Pegar Seleccin"
          Shortcut        =   ^V
       End
-      Begin VB.Menu mnuPegarCasa 
+      Begin VB.Menu mnuPegarCasa
          Caption         =   "&Pegar House"
          Shortcut        =   ^H
       End
-      Begin VB.Menu mnuBloquearS 
+      Begin VB.Menu mnuBloquearS
          Caption         =   "&Bloquear Seleccin"
          Shortcut        =   ^B
       End
-      Begin VB.Menu mnuRealizarOperacion 
+      Begin VB.Menu mnuRealizarOperacion
          Caption         =   "&Realizar Operacin en Seleccin"
          Shortcut        =   ^D
       End
-      Begin VB.Menu mnuDeshacerPegado 
+      Begin VB.Menu mnuDeshacerPegado
          Caption         =   "Deshacer P&egado de Seleccin"
          Shortcut        =   ^S
       End
-      Begin VB.Menu mnuLineEdicion0 
+      Begin VB.Menu mnuLineEdicion0
          Caption         =   "-"
       End
-      Begin VB.Menu mnuDeshacer 
+      Begin VB.Menu mnuDeshacer
          Caption         =   "&Deshacer"
          Shortcut        =   ^Z
       End
-      Begin VB.Menu mnuUtilizarDeshacer 
+      Begin VB.Menu mnuUtilizarDeshacer
          Caption         =   "&Utilizar Deshacer"
          Checked         =   -1  'True
       End
-      Begin VB.Menu mnuInfoMap 
+      Begin VB.Menu mnuInfoMap
          Caption         =   "&Informacin del Mapa"
       End
-      Begin VB.Menu mnuLineEdicion1 
+      Begin VB.Menu mnuLineEdicion1
          Caption         =   "-"
       End
-      Begin VB.Menu mnuInsertar 
+      Begin VB.Menu mnuInsertar
          Caption         =   "&Insertar"
-         Begin VB.Menu Npcalazarpormapa 
+         Begin VB.Menu Npcalazarpormapa
             Caption         =   "&Npc al azar por mapa"
          End
-         Begin VB.Menu mnuInsertarTransladosAdyasentes 
+         Begin VB.Menu mnuInsertarTransladosAdyasentes
             Caption         =   "&Translados a Mapas Adyasentes"
          End
-         Begin VB.Menu mnuInsertarSuperficieAlAzar 
+         Begin VB.Menu mnuInsertarSuperficieAlAzar
             Caption         =   "Superficie al &Azar"
          End
-         Begin VB.Menu mnuInsertarSuperficieEnBordes 
+         Begin VB.Menu mnuInsertarSuperficieEnBordes
             Caption         =   "Superficie en los &Bordes del Mapa"
          End
-         Begin VB.Menu mnuInsertarSuperficieEnTodo 
+         Begin VB.Menu mnuInsertarSuperficieEnTodo
             Caption         =   "Superficie en Todo el Mapa"
          End
-         Begin VB.Menu mnuBloquearBordes 
+         Begin VB.Menu mnuBloquearBordes
             Caption         =   "Bloqueo en &Bordes del Mapa"
          End
-         Begin VB.Menu mnuBloquearMapa 
+         Begin VB.Menu mnuBloquearMapa
             Caption         =   "Bloqueo en &Todo el Mapa"
          End
       End
-      Begin VB.Menu mnuQuitar 
+      Begin VB.Menu mnuQuitar
          Caption         =   "&Quitar"
-         Begin VB.Menu Todas_las_Particulas 
+         Begin VB.Menu Todas_las_Particulas
             Caption         =   "Todas las Particulas"
          End
-         Begin VB.Menu Todas_las_luces 
+         Begin VB.Menu Todas_las_luces
             Caption         =   "Todas las luces"
          End
-         Begin VB.Menu mnuQuitarTranslados 
+         Begin VB.Menu mnuQuitarTranslados
             Caption         =   "Todos los &Translados"
          End
-         Begin VB.Menu mnuQuitarBloqueos 
+         Begin VB.Menu mnuQuitarBloqueos
             Caption         =   "Todos los &Bloqueos"
          End
-         Begin VB.Menu mnuQuitarNPCs 
+         Begin VB.Menu mnuQuitarNPCs
             Caption         =   "Todos los &NPC's"
          End
-         Begin VB.Menu mnuQuitarNPCsHostiles 
+         Begin VB.Menu mnuQuitarNPCsHostiles
             Caption         =   "Todos los NPC's &Hostiles"
          End
-         Begin VB.Menu mnuQuitarObjetos 
+         Begin VB.Menu mnuQuitarObjetos
             Caption         =   "Todos los &Objetos"
          End
-         Begin VB.Menu mnuQuitarTriggers 
+         Begin VB.Menu mnuQuitarTriggers
             Caption         =   "Todos los Tri&gger's"
          End
-         Begin VB.Menu mnuQuitarSuperficieBordes 
+         Begin VB.Menu mnuQuitarSuperficieBordes
             Caption         =   "Superficie de los B&ordes"
          End
-         Begin VB.Menu mnuQuitarSuperficieDeCapa 
+         Begin VB.Menu mnuQuitarSuperficieDeCapa
             Caption         =   "Superficie de la &Capa Seleccionada"
          End
-         Begin VB.Menu mnuLineEdicion2 
+         Begin VB.Menu mnuLineEdicion2
             Caption         =   "-"
          End
-         Begin VB.Menu mnuQuitarTODO 
+         Begin VB.Menu mnuQuitarTODO
             Caption         =   "TODO"
          End
       End
-      Begin VB.Menu mnuLineEdicion3 
+      Begin VB.Menu mnuLineEdicion3
          Caption         =   "-"
       End
-      Begin VB.Menu mnuFunciones 
+      Begin VB.Menu mnuFunciones
          Caption         =   "&Funciones"
-         Begin VB.Menu mnuQuitarFunciones 
+         Begin VB.Menu mnuQuitarFunciones
             Caption         =   "&Quitar Funciones"
             Shortcut        =   {F4}
          End
-         Begin VB.Menu mnuAutoQuitarFunciones 
+         Begin VB.Menu mnuAutoQuitarFunciones
             Caption         =   "Auto-&Quitar Funciones"
             Checked         =   -1  'True
          End
       End
-      Begin VB.Menu mnuConfigAvanzada 
+      Begin VB.Menu mnuConfigAvanzada
          Caption         =   "Configuracin A&vanzada de Superficie"
       End
-      Begin VB.Menu mnuLineEdicion4 
+      Begin VB.Menu mnuLineEdicion4
          Caption         =   "-"
       End
-      Begin VB.Menu mnuAutoCompletarSuperficies 
+      Begin VB.Menu mnuAutoCompletarSuperficies
          Caption         =   "Auto-Completar &Superficies"
       End
-      Begin VB.Menu mnuAutoCapturarSuperficie 
+      Begin VB.Menu mnuAutoCapturarSuperficie
          Caption         =   "Auto-C&apturar informacin de la Superficie"
          Checked         =   -1  'True
       End
-      Begin VB.Menu mnuAutoCapturarTranslados 
+      Begin VB.Menu mnuAutoCapturarTranslados
          Caption         =   "Auto-&Capturar informacin de los Translados"
          Checked         =   -1  'True
       End
-      Begin VB.Menu mnuAutoGuardarMapas 
+      Begin VB.Menu mnuAutoGuardarMapas
          Caption         =   "Configuracin de Auto-&Guardar Mapas"
       End
    End
-   Begin VB.Menu mnuVer 
+   Begin VB.Menu mnuVer
       Caption         =   "&Ver"
-      Begin VB.Menu mnuCapas 
+      Begin VB.Menu mnuCapas
          Caption         =   "...&Capas"
-         Begin VB.Menu mnuVerCapa1 
+         Begin VB.Menu mnuVerCapa1
             Caption         =   "Capa &1 (Piso)"
             Checked         =   -1  'True
          End
-         Begin VB.Menu mnuVerCapa2 
+         Begin VB.Menu mnuVerCapa2
             Caption         =   "Capa &2 (costas, etc)"
             Checked         =   -1  'True
          End
-         Begin VB.Menu mnuVerCapa3 
+         Begin VB.Menu mnuVerCapa3
             Caption         =   "Capa &3 (arboles, etc)"
             Checked         =   -1  'True
          End
-         Begin VB.Menu mnuVerCapa4 
+         Begin VB.Menu mnuVerCapa4
             Caption         =   "Capa &4 (techos, etc)"
          End
       End
-      Begin VB.Menu mnuVerTranslados 
+      Begin VB.Menu mnuVerTranslados
          Caption         =   "...&Translados"
       End
-      Begin VB.Menu mnuVerBloqueos 
+      Begin VB.Menu mnuVerBloqueos
          Caption         =   "...&Bloqueos"
       End
-      Begin VB.Menu mnuVerNPCs 
+      Begin VB.Menu mnuVerNPCs
          Caption         =   "...&NPC's"
       End
-      Begin VB.Menu mnuVerObjetos 
+      Begin VB.Menu mnuVerObjetos
          Caption         =   "...&Objetos"
       End
-      Begin VB.Menu mnuVerTriggers 
+      Begin VB.Menu mnuVerTriggers
          Caption         =   "...Tri&gger's"
       End
-      Begin VB.Menu mnuVerMarco 
+      Begin VB.Menu mnuVerMarco
          Caption         =   "...Marco"
       End
-      Begin VB.Menu mnuVerGrilla 
+      Begin VB.Menu mnuVerGrilla
          Caption         =   "...Gri&lla"
       End
-      Begin VB.Menu mnuVerLuces 
+      Begin VB.Menu mnuVerLuces
          Caption         =   "...Luces"
       End
-      Begin VB.Menu mnuVerParticulas 
+      Begin VB.Menu mnuVerParticulas
          Caption         =   "...Particulas"
       End
-      Begin VB.Menu mnuVerAutomatico 
+      Begin VB.Menu mnuVerAutomatico
          Caption         =   "Control &Automaticamente"
          Checked         =   -1  'True
       End
    End
-   Begin VB.Menu mnuPaneles 
+   Begin VB.Menu mnuPaneles
       Caption         =   "&Paneles"
-      Begin VB.Menu mnuSuperficie 
+      Begin VB.Menu mnuSuperficie
          Caption         =   "&Superficie"
          Shortcut        =   {F5}
       End
-      Begin VB.Menu mnuTranslados 
+      Begin VB.Menu mnuTranslados
          Caption         =   "&Translados"
          Shortcut        =   {F6}
       End
-      Begin VB.Menu mnuBloquear 
+      Begin VB.Menu mnuBloquear
          Caption         =   "&Bloquear"
          Shortcut        =   {F7}
       End
-      Begin VB.Menu mnuNPCs 
+      Begin VB.Menu mnuNPCs
          Caption         =   "&NPC's"
          Shortcut        =   {F8}
       End
-      Begin VB.Menu mnuNPCsHostiles 
+      Begin VB.Menu mnuNPCsHostiles
          Caption         =   "NPC's &Hostiles"
          Shortcut        =   {F9}
          Visible         =   0   'False
       End
-      Begin VB.Menu mnuObjetos 
+      Begin VB.Menu mnuObjetos
          Caption         =   "&Objetos"
          Shortcut        =   {F11}
       End
-      Begin VB.Menu mnuTriggers 
+      Begin VB.Menu mnuTriggers
          Caption         =   "Tri&gger's"
          Shortcut        =   {F12}
       End
-      Begin VB.Menu mnuQSuperficie 
+      Begin VB.Menu mnuQSuperficie
          Caption         =   "Ocultar Superficie"
          Shortcut        =   +{F5}
       End
-      Begin VB.Menu mnuQTranslados 
+      Begin VB.Menu mnuQTranslados
          Caption         =   "Ocultar Translados"
          Shortcut        =   +{F6}
       End
-      Begin VB.Menu mnuQBloquear 
+      Begin VB.Menu mnuQBloquear
          Caption         =   "Ocultar Bloquear"
          Shortcut        =   +{F7}
       End
-      Begin VB.Menu mnuQNPCs 
+      Begin VB.Menu mnuQNPCs
          Caption         =   "Ocultar NPC's"
          Shortcut        =   +{F8}
       End
-      Begin VB.Menu mnuQNPCsHostiles 
+      Begin VB.Menu mnuQNPCsHostiles
          Caption         =   "Ocultar NPC's Hostiles"
          Shortcut        =   +{F9}
          Visible         =   0   'False
       End
-      Begin VB.Menu mnuQObjetos 
+      Begin VB.Menu mnuQObjetos
          Caption         =   "Ocultar Objetos"
          Shortcut        =   +{F11}
       End
-      Begin VB.Menu mnuQTriggers 
+      Begin VB.Menu mnuQTriggers
          Caption         =   "Ocultar Trigger's"
          Shortcut        =   +{F12}
       End
    End
-   Begin VB.Menu mnuOpciones 
+   Begin VB.Menu mnuOpciones
       Caption         =   "&Opciones"
-      Begin VB.Menu mnuInformes 
+      Begin VB.Menu mnuInformes
          Caption         =   "&Informes"
       End
-      Begin VB.Menu mnuModoCaminata 
+      Begin VB.Menu mnuModoCaminata
          Caption         =   "Modalidad &Caminata"
       End
-      Begin VB.Menu mnuOptimizar 
+      Begin VB.Menu mnuOptimizar
          Caption         =   "Optimi&zar Mapa"
          Shortcut        =   ^O
       End
-      Begin VB.Menu mnuEditarIndices 
+      Begin VB.Menu mnuEditarIndices
          Caption         =   "Editar Indices.ini"
       End
-      Begin VB.Menu mnuActualizarIndices 
+      Begin VB.Menu mnuActualizarIndices
          Caption         =   "Actualizar ndices..."
       End
-      Begin VB.Menu mnuExportarIndiceSQLite 
+      Begin VB.Menu mnuExportarIndiceSQLite
          Caption         =   "Exportar indice SQLite de mapas"
       End
    End
-   Begin VB.Menu mnuObjSc 
+   Begin VB.Menu mnuObjSc
       Caption         =   "mnuObjSc"
       Visible         =   0   'False
-      Begin VB.Menu mnuConfigObjTrans 
+      Begin VB.Menu mnuConfigObjTrans
          Caption         =   "&Utilizar como Objeto de Translados"
       End
    End
-   Begin VB.Menu ladder 
+   Begin VB.Menu ladder
       Caption         =   "AO 20"
-      Begin VB.Menu minimapSave 
+      Begin VB.Menu minimapSave
          Caption         =   "Guardar MiniMap"
       End
-      Begin VB.Menu SaveAllMiniMap 
+      Begin VB.Menu SaveAllMiniMap
          Caption         =   "Save All MiniMap"
       End
-      Begin VB.Menu Stopminimap 
+      Begin VB.Menu Stopminimap
          Caption         =   "Stop Save All MiniMap"
       End
-      Begin VB.Menu openminimap 
+      Begin VB.Menu openminimap
          Caption         =   "Abrir Mapa del mundo"
       End
-      Begin VB.Menu borrarnegros 
+      Begin VB.Menu borrarnegros
          Caption         =   "Borrar bordes negros"
       End
-      Begin VB.Menu abrirmapn 
+      Begin VB.Menu abrirmapn
          Caption         =   "Abrir mapa Nro"
       End
-      Begin VB.Menu vergraficoslistado 
+      Begin VB.Menu vergraficoslistado
          Caption         =   "Ver Grficos"
       End
-      Begin VB.Menu Ambientacones 
+      Begin VB.Menu Ambientacones
          Caption         =   "Ambientaciones"
       End
-      Begin VB.Menu copyborder 
+      Begin VB.Menu copyborder
          Caption         =   "Copiar Bordes Manual"
       End
-      Begin VB.Menu copyauto 
+      Begin VB.Menu copyauto
          Caption         =   "Copiar Bordes Aut."
       End
-      Begin VB.Menu desptranslados 
+      Begin VB.Menu desptranslados
          Caption         =   "Desplazar Translados"
       End
    End
-   Begin VB.Menu MiniMap_ 
+   Begin VB.Menu MiniMap_
       Caption         =   "MiniMap"
-      Begin VB.Menu MiniMap_Npcs 
+      Begin VB.Menu MiniMap_Npcs
          Caption         =   "Npcs"
       End
-      Begin VB.Menu MiniMap_objetos 
+      Begin VB.Menu MiniMap_objetos
          Caption         =   "Objetos"
       End
-      Begin VB.Menu MiniMap_Bloqueos 
+      Begin VB.Menu MiniMap_Bloqueos
          Caption         =   "Bloqueos"
       End
-      Begin VB.Menu MiniMap_particulas 
+      Begin VB.Menu MiniMap_particulas
          Caption         =   "Particulas"
       End
-      Begin VB.Menu MiniMap_ndemapa 
+      Begin VB.Menu MiniMap_ndemapa
          Caption         =   "Nro de mapa"
       End
-      Begin VB.Menu Dibujarmini 
+      Begin VB.Menu Dibujarmini
          Caption         =   "Dibujar"
       End
    End
-   Begin VB.Menu mapppear 
+   Begin VB.Menu mapppear
       Caption         =   "Heramientas VisoWE"
-      Begin VB.Menu Autoreparar 
+      Begin VB.Menu Autoreparar
          Caption         =   "Herramientas para Autoreparar"
       End
-      Begin VB.Menu ins_ladder 
+      Begin VB.Menu ins_ladder
          Caption         =   "Insertar"
-         Begin VB.Menu objalazar 
+         Begin VB.Menu objalazar
             Caption         =   "Objeto al Azar"
          End
-         Begin VB.Menu arbolazar 
+         Begin VB.Menu arbolazar
             Caption         =   "Arboles al azar"
          End
       End
-      Begin VB.Menu blqq 
+      Begin VB.Menu blqq
          Caption         =   "Bloquear"
-         Begin VB.Menu blqspaciosvacios 
+         Begin VB.Menu blqspaciosvacios
             Caption         =   "Espacios vacios"
          End
       End
-      Begin VB.Menu BloquesOpen 
+      Begin VB.Menu BloquesOpen
          Caption         =   "Bloques"
       End
    End
@@ -4949,10 +4949,8 @@ arena_Click_Err:
 End Sub
 
 Private Sub Autoreparar_Click()
-100     AutoReparacion.TxtNroGRH.Text = FrmMain.cGrh.Text
-102     AutoReparacion.TxtAgregar.Text = FrmMain.cGrh.Text
-104     AutoReparacion.txtGrh3bloq.Text = FrmMain.cGrh.Text
-106     AutoReparacion.Show
+100     AutoReparacion.TxtAgregar.Text = FrmMain.cGrh.Text
+102     AutoReparacion.Show
 
 End Sub
 

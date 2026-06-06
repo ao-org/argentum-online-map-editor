@@ -1,6 +1,16 @@
 VERSION 5.00
-Begin VB.Form AutoReparacion 
+Begin VB.Form AutoReparacion
    Caption         =   "Autoreparacion de mapas"
+   ClientHeight    =   9600
+   ClientLeft      =   20160
+   ClientTop       =   8460
+   ClientWidth     =   5200
+   LinkTopic       =   "Form4"
+   ScaleHeight     =   9600
+   ScaleWidth      =   5200
+   Begin VB.Frame Frame1
+      Caption         =   "Autograbar bloqueos (azul = GRH)"
+      Height          =   9255
    ClientHeight    =   8280
    ClientLeft      =   20160
    ClientTop       =   8460
@@ -38,228 +48,122 @@ Begin VB.Form AutoReparacion
       Caption         =   "Gaficos con bloqueos en X-1 X X+1 Y"
       Height          =   2295
       Left            =   120
-      TabIndex        =   9
-      Top             =   2520
-      Width           =   4575
-      Begin VB.PictureBox Bloq3 
-         AutoSize        =   -1  'True
-         Height          =   1980
-         Left            =   2400
-         Picture         =   "AutoReparacion.frx":0000
-         ScaleHeight     =   1920
-         ScaleWidth      =   1920
-         TabIndex        =   13
-         TabStop         =   0   'False
-         Top             =   240
-         Width           =   1980
-      End
-      Begin VB.TextBox txtGrh3bloq 
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   480
-         TabIndex        =   12
-         Text            =   "1"
-         Top             =   840
-         Width           =   1215
-      End
-      Begin VB.CommandButton cmdAgregar 
-         Caption         =   "Agregar"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   360
-         Left            =   240
-         TabIndex        =   11
-         Top             =   360
-         Width           =   1455
-      End
-      Begin VB.CommandButton cmdEliminar 
-         Caption         =   "Eliminar"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   360
-         Left            =   240
-         TabIndex        =   10
-         Top             =   1320
-         Width           =   1455
-      End
-   End
-   Begin VB.Frame FraGraficosCon 
-      Caption         =   "Graficos con bloqueo en X Y"
-      Height          =   2295
-      Left            =   120
-      TabIndex        =   5
-      Top             =   120
-      Width           =   4575
-      Begin VB.PictureBox bloq1 
-         AutoSize        =   -1  'True
-         Height          =   1980
-         Left            =   2400
-         Picture         =   "AutoReparacion.frx":C044
-         ScaleHeight     =   1920
-         ScaleWidth      =   1920
-         TabIndex        =   14
-         TabStop         =   0   'False
-         Top             =   240
-         Width           =   1980
-      End
-      Begin VB.CommandButton cmdEliminarGRH 
-         Caption         =   "Eliminar GRH"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   240
-         TabIndex        =   8
-         Top             =   1320
-         Width           =   1455
-      End
-      Begin VB.TextBox TxtAgregar 
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   480
-         TabIndex        =   7
-         Text            =   "1"
-         Top             =   840
-         Width           =   1215
-      End
-      Begin VB.CommandButton cmdAgregarGHR 
-         Caption         =   "Agregar GHR"
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   240
-         TabIndex        =   6
-         Top             =   360
-         Width           =   1455
-      End
-   End
-   Begin VB.TextBox TxtNroGRH 
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
-      Left            =   600
-      TabIndex        =   2
-      Top             =   5640
-      Width           =   1215
-   End
-   Begin WorldEditor.lvButtons_H cmdCerrar 
-      Height          =   495
-      Left            =   1200
       TabIndex        =   0
-      Top             =   6240
-      Width           =   2175
-      _ExtentX        =   3836
-      _ExtentY        =   873
-      Caption         =   "&Cerrar"
-      CapAlign        =   2
-      BackStyle       =   2
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      cGradient       =   0
-      Mode            =   0
-      Value           =   0   'False
-      cBack           =   -2147483633
-   End
-   Begin VB.Label lblPNG 
-      BackStyle       =   0  'Transparent
-      BorderStyle     =   1  'Fixed Single
-      Caption         =   "?"
-      BeginProperty Font 
-         Name            =   "Arial"
-         Size            =   12
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   375
-      Left            =   3120
-      TabIndex        =   4
-      Top             =   5640
-      Width           =   1575
-   End
-   Begin VB.Label LvlCorresponde 
-      Caption         =   "Ese GRH corresponde al Grafico"
-      Height          =   255
-      Left            =   2400
-      TabIndex        =   3
-      Top             =   5280
-      Width           =   2415
-   End
-   Begin VB.Label LblGRH 
-      Caption         =   "Nro de grh a bucar en los grafico"
-      BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   255
-      Left            =   120
-      TabIndex        =   1
-      Top             =   5280
-      Width           =   2175
+      Top             =   120
+      Width           =   4935
+      Begin VB.TextBox TxtAgregar
+         BeginProperty Font
+            Name            =   "MS Sans Serif"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   120
+         TabIndex        =   1
+         Text            =   "1"
+         Top             =   7920
+         Width           =   1215
+      End
+      Begin VB.CommandButton Command1
+         Caption         =   "Grabar patron"
+         Height          =   360
+         Left            =   120
+         TabIndex        =   7
+         Top             =   8880
+         Width           =   4695
+      End
+      Begin VB.CommandButton cmdBloqAll
+         Caption         =   "X"
+         Height          =   255
+         Left            =   3000
+         TabIndex        =   6
+         Top             =   8160
+         Width           =   255
+      End
+      Begin VB.CheckBox chkBloqSide
+         BackColor       =   &H80000000&
+         Caption         =   "N"
+         Height          =   255
+         Index           =   2
+         Left            =   3000
+         TabIndex        =   5
+         Top             =   7800
+         Value           =   1  'Checked
+         Width           =   495
+      End
+      Begin VB.CheckBox chkBloqSide
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H80000000&
+         Caption         =   "O"
+         Height          =   255
+         Index           =   1
+         Left            =   2400
+         TabIndex        =   4
+         Top             =   8160
+         Value           =   1  'Checked
+         Width           =   495
+      End
+      Begin VB.CheckBox chkBloqSide
+         BackColor       =   &H80000000&
+         Caption         =   "S"
+         Height          =   255
+         Index           =   0
+         Left            =   3000
+         TabIndex        =   3
+         Top             =   8520
+         Value           =   1  'Checked
+         Width           =   495
+      End
+      Begin VB.CheckBox chkBloqSide
+         BackColor       =   &H80000000&
+         Caption         =   "E"
+         Height          =   255
+         Index           =   3
+         Left            =   3360
+         TabIndex        =   2
+         Top             =   8160
+         Value           =   1  'Checked
+         Width           =   495
+      End
+      Begin VB.PictureBox GRHBloq
+         Height          =   7260
+         Left            =   240
+         ScaleHeight     =   7200
+         ScaleWidth      =   4395
+         TabIndex        =   8
+         TabStop         =   0   'False
+         Top             =   360
+         Width           =   4455
+      End
+      Begin VB.Label lblSelectedBlock
+         Caption         =   "Bloqueo seleccionado: X,Y"
+         Height          =   255
+         Left            =   1560
+         TabIndex        =   10
+         Top             =   7920
+         Width           =   2415
+      End
+      Begin VB.Label LblGRH
+         Caption         =   "GRH"
+         BeginProperty Font
+            Name            =   "MS Sans Serif"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   120
+         TabIndex        =   9
+         Top             =   7680
+         Width           =   1215
+      End
    End
 End
 Attribute VB_Name = "AutoReparacion"
@@ -271,224 +175,95 @@ Attribute VB_Exposed = False
 Private Const BLOQ_EDITOR_CELL_SIZE As Long = 32
 Private Const BLOQ_EDITOR_MIN_OFFSET As Long = -4
 Private Const BLOQ_EDITOR_MAX_OFFSET As Long = 4
+Private Const BLOQ_EDITOR_MIN_OFFSET_Y As Long = -4
+Private Const BLOQ_EDITOR_MAX_OFFSET_Y As Long = 5
+Private Const BLOQ_DEFAULT_MASK As Byte = &HF
 
-Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET) As Boolean
+Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y) As Byte
 Private mCurrentPreviewGrh As Long
 Private mPreviewOffsetX As Long
 Private mPreviewOffsetY As Long
 Private mPreviewWidth As Long
 Private mPreviewHeight As Long
 Private mLoadingPattern As Boolean
+Private mSelectedRelX As Long
+Private mSelectedRelY As Long
+Private mUpdatingBlockSide As Boolean
 
 
-Private Sub cmdAgregar_Click()
 
-        Dim iniFilePath   As String
 
-        Dim grhNumber     As Long
 
-        Dim fileContent   As String
 
-        Dim newContent    As String
-
-        Dim fileNumber    As Integer
-
-        Dim Index         As Long
-
-        Dim agregarNumero As Boolean
-
-100     iniFilePath = App.Path & "\..\WE2024\BloqEnXYEspeciales.ini"
-102     grhNumber = txtGrh3bloq.Text
-
-        ' Verificar si el archivo INI existe
-104     If Dir(iniFilePath) <> "" Then
-            ' Leer el contenido del archivo INI
-106         fileNumber = FreeFile
-108         Open iniFilePath For Input As #fileNumber
-110         fileContent = Input$(LOF(fileNumber), fileNumber)
-112         Close #fileNumber
-            ' Verificar si el número ya existe en el archivo
-114         Index = InStr(1, fileContent, "Valores=")
-
-116         If Index > 0 Then
-
-                ' Verificar si el número ya existe en la línea "Valores="
-118             If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
-120                 MsgBox "El número ya existe en el archivo BloqEnXYEspeciales."
-                    Exit Sub
-                Else
-                    ' Pedir confirmación para agregar el número
-122                 agregarNumero = MsgBox("El número no existe en el archivo BloqEnXYEspeciales. ¿Deseas agregarlo?", vbYesNo) = vbYes
-
-124                 If agregarNumero Then
-                        ' Construir el nuevo contenido con el número agregado
-126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
-                        ' Abrir el archivo INI para escritura y sobrescribir su contenido
-128                     fileNumber = FreeFile
-130                     Open iniFilePath For Output As #fileNumber
-132                     Print #fileNumber, newContent
-134                     Close #fileNumber
-136                     MsgBox "Se agregó el número al archivo INI."
-
-                    End If
-
-                End If
-
-            Else
-138             MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
-
-            End If
-
-        Else
-140         MsgBox "El archivo INI no existe."
-
-        End If
-
-142     Unload Me
-
-End Sub
-
-Private Sub cmdAgregarGHR_Click()
-
-        Dim iniFilePath   As String
-
-        Dim grhNumber     As Long
-
-        Dim fileContent   As String
-
-        Dim newContent    As String
-
-        Dim fileNumber    As Integer
-
-        Dim Index         As Long
-
-        Dim agregarNumero As Boolean
-
-100     iniFilePath = App.Path & "\..\WE2024\BloqEnXY.ini"
-102     grhNumber = TxtAgregar.Text
-
-        ' Verificar si el archivo INI existe
-104     If Dir(iniFilePath) <> "" Then
-            ' Leer el contenido del archivo INI
-106         fileNumber = FreeFile
-108         Open iniFilePath For Input As #fileNumber
-110         fileContent = Input$(LOF(fileNumber), fileNumber)
-112         Close #fileNumber
-            ' Verificar si el número ya existe en el archivo
-114         Index = InStr(1, fileContent, "Valores=")
-
-116         If Index > 0 Then
-
-                ' Verificar si el número ya existe en la línea "Valores="
-118             If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
-120                 MsgBox "El número " & TxtAgregar.Text & " ya existe en el archivo BloqEnXY.ini."
-                    Exit Sub
-                Else
-                    ' Pedir confirmación para agregar el número
-122                 agregarNumero = MsgBox("El número " & TxtAgregar.Text & " no existe en el archivo BloqEnXY.ini. ¿Deseas agregarlo?", vbYesNo) = vbYes
-
-124                 If agregarNumero Then
-                        ' Construir el nuevo contenido con el número agregado
-126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
-                        ' Abrir el archivo INI para escritura y sobrescribir su contenido
-128                     fileNumber = FreeFile
-130                     Open iniFilePath For Output As #fileNumber
-132                     Print #fileNumber, newContent
-134                     Close #fileNumber
-136                     MsgBox "Se agregó el número al archivo INI."
-
-                    End If
-
-                End If
-
-            Else
-138             MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
-
-            End If
-
-        Else
-140         MsgBox "El archivo INI no existe."
-
-        End If
-
-142     Unload Me
-
-End Sub
-
-Private Sub cmdCerrar_Click()
-100     Unload Me
-
-End Sub
-
-Private Sub CmdEliminar_Click()
-
-        Dim filePath    As String
-
-        Dim searchValue As String
-
-        Dim fileContent As String
-
-        Dim newValue    As String
-
-        ' Obtener la ruta del archivo
-100     filePath = App.Path & "\..\WE2024\BloqEnXYEspeciales.ini"
-        ' Obtener el valor a buscar y eliminar
-102     searchValue = TxtAgregar.Text
-        ' Leer el contenido del archivo
-104     Open filePath For Input As #1
-106     fileContent = Input$(LOF(1), #1)
-108     Close #1
-        ' Buscar el valor en el contenido del archivo
-110     newValue = Replace(fileContent, searchValue & ",", "")
-
-        ' Verificar si el valor fue encontrado
-112     If newValue = fileContent Then
-114         MsgBox "El valor " & searchValue & " no se encontró en el archivo en BloqEnXYEspeciales.", vbInformation
-        Else
-
-            ' Mostrar confirmación y guardar los cambios
-116         If MsgBox("Se encontró el valor " & searchValue & " en BloqEnXYEspeciales. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
-118             Open filePath For Output As #1
-120             Print #1, newValue
-122             Close #1
-
-            End If
-
-        End If
-
-124     Unload Me
-
-End Sub
-
-Private Sub cmdEliminarGRH_Click()
-
-        Dim filePath    As String
-
-        Dim searchValue As String
-
-        Dim fileContent As String
-
-        Dim newValue    As String
-
-        ' Obtener la ruta del archivo
-100     filePath = App.Path & "\..\WE2024\BloqEnXY.ini"
-        ' Obtener el valor a buscar y eliminar
-102     searchValue = TxtAgregar.Text
-        ' Leer el contenido del archivo
-104     Open filePath For Input As #1
-106     fileContent = Input$(LOF(1), #1)
-108     Close #1
-        ' Buscar el valor en el contenido del archivo
-110     newValue = Replace(fileContent, searchValue & ",", "")
-
-        ' Verificar si el valor fue encontrado
-112     If newValue = fileContent Then
-            Call MostrarSpriteBloqueo
-        End If
-End Sub
 
 Private Sub Form_Load()
 
+100     GRHBloq.ScaleMode = vbPixels
+102     GRHBloq.AutoRedraw = False
+104     GRHBloq.BackColor = vbWhite
+106     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Azul: tile del GRH."
+108     Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
+110     mSelectedRelX = 0
+112     mSelectedRelY = 0
+114     Call SetSelectedMask(BLOQ_DEFAULT_MASK)
+116     Call MostrarSpriteBloqueo
+
+End Sub
+
+Private Sub Form_Activate()
+
+100     Call DibujarSpriteYPatron
+
+End Sub
+
+Private Sub GRHBloq_Paint()
+
+100     Call DibujarSpriteYPatron
+
+End Sub
+
+Private Sub chkBloqSide_Click(Index As Integer)
+
+100     If mUpdatingBlockSide Then Exit Sub
+102     mBloqPattern(mSelectedRelX, mSelectedRelY) = SelectedMask()
+104     Call MostrarMascaraSeleccionada
+106     Call DibujarSpriteYPatron
+
+End Sub
+
+Private Sub cmdBloqAll_Click()
+
+100     If SelectedMask() = BLOQ_DEFAULT_MASK Then
+102         Call SetSelectedMask(0)
+        Else
+104         Call SetSelectedMask(BLOQ_DEFAULT_MASK)
+        End If
+
+106     mBloqPattern(mSelectedRelX, mSelectedRelY) = SelectedMask()
+108     Call MostrarMascaraSeleccionada
+110     Call DibujarSpriteYPatron
+
+End Sub
+
+Private Function SelectedMask() As Byte
+
+        Dim i As Integer
+
+100     For i = 0 To 3
+102         If chkBloqSide(i).Value = vbChecked Then SelectedMask = SelectedMask Or (2 ^ i)
+104     Next i
+
+End Function
+
+Private Sub SetSelectedMask(ByVal blockMask As Byte)
+
+        Dim i As Integer
+
+100     mUpdatingBlockSide = True
+102     For i = 0 To 3
+104         chkBloqSide(i).Value = IIf((blockMask And (2 ^ i)) <> 0, vbChecked, vbUnchecked)
+106     Next i
+108     mUpdatingBlockSide = False
 100     GRHBloq.ScaleMode = vbPixels
 102     GRHBloq.AutoRedraw = False
 104     GRHBloq.BackColor = vbWhite
@@ -498,8 +273,14 @@ Private Sub Form_Load()
 
 End Sub
 
-Private Sub Form_Activate()
+Private Sub MostrarMascaraSeleccionada()
 
+        Dim blockMask As Byte
+
+100     blockMask = mBloqPattern(mSelectedRelX, mSelectedRelY)
+102     If blockMask = 0 Then blockMask = SelectedMask()
+104     Call SetSelectedMask(blockMask)
+106     lblSelectedBlock.Caption = "Bloqueo " & mSelectedRelX & "," & mSelectedRelY & " = " & CStr(mBloqPattern(mSelectedRelX, mSelectedRelY))
 100     Call DibujarSpriteYPatron
 
 End Sub
@@ -516,11 +297,6 @@ Private Sub TxtAgregar_Change()
 
 End Sub
 
-Private Sub txtGrh3bloq_Change()
-
-100     If TxtAgregar.Text <> txtGrh3bloq.Text Then TxtAgregar.Text = txtGrh3bloq.Text
-
-End Sub
 
 Private Sub Command1_Click()
 
@@ -538,7 +314,7 @@ Private Sub Command1_Click()
 110         If MsgBox("No hay bloqueos marcados para el GRH " & grhIndex & ". Deseas grabar el patron vacio?", vbQuestion + vbYesNo) = vbNo Then Exit Sub
         End If
 
-112     Call SaveBloqPattern(grhIndex, blocks, 15, "Block15", "Grabado desde AutoReparacion")
+112     Call SaveBloqPattern(grhIndex, blocks, BLOQ_DEFAULT_MASK, "BlockMask", "Grabado desde AutoReparacion")
 114     MsgBox "Patron de bloqueo grabado para el GRH " & grhIndex & ".", vbInformation
 
 End Sub
@@ -552,16 +328,19 @@ Private Sub GRHBloq_MouseDown(Button As Integer, Shift As Integer, X As Single, 
 102     relY = PixelToBloqOffsetY(CLng(Y))
 
 104     If relX < BLOQ_EDITOR_MIN_OFFSET Or relX > BLOQ_EDITOR_MAX_OFFSET Then Exit Sub
-106     If relY < BLOQ_EDITOR_MIN_OFFSET Or relY > BLOQ_EDITOR_MAX_OFFSET Then Exit Sub
+106     If relY < BLOQ_EDITOR_MIN_OFFSET_Y Or relY > BLOQ_EDITOR_MAX_OFFSET_Y Then Exit Sub
 
-108     If Button = vbLeftButton Then
-110         mBloqPattern(relX, relY) = Not mBloqPattern(relX, relY)
+108     mSelectedRelX = relX
+110     mSelectedRelY = relY
+
+112     If Button = vbLeftButton Then
+114         If mBloqPattern(relX, relY) = 0 Then mBloqPattern(relX, relY) = SelectedMask()
         ElseIf Button = vbRightButton Then
-112         Call LimpiarPatronBloqueos
-114         mBloqPattern(relX, relY) = True
+116         mBloqPattern(relX, relY) = 0
         End If
 
-116     Call DibujarSpriteYPatron
+118     Call MostrarMascaraSeleccionada
+120     Call DibujarSpriteYPatron
 
 End Sub
 
@@ -636,8 +415,8 @@ Private Sub LimpiarPatronBloqueos()
         Dim relY As Long
 
 100     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-102         For relY = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-104             mBloqPattern(relX, relY) = False
+102         For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+104             mBloqPattern(relX, relY) = 0
 106         Next relY
 108     Next relX
 
@@ -656,25 +435,59 @@ Private Sub CargarPatronBloqueos(ByVal grhIndex As Long)
 102     Call LimpiarPatronBloqueos
 104     blocks = BloqPatternBlocks(grhIndex)
 
-106     If LenB(blocks) > 0 Then
-108         offsets = Split(blocks, ";")
-110         For i = 0 To UBound(offsets)
-112             If LenB(Trim$(offsets(i))) > 0 Then
-114                 parts = Split(Trim$(offsets(i)), ",")
-116                 If UBound(parts) >= 1 Then
-118                     If IsNumeric(Trim$(parts(0))) And IsNumeric(Trim$(parts(1))) Then
-120                         relX = CLng(Trim$(parts(0)))
-122                         relY = CLng(Trim$(parts(1)))
-124                         If relX >= BLOQ_EDITOR_MIN_OFFSET And relX <= BLOQ_EDITOR_MAX_OFFSET And relY >= BLOQ_EDITOR_MIN_OFFSET And relY <= BLOQ_EDITOR_MAX_OFFSET Then
-126                             mBloqPattern(relX, relY) = True
+106     If LenB(blocks) = 0 Then
+108         Call CargarPatronDesdeMapaActual(grhIndex)
+        Else
+110         offsets = Split(blocks, ";")
+112         For i = 0 To UBound(offsets)
+114             If LenB(Trim$(offsets(i))) > 0 Then
+116                 parts = Split(Trim$(offsets(i)), ",")
+118                 If UBound(parts) >= 1 Then
+120                     If IsNumeric(Trim$(parts(0))) And IsNumeric(Trim$(parts(1))) Then
+122                         relX = CLng(Trim$(parts(0)))
+124                         relY = CLng(Trim$(parts(1)))
+126                         If relX >= BLOQ_EDITOR_MIN_OFFSET And relX <= BLOQ_EDITOR_MAX_OFFSET And relY >= BLOQ_EDITOR_MIN_OFFSET_Y And relY <= BLOQ_EDITOR_MAX_OFFSET_Y Then
+128                             mBloqPattern(relX, relY) = LeerMascaraBloqueo(parts)
                             End If
                         End If
                     End If
                 End If
-128         Next i
+130         Next i
         End If
 
-130     mLoadingPattern = False
+132     mLoadingPattern = False
+134     Call MostrarMascaraSeleccionada
+
+End Sub
+
+Private Sub CargarPatronDesdeMapaActual(ByVal grhIndex As Long)
+
+        Dim mapX      As Long
+        Dim mapY      As Long
+        Dim relX      As Long
+        Dim relY      As Long
+        Dim targetX   As Long
+        Dim targetY   As Long
+        Dim blockMask As Byte
+
+100     For mapY = YMinMapSize To YMaxMapSize
+102         For mapX = XMinMapSize To XMaxMapSize
+104             If MapData(mapX, mapY).Graphic(3).grhindex = grhIndex Then
+106                 For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+108                     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+110                         targetX = mapX + relX
+112                         targetY = mapY + relY
+
+114                         If targetX >= XMinMapSize And targetX <= XMaxMapSize And targetY >= YMinMapSize And targetY <= YMaxMapSize Then
+116                             blockMask = MapData(targetX, targetY).blocked And BLOQ_DEFAULT_MASK
+118                             If blockMask <> 0 Then mBloqPattern(relX, relY) = blockMask
+                            End If
+120                     Next relX
+122                 Next relY
+                    Exit Sub
+                End If
+124         Next mapX
+126     Next mapY
 
 End Sub
 
@@ -684,11 +497,11 @@ Private Function SerializarPatronBloqueos() As String
         Dim relY   As Long
         Dim blocks As String
 
-100     For relY = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+100     For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
 102         For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-104             If mBloqPattern(relX, relY) Then
+104             If mBloqPattern(relX, relY) <> 0 Then
 106                 If LenB(blocks) > 0 Then blocks = blocks & ";"
-108                 blocks = blocks & CStr(relX) & "," & CStr(relY)
+108                 blocks = blocks & CStr(relX) & "," & CStr(relY) & "," & CStr(mBloqPattern(relX, relY))
                 End If
 110         Next relX
 112     Next relY
@@ -696,6 +509,40 @@ Private Function SerializarPatronBloqueos() As String
 114     SerializarPatronBloqueos = blocks
 
 End Function
+
+Private Function LeerMascaraBloqueo(ByRef parts() As String) As Byte
+
+100     If UBound(parts) >= 2 Then
+102         If IsNumeric(Trim$(parts(2))) Then LeerMascaraBloqueo = CByte(Val(Trim$(parts(2)))) And BLOQ_DEFAULT_MASK
+        End If
+
+104     If LeerMascaraBloqueo = 0 Then LeerMascaraBloqueo = BLOQ_DEFAULT_MASK
+
+End Function
+
+Private Sub DibujarMascaraBloqueo(ByVal leftPx As Long, ByVal topPx As Long, ByVal blockMask As Byte, ByVal color As Long)
+
+100     If (blockMask And 4) <> 0 Then
+102         GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx), color
+104         GRHBloq.Line (leftPx, topPx + 1)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + 1), color
+        End If
+
+106     If (blockMask And 1) <> 0 Then
+108         GRHBloq.Line (leftPx, topPx + BLOQ_EDITOR_CELL_SIZE)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color
+110         GRHBloq.Line (leftPx, topPx + BLOQ_EDITOR_CELL_SIZE - 1)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE - 1), color
+        End If
+
+112     If (blockMask And 2) <> 0 Then
+114         GRHBloq.Line (leftPx, topPx)-(leftPx, topPx + BLOQ_EDITOR_CELL_SIZE), color
+116         GRHBloq.Line (leftPx + 1, topPx)-(leftPx + 1, topPx + BLOQ_EDITOR_CELL_SIZE), color
+        End If
+
+118     If (blockMask And 8) <> 0 Then
+120         GRHBloq.Line (leftPx + BLOQ_EDITOR_CELL_SIZE, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color
+122         GRHBloq.Line (leftPx + BLOQ_EDITOR_CELL_SIZE - 1, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 1, topPx + BLOQ_EDITOR_CELL_SIZE), color
+        End If
+
+End Sub
 
 Private Sub CalcularPreviewDesdeBase()
 
@@ -721,21 +568,26 @@ Private Sub DibujarGrillaBloqueos()
         Dim color  As Long
 
 100     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-102         For relY = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+102         For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
 104             leftPx = BloqOffsetToPixelX(relX)
 106             topPx = BloqOffsetToPixelY(relY)
 
-108             If mBloqPattern(relX, relY) Then
-110                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbRed, B
-112                 GRHBloq.Line (leftPx + 1, topPx + 1)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 1, topPx + BLOQ_EDITOR_CELL_SIZE - 1), vbRed, B
-                ElseIf relX = 0 And relY = 0 Then
+108             color = RGB(180, 180, 180)
+110             GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
+
+112             If relX = 0 And relY = 0 Then
 114                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbBlue, B
-                Else
-116                 color = RGB(180, 180, 180)
-118                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
                 End If
-120         Next relY
-122     Next relX
+
+116             If mBloqPattern(relX, relY) <> 0 Then
+118                 Call DibujarMascaraBloqueo(leftPx, topPx, mBloqPattern(relX, relY), vbRed)
+                End If
+
+120             If relX = mSelectedRelX And relY = mSelectedRelY Then
+122                 GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + BLOQ_EDITOR_CELL_SIZE - 2), vbGreen, B
+                End If
+124         Next relY
+126     Next relX
 
 End Sub
 
@@ -747,7 +599,8 @@ End Function
 
 Private Function BloqAnchorPixelY() As Long
 
-100     BloqAnchorPixelY = GRHBloq.ScaleHeight - BLOQ_EDITOR_CELL_SIZE
+100     BloqAnchorPixelY = ((GRHBloq.ScaleHeight - ((BLOQ_EDITOR_MAX_OFFSET_Y - BLOQ_EDITOR_MIN_OFFSET_Y + 1) * BLOQ_EDITOR_CELL_SIZE)) \ 2) _
+                    + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y) * BLOQ_EDITOR_CELL_SIZE)
 
 End Function
 
@@ -774,14 +627,3 @@ Private Function PixelToBloqOffsetY(ByVal pixelY As Long) As Long
 100     PixelToBloqOffsetY = CLng(Int((pixelY - BloqAnchorPixelY()) / BLOQ_EDITOR_CELL_SIZE))
 
 End Function
-
-Private Sub TxtNroGRH_Change()
-
-100     If TxtNroGRH.Text <> "" And IsNumeric(TxtNroGRH.Text) = True Then
-102         If TxtNroGRH.Text > MaxGrhs Then Exit Sub
-104         If TxtNroGRH.Text < 1 Then Exit Sub
-106         lblPNG.Caption = GrhData(TxtNroGRH.Text).fileNum
-
-        End If
-
-End Sub
