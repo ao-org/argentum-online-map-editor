@@ -743,6 +743,8 @@ Private Declare Function GetWindowDC Lib "user32" (ByVal hWnd As Long) As Long
 
 Dim handle As Integer
 
+Dim mArchivoErroresAbierto As Boolean
+
 Dim iz     As Integer
 
 Dim de     As Integer
@@ -760,6 +762,36 @@ Dim Este   As Integer
 Dim Oeste  As Integer
 
 Dim MapSup
+
+Private Sub CerrarArchivoErrores()
+
+        On Error Resume Next
+
+100     If mArchivoErroresAbierto Then Close #handle
+102     mArchivoErroresAbierto = False
+104     handle = 0
+
+        On Error GoTo 0
+
+End Sub
+
+Private Sub AbrirArchivoErrores(ByVal limpiarArchivo As Boolean)
+
+        Dim rutaErrores As String
+
+100     Call CerrarArchivoErrores
+
+102     rutaErrores = App.Path & "\errores.txt"
+
+104     If limpiarArchivo Then
+106         If Dir(rutaErrores, vbArchive) <> "" Then Kill rutaErrores
+        End If
+
+108     handle = FreeFile
+110     Open rutaErrores For Append As #handle
+112     mArchivoErroresAbierto = True
+
+End Sub
 
 Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 
@@ -1266,26 +1298,18 @@ Private Sub cmdArbolesFix_Click()
 118     FrmRender.top = 2900
         ' Abrir el mapa
 120     Call AbrirMapa(filename)
-        ' Habilitar la opciÃÂ³n para guardar el mapa
-122     SaveallMapaFix.Enabled = True
-        ' Inicializar el manejador de archivos
-124     handle = FreeFile
-
-        ' Eliminar el archivo de errores si existe
-126     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
-128         Kill (App.Path & "\errores.txt")
-
-        End If
-
-        ' Abrir el archivo de errores para agregar texto
-130     Open App.Path & "\errores.txt" For Append As #handle
+        ' Reiniciar el proceso y preparar el archivo de errores
+122     SaveAllErrores.Enabled = False
+124     SaveallMapaFix.Enabled = False
+126     Call AbrirArchivoErrores(True)
+128     SaveallMapaFix.Enabled = True
         Exit Sub
 ErrorHandler:
         ' Capturar cualquier error y mostrar un mensaje
-132     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+130     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
         ' Asegurarse de cerrar el archivo si se ha abierto
-134     If handle > 0 Then Close #handle
+132     Call CerrarArchivoErrores
 
 End Sub
 
@@ -1336,27 +1360,19 @@ Private Sub cmdBuscarErrores_Click()
 118     FrmRender.top = 4005
         ' Abrir el mapa
 120     Call AbrirMapa(filename)
-        ' Habilitar la opciÃÂ³n para guardar el mapa
-122     SaveAllErrores.Enabled = True
-        ' Inicializar el manejador de archivos
-124     handle = FreeFile
-
-        ' Eliminar el archivo de errores si existe
-126     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
-128         Kill (App.Path & "\errores.txt")
-
-        End If
-
-        ' Abrir el archivo de errores para agregar texto
-130     Open App.Path & "\errores.txt" For Append As #handle
+        ' Reiniciar el proceso y preparar el archivo de errores
+122     SaveAllErrores.Enabled = False
+124     SaveallMapaFix.Enabled = False
+126     Call AbrirArchivoErrores(True)
+128     SaveAllErrores.Enabled = True
         ' Salir sin errores
         Exit Sub
 ErrorHandler:
         ' Capturar cualquier error y mostrar un mensaje
-132     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+130     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
         ' Asegurarse de cerrar el archivo si se ha abierto
-134     If handle > 0 Then Close #handle
+132     Call CerrarArchivoErrores
 
 End Sub
 
@@ -3546,7 +3562,7 @@ Private Sub SaveAllErrores_Timer()
     If Not FrmMain.MapPest(5).visible Then
         SaveAllErrores.Enabled = False
         Call MsgBox("Tarea finalizada")
-        Close #handle
+        Call CerrarArchivoErrores
         Exit Sub
 
     End If
@@ -3562,7 +3578,7 @@ Private Sub SaveAllErrores_Timer()
         modMapIO.AbrirMapa PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
         FrmRender.SaveAllErrores.Enabled = False
         Call MsgBox("Tarea finalizada")
-        Close #handle
+        Call CerrarArchivoErrores
         Exit Sub
 
     End If
@@ -3770,7 +3786,7 @@ Public Sub SaveallMapaFix_Timer()
     If Not FrmMain.MapPest(5).visible Then
         SaveallMapaFix.Enabled = False
         Call MsgBox("Tarea finalizada")
-        Close #handle
+        Call CerrarArchivoErrores
         Exit Sub
 
     End If
@@ -3786,7 +3802,7 @@ Public Sub SaveallMapaFix_Timer()
         modMapIO.AbrirMapa PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
         SaveallMapaFix.Enabled = False
         Call MsgBox("Tarea finalizada")
-        Close #handle
+        Call CerrarArchivoErrores
         Exit Sub
 
     End If
