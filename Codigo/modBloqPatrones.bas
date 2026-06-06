@@ -38,9 +38,22 @@ Public Function BloqPatternRequireMode(ByVal grhIndex As Long) As String
 
 End Function
 
+Public Function BloqPatternTrigger(ByVal grhIndex As Long) As Integer
+
+        Dim valueText As String
+
+100     valueText = ReadBloqPatternValue(grhIndex, "Trigger", "0")
+102     If IsNumeric(valueText) Then
+104         BloqPatternTrigger = CInt(Val(valueText))
+        End If
+
+106     If BloqPatternTrigger < 0 Then BloqPatternTrigger = 0
+
+End Function
+
 Public Function BloqPatternExists(ByVal grhIndex As Long) As Boolean
 
-100     BloqPatternExists = (LenB(BloqPatternBlocks(grhIndex)) > 0)
+100     BloqPatternExists = (LenB(BloqPatternBlocks(grhIndex)) > 0 Or BloqPatternTrigger(grhIndex) > 0)
 
 End Function
 
@@ -48,7 +61,8 @@ Public Sub SaveBloqPattern(ByVal grhIndex As Long, _
                            ByVal blocks As String, _
                            Optional ByVal blockValue As Integer = BLOQ_PATTERN_DEFAULT_BLOCK, _
                            Optional ByVal requireMode As String = "Block15", _
-                           Optional ByVal patternName As String = "")
+                           Optional ByVal patternName As String = "", _
+                           Optional ByVal triggerValue As Integer = 0)
 
         Dim sectionName As String
 
@@ -57,7 +71,8 @@ Public Sub SaveBloqPattern(ByVal grhIndex As Long, _
 104     WritePrivateProfileString sectionName, "BlockValue", CStr(blockValue), BloqPatronesPath()
 106     WritePrivateProfileString sectionName, "Require", requireMode, BloqPatronesPath()
 108     WritePrivateProfileString sectionName, "Layer", "3", BloqPatronesPath()
-110     If LenB(patternName) > 0 Then WritePrivateProfileString sectionName, "Name", patternName, BloqPatronesPath()
+110     WritePrivateProfileString sectionName, "Trigger", CStr(triggerValue), BloqPatronesPath()
+112     If LenB(patternName) > 0 Then WritePrivateProfileString sectionName, "Name", patternName, BloqPatronesPath()
 
 End Sub
 
@@ -78,15 +93,34 @@ Public Function AplicarPatronBloqueo(ByVal X As Long, _
         Dim offY         As Long
         Dim targetX      As Long
         Dim targetY      As Long
-        Dim currentValue As Integer
-        Dim newValue     As Integer
-        Dim missingMask  As Integer
-        Dim needsBlock   As Boolean
+        Dim currentValue   As Integer
+        Dim newValue       As Integer
+        Dim missingMask    As Integer
+        Dim needsBlock     As Boolean
+        Dim triggerValue   As Integer
+        Dim currentTrigger As Integer
 
         blocks = BloqPatternBlocks(grhIndex)
-        If LenB(blocks) = 0 Then Exit Function
+        triggerValue = BloqPatternTrigger(grhIndex)
+        If LenB(blocks) = 0 And triggerValue = 0 Then Exit Function
 
         AplicarPatronBloqueo = True
+
+        If triggerValue > 0 Then
+            currentTrigger = MapData(X, Y).Trigger
+            If currentTrigger <> triggerValue Then
+                If reparar Then
+                    MapData(X, Y).Trigger = triggerValue
+                    MapInfo.Changed = 1
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Se agrega trigger " & triggerValue & " de patron (anterior " & currentTrigger & ")"
+                Else
+                    Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Falta trigger " & triggerValue & " de patron (actual " & currentTrigger & ")"
+                End If
+            End If
+        End If
+
+        If LenB(blocks) = 0 Then Exit Function
+
         blockValue = BloqPatternBlockValue(grhIndex)
         requireMode = BloqPatternRequireMode(grhIndex)
         offsets = Split(blocks, ";")
