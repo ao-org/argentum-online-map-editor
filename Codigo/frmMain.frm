@@ -4949,10 +4949,8 @@ arena_Click_Err:
 End Sub
 
 Private Sub Autoreparar_Click()
-100     AutoReparacion.TxtNroGRH.Text = FrmMain.cGrh.Text
-102     AutoReparacion.TxtAgregar.Text = FrmMain.cGrh.Text
-104     AutoReparacion.txtGrh3bloq.Text = FrmMain.cGrh.Text
-106     AutoReparacion.Show
+100     AutoReparacion.TxtAgregar.Text = FrmMain.cGrh.Text
+102     AutoReparacion.Show
 
 End Sub
 

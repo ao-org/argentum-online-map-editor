@@ -69,6 +69,7 @@ Public Function AplicarPatronBloqueo(ByVal X As Long, _
 
         Dim blocks       As String
         Dim blockValue   As Integer
+        Dim targetValue  As Integer
         Dim requireMode  As String
         Dim offsets()    As String
         Dim parts()      As String
@@ -94,23 +95,24 @@ Public Function AplicarPatronBloqueo(ByVal X As Long, _
 120                 If IsNumeric(Trim$(parts(0))) And IsNumeric(Trim$(parts(1))) Then
 122                     offX = CLng(Trim$(parts(0)))
 124                     offY = CLng(Trim$(parts(1)))
-126                     targetX = X + offX
-128                     targetY = Y + offY
+126                     targetValue = BloqPatternOffsetBlockValue(parts, blockValue)
+128                     targetX = X + offX
+130                     targetY = Y + offY
 
-130                     If BloqPatternInMapBounds(targetX, targetY) Then
-132                         If requireMode = "ANYBLOCK" Then
-134                             needsBlock = Not FrmRender.IsBlock(CInt(targetX), CInt(targetY))
+132                     If BloqPatternInMapBounds(targetX, targetY) Then
+134                         If requireMode = "ANYBLOCK" Then
+136                             needsBlock = Not FrmRender.IsBlock(CInt(targetX), CInt(targetY))
                             Else
-136                             needsBlock = (MapData(targetX, targetY).blocked <> blockValue)
+138                             needsBlock = ((MapData(targetX, targetY).blocked And &HF) <> (targetValue And &HF))
                             End If
 
-138                         If needsBlock Then
-140                             If reparar Then
-142                                 MapData(targetX, targetY).blocked = blockValue
-144                                 MapInfo.Changed = 1
-146                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Se coloca bloqueo de patron en " & targetX & ", " & targetY & " (offset " & offX & "," & offY & ")"
+140                         If needsBlock Then
+142                             If reparar Then
+144                                 MapData(targetX, targetY).blocked = targetValue
+146                                 MapInfo.Changed = 1
+148                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Se coloca bloqueo " & targetValue & " de patron en " & targetX & ", " & targetY & " (offset " & offX & "," & offY & ")"
                                 Else
-148                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Falta bloqueo de patron en " & targetX & ", " & targetY & " (offset " & offX & "," & offY & ")"
+150                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Falta bloqueo " & targetValue & " de patron en " & targetX & ", " & targetY & " (offset " & offX & "," & offY & ")"
                                 End If
                             End If
                         End If
@@ -118,6 +120,18 @@ Public Function AplicarPatronBloqueo(ByVal X As Long, _
                 End If
             End If
 154     Next i
+
+End Function
+
+Private Function BloqPatternOffsetBlockValue(ByRef parts() As String, ByVal defaultValue As Integer) As Integer
+
+100     BloqPatternOffsetBlockValue = defaultValue And &HF
+
+102     If UBound(parts) >= 2 Then
+104         If IsNumeric(Trim$(parts(2))) Then BloqPatternOffsetBlockValue = CInt(Val(Trim$(parts(2)))) And &HF
+        End If
+
+106     If BloqPatternOffsetBlockValue = 0 Then BloqPatternOffsetBlockValue = defaultValue And &HF
 
 End Function
 
