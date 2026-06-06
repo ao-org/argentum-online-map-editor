@@ -770,6 +770,9 @@ Private Sub CerrarArchivoErrores()
         If mArchivoErroresAbierto Then Close #handle
         mArchivoErroresAbierto = False
         handle = 0
+100     If mArchivoErroresAbierto Then Close #handle
+102     mArchivoErroresAbierto = False
+104     handle = 0
 
         On Error GoTo 0
 
@@ -790,6 +793,17 @@ Private Sub AbrirArchivoErrores(ByVal limpiarArchivo As Boolean)
         handle = FreeFile
         Open rutaErrores For Append As #handle
         mArchivoErroresAbierto = True
+100     Call CerrarArchivoErrores
+
+102     rutaErrores = App.Path & "\errores.txt"
+
+104     If limpiarArchivo Then
+106         If Dir(rutaErrores, vbArchive) <> "" Then Kill rutaErrores
+        End If
+
+108     handle = FreeFile
+110     Open rutaErrores For Append As #handle
+112     mArchivoErroresAbierto = True
 
 End Sub
 
@@ -1310,6 +1324,17 @@ ErrorHandler:
 
         ' Asegurarse de cerrar el archivo si se ha abierto
         Call CerrarArchivoErrores
+122     SaveAllErrores.Enabled = False
+124     SaveallMapaFix.Enabled = False
+126     Call AbrirArchivoErrores(True)
+128     SaveallMapaFix.Enabled = True
+        Exit Sub
+ErrorHandler:
+        ' Capturar cualquier error y mostrar un mensaje
+130     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+
+        ' Asegurarse de cerrar el archivo si se ha abierto
+132     Call CerrarArchivoErrores
 
 End Sub
 
@@ -1365,6 +1390,10 @@ Private Sub cmdBuscarErrores_Click()
         SaveallMapaFix.Enabled = False
         Call AbrirArchivoErrores(True)
         SaveAllErrores.Enabled = True
+122     SaveAllErrores.Enabled = False
+124     SaveallMapaFix.Enabled = False
+126     Call AbrirArchivoErrores(True)
+128     SaveAllErrores.Enabled = True
         ' Salir sin errores
         Exit Sub
 ErrorHandler:
@@ -1373,6 +1402,10 @@ ErrorHandler:
 
         ' Asegurarse de cerrar el archivo si se ha abierto
         Call CerrarArchivoErrores
+130     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+
+        ' Asegurarse de cerrar el archivo si se ha abierto
+132     Call CerrarArchivoErrores
 
 End Sub
 
