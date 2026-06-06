@@ -743,6 +743,8 @@ Private Declare Function GetWindowDC Lib "user32" (ByVal hWnd As Long) As Long
 
 Dim handle As Integer
 
+Dim mArchivoErroresAbierto As Boolean
+
 Dim iz     As Integer
 
 Dim de     As Integer
@@ -760,6 +762,36 @@ Dim Este   As Integer
 Dim Oeste  As Integer
 
 Dim MapSup
+
+Private Sub CerrarArchivoErrores()
+
+        On Error Resume Next
+
+        If mArchivoErroresAbierto Then Close #handle
+        mArchivoErroresAbierto = False
+        handle = 0
+
+        On Error GoTo 0
+
+End Sub
+
+Private Sub AbrirArchivoErrores(ByVal limpiarArchivo As Boolean)
+
+        Dim rutaErrores As String
+
+        Call CerrarArchivoErrores
+
+        rutaErrores = App.Path & "\errores.txt"
+
+        If limpiarArchivo Then
+            If Dir(rutaErrores, vbArchive) <> "" Then Kill rutaErrores
+        End If
+
+        handle = FreeFile
+        Open rutaErrores For Append As #handle
+        mArchivoErroresAbierto = True
+
+End Sub
 
 Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 
@@ -1221,7 +1253,7 @@ End Function
 
 Private Sub cmdArbolesFix_Click()
 
-        On Error GoTo ErrorHandler
+        On Error GoTo cmdArbolesFix_Click_Err
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
@@ -1266,32 +1298,24 @@ Private Sub cmdArbolesFix_Click()
 118     FrmRender.top = 2900
         ' Abrir el mapa
 120     Call AbrirMapa(filename)
-        ' Habilitar la opciÃÂ³n para guardar el mapa
-122     SaveallMapaFix.Enabled = True
-        ' Inicializar el manejador de archivos
-124     handle = FreeFile
-
-        ' Eliminar el archivo de errores si existe
-126     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
-128         Kill (App.Path & "\errores.txt")
-
-        End If
-
-        ' Abrir el archivo de errores para agregar texto
-130     Open App.Path & "\errores.txt" For Append As #handle
+        ' Reiniciar el proceso y preparar el archivo de errores
+        SaveAllErrores.Enabled = False
+        SaveallMapaFix.Enabled = False
+        Call AbrirArchivoErrores(True)
+        SaveallMapaFix.Enabled = True
         Exit Sub
-ErrorHandler:
+cmdArbolesFix_Click_Err:
         ' Capturar cualquier error y mostrar un mensaje
-132     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+        MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
         ' Asegurarse de cerrar el archivo si se ha abierto
-134     If handle > 0 Then Close #handle
+        Call CerrarArchivoErrores
 
 End Sub
 
 Private Sub cmdBuscarErrores_Click()
 
-        On Error GoTo ErrorHandler
+        On Error GoTo cmdBuscarErrores_Click_Err
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
@@ -1336,27 +1360,19 @@ Private Sub cmdBuscarErrores_Click()
 118     FrmRender.top = 4005
         ' Abrir el mapa
 120     Call AbrirMapa(filename)
-        ' Habilitar la opciÃÂ³n para guardar el mapa
-122     SaveAllErrores.Enabled = True
-        ' Inicializar el manejador de archivos
-124     handle = FreeFile
-
-        ' Eliminar el archivo de errores si existe
-126     If Dir(App.Path & "\errores.txt", vbArchive) <> "" Then
-128         Kill (App.Path & "\errores.txt")
-
-        End If
-
-        ' Abrir el archivo de errores para agregar texto
-130     Open App.Path & "\errores.txt" For Append As #handle
+        ' Reiniciar el proceso y preparar el archivo de errores
+        SaveAllErrores.Enabled = False
+        SaveallMapaFix.Enabled = False
+        Call AbrirArchivoErrores(True)
+        SaveAllErrores.Enabled = True
         ' Salir sin errores
         Exit Sub
-ErrorHandler:
+cmdBuscarErrores_Click_Err:
         ' Capturar cualquier error y mostrar un mensaje
-132     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+        MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
         ' Asegurarse de cerrar el archivo si se ha abierto
-134     If handle > 0 Then Close #handle
+        Call CerrarArchivoErrores
 
 End Sub
 
@@ -2360,72 +2376,25 @@ Private Sub SaveAllErrores_Timer()
     '*****************************************************************************************************
     '*****************************************************************************************************
     '******************************************************************************************************
+    ' Autocompletar Faroles y hogar a lea By ReyarB
+    '******************************************************************************************************
+    For Y = YMinMapSize + BordeY To YMaxMapSize - BordeY
+        For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
+
+            ' borrar  Call ModParticulas.FixLuces(X, y, handle, MapData(X, y).luz.Rango, MapData(X, y).luz.color, MapData(X, y).Graphic(3).grhindex, MapData(X, y).particle_Index)
+            'Call cabaas(X, y, MapData(X, y).Graphic(3).grhindex)
+            If FrmRender.chkReparar.value = 1 Then
                 Call ProcesarBloqueoGraficoEscaneado(X, Y, handle, True, validGrhIndexTriple, validGrhIndexDoble, validGrhIndex)
-                Call ProcesarBloqueoGraficoEscaneado(X, Y, handle, False, validGrhIndexTriple, validGrhIndexDoble, validGrhIndex)
-            End If
-                    If Not AplicarPatronBloqueo(X, Y, MapData(X, Y).Graphic(3).grhindex, handle, True) Then
-                        If IndexOf(validGrhIndexTriple, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            RepararBloqueo X, Y, handle, "Triple", True
-                            RepararBloqueo X - 1, Y, handle, "Triple", False
-                            RepararBloqueo X + 1, Y, handle, "Triple", False
-                        ElseIf IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            RepararBloqueo X, Y, handle, "Doble", True
-                        ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            RepararBloqueo X, Y, handle, "Simple", True
 
-                        End If
-                    If Not AplicarPatronBloqueo(X, Y, MapData(X, Y).Graphic(3).grhindex, handle, False) Then
-                        If IndexOf(validGrhIndexTriple, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            VerificarBloqueo X, Y, handle, "Triple"
-                            VerificarBloqueo X - 1, Y, handle, "Triple"
-                            VerificarBloqueo X + 1, Y, handle, "Triple"
-                        ElseIf IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            VerificarBloqueo X, Y, handle, "Doble"
-                        ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            VerificarBloqueo X, Y, handle, "Simple"
-                        End If
-                    ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                        RepararBloqueo X, Y, handle, "Simple", True
-
-                    End If
-
-                        End If
-                    If Not AplicarPatronBloqueo(X, Y, MapData(X, Y).Graphic(3).grhindex, handle, False) Then
-                        If IndexOf(validGrhIndexTriple, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            VerificarBloqueo X, Y, handle, "Triple"
-                            VerificarBloqueo X - 1, Y, handle, "Triple"
-                            VerificarBloqueo X + 1, Y, handle, "Triple"
-                        ElseIf IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            VerificarBloqueo X, Y, handle, "Doble"
-                        ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                            VerificarBloqueo X, Y, handle, "Simple"
-                        End If
-            End If
-
-            If (IndexOf(validGrhIndex5, MapData(X, Y).Graphic(3).grhindex) > -1 And MapData(X, Y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, Y).Graphic( _
-                    4).grhindex) > -1 And MapData(X, Y).Graphic(4).grhindex <> 0) Then
-                Call modBloqEspecial.Particulas(X, Y, handle, MapData(X, Y).luz.Rango, MapData(X, Y).luz.color, MapData(X, Y).Graphic(3).grhindex, MapData(X, _
-                        Y).particle_Index, Norte, Sur, Este, Oeste)
-
-            Else
-
-                ' VERIFICAR BLOQUEOS
-                If MapData(X, Y).Graphic(3).grhindex <> 0 Then
-                    If IndexOf(validGrhIndexTriple, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                        VerificarBloqueo X, Y, handle, "Triple"
-                        VerificarBloqueo X - 1, Y, handle, "Triple"
-                        VerificarBloqueo X + 1, Y, handle, "Triple"
-                    ElseIf IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                        VerificarBloqueo X, Y, handle, "Doble"
-                    ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
-                        VerificarBloqueo X, Y, handle, "Simple"
-
-            If (IndexOf(validGrhIndex5, MapData(X, Y).Graphic(3).grhindex) > -1 And MapData(X, Y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, Y).Graphic( _
-                    4).grhindex) > -1 And MapData(X, Y).Graphic(4).grhindex <> 0) Then
-                Call modBloqEspecial.Particulas(X, Y, handle, MapData(X, Y).luz.Rango, MapData(X, Y).luz.color, MapData(X, Y).Graphic(3).grhindex, MapData(X, _
-                        Y).particle_Index, Norte, Sur, Este, Oeste)
+                If (IndexOf(validGrhIndex5, MapData(X, Y).Graphic(3).grhindex) > -1 And MapData(X, Y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, Y).Graphic( _
+                        4).grhindex) > -1 And MapData(X, Y).Graphic(4).grhindex <> 0) Then
+                    Call modBloqEspecial.Particulas(X, Y, handle, MapData(X, Y).luz.Rango, MapData(X, Y).luz.color, MapData(X, Y).Graphic(3).grhindex, MapData(X, _
+                            Y).particle_Index, Norte, Sur, Este, Oeste)
 
                 End If
+
+            Else
+                Call ProcesarBloqueoGraficoEscaneado(X, Y, handle, False, validGrhIndexTriple, validGrhIndexDoble, validGrhIndex)
 
                 If (IndexOf(validGrhIndex5, MapData(X, Y).Graphic(3).grhindex) > -1 And MapData(X, Y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, Y).Graphic( _
                         4).grhindex) > -1 And MapData(X, Y).Graphic(4).grhindex <> 0) Then
@@ -3593,7 +3562,7 @@ Private Sub SaveAllErrores_Timer()
     If Not FrmMain.MapPest(5).visible Then
         SaveAllErrores.Enabled = False
         Call MsgBox("Tarea finalizada")
-        Close #handle
+        Call CerrarArchivoErrores
         Exit Sub
 
     End If
@@ -3609,7 +3578,7 @@ Private Sub SaveAllErrores_Timer()
         modMapIO.AbrirMapa PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
         FrmRender.SaveAllErrores.Enabled = False
         Call MsgBox("Tarea finalizada")
-        Close #handle
+        Call CerrarArchivoErrores
         Exit Sub
 
     End If
@@ -3817,7 +3786,7 @@ Public Sub SaveallMapaFix_Timer()
     If Not FrmMain.MapPest(5).visible Then
         SaveallMapaFix.Enabled = False
         Call MsgBox("Tarea finalizada")
-        Close #handle
+        Call CerrarArchivoErrores
         Exit Sub
 
     End If
@@ -3833,7 +3802,7 @@ Public Sub SaveallMapaFix_Timer()
         modMapIO.AbrirMapa PATH_Save & FrmMain.MapPest(4).Caption & ".csm"
         SaveallMapaFix.Enabled = False
         Call MsgBox("Tarea finalizada")
-        Close #handle
+        Call CerrarArchivoErrores
         Exit Sub
 
     End If
