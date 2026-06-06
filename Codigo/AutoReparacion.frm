@@ -281,6 +281,12 @@ Private Sub TxtAgregar_Change()
 
 End Sub
 
+Private Sub txtTrigger_Change()
+
+100     Call DibujarSpriteYPatron
+
+End Sub
+
 
 Private Sub Command1_Click()
 
@@ -570,7 +576,29 @@ Private Sub DibujarSpriteYPatron()
     GRHBloq.Cls
     If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
     Call DibujarGraficosBloqueos
+    Call DibujarTriggerPatron
     Call DibujarGrillaBloqueos
+
+End Sub
+
+Private Sub DibujarTriggerPatron()
+
+    Dim triggerValue As Integer
+    Dim leftPx       As Long
+    Dim topPx        As Long
+
+100     triggerValue = ObtenerTriggerPatron()
+102     If triggerValue <= 0 Then Exit Sub
+
+104     leftPx = BloqOffsetToPixelX(0)
+106     topPx = BloqOffsetToPixelY(0)
+
+108     GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + 16), vbYellow, BF
+110     GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + 16), vbRed, B
+112     GRHBloq.CurrentX = leftPx + 4
+114     GRHBloq.CurrentY = topPx + 2
+116     GRHBloq.ForeColor = vbBlack
+118     GRHBloq.Print "T" & CStr(triggerValue)
 
 End Sub
 

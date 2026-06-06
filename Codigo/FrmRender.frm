@@ -4219,32 +4219,38 @@ Private Sub ProcesarBloqueoGraficoEscaneado(ByVal X As Long, _
                                             ByRef validGrhIndexDoble() As Long, _
                                             ByRef validGrhIndex() As Long)
 
-        Dim grhindex As Long
+        Dim grhindex   As Long
+        Dim layerIndex As Integer
 
-100     grhindex = MapData(X, Y).Graphic(3).grhindex
-102     If grhindex = 0 Then Exit Sub
+100     For layerIndex = 1 To 4
+102         grhindex = MapData(X, Y).Graphic(layerIndex).grhindex
+104         If grhindex <> 0 Then
+106             If AplicarPatronBloqueo(X, Y, grhindex, handle, reparar) And layerIndex = 3 Then Exit Sub
+            End If
+108     Next layerIndex
 
-104     If AplicarPatronBloqueo(X, Y, grhindex, handle, reparar) Then Exit Sub
+110     grhindex = MapData(X, Y).Graphic(3).grhindex
+112     If grhindex = 0 Then Exit Sub
 
-106     If reparar Then
-108         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
-110             RepararBloqueo X, Y, handle, "Triple", True
-112             RepararBloqueo X - 1, Y, handle, "Triple", False
-114             RepararBloqueo X + 1, Y, handle, "Triple", False
-116         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
-118             RepararBloqueo X, Y, handle, "Doble", True
-120         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
-122             RepararBloqueo X, Y, handle, "Simple", True
+114     If reparar Then
+116         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
+118             RepararBloqueo X, Y, handle, "Triple", True
+120             RepararBloqueo X - 1, Y, handle, "Triple", False
+122             RepararBloqueo X + 1, Y, handle, "Triple", False
+124         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
+126             RepararBloqueo X, Y, handle, "Doble", True
+128         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
+130             RepararBloqueo X, Y, handle, "Simple", True
             End If
         Else
-124         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
-126             VerificarBloqueo X, Y, handle, "Triple"
-128             VerificarBloqueo X - 1, Y, handle, "Triple"
-130             VerificarBloqueo X + 1, Y, handle, "Triple"
-132         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
-134             VerificarBloqueo X, Y, handle, "Doble"
-136         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
-138             VerificarBloqueo X, Y, handle, "Simple"
+132         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
+134             VerificarBloqueo X, Y, handle, "Triple"
+136             VerificarBloqueo X - 1, Y, handle, "Triple"
+138             VerificarBloqueo X + 1, Y, handle, "Triple"
+140         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
+142             VerificarBloqueo X, Y, handle, "Doble"
+144         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
+146             VerificarBloqueo X, Y, handle, "Simple"
             End If
         End If
 
