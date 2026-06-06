@@ -4,17 +4,17 @@ Begin VB.Form AutoReparacion
    ClientHeight    =   9600
    ClientLeft      =   20160
    ClientTop       =   8460
-   ClientWidth     =   5200
+   ClientWidth     =   7120
    LinkTopic       =   "Form4"
    ScaleHeight     =   9600
-   ScaleWidth      =   5200
+   ScaleWidth      =   7120
    Begin VB.Frame Frame1
       Caption         =   "Autograbar bloqueos (azul = GRH)"
       Height          =   9255
       Left            =   120
       TabIndex        =   0
       Top             =   120
-      Width           =   4935
+      Width           =   6855
       Begin VB.TextBox TxtAgregar
          BeginProperty Font
             Name            =   "MS Sans Serif"
@@ -38,7 +38,7 @@ Begin VB.Form AutoReparacion
          Left            =   120
          TabIndex        =   7
          Top             =   8880
-         Width           =   4695
+         Width           =   6615
       End
       Begin VB.CommandButton cmdBloqAll
          Caption         =   "X"
@@ -97,11 +97,11 @@ Begin VB.Form AutoReparacion
          Height          =   7260
          Left            =   240
          ScaleHeight     =   7200
-         ScaleWidth      =   4395
+         ScaleWidth      =   6315
          TabIndex        =   8
          TabStop         =   0   'False
          Top             =   360
-         Width           =   4455
+         Width           =   6375
       End
       Begin VB.Label lblSelectedBlock
          Caption         =   "Bloqueo seleccionado: X,Y"
@@ -137,11 +137,12 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Private Const BLOQ_EDITOR_CELL_SIZE As Long = 32
-Private Const BLOQ_EDITOR_MIN_OFFSET As Long = -4
-Private Const BLOQ_EDITOR_MAX_OFFSET As Long = 4
+Private Const BLOQ_EDITOR_MIN_OFFSET As Long = -6
+Private Const BLOQ_EDITOR_MAX_OFFSET As Long = 6
 Private Const BLOQ_EDITOR_MIN_OFFSET_Y As Long = -4
 Private Const BLOQ_EDITOR_MAX_OFFSET_Y As Long = 5
 Private Const BLOQ_DEFAULT_MASK As Byte = &HF
+Private Const BLOQ_RENDER_GRH_BASE As Long = 1150
 
 Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y) As Byte
 Private mCurrentPreviewGrh As Long
@@ -165,8 +166,8 @@ Private Sub Form_Load()
 100     GRHBloq.ScaleMode = vbPixels
 102     GRHBloq.AutoRedraw = False
 104     GRHBloq.BackColor = vbWhite
-106     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Azul: tile del GRH."
-108     Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
+106     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Azul: tile del GRH. Bloqueos: mismos graficos que en el mapa."
+108     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos)"
 110     mSelectedRelX = 0
 112     mSelectedRelY = 0
 114     Call SetSelectedMask(BLOQ_DEFAULT_MASK)
@@ -325,7 +326,7 @@ Private Sub MostrarSpriteBloqueo()
         End If
 
 120     mCurrentPreviewGrh = grhIndex
-122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhIndex & ")"
+122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhIndex & ", rojo = bloqueos)"
 124     mPreviewWidth = GrhData(grhIndex).pixelWidth
 126     mPreviewHeight = GrhData(grhIndex).pixelHeight
 
@@ -342,7 +343,7 @@ Private Sub LimpiarSpriteBloqueo()
 
 100     On Error Resume Next
 102     mCurrentPreviewGrh = 0
-104     Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
+104     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos)"
 106     Call LimpiarPatronBloqueos
 108     GRHBloq.Cls
 
@@ -473,72 +474,101 @@ End Function
 
 Private Sub DibujarMascaraBloqueo(ByVal leftPx As Long, ByVal topPx As Long, ByVal blockMask As Byte, ByVal color As Long)
 
-100     If (blockMask And 4) <> 0 Then
-102         GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx), color
-104         GRHBloq.Line (leftPx, topPx + 1)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + 1), color
+    Call DibujarGraficoBloqueoMapa(leftPx, topPx, blockMask)
+
+End Sub
+
+Private Sub DibujarGraficoBloqueoMapa(ByVal leftPx As Long, ByVal topPx As Long, ByVal blockMask As Byte)
+
+    Dim headingIndex As Integer
+    Dim headingMask  As Byte
+    Dim grhIndex     As Long
+
+    headingMask = 1
+
+    For headingIndex = 1 To 4
+        If (blockMask And headingMask) <> 0 Then
+            grhIndex = BLOQ_RENDER_GRH_BASE + headingIndex
+            If grhIndex > 0 And grhIndex <= MaxGrhs Then
+                Call Grh_Render_To_HdcSinBorrar(GRHBloq, grhIndex, leftPx, topPx, True)
+            End If
         End If
 
-106     If (blockMask And 1) <> 0 Then
-108         GRHBloq.Line (leftPx, topPx + BLOQ_EDITOR_CELL_SIZE)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color
-110         GRHBloq.Line (leftPx, topPx + BLOQ_EDITOR_CELL_SIZE - 1)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE - 1), color
-        End If
-
-112     If (blockMask And 2) <> 0 Then
-114         GRHBloq.Line (leftPx, topPx)-(leftPx, topPx + BLOQ_EDITOR_CELL_SIZE), color
-116         GRHBloq.Line (leftPx + 1, topPx)-(leftPx + 1, topPx + BLOQ_EDITOR_CELL_SIZE), color
-        End If
-
-118     If (blockMask And 8) <> 0 Then
-120         GRHBloq.Line (leftPx + BLOQ_EDITOR_CELL_SIZE, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color
-122         GRHBloq.Line (leftPx + BLOQ_EDITOR_CELL_SIZE - 1, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 1, topPx + BLOQ_EDITOR_CELL_SIZE), color
-        End If
+        headingMask = headingMask * 2
+    Next headingIndex
 
 End Sub
 
 Private Sub CalcularPreviewDesdeBase()
 
-100     mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
-102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight
+    mPreviewOffsetX = BloqAnchorPixelX()
+    mPreviewOffsetY = BloqAnchorPixelY()
+
+    If mCurrentPreviewGrh <= 0 Or mCurrentPreviewGrh > MaxGrhs Then Exit Sub
+
+    If GrhData(mCurrentPreviewGrh).TileWidth <> 1 Then
+        mPreviewOffsetX = mPreviewOffsetX - Int(GrhData(mCurrentPreviewGrh).TileWidth * (BLOQ_EDITOR_CELL_SIZE \ 2)) + (BLOQ_EDITOR_CELL_SIZE \ 2)
+    End If
+
+    If GrhData(mCurrentPreviewGrh).TileHeight <> 1 Then
+        mPreviewOffsetY = mPreviewOffsetY - Int(GrhData(mCurrentPreviewGrh).TileHeight * BLOQ_EDITOR_CELL_SIZE) + BLOQ_EDITOR_CELL_SIZE
+    End If
 
 End Sub
 
 Private Sub DibujarSpriteYPatron()
 
-100     GRHBloq.Cls
-102     If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
-104     Call DibujarGrillaBloqueos
+    GRHBloq.Cls
+    If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
+    Call DibujarGraficosBloqueos
+    Call DibujarGrillaBloqueos
+
+End Sub
+
+Private Sub DibujarGraficosBloqueos()
+
+    Dim relX   As Long
+    Dim relY   As Long
+    Dim leftPx As Long
+    Dim topPx  As Long
+
+    For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+        For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+            If mBloqPattern(relX, relY) <> 0 Then
+                leftPx = BloqOffsetToPixelX(relX)
+                topPx = BloqOffsetToPixelY(relY)
+                Call DibujarMascaraBloqueo(leftPx, topPx, mBloqPattern(relX, relY), vbRed)
+            End If
+        Next relY
+    Next relX
 
 End Sub
 
 Private Sub DibujarGrillaBloqueos()
 
-        Dim relX   As Long
-        Dim relY   As Long
-        Dim leftPx As Long
-        Dim topPx  As Long
-        Dim color  As Long
+    Dim relX   As Long
+    Dim relY   As Long
+    Dim leftPx As Long
+    Dim topPx  As Long
+    Dim color  As Long
 
-100     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-102         For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
-104             leftPx = BloqOffsetToPixelX(relX)
-106             topPx = BloqOffsetToPixelY(relY)
+    For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+        For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+            leftPx = BloqOffsetToPixelX(relX)
+            topPx = BloqOffsetToPixelY(relY)
 
-108             color = RGB(180, 180, 180)
-110             GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
+            color = RGB(180, 180, 180)
+            GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
 
-112             If relX = 0 And relY = 0 Then
-114                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbBlue, B
-                End If
+            If relX = 0 And relY = 0 Then
+                GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbBlue, B
+            End If
 
-116             If mBloqPattern(relX, relY) <> 0 Then
-118                 Call DibujarMascaraBloqueo(leftPx, topPx, mBloqPattern(relX, relY), vbRed)
-                End If
-
-120             If relX = mSelectedRelX And relY = mSelectedRelY Then
-122                 GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + BLOQ_EDITOR_CELL_SIZE - 2), vbGreen, B
-                End If
-124         Next relY
-126     Next relX
+            If relX = mSelectedRelX And relY = mSelectedRelY Then
+                GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + BLOQ_EDITOR_CELL_SIZE - 2), vbGreen, B
+            End If
+        Next relY
+    Next relX
 
 End Sub
 
@@ -550,7 +580,7 @@ End Function
 
 Private Function BloqAnchorPixelY() As Long
 
-100     BloqAnchorPixelY = ((GRHBloq.ScaleHeight - ((BLOQ_EDITOR_MAX_OFFSET_Y - BLOQ_EDITOR_MIN_OFFSET_Y + 1) * BLOQ_EDITOR_CELL_SIZE)) \ 2) _
+    BloqAnchorPixelY = ((GRHBloq.ScaleHeight - ((BLOQ_EDITOR_MAX_OFFSET_Y - BLOQ_EDITOR_MIN_OFFSET_Y + 1) * BLOQ_EDITOR_CELL_SIZE)) \ 2) _
                     + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y) * BLOQ_EDITOR_CELL_SIZE)
 
 End Function
