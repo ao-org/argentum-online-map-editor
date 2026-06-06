@@ -5971,6 +5971,12 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
         '        End If
         '
         '    End If
+
+        If KeyCode = vbKeyB And (Shift And vbCtrlMask) <> 0 And (Shift And vbShiftMask) = 0 And (Shift And vbAltMask) = 0 Then
+            KeyCode = 0
+            Call FrmRender.RepararBloqueosConAtajo
+            Exit Sub
+        End If
 100     If Not ShouldBypassGlobalNumericShortcuts Then
 
             If MostrarNpcDesc = True And (Shift = 0 Or (Shift And vbCtrlMask) <> 0 Or KeyCode = vbKeyAdd Or KeyCode = vbKeySubtract Or KeyCode = 187 Or KeyCode = 189) Then

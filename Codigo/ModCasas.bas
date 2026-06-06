@@ -288,6 +288,16 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 364                     If i = 6 Then BloqAbajo = 4
 366                     If i = 7 Then BloqAbajo = 4
 368                     If i = 8 Then BloqAbajo = 4
+
+                        If FaltaBloqueoCasa(X + 4 - i, Y + 1, BloqAbajo) Then
+                            If ObjData(MapData(X + 2, Y).OBJInfo.objindex).Cerrada = 1 Or Not (i = 2 Or i = 3) Then
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
+                                            " :::: SE AGREGA BLOQUEO FALTANTE ADELANTE DE LA CASA."
+                                Call AgregarBloqueoCasa(X + 4 - i, Y + 1, BloqAbajo)
+                                MapInfo.Changed = 1
+                            End If
+                        End If
+
 370                     If MapData(X + 4 - i, Y + 1).Blocked <> BloqAbajo Then
 372                         If MapData(X + 4 - i, Y + 1).Blocked >= 15 Then
 374                             iz = 15 - BloqAbajo
@@ -309,14 +319,14 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 384                             If (ObjData(MapData(X + 2, Y).OBJInfo.objindex).Cerrada = 1 And (i <> 2 Or i <> 3)) Then
 386                                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
                                             " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
-388                                 MapData(X + 4 - i, Y + 1).Blocked = (BloqAbajo + iz)
+388                                 Call AgregarBloqueoCasa(X + 4 - i, Y + 1, BloqAbajo)
 390                                 MapInfo.Changed = 1
                                 Else
 
 392                                 If Not (i = 2 Or i = 3) Then Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y + 1 & _
                                             " ::::  SE PUEDE SALIR. Falta bloqueo adelante de la casa."
 394                                 If Not (i = 2 Or i = 3) Then
-396                                     MapData(X + 4 - i, Y + 1).Blocked = (BloqAbajo + iz)
+396                                     Call AgregarBloqueoCasa(X + 4 - i, Y + 1, BloqAbajo)
 398                                     MapInfo.Changed = 1
 
                                     End If
@@ -330,6 +340,16 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 400                     If i = 1 Then BloqAbajo = 9
 402                     If i = 8 Then BloqAbajo = 3
 404                     If i >= 2 And i <= 7 Then BloqAbajo = 1
+
+                        If FaltaBloqueoCasa(X + 4 - i, Y, BloqAbajo) Then
+                            If Not (ObjData(MapData(X + 2, Y).OBJInfo.objindex).Cerrada = 0 And (i = 2 Or i = 3)) Then
+                                Print #handle, FrmMain.MapPest(4).Caption & " ::: Faltan bloqueos en : " & X + 4 - i & ", " & Y & _
+                                            " :::: SE AGREGA BLOQUEO FALTANTE DENTRO DE LA CASA."
+                                Call AgregarBloqueoCasa(X + 4 - i, Y, BloqAbajo)
+                                MapInfo.Changed = 1
+                            End If
+                        End If
+
 406                     If MapData(X + 4 - i, Y).Blocked <> BloqAbajo Then
 408                         If MapData(X + 4 - i, Y).Blocked >= 15 Then
 410                             iz = 15 - BloqAbajo
@@ -361,7 +381,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                             Else
 
 432                             If Not (i = 2 Or i = 3) Then
-434                                 MapData(X + 4 - i, Y).Blocked = (BloqAbajo + iz)
+434                                 Call AgregarBloqueoCasa(X + 4 - i, Y, BloqAbajo)
 436                                 MapInfo.Changed = 1
 
                                 End If
@@ -608,3 +628,18 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
         End If
 
 End Sub
+
+
+Private Sub AgregarBloqueoCasa(ByVal X As Long, ByVal Y As Long, ByVal blockMask As Integer)
+
+    MapData(X, Y).Blocked = (MapData(X, Y).Blocked Or blockMask) And &HF
+
+    If MapData(X, Y).Blocked = 0 Then MapData(X, Y).Blocked = blockMask And &HF
+
+End Sub
+
+Private Function FaltaBloqueoCasa(ByVal X As Long, ByVal Y As Long, ByVal blockMask As Integer) As Boolean
+
+    FaltaBloqueoCasa = ((MapData(X, Y).Blocked And blockMask) <> (blockMask And &HF))
+
+End Function
