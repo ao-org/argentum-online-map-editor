@@ -11,6 +11,42 @@ Begin VB.Form AutoReparacion
    Begin VB.Frame Frame1
       Caption         =   "Autograbar bloqueos (azul = GRH)"
       Height          =   9255
+   ClientHeight    =   8280
+   ClientLeft      =   20160
+   ClientTop       =   8460
+   ClientWidth     =   9495
+   LinkTopic       =   "Form4"
+   ScaleHeight     =   8280
+   ScaleWidth      =   9495
+   Begin VB.Frame Frame1 
+      Caption         =   "Autograbar bloqueos (click)"
+      Height          =   5895
+      Left            =   4800
+      TabIndex        =   15
+      Top             =   240
+      Width           =   4575
+      Begin VB.CommandButton Command1 
+         Caption         =   "Grabar patron"
+         Height          =   360
+         Left            =   120
+         TabIndex        =   17
+         Top             =   5280
+         Width           =   4335
+      End
+      Begin VB.PictureBox GRHBloq 
+         Height          =   4455
+         Left            =   120
+         ScaleHeight     =   4395
+         ScaleWidth      =   4395
+         TabIndex        =   16
+         TabStop         =   0   'False
+         Top             =   360
+         Width           =   4455
+      End
+   End
+   Begin VB.Frame FraGaficosCon 
+      Caption         =   "Gaficos con bloqueos en X-1 X X+1 Y"
+      Height          =   2295
       Left            =   120
       TabIndex        =   0
       Top             =   120
@@ -228,6 +264,12 @@ Private Sub SetSelectedMask(ByVal blockMask As Byte)
 104         chkBloqSide(i).Value = IIf((blockMask And (2 ^ i)) <> 0, vbChecked, vbUnchecked)
 106     Next i
 108     mUpdatingBlockSide = False
+100     GRHBloq.ScaleMode = vbPixels
+102     GRHBloq.AutoRedraw = False
+104     GRHBloq.BackColor = vbWhite
+106     GRHBloq.ToolTipText = "Click izquierdo: alterna bloqueo. Click derecho: limpia y marca esa celda. Azul: tile del GRH."
+108     Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
+110     Call MostrarSpriteBloqueo
 
 End Sub
 
@@ -239,6 +281,13 @@ Private Sub MostrarMascaraSeleccionada()
 102     If blockMask = 0 Then blockMask = SelectedMask()
 104     Call SetSelectedMask(blockMask)
 106     lblSelectedBlock.Caption = "Bloqueo " & mSelectedRelX & "," & mSelectedRelY & " = " & CStr(mBloqPattern(mSelectedRelX, mSelectedRelY))
+100     Call DibujarSpriteYPatron
+
+End Sub
+
+Private Sub GRHBloq_Paint()
+
+100     Call DibujarSpriteYPatron
 
 End Sub
 
