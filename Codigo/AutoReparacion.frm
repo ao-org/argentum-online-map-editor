@@ -144,6 +144,7 @@ Private Const BLOQ_EDITOR_MAX_OFFSET_Y As Long = 5
 Private Const BLOQ_DEFAULT_MASK As Byte = &HF
 Private Const BLOQ_RENDER_GRH_BASE As Long = 1150
 Private Const BLOQ_BLOCK_ANCHOR_OFFSET_Y_TILES As Long = 2
+Private Const BLOQ_PREVIEW_OFFSET_Y_TILES As Long = 2
 
 Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y) As Byte
 Private mCurrentPreviewGrh As Long
@@ -504,6 +505,7 @@ Private Sub CalcularPreviewDesdeBase()
 
 100     mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
 102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight - (BLOQ_BLOCK_ANCHOR_OFFSET_Y_TILES * BLOQ_EDITOR_CELL_SIZE)
+102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight + (BLOQ_PREVIEW_OFFSET_Y_TILES * BLOQ_EDITOR_CELL_SIZE)
 
 End Sub
 
@@ -573,6 +575,7 @@ Private Function BloqAnchorPixelY() As Long
 
 100     BloqAnchorPixelY = ((GRHBloq.ScaleHeight - ((BLOQ_EDITOR_MAX_OFFSET_Y - BLOQ_EDITOR_MIN_OFFSET_Y + 1) * BLOQ_EDITOR_CELL_SIZE)) \ 2) _
                     + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y + BLOQ_BLOCK_ANCHOR_OFFSET_Y_TILES) * BLOQ_EDITOR_CELL_SIZE)
+                    + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y + BLOQ_PREVIEW_OFFSET_Y_TILES) * BLOQ_EDITOR_CELL_SIZE)
 
 End Function
 
