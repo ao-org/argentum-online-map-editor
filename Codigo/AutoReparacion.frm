@@ -489,10 +489,24 @@ End Sub
 
 Private Sub Form_Load()
 
-100     GRHBloq.ScaleMode = vbPixels
-102     GRHBloq.AutoRedraw = True
-104     GRHBloq.BackColor = vbWhite
-106     Call MostrarSpriteBloqueo
+        GRHBloq.ScaleMode = vbPixels
+        GRHBloq.AutoRedraw = False
+        GRHBloq.BackColor = vbWhite
+        GRHBloq.ToolTipText = "Click izquierdo: alterna bloqueo. Click derecho: limpia y marca esa celda. Azul: tile del GRH."
+        Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
+        Call MostrarSpriteBloqueo
+
+End Sub
+
+Private Sub Form_Activate()
+
+        Call DibujarSpriteYPatron
+
+End Sub
+
+Private Sub GRHBloq_Paint()
+
+        Call DibujarSpriteYPatron
 
 End Sub
 
@@ -580,29 +594,27 @@ Private Sub MostrarSpriteBloqueo()
             Exit Sub
         End If
 
-120     mCurrentPreviewGrh = grhIndex
-122     mPreviewWidth = GrhData(grhIndex).pixelWidth
-124     mPreviewHeight = GrhData(grhIndex).pixelHeight
+        mCurrentPreviewGrh = grhIndex
+        Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhIndex & ")"
+        mPreviewWidth = GrhData(grhIndex).pixelWidth
+        mPreviewHeight = GrhData(grhIndex).pixelHeight
 
-126     mPreviewOffsetX = (GRHBloq.ScaleWidth - mPreviewWidth) \ 2
-128     mPreviewOffsetY = GRHBloq.ScaleHeight - mPreviewHeight
+        Call CalcularPreviewDesdeBase
 
-130     If mPreviewOffsetX < 0 Then mPreviewOffsetX = 0
-132     If mPreviewOffsetY < 0 Then mPreviewOffsetY = 0
+        Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
 
-134     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & mPreviewWidth & "x" & mPreviewHeight
-
-136     Call CargarPatronBloqueos(grhIndex)
-138     Call DibujarSpriteYPatron
+        Call CargarPatronBloqueos(grhIndex)
+        Call DibujarSpriteYPatron
 
 End Sub
 
 Private Sub LimpiarSpriteBloqueo()
 
-100     On Error Resume Next
-102     mCurrentPreviewGrh = 0
-104     Call LimpiarPatronBloqueos
-106     GRHBloq.Cls
+        On Error Resume Next
+        mCurrentPreviewGrh = 0
+        Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
+        Call LimpiarPatronBloqueos
+        GRHBloq.Cls
 
 End Sub
 
@@ -685,12 +697,18 @@ Private Function SerializarPatronBloqueos() As String
 
 End Function
 
+Private Sub CalcularPreviewDesdeBase()
+
+        mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
+        mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight
+
+End Sub
+
 Private Sub DibujarSpriteYPatron()
 
 100     GRHBloq.Cls
 102     If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
 104     Call DibujarGrillaBloqueos
-106     GRHBloq.Refresh
 
 End Sub
 
