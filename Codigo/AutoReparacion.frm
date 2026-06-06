@@ -4,17 +4,17 @@ Begin VB.Form AutoReparacion
    ClientHeight    =   9600
    ClientLeft      =   20160
    ClientTop       =   8460
-   ClientWidth     =   5200
+   ClientWidth     =   7120
    LinkTopic       =   "Form4"
    ScaleHeight     =   9600
-   ScaleWidth      =   5200
+   ScaleWidth      =   7120
    Begin VB.Frame Frame1
       Caption         =   "Autograbar bloqueos (azul = GRH)"
       Height          =   9255
       Left            =   120
       TabIndex        =   0
       Top             =   120
-      Width           =   4935
+      Width           =   6855
       Begin VB.TextBox TxtAgregar
          BeginProperty Font
             Name            =   "MS Sans Serif"
@@ -38,7 +38,7 @@ Begin VB.Form AutoReparacion
          Left            =   120
          TabIndex        =   7
          Top             =   8880
-         Width           =   4695
+         Width           =   6615
       End
       Begin VB.CommandButton cmdBloqAll
          Caption         =   "X"
@@ -97,11 +97,11 @@ Begin VB.Form AutoReparacion
          Height          =   7260
          Left            =   240
          ScaleHeight     =   7200
-         ScaleWidth      =   4395
+         ScaleWidth      =   6315
          TabIndex        =   8
          TabStop         =   0   'False
          Top             =   360
-         Width           =   4455
+         Width           =   6375
       End
       Begin VB.Label lblSelectedBlock
          Caption         =   "Bloqueo seleccionado: X,Y"
@@ -137,12 +137,13 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Private Const BLOQ_EDITOR_CELL_SIZE As Long = 32
-Private Const BLOQ_EDITOR_MIN_OFFSET As Long = -4
-Private Const BLOQ_EDITOR_MAX_OFFSET As Long = 4
+Private Const BLOQ_EDITOR_MIN_OFFSET As Long = -6
+Private Const BLOQ_EDITOR_MAX_OFFSET As Long = 6
 Private Const BLOQ_EDITOR_MIN_OFFSET_Y As Long = -4
 Private Const BLOQ_EDITOR_MAX_OFFSET_Y As Long = 5
 Private Const BLOQ_DEFAULT_MASK As Byte = &HF
 Private Const BLOQ_RENDER_GRH_BASE As Long = 1150
+Private Const BLOQ_PREVIEW_OFFSET_Y_TILES As Long = 2
 
 Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y) As Byte
 Private mCurrentPreviewGrh As Long
@@ -502,7 +503,7 @@ End Sub
 Private Sub CalcularPreviewDesdeBase()
 
 100     mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
-102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight
+102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight + (BLOQ_PREVIEW_OFFSET_Y_TILES * BLOQ_EDITOR_CELL_SIZE)
 
 End Sub
 
@@ -510,7 +511,27 @@ Private Sub DibujarSpriteYPatron()
 
 100     GRHBloq.Cls
 102     If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
-104     Call DibujarGrillaBloqueos
+104     Call DibujarGraficosBloqueos
+106     Call DibujarGrillaBloqueos
+
+End Sub
+
+Private Sub DibujarGraficosBloqueos()
+
+        Dim relX   As Long
+        Dim relY   As Long
+        Dim leftPx As Long
+        Dim topPx  As Long
+
+100     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+102         For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+104             If mBloqPattern(relX, relY) <> 0 Then
+106                 leftPx = BloqOffsetToPixelX(relX)
+108                 topPx = BloqOffsetToPixelY(relY)
+110                 Call DibujarMascaraBloqueo(leftPx, topPx, mBloqPattern(relX, relY), vbRed)
+                End If
+112         Next relY
+114     Next relX
 
 End Sub
 
@@ -534,15 +555,11 @@ Private Sub DibujarGrillaBloqueos()
 114                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbBlue, B
                 End If
 
-116             If mBloqPattern(relX, relY) <> 0 Then
-118                 Call DibujarMascaraBloqueo(leftPx, topPx, mBloqPattern(relX, relY), vbRed)
+116             If relX = mSelectedRelX And relY = mSelectedRelY Then
+118                 GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + BLOQ_EDITOR_CELL_SIZE - 2), vbGreen, B
                 End If
-
-120             If relX = mSelectedRelX And relY = mSelectedRelY Then
-122                 GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + BLOQ_EDITOR_CELL_SIZE - 2), vbGreen, B
-                End If
-124         Next relY
-126     Next relX
+120         Next relY
+122     Next relX
 
 End Sub
 
