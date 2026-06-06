@@ -2363,6 +2363,53 @@ Private Sub SaveAllErrores_Timer()
                 Call ProcesarBloqueoGraficoEscaneado(X, Y, handle, True, validGrhIndexTriple, validGrhIndexDoble, validGrhIndex)
                 Call ProcesarBloqueoGraficoEscaneado(X, Y, handle, False, validGrhIndexTriple, validGrhIndexDoble, validGrhIndex)
             End If
+                    If Not AplicarPatronBloqueo(X, Y, MapData(X, Y).Graphic(3).grhindex, handle, True) Then
+                        If IndexOf(validGrhIndexTriple, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                            RepararBloqueo X, Y, handle, "Triple", True
+                            RepararBloqueo X - 1, Y, handle, "Triple", False
+                            RepararBloqueo X + 1, Y, handle, "Triple", False
+                        ElseIf IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                            RepararBloqueo X, Y, handle, "Doble", True
+                        ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                            RepararBloqueo X, Y, handle, "Simple", True
+
+                        End If
+                    If Not AplicarPatronBloqueo(X, Y, MapData(X, Y).Graphic(3).grhindex, handle, False) Then
+                        If IndexOf(validGrhIndexTriple, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                            VerificarBloqueo X, Y, handle, "Triple"
+                            VerificarBloqueo X - 1, Y, handle, "Triple"
+                            VerificarBloqueo X + 1, Y, handle, "Triple"
+                        ElseIf IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                            VerificarBloqueo X, Y, handle, "Doble"
+                        ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                            VerificarBloqueo X, Y, handle, "Simple"
+                        End If
+                    ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                        RepararBloqueo X, Y, handle, "Simple", True
+
+                    End If
+
+                End If
+
+                If (IndexOf(validGrhIndex5, MapData(X, Y).Graphic(3).grhindex) > -1 And MapData(X, Y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, Y).Graphic( _
+                        4).grhindex) > -1 And MapData(X, Y).Graphic(4).grhindex <> 0) Then
+                    Call modBloqEspecial.Particulas(X, Y, handle, MapData(X, Y).luz.Rango, MapData(X, Y).luz.color, MapData(X, Y).Graphic(3).grhindex, MapData(X, _
+                            Y).particle_Index, Norte, Sur, Este, Oeste)
+
+                End If
+
+            Else
+
+                ' VERIFICAR BLOQUEOS
+                If MapData(X, Y).Graphic(3).grhindex <> 0 Then
+                    If IndexOf(validGrhIndexTriple, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                        VerificarBloqueo X, Y, handle, "Triple"
+                        VerificarBloqueo X - 1, Y, handle, "Triple"
+                        VerificarBloqueo X + 1, Y, handle, "Triple"
+                    ElseIf IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                        VerificarBloqueo X, Y, handle, "Doble"
+                    ElseIf IndexOf(validGrhIndex, MapData(X, Y).Graphic(3).grhindex) > -1 Then
+                        VerificarBloqueo X, Y, handle, "Simple"
 
             If (IndexOf(validGrhIndex5, MapData(X, Y).Graphic(3).grhindex) > -1 And MapData(X, Y).Graphic(3).grhindex <> 0) Or (IndexOf(validGrhIndex5, MapData(X, Y).Graphic( _
                     4).grhindex) > -1 And MapData(X, Y).Graphic(4).grhindex <> 0) Then
