@@ -1,8 +1,0 @@
-mapa1 ::: Posicion del Pino: 82, 19 :::: Pinos del Polo Faltan Bloqueos al grafico 12581.
-mapa1 ::: Posicion del Pino: 84, 19 :::: Pinos del Polo Faltan Bloqueos al grafico 12581.
-mapa1 ::: Posicion del Pino: 83, 19 :::: Pinos del Polo Faltan Bloqueos al grafico 12581.
-mapa1 ::: Posicion del Arbol: 83, 20 :::: FALTA Bloqueos al grafico 12581
-mapa1 ::: Faltan bloqueos en : 83, 31 ::::  SE podia entrar faltaba bloqueo en la Pared de la casa.
-mapa1 ::: Faltan bloqueos en : 43, 59 ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa.
-mapa1 ::: Faltan bloqueos en : 42, 59 ::::  SE PUEDE ENTRAR POR ATRAS. Falta bloqueo dentro de la casa.
-mapa1 ::: Faltan bloqueos en : 41, 62 ::::  SE PUEDE Entrar Falta bloqueo en la Pared de la casa.

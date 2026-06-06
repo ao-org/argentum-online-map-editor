@@ -55,5 +55,6 @@ ModCodigo = 0, 0, 0, 0, C
 FixMapas = 200, 0, 1586, 490, 
 AutoReparacion = 225, 0, 1559, 506, , 225, 225, 1611, 715, C
 ModCasas = 182, 182, 1326, 654, 
-modBloqEspecial = 100, 0, 945, 329, Z
+modBloqEspecial = 100, 0, 945, 329, 
+modBloqPatrones = 104, 104, 1084, 473, Z
 modBass = 0, 0, 0, 0, C

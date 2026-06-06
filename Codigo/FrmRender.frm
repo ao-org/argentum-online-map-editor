@@ -232,7 +232,7 @@ Begin VB.Form FrmRender
    End
    Begin VB.CheckBox chkCasas 
       BackColor       =   &H80000016&
-      Caption         =   "CabaÃ±as New"
+      Caption         =   "Cabañas New"
       Height          =   255
       Left            =   240
       TabIndex        =   12
@@ -242,7 +242,7 @@ Begin VB.Form FrmRender
    End
    Begin VB.CheckBox chkFaroles 
       BackColor       =   &H80000016&
-      Caption         =   "Faroles y particulas - Hogar a leÃ±a de Comercios"
+      Caption         =   "Faroles y particulas - Hogar a leña de Comercios"
       Height          =   255
       Left            =   3240
       TabIndex        =   11
@@ -911,7 +911,7 @@ Public Sub RepararBloqueosConAtajo()
     chkCasas.value = 1
     cmdBuscarErrores.Caption = "Reparar Errores"
 
-    If Not FrmRender.Visible Then FrmRender.Show
+    If Not FrmRender.visible Then FrmRender.Show
     Call cmdBuscarErrores_Click
 
     Exit Sub
@@ -3809,10 +3809,10 @@ Public Sub SaveallMapaFix_Timer()
 
         End If
 
-        If (FrmMain.txtMapZona.Text = "CAMPO" And FrmMain.txtMapTerreno.Text = "BOSQUE") And FrmMain.Check1.value = 0 Then
+        If (FrmMain.txtMapZona.Text = "CAMPO" And FrmMain.txtMapTerreno.Text = "BOSQUE") And FrmMain.check1.value = 0 Then
             Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es Campo de Bosque y no llueve?"
 
-            If FrmMain.Check1.value = 0 Then
+            If FrmMain.check1.value = 0 Then
                 Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Deberia tener luz Climatica?"
 
             End If
@@ -3824,7 +3824,7 @@ Public Sub SaveallMapaFix_Timer()
 
         End If
 
-        If FrmMain.txtMapZona.Text = "DUNGEON" And FrmMain.Check1.value = 1 Then
+        If FrmMain.txtMapZona.Text = "DUNGEON" And FrmMain.check1.value = 1 Then
             Print #handle, FrmMain.MapPest(4).Caption & " ::: " & "Este mapa es dungueon y llueve"
 
         End If
@@ -4214,31 +4214,31 @@ Private Sub ProcesarBloqueoGraficoEscaneado(ByVal X As Long, _
                                             ByRef validGrhIndexDoble() As Long, _
                                             ByRef validGrhIndex() As Long)
 
-        Dim grhIndex As Long
+        Dim grhindex As Long
 
-100     grhIndex = MapData(X, Y).Graphic(3).grhindex
-102     If grhIndex = 0 Then Exit Sub
+100     grhindex = MapData(X, Y).Graphic(3).grhindex
+102     If grhindex = 0 Then Exit Sub
 
-104     If AplicarPatronBloqueo(X, Y, grhIndex, handle, reparar) Then Exit Sub
+104     If AplicarPatronBloqueo(X, Y, grhindex, handle, reparar) Then Exit Sub
 
 106     If reparar Then
-108         If IndexOf(validGrhIndexTriple, grhIndex) > -1 Then
+108         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
 110             RepararBloqueo X, Y, handle, "Triple", True
 112             RepararBloqueo X - 1, Y, handle, "Triple", False
 114             RepararBloqueo X + 1, Y, handle, "Triple", False
-116         ElseIf IndexOf(validGrhIndexDoble, grhIndex) > -1 Then
+116         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
 118             RepararBloqueo X, Y, handle, "Doble", True
-120         ElseIf IndexOf(validGrhIndex, grhIndex) > -1 Then
+120         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
 122             RepararBloqueo X, Y, handle, "Simple", True
             End If
         Else
-124         If IndexOf(validGrhIndexTriple, grhIndex) > -1 Then
+124         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
 126             VerificarBloqueo X, Y, handle, "Triple"
 128             VerificarBloqueo X - 1, Y, handle, "Triple"
 130             VerificarBloqueo X + 1, Y, handle, "Triple"
-132         ElseIf IndexOf(validGrhIndexDoble, grhIndex) > -1 Then
+132         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
 134             VerificarBloqueo X, Y, handle, "Doble"
-136         ElseIf IndexOf(validGrhIndex, grhIndex) > -1 Then
+136         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
 138             VerificarBloqueo X, Y, handle, "Simple"
             End If
         End If
