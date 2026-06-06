@@ -572,7 +572,7 @@ End Function
 Private Function BloqAnchorPixelY() As Long
 
 100     BloqAnchorPixelY = ((GRHBloq.ScaleHeight - ((BLOQ_EDITOR_MAX_OFFSET_Y - BLOQ_EDITOR_MIN_OFFSET_Y + 1) * BLOQ_EDITOR_CELL_SIZE)) \ 2) _
-                    + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y) * BLOQ_EDITOR_CELL_SIZE)
+                    + ((0 - BLOQ_EDITOR_MIN_OFFSET_Y + BLOQ_PREVIEW_OFFSET_Y_TILES) * BLOQ_EDITOR_CELL_SIZE)
 
 End Function
 
