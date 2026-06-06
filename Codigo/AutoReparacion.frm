@@ -9,14 +9,14 @@ Begin VB.Form AutoReparacion
    ScaleHeight     =   6960
    ScaleWidth      =   7860
    Begin VB.Frame Frame1 
-      Caption         =   "Autograbar bloqueos"
+      Caption         =   "Autograbar bloqueos (click)"
       Height          =   4575
       Left            =   4800
       TabIndex        =   15
       Top             =   240
       Width           =   2895
       Begin VB.CommandButton Command1 
-         Caption         =   "Grabar"
+         Caption         =   "Grabar patron"
          Height          =   360
          Left            =   120
          TabIndex        =   17
@@ -268,6 +268,19 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
+Private Const BLOQ_EDITOR_CELL_SIZE As Long = 16
+Private Const BLOQ_EDITOR_MIN_OFFSET As Long = -4
+Private Const BLOQ_EDITOR_MAX_OFFSET As Long = 4
+
+Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET) As Boolean
+Private mCurrentPreviewGrh As Long
+Private mPreviewOffsetX As Long
+Private mPreviewOffsetY As Long
+Private mPreviewWidth As Long
+Private mPreviewHeight As Long
+Private mLoadingPattern As Boolean
+
+
 Private Sub cmdAgregar_Click()
 
         Dim iniFilePath   As String
@@ -294,35 +307,35 @@ Private Sub cmdAgregar_Click()
 108         Open iniFilePath For Input As #fileNumber
 110         fileContent = Input$(LOF(fileNumber), fileNumber)
 112         Close #fileNumber
-            ' Verificar si el número ya existe en el archivo
+            ' Verificar si el nÃºmero ya existe en el archivo
 114         Index = InStr(1, fileContent, "Valores=")
 
 116         If Index > 0 Then
 
-                ' Verificar si el número ya existe en la línea "Valores="
+                ' Verificar si el nÃºmero ya existe en la lÃ­nea "Valores="
 118             If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
-120                 MsgBox "El número ya existe en el archivo BloqEnXYEspeciales."
+120                 MsgBox "El nÃºmero ya existe en el archivo BloqEnXYEspeciales."
                     Exit Sub
                 Else
-                    ' Pedir confirmación para agregar el número
-122                 agregarNumero = MsgBox("El número no existe en el archivo BloqEnXYEspeciales. ¿Deseas agregarlo?", vbYesNo) = vbYes
+                    ' Pedir confirmaciÃ³n para agregar el nÃºmero
+122                 agregarNumero = MsgBox("El nÃºmero no existe en el archivo BloqEnXYEspeciales. Â¿Deseas agregarlo?", vbYesNo) = vbYes
 
 124                 If agregarNumero Then
-                        ' Construir el nuevo contenido con el número agregado
+                        ' Construir el nuevo contenido con el nÃºmero agregado
 126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
                         ' Abrir el archivo INI para escritura y sobrescribir su contenido
 128                     fileNumber = FreeFile
 130                     Open iniFilePath For Output As #fileNumber
 132                     Print #fileNumber, newContent
 134                     Close #fileNumber
-136                     MsgBox "Se agregó el número al archivo INI."
+136                     MsgBox "Se agregÃ³ el nÃºmero al archivo INI."
 
                     End If
 
                 End If
 
             Else
-138             MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
+138             MsgBox "No se encontrÃ³ la lÃ­nea 'Valores=' en el archivo INI."
 
             End If
 
@@ -361,35 +374,35 @@ Private Sub cmdAgregarGHR_Click()
 108         Open iniFilePath For Input As #fileNumber
 110         fileContent = Input$(LOF(fileNumber), fileNumber)
 112         Close #fileNumber
-            ' Verificar si el número ya existe en el archivo
+            ' Verificar si el nÃºmero ya existe en el archivo
 114         Index = InStr(1, fileContent, "Valores=")
 
 116         If Index > 0 Then
 
-                ' Verificar si el número ya existe en la línea "Valores="
+                ' Verificar si el nÃºmero ya existe en la lÃ­nea "Valores="
 118             If InStr(fileContent, grhNumber & ",") > 0 Or InStr(fileContent, grhNumber & vbCrLf) > 0 Then
-120                 MsgBox "El número " & TxtAgregar.Text & " ya existe en el archivo BloqEnXY.ini."
+120                 MsgBox "El nÃºmero " & TxtAgregar.Text & " ya existe en el archivo BloqEnXY.ini."
                     Exit Sub
                 Else
-                    ' Pedir confirmación para agregar el número
-122                 agregarNumero = MsgBox("El número " & TxtAgregar.Text & " no existe en el archivo BloqEnXY.ini. ¿Deseas agregarlo?", vbYesNo) = vbYes
+                    ' Pedir confirmaciÃ³n para agregar el nÃºmero
+122                 agregarNumero = MsgBox("El nÃºmero " & TxtAgregar.Text & " no existe en el archivo BloqEnXY.ini. Â¿Deseas agregarlo?", vbYesNo) = vbYes
 
 124                 If agregarNumero Then
-                        ' Construir el nuevo contenido con el número agregado
+                        ' Construir el nuevo contenido con el nÃºmero agregado
 126                     newContent = Left(fileContent, Index + Len("Valores")) & grhNumber & "," & mid(fileContent, Index + Len("Valores="))
                         ' Abrir el archivo INI para escritura y sobrescribir su contenido
 128                     fileNumber = FreeFile
 130                     Open iniFilePath For Output As #fileNumber
 132                     Print #fileNumber, newContent
 134                     Close #fileNumber
-136                     MsgBox "Se agregó el número al archivo INI."
+136                     MsgBox "Se agregÃ³ el nÃºmero al archivo INI."
 
                     End If
 
                 End If
 
             Else
-138             MsgBox "No se encontró la línea 'Valores=' en el archivo INI."
+138             MsgBox "No se encontrÃ³ la lÃ­nea 'Valores=' en el archivo INI."
 
             End If
 
@@ -430,11 +443,11 @@ Private Sub CmdEliminar_Click()
 
         ' Verificar si el valor fue encontrado
 112     If newValue = fileContent Then
-114         MsgBox "El valor " & searchValue & " no se encontró en el archivo en BloqEnXYEspeciales.", vbInformation
+114         MsgBox "El valor " & searchValue & " no se encontrÃ³ en el archivo en BloqEnXYEspeciales.", vbInformation
         Else
 
-            ' Mostrar confirmación y guardar los cambios
-116         If MsgBox("Se encontró el valor " & searchValue & " en BloqEnXYEspeciales. ¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
+            ' Mostrar confirmaciÃ³n y guardar los cambios
+116         If MsgBox("Se encontrÃ³ el valor " & searchValue & " en BloqEnXYEspeciales. Â¿Deseas eliminarlo?", vbQuestion + vbYesNo) = vbYes Then
 118             Open filePath For Output As #1
 120             Print #1, newValue
 122             Close #1
@@ -477,7 +490,9 @@ End Sub
 Private Sub Form_Load()
 
 100     GRHBloq.ScaleMode = vbPixels
-102     Call MostrarSpriteBloqueo
+102     GRHBloq.AutoRedraw = True
+104     GRHBloq.BackColor = vbWhite
+106     Call MostrarSpriteBloqueo
 
 End Sub
 
@@ -487,27 +502,70 @@ Private Sub TxtAgregar_Change()
 
 End Sub
 
+Private Sub txtGrh3bloq_Change()
+
+100     If TxtAgregar.Text <> txtGrh3bloq.Text Then TxtAgregar.Text = txtGrh3bloq.Text
+
+End Sub
+
+Private Sub Command1_Click()
+
+        Dim grhIndex As Long
+        Dim blocks   As String
+
+100     grhIndex = ObtenerGrhPreview()
+102     If grhIndex <= 0 Then
+104         MsgBox "Ingrese un GRH valido para grabar el patron.", vbInformation
+            Exit Sub
+        End If
+
+106     blocks = SerializarPatronBloqueos()
+108     If LenB(blocks) = 0 Then
+110         If MsgBox("No hay bloqueos marcados para el GRH " & grhIndex & ". Deseas grabar el patron vacio?", vbQuestion + vbYesNo) = vbNo Then Exit Sub
+        End If
+
+112     Call SaveBloqPattern(grhIndex, blocks, 15, "Block15", "Grabado desde AutoReparacion")
+114     MsgBox "Patron de bloqueo grabado para el GRH " & grhIndex & ".", vbInformation
+
+End Sub
+
+Private Sub GRHBloq_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
+
+        Dim relX As Long
+        Dim relY As Long
+
+100     relX = PixelToBloqOffsetX(CLng(X))
+102     relY = PixelToBloqOffsetY(CLng(Y))
+
+104     If relX < BLOQ_EDITOR_MIN_OFFSET Or relX > BLOQ_EDITOR_MAX_OFFSET Then Exit Sub
+106     If relY < BLOQ_EDITOR_MIN_OFFSET Or relY > BLOQ_EDITOR_MAX_OFFSET Then Exit Sub
+
+108     If Button = vbLeftButton Then
+110         mBloqPattern(relX, relY) = Not mBloqPattern(relX, relY)
+        ElseIf Button = vbRightButton Then
+112         Call LimpiarPatronBloqueos
+114         mBloqPattern(relX, relY) = True
+        End If
+
+116     Call DibujarSpriteYPatron
+
+End Sub
+
 Private Sub MostrarSpriteBloqueo()
 
         Dim grhIndex    As Long
         Dim previewText As String
-        Dim offsetX     As Long
-        Dim offsetY     As Long
-        Dim spriteWidth As Long
-        Dim spriteHeight As Long
 
 100     previewText = Trim$(TxtAgregar.Text)
 
 102     If previewText = vbNullString Then
 104         Call LimpiarSpriteBloqueo
             Exit Sub
-
         End If
 
 106     If IsNumeric(previewText) = False Then
 108         Call LimpiarSpriteBloqueo
             Exit Sub
-
         End If
 
 110     grhIndex = Val(previewText)
@@ -515,37 +573,189 @@ Private Sub MostrarSpriteBloqueo()
 112     If grhIndex > MaxGrhs Then
 114         Call LimpiarSpriteBloqueo
             Exit Sub
-
         End If
 
 116     If grhIndex < 1 Then
 118         Call LimpiarSpriteBloqueo
             Exit Sub
-
         End If
 
-120     spriteWidth = GrhData(grhIndex).pixelWidth
-122     spriteHeight = GrhData(grhIndex).pixelHeight
+120     mCurrentPreviewGrh = grhIndex
+122     mPreviewWidth = GrhData(grhIndex).pixelWidth
+124     mPreviewHeight = GrhData(grhIndex).pixelHeight
 
-124     offsetX = (GRHBloq.ScaleWidth - spriteWidth) \ 2
-126     offsetY = GRHBloq.ScaleHeight - spriteHeight
+126     mPreviewOffsetX = (GRHBloq.ScaleWidth - mPreviewWidth) \ 2
+128     mPreviewOffsetY = GRHBloq.ScaleHeight - mPreviewHeight
 
-128     If offsetX < 0 Then offsetX = 0
-130     If offsetY < 0 Then offsetY = 0
+130     If mPreviewOffsetX < 0 Then mPreviewOffsetX = 0
+132     If mPreviewOffsetY < 0 Then mPreviewOffsetY = 0
 
-132     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & spriteWidth & "x" & spriteHeight
+134     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & mPreviewWidth & "x" & mPreviewHeight
 
-134     GRHBloq.Cls
-136     Call Grh_Render_To_Hdcok(GRHBloq, grhIndex, offsetX, offsetY, False)
+136     Call CargarPatronBloqueos(grhIndex)
+138     Call DibujarSpriteYPatron
 
 End Sub
 
 Private Sub LimpiarSpriteBloqueo()
 
 100     On Error Resume Next
-102     GRHBloq.Cls
+102     mCurrentPreviewGrh = 0
+104     Call LimpiarPatronBloqueos
+106     GRHBloq.Cls
 
 End Sub
+
+Private Function ObtenerGrhPreview() As Long
+
+        Dim previewText As String
+
+100     previewText = Trim$(TxtAgregar.Text)
+102     If LenB(previewText) = 0 Then Exit Function
+104     If IsNumeric(previewText) = False Then Exit Function
+106     If Val(previewText) < 1 Or Val(previewText) > MaxGrhs Then Exit Function
+108     ObtenerGrhPreview = CLng(Val(previewText))
+
+End Function
+
+Private Sub LimpiarPatronBloqueos()
+
+        Dim relX As Long
+        Dim relY As Long
+
+100     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+102         For relY = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+104             mBloqPattern(relX, relY) = False
+106         Next relY
+108     Next relX
+
+End Sub
+
+Private Sub CargarPatronBloqueos(ByVal grhIndex As Long)
+
+        Dim blocks    As String
+        Dim offsets() As String
+        Dim parts()   As String
+        Dim i         As Long
+        Dim relX      As Long
+        Dim relY      As Long
+
+100     mLoadingPattern = True
+102     Call LimpiarPatronBloqueos
+104     blocks = BloqPatternBlocks(grhIndex)
+
+106     If LenB(blocks) > 0 Then
+108         offsets = Split(blocks, ";")
+110         For i = 0 To UBound(offsets)
+112             If LenB(Trim$(offsets(i))) > 0 Then
+114                 parts = Split(Trim$(offsets(i)), ",")
+116                 If UBound(parts) >= 1 Then
+118                     If IsNumeric(Trim$(parts(0))) And IsNumeric(Trim$(parts(1))) Then
+120                         relX = CLng(Trim$(parts(0)))
+122                         relY = CLng(Trim$(parts(1)))
+124                         If relX >= BLOQ_EDITOR_MIN_OFFSET And relX <= BLOQ_EDITOR_MAX_OFFSET And relY >= BLOQ_EDITOR_MIN_OFFSET And relY <= BLOQ_EDITOR_MAX_OFFSET Then
+126                             mBloqPattern(relX, relY) = True
+                            End If
+                        End If
+                    End If
+                End If
+128         Next i
+        End If
+
+130     mLoadingPattern = False
+
+End Sub
+
+Private Function SerializarPatronBloqueos() As String
+
+        Dim relX   As Long
+        Dim relY   As Long
+        Dim blocks As String
+
+100     For relY = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+102         For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+104             If mBloqPattern(relX, relY) Then
+106                 If LenB(blocks) > 0 Then blocks = blocks & ";"
+108                 blocks = blocks & CStr(relX) & "," & CStr(relY)
+                End If
+110         Next relX
+112     Next relY
+
+114     SerializarPatronBloqueos = blocks
+
+End Function
+
+Private Sub DibujarSpriteYPatron()
+
+100     GRHBloq.Cls
+102     If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
+104     Call DibujarGrillaBloqueos
+106     GRHBloq.Refresh
+
+End Sub
+
+Private Sub DibujarGrillaBloqueos()
+
+        Dim relX   As Long
+        Dim relY   As Long
+        Dim leftPx As Long
+        Dim topPx  As Long
+        Dim color  As Long
+
+100     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+102         For relY = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+104             leftPx = BloqOffsetToPixelX(relX)
+106             topPx = BloqOffsetToPixelY(relY)
+
+108             If mBloqPattern(relX, relY) Then
+110                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbRed, B
+112                 GRHBloq.Line (leftPx + 1, topPx + 1)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 1, topPx + BLOQ_EDITOR_CELL_SIZE - 1), vbRed, B
+                ElseIf relX = 0 And relY = 0 Then
+114                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbBlue, B
+                Else
+116                 color = RGB(180, 180, 180)
+118                 GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
+                End If
+120         Next relY
+122     Next relX
+
+End Sub
+
+Private Function BloqAnchorPixelX() As Long
+
+100     BloqAnchorPixelX = (GRHBloq.ScaleWidth \ 2) - (BLOQ_EDITOR_CELL_SIZE \ 2)
+
+End Function
+
+Private Function BloqAnchorPixelY() As Long
+
+100     BloqAnchorPixelY = GRHBloq.ScaleHeight - BLOQ_EDITOR_CELL_SIZE
+
+End Function
+
+Private Function BloqOffsetToPixelX(ByVal relX As Long) As Long
+
+100     BloqOffsetToPixelX = BloqAnchorPixelX() + (relX * BLOQ_EDITOR_CELL_SIZE)
+
+End Function
+
+Private Function BloqOffsetToPixelY(ByVal relY As Long) As Long
+
+100     BloqOffsetToPixelY = BloqAnchorPixelY() + (relY * BLOQ_EDITOR_CELL_SIZE)
+
+End Function
+
+Private Function PixelToBloqOffsetX(ByVal pixelX As Long) As Long
+
+100     PixelToBloqOffsetX = CLng(Int((pixelX - BloqAnchorPixelX()) / BLOQ_EDITOR_CELL_SIZE))
+
+End Function
+
+Private Function PixelToBloqOffsetY(ByVal pixelY As Long) As Long
+
+100     PixelToBloqOffsetY = CLng(Int((pixelY - BloqAnchorPixelY()) / BLOQ_EDITOR_CELL_SIZE))
+
+End Function
 
 Private Sub TxtNroGRH_Change()
 
