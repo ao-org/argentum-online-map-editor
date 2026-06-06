@@ -1,23 +1,23 @@
 VERSION 5.00
-Begin VB.Form AutoReparacion
+Begin VB.Form AutoReparacion 
    Caption         =   "Autoreparacion de mapas"
    ClientHeight    =   9600
-   ClientLeft      =   20160
-   ClientTop       =   8460
-   ClientWidth     =   7120
+   ClientLeft      =   16950
+   ClientTop       =   2895
+   ClientWidth     =   7125
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form4"
    ScaleHeight     =   9600
-   ScaleWidth      =   7120
-   Begin VB.Frame Frame1
+   ScaleWidth      =   7125
+   Begin VB.Frame Frame1 
       Caption         =   "Autograbar bloqueos (azul = GRH)"
       Height          =   9255
       Left            =   120
       TabIndex        =   0
       Top             =   120
       Width           =   6855
-      Begin VB.TextBox TxtAgregar
-         BeginProperty Font
+      Begin VB.TextBox TxtAgregar 
+         BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   9.75
             Charset         =   0
@@ -33,7 +33,7 @@ Begin VB.Form AutoReparacion
          Top             =   7920
          Width           =   1215
       End
-      Begin VB.CommandButton Command1
+      Begin VB.CommandButton Command1 
          Caption         =   "Grabar patron"
          Height          =   360
          Left            =   120
@@ -41,7 +41,7 @@ Begin VB.Form AutoReparacion
          Top             =   8880
          Width           =   6615
       End
-      Begin VB.CommandButton cmdBloqAll
+      Begin VB.CommandButton cmdBloqAll 
          Caption         =   "X"
          Height          =   255
          Left            =   3000
@@ -49,7 +49,7 @@ Begin VB.Form AutoReparacion
          Top             =   8160
          Width           =   255
       End
-      Begin VB.CheckBox chkBloqSide
+      Begin VB.CheckBox chkBloqSide 
          BackColor       =   &H80000000&
          Caption         =   "N"
          Height          =   255
@@ -60,7 +60,7 @@ Begin VB.Form AutoReparacion
          Value           =   1  'Checked
          Width           =   495
       End
-      Begin VB.CheckBox chkBloqSide
+      Begin VB.CheckBox chkBloqSide 
          Alignment       =   1  'Right Justify
          BackColor       =   &H80000000&
          Caption         =   "O"
@@ -72,7 +72,7 @@ Begin VB.Form AutoReparacion
          Value           =   1  'Checked
          Width           =   495
       End
-      Begin VB.CheckBox chkBloqSide
+      Begin VB.CheckBox chkBloqSide 
          BackColor       =   &H80000000&
          Caption         =   "S"
          Height          =   255
@@ -83,7 +83,7 @@ Begin VB.Form AutoReparacion
          Value           =   1  'Checked
          Width           =   495
       End
-      Begin VB.CheckBox chkBloqSide
+      Begin VB.CheckBox chkBloqSide 
          BackColor       =   &H80000000&
          Caption         =   "E"
          Height          =   255
@@ -94,7 +94,7 @@ Begin VB.Form AutoReparacion
          Value           =   1  'Checked
          Width           =   495
       End
-      Begin VB.PictureBox GRHBloq
+      Begin VB.PictureBox GRHBloq 
          Height          =   7260
          Left            =   240
          ScaleHeight     =   7200
@@ -104,7 +104,7 @@ Begin VB.Form AutoReparacion
          Top             =   360
          Width           =   6375
       End
-      Begin VB.Label lblSelectedBlock
+      Begin VB.Label lblSelectedBlock 
          Caption         =   "Bloqueo seleccionado: X,Y"
          Height          =   255
          Left            =   1560
@@ -112,9 +112,9 @@ Begin VB.Form AutoReparacion
          Top             =   7920
          Width           =   2415
       End
-      Begin VB.Label LblGRH
+      Begin VB.Label LblGRH 
          Caption         =   "GRH"
-         BeginProperty Font
+         BeginProperty Font 
             Name            =   "MS Sans Serif"
             Size            =   9.75
             Charset         =   0
@@ -203,7 +203,7 @@ Form_KeyDown_Err:
 
 End Sub
 
-Private Sub chkBloqSide_Click(Index As Integer)
+Private Sub chkBloqSide_Click(index As Integer)
 
 100     If mUpdatingBlockSide Then Exit Sub
 102     mBloqPattern(mSelectedRelX, mSelectedRelY) = SelectedMask()
@@ -231,7 +231,7 @@ Private Function SelectedMask() As Byte
         Dim i As Integer
 
 100     For i = 0 To 3
-102         If chkBloqSide(i).Value = vbChecked Then SelectedMask = SelectedMask Or (2 ^ i)
+102         If chkBloqSide(i).value = vbChecked Then SelectedMask = SelectedMask Or (2 ^ i)
 104     Next i
 
 End Function
@@ -242,7 +242,7 @@ Private Sub SetSelectedMask(ByVal blockMask As Byte)
 
 100     mUpdatingBlockSide = True
 102     For i = 0 To 3
-104         chkBloqSide(i).Value = IIf((blockMask And (2 ^ i)) <> 0, vbChecked, vbUnchecked)
+104         chkBloqSide(i).value = IIf((blockMask And (2 ^ i)) <> 0, vbChecked, vbUnchecked)
 106     Next i
 108     mUpdatingBlockSide = False
 
@@ -268,22 +268,22 @@ End Sub
 
 Private Sub Command1_Click()
 
-        Dim grhIndex As Long
-        Dim blocks   As String
+        Dim grhindex As Long
+        Dim Blocks   As String
 
-100     grhIndex = ObtenerGrhPreview()
-102     If grhIndex <= 0 Then
+100     grhindex = ObtenerGrhPreview()
+102     If grhindex <= 0 Then
 104         MsgBox "Ingrese un GRH valido para grabar el patron.", vbInformation
             Exit Sub
         End If
 
-106     blocks = SerializarPatronBloqueos()
-108     If LenB(blocks) = 0 Then
-110         If MsgBox("No hay bloqueos marcados para el GRH " & grhIndex & ". Deseas grabar el patron vacio?", vbQuestion + vbYesNo) = vbNo Then Exit Sub
+106     Blocks = SerializarPatronBloqueos()
+108     If LenB(Blocks) = 0 Then
+110         If MsgBox("No hay bloqueos marcados para el GRH " & grhindex & ". Deseas grabar el patron vacio?", vbQuestion + vbYesNo) = vbNo Then Exit Sub
         End If
 
-112     Call SaveBloqPattern(grhIndex, blocks, BLOQ_DEFAULT_MASK, "BlockMask", "Grabado desde AutoReparacion")
-114     MsgBox "Patron de bloqueo grabado para el GRH " & grhIndex & ".", vbInformation
+112     Call SaveBloqPattern(grhindex, Blocks, BLOQ_DEFAULT_MASK, "BlockMask", "Grabado desde AutoReparacion")
+114     MsgBox "Patron de bloqueo grabado para el GRH " & grhindex & ".", vbInformation
 
 End Sub
 
@@ -314,7 +314,7 @@ End Sub
 
 Private Sub MostrarSpriteBloqueo()
 
-        Dim grhIndex    As Long
+        Dim grhindex    As Long
         Dim previewText As String
 
 100     previewText = Trim$(TxtAgregar.Text)
@@ -329,28 +329,28 @@ Private Sub MostrarSpriteBloqueo()
             Exit Sub
         End If
 
-110     grhIndex = Val(previewText)
+110     grhindex = Val(previewText)
 
-112     If grhIndex > MaxGrhs Then
+112     If grhindex > MaxGrhs Then
 114         Call LimpiarSpriteBloqueo
             Exit Sub
         End If
 
-116     If grhIndex < 1 Then
+116     If grhindex < 1 Then
 118         Call LimpiarSpriteBloqueo
             Exit Sub
         End If
 
-120     mCurrentPreviewGrh = grhIndex
-122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhIndex & ", rojo = bloqueos)"
-124     mPreviewWidth = GrhData(grhIndex).pixelWidth
-126     mPreviewHeight = GrhData(grhIndex).pixelHeight
+120     mCurrentPreviewGrh = grhindex
+122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhindex & ", rojo = bloqueos)"
+124     mPreviewWidth = GrhData(grhindex).pixelWidth
+126     mPreviewHeight = GrhData(grhindex).pixelHeight
 
 128     Call CalcularPreviewDesdeBase
 
-130     Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
+130     Debug.Print "GRHBloq preview -> GRH: " & grhindex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
 
-132     Call CargarPatronBloqueos(grhIndex)
+132     Call CargarPatronBloqueos(grhindex)
 134     Call DibujarSpriteYPatron
 
 End Sub
@@ -390,9 +390,9 @@ Private Sub LimpiarPatronBloqueos()
 
 End Sub
 
-Private Sub CargarPatronBloqueos(ByVal grhIndex As Long)
+Private Sub CargarPatronBloqueos(ByVal grhindex As Long)
 
-        Dim blocks    As String
+        Dim Blocks    As String
         Dim offsets() As String
         Dim parts()   As String
         Dim i         As Long
@@ -401,12 +401,12 @@ Private Sub CargarPatronBloqueos(ByVal grhIndex As Long)
 
 100     mLoadingPattern = True
 102     Call LimpiarPatronBloqueos
-104     blocks = BloqPatternBlocks(grhIndex)
+104     Blocks = BloqPatternBlocks(grhindex)
 
-106     If LenB(blocks) = 0 Then
-108         Call CargarPatronDesdeMapaActual(grhIndex)
+106     If LenB(Blocks) = 0 Then
+108         Call CargarPatronDesdeMapaActual(grhindex)
         Else
-110         offsets = Split(blocks, ";")
+110         offsets = Split(Blocks, ";")
 112         For i = 0 To UBound(offsets)
 114             If LenB(Trim$(offsets(i))) > 0 Then
 116                 parts = Split(Trim$(offsets(i)), ",")
@@ -428,7 +428,7 @@ Private Sub CargarPatronBloqueos(ByVal grhIndex As Long)
 
 End Sub
 
-Private Sub CargarPatronDesdeMapaActual(ByVal grhIndex As Long)
+Private Sub CargarPatronDesdeMapaActual(ByVal grhindex As Long)
 
         Dim mapX      As Long
         Dim mapY      As Long
@@ -440,7 +440,7 @@ Private Sub CargarPatronDesdeMapaActual(ByVal grhIndex As Long)
 
 100     For mapY = YMinMapSize To YMaxMapSize
 102         For mapX = XMinMapSize To XMaxMapSize
-104             If MapData(mapX, mapY).Graphic(3).grhindex = grhIndex Then
+104             If MapData(mapX, mapY).Graphic(3).grhindex = grhindex Then
 106                 For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
 108                     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
 110                         targetX = mapX + relX
@@ -463,18 +463,18 @@ Private Function SerializarPatronBloqueos() As String
 
         Dim relX   As Long
         Dim relY   As Long
-        Dim blocks As String
+        Dim Blocks As String
 
 100     For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
 102         For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
 104             If mBloqPattern(relX, relY) <> 0 Then
-106                 If LenB(blocks) > 0 Then blocks = blocks & ";"
-108                 blocks = blocks & CStr(relX) & "," & CStr(relY) & "," & CStr(mBloqPattern(relX, relY))
+106                 If LenB(Blocks) > 0 Then Blocks = Blocks & ";"
+108                 Blocks = Blocks & CStr(relX) & "," & CStr(relY) & "," & CStr(mBloqPattern(relX, relY))
                 End If
 110         Next relX
 112     Next relY
 
-114     SerializarPatronBloqueos = blocks
+114     SerializarPatronBloqueos = Blocks
 
 End Function
 
@@ -498,15 +498,15 @@ Private Sub DibujarGraficoBloqueoMapa(ByVal leftPx As Long, ByVal topPx As Long,
 
     Dim headingIndex As Integer
     Dim headingMask  As Byte
-    Dim grhIndex     As Long
+    Dim grhindex     As Long
 
     headingMask = 1
 
     For headingIndex = 1 To 4
         If (blockMask And headingMask) <> 0 Then
-            grhIndex = BLOQ_RENDER_GRH_BASE + headingIndex
-            If grhIndex > 0 And grhIndex <= MaxGrhs Then
-                Call Grh_Render_To_HdcSinBorrar(GRHBloq, grhIndex, leftPx, topPx, True)
+            grhindex = BLOQ_RENDER_GRH_BASE + headingIndex
+            If grhindex > 0 And grhindex <= MaxGrhs Then
+                Call Grh_Render_To_HdcSinBorrar(GRHBloq, grhindex, leftPx, topPx, True)
             End If
         End If
 
