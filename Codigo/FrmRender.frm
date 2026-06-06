@@ -908,6 +908,7 @@ Public Sub RepararBloqueosConAtajo()
 
     chkSoloMapa.value = 1
     chkBloqueosSin.value = 1
+    chkCasas.value = 1
     cmdBuscarErrores.Caption = "Reparar Errores"
 
     If Not FrmRender.Visible Then FrmRender.Show
