@@ -767,6 +767,9 @@ Private Sub CerrarArchivoErrores()
 
         On Error Resume Next
 
+        If mArchivoErroresAbierto Then Close #handle
+        mArchivoErroresAbierto = False
+        handle = 0
 100     If mArchivoErroresAbierto Then Close #handle
 102     mArchivoErroresAbierto = False
 104     handle = 0
@@ -779,6 +782,17 @@ Private Sub AbrirArchivoErrores(ByVal limpiarArchivo As Boolean)
 
         Dim rutaErrores As String
 
+        Call CerrarArchivoErrores
+
+        rutaErrores = App.Path & "\errores.txt"
+
+        If limpiarArchivo Then
+            If Dir(rutaErrores, vbArchive) <> "" Then Kill rutaErrores
+        End If
+
+        handle = FreeFile
+        Open rutaErrores For Append As #handle
+        mArchivoErroresAbierto = True
 100     Call CerrarArchivoErrores
 
 102     rutaErrores = App.Path & "\errores.txt"
@@ -1299,6 +1313,17 @@ Private Sub cmdArbolesFix_Click()
         ' Abrir el mapa
 120     Call AbrirMapa(filename)
         ' Reiniciar el proceso y preparar el archivo de errores
+        SaveAllErrores.Enabled = False
+        SaveallMapaFix.Enabled = False
+        Call AbrirArchivoErrores(True)
+        SaveallMapaFix.Enabled = True
+        Exit Sub
+ErrorHandler:
+        ' Capturar cualquier error y mostrar un mensaje
+        MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+
+        ' Asegurarse de cerrar el archivo si se ha abierto
+        Call CerrarArchivoErrores
 122     SaveAllErrores.Enabled = False
 124     SaveallMapaFix.Enabled = False
 126     Call AbrirArchivoErrores(True)
@@ -1361,6 +1386,10 @@ Private Sub cmdBuscarErrores_Click()
         ' Abrir el mapa
 120     Call AbrirMapa(filename)
         ' Reiniciar el proceso y preparar el archivo de errores
+        SaveAllErrores.Enabled = False
+        SaveallMapaFix.Enabled = False
+        Call AbrirArchivoErrores(True)
+        SaveAllErrores.Enabled = True
 122     SaveAllErrores.Enabled = False
 124     SaveallMapaFix.Enabled = False
 126     Call AbrirArchivoErrores(True)
@@ -1369,6 +1398,10 @@ Private Sub cmdBuscarErrores_Click()
         Exit Sub
 ErrorHandler:
         ' Capturar cualquier error y mostrar un mensaje
+        MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
+
+        ' Asegurarse de cerrar el archivo si se ha abierto
+        Call CerrarArchivoErrores
 130     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
         ' Asegurarse de cerrar el archivo si se ha abierto

@@ -489,6 +489,12 @@ End Sub
 
 Private Sub Form_Load()
 
+        GRHBloq.ScaleMode = vbPixels
+        GRHBloq.AutoRedraw = False
+        GRHBloq.BackColor = vbWhite
+        GRHBloq.ToolTipText = "Click izquierdo: alterna bloqueo. Click derecho: limpia y marca esa celda. Azul: tile del GRH."
+        Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
+        Call MostrarSpriteBloqueo
 100     GRHBloq.ScaleMode = vbPixels
 102     GRHBloq.AutoRedraw = False
 104     GRHBloq.BackColor = vbWhite
@@ -500,12 +506,14 @@ End Sub
 
 Private Sub Form_Activate()
 
+        Call DibujarSpriteYPatron
 100     Call DibujarSpriteYPatron
 
 End Sub
 
 Private Sub GRHBloq_Paint()
 
+        Call DibujarSpriteYPatron
 100     Call DibujarSpriteYPatron
 
 End Sub
@@ -594,6 +602,17 @@ Private Sub MostrarSpriteBloqueo()
             Exit Sub
         End If
 
+        mCurrentPreviewGrh = grhIndex
+        Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhIndex & ")"
+        mPreviewWidth = GrhData(grhIndex).pixelWidth
+        mPreviewHeight = GrhData(grhIndex).pixelHeight
+
+        Call CalcularPreviewDesdeBase
+
+        Debug.Print "GRHBloq preview -> GRH: " & grhIndex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
+
+        Call CargarPatronBloqueos(grhIndex)
+        Call DibujarSpriteYPatron
 120     mCurrentPreviewGrh = grhIndex
 122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhIndex & ")"
 124     mPreviewWidth = GrhData(grhIndex).pixelWidth
@@ -621,6 +640,11 @@ End Sub
 
 Private Sub LimpiarSpriteBloqueo()
 
+        On Error Resume Next
+        mCurrentPreviewGrh = 0
+        Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
+        Call LimpiarPatronBloqueos
+        GRHBloq.Cls
 100     On Error Resume Next
 102     mCurrentPreviewGrh = 0
 104     Frame1.Caption = "Autograbar bloqueos (azul = GRH)"
@@ -710,6 +734,8 @@ End Function
 
 Private Sub CalcularPreviewDesdeBase()
 
+        mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
+        mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight
 100     mPreviewOffsetX = (BloqAnchorPixelX() + (BLOQ_EDITOR_CELL_SIZE \ 2)) - (mPreviewWidth \ 2)
 102     mPreviewOffsetY = (BloqAnchorPixelY() + BLOQ_EDITOR_CELL_SIZE) - mPreviewHeight
 
