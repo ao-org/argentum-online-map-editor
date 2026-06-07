@@ -9349,6 +9349,19 @@ renderer_Click_Err:
 
 End Sub
 
+Private Sub ActualizarGrabadoraBloqTrigger(ByVal tX As Integer, ByVal tY As Integer)
+
+        Dim frm As Form
+
+100     For Each frm In Forms
+102         If TypeName(frm) = "AutoReparacion" Then
+104             If frm.visible Then Call AutoReparacion.SeleccionarGraficoMapa(tX, tY)
+                Exit Sub
+            End If
+106     Next frm
+
+End Sub
+
 Private Sub renderer_DblClick()
 
         On Error GoTo renderer_DblClick_Err
@@ -9379,6 +9392,7 @@ Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single,
 102     MouseX = X
 103     MouseY = Y
 104     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
+105     Call ActualizarGrabadoraBloqTrigger(tX, tY)
 
         'If Shift = 1 And Button = 2 Then PegarSeleccion tX, tY: Exit Sub
 106     If Shift = 1 And Button = 1 Then
