@@ -232,7 +232,7 @@ Begin VB.Form FrmRender
    End
    Begin VB.CheckBox chkCasas 
       BackColor       =   &H80000016&
-      Caption         =   "Cabañas New"
+      Caption         =   "Caba�as New"
       Height          =   255
       Left            =   240
       TabIndex        =   12
@@ -242,7 +242,7 @@ Begin VB.Form FrmRender
    End
    Begin VB.CheckBox chkFaroles 
       BackColor       =   &H80000016&
-      Caption         =   "Faroles y particulas - Hogar a leña de Comercios"
+      Caption         =   "Faroles y particulas - Hogar a le�a de Comercios"
       Height          =   255
       Left            =   3240
       TabIndex        =   11
@@ -904,7 +904,7 @@ Public Sub RepararBloqueosConAtajo()
 
     If chkReparar.value = 0 Then chkReparar.value = 1
 
-    Call ResetCheckboxes(chkBloqueosSin, chkRemplazoCostas, chkArboles, chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkQuitarNPCs, chkArreglarTodo, chkLuzFalor, chkCambiosSotanosNPC, chkMoverNPCSotanos)
+    Call ResetCheckboxes(chkBloqueosSin, chkRemplazoCostas, chkArboles, chkNPCsSin, chkPuertas, chkCarteles, chkFaroles, chkCasas, chkGraficosDe, chkQuitarNPCs, chkArreglarTodo, chkLuzFalor)
 
     chkSoloMapa.value = 1
     chkCarteles.value = 1
@@ -940,8 +940,8 @@ Private Sub chkArreglarTodo_Click()
 116     chkCasas.value = IIf(activar, 1, 0)
 118     chkLuzFalor.value = IIf(activar, 1, 0)
 120     chkQuitarNPCs.value = IIf(activar, 1, 0)
-    chkCambiosSotanosNPC.value = IIf(activar, 1, 0)
-    chkMoverNPCSotanos.value = IIf(activar, 1, 0)
+'        chkCambiosSotanosNPC.value = IIf(activar, 1, 0)
+'        chkMoverNPCSotanos.value = IIf(activar, 1, 0)
 
         ' chkRemplazoCostas.Value se deja sin modificar (manual)
 122     If activar Then
@@ -1346,7 +1346,7 @@ Private Sub cmdArbolesFix_Click()
         If Not FileExist(filename, vbArchive) Then
             ' Si el archivo no existe, mostrar un mensaje y salir
             Unload Me
-116         MsgBox "Primero abre algÃÂÃÂºn mapa de la carpeta a convertir.", vbOKOnly, "Error"
+116         MsgBox "Primero abre algun mapa de la carpeta a convertir.", vbOKOnly, "Error"
             Exit Sub
 
         End If
@@ -1423,7 +1423,7 @@ Private Sub cmdBuscarErrores_Click()
         If Not FileExist(filename, vbArchive) Then
             ' Si el archivo no existe, mostrar un mensaje y salir
             Unload Me
-116         MsgBox "Primero abre algÃÂÃÂºn mapa de la carpeta a convertir.", vbOKOnly, "Error"
+116         MsgBox "Primero abre algun mapa de la carpeta a convertir.", vbOKOnly, "Error"
             Exit Sub
 
         End If
@@ -1698,7 +1698,7 @@ Private Sub cmdListadoDe_Click()
 
 102     If FileExist(filename, vbArchive) = False Then
 104         Unload Me
-106         MsgBox "Primero abre algÃÂÃÂºn mapa de la carpeta a convertir.", vbOKOnly, "Error"
+106         MsgBox "Primero abre algun mapa de la carpeta a convertir.", vbOKOnly, "Error"
             Exit Sub
 
         End If
@@ -1766,7 +1766,7 @@ Public Sub Command3_Click()
 
 116     If FileExist(filename, vbArchive) = False Then
 118         Unload Me
-120         MsgBox "Primero abre algÃÂÃÂºn mapa de la carpeta a convertir.", vbOKOnly, "Error"
+120         MsgBox "Primero abre algun mapa de la carpeta a convertir.", vbOKOnly, "Error"
             Exit Sub
 
         End If
@@ -3378,7 +3378,7 @@ Private Sub SaveAllErrores_Timer()
             If FrmRender.chkNPCsSin.value = 1 Then
                 If MapData(X, Y).npcIndex Then
                     If NpcData(MapData(X, Y).npcIndex).body = 0 Then
-                        Call EraseChar(MapData(X, Y).CharIndex)
+                        Call EraseChar(MapData(X, Y).charIndex)
                         MapInfo.Changed = 1
                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X & ", " & Y & " :::: NPC BODY 0 "; MapData(X, Y).npcIndex & " se borro."
 
@@ -3680,7 +3680,7 @@ Public Sub ListadoNpcs_Timer()
 
     Dim npcIndex As Integer
 
-    ' Iterar sobre el mapa excluyendo bordes (si BordeX/Y > 0 en algÃÂÃÂºn momento)
+    ' Iterar sobre el mapa excluyendo bordes (si BordeX/Y > 0 en algun momento)
     For Y = YMinMapSize + BordeY To YMaxMapSize - BordeY
         For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
             npcIndex = MapData(X, Y).npcIndex
@@ -4159,7 +4159,7 @@ Private Sub NPCsBordes(ByVal X As Integer, ByVal Y As Integer) 'Mapa completo
                     'Quitar NPCs
 126                 If MapData(X, Y).npcIndex > 0 Then
 128                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del NPC: " & X & ", " & Y & " :::: Saco el NPC fuera del Mapa." & MapData(X, Y).npcIndex
-130                     EraseChar MapData(X, Y).CharIndex
+130                     EraseChar MapData(X, Y).charIndex
 132                     MapData(X, Y).npcIndex = 0
 134                     MapInfo.Changed = 1
 
