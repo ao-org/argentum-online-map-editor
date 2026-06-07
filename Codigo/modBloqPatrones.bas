@@ -2,6 +2,7 @@ Attribute VB_Name = "modBloqPatrones"
 
 Private Const BLOQ_PATTERN_SECTION_PREFIX As String = "GRH"
 Private Const BLOQ_PATTERN_DEFAULT_BLOCK As Integer = 15
+Private Const BLOQ_PATTERN_MAX_INTEGER As Long = 32767
 
 Public Function BloqPatronesPath() As String
 
@@ -43,11 +44,23 @@ Public Function BloqPatternTrigger(ByVal grhIndex As Long) As Integer
         Dim valueText As String
 
 100     valueText = ReadBloqPatternValue(grhIndex, "Trigger", "0")
-102     If IsNumeric(valueText) Then
-104         BloqPatternTrigger = CInt(Val(valueText))
-        End If
+102     BloqPatternTrigger = BloqPatternParseTrigger(valueText)
 
-106     If BloqPatternTrigger < 0 Then BloqPatternTrigger = 0
+End Function
+
+Public Function BloqPatternParseTrigger(ByVal valueText As String) As Integer
+
+        Dim triggerNumber As Double
+
+100     valueText = Trim$(valueText)
+102     If LenB(valueText) = 0 Then Exit Function
+104     If IsNumeric(valueText) = False Then Exit Function
+
+106     triggerNumber = Val(valueText)
+108     If triggerNumber < 0 Then Exit Function
+110     If triggerNumber > BLOQ_PATTERN_MAX_INTEGER Then Exit Function
+
+112     BloqPatternParseTrigger = CInt(triggerNumber)
 
 End Function
 
