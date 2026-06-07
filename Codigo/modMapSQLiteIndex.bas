@@ -178,6 +178,7 @@ Private Sub IndexSingleMap(ByVal fullPath As String, ByVal Extension As String)
 
 FormatoIAO = (LCase$(Extension) = "csm")
 If FormatoIAO Then
+    ResetMapInfoForFastIndex
     If Not Load_Map_Data_CSM_Fast(fullPath, False, True) Then Err.Raise vbObjectError + 513, "modMapSQLiteIndex.IndexSingleMap", "No se pudo cargar el mapa CSM"
 Else
     Call modMapIO.NuevoMapa
@@ -193,6 +194,25 @@ IndexSingleMap_Err:
 mStats.Errors = mStats.Errors + 1
 WriteIndexError fullPath, Err.Description
 Err.Clear
+
+End Sub
+
+Private Sub ResetMapInfoForFastIndex()
+
+MapInfo.MapVersion = 0
+MapInfo.name = "Nuevo Mapa"
+MapInfo.Music = 0
+MapInfo.PK = 0
+MapInfo.MagiaSinEfecto = 0
+MapInfo.InviSinEfecto = 0
+MapInfo.ResuSinEfecto = 0
+MapInfo.Terreno = "BOSQUE"
+MapInfo.Zona = "CAMPO"
+MapInfo.Restringir = "No"
+MapInfo.NoEncriptarMP = 0
+MapInfo.invicata = 0
+MapInfo.Light = vbNullString
+MapInfo.Changed = 0
 
 End Sub
 
