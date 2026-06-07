@@ -193,10 +193,10 @@ Private mPreviewLastTick As Long
 Private Sub Form_Load()
 
 100     GRHBloq.ScaleMode = vbPixels
-102     GRHBloq.AutoRedraw = True
+102     GRHBloq.AutoRedraw = False
 104     tmrPreviewAnim.Interval = BLOQ_PREVIEW_TIMER_INTERVAL
 106     tmrPreviewAnim.Enabled = False
-108     GRHBloq.BackColor = vbBlack
+108     GRHBloq.BackColor = vbWhite
 110     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Click en el render del mapa: cambia al GRH del tile elegido. Azul: tile del GRH. Bloqueos: mismos graficos que en el mapa. Trigger: se graba para el tile del GRH."
 112     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
 114     mSelectedRelX = 0
@@ -881,7 +881,7 @@ Private Sub DibujarGrillaBloqueos()
             leftPx = BloqOffsetToPixelX(relX)
             topPx = BloqOffsetToPixelY(relY)
 
-            color = RGB(80, 80, 80)
+            color = RGB(180, 180, 180)
             GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
 
             If relX = 0 And relY = 0 Then
