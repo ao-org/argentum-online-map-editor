@@ -232,7 +232,7 @@ Begin VB.Form FrmRender
    End
    Begin VB.CheckBox chkCasas 
       BackColor       =   &H80000016&
-      Caption         =   "Caba√±as New"
+      Caption         =   "Caba√É¬±as New"
       Height          =   255
       Left            =   240
       TabIndex        =   12
@@ -242,7 +242,7 @@ Begin VB.Form FrmRender
    End
    Begin VB.CheckBox chkFaroles 
       BackColor       =   &H80000016&
-      Caption         =   "Faroles y particulas - Hogar a le√±a de Comercios"
+      Caption         =   "Faroles y particulas - Hogar a le√É¬±a de Comercios"
       Height          =   255
       Left            =   3240
       TabIndex        =   11
@@ -751,22 +751,40 @@ Private mValidGrhIndexTriple() As Long
 Private mValidGrhIndexCuatro() As Long
 Private mValidGrhIndexParticulas() As Long
 
+Dim iz     As Integer
+
+Dim de     As Integer
+
+Dim ar     As Integer
+
+Dim ab     As Integer
+
+Dim Norte  As Integer
+
+Dim Sur    As Integer
+
+Dim Este   As Integer
+
+Dim Oeste  As Integer
+
+Dim MapSup
+
 Private Sub CargarListasBloqueoCache()
 
         If mListasBloqueoCacheValida Then Exit Sub
 
-100     mValidGrhIndex = ReadNumbersFromIni(App.Path & "\BloqEnXY.ini")
-102     mValidGrhIndexDoble = ReadNumbersFromIni(App.Path & "\BloqGrafXY.ini")
-104     mValidGrhIndexTriple = ReadNumbersFromIni(App.Path & "\BloqEnXYEspeciales.ini")
-106     mValidGrhIndexCuatro = ReadNumbersFromIni(App.Path & "\BloqArbolMoverXY.ini")
-108     mValidGrhIndexParticulas = ReadNumbersFromIni(App.Path & "\BloqParticulas.ini")
-110     mListasBloqueoCacheValida = True
+        mValidGrhIndex = ReadNumbersFromIni(App.Path & "\BloqEnXY.ini")
+        mValidGrhIndexDoble = ReadNumbersFromIni(App.Path & "\BloqGrafXY.ini")
+        mValidGrhIndexTriple = ReadNumbersFromIni(App.Path & "\BloqEnXYEspeciales.ini")
+        mValidGrhIndexCuatro = ReadNumbersFromIni(App.Path & "\BloqArbolMoverXY.ini")
+        mValidGrhIndexParticulas = ReadNumbersFromIni(App.Path & "\BloqParticulas.ini")
+        mListasBloqueoCacheValida = True
 
 End Sub
 
 Private Function HayOpcionesReparacionErroresActivas() As Boolean
 
-100     HayOpcionesReparacionErroresActivas = (chkReparar.value = 1 _
+        HayOpcionesReparacionErroresActivas = (chkReparar.value = 1 _
                 Or chkRemplazoCostas.value = 1 _
                 Or chkGraficosDe.value = 1 _
                 Or chkBloqueosSin.value = 1 _
@@ -786,28 +804,9 @@ End Function
 
 Private Function EsBusquedaErroresTodosLosMapas() As Boolean
 
-100     EsBusquedaErroresTodosLosMapas = (chkSoloMapa.value = 0 And Not HayOpcionesReparacionErroresActivas())
+        EsBusquedaErroresTodosLosMapas = (chkSoloMapa.value = 0 And Not HayOpcionesReparacionErroresActivas())
 
 End Function
-
-
-Dim iz     As Integer
-
-Dim de     As Integer
-
-Dim ar     As Integer
-
-Dim ab     As Integer
-
-Dim Norte  As Integer
-
-Dim Sur    As Integer
-
-Dim Este   As Integer
-
-Dim Oeste  As Integer
-
-Dim MapSup
 
 Private Sub CerrarArchivoErrores()
 
@@ -816,9 +815,6 @@ Private Sub CerrarArchivoErrores()
         If mArchivoErroresAbierto Then Close #handle
         mArchivoErroresAbierto = False
         handle = 0
-100     If mArchivoErroresAbierto Then Close #handle
-102     mArchivoErroresAbierto = False
-104     handle = 0
 
         On Error GoTo 0
 
@@ -839,17 +835,6 @@ Private Sub AbrirArchivoErrores(ByVal limpiarArchivo As Boolean)
         handle = FreeFile
         Open rutaErrores For Append As #handle
         mArchivoErroresAbierto = True
-100     Call CerrarArchivoErrores
-
-102     rutaErrores = App.Path & "\errores.txt"
-
-104     If limpiarArchivo Then
-106         If Dir(rutaErrores, vbArchive) <> "" Then Kill rutaErrores
-        End If
-
-108     handle = FreeFile
-110     Open rutaErrores For Append As #handle
-112     mArchivoErroresAbierto = True
 
 End Sub
 
@@ -872,7 +857,7 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 100     sectionName = "Numeros"
 102     keyName = "Valores"
 104     defaultValue = ""
-106     returnedString = Space$(4096) ' TamaÒo maximo esperado del valor
+106     returnedString = Space$(4096) ' Tama√±o maximo esperado del valor
 108     GetPrivateProfileString sectionName, keyName, defaultValue, returnedString, Len(returnedString), iniFilePath
 110     returnedString = Left$(returnedString, InStr(returnedString, vbNullChar) - 1) ' Eliminar caracteres nulos
 112     numberStrings = Split(returnedString, ",")
@@ -1197,7 +1182,7 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
 
         On Error Resume Next
 
-        ' Si da error es por que el control esta° dentro de un Frame _
+        ' Si da error es por que el control esta¬° dentro de un Frame _
           ya que  los Frame no tiene  dicha propiedad
 102     Escala_Anterior = Control.Container.ScaleMode
 
@@ -1233,7 +1218,7 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
         On Error Resume Next
 
 128     If Err.Number = 0 Then
-            ' Si el control no esta° en un  Frame, restaura la escala del contenedor
+            ' Si el control no esta¬° en un  Frame, restaura la escala del contenedor
 130         Control.Container.ScaleMode = Escala_Anterior
         End If
 
@@ -1541,7 +1526,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
 112                 If grhIndexdata > 0 Then
 
-                        ' Agregar el grhIndex a la coleccion si no esta° presente
+                        ' Agregar el grhIndex a la coleccion si no esta¬° presente
                         On Error Resume Next
 
 114                     grhIndices.Add grhIndexdata, CStr(grhIndexdata)
@@ -1575,7 +1560,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
         ' Mostrar la lista de grhIndex en uso en un cuadro de mensaje
 140     If grhEnUso <> "" Then
-            'MsgBox "içndices Grh en uso en el mapa:" & vbCrLf & grhEnUso
+            'MsgBox "i¬çndices Grh en uso en el mapa:" & vbCrLf & grhEnUso
         Else
 142         MsgBox "No se encontraron graficos en uso en el mapa."
 
@@ -1593,7 +1578,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
         ' Preguntar al usuario si desea eliminar los graficos no utilizados
         Dim eliminarGrafico As VbMsgBoxResult
 
-152     eliminarGrafico = MsgBox("øDesea eliminar los graficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar graficos no utilizados")
+152     eliminarGrafico = MsgBox("¬øDesea eliminar los graficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar graficos no utilizados")
 
 154     If eliminarGrafico = vbYes Then
 
@@ -2013,7 +1998,7 @@ Private Sub SaveAllErrores_Timer()
 
         Dim respuesta As VbMsgBoxResult
 
-        respuesta = MsgBox("Este proceso reemplazara° elementos del mapa y no puede deshacerse. øDeseas continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
+        respuesta = MsgBox("Este proceso reemplazara¬° elementos del mapa y no puede deshacerse. ¬øDeseas continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
 
         If respuesta = vbNo Then Exit Sub
 
@@ -2918,7 +2903,7 @@ Private Sub SaveAllErrores_Timer()
             '***************************************************************************************************
             '            If MapData(X, y).Trigger = 8 Then
             ''                If (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520) Then
-            ''                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Trigger¥s: " & X & ", " & y
+            ''                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Trigger¬¥s: " & X & ", " & y
             ''                End If
             '                MapData(X, y).Trigger = 11
             '                MapInfo.Changed = 1
@@ -3887,11 +3872,11 @@ Public Sub SaveallMapaFix_Timer()
 
 End Sub
 
-' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ± en distintos codepages.
+' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ¬± en distintos codepages.
 Public Sub HogarLena(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Long, ByVal part As Long)
 
         '*********************************************************************
-        'Hogar a leÒa de casas grh 2407,2408 by ReyarB
+        'Hogar a le√±a de casas grh 2407,2408 by ReyarB
         '*********************************************************************
 100     If ((MapData(X, Y).Graphic(3).grhindex = 2407 Or MapData(X, Y).Graphic(3).grhindex = 2408) And MapData(X, Y).trigger < 50) Then
 102         If FrmRender.chkCasas.value = 1 Then
