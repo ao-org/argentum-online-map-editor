@@ -16,6 +16,12 @@ Begin VB.Form AutoReparacion
       TabIndex        =   0
       Top             =   120
       Width           =   6855
+      Begin VB.Timer tmrPreviewAnim
+         Enabled         =   0   'False
+         Interval        =   80
+         Left            =   6240
+         Top             =   7680
+      End
       Begin VB.TextBox TxtAgregar 
          BeginProperty Font 
             Name            =   "MS Sans Serif"
@@ -163,6 +169,8 @@ Private Const BLOQ_RENDER_GRH_BASE As Long = 1150
 Private Const BLOQ_CAPTURE_MIN_OFFSET As Long = -1
 Private Const BLOQ_CAPTURE_MAX_OFFSET As Long = 1
 Private Const BLOQ_TRIGGER_MAX_VALUE As Long = 32767
+Private Const BLOQ_PREVIEW_TIMER_INTERVAL As Long = 80
+Private Const BLOQ_MILLISECONDS_PER_SECOND As Single = 1000!
 
 Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y) As Byte
 Private mCurrentPreviewGrh As Long
@@ -174,6 +182,8 @@ Private mLoadingPattern As Boolean
 Private mSelectedRelX As Long
 Private mSelectedRelY As Long
 Private mUpdatingBlockSide As Boolean
+Private mPreviewGrh As Grh
+Private mPreviewLastTick As Long
 
 
 
@@ -185,14 +195,16 @@ Private Sub Form_Load()
 
 100     GRHBloq.ScaleMode = vbPixels
 102     GRHBloq.AutoRedraw = False
-104     GRHBloq.BackColor = vbWhite
-106     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Click en el render del mapa: cambia al GRH del tile elegido. Azul: tile del GRH. Bloqueos: mismos graficos que en el mapa. Trigger: se graba para el tile del GRH."
-108     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
-110     mSelectedRelX = 0
-112     mSelectedRelY = 0
-114     Call SetSelectedMask(BLOQ_DEFAULT_MASK)
-116     Call CargarComboTriggers
-118     Call MostrarSpriteBloqueo
+104     tmrPreviewAnim.Interval = BLOQ_PREVIEW_TIMER_INTERVAL
+106     tmrPreviewAnim.Enabled = False
+108     GRHBloq.BackColor = vbWhite
+110     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Click en el render del mapa: cambia al GRH del tile elegido. Azul: tile del GRH. Bloqueos: mismos graficos que en el mapa. Trigger: se graba para el tile del GRH."
+112     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
+114     mSelectedRelX = 0
+116     mSelectedRelY = 0
+118     Call SetSelectedMask(BLOQ_DEFAULT_MASK)
+120     Call CargarComboTriggers
+122     Call MostrarSpriteBloqueo
 
 End Sub
 
@@ -546,27 +558,32 @@ Private Sub PrepararSpriteBloqueo(ByVal grhindex As Long, _
                                   ByVal usarPosicionMapa As Boolean)
 
 100     mCurrentPreviewGrh = grhindex
-102     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhindex & ", rojo = bloqueos, trigger = tile GRH)"
-104     mPreviewWidth = GrhData(grhindex).pixelWidth
-106     mPreviewHeight = GrhData(grhindex).pixelHeight
+102     Call InitGrh(mPreviewGrh, grhindex)
+104     mPreviewLastTick = GetTickCount
+106     tmrPreviewAnim.Enabled = (GrhData(grhindex).NumFrames > 1)
+108     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhindex & ", rojo = bloqueos, trigger = tile GRH)"
+110     mPreviewWidth = GrhData(grhindex).pixelWidth
+112     mPreviewHeight = GrhData(grhindex).pixelHeight
 
-108     Call CalcularPreviewDesdeBase
+114     Call CalcularPreviewDesdeBase
 
-110     Debug.Print "GRHBloq preview -> GRH: " & grhindex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
+116     Debug.Print "GRHBloq preview -> GRH: " & grhindex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
 
-112     Call CargarPatronBloqueos(grhindex, sourceX, sourceY, usarPosicionMapa)
-114     Call DibujarSpriteYPatron
+118     Call CargarPatronBloqueos(grhindex, sourceX, sourceY, usarPosicionMapa)
+120     Call DibujarSpriteYPatron
 
 End Sub
 
 Private Sub LimpiarSpriteBloqueo()
 
 100     On Error Resume Next
-102     mCurrentPreviewGrh = 0
-104     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
-106     Call MostrarTriggerEnCombo(0)
-108     Call LimpiarPatronBloqueos
-110     GRHBloq.Cls
+102     tmrPreviewAnim.Enabled = False
+104     mCurrentPreviewGrh = 0
+106     mPreviewGrh.grhindex = 0
+108     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
+110     Call MostrarTriggerEnCombo(0)
+112     Call LimpiarPatronBloqueos
+114     GRHBloq.Cls
 
 End Sub
 
@@ -756,10 +773,59 @@ End Sub
 Private Sub DibujarSpriteYPatron()
 
     GRHBloq.Cls
-    If mCurrentPreviewGrh > 0 Then Call Grh_Render_To_Hdcok(GRHBloq, mCurrentPreviewGrh, mPreviewOffsetX, mPreviewOffsetY, False)
+    If mCurrentPreviewGrh > 0 Then Call DibujarGrhPreviewActual
     Call DibujarGraficosBloqueos
     Call DibujarTriggerPatron
     Call DibujarGrillaBloqueos
+
+End Sub
+
+Private Sub tmrPreviewAnim_Timer()
+
+100     Call AvanzarAnimacionPreview
+102     Call DibujarSpriteYPatron
+
+End Sub
+
+Private Sub AvanzarAnimacionPreview()
+
+        Dim currentTick As Long
+        Dim elapsedSeconds As Single
+
+100     If mCurrentPreviewGrh <= 0 Then Exit Sub
+102     If GrhData(mCurrentPreviewGrh).NumFrames <= 1 Then Exit Sub
+104     If mPreviewGrh.grhindex <> mCurrentPreviewGrh Then Call InitGrh(mPreviewGrh, mCurrentPreviewGrh)
+
+106     currentTick = GetTickCount
+108     If mPreviewLastTick <= 0 Then mPreviewLastTick = currentTick
+110     elapsedSeconds = (currentTick - mPreviewLastTick) / BLOQ_MILLISECONDS_PER_SECOND
+112     mPreviewLastTick = currentTick
+
+114     If elapsedSeconds <= 0 Then Exit Sub
+116     If mPreviewGrh.speed <= 0 Then Exit Sub
+118     mPreviewGrh.FrameCounter = mPreviewGrh.FrameCounter + (elapsedSeconds * GrhData(mCurrentPreviewGrh).NumFrames / mPreviewGrh.speed)
+
+120     Do While mPreviewGrh.FrameCounter > GrhData(mCurrentPreviewGrh).NumFrames
+122         mPreviewGrh.FrameCounter = mPreviewGrh.FrameCounter - GrhData(mCurrentPreviewGrh).NumFrames
+        Loop
+
+End Sub
+
+Private Sub DibujarGrhPreviewActual()
+
+        Dim frameIndex As Long
+        Dim renderGrh  As Long
+
+100     renderGrh = mCurrentPreviewGrh
+
+102     If GrhData(mCurrentPreviewGrh).NumFrames > 1 Then
+104         frameIndex = CLng(Int(mPreviewGrh.FrameCounter))
+106         If frameIndex < 1 Then frameIndex = 1
+108         If frameIndex > GrhData(mCurrentPreviewGrh).NumFrames Then frameIndex = GrhData(mCurrentPreviewGrh).NumFrames
+110         renderGrh = GrhData(mCurrentPreviewGrh).Frames(frameIndex)
+        End If
+
+112     Call Grh_Render_To_Hdcok(GRHBloq, renderGrh, mPreviewOffsetX, mPreviewOffsetY, False)
 
 End Sub
 
