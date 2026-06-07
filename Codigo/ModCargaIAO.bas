@@ -451,13 +451,13 @@ Load_Map_Data_CSM_Err:
 
 End Function
 
-Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal Client_Mode As Boolean = False) As Boolean
+Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal Client_Mode As Boolean = False, Optional ByVal Index_Mode As Boolean = False) As Boolean
 
         On Error GoTo Load_Map_Data_CSM_Err
 
         'On Error GoTo ErrorHandler
 100     ColorAmb = 0 'Luz Base por defecto
-102     engine.Map_Base_Light_Set ColorAmb
+102     If Not Index_Mode Then engine.Map_Base_Light_Set ColorAmb
 
         'engine.Light_Remove_All
         'LightA.Delete_All_LigthRound
@@ -694,20 +694,26 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 
 304     Close fh
 306     ERRORDESC = "Error al cargar variables"
-308     Call CargarVariables
-310     FrmMain.TxtMidi.Text = MapDat.music_numberLow
-312     Load_Map_Data_CSM_Fast = True
+308     If Index_Mode Then
+310         Call CargarVariablesSinActualizarUI
+312     Else
+314         Call CargarVariables
+316         FrmMain.TxtMidi.Text = MapDat.music_numberLow
+318     End If
+320     Load_Map_Data_CSM_Fast = True
         'Call Pestania(MapRoute)
-314     Call DibujarMiniMapa
-316     engine.Light_Render_All
-318     bRefreshRadar = True ' Radar
+322     If Not Index_Mode Then
+324         Call DibujarMiniMapa
+326         engine.Light_Render_All
+328         bRefreshRadar = True ' Radar
+            'Change mouse icon
+330         FrmMain.MousePointer = 0
+        End If
         'Set changed flag
-320     MapInfo.Changed = 0
+332     MapInfo.Changed = 0
         ' Vacia el Deshacer
         'modEdicion.Deshacer_Clear
-        'Change mouse icon
-322     FrmMain.MousePointer = 0
-324     MapaCargado = True
+334     MapaCargado = True
         Exit Function
 ErrorHandler:
 326     MsgBox "Error al cargar el mapa: " & ERRORDESC
@@ -977,6 +983,41 @@ CargarVariables_Err:
 
 End Sub
 
+Private Sub CargarVariablesSinActualizarUI()
+
+        On Error GoTo CargarVariablesSinActualizarUI_Err
+
+100     Ambiente = MapDat.ambient
+102     Llueve = MapDat.lluvia
+104     Nieba = MapDat.nieve
+106     nieblaV = MapDat.niebla
+108     MapInfo.name = MapDat.map_name
+110     MapInfo.invicata = MapDat.InviCata_mode
+112     MapInfo.Restringir = MapDat.restrict_mode
+114     MidiMusic = MapDat.music_numberLow
+116     Mp3Music = MapDat.music_numberHi
+118     MapInfo.Zona = MapDat.zone
+120     MapInfo.Terreno = MapDat.terrain
+122     ColorAmb = MapDat.base_light
+
+124     If Not IsNumeric(MapInfo.Restringir) Then
+126         If UCase$(MapInfo.Restringir) = "NEWBIE" Then
+128             MapInfo.Restringir = "1"
+130         Else
+132             MapInfo.Restringir = "0"
+
+            End If
+
+        End If
+
+        Exit Sub
+CargarVariablesSinActualizarUI_Err:
+134     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.CargarVariablesSinActualizarUI", Erl)
+
+136     Resume Next
+
+End Sub
+
 Sub CompletarForms()
 
         On Error Resume Next
@@ -997,7 +1038,7 @@ Sub CompletarForms()
         ' Lo pasamos al nuevo.
 120     If Not IsNumeric(MapDat.restrict_mode) Then
 
-            ' El único que se usaba era "NEWBIE"
+            ' El Ãºnico que se usaba era "NEWBIE"
 122         If UCase$(MapDat.restrict_mode) = "NEWBIE" Then
 124             MapDat.restrict_mode = "1"
             Else
@@ -1034,7 +1075,7 @@ Sub CompletarForms()
 
         ' Dim Rojo As Byte, Verde As Byte, Azul As Byte &HFFFFFF
         'Call Obtener_RGB(ColorAmb, Rojo, Verde, Azul)
-        'Colocamos el color de fondo pasandole a la función de vb RGB los valores
+        'Colocamos el color de fondo pasandole a la funciÃ³n de vb RGB los valores
 146     If Val(ColorAmb) <> 0 Then
 
             Dim BackC As Long
