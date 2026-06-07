@@ -323,11 +323,7 @@ Private Function ObtenerTriggerPatron() As Integer
         Dim triggerText As String
 
 100     triggerText = Trim$(txtTrigger.Text)
-102     If LenB(triggerText) = 0 Then Exit Function
-104     If IsNumeric(triggerText) = False Then Exit Function
-
-110     ObtenerTriggerPatron = CInt(Val(triggerText))
-112     If ObtenerTriggerPatron < 0 Then ObtenerTriggerPatron = 0
+102     ObtenerTriggerPatron = BloqPatternParseTrigger(triggerText)
 
 End Function
 
