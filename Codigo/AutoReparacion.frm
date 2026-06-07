@@ -33,13 +33,13 @@ Begin VB.Form AutoReparacion
          Top             =   7920
          Width           =   1215
       End
-      Begin VB.TextBox txtTrigger
-         Height          =   375
-         Left            =   4920
+      Begin VB.ComboBox txtTrigger
+         Height          =   315
+         Left            =   4080
          TabIndex        =   11
-         Text            =   "0"
+         Text            =   "0 - Sin trigger"
          Top             =   7920
-         Width           =   735
+         Width           =   2580
       End
       Begin VB.CommandButton Command1 
          Caption         =   "Grabar patron"
@@ -115,10 +115,10 @@ Begin VB.Form AutoReparacion
       Begin VB.Label lblTrigger
          Caption         =   "Trigger"
          Height          =   255
-         Left            =   4320
+         Left            =   4080
          TabIndex        =   12
-         Top             =   7980
-         Width           =   615
+         Top             =   7680
+         Width           =   1215
       End
       Begin VB.Label lblSelectedBlock 
          Caption         =   "Bloqueo seleccionado: X,Y"
@@ -160,6 +160,9 @@ Private Const BLOQ_EDITOR_MIN_OFFSET_Y As Long = -4
 Private Const BLOQ_EDITOR_MAX_OFFSET_Y As Long = 5
 Private Const BLOQ_DEFAULT_MASK As Byte = &HF
 Private Const BLOQ_RENDER_GRH_BASE As Long = 1150
+Private Const BLOQ_CAPTURE_MIN_OFFSET As Long = -1
+Private Const BLOQ_CAPTURE_MAX_OFFSET As Long = 1
+Private Const BLOQ_TRIGGER_MAX_VALUE As Long = 32767
 
 Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y) As Byte
 Private mCurrentPreviewGrh As Long
@@ -188,7 +191,8 @@ Private Sub Form_Load()
 110     mSelectedRelX = 0
 112     mSelectedRelY = 0
 114     Call SetSelectedMask(BLOQ_DEFAULT_MASK)
-116     Call MostrarSpriteBloqueo
+116     Call CargarComboTriggers
+118     Call MostrarSpriteBloqueo
 
 End Sub
 
@@ -287,6 +291,12 @@ Private Sub txtTrigger_Change()
 
 End Sub
 
+Private Sub txtTrigger_Click()
+
+100     Call DibujarSpriteYPatron
+
+End Sub
+
 
 Private Sub Command1_Click()
 
@@ -302,7 +312,7 @@ Private Sub Command1_Click()
         End If
 
 106     Blocks = SerializarPatronBloqueos()
-108     If LenB(Trim$(txtTrigger.Text)) > 0 And IsNumeric(Trim$(txtTrigger.Text)) = False Then
+108     If Not TriggerPatronValido() Then
 110         MsgBox "Ingrese un trigger valido para grabar el patron.", vbInformation
 112         txtTrigger.SetFocus
             Exit Sub
@@ -329,9 +339,120 @@ Private Function ObtenerTriggerPatron() As Integer
         Dim triggerText As String
 
 100     triggerText = Trim$(txtTrigger.Text)
-102     ObtenerTriggerPatron = BloqPatternParseTrigger(triggerText)
+102     ObtenerTriggerPatron = NumeroTriggerDesdeTexto(triggerText)
+104     If ObtenerTriggerPatron < 0 Then ObtenerTriggerPatron = 0
 
 End Function
+
+Private Function TriggerPatronValido() As Boolean
+
+        Dim triggerText As String
+
+100     triggerText = Trim$(txtTrigger.Text)
+102     If LenB(triggerText) = 0 Then
+104         TriggerPatronValido = True
+            Exit Function
+        End If
+
+106     TriggerPatronValido = (NumeroTriggerDesdeTexto(triggerText) >= 0)
+
+End Function
+
+Private Function NumeroTriggerDesdeTexto(ByVal triggerText As String) As Integer
+
+        Dim hashPos    As Long
+        Dim charIndex  As Long
+        Dim numberText As String
+        Dim character  As String
+        Dim triggerNum As Long
+
+100     NumeroTriggerDesdeTexto = -1
+102     triggerText = Trim$(triggerText)
+104     If LenB(triggerText) = 0 Then Exit Function
+
+106     hashPos = InStr(1, triggerText, "#")
+108     If hashPos > 0 Then
+110         charIndex = hashPos + 1
+        Else
+112         charIndex = 1
+        End If
+
+114     Do While charIndex <= Len(triggerText)
+116         character = Mid$(triggerText, charIndex, 1)
+118         If character < "0" Or character > "9" Then Exit Do
+120         numberText = numberText & character
+122         charIndex = charIndex + 1
+        Loop
+
+124     If LenB(numberText) = 0 Then
+126         If IsNumeric(triggerText) Then numberText = CStr(Val(triggerText))
+        End If
+
+128     If LenB(numberText) = 0 Then Exit Function
+
+130     triggerNum = CLng(Val(numberText))
+132     If triggerNum < 0 Or triggerNum > BLOQ_TRIGGER_MAX_VALUE Then Exit Function
+134     NumeroTriggerDesdeTexto = CInt(triggerNum)
+
+End Function
+
+Private Sub CargarComboTriggers()
+
+        Dim i             As Long
+        Dim triggerNumber As Integer
+        Dim triggerName   As String
+
+        On Error GoTo CargarComboTriggers_Err
+
+100     txtTrigger.Clear
+102     txtTrigger.AddItem "0 - Sin trigger"
+
+104     For i = 0 To FrmMain.lListado(4).ListCount - 1
+106         triggerNumber = NumeroTriggerDesdeTexto(FrmMain.lListado(4).List(i))
+108         If triggerNumber > 0 Then
+110             triggerName = NombreTriggerDesdeListado(FrmMain.lListado(4).List(i))
+112             txtTrigger.AddItem "#" & CStr(triggerNumber) & " - " & triggerName
+            End If
+114     Next i
+
+116     Call MostrarTriggerEnCombo(0)
+        Exit Sub
+
+CargarComboTriggers_Err:
+118     txtTrigger.Clear
+120     txtTrigger.AddItem "0 - Sin trigger"
+122     Call MostrarTriggerEnCombo(0)
+
+End Sub
+
+Private Function NombreTriggerDesdeListado(ByVal triggerText As String) As String
+
+        Dim hashPos As Long
+
+100     NombreTriggerDesdeListado = Trim$(triggerText)
+102     hashPos = InStr(1, NombreTriggerDesdeListado, "#")
+104     If hashPos > 1 Then NombreTriggerDesdeListado = Trim$(Left$(NombreTriggerDesdeListado, hashPos - 1))
+106     If LenB(NombreTriggerDesdeListado) > 0 Then
+108         If Right$(NombreTriggerDesdeListado, 1) = "-" Then NombreTriggerDesdeListado = Trim$(Left$(NombreTriggerDesdeListado, Len(NombreTriggerDesdeListado) - 1))
+        End If
+110     If LenB(NombreTriggerDesdeListado) = 0 Then NombreTriggerDesdeListado = "Trigger"
+
+End Function
+
+Private Sub MostrarTriggerEnCombo(ByVal triggerValue As Integer)
+
+        Dim i As Long
+
+100     For i = 0 To txtTrigger.ListCount - 1
+102         If NumeroTriggerDesdeTexto(txtTrigger.List(i)) = triggerValue Then
+104             txtTrigger.ListIndex = i
+                Exit Sub
+            End If
+106     Next i
+
+108     txtTrigger.Text = CStr(triggerValue)
+
+End Sub
 
 Private Sub GRHBloq_MouseDown(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
@@ -443,7 +564,7 @@ Private Sub LimpiarSpriteBloqueo()
 100     On Error Resume Next
 102     mCurrentPreviewGrh = 0
 104     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
-106     txtTrigger.Text = "0"
+106     Call MostrarTriggerEnCombo(0)
 108     Call LimpiarPatronBloqueos
 110     GRHBloq.Cls
 
@@ -491,7 +612,7 @@ Private Sub CargarPatronBloqueos(ByVal grhindex As Long, _
 102     Call LimpiarPatronBloqueos
 104     Blocks = BloqPatternBlocks(grhindex)
 106     triggerValue = BloqPatternTrigger(grhindex)
-108     txtTrigger.Text = CStr(triggerValue)
+108     Call MostrarTriggerEnCombo(triggerValue)
 
 110     If LenB(Blocks) = 0 Then
 112         If triggerValue = 0 Then
@@ -554,9 +675,9 @@ Private Sub CargarPatronDesdeMapaEnPosicion(ByVal grhindex As Long, ByVal mapX A
 100     If mapX < XMinMapSize Or mapX > XMaxMapSize Then Exit Sub
 102     If mapY < YMinMapSize Or mapY > YMaxMapSize Then Exit Sub
 
-104     txtTrigger.Text = CStr(MapData(mapX, mapY).Trigger)
-106     For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
-108         For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+104     Call MostrarTriggerEnCombo(MapData(mapX, mapY).Trigger)
+106     For relY = BLOQ_CAPTURE_MIN_OFFSET To BLOQ_CAPTURE_MAX_OFFSET
+108         For relX = BLOQ_CAPTURE_MIN_OFFSET To BLOQ_CAPTURE_MAX_OFFSET
 110             targetX = mapX + relX
 112             targetY = mapY + relY
 
