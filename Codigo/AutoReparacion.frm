@@ -170,7 +170,6 @@ Private Const BLOQ_CAPTURE_MIN_OFFSET As Long = -1
 Private Const BLOQ_CAPTURE_MAX_OFFSET As Long = 1
 Private Const BLOQ_TRIGGER_MAX_VALUE As Long = 32767
 Private Const BLOQ_PREVIEW_TIMER_INTERVAL As Long = 80
-Private Const BLOQ_MILLISECONDS_PER_SECOND As Single = 1000!
 
 Private mBloqPattern(BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET, BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y) As Byte
 Private mCurrentPreviewGrh As Long
@@ -790,7 +789,7 @@ End Sub
 Private Sub AvanzarAnimacionPreview()
 
         Dim currentTick As Long
-        Dim elapsedSeconds As Single
+        Dim elapsedMilliseconds As Single
 
 100     If mCurrentPreviewGrh <= 0 Then Exit Sub
 102     If GrhData(mCurrentPreviewGrh).NumFrames <= 1 Then Exit Sub
@@ -798,12 +797,12 @@ Private Sub AvanzarAnimacionPreview()
 
 106     currentTick = GetTickCount
 108     If mPreviewLastTick <= 0 Then mPreviewLastTick = currentTick
-110     elapsedSeconds = (currentTick - mPreviewLastTick) / BLOQ_MILLISECONDS_PER_SECOND
+110     elapsedMilliseconds = currentTick - mPreviewLastTick
 112     mPreviewLastTick = currentTick
 
-114     If elapsedSeconds <= 0 Then Exit Sub
+114     If elapsedMilliseconds <= 0 Then Exit Sub
 116     If mPreviewGrh.speed <= 0 Then Exit Sub
-118     mPreviewGrh.FrameCounter = mPreviewGrh.FrameCounter + (elapsedSeconds * GrhData(mCurrentPreviewGrh).NumFrames / mPreviewGrh.speed)
+118     mPreviewGrh.FrameCounter = mPreviewGrh.FrameCounter + (elapsedMilliseconds * GrhData(mCurrentPreviewGrh).NumFrames / mPreviewGrh.speed)
 
 120     Do While mPreviewGrh.FrameCounter > GrhData(mCurrentPreviewGrh).NumFrames
 122         mPreviewGrh.FrameCounter = mPreviewGrh.FrameCounter - GrhData(mCurrentPreviewGrh).NumFrames
