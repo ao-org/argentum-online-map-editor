@@ -16,7 +16,7 @@ Begin VB.Form AutoReparacion
       TabIndex        =   0
       Top             =   120
       Width           =   6855
-      Begin VB.Timer tmrPreviewAnim
+      Begin VB.Timer tmrPreviewAnim 
          Enabled         =   0   'False
          Interval        =   80
          Left            =   6240
@@ -39,7 +39,7 @@ Begin VB.Form AutoReparacion
          Top             =   7920
          Width           =   1215
       End
-      Begin VB.ComboBox txtTrigger
+      Begin VB.ComboBox txtTrigger 
          Height          =   315
          Left            =   4080
          TabIndex        =   11
@@ -118,7 +118,7 @@ Begin VB.Form AutoReparacion
          Top             =   360
          Width           =   6375
       End
-      Begin VB.Label lblTrigger
+      Begin VB.Label lblTrigger 
          Caption         =   "Trigger"
          Height          =   255
          Left            =   4080
@@ -129,9 +129,9 @@ Begin VB.Form AutoReparacion
       Begin VB.Label lblSelectedBlock 
          Caption         =   "Bloqueo seleccionado: X,Y"
          Height          =   255
-         Left            =   1560
+         Left            =   4080
          TabIndex        =   10
-         Top             =   7920
+         Top             =   8520
          Width           =   2415
       End
       Begin VB.Label LblGRH 
@@ -390,7 +390,7 @@ Private Function NumeroTriggerDesdeTexto(ByVal triggerText As String) As Integer
         End If
 
 114     Do While charIndex <= Len(triggerText)
-116         character = Mid$(triggerText, charIndex, 1)
+116         character = mid$(triggerText, charIndex, 1)
 118         If character < "0" Or character > "9" Then Exit Do
 120         numberText = numberText & character
 122         charIndex = charIndex + 1
@@ -692,7 +692,7 @@ Private Sub CargarPatronDesdeMapaEnPosicion(ByVal grhindex As Long, ByVal mapX A
 100     If mapX < XMinMapSize Or mapX > XMaxMapSize Then Exit Sub
 102     If mapY < YMinMapSize Or mapY > YMaxMapSize Then Exit Sub
 
-104     Call MostrarTriggerEnCombo(MapData(mapX, mapY).Trigger)
+104     Call MostrarTriggerEnCombo(MapData(mapX, mapY).trigger)
 106     For relY = BLOQ_CAPTURE_MIN_OFFSET To BLOQ_CAPTURE_MAX_OFFSET
 108         For relX = BLOQ_CAPTURE_MIN_OFFSET To BLOQ_CAPTURE_MAX_OFFSET
 110             targetX = mapX + relX
@@ -846,18 +846,18 @@ End Sub
 Private Sub DibujarGrhPreviewActual()
 
         Dim frameIndex As Long
-        Dim renderGrh  As Long
+        Dim RenderGrh  As Long
 
-100     renderGrh = mCurrentPreviewGrh
+100     RenderGrh = mCurrentPreviewGrh
 
 102     If GrhData(mCurrentPreviewGrh).NumFrames > 1 Then
 104         frameIndex = CLng(Int(mPreviewGrh.FrameCounter))
 106         If frameIndex < 1 Then frameIndex = 1
 108         If frameIndex > GrhData(mCurrentPreviewGrh).NumFrames Then frameIndex = GrhData(mCurrentPreviewGrh).NumFrames
-110         renderGrh = GrhData(mCurrentPreviewGrh).Frames(frameIndex)
+110         RenderGrh = GrhData(mCurrentPreviewGrh).Frames(frameIndex)
         End If
 
-112     Call RenderGrhEnEscena(renderGrh, mPreviewOffsetX, mPreviewOffsetY, False)
+112     Call RenderGrhEnEscena(RenderGrh, mPreviewOffsetX, mPreviewOffsetY, False)
 
 End Sub
 
@@ -920,7 +920,7 @@ Private Sub AsegurarFuentePreview()
 
 100     If Not mPreviewFont Is Nothing Then Exit Sub
 
-102     previewFont.Name = "MS Sans Serif"
+102     previewFont.name = "MS Sans Serif"
 104     previewFont.Size = 8
 106     previewFont.bold = False
 108     Set fontDesc = previewFont
