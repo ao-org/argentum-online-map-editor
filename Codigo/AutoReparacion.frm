@@ -32,12 +32,12 @@ Begin VB.Form AutoReparacion
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   375
-         Left            =   120
+         Height          =   360
+         Left            =   1920
          TabIndex        =   1
          Text            =   "1"
          Top             =   7920
-         Width           =   1215
+         Width           =   735
       End
       Begin VB.ComboBox txtTrigger 
          Height          =   315
@@ -46,6 +46,15 @@ Begin VB.Form AutoReparacion
          Text            =   "0 - Sin trigger"
          Top             =   7920
          Width           =   2580
+      End
+      Begin VB.ComboBox cboTileGrh 
+         Height          =   315
+         Left            =   240
+         Style           =   2  'Dropdown List
+         TabIndex        =   13
+         ToolTipText     =   "GRHs disponibles en el X,Y seleccionado del mapa."
+         Top             =   7920
+         Width           =   1455
       End
       Begin VB.CommandButton Command1 
          Caption         =   "Grabar patron"
@@ -58,53 +67,49 @@ Begin VB.Form AutoReparacion
       Begin VB.CommandButton cmdBloqAll 
          Caption         =   "X"
          Height          =   255
-         Left            =   3000
+         Left            =   3120
          TabIndex        =   6
-         Top             =   8160
+         Top             =   8280
          Width           =   255
       End
       Begin VB.CheckBox chkBloqSide 
-         BackColor       =   &H80000000&
          Caption         =   "N"
          Height          =   255
          Index           =   2
-         Left            =   3000
+         Left            =   3120
          TabIndex        =   5
-         Top             =   7800
+         Top             =   7920
          Value           =   1  'Checked
          Width           =   495
       End
       Begin VB.CheckBox chkBloqSide 
          Alignment       =   1  'Right Justify
-         BackColor       =   &H80000000&
          Caption         =   "O"
          Height          =   255
          Index           =   1
-         Left            =   2400
+         Left            =   2520
          TabIndex        =   4
-         Top             =   8160
+         Top             =   8280
          Value           =   1  'Checked
          Width           =   495
       End
       Begin VB.CheckBox chkBloqSide 
-         BackColor       =   &H80000000&
          Caption         =   "S"
          Height          =   255
          Index           =   0
-         Left            =   3000
+         Left            =   3120
          TabIndex        =   3
-         Top             =   8520
+         Top             =   8640
          Value           =   1  'Checked
          Width           =   495
       End
       Begin VB.CheckBox chkBloqSide 
-         BackColor       =   &H80000000&
          Caption         =   "E"
          Height          =   255
          Index           =   3
-         Left            =   3360
+         Left            =   3480
          TabIndex        =   2
-         Top             =   8160
+         Top             =   8280
          Value           =   1  'Checked
          Width           =   495
       End
@@ -126,6 +131,14 @@ Begin VB.Form AutoReparacion
          Top             =   7680
          Width           =   1215
       End
+      Begin VB.Label lblTileGrhs 
+         Caption         =   "GRHs del X,Y"
+         Height          =   255
+         Left            =   240
+         TabIndex        =   14
+         Top             =   7680
+         Width           =   1455
+      End
       Begin VB.Label lblSelectedBlock 
          Caption         =   "Bloqueo seleccionado: X,Y"
          Height          =   255
@@ -146,10 +159,10 @@ Begin VB.Form AutoReparacion
             Strikethrough   =   0   'False
          EndProperty
          Height          =   255
-         Left            =   120
+         Left            =   2040
          TabIndex        =   9
          Top             =   7680
-         Width           =   1215
+         Width           =   615
       End
    End
 End
@@ -184,6 +197,10 @@ Private mUpdatingBlockSide As Boolean
 Private mPreviewGrh As Grh
 Private mPreviewLastTick As Long
 Private mPreviewFont As D3DXFont
+Private mSelectedMapX As Long
+Private mSelectedMapY As Long
+Private mUpdatingTileGrhCombo As Boolean
+Private mSuppressTxtAgregarChange As Boolean
 
 
 
@@ -293,7 +310,26 @@ End Sub
 
 Private Sub TxtAgregar_Change()
 
-100     Call MostrarSpriteBloqueo
+100     If mSuppressTxtAgregarChange Then Exit Sub
+102     Call MostrarSpriteBloqueo
+
+End Sub
+
+Private Sub cboTileGrh_Click()
+
+        Dim grhindex As Long
+
+100     If mUpdatingTileGrhCombo Then Exit Sub
+102     If cboTileGrh.ListIndex < 0 Then Exit Sub
+
+104     grhindex = cboTileGrh.ItemData(cboTileGrh.ListIndex)
+106     If grhindex <= 0 Then Exit Sub
+
+108     mSuppressTxtAgregarChange = True
+110     TxtAgregar.Text = CStr(grhindex)
+112     mSuppressTxtAgregarChange = False
+
+114     Call PrepararSpriteBloqueo(grhindex, mSelectedMapX, mSelectedMapY, TileSeleccionadoValido())
 
 End Sub
 
@@ -527,17 +563,87 @@ End Sub
 Public Sub SeleccionarGraficoMapa(ByVal mapX As Long, ByVal mapY As Long)
 
         Dim grhindex As Long
+        Dim grhActual As Long
 
 100     If mapX < XMinMapSize Or mapX > XMaxMapSize Then Exit Sub
 102     If mapY < YMinMapSize Or mapY > YMaxMapSize Then Exit Sub
 
-104     grhindex = GrhPrincipalEnTile(mapX, mapY)
-106     If grhindex <= 0 Then Exit Sub
+104     mSelectedMapX = mapX
+106     mSelectedMapY = mapY
 
-108     If Trim$(TxtAgregar.Text) <> CStr(grhindex) Then TxtAgregar.Text = CStr(grhindex)
-110     Call PrepararSpriteBloqueo(grhindex, mapX, mapY, True)
+108     grhindex = GrhPrincipalEnTile(mapX, mapY)
+110     If grhindex <= 0 Then
+112         Call ActualizarListaGraficosTile(mapX, mapY, 0)
+            Exit Sub
+        End If
+
+114     grhActual = ObtenerGrhPreview()
+116     If GrhExisteEnTile(mapX, mapY, grhActual) Then grhindex = grhActual
+
+118     Call ActualizarListaGraficosTile(mapX, mapY, grhindex)
+120     mSuppressTxtAgregarChange = True
+122     If Trim$(TxtAgregar.Text) <> CStr(grhindex) Then TxtAgregar.Text = CStr(grhindex)
+124     mSuppressTxtAgregarChange = False
+126     Call PrepararSpriteBloqueo(grhindex, mapX, mapY, True)
 
 End Sub
+
+Private Sub ActualizarListaGraficosTile(ByVal mapX As Long, ByVal mapY As Long, ByVal selectedGrh As Long)
+
+        Dim layerIndex As Integer
+        Dim grhindex   As Long
+        Dim itemIndex  As Long
+
+100     mUpdatingTileGrhCombo = True
+102     cboTileGrh.Clear
+
+104     If mapX < XMinMapSize Or mapX > XMaxMapSize Or mapY < YMinMapSize Or mapY > YMaxMapSize Then
+106         mUpdatingTileGrhCombo = False
+            Exit Sub
+        End If
+
+108     For layerIndex = 1 To 4
+110         grhindex = MapData(mapX, mapY).Graphic(layerIndex).grhindex
+112         If grhindex > 0 Then
+114             cboTileGrh.AddItem "Capa " & CStr(layerIndex) & ": " & CStr(grhindex)
+116             itemIndex = cboTileGrh.NewIndex
+118             cboTileGrh.ItemData(itemIndex) = grhindex
+120             If grhindex = selectedGrh Then cboTileGrh.ListIndex = itemIndex
+            End If
+122     Next layerIndex
+
+124     If cboTileGrh.ListCount = 0 Then
+126         cboTileGrh.AddItem "Sin GRH en X,Y"
+128         cboTileGrh.ItemData(cboTileGrh.NewIndex) = 0
+130         cboTileGrh.ListIndex = 0
+132     ElseIf cboTileGrh.ListIndex < 0 Then
+134         cboTileGrh.ListIndex = 0
+        End If
+
+136     mUpdatingTileGrhCombo = False
+
+End Sub
+
+Private Function GrhExisteEnTile(ByVal mapX As Long, ByVal mapY As Long, ByVal grhindex As Long) As Boolean
+
+        Dim layerIndex As Integer
+
+100     If grhindex <= 0 Then Exit Function
+
+102     For layerIndex = 1 To 4
+104         If MapData(mapX, mapY).Graphic(layerIndex).grhindex = grhindex Then
+106             GrhExisteEnTile = True
+                Exit Function
+            End If
+108     Next layerIndex
+
+End Function
+
+Private Function TileSeleccionadoValido() As Boolean
+
+100     TileSeleccionadoValido = (mSelectedMapX >= XMinMapSize And mSelectedMapX <= XMaxMapSize And mSelectedMapY >= YMinMapSize And mSelectedMapY <= YMaxMapSize)
+
+End Function
 
 Private Function GrhPrincipalEnTile(ByVal mapX As Long, ByVal mapY As Long) As Long
 
