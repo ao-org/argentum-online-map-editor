@@ -183,7 +183,7 @@ Private Sub Form_Load()
 100     GRHBloq.ScaleMode = vbPixels
 102     GRHBloq.AutoRedraw = False
 104     GRHBloq.BackColor = vbWhite
-106     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Azul: tile del GRH. Bloqueos: mismos graficos que en el mapa. Trigger: se graba para el tile del GRH."
+106     GRHBloq.ToolTipText = "Click izquierdo: selecciona/agrega bloqueo con la mascara N/O/S/E. Click derecho: limpia esa celda. Click en el render del mapa: cambia al GRH del tile elegido. Azul: tile del GRH. Bloqueos: mismos graficos que en el mapa. Trigger: se graba para el tile del GRH."
 108     Frame1.Caption = "Autograbar bloqueos (azul = GRH, rojo = bloqueos, trigger = tile GRH)"
 110     mSelectedRelX = 0
 112     mSelectedRelY = 0
@@ -387,17 +387,54 @@ Private Sub MostrarSpriteBloqueo()
             Exit Sub
         End If
 
-120     mCurrentPreviewGrh = grhindex
-122     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhindex & ", rojo = bloqueos, trigger = tile GRH)"
-124     mPreviewWidth = GrhData(grhindex).pixelWidth
-126     mPreviewHeight = GrhData(grhindex).pixelHeight
+120     Call PrepararSpriteBloqueo(grhindex, 0, 0, False)
 
-128     Call CalcularPreviewDesdeBase
+End Sub
 
-130     Debug.Print "GRHBloq preview -> GRH: " & grhindex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
+Public Sub SeleccionarGraficoMapa(ByVal mapX As Long, ByVal mapY As Long)
 
-132     Call CargarPatronBloqueos(grhindex)
-134     Call DibujarSpriteYPatron
+        Dim grhindex As Long
+
+100     If mapX < XMinMapSize Or mapX > XMaxMapSize Then Exit Sub
+102     If mapY < YMinMapSize Or mapY > YMaxMapSize Then Exit Sub
+
+104     grhindex = GrhPrincipalEnTile(mapX, mapY)
+106     If grhindex <= 0 Then Exit Sub
+
+108     If Trim$(TxtAgregar.Text) <> CStr(grhindex) Then TxtAgregar.Text = CStr(grhindex)
+110     Call PrepararSpriteBloqueo(grhindex, mapX, mapY, True)
+
+End Sub
+
+Private Function GrhPrincipalEnTile(ByVal mapX As Long, ByVal mapY As Long) As Long
+
+        Dim layerIndex As Integer
+
+100     For layerIndex = 4 To 1 Step -1
+102         If MapData(mapX, mapY).Graphic(layerIndex).grhindex > 0 Then
+104             GrhPrincipalEnTile = MapData(mapX, mapY).Graphic(layerIndex).grhindex
+                Exit Function
+            End If
+106     Next layerIndex
+
+End Function
+
+Private Sub PrepararSpriteBloqueo(ByVal grhindex As Long, _
+                                  ByVal sourceX As Long, _
+                                  ByVal sourceY As Long, _
+                                  ByVal usarPosicionMapa As Boolean)
+
+100     mCurrentPreviewGrh = grhindex
+102     Frame1.Caption = "Autograbar bloqueos (azul = GRH " & grhindex & ", rojo = bloqueos, trigger = tile GRH)"
+104     mPreviewWidth = GrhData(grhindex).pixelWidth
+106     mPreviewHeight = GrhData(grhindex).pixelHeight
+
+108     Call CalcularPreviewDesdeBase
+
+110     Debug.Print "GRHBloq preview -> GRH: " & grhindex & " | size: " & mPreviewWidth & "x" & mPreviewHeight & " | offset: " & mPreviewOffsetX & "," & mPreviewOffsetY
+
+112     Call CargarPatronBloqueos(grhindex, sourceX, sourceY, usarPosicionMapa)
+114     Call DibujarSpriteYPatron
 
 End Sub
 
@@ -437,7 +474,10 @@ Private Sub LimpiarPatronBloqueos()
 
 End Sub
 
-Private Sub CargarPatronBloqueos(ByVal grhindex As Long)
+Private Sub CargarPatronBloqueos(ByVal grhindex As Long, _
+                                  Optional ByVal sourceX As Long = 0, _
+                                  Optional ByVal sourceY As Long = 0, _
+                                  Optional ByVal usarPosicionMapa As Boolean = False)
 
         Dim Blocks       As String
         Dim offsets()    As String
@@ -454,7 +494,13 @@ Private Sub CargarPatronBloqueos(ByVal grhindex As Long)
 108     txtTrigger.Text = CStr(triggerValue)
 
 110     If LenB(Blocks) = 0 Then
-112         If triggerValue = 0 Then Call CargarPatronDesdeMapaActual(grhindex)
+112         If triggerValue = 0 Then
+                If usarPosicionMapa Then
+                    Call CargarPatronDesdeMapaEnPosicion(grhindex, sourceX, sourceY)
+                Else
+                    Call CargarPatronDesdeMapaActual(grhindex)
+                End If
+            End If
         Else
 114         offsets = Split(Blocks, ";")
 116         For i = 0 To UBound(offsets)
@@ -482,31 +528,44 @@ Private Sub CargarPatronDesdeMapaActual(ByVal grhindex As Long)
 
         Dim mapX      As Long
         Dim mapY      As Long
+        Dim layerIndex As Integer
+
+100     For mapY = YMinMapSize To YMaxMapSize
+102         For mapX = XMinMapSize To XMaxMapSize
+104             For layerIndex = 4 To 1 Step -1
+106                 If MapData(mapX, mapY).Graphic(layerIndex).grhindex = grhindex Then
+108                     Call CargarPatronDesdeMapaEnPosicion(grhindex, mapX, mapY)
+                        Exit Sub
+                    End If
+110             Next layerIndex
+112         Next mapX
+114     Next mapY
+
+End Sub
+
+Private Sub CargarPatronDesdeMapaEnPosicion(ByVal grhindex As Long, ByVal mapX As Long, ByVal mapY As Long)
+
         Dim relX      As Long
         Dim relY      As Long
         Dim targetX   As Long
         Dim targetY   As Long
         Dim blockMask As Byte
 
-100     For mapY = YMinMapSize To YMaxMapSize
-102         For mapX = XMinMapSize To XMaxMapSize
-104             If MapData(mapX, mapY).Graphic(3).grhindex = grhindex Then
-106                 txtTrigger.Text = CStr(MapData(mapX, mapY).Trigger)
-108                 For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
-110                     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-112                         targetX = mapX + relX
-114                         targetY = mapY + relY
+100     If mapX < XMinMapSize Or mapX > XMaxMapSize Then Exit Sub
+102     If mapY < YMinMapSize Or mapY > YMaxMapSize Then Exit Sub
 
-116                         If targetX >= XMinMapSize And targetX <= XMaxMapSize And targetY >= YMinMapSize And targetY <= YMaxMapSize Then
-118                             blockMask = MapData(targetX, targetY).blocked And BLOQ_DEFAULT_MASK
-120                             If blockMask <> 0 Then mBloqPattern(relX, relY) = blockMask
-                            End If
-122                     Next relX
-124                 Next relY
-                    Exit Sub
+104     txtTrigger.Text = CStr(MapData(mapX, mapY).Trigger)
+106     For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+108         For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+110             targetX = mapX + relX
+112             targetY = mapY + relY
+
+114             If targetX >= XMinMapSize And targetX <= XMaxMapSize And targetY >= YMinMapSize And targetY <= YMaxMapSize Then
+116                 blockMask = MapData(targetX, targetY).blocked And BLOQ_DEFAULT_MASK
+118                 If blockMask <> 0 Then mBloqPattern(relX, relY) = blockMask
                 End If
-126         Next mapX
-128     Next mapY
+120         Next relX
+122     Next relY
 
 End Sub
 
