@@ -716,14 +716,14 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 334     MapaCargado = True
         Exit Function
 ErrorHandler:
-326     MsgBox "Error al cargar el mapa: " & ERRORDESC
+        MsgBox "Error al cargar el mapa: " & ERRORDESC
 
-328     If fh <> 0 Then Close fh
+        If fh <> 0 Then Close fh
         Exit Function
 Load_Map_Data_CSM_Err:
-330     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.Load_Map_Data_CSM", Erl)
+        Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.Load_Map_Data_CSM", Erl)
 
-332     Resume Next
+        Resume Next
 
 End Function
 
@@ -970,10 +970,12 @@ Sub CargarVariables()
 110     MapInfo.invicata = MapDat.InviCata_mode
 112     MapInfo.Restringir = MapDat.restrict_mode
 114     MidiMusic = MapDat.music_numberLow
+        MapInfo.Music = CStr(MapDat.music_numberLow)
 116     Mp3Music = MapDat.music_numberHi
 118     MapInfo.Zona = MapDat.zone
 120     MapInfo.Terreno = MapDat.terrain
 122     ColorAmb = MapDat.base_light
+        MapInfo.Light = CStr(MapDat.base_light)
 124     Call CompletarForms
         Exit Sub
 CargarVariables_Err:
@@ -995,10 +997,12 @@ Private Sub CargarVariablesSinActualizarUI()
 110     MapInfo.invicata = MapDat.InviCata_mode
 112     MapInfo.Restringir = MapDat.restrict_mode
 114     MidiMusic = MapDat.music_numberLow
+        MapInfo.Music = CStr(MapDat.music_numberLow)
 116     Mp3Music = MapDat.music_numberHi
 118     MapInfo.Zona = MapDat.zone
 120     MapInfo.Terreno = MapDat.terrain
 122     ColorAmb = MapDat.base_light
+        MapInfo.Light = CStr(MapDat.base_light)
 
 124     If Not IsNumeric(MapInfo.Restringir) Then
 126         If UCase$(MapInfo.Restringir) = "NEWBIE" Then
