@@ -746,8 +746,6 @@ Private mValidGrhIndexTriple() As Long
 Private mValidGrhIndexCuatro() As Long
 Private mValidGrhIndexParticulas() As Long
 
-            mListasBloqueoCacheValida = False
-105         mListasBloqueoCacheValida = False
 Private Sub CargarListasBloqueoCache()
 
         If mListasBloqueoCacheValida Then Exit Sub
