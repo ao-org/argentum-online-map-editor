@@ -177,9 +177,13 @@ Private Sub IndexSingleMap(ByVal fullPath As String, ByVal Extension As String)
         Dim mapId As Long
 
 FormatoIAO = (LCase$(Extension) = "csm")
-Call modMapIO.NuevoMapa
-DoEvents
-Call modMapIO.AbrirMapa(fullPath)
+If FormatoIAO Then
+    If Not Load_Map_Data_CSM_Fast(fullPath, False, True) Then Err.Raise vbObjectError + 513, "modMapSQLiteIndex.IndexSingleMap", "No se pudo cargar el mapa CSM"
+Else
+    Call modMapIO.NuevoMapa
+    DoEvents
+    Call modMapIO.AbrirMapa(fullPath)
+End If
 mapId = MapIdFromFileName(fullPath)
 WriteLoadedMap fullPath, mapId
 mStats.Maps = mStats.Maps + 1
