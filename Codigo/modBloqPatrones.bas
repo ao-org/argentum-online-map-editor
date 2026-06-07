@@ -89,6 +89,27 @@ Public Sub SaveBloqPattern(ByVal grhIndex As Long, _
 
 End Sub
 
+Public Function AplicarPatronBloqueoEnMapaActual(ByVal grhIndex As Long) As Long
+
+        Dim mapX       As Long
+        Dim mapY       As Long
+        Dim layerIndex As Integer
+
+100     If BloqPatternExists(grhIndex) = False Then Exit Function
+
+102     For mapY = YMinMapSize To YMaxMapSize
+104         For mapX = XMinMapSize To XMaxMapSize
+106             For layerIndex = 1 To 4
+108                 If MapData(mapX, mapY).Graphic(layerIndex).grhindex = grhIndex Then
+110                     If AplicarPatronBloqueo(mapX, mapY, grhIndex, 0, True) Then AplicarPatronBloqueoEnMapaActual = AplicarPatronBloqueoEnMapaActual + 1
+112                     If layerIndex = 3 Then Exit For
+                    End If
+114             Next layerIndex
+116         Next mapX
+118     Next mapY
+
+End Function
+
 Public Function AplicarPatronBloqueo(ByVal X As Long, _
                                      ByVal Y As Long, _
                                      ByVal grhIndex As Long, _
@@ -125,9 +146,9 @@ Public Function AplicarPatronBloqueo(ByVal X As Long, _
                 If reparar Then
                     MapData(X, Y).Trigger = triggerValue
                     MapInfo.Changed = 1
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Se agrega trigger " & triggerValue & " de patron (anterior " & currentTrigger & ")"
+                    Call BloqPatternLog(handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Se agrega trigger " & triggerValue & " de patron (anterior " & currentTrigger & ")")
                 Else
-                    Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Falta trigger " & triggerValue & " de patron (actual " & currentTrigger & ")"
+                    Call BloqPatternLog(handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Falta trigger " & triggerValue & " de patron (actual " & currentTrigger & ")")
                 End If
             End If
         End If
@@ -165,9 +186,9 @@ Public Function AplicarPatronBloqueo(ByVal X As Long, _
                                     If newValue = 0 Then newValue = targetValue And &HF
                                     MapData(targetX, targetY).blocked = newValue
                                     MapInfo.Changed = 1
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Se agrega bloqueo " & targetValue & " de patron en " & targetX & ", " & targetY & " (queda " & newValue & ", offset " & offX & "," & offY & ")"
+                                    Call BloqPatternLog(handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Se agrega bloqueo " & targetValue & " de patron en " & targetX & ", " & targetY & " (queda " & newValue & ", offset " & offX & "," & offY & ")")
                                 Else
-                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Falta bloqueo " & targetValue & " de patron en " & targetX & ", " & targetY & " (actual " & currentValue & ", offset " & offX & "," & offY & ")"
+                                    Call BloqPatternLog(handle, FrmMain.MapPest(4).Caption & " ::: GRH " & grhIndex & " en " & X & ", " & Y & " :::: Falta bloqueo " & targetValue & " de patron en " & targetX & ", " & targetY & " (actual " & currentValue & ", offset " & offX & "," & offY & ")")
                                 End If
                             End If
                         End If
@@ -189,6 +210,12 @@ Private Function BloqPatternOffsetBlockValue(ByRef parts() As String, ByVal defa
 106     If BloqPatternOffsetBlockValue = 0 Then BloqPatternOffsetBlockValue = defaultValue And &HF
 
 End Function
+
+Private Sub BloqPatternLog(ByVal handle As Integer, ByVal message As String)
+
+100     If handle > 0 Then Print #handle, message
+
+End Sub
 
 Private Function ReadBloqPatternValue(ByVal grhIndex As Long, ByVal keyName As String, ByVal defaultValue As String) As String
 

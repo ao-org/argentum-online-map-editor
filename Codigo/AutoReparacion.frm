@@ -290,9 +290,10 @@ End Sub
 
 Private Sub Command1_Click()
 
-        Dim grhindex     As Long
-        Dim Blocks       As String
-        Dim triggerValue As Integer
+        Dim grhindex            As Long
+        Dim Blocks              As String
+        Dim triggerValue        As Integer
+        Dim ocurrenciasAplicadas As Long
 
 100     grhindex = ObtenerGrhPreview()
 102     If grhindex <= 0 Then
@@ -314,7 +315,12 @@ Private Sub Command1_Click()
         End If
 
 120     Call SaveBloqPattern(grhindex, Blocks, BLOQ_DEFAULT_MASK, "BlockMask", "Grabado desde AutoReparacion", triggerValue)
-122     MsgBox "Patron de bloqueo/trigger grabado para el GRH " & grhindex & ".", vbInformation
+122     ocurrenciasAplicadas = AplicarPatronBloqueoEnMapaActual(grhindex)
+124     If ocurrenciasAplicadas > 0 Then
+126         MsgBox "Patron de bloqueo/trigger grabado para el GRH " & grhindex & " y aplicado en " & ocurrenciasAplicadas & " ubicacion(es) del mapa actual.", vbInformation
+        Else
+128         MsgBox "Patron de bloqueo/trigger grabado para el GRH " & grhindex & ". No se encontro ese GRH en el mapa actual para aplicarlo.", vbInformation
+        End If
 
 End Sub
 
