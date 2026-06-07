@@ -183,6 +183,7 @@ Private mSelectedRelY As Long
 Private mUpdatingBlockSide As Boolean
 Private mPreviewGrh As Grh
 Private mPreviewLastTick As Long
+Private mPreviewFont As D3DXFont
 
 
 
@@ -737,11 +738,11 @@ End Function
 
 Private Sub DibujarMascaraBloqueo(ByVal leftPx As Long, ByVal topPx As Long, ByVal blockMask As Byte, ByVal color As Long)
 
-    Call DibujarGraficoBloqueoMapa(leftPx, topPx, blockMask)
+    Call DibujarGraficoBloqueoMapaEnEscena(leftPx, topPx, blockMask)
 
 End Sub
 
-Private Sub DibujarGraficoBloqueoMapa(ByVal leftPx As Long, ByVal topPx As Long, ByVal blockMask As Byte)
+Private Sub DibujarGraficoBloqueoMapaEnEscena(ByVal leftPx As Long, ByVal topPx As Long, ByVal blockMask As Byte)
 
     Dim headingIndex As Integer
     Dim headingMask  As Byte
@@ -753,7 +754,7 @@ Private Sub DibujarGraficoBloqueoMapa(ByVal leftPx As Long, ByVal topPx As Long,
         If (blockMask And headingMask) <> 0 Then
             grhindex = BLOQ_RENDER_GRH_BASE + headingIndex
             If grhindex > 0 And grhindex <= MaxGrhs Then
-                Call Grh_Render_To_HdcSinBorrar(GRHBloq, grhindex, leftPx, topPx, True)
+                Call RenderGrhEnEscena(grhindex, leftPx, topPx, True)
             End If
         End If
 
@@ -771,11 +772,43 @@ End Sub
 
 Private Sub DibujarSpriteYPatron()
 
-    GRHBloq.Cls
-    If mCurrentPreviewGrh > 0 Then Call DibujarGrhPreviewActual
-    Call DibujarGraficosBloqueos
-    Call DibujarTriggerPatron
-    Call DibujarGrillaBloqueos
+    Call DibujarPreviewDirect3D
+
+End Sub
+
+Private Sub DibujarPreviewDirect3D()
+
+        Dim previewRect As RECT
+        Dim sceneOpen   As Boolean
+
+        On Error GoTo DibujarPreviewDirect3D_Err
+
+100     With previewRect
+102         .Left = 0
+104         .top = 0
+106         .Bottom = GRHBloq.ScaleHeight
+108         .Right = GRHBloq.ScaleWidth
+        End With
+
+110     If ObtenerTriggerPatron() > 0 Then Call AsegurarFuentePreview
+112     Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 0, 0)
+114     Call D3DDevice.BeginScene
+116     sceneOpen = True
+
+118     If mCurrentPreviewGrh > 0 Then Call DibujarGrhPreviewActual
+120     Call DibujarGraficosBloqueos
+122     Call DibujarTriggerPatronEnEscena
+124     Call DibujarGrillaBloqueosEnEscena
+
+126     sceneOpen = False
+128     Call D3DDevice.EndScene
+130     Call D3DDevice.Present(previewRect, ByVal 0, GRHBloq.hWnd, ByVal 0)
+        Exit Sub
+
+DibujarPreviewDirect3D_Err:
+132     If sceneOpen Then Call D3DDevice.EndScene
+134     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.DibujarPreviewDirect3D", Erl)
+136     GRHBloq.Cls
 
 End Sub
 
@@ -824,11 +857,19 @@ Private Sub DibujarGrhPreviewActual()
 110         renderGrh = GrhData(mCurrentPreviewGrh).Frames(frameIndex)
         End If
 
-112     Call Grh_Render_To_Hdcok(GRHBloq, renderGrh, mPreviewOffsetX, mPreviewOffsetY, False)
+112     Call RenderGrhEnEscena(renderGrh, mPreviewOffsetX, mPreviewOffsetY, False)
 
 End Sub
 
-Private Sub DibujarTriggerPatron()
+Private Sub RenderGrhEnEscena(ByVal grhindex As Long, ByVal screenX As Long, ByVal screenY As Long, Optional ByVal Alpha As Boolean = False)
+
+100     If grhindex <= 0 Or grhindex > MaxGrhs Then Exit Sub
+102     Call engine.Device_Box_Textured_Render(grhindex, screenX, screenY, GrhData(grhindex).pixelWidth, GrhData(grhindex).pixelHeight, COLOR_WHITE, GrhData(grhindex).sX, GrhData(grhindex).sY, _
+                Alpha, 0)
+
+End Sub
+
+Private Sub DibujarTriggerPatronEnEscena()
 
     Dim triggerValue As Integer
     Dim leftPx       As Long
@@ -840,12 +881,55 @@ Private Sub DibujarTriggerPatron()
 104     leftPx = BloqOffsetToPixelX(0)
 106     topPx = BloqOffsetToPixelY(0)
 
-108     GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + 16), vbYellow, BF
-110     GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + 16), vbRed, B
-112     GRHBloq.CurrentX = leftPx + 4
-114     GRHBloq.CurrentY = topPx + 2
-116     GRHBloq.ForeColor = vbBlack
-118     GRHBloq.Print "T" & CStr(triggerValue)
+108     Call Engine_Draw_Box(leftPx + 2, topPx + 2, BLOQ_EDITOR_CELL_SIZE - 4, 14, D3DColorXRGB(255, 255, 0))
+110     Call DibujarBordeEnEscena(leftPx + 2, topPx + 2, BLOQ_EDITOR_CELL_SIZE - 4, 14, D3DColorXRGB(255, 0, 0))
+112     Call DibujarTextoTriggerEnEscena("T" & CStr(triggerValue), leftPx + 4, topPx + 2)
+
+End Sub
+
+Private Sub DibujarTextoTriggerEnEscena(ByVal triggerText As String, ByVal leftPx As Long, ByVal topPx As Long)
+
+        Dim textRect As RECT
+
+        On Error GoTo DibujarTextoTriggerEnEscena_Err
+
+100     Call AsegurarFuentePreview
+102     If mPreviewFont Is Nothing Then Exit Sub
+
+104     With textRect
+106         .Left = leftPx
+108         .top = topPx
+110         .Right = leftPx + BLOQ_EDITOR_CELL_SIZE - 8
+112         .Bottom = topPx + 14
+        End With
+
+114     D3DX.DrawText mPreviewFont, &HFF000000, triggerText, textRect, DT_TOP Or DT_LEFT
+        Exit Sub
+
+DibujarTextoTriggerEnEscena_Err:
+116     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.DibujarTextoTriggerEnEscena", Erl)
+
+End Sub
+
+Private Sub AsegurarFuentePreview()
+
+        Dim fontDesc As IFont
+        Dim previewFont As New StdFont
+
+        On Error GoTo AsegurarFuentePreview_Err
+
+100     If Not mPreviewFont Is Nothing Then Exit Sub
+
+102     previewFont.Name = "MS Sans Serif"
+104     previewFont.Size = 8
+106     previewFont.bold = False
+108     Set fontDesc = previewFont
+110     Set mPreviewFont = D3DX.CreateFont(D3DDevice, fontDesc.hFont)
+        Exit Sub
+
+AsegurarFuentePreview_Err:
+112     Set mPreviewFont = Nothing
+114     Call RegistrarError(Err.Number, Err.Description, "AutoReparacion.AsegurarFuentePreview", Erl)
 
 End Sub
 
@@ -868,31 +952,38 @@ Private Sub DibujarGraficosBloqueos()
 
 End Sub
 
-Private Sub DibujarGrillaBloqueos()
+Private Sub DibujarGrillaBloqueosEnEscena()
 
     Dim relX   As Long
     Dim relY   As Long
     Dim leftPx As Long
     Dim topPx  As Long
-    Dim color  As Long
 
     For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
         For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
             leftPx = BloqOffsetToPixelX(relX)
             topPx = BloqOffsetToPixelY(relY)
 
-            color = RGB(180, 180, 180)
-            GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), color, B
+            Call DibujarBordeEnEscena(leftPx, topPx, BLOQ_EDITOR_CELL_SIZE, BLOQ_EDITOR_CELL_SIZE, D3DColorXRGB(180, 180, 180))
 
             If relX = 0 And relY = 0 Then
-                GRHBloq.Line (leftPx, topPx)-(leftPx + BLOQ_EDITOR_CELL_SIZE, topPx + BLOQ_EDITOR_CELL_SIZE), vbBlue, B
+                Call DibujarBordeEnEscena(leftPx, topPx, BLOQ_EDITOR_CELL_SIZE, BLOQ_EDITOR_CELL_SIZE, D3DColorXRGB(0, 0, 255))
             End If
 
             If relX = mSelectedRelX And relY = mSelectedRelY Then
-                GRHBloq.Line (leftPx + 2, topPx + 2)-(leftPx + BLOQ_EDITOR_CELL_SIZE - 2, topPx + BLOQ_EDITOR_CELL_SIZE - 2), vbGreen, B
+                Call DibujarBordeEnEscena(leftPx + 2, topPx + 2, BLOQ_EDITOR_CELL_SIZE - 4, BLOQ_EDITOR_CELL_SIZE - 4, D3DColorXRGB(0, 255, 0))
             End If
         Next relY
     Next relX
+
+End Sub
+
+Private Sub DibujarBordeEnEscena(ByVal leftPx As Long, ByVal topPx As Long, ByVal Width As Long, ByVal Height As Long, ByVal color As Long)
+
+100     Call Engine_Draw_Box(leftPx, topPx, Width + 1, 1, color)
+102     Call Engine_Draw_Box(leftPx, topPx + Height, Width + 1, 1, color)
+104     Call Engine_Draw_Box(leftPx, topPx, 1, Height + 1, color)
+106     Call Engine_Draw_Box(leftPx + Width, topPx, 1, Height + 1, color)
 
 End Sub
 
