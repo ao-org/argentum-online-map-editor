@@ -350,6 +350,7 @@ Private Sub Command1_Click()
 
         Dim grhindex            As Long
         Dim Blocks              As String
+        Dim requireMode         As String
         Dim triggerValue        As Integer
         Dim ocurrenciasAplicadas As Long
 
@@ -359,7 +360,7 @@ Private Sub Command1_Click()
             Exit Sub
         End If
 
-106     Blocks = SerializarPatronBloqueos()
+106     Blocks = SerializarPatronBloqueos(requireMode)
 108     If Not TriggerPatronValido() Then
 110         MsgBox "Ingrese un trigger valido para grabar el patron.", vbInformation
 112         txtTrigger.SetFocus
@@ -372,7 +373,7 @@ Private Sub Command1_Click()
 118         If MsgBox("No hay bloqueos ni trigger marcados para el GRH " & grhindex & ". Deseas grabar el patron vacio?", vbQuestion + vbYesNo) = vbNo Then Exit Sub
         End If
 
-120     Call SaveBloqPattern(grhindex, Blocks, BLOQ_DEFAULT_MASK, "BlockMask", "Grabado desde AutoReparacion", triggerValue)
+120     Call SaveBloqPattern(grhindex, Blocks, BLOQ_DEFAULT_MASK, requireMode, "Grabado desde AutoReparacion", triggerValue)
 122     ocurrenciasAplicadas = AplicarPatronBloqueoEnMapaActual(grhindex)
 124     If ocurrenciasAplicadas > 0 Then
 126         MsgBox "Patron de bloqueo/trigger grabado para el GRH " & grhindex & " y aplicado en " & ocurrenciasAplicadas & " ubicacion(es) del mapa actual.", vbInformation
@@ -813,22 +814,36 @@ Private Sub CargarPatronDesdeMapaEnPosicion(ByVal grhindex As Long, ByVal mapX A
 
 End Sub
 
-Private Function SerializarPatronBloqueos() As String
+Private Function SerializarPatronBloqueos(ByRef requireMode As String) As String
 
-        Dim relX   As Long
-        Dim relY   As Long
-        Dim Blocks As String
+        Dim relX       As Long
+        Dim relY       As Long
+        Dim blockMask  As Byte
+        Dim Blocks     As String
+        Dim blockValue As String
 
-100     For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
-102         For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
-104             If mBloqPattern(relX, relY) <> 0 Then
-106                 If LenB(Blocks) > 0 Then Blocks = Blocks & ";"
-108                 Blocks = Blocks & CStr(relX) & "," & CStr(relY) & "," & CStr(mBloqPattern(relX, relY))
+100     requireMode = "Block15"
+
+102     For relY = BLOQ_EDITOR_MIN_OFFSET_Y To BLOQ_EDITOR_MAX_OFFSET_Y
+104         For relX = BLOQ_EDITOR_MIN_OFFSET To BLOQ_EDITOR_MAX_OFFSET
+106             blockMask = mBloqPattern(relX, relY)
+
+108             If blockMask <> 0 Then
+110                 If LenB(Blocks) > 0 Then Blocks = Blocks & ";"
+
+112                 blockValue = CStr(relX) & "," & CStr(relY)
+
+114                 If blockMask <> BLOQ_DEFAULT_MASK Then
+116                     blockValue = blockValue & "," & CStr(blockMask)
+118                     requireMode = "BlockMask"
+                    End If
+
+120                 Blocks = Blocks & blockValue
                 End If
-110         Next relX
-112     Next relY
+122         Next relX
+124     Next relY
 
-114     SerializarPatronBloqueos = Blocks
+126     SerializarPatronBloqueos = Blocks
 
 End Function
 

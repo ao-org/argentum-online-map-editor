@@ -553,16 +553,16 @@ Public Sub Particulas(ByVal X As Integer, _
 570             If FrmRender.IsNorte(X, Y - 1) Then de = de + 4
 572             If FrmRender.IsSur(X - 1, Y + 1) Then de = de + 1
 574             If FrmRender.IsOeste(X - 1, Y) Then de = de + 2
-576             If MapData(X, Y).blocked <> 8 + de Then
+576             If (MapData(X, Y).blocked And (8 Or de)) <> (8 Or de) Then
 578                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & Y
-580                 MapData(X, Y).blocked = 8 + de
+580                 MapData(X, Y).blocked = MapData(X, Y).blocked Or (8 Or de)
 582                 MapInfo.Changed = 1
 
                 End If
 
-584             If MapData(X + 1, Y).blocked <> 2 + iz Then
+584             If (MapData(X + 1, Y).blocked And (2 Or iz)) <> (2 Or iz) Then
 586                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X + 1 & ", " & Y
-588                 MapData(X + 1, Y).blocked = 2 + iz
+588                 MapData(X + 1, Y).blocked = MapData(X + 1, Y).blocked Or (2 Or iz)
 590                 MapInfo.Changed = 1
 
                 End If
@@ -585,12 +585,12 @@ Public Sub Particulas(ByVal X As Integer, _
 606             If FrmRender.IsNorte(X, Y - 1) Then de = de + 4
 608             If FrmRender.IsSur(X - 1, Y + 1) Then de = de + 1
 610             If FrmRender.IsOeste(X - 1, Y) Then de = de + 2
-612             If MapData(X, Y).blocked <> 8 + de Then
+612             If (MapData(X, Y).blocked And (8 Or de)) <> (8 Or de) Then
 614                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
-616             If MapData(X + 1, Y).blocked <> 2 + iz Then
+616             If (MapData(X + 1, Y).blocked And (2 Or iz)) <> (2 Or iz) Then
 618                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X + 1 & ", " & Y
 
                 End If
@@ -630,15 +630,15 @@ Public Sub Particulas(ByVal X As Integer, _
 652             If FrmRender.IsNorte(X - 1, Y - 1) Then de = de + 4
 654             If FrmRender.IsSur(X - 1, Y + 1) Then de = de + 1
 656             If FrmRender.IsOeste(X - 2, Y) Then de = de + 2
-658             If MapData(X, Y).blocked <> 2 + iz Then
-660                 MapData(X, Y).blocked = 2 + iz
+658             If (MapData(X, Y).blocked And (2 Or iz)) <> (2 Or iz) Then
+660                 MapData(X, Y).blocked = MapData(X, Y).blocked Or (2 Or iz)
 662                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X & ", " & Y
 664                 MapInfo.Changed = 1
 
                 End If
 
-666             If MapData(X - 1, Y).blocked <> 8 + de Then
-668                 MapData(X - 1, Y).blocked = 8 + de
+666             If (MapData(X - 1, Y).blocked And (8 Or de)) <> (8 Or de) Then
+668                 MapData(X - 1, Y).blocked = MapData(X - 1, Y).blocked Or (8 Or de)
 670                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 672                 MapInfo.Changed = 1
 
@@ -662,12 +662,12 @@ Public Sub Particulas(ByVal X As Integer, _
 
                 End If
 
-694             If MapData(X, Y).blocked <> 2 + iz Then
+694             If (MapData(X, Y).blocked And (2 Or iz)) <> (2 Or iz) Then
 696                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X & ", " & Y
 
                 End If
 
-698             If MapData(X - 1, Y).blocked <> 8 + de Then
+698             If (MapData(X - 1, Y).blocked And (8 Or de)) <> (8 Or de) Then
 700                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
@@ -913,9 +913,9 @@ Public Sub Particulas(ByVal X As Integer, _
 
                 End If
 
-912             If MapData(X, Y).blocked <> 2 Or MapData(X - 1, Y).blocked <> 8 Then
-914                 MapData(X, Y).blocked = 2
-916                 MapData(X - 1, Y).blocked = 8
+912             If (MapData(X, Y).blocked And 2) <> 2 Or (MapData(X - 1, Y).blocked And 8) <> 8 Then
+914                 MapData(X, Y).blocked = MapData(X, Y).blocked Or 2
+916                 MapData(X - 1, Y).blocked = MapData(X - 1, Y).blocked Or 8
 918                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 920                 MapInfo.Changed = 1
 
@@ -933,7 +933,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
                 End If
 
-930             If MapData(X, Y).blocked <> 2 Or MapData(X - 1, Y).blocked <> 8 Then
+930             If (MapData(X, Y).blocked And 2) <> 2 Or (MapData(X - 1, Y).blocked And 8) <> 8 Then
 932                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
@@ -967,9 +967,9 @@ Public Sub Particulas(ByVal X As Integer, _
 
                 End If
 
-960             If MapData(X, Y).blocked <> 2 Or MapData(X - 1, Y).blocked <> 8 Then
-962                 MapData(X, Y).blocked = 2
-964                 MapData(X - 1, Y).blocked = 8
+960             If (MapData(X, Y).blocked And 2) <> 2 Or (MapData(X - 1, Y).blocked And 8) <> 8 Then
+962                 MapData(X, Y).blocked = MapData(X, Y).blocked Or 2
+964                 MapData(X - 1, Y).blocked = MapData(X - 1, Y).blocked Or 8
 966                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 968                 MapInfo.Changed = 1
 
@@ -987,7 +987,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
                 End If
 
-978             If MapData(X, Y).blocked <> 2 Or MapData(X - 1, Y).blocked <> 8 Then
+978             If (MapData(X, Y).blocked And 2) <> 2 Or (MapData(X - 1, Y).blocked And 8) <> 8 Then
 980                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                 End If
@@ -1021,9 +1021,9 @@ Public Sub Particulas(ByVal X As Integer, _
 
                  End If
 
-1008             If MapData(X, Y).blocked <> 2 Or MapData(X - 1, Y).blocked <> 8 Then
-1010                 MapData(X, Y).blocked = 2
-1012                 MapData(X - 1, Y).blocked = 8
+1008             If (MapData(X, Y).blocked And 2) <> 2 Or (MapData(X - 1, Y).blocked And 8) <> 8 Then
+1010                 MapData(X, Y).blocked = MapData(X, Y).blocked Or 2
+1012                 MapData(X - 1, Y).blocked = MapData(X - 1, Y).blocked Or 8
 1014                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Se coloca bloqueo en: " & X - 1 & ", " & Y
 1016                 MapInfo.Changed = 1
 
@@ -1041,7 +1041,7 @@ Public Sub Particulas(ByVal X As Integer, _
 
                  End If
 
-1026             If MapData(X, Y).blocked <> 2 Or MapData(X - 1, Y).blocked <> 8 Then
+1026             If (MapData(X, Y).blocked And 2) <> 2 Or (MapData(X - 1, Y).blocked And 8) <> 8 Then
 1028                 Print #handle, FrmMain.MapPest(4).Caption & " ::: Falta colocar bloqueo: " & X - 1 & ", " & Y
 
                  End If

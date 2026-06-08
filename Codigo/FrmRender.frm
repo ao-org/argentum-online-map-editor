@@ -717,7 +717,7 @@ Option Explicit
 '*************************************************************
 ' Declaraciones del Api
 '*************************************************************
-' FunciÃÂÃÂ³n BitBlt para copiar la imagen del control en un picturebox
+' Funcion BitBlt para copiar la imagen del control en un picturebox
 Private Declare Function BitBlt _
                 Lib "gdi32" (ByVal hDestDC As Long, _
                              ByVal X As Long, _
@@ -739,7 +739,7 @@ Private gSotanoMoverYOrigen As Integer
 Private gSotanoMoverXDestino As Integer
 Private gSotanoMoverYDestino As Integer
 Private gSotanoMoverConfigValida As Boolean
-' Recupera la imagen del ÃÂÃÂ¡rea del control
+' Recupera la imagen del Area del control
 Private Declare Function GetWindowDC Lib "user32" (ByVal hWnd As Long) As Long
 
 Dim handle As Integer
@@ -827,7 +827,7 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 100     sectionName = "Numeros"
 102     keyName = "Valores"
 104     defaultValue = ""
-106     returnedString = Space$(4096) ' TamaÃÂÃÂ±o mÃÂÃÂ¡ximo esperado del valor
+106     returnedString = Space$(4096) ' Tamanioximo esperado del valor
 108     GetPrivateProfileString sectionName, keyName, defaultValue, returnedString, Len(returnedString), iniFilePath
 110     returnedString = Left$(returnedString, InStr(returnedString, vbNullChar) - 1) ' Eliminar caracteres nulos
 112     numberStrings = Split(returnedString, ",")
@@ -839,7 +839,7 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 120             numbers(i) = CLng(Trim(numberStrings(i)))
             Else
 
-                '122             Debug.Print "Valor problemÃÂÃÂ¡tico en el ÃÂÃÂ­ndice " & i & ": " & numberStrings(i)
+                '122             Debug.Print "Valor problematico en el indice " & i & ": " & numberStrings(i)
             End If
 
 122     Next i
@@ -1152,12 +1152,12 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
 
         On Error Resume Next
 
-        ' Si da error es por que el control estÃÂÃÂ¡ dentro de un Frame _
+        ' Si da error es por que el control esta� dentro de un Frame _
           ya que  los Frame no tiene  dicha propiedad
 102     Escala_Anterior = Control.Container.ScaleMode
 
 104     If Err.Number = 438 Then
-            ' Si el control estÃÂÃÂ¡ en un Frame, convierte la escala
+            ' Si el control esta� en un Frame, convierte la escala
 106         Ancho = ScaleX(Control.Width, vbTwips, vbPixels)
 108         Alto = ScaleY(Control.Height, vbTwips, vbPixels)
         Else
@@ -1171,7 +1171,7 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
         ' limpia el error
         On Error GoTo 0
 
-        ' Captura el ÃÂÃÂ¡rea de pantalla correspondiente al control
+        ' Captura el Area de pantalla correspondiente al control
 116     hdc = GetWindowDC(Control.hWnd)
 
         If Control.name = "picMap" Then
@@ -1188,7 +1188,7 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
         On Error Resume Next
 
 128     If Err.Number = 0 Then
-            ' Si el control no estÃÂÃÂ¡ en un  Frame, restaura la escala del contenedor
+            ' Si el control no esta� en un  Frame, restaura la escala del contenedor
 130         Control.Container.ScaleMode = Escala_Anterior
         End If
 
@@ -1314,7 +1314,7 @@ Private Sub cmdArbolesFix_Click()
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. ÃÂÃÂ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+102         If MsgBox("Este mapa fue modificado. �Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
                 ' Guardar los cambios
 104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
             Else
@@ -1391,7 +1391,7 @@ Private Sub cmdBuscarErrores_Click()
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. ÃÂÃÂ¿Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+102         If MsgBox("Este mapa fue modificado. �Guardo los cambios?", vbYesNo, "Reparar") = vbYes Then
                 ' Guardar los cambios
 104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
             Else
@@ -1462,7 +1462,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
         Dim rutaMapa As String
 
 100     rutaMapa = App.Path & "\..\Recursos\Mapas\mapa" & mapaNombre & ".csm"
-        ' Llamar a la funciÃÂÃÂ³n MapaV2_Cargar para cargar los datos del mapa
+        ' Llamar a la funcion MapaV2_Cargar para cargar los datos del mapa
 102     MapaV2_Cargar rutaMapa
 
         ' Crear una lista para almacenar los grhIndex en uso
@@ -1486,7 +1486,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
 112                 If grhIndexdata > 0 Then
 
-                        ' Agregar el grhIndex a la colecciÃÂÃÂ³n si no estÃÂÃÂ¡ presente
+                        ' Agregar el grhIndex a la coleccion si no esta� presente
                         On Error Resume Next
 
 114                     grhIndices.Add grhIndexdata, CStr(grhIndexdata)
@@ -1499,7 +1499,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 118         Next X
 120     Next Y
 
-        ' Ordenar los grhIndices numÃÂÃÂ©ricamente
+        ' Ordenar los grhIndices numericamente
         Dim sortedGrhIndices() As Long
 
 122     ReDim sortedGrhIndices(grhIndices.Count - 1)
@@ -1511,7 +1511,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 128     Next index
 
 130     Call QuickSort(sortedGrhIndices, LBound(sortedGrhIndices), UBound(sortedGrhIndices))
-        ' Convertir la colecciÃÂÃÂ³n ordenada a una cadena
+        ' Convertir la coleccion ordenada a una cadena
 132     grhEnUso = ""
 
 134     For index = LBound(sortedGrhIndices) To UBound(sortedGrhIndices)
@@ -1520,7 +1520,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
         ' Mostrar la lista de grhIndex en uso en un cuadro de mensaje
 140     If grhEnUso <> "" Then
-            'MsgBox "ÃÂÃÂndices Grh en uso en el mapa:" & vbCrLf & grhEnUso
+            'MsgBox "I�ndices Grh en uso en el mapa:" & vbCrLf & grhEnUso
         Else
 142         MsgBox "No se encontraron graficos en uso en el mapa."
 
@@ -1534,11 +1534,11 @@ Private Sub ProcesarMapa(mapaNombre As String)
 148     Print #1, grhEnUso
 150     Close #1
 
-        'MsgBox "Se ha creado el archivo temporal temp_grh_en_uso.txt con los ÃÂÃÂ­ndices Grh en uso."
+        'MsgBox "Se ha creado el archivo temporal temp_grh_en_uso.txt con los indices Grh en uso."
         ' Preguntar al usuario si desea eliminar los graficos no utilizados
         Dim eliminarGrafico As VbMsgBoxResult
 
-152     eliminarGrafico = MsgBox("ÃÂÃÂ¿Desea eliminar los graficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar graficos no utilizados")
+152     eliminarGrafico = MsgBox("�Desea eliminar los graficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar graficos no utilizados")
 
 154     If eliminarGrafico = vbYes Then
 
@@ -1549,7 +1549,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 158         contenidoTemp = Input(LOF(1), #1)
 160         Close #1
 
-            ' Filtrar el contenido de graficos.txt para eliminar los graficos que no estÃÂÃÂ¡n en uso en este mapa
+            ' Filtrar el contenido de graficos.txt para eliminar los graficos que no estan en uso en este mapa
             Dim rutaGraficos As String
 
 162         rutaGraficos = App.Path & "\..\Recursos\init\graficos.txt"
@@ -1576,7 +1576,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
             End If
 
-            ' Filtrar el contenido de graficos.txt para eliminar los graficos que no estÃÂÃÂ¡n en uso en este mapa
+            ' Filtrar el contenido de graficos.txt para eliminar los graficos que no estan en uso en este mapa
             Dim lineas()   As String
 
             Dim encontrado As Boolean
@@ -1642,7 +1642,7 @@ Private Sub cmdGrhSinUso_Click()
         Dim mapaMaximo As Integer
 
 100     mapaNumero = CInt(FrmMain.Label16.Caption)
-102     mapaMaximo = 845 ' Definir el nÃÂÃÂºmero mÃÂÃÂ¡ximo de mapas a procesar
+102     mapaMaximo = 845 ' Definir el numero maximo de mapas a procesar
 
 104     Do While mapaNumero <= mapaMaximo
 106         Call ProcesarMapa(CStr(mapaNumero))
@@ -1652,7 +1652,7 @@ Private Sub cmdGrhSinUso_Click()
 
 End Sub
 
-' FunciÃÂÃÂ³n QuickSort para ordenar el array numÃÂÃÂ©ricamente
+' Funcion QuickSort para ordenar el array numericamente
 Private Sub QuickSort(arr() As Long, low As Long, high As Long)
 
         Dim pivot As Long, tmp As Long
@@ -1955,7 +1955,7 @@ Private Sub SaveAllErrores_Timer()
 
     ' Ruta del primer archivo INI
     iniFilePath1 = (App.Path & "\BloqEnXY.ini")
-    ' Leer los nÃÂÃÂºmeros del primer archivo INI
+    ' Leer los numeros del primer archivo INI
     numbers1 = ReadNumbersFromIni(iniFilePath1)
 
     Dim validGrhIndex() As Long
@@ -1969,7 +1969,7 @@ Private Sub SaveAllErrores_Timer()
 
     ' Ruta del segundo archivo INI
     iniFilePath2 = (App.Path & "\BloqGrafXY.ini")
-    ' Leer los nÃÂÃÂºmeros del segundo archivo INI
+    ' Leer los numeros del segundo archivo INI
     numbers2 = ReadNumbersFromIni(iniFilePath2)
 
     Dim validGrhIndexDoble() As Long
@@ -1983,7 +1983,7 @@ Private Sub SaveAllErrores_Timer()
 
     ' Ruta del segundo archivo INI
     iniFilePath3 = (App.Path & "\BloqEnXYEspeciales.ini")
-    ' Leer los nÃÂÃÂºmeros del tercer archivo INI
+    ' Leer los numeros del tercer archivo INI
     numbers3 = ReadNumbersFromIni(iniFilePath3)
 
     Dim validGrhIndexTriple() As Long
@@ -1997,7 +1997,7 @@ Private Sub SaveAllErrores_Timer()
 
     ' Ruta del segundo archivo INI
     iniFilePath4 = (App.Path & "\BloqArbolMoverXY.ini")
-    ' Leer los nÃÂÃÂºmeros del tercer archivo INI
+    ' Leer los numeros del tercer archivo INI
     numbers4 = ReadNumbersFromIni(iniFilePath4)
 
     Dim validGrhIndexCuatro() As Long
@@ -2012,7 +2012,7 @@ Private Sub SaveAllErrores_Timer()
 
     ' Ruta del segundo archivo INI
     iniFilePath5 = (App.Path & "\BloqParticulas.ini")
-    ' Leer los nÃÂÃÂºmeros del tercer archivo INI
+    ' Leer los numeros del tercer archivo INI
     numbers5 = ReadNumbersFromIni(iniFilePath5)
 
     Dim validGrhIndex5() As Long
@@ -2024,7 +2024,7 @@ Private Sub SaveAllErrores_Timer()
 
         Dim respuesta As VbMsgBoxResult
 
-        respuesta = MsgBox("Este proceso reemplazarÃÂÃÂ¡ elementos del mapa y no puede deshacerse. ÃÂÃÂ¿DeseÃÂÃÂ¡s continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
+        respuesta = MsgBox("Este proceso reemplazara� elementos del mapa y no puede deshacerse. ?Deseas continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
 
         If respuesta = vbNo Then Exit Sub
 
@@ -2929,7 +2929,7 @@ Private Sub SaveAllErrores_Timer()
             '***************************************************************************************************
             '            If MapData(X, y).Trigger = 8 Then
             ''                If (MapData(X, y).Graphic(1).grhindex >= 1505 And MapData(X, y).Graphic(1).grhindex <= 1520) Then
-            ''                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del TriggerÃÂÃÂ´s: " & X & ", " & y
+            ''                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Triggers: " & X & ", " & y
             ''                End If
             '                MapData(X, y).Trigger = 11
             '                MapInfo.Changed = 1
@@ -3687,10 +3687,10 @@ Public Sub ListadoNpcs_Timer()
 
             If npcIndex > 0 Then
                 If npcIndex <= UBound(NpcData) Then
-                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";Posicion;" & X & "," & Y & ";NPC NÃÂÃÂº;" & npcIndex & ";Nombre;" & NpcData( _
+                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";Posicion;" & X & "," & Y & ";NPC Nro;" & npcIndex & ";Nombre;" & NpcData( _
                             npcIndex).name
                 Else
-                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";Posicion;" & X & "," & Y & ";NPC NÃÂÃÂº invÃÂÃÂ¡lido:" & npcIndex
+                    Print #handle, FrmMain.MapPest(4).Caption & ";" & FrmMain.txtnamemapa.Text & ";Posicion;" & X & "," & Y & ";NPC Nro invalido:" & npcIndex
 
                 End If
 
@@ -3701,7 +3701,7 @@ Public Sub ListadoNpcs_Timer()
     ' Separador
     Print #handle, FrmMain.MapPest(4).Caption & " :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::"
 
-    ' Cierre del proceso si no se requiere mÃÂÃÂ¡s
+    ' Cierre del proceso si no se requiere mas
     If Not FrmMain.MapPest(5).visible Then
         ListadoNPCs.Enabled = False
         Close #handle
@@ -3896,11 +3896,11 @@ Public Sub SaveallMapaFix_Timer()
 
 End Sub
 
-' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ÃÂ± en distintos codepages.
+' VB6/encoding-safe: usar nombre ASCII para evitar problemas con � en distintos codepages.
 Public Sub HogarLena(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Long, ByVal part As Long)
 
         '*********************************************************************
-        'Hogar a leÃÂÃÂ±a de casas grh 2407,2408 by ReyarB
+        'Hogar a lenia de casas grh 2407,2408 by ReyarB
         '*********************************************************************
 100     If ((MapData(X, Y).Graphic(3).grhindex = 2407 Or MapData(X, Y).Graphic(3).grhindex = 2408) And MapData(X, Y).trigger < 50) Then
 102         If FrmRender.chkCasas.value = 1 Then
@@ -4049,51 +4049,63 @@ End Sub
 
 Private Sub FloresPlantas(ByVal X As Integer, ByVal Y As Integer)
 
+        Dim desiredBlock As Integer
+        Dim currentBlock As Integer
+        Dim mergedBlock  As Integer
+
 100     If FrmRender.chkArboles.value = 1 Then
 102         iz = 0
 
 104         If FrmRender.IsNorte(X, Y - 1) Then iz = iz + Norte
 106         If FrmRender.IsEste(X + 1, Y) Then iz = iz + Este
 108         If FrmRender.IsOeste(X - 1, Y) Then iz = iz + Oeste
-110         If (MapData(X, Y).blocked <> 1 + iz) And Not MapData(X, Y).blocked = 15 Then
-112             MapData(X, Y).blocked = 1 + iz
-114             MapInfo.Changed = 1
-116             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Grafico: " & X & ", " & Y & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
+110         desiredBlock = 1 Or iz
+112         currentBlock = MapData(X, Y).blocked And &HF
+114         mergedBlock = currentBlock Or desiredBlock
+116         If currentBlock <> mergedBlock Then
+118             MapData(X, Y).blocked = mergedBlock
+120             MapInfo.Changed = 1
+122             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Grafico: " & X & ", " & Y & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
                         " ya fue puesto."
 
             End If
 
-118         iz = 0
+124         iz = 0
 
-120         If FrmRender.IsSur(X, Y + 2) Then iz = iz + Sur
-122         If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
-124         If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
-126         If (MapData(X, Y + 1).blocked <> 4 + iz) Then
-128             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Grafico: " & X & ", " & Y + 1 & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
+126         If FrmRender.IsSur(X, Y + 2) Then iz = iz + Sur
+128         If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
+130         If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
+132         desiredBlock = 4 Or iz
+134         currentBlock = MapData(X, Y + 1).blocked And &HF
+136         mergedBlock = currentBlock Or desiredBlock
+138         If currentBlock <> mergedBlock Then
+140             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Grafico: " & X & ", " & Y + 1 & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
                         " ya fue puesto."
-130             MapData(X, Y + 1).blocked = 4 + iz
-132             MapInfo.Changed = 1
+142             MapData(X, Y + 1).blocked = mergedBlock
+144             MapInfo.Changed = 1
 
             End If
 
         Else
-134         iz = 0
+146         iz = 0
 
-136         If FrmRender.IsNorte(X, Y - 1) Then iz = iz + Norte
-138         If FrmRender.IsEste(X + 1, Y) Then iz = iz + Este
-140         If FrmRender.IsOeste(X - 1, Y) Then iz = iz + Oeste
-142         If (MapData(X, Y).blocked <> 1 + iz) And Not MapData(X, Y).blocked = 15 Then
-144             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Grafico: " & X & ", " & Y & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
+148         If FrmRender.IsNorte(X, Y - 1) Then iz = iz + Norte
+150         If FrmRender.IsEste(X + 1, Y) Then iz = iz + Este
+152         If FrmRender.IsOeste(X - 1, Y) Then iz = iz + Oeste
+154         desiredBlock = 1 Or iz
+156         If ((MapData(X, Y).blocked And &HF) And desiredBlock) <> desiredBlock Then
+158             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Grafico: " & X & ", " & Y & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
 
             End If
 
-146         iz = 0
+160         iz = 0
 
-148         If FrmRender.IsSur(X, Y + 2) Then iz = iz + Sur
-150         If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
-152         If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
-154         If (MapData(X, Y + 1).blocked <> 4 + iz) And Not MapData(X, Y + 1).blocked = 15 Then
-156             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Grafico: " & X & ", " & Y + 1 & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
+162         If FrmRender.IsSur(X, Y + 2) Then iz = iz + Sur
+164         If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
+166         If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
+168         desiredBlock = 4 Or iz
+170         If ((MapData(X, Y + 1).blocked And &HF) And desiredBlock) <> desiredBlock Then
+172             Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Grafico: " & X & ", " & Y + 1 & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
 
             End If
 

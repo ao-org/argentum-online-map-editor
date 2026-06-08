@@ -1171,44 +1171,73 @@ Public Sub BlockearSeleccion()
         '*************************************************
         On Error GoTo BlockearSeleccion_Err
 
-        Dim X     As Integer
+        Dim X      As Integer
 
-        Dim Y     As Integer
+        Dim Y      As Integer
 
-        Dim vacio As MapBlock
+        Dim origenX As Integer
 
-100     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
-102     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
-104     DeSeleccionAncho = SeleccionAncho
-106     DeSeleccionAlto = SeleccionAlto
-108     DeSeleccionOX = SeleccionIX
-110     DeSeleccionOY = SeleccionIY
-112     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
+        Dim origenY As Integer
 
-114     For X = 0 To SeleccionAncho - 1
-116         For Y = 0 To SeleccionAlto - 1
-118             DeSeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
+        Dim mapX   As Integer
+
+        Dim mapY   As Integer
+
+        Dim vacio  As MapBlock
+
+100     If SeleccionIX < SeleccionFX Then
+102         origenX = SeleccionIX
+        Else
+104         origenX = SeleccionFX
+        End If
+
+106     If SeleccionIY < SeleccionFY Then
+108         origenY = SeleccionIY
+        Else
+110         origenY = SeleccionFY
+        End If
+
+112     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
+114     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
+116     DeSeleccionAncho = SeleccionAncho
+118     DeSeleccionAlto = SeleccionAlto
+120     DeSeleccionOX = origenX
+122     DeSeleccionOY = origenY
+124     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
+
+126     For X = 0 To SeleccionAncho - 1
+128         For Y = 0 To SeleccionAlto - 1
+130             mapX = X + origenX
+132             mapY = Y + origenY
+
+134             If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
+136                 DeSeleccionMap(X, Y) = MapData(mapX, mapY)
+                End If
             Next
         Next
 
-120     For X = 0 To SeleccionAncho - 1
-122         For Y = 0 To SeleccionAlto - 1
+138     For X = 0 To SeleccionAncho - 1
+140         For Y = 0 To SeleccionAlto - 1
+142             mapX = X + origenX
+144             mapY = Y + origenY
 
-124             If MapData(X + SeleccionIX, Y + SeleccionIY).Blocked > 0 Then
-126                 MapData(X + SeleccionIX, Y + SeleccionIY).Blocked = 0
-                Else
-128                 MapData(X + SeleccionIX, Y + SeleccionIY).Blocked = &HF
+146             If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
+148                 If MapData(mapX, mapY).Blocked > 0 Then
+150                     MapData(mapX, mapY).Blocked = 0
+                    Else
+152                     MapData(mapX, mapY).Blocked = &HF
 
+                    End If
                 End If
 
             Next
         Next
-130     Seleccionando = False
+154     Seleccionando = False
         Exit Sub
 BlockearSeleccion_Err:
-132     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.BlockearSeleccion", Erl)
+156     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.BlockearSeleccion", Erl)
 
-134     Resume Next
+158     Resume Next
 
 End Sub
 
