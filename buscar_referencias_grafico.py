@@ -2,6 +2,7 @@
 import argparse
 import pathlib
 import re
+import sqlite3
 import traceback
 from datetime import datetime
 from typing import List, Tuple, Optional
@@ -272,11 +273,80 @@ def buscar_npcs_por_body(path: pathlib.Path, body_ids: set) -> List[str]:
     return refs
 
 
+def _sqlite_index_candidates(mdir: pathlib.Path) -> List[pathlib.Path]:
+    candidates = [
+        mdir / "map_content.sqlite",
+        mdir.parent / "map_content.sqlite",
+        mdir.parent / "Recursos" / "map_content.sqlite",
+        mdir.parent.parent / "map_content.sqlite",
+    ]
+    seen = set()
+    result = []
+    for p in candidates:
+        try:
+            resolved = p.resolve()
+        except Exception:
+            resolved = p
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        if p.is_file():
+            result.append(p)
+    return result
+
+
+def _buscar_en_mapas_sqlite(sqlite_path: pathlib.Path, grh_vals: List[int], on_progress=None) -> Optional[List[str]]:
+    if not grh_vals:
+        return []
+
+    msg = f"Buscando GRH en mapas usando índice SQLite: {sqlite_path}"
+    print(f"[estado] {msg}")
+    if on_progress:
+        on_progress(msg)
+
+    found_by_map = {}
+    try:
+        with sqlite3.connect(str(sqlite_path)) as conn:
+            table_exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='map_graphics'"
+            ).fetchone()
+            if not table_exists:
+                return None
+
+            # SQLite suele limitar la cantidad de parámetros por consulta.
+            chunk_size = 500
+            for start in range(0, len(grh_vals), chunk_size):
+                chunk = grh_vals[start:start + chunk_size]
+                placeholders = ",".join("?" for _ in chunk)
+                query = (
+                    "SELECT file_name, grh_index, SUM(usage_count) "
+                    "FROM map_graphics "
+                    f"WHERE grh_index IN ({placeholders}) "
+                    "GROUP BY file_name, grh_index "
+                    "ORDER BY file_name, grh_index"
+                )
+                for file_name, grh_index, usage_count in conn.execute(query, chunk):
+                    found_by_map.setdefault(str(file_name), []).append(
+                        f"grh {int(grh_index)} (sqlite x{int(usage_count or 0)})"
+                    )
+    except sqlite3.Error as ex:
+        print(f"[warning] No se pudo consultar el índice SQLite de mapas: {ex}")
+        return None
+
+    return [f"{file_name}: " + ", ".join(items) for file_name, items in sorted(found_by_map.items())]
+
+
 def buscar_en_mapas(mdir: pathlib.Path, grh_set: set, on_progress=None) -> List[str]:
     refs = []
+    grh_vals = sorted({int(g) for g in grh_set if isinstance(g, int) and g >= 0})
+
+    for sqlite_path in _sqlite_index_candidates(mdir):
+        sqlite_refs = _buscar_en_mapas_sqlite(sqlite_path, grh_vals, on_progress=on_progress)
+        if sqlite_refs is not None:
+            return sqlite_refs
+
     files = [p for p in sorted(mdir.glob("*")) if p.is_file()]
     total_files = len(files)
-    grh_vals = sorted({int(g) for g in grh_set if isinstance(g, int) and g >= 0})
 
     # Precompila patrones una sola vez para acelerar barridos de muchos mapas.
     text_patterns = {

@@ -768,9 +768,6 @@ Private Sub CerrarArchivoErrores()
 
         On Error Resume Next
 
-        If mArchivoErroresAbierto Then Close #handle
-        mArchivoErroresAbierto = False
-        handle = 0
 100     If mArchivoErroresAbierto Then Close #handle
 102     mArchivoErroresAbierto = False
 104     handle = 0
@@ -783,17 +780,6 @@ Private Sub AbrirArchivoErrores(ByVal limpiarArchivo As Boolean)
 
         Dim rutaErrores As String
 
-        Call CerrarArchivoErrores
-
-        rutaErrores = App.Path & "\errores.txt"
-
-        If limpiarArchivo Then
-            If Dir(rutaErrores, vbArchive) <> "" Then Kill rutaErrores
-        End If
-
-        handle = FreeFile
-        Open rutaErrores For Append As #handle
-        mArchivoErroresAbierto = True
 100     Call CerrarArchivoErrores
 
 102     rutaErrores = App.Path & "\errores.txt"
@@ -1152,12 +1138,12 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
 
         On Error Resume Next
 
-        ' Si da error es por que el control esta° dentro de un Frame _
+        ' Si da error es por que el control esta¬° dentro de un Frame _
           ya que  los Frame no tiene  dicha propiedad
 102     Escala_Anterior = Control.Container.ScaleMode
 
 104     If Err.Number = 438 Then
-            ' Si el control esta° en un Frame, convierte la escala
+            ' Si el control esta¬° en un Frame, convierte la escala
 106         Ancho = ScaleX(Control.Width, vbTwips, vbPixels)
 108         Alto = ScaleY(Control.Height, vbTwips, vbPixels)
         Else
@@ -1188,7 +1174,7 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
         On Error Resume Next
 
 128     If Err.Number = 0 Then
-            ' Si el control no esta° en un  Frame, restaura la escala del contenedor
+            ' Si el control no esta¬° en un  Frame, restaura la escala del contenedor
 130         Control.Container.ScaleMode = Escala_Anterior
         End If
 
@@ -1314,7 +1300,7 @@ Private Sub cmdArbolesFix_Click()
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. øGuardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+102         If MsgBox("Este mapa fue modificado. ¬øGuardo los cambios?", vbYesNo, "Reparar") = vbYes Then
                 ' Guardar los cambios
 104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
             Else
@@ -1377,11 +1363,7 @@ cmdArbolesFix_Click_Err:
         MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
         ' Asegurarse de cerrar el archivo si se ha abierto
-        Call CerrarArchivoErrores
-130     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
-
-        ' Asegurarse de cerrar el archivo si se ha abierto
-132     Call CerrarArchivoErrores
+130     Call CerrarArchivoErrores
 
 End Sub
 
@@ -1391,7 +1373,7 @@ Private Sub cmdBuscarErrores_Click()
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. øGuardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+102         If MsgBox("Este mapa fue modificado. ¬øGuardo los cambios?", vbYesNo, "Reparar") = vbYes Then
                 ' Guardar los cambios
 104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
             Else
@@ -1433,10 +1415,6 @@ Private Sub cmdBuscarErrores_Click()
         ' Abrir el mapa
 120     Call AbrirMapa(filename)
         ' Reiniciar el proceso y preparar el archivo de errores
-        SaveAllErrores.Enabled = False
-        SaveallMapaFix.Enabled = False
-        Call AbrirArchivoErrores(True)
-        SaveAllErrores.Enabled = True
 122     SaveAllErrores.Enabled = False
 124     SaveallMapaFix.Enabled = False
 126     Call AbrirArchivoErrores(True)
@@ -1445,10 +1423,6 @@ Private Sub cmdBuscarErrores_Click()
         Exit Sub
 cmdBuscarErrores_Click_Err:
         ' Capturar cualquier error y mostrar un mensaje
-        MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
-
-        ' Asegurarse de cerrar el archivo si se ha abierto
-        Call CerrarArchivoErrores
 130     MsgBox "Se produjo un error: " & Err.Description, vbCritical, "Error"
 
         ' Asegurarse de cerrar el archivo si se ha abierto
@@ -1486,7 +1460,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
 112                 If grhIndexdata > 0 Then
 
-                        ' Agregar el grhIndex a la coleccion si no esta° presente
+                        ' Agregar el grhIndex a la coleccion si no esta¬° presente
                         On Error Resume Next
 
 114                     grhIndices.Add grhIndexdata, CStr(grhIndexdata)
@@ -1520,7 +1494,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
         ' Mostrar la lista de grhIndex en uso en un cuadro de mensaje
 140     If grhEnUso <> "" Then
-            'MsgBox "Içndices Grh en uso en el mapa:" & vbCrLf & grhEnUso
+            'MsgBox "I¬çndices Grh en uso en el mapa:" & vbCrLf & grhEnUso
         Else
 142         MsgBox "No se encontraron graficos en uso en el mapa."
 
@@ -1538,7 +1512,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
         ' Preguntar al usuario si desea eliminar los graficos no utilizados
         Dim eliminarGrafico As VbMsgBoxResult
 
-152     eliminarGrafico = MsgBox("øDesea eliminar los graficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar graficos no utilizados")
+152     eliminarGrafico = MsgBox("¬øDesea eliminar los graficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar graficos no utilizados")
 
 154     If eliminarGrafico = vbYes Then
 
@@ -2024,7 +1998,7 @@ Private Sub SaveAllErrores_Timer()
 
         Dim respuesta As VbMsgBoxResult
 
-        respuesta = MsgBox("Este proceso reemplazara° elementos del mapa y no puede deshacerse. ?Deseas continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
+        respuesta = MsgBox("Este proceso reemplazara¬° elementos del mapa y no puede deshacerse. ?Deseas continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
 
         If respuesta = vbNo Then Exit Sub
 
@@ -3896,7 +3870,7 @@ Public Sub SaveallMapaFix_Timer()
 
 End Sub
 
-' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ± en distintos codepages.
+' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ¬± en distintos codepages.
 Public Sub HogarLena(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Long, ByVal part As Long)
 
         '*********************************************************************

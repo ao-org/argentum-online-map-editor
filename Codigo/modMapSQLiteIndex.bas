@@ -16,6 +16,7 @@ Private mSqlFile As Integer
 Private mStats As tMapIndexStats
 Private mOriginalFormatoIAO As Boolean
 Private mOriginalMapFile As String
+Private mIndexUpdateLocked As Boolean
 
 Public Sub ExportarIndiceSQLite(Optional ByVal MapsPath As String = vbNullString, Optional ByVal SQLitePath As String = vbNullString, Optional ByVal Silent As Boolean = False)
 
@@ -36,7 +37,12 @@ batchPath = Left$(SQLitePath, Len(SQLitePath) - Len(GetFileExtension(SQLitePath)
 
 mOriginalFormatoIAO = FormatoIAO
 mOriginalMapFile = CurrentMapFileName()
-If Not GuardCurrentMapForIndex(Silent) Then Exit Sub
+mIndexUpdateLocked = True
+If Not GuardCurrentMapForIndex(Silent) Then
+    mIndexUpdateLocked = False
+    Exit Sub
+End If
+mIndexUpdateLocked = False
 ResetStats
 
 mSqlFile = FreeFile
@@ -79,11 +85,19 @@ If Not Silent Then MsgBox message, vbInformation, "Indice SQLite de mapas"
 
 ExportarIndiceSQLite_Err:
 If mSqlFile <> 0 Then Close #mSqlFile
+mIndexUpdateLocked = False
 FormatoIAO = mOriginalFormatoIAO
 Call RegistrarError(Err.Number, Err.Description, "modMapSQLiteIndex.ExportarIndiceSQLite", Erl)
 If Not Silent Then MsgBox "Error al generar el indice SQLite: " & Err.Description, vbExclamation, "Indice SQLite de mapas"
 
 End Sub
+
+Public Function DebeActualizarIndiceSQLiteAlGuardar() As Boolean
+
+If mIndexUpdateLocked Then Exit Function
+DebeActualizarIndiceSQLiteAlGuardar = FileExist(DefaultSQLitePath(), vbNormal Or vbArchive)
+
+End Function
 
 Public Sub ActualizarMapaActualEnSQLite(ByVal SavedMapPath As String, Optional ByVal Silent As Boolean = True)
 
@@ -95,8 +109,10 @@ Public Sub ActualizarMapaActualEnSQLite(ByVal SavedMapPath As String, Optional B
         Dim batchPath  As String
         Dim sqliteOk   As Boolean
 
+If mIndexUpdateLocked Then Exit Sub
 If Not MapaCargado Then Exit Sub
 
+mIndexUpdateLocked = True
 mapPath = NormalizeSavedMapPath(SavedMapPath)
 sqlitePath = DefaultSQLitePath()
 scriptPath = Left$(sqlitePath, Len(sqlitePath) - Len(GetFileExtension(sqlitePath))) & "update.sql"
@@ -123,10 +139,12 @@ If Not Silent Then
     End If
 End If
 
+mIndexUpdateLocked = False
 Exit Sub
 
 ActualizarMapaActualEnSQLite_Err:
 If mSqlFile <> 0 Then Close #mSqlFile
+mIndexUpdateLocked = False
 Call RegistrarError(Err.Number, Err.Description, "modMapSQLiteIndex.ActualizarMapaActualEnSQLite", Erl)
 If Not Silent Then MsgBox "Error al actualizar el indice SQLite: " & Err.Description, vbExclamation, "Indice SQLite de mapas"
 
