@@ -156,7 +156,7 @@ Public Function AplicarPatronBloqueo(ByVal X As Long, _
         AplicarPatronBloqueo = True
 
         If triggerValue > 0 Then
-            If reparar Or BloqPatternInPlayableBounds(X, Y) Then
+            If BloqPatternInPlayableBounds(X, Y) Then
                 currentTrigger = MapData(X, Y).Trigger
                 If currentTrigger <> triggerValue Then
                     If reparar Then
