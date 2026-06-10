@@ -2529,58 +2529,37 @@ Private Sub SaveAllErrores_Timer()
                             End If
 
                             If ObjData(MapData(X, Y).objInfo.objindex).Cerrada = 1 Then
-                                If MapData(X, Y).blocked <> 1 Then
+                                If (MapData(X, Y).blocked And 1) = 0 Then
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X & ", " & Y & " :::: Falto bloqueo parcial al Norte"
-                                    MapData(X, Y).blocked = 1
+                                    MapData(X, Y).blocked = (MapData(X, Y).blocked Or 1) And &HF
                                     MapInfo.Changed = 1
 
                                 End If
 
-                                If MapData(X - 1, Y).blocked <> 1 Then
+                                If (MapData(X - 1, Y).blocked And 1) = 0 Then
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X - 1 & ", " & Y & " :::: Falto bloqueo parcial al Norte"
-                                    MapData(X - 1, Y).blocked = 1
+                                    MapData(X - 1, Y).blocked = (MapData(X - 1, Y).blocked Or 1) And &HF
                                     MapInfo.Changed = 1
 
                                 End If
 
-                                If Not (MapData(X - 1, Y + 1).blocked = 6 Or MapData(X - 1, Y + 1).blocked = 4) Then
-                                    If MapData(X - 1, Y + 1).blocked < 0 Then
-                                        MapData(X - 1, Y + 1).blocked = 6
-                                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X - 1 & ", " & Y + 1 & " :::: Falto bloqueo parcial al Sur"
-                                    Else
-                                        MapData(X - 1, Y + 1).blocked = 4
-                                        Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X - 1 & ", " & Y + 1 & " :::: Falto bloqueo parcial al Sur"
-
-                                    End If
-
+                                If (MapData(X - 1, Y + 1).blocked And 4) = 0 Then
+                                    Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X - 1 & ", " & Y + 1 & " :::: Falto bloqueo parcial al Sur"
+                                    MapData(X - 1, Y + 1).blocked = (MapData(X - 1, Y + 1).blocked Or 4) And &HF
                                     MapInfo.Changed = 1
 
                                 End If
 
-                                If Not (MapData(X, Y + 1).blocked = 12 Or MapData(X, Y + 1).blocked = 4) Then
+                                If (MapData(X, Y + 1).blocked And 4) = 0 Then
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X & ", " & Y + 1 & " :::: Falto bloqueo parcial al Sur"
-
-                                    If MapData(X, Y + 1).blocked < 0 Then
-                                        MapData(X, Y + 1).blocked = 12
-                                    Else
-                                        MapData(X, Y + 1).blocked = 4
-
-                                    End If
-
+                                    MapData(X, Y + 1).blocked = (MapData(X, Y + 1).blocked Or 4) And &HF
                                     MapInfo.Changed = 1
 
                                 End If
 
-                                If Not (MapData(X + 1, Y + 1).blocked = 15 Or MapData(X + 1, Y + 1).blocked = 4) Then
+                                If (MapData(X + 1, Y + 1).blocked And 4) = 0 Then
                                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X + 1 & ", " & Y + 1 & " :::: Falto bloqueo parcial al Sur"
-
-                                    If MapData(X + 1, Y + 1).blocked < 0 Then
-                                        MapData(X + 1, Y + 1).blocked = 15
-                                    Else
-                                        MapData(X + 1, Y + 1).blocked = 4
-
-                                    End If
-
+                                    MapData(X + 1, Y + 1).blocked = (MapData(X + 1, Y + 1).blocked Or 4) And &HF
                                     MapInfo.Changed = 1
 
                                 End If
