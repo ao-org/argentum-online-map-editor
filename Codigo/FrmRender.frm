@@ -1152,12 +1152,12 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
 
         On Error Resume Next
 
-        ' Si da error es por que el control esta° dentro de un Frame _
+        ' Si da error es por que el control esta¬° dentro de un Frame _
           ya que  los Frame no tiene  dicha propiedad
 102     Escala_Anterior = Control.Container.ScaleMode
 
 104     If Err.Number = 438 Then
-            ' Si el control esta° en un Frame, convierte la escala
+            ' Si el control esta¬° en un Frame, convierte la escala
 106         Ancho = ScaleX(Control.Width, vbTwips, vbPixels)
 108         Alto = ScaleY(Control.Height, vbTwips, vbPixels)
         Else
@@ -1188,7 +1188,7 @@ Public Sub Capturar_Imagen(Control As Control, Destino As Object)
         On Error Resume Next
 
 128     If Err.Number = 0 Then
-            ' Si el control no esta° en un  Frame, restaura la escala del contenedor
+            ' Si el control no esta¬° en un  Frame, restaura la escala del contenedor
 130         Control.Container.ScaleMode = Escala_Anterior
         End If
 
@@ -1314,7 +1314,7 @@ Private Sub cmdArbolesFix_Click()
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. øGuardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+102         If MsgBox("Este mapa fue modificado. ¬øGuardo los cambios?", vbYesNo, "Reparar") = vbYes Then
                 ' Guardar los cambios
 104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
             Else
@@ -1391,7 +1391,7 @@ Private Sub cmdBuscarErrores_Click()
 
         ' Comprobar si el mapa ha sido modificado
 100     If MapInfo.Changed = 1 Then
-102         If MsgBox("Este mapa fue modificado. øGuardo los cambios?", vbYesNo, "Reparar") = vbYes Then
+102         If MsgBox("Este mapa fue modificado. ¬øGuardo los cambios?", vbYesNo, "Reparar") = vbYes Then
                 ' Guardar los cambios
 104             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
             Else
@@ -1486,7 +1486,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
 112                 If grhIndexdata > 0 Then
 
-                        ' Agregar el grhIndex a la coleccion si no esta° presente
+                        ' Agregar el grhIndex a la coleccion si no esta¬° presente
                         On Error Resume Next
 
 114                     grhIndices.Add grhIndexdata, CStr(grhIndexdata)
@@ -1520,7 +1520,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
 
         ' Mostrar la lista de grhIndex en uso en un cuadro de mensaje
 140     If grhEnUso <> "" Then
-            'MsgBox "Içndices Grh en uso en el mapa:" & vbCrLf & grhEnUso
+            'MsgBox "I¬çndices Grh en uso en el mapa:" & vbCrLf & grhEnUso
         Else
 142         MsgBox "No se encontraron graficos en uso en el mapa."
 
@@ -1538,7 +1538,7 @@ Private Sub ProcesarMapa(mapaNombre As String)
         ' Preguntar al usuario si desea eliminar los graficos no utilizados
         Dim eliminarGrafico As VbMsgBoxResult
 
-152     eliminarGrafico = MsgBox("øDesea eliminar los graficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar graficos no utilizados")
+152     eliminarGrafico = MsgBox("¬øDesea eliminar los graficos no utilizados de graficos.txt?", vbYesNo + vbQuestion, "Eliminar graficos no utilizados")
 
 154     If eliminarGrafico = vbYes Then
 
@@ -2024,7 +2024,7 @@ Private Sub SaveAllErrores_Timer()
 
         Dim respuesta As VbMsgBoxResult
 
-        respuesta = MsgBox("Este proceso reemplazara° elementos del mapa y no puede deshacerse. ?Deseas continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
+        respuesta = MsgBox("Este proceso reemplazara¬° elementos del mapa y no puede deshacerse. ?Deseas continuar?", vbYesNo + vbExclamation + vbDefaultButton2, "Advertencia")
 
         If respuesta = vbNo Then Exit Sub
 
@@ -3896,7 +3896,7 @@ Public Sub SaveallMapaFix_Timer()
 
 End Sub
 
-' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ± en distintos codepages.
+' VB6/encoding-safe: usar nombre ASCII para evitar problemas con ¬± en distintos codepages.
 Public Sub HogarLena(ByVal X As Integer, ByVal Y As Integer, ByVal grafico As Long, ByVal part As Long)
 
         '*********************************************************************
@@ -4231,59 +4231,80 @@ Private Sub ProcesarBloqueoGraficoEscaneado(ByVal X As Long, _
                                             ByRef validGrhIndexDoble() As Long, _
                                             ByRef validGrhIndex() As Long)
 
-        Dim grhindex   As Long
-        Dim layerIndex As Integer
+        Dim grhindex      As Long
+        Dim layerIndex    As Integer
+        Dim patternFound(1 To 4) As Boolean
 
 100     For layerIndex = 1 To 4
 102         grhindex = MapData(X, Y).Graphic(layerIndex).grhindex
 104         If grhindex <> 0 Then
-106             If AplicarPatronBloqueo(X, Y, grhindex, handle, reparar) And layerIndex = 3 Then Exit Sub
+106             patternFound(layerIndex) = AplicarPatronBloqueo(X, Y, grhindex, handle, reparar)
             End If
 108     Next layerIndex
 
-110     grhindex = MapData(X, Y).Graphic(3).grhindex
-112     If grhindex = 0 Then Exit Sub
+110     For layerIndex = 1 To 4
+112         grhindex = MapData(X, Y).Graphic(layerIndex).grhindex
+114         If grhindex <> 0 And Not patternFound(layerIndex) Then
+116             Call ProcesarBloqueoLegacyEscaneado(X, Y, handle, reparar, grhindex, validGrhIndexTriple, validGrhIndexDoble, validGrhIndex)
+            End If
+118     Next layerIndex
 
-114     If reparar Then
-116         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
-118             RepararBloqueo X, Y, handle, "Triple", True
-120             RepararBloqueo X - 1, Y, handle, "Triple", False
-122             RepararBloqueo X + 1, Y, handle, "Triple", False
-124         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
-126             RepararBloqueo X, Y, handle, "Doble", True
-128         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
-130             RepararBloqueo X, Y, handle, "Simple", True
+End Sub
+
+Private Sub ProcesarBloqueoLegacyEscaneado(ByVal X As Long, _
+                                           ByVal Y As Long, _
+                                           ByVal handle As Integer, _
+                                           ByVal reparar As Boolean, _
+                                           ByVal grhindex As Long, _
+                                           ByRef validGrhIndexTriple() As Long, _
+                                           ByRef validGrhIndexDoble() As Long, _
+                                           ByRef validGrhIndex() As Long)
+
+100     If reparar Then
+102         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
+104             RepararBloqueo X, Y, handle, "Triple", True, grhindex
+106             RepararBloqueo X - 1, Y, handle, "Triple", False, grhindex
+108             RepararBloqueo X + 1, Y, handle, "Triple", False, grhindex
+110         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
+112             RepararBloqueo X, Y, handle, "Doble", True, grhindex
+114         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
+116             RepararBloqueo X, Y, handle, "Simple", True, grhindex
             End If
         Else
-132         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
-134             VerificarBloqueo X, Y, handle, "Triple"
-136             VerificarBloqueo X - 1, Y, handle, "Triple"
-138             VerificarBloqueo X + 1, Y, handle, "Triple"
-140         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
-142             VerificarBloqueo X, Y, handle, "Doble"
-144         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
-146             VerificarBloqueo X, Y, handle, "Simple"
+118         If IndexOf(validGrhIndexTriple, grhindex) > -1 Then
+120             VerificarBloqueo X, Y, handle, "Triple", grhindex
+122             VerificarBloqueo X - 1, Y, handle, "Triple", grhindex
+124             VerificarBloqueo X + 1, Y, handle, "Triple", grhindex
+126         ElseIf IndexOf(validGrhIndexDoble, grhindex) > -1 Then
+128             VerificarBloqueo X, Y, handle, "Doble", grhindex
+130         ElseIf IndexOf(validGrhIndex, grhindex) > -1 Then
+132             VerificarBloqueo X, Y, handle, "Simple", grhindex
             End If
         End If
 
 End Sub
 
-Public Sub RepararBloqueo(ByVal X As Long, ByVal Y As Long, ByVal handle As Integer, ByVal tipo As String, ByVal mostrarGrh As Boolean)
+Public Sub RepararBloqueo(ByVal X As Long, ByVal Y As Long, ByVal handle As Integer, ByVal tipo As String, ByVal mostrarGrh As Boolean, Optional ByVal grhindex As Long = 0)
 
-100     If MapData(X, Y).blocked <> 15 Then
-102         MapData(X, Y).blocked = 15
-104         MapInfo.Changed = 1
-106         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X & ", " & Y & " :::: Se coloca bloqueo" & IIf(mostrarGrh, " en el grafico " & MapData(X, Y).Graphic( _
-                    3).grhindex, "")
+100     If X < XMinMapSize Or X > XMaxMapSize Or Y < YMinMapSize Or Y > YMaxMapSize Then Exit Sub
+102     If grhindex = 0 Then grhindex = MapData(X, Y).Graphic(3).grhindex
+
+104     If MapData(X, Y).blocked <> 15 Then
+106         MapData(X, Y).blocked = 15
+108         MapInfo.Changed = 1
+110         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X & ", " & Y & " :::: Se coloca bloqueo" & IIf(mostrarGrh, " en el grafico " & grhindex, "")
 
         End If
 
 End Sub
 
-Public Sub VerificarBloqueo(ByVal X As Long, ByVal Y As Long, ByVal handle As Integer, ByVal tipo As String)
+Public Sub VerificarBloqueo(ByVal X As Long, ByVal Y As Long, ByVal handle As Integer, ByVal tipo As String, Optional ByVal grhindex As Long = 0)
 
-100     If MapData(X, Y).blocked <> 15 Then
-102         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X & ", " & Y & " :::: Falta bloqueo en el grafico " & MapData(X, Y).Graphic(3).grhindex
+100     If X < XMinMapSize Or X > XMaxMapSize Or Y < YMinMapSize Or Y > YMaxMapSize Then Exit Sub
+102     If grhindex = 0 Then grhindex = MapData(X, Y).Graphic(3).grhindex
+
+104     If MapData(X, Y).blocked <> 15 Then
+106         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion: " & X & ", " & Y & " :::: Falta bloqueo en el grafico " & grhindex
 
         End If
 
