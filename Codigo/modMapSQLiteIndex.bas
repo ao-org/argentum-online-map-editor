@@ -113,7 +113,11 @@ WriteSQLiteFooter
 Close #mSqlFile
 mSqlFile = 0
 
-sqliteOk = BuildSQLiteDatabase(sqlitePath, scriptPath, batchPath)
+sqliteOk = UpdateSQLiteDatabaseAtomically(sqlitePath, scriptPath, batchPath)
+
+If Not sqliteOk Then
+    Call RegistrarError(vbObjectError + 514, "No se pudo actualizar " & sqlitePath & " con " & scriptPath, "modMapSQLiteIndex.ActualizarMapaActualEnSQLite", Erl)
+End If
 
 If Not Silent Then
     If sqliteOk Then
@@ -253,16 +257,24 @@ End Sub
 
 Private Sub WriteDeleteMapRows(ByVal mapId As Long, ByVal fileName As String)
 
-Print #mSqlFile, "DELETE FROM map_flags WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM map_npc_details WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM map_object_details WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM map_blocks WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM map_triggers WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM map_graphics WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM map_npcs WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM map_objects WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM map_exits WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
-Print #mSqlFile, "DELETE FROM maps WHERE map_id = " & mapId & " AND file_name = " & SqlText(fileName) & ";"
+        Dim whereClause As String
+
+If mapId > 0 Then
+    whereClause = "map_id = " & mapId
+Else
+    whereClause = "file_name = " & SqlText(fileName)
+End If
+
+Print #mSqlFile, "DELETE FROM map_flags WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM map_npc_details WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM map_object_details WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM map_blocks WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM map_triggers WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM map_graphics WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM map_npcs WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM map_objects WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM map_exits WHERE " & whereClause & ";"
+Print #mSqlFile, "DELETE FROM maps WHERE " & whereClause & ";"
 
 End Sub
 
@@ -568,6 +580,44 @@ Select Case response
     Case Else
         GuardCurrentMapForIndex = False
 End Select
+
+End Function
+
+
+Private Function UpdateSQLiteDatabaseAtomically(ByVal SQLitePath As String, ByVal scriptPath As String, ByVal batchPath As String) As Boolean
+
+        On Error GoTo UpdateSQLiteDatabaseAtomically_Err
+
+        Dim tempPath As String
+
+If LenB(SQLitePath) = 0 Then Exit Function
+If Not FileExist(SQLitePath, vbNormal Or vbArchive) Then
+    UpdateSQLiteDatabaseAtomically = BuildSQLiteDatabase(SQLitePath, scriptPath, batchPath)
+            Exit Function
+        End If
+
+tempPath = SQLitePath & ".update.tmp"
+If FileExist(tempPath, vbNormal Or vbArchive) Then Kill tempPath
+FileCopy SQLitePath, tempPath
+
+If BuildSQLiteDatabase(tempPath, scriptPath, batchPath) Then
+    UpdateSQLiteDatabaseAtomically = ReplaceSQLiteDatabase(SQLitePath, tempPath)
+End If
+
+If Not UpdateSQLiteDatabaseAtomically Then
+    On Error Resume Next
+    If FileExist(tempPath, vbNormal Or vbArchive) Then Kill tempPath
+    On Error GoTo 0
+End If
+        Exit Function
+
+UpdateSQLiteDatabaseAtomically_Err:
+On Error Resume Next
+If LenB(tempPath) > 0 Then
+    If FileExist(tempPath, vbNormal Or vbArchive) Then Kill tempPath
+End If
+UpdateSQLiteDatabaseAtomically = False
+Err.Clear
 
 End Function
 
