@@ -137,7 +137,10 @@ Public Function GuardarMapa(Optional Path As String) As String
         End If
 
 110     Call MapaV2_Guardar(Path)
-112     If MapInfo.Changed <> 1 Then GuardarMapa = Path
+112     If MapInfo.Changed <> 1 Then
+114         GuardarMapa = Path
+116         Call modMapSQLiteIndex.ActualizarMapaActualEnSQLite(GuardarMapa)
+        End If
 ErrHandler:
 
 End Function
