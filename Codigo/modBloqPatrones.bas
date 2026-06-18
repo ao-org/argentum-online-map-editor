@@ -78,6 +78,16 @@ Public Function BloqPatternExists(ByVal grhIndex As Long) As Boolean
 
 End Function
 
+Public Function BloqPatternIsConfigured(ByVal grhIndex As Long) As Boolean
+
+        Const SENTINEL As String = "__BLOQ_PATTERN_NOT_CONFIGURED__"
+
+100     BloqPatternIsConfigured = (ReadBloqPatternValue(grhIndex, "BlockValue", SENTINEL) <> SENTINEL Or _
+                                  ReadBloqPatternValue(grhIndex, "Name", SENTINEL) <> SENTINEL Or _
+                                  BloqPatternExists(grhIndex))
+
+End Function
+
 Public Sub SaveBloqPattern(ByVal grhIndex As Long, _
                            ByVal blocks As String, _
                            Optional ByVal blockValue As Integer = BLOQ_PATTERN_DEFAULT_BLOCK, _

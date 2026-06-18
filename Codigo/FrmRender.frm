@@ -4223,7 +4223,7 @@ Private Sub ProcesarBloqueoGraficoEscaneado(ByVal X As Long, _
 
 110     For layerIndex = 1 To 4
 112         grhindex = MapData(X, Y).Graphic(layerIndex).grhindex
-114         If grhindex <> 0 And Not patternFound(layerIndex) Then
+114         If grhindex <> 0 And Not patternFound(layerIndex) And Not BloqPatternIsConfigured(grhindex) Then
 116             Call ProcesarBloqueoLegacyEscaneado(X, Y, handle, reparar, grhindex, validGrhIndexTriple, validGrhIndexDoble, validGrhIndex)
             End If
 118     Next layerIndex
