@@ -3314,7 +3314,7 @@ Private Sub SaveAllErrores_Timer()
             '*******************************************************************************************************
             ' Objetos para bloquear en el X,Y Agregar en BloqGrafXY.ini
             '*******************************************************************************************************
-            If IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 And MapData(X, Y).Graphic(3).grhindex <> 0 Then
+            If IndexOf(validGrhIndexDoble, MapData(X, Y).Graphic(3).grhindex) > -1 And MapData(X, Y).Graphic(3).grhindex <> 0 And Not BloqPatternIsConfigured(MapData(X, Y).Graphic(3).grhindex) Then
                 If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And Y > (YMinMapSize + BordeY) And Y < (YMaxMapSize - BordeY) Then
                     If Not FrmRender.IsBlock(X, Y) And Not ((MapData(X, Y).blocked And 1) <> 0) Then
                         If FrmRender.chkArboles.value = 1 Then
