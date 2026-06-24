@@ -1146,6 +1146,10 @@ Public Sub AccionSeleccion()
 
         Dim mapY    As Integer
 
+        Dim editX   As Byte
+
+        Dim editY   As Byte
+
 102     If SeleccionIX < SeleccionFX Then
 104         origenX = SeleccionIX
         Else
@@ -1183,7 +1187,9 @@ Public Sub AccionSeleccion()
 146             mapY = Y + origenY
 
 148             If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
-150                 ClickEdit vbLeftButton, mapX, mapY, False
+150                 editX = CByte(mapX)
+152                 editY = CByte(mapY)
+154                 ClickEdit vbLeftButton, editX, editY, False
                 End If
             Next
         Next
