@@ -1,0 +1,87 @@
+mapa63 ::: GRH 12333 en 22, 61 :::: Falta bloqueo 15 de patron en 22, 61 (actual 0, offset 0,0)
+mapa152 ::: Posicion: 69, 56 :::: Falta bloqueo en el grafico 14963
+mapa153 ::: Posicion: 26, 12 :::: Falta bloqueo en el grafico 16833
+mapa153 ::: Posicion: 27, 12 :::: Falta bloqueo en el grafico 16834
+mapa153 ::: Posicion: 38, 12 :::: Falta bloqueo en el grafico 16833
+mapa153 ::: Posicion: 39, 12 :::: Falta bloqueo en el grafico 16834
+mapa153 ::: Posicion: 50, 12 :::: Falta bloqueo en el grafico 16833
+mapa153 ::: Posicion: 51, 12 :::: Falta bloqueo en el grafico 16834
+mapa153 ::: Posicion: 62, 12 :::: Falta bloqueo en el grafico 16833
+mapa153 ::: Posicion: 63, 12 :::: Falta bloqueo en el grafico 16834
+mapa154 ::: GRH 12333 en 27, 18 :::: Falta bloqueo 15 de patron en 27, 18 (actual 0, offset 0,0)
+mapa157 ::: GRH 32156 en 47, 63 :::: Falta bloqueo 15 de patron en 47, 63 (actual 0, offset 0,0)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 70 (actual 0, offset 6,-4)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 71 (actual 0, offset 6,-3)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 72 (actual 0, offset 6,-2)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 73 (actual 0, offset 6,-1)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 74 (actual 0, offset 6,0)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 75 (actual 0, offset 6,1)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 76 (actual 0, offset 6,2)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 77 (actual 0, offset 6,3)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 78 (actual 0, offset 6,4)
+mapa178 ::: GRH 19887 en 39, 74 :::: Falta bloqueo 15 de patron en 45, 79 (actual 0, offset 6,5)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 62 (actual 0, offset 6,-4)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 63 (actual 0, offset 6,-3)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 64 (actual 0, offset 6,-2)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 65 (actual 0, offset 6,-1)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 66 (actual 0, offset 6,0)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 67 (actual 0, offset 6,1)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 68 (actual 0, offset 6,2)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 69 (actual 0, offset 6,3)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 70 (actual 0, offset 6,4)
+mapa208 ::: GRH 19887 en 57, 66 :::: Falta bloqueo 15 de patron en 63, 71 (actual 0, offset 6,5)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 70 (actual 0, offset 6,-4)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 71 (actual 0, offset 6,-3)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 72 (actual 0, offset 6,-2)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 73 (actual 0, offset 6,-1)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 74 (actual 0, offset 6,0)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 75 (actual 0, offset 6,1)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 76 (actual 0, offset 6,2)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 77 (actual 0, offset 6,3)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 78 (actual 0, offset 6,4)
+mapa208 ::: GRH 19887 en 71, 74 :::: Falta bloqueo 15 de patron en 77, 79 (actual 0, offset 6,5)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 71 (actual 0, offset 6,-4)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 72 (actual 0, offset 6,-3)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 73 (actual 0, offset 6,-2)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 74 (actual 0, offset 6,-1)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 75 (actual 0, offset 6,0)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 76 (actual 0, offset 6,1)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 77 (actual 0, offset 6,2)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 78 (actual 0, offset 6,3)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 79 (actual 0, offset 6,4)
+mapa392 ::: GRH 19887 en 34, 75 :::: Falta bloqueo 15 de patron en 40, 80 (actual 0, offset 6,5)
+mapa418 ::: GRH 12333 en 67, 73 :::: Falta bloqueo 15 de patron en 67, 73 (actual 0, offset 0,0)
+mapa418 ::: GRH 12333 en 50, 74 :::: Falta bloqueo 15 de patron en 50, 74 (actual 0, offset 0,0)
+mapa460 ::: Posicion: 22, 67 :::: Falta bloqueo en el grafico 14963
+mapa461 ::: Posicion: 17, 85 :::: Falta bloqueo en el grafico 14963
+mapa492 ::: GRH 12333 en 73, 88 :::: Falta bloqueo 15 de patron en 73, 88 (actual 0, offset 0,0)
+mapa498 ::: GRH 12333 en 76, 15 :::: Falta bloqueo 15 de patron en 76, 15 (actual 0, offset 0,0)
+mapa498 ::: GRH 12333 en 22, 17 :::: Falta bloqueo 15 de patron en 22, 17 (actual 0, offset 0,0)
+mapa498 ::: GRH 12333 en 21, 43 :::: Falta bloqueo 15 de patron en 21, 43 (actual 0, offset 0,0)
+mapa498 ::: GRH 12333 en 66, 79 :::: Falta bloqueo 15 de patron en 66, 79 (actual 0, offset 0,0)
+mapa501 ::: GRH 12333 en 17, 14 :::: Falta bloqueo 15 de patron en 17, 14 (actual 0, offset 0,0)
+mapa506 ::: Posicion: 36, 13 :::: Falta bloqueo en el grafico 16833
+mapa506 ::: Posicion: 37, 13 :::: Falta bloqueo en el grafico 16834
+mapa506 ::: GRH 12333 en 73, 28 :::: Falta bloqueo 15 de patron en 73, 28 (actual 0, offset 0,0)
+mapa507 ::: Posicion: 25, 77 :::: Falta bloqueo en el grafico 16833
+mapa507 ::: Posicion: 26, 77 :::: Falta bloqueo en el grafico 16834
+mapa507 ::: Posicion: 37, 77 :::: Falta bloqueo en el grafico 16833
+mapa507 ::: Posicion: 38, 77 :::: Falta bloqueo en el grafico 16834
+mapa507 ::: Posicion: 59, 77 :::: Falta bloqueo en el grafico 16833
+mapa507 ::: Posicion: 60, 77 :::: Falta bloqueo en el grafico 16834
+mapa507 ::: Posicion: 71, 77 :::: Falta bloqueo en el grafico 16833
+mapa507 ::: Posicion: 72, 77 :::: Falta bloqueo en el grafico 16834
+mapa507 ::: Posicion: 83, 77 :::: Falta bloqueo en el grafico 16833
+mapa507 ::: Posicion: 84, 77 :::: Falta bloqueo en el grafico 16834
+mapa508 ::: Posicion: 33, 77 :::: Falta bloqueo en el grafico 16833
+mapa508 ::: Posicion: 34, 77 :::: Falta bloqueo en el grafico 16834
+mapa508 ::: Posicion: 45, 77 :::: Falta bloqueo en el grafico 16833
+mapa508 ::: Posicion: 46, 77 :::: Falta bloqueo en el grafico 16834
+mapa508 ::: Posicion: 57, 77 :::: Falta bloqueo en el grafico 16833
+mapa508 ::: Posicion: 58, 77 :::: Falta bloqueo en el grafico 16834
+mapa509 ::: GRH 12333 en 17, 69 :::: Falta bloqueo 15 de patron en 17, 69 (actual 0, offset 0,0)
+mapa517 ::: Posicion del Cartel: 25, 67 :::: Falta Bloqueo 47634
+mapa517 ::: GRH 12333 en 29, 88 :::: Falta bloqueo 15 de patron en 29, 88 (actual 0, offset 0,0)
+mapa518 ::: GRH 12333 en 46, 88 :::: Falta bloqueo 15 de patron en 46, 88 (actual 0, offset 0,0)
+mapa519 ::: GRH 12333 en 21, 47 :::: Falta bloqueo 15 de patron en 21, 47 (actual 0, offset 0,0)
+mapa541 ::: Faltan bloqueos en : 82, 57 ::::  SE Puede entrar faltaba bloqueo en la Pared de la casa.
