@@ -1127,6 +1127,11 @@ End Sub
 
 Public Sub AccionSeleccion()
 100     Call SetWorkingState(True, "Procesando seleccion... interfaz bloqueada temporalmente.")
+        ' ClickEdit usa Working como guarda para ignorar entradas externas.
+        ' AccionSeleccion se ejecuta de forma sincrónica, sin DoEvents, por lo
+        ' que no hay reentrada de UI durante el recorrido y necesita permitir
+        ' estas ediciones programáticas sin cambiar la firma de ClickEdit.
+        Working = False
 
         '*************************************************
         'Author: Loopzera
