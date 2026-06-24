@@ -1126,7 +1126,7 @@ PegarSeleccionCasa_Err:
 End Sub
 
 Public Sub AccionSeleccion()
-100     Call SetWorkingState(True, "Procesando seleccion... interfaz bloqueada temporalmente.")
+        Call SetWorkingState(True, "Procesando seleccion... interfaz bloqueada temporalmente.")
 
         '*************************************************
         'Author: Loopzera
@@ -1150,59 +1150,59 @@ Public Sub AccionSeleccion()
 
         Dim editY   As Byte
 
-102     If SeleccionIX < SeleccionFX Then
-104         origenX = SeleccionIX
+        If SeleccionIX < SeleccionFX Then
+            origenX = SeleccionIX
         Else
-106         origenX = SeleccionFX
+            origenX = SeleccionFX
         End If
 
-108     If SeleccionIY < SeleccionFY Then
-110         origenY = SeleccionIY
+        If SeleccionIY < SeleccionFY Then
+            origenY = SeleccionIY
         Else
-112         origenY = SeleccionFY
+            origenY = SeleccionFY
         End If
 
-114     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
-116     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
-118     DeSeleccionAncho = SeleccionAncho
-120     DeSeleccionAlto = SeleccionAlto
-122     DeSeleccionOX = origenX
-124     DeSeleccionOY = origenY
-126     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
+        SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
+        SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
+        DeSeleccionAncho = SeleccionAncho
+        DeSeleccionAlto = SeleccionAlto
+        DeSeleccionOX = origenX
+        DeSeleccionOY = origenY
+        ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
 
-128     For X = 0 To SeleccionAncho - 1
-130         For Y = 0 To SeleccionAlto - 1
-132             mapX = X + origenX
-134             mapY = Y + origenY
+        For X = 0 To SeleccionAncho - 1
+            For Y = 0 To SeleccionAlto - 1
+                mapX = X + origenX
+                mapY = Y + origenY
 
-136             If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
-138                 DeSeleccionMap(X, Y) = MapData(mapX, mapY)
+                If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
+                    DeSeleccionMap(X, Y) = MapData(mapX, mapY)
                 End If
             Next
         Next
 
-140     For X = 0 To SeleccionAncho - 1
-142         For Y = 0 To SeleccionAlto - 1
-144             mapX = X + origenX
-146             mapY = Y + origenY
+        For X = 0 To SeleccionAncho - 1
+            For Y = 0 To SeleccionAlto - 1
+                mapX = X + origenX
+                mapY = Y + origenY
 
-148             If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
-150                 editX = CByte(mapX)
-152                 editY = CByte(mapY)
-154                 ClickEdit vbLeftButton, editX, editY, False
+                If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
+                    editX = CByte(mapX)
+                    editY = CByte(mapY)
+                    ClickEdit vbLeftButton, editX, editY, False
                 End If
             Next
         Next
-152     Seleccionando = False
-154     Call SetWorkingState(False, "Tarea finalizada. Interfaz desbloqueada.")
-156     Call DibujarMiniMapa
+        Seleccionando = False
+        Call SetWorkingState(False, "Tarea finalizada. Interfaz desbloqueada.")
+        Call DibujarMiniMapa
         Exit Sub
 
 AccionSeleccion_Err:
-158     Call SetWorkingState(False, "Error al procesar seleccion. Interfaz desbloqueada.")
-160     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.AccionSeleccion", Erl)
+        Call SetWorkingState(False, "Error al procesar seleccion. Interfaz desbloqueada.")
+        Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.AccionSeleccion", Erl)
 
-162     Resume Next
+        Resume Next
 
 End Sub
 
