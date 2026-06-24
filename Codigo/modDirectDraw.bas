@@ -1132,34 +1132,77 @@ Public Sub AccionSeleccion()
         'Author: Loopzera
         'Last modified: 21/11/07
         '*************************************************
-        On Error Resume Next
+        On Error GoTo AccionSeleccion_Err
 
-        Dim X As Integer
+        Dim X       As Integer
 
-        Dim Y As Integer
+        Dim Y       As Integer
 
-102     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
-104     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
-106     DeSeleccionAncho = SeleccionAncho
-108     DeSeleccionAlto = SeleccionAlto
-110     DeSeleccionOX = SeleccionIX
-112     DeSeleccionOY = SeleccionIY
-114     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
+        Dim origenX As Integer
 
-116     For X = 0 To SeleccionAncho - 1
-118         For Y = 0 To SeleccionAlto - 1
-120             DeSeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
+        Dim origenY As Integer
+
+        Dim mapX    As Integer
+
+        Dim mapY    As Integer
+
+        Dim editX   As Byte
+
+        Dim editY   As Byte
+
+102     If SeleccionIX < SeleccionFX Then
+104         origenX = SeleccionIX
+        Else
+106         origenX = SeleccionFX
+        End If
+
+108     If SeleccionIY < SeleccionFY Then
+110         origenY = SeleccionIY
+        Else
+112         origenY = SeleccionFY
+        End If
+
+114     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
+116     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
+118     DeSeleccionAncho = SeleccionAncho
+120     DeSeleccionAlto = SeleccionAlto
+122     DeSeleccionOX = origenX
+124     DeSeleccionOY = origenY
+126     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
+
+128     For X = 0 To SeleccionAncho - 1
+130         For Y = 0 To SeleccionAlto - 1
+132             mapX = X + origenX
+134             mapY = Y + origenY
+
+136             If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
+138                 DeSeleccionMap(X, Y) = MapData(mapX, mapY)
+                End If
             Next
         Next
 
-122     For X = 0 To SeleccionAncho - 1
-124         For Y = 0 To SeleccionAlto - 1
-126             ClickEdit vbLeftButton, SeleccionIX + X, SeleccionIY + Y, False
+140     For X = 0 To SeleccionAncho - 1
+142         For Y = 0 To SeleccionAlto - 1
+144             mapX = X + origenX
+146             mapY = Y + origenY
+
+148             If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
+150                 editX = CByte(mapX)
+152                 editY = CByte(mapY)
+154                 ClickEdit vbLeftButton, editX, editY, False
+                End If
             Next
         Next
-128     Seleccionando = False
-130     Call SetWorkingState(False, "Tarea finalizada. Interfaz desbloqueada.")
-134     Call DibujarMiniMapa
+152     Seleccionando = False
+154     Call SetWorkingState(False, "Tarea finalizada. Interfaz desbloqueada.")
+156     Call DibujarMiniMapa
+        Exit Sub
+
+AccionSeleccion_Err:
+158     Call SetWorkingState(False, "Error al procesar seleccion. Interfaz desbloqueada.")
+160     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.AccionSeleccion", Erl)
+
+162     Resume Next
 
 End Sub
 
