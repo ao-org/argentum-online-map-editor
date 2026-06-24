@@ -1535,9 +1535,9 @@ End Sub
 ' @param Button Indica el estado del Click del mouse
 ' @param tX Especifica la posicion X en el mapa
 ' @param tY Especifica la posicion Y en el mapa
-Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer As Boolean = True)
+Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer As Boolean = True, Optional ByVal IgnorarWorking As Boolean = False)
 
-        If Working Then Exit Sub
+        If Working And Not IgnorarWorking Then Exit Sub
 
         '*************************************************
         'Author: ^[GS]^

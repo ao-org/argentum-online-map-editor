@@ -1189,7 +1189,7 @@ Public Sub AccionSeleccion()
                 If mapX >= XMinMapSize And mapX <= XMaxMapSize And mapY >= YMinMapSize And mapY <= YMaxMapSize Then
                     editX = CByte(mapX)
                     editY = CByte(mapY)
-                    ClickEdit vbLeftButton, editX, editY, False
+                    ClickEdit vbLeftButton, editX, editY, False, True
                 End If
             Next
         Next
