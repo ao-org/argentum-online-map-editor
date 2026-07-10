@@ -4608,6 +4608,18 @@ Begin VB.Form FrmMain
       Begin VB.Menu desptranslados
          Caption         =   "Desplazar Translados"
       End
+      Begin VB.Menu mnuCopiarCapasF1
+         Caption         =   "Copiar capas 1-4"
+         Shortcut        =   {F1}
+      End
+      Begin VB.Menu mnuCopiarCapasF2
+         Caption         =   "Copiar capas 2-4"
+         Shortcut        =   {F2}
+      End
+      Begin VB.Menu mnuCopiarCapasF3
+         Caption         =   "Copiar capas 3-4"
+         Shortcut        =   {F3}
+      End
    End
    Begin VB.Menu MiniMap_
       Caption         =   "MiniMap"
@@ -5563,6 +5575,20 @@ Private Sub lvlMin_Change()
 
 End Sub
 
+Private Sub mnuCopiarCapasF1_Click()
+100     Call CopiarSeleccionGrupoCapas(1)
+
+End Sub
+
+Private Sub mnuCopiarCapasF2_Click()
+100     Call CopiarSeleccionGrupoCapas(2)
+
+End Sub
+
+Private Sub mnuCopiarCapasF3_Click()
+100     Call CopiarSeleccionGrupoCapas(3)
+
+End Sub
 Private Sub mnuCapa1_Click()
 100     Call PegarSeleccionCapa1
 
@@ -5977,6 +6003,8 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
             Call FrmRender.RepararBloqueosConAtajo
             Exit Sub
         End If
+
+        If ManejarAtajoSeleccionCapas(KeyCode, Shift) Then Exit Sub
 100     If Not ShouldBypassGlobalNumericShortcuts Then
 
             If MostrarNpcDesc = True And (Shift = 0 Or (Shift And vbCtrlMask) <> 0 Or KeyCode = vbKeyAdd Or KeyCode = vbKeySubtract Or KeyCode = 187 Or KeyCode = 189) Then
@@ -6116,6 +6144,38 @@ Form_KeyDown_Err:
 
 End Sub
 
+Private Function ManejarAtajoSeleccionCapas(ByRef KeyCode As Integer, ByVal Shift As Integer) As Boolean
+
+        On Error GoTo ManejarAtajoSeleccionCapas_Err
+
+        If Shift <> 0 Then Exit Function
+
+100     Select Case KeyCode
+
+            Case vbKeyF1
+102             Call CopiarSeleccionGrupoCapas(1)
+104             KeyCode = 0
+106             ManejarAtajoSeleccionCapas = True
+
+            Case vbKeyF2
+108             Call CopiarSeleccionGrupoCapas(2)
+110             KeyCode = 0
+112             ManejarAtajoSeleccionCapas = True
+
+            Case vbKeyF3
+114             Call CopiarSeleccionGrupoCapas(3)
+116             KeyCode = 0
+118             ManejarAtajoSeleccionCapas = True
+
+        End Select
+
+        Exit Function
+ManejarAtajoSeleccionCapas_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ManejarAtajoSeleccionCapas", Erl)
+
+122     Resume Next
+
+End Function
 Private Function ShouldBypassGlobalNumericShortcuts() As Boolean
 
         On Error GoTo ShouldBypassGlobalNumericShortcuts_Err
@@ -8291,12 +8351,16 @@ Private Sub mnuPegar_Click()
 100     Call modEdicion.Deshacer_Add("Pegar Seleccin")
         ' Antes de pegar, nos aseguramos de que los grficos estn cargados
 102     Call CargarGrhDelSector(SeleccionIX, SeleccionFX, SeleccionIY, SeleccionFY)
-104     Call PegarSeleccion
+104     If SeleccionClipboardSoloCapas() Then
+106         Call PegarSeleccionCapas(&HF)
+        Else
+108         Call PegarSeleccion
+        End If
         Exit Sub
 mnuPegar_Click_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuPegar_Click", Erl)
+110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuPegar_Click", Erl)
 
-108     Resume Next
+112     Resume Next
 
 End Sub
 
