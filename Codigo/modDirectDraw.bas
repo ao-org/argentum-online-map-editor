@@ -757,20 +757,21 @@ Public Sub PegarSeleccion()
 
                 ' Preservar traslados (TileExit)
                 Dim bloque As MapBlock
-
 132             bloque = SeleccionMap(X, Y)
 134             bloque.TileExit = MapData(X + SobreX, Y + SobreY).TileExit
-136             MapData(X + SobreX, Y + SobreY) = bloque
+136             bloque.npcIndex = MapData(X + SobreX, Y + SobreY).npcIndex
+138             bloque.CharIndex = MapData(X + SobreX, Y + SobreY).CharIndex
+140             MapData(X + SobreX, Y + SobreY) = bloque
             Next
         Next
-138     Seleccionando = False
-140     Call DibujarMiniMapa
-142     MapInfo.Changed = 1
+142     Seleccionando = False
+144     Call DibujarMiniMapa
+146     MapInfo.Changed = 1
         Exit Sub
 PegarSeleccion_Err:
-144     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.PegarSeleccion", Erl)
+148     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.PegarSeleccion", Erl)
 
-146     Resume Next
+150     Resume Next
 
 End Sub
 
@@ -1222,19 +1223,22 @@ Public Sub PegarSeleccionCapas(ByVal MascaraCapas As Byte)
 
 130             MapData(DestX, DestY).Blocked = SeleccionMap(X, Y).Blocked
 132             MapData(DestX, DestY).Trigger = SeleccionMap(X, Y).Trigger
-134             MapData(DestX, DestY).npcIndex = 0
+134             If MapData(DestX, DestY).CharIndex > 0 Then
+136                 Call EraseChar(MapData(DestX, DestY).CharIndex)
+                End If
+138             MapData(DestX, DestY).npcIndex = 0
             Next Y
         Next X
 
-136     Seleccionando = False
-138     Call DibujarMiniMapa
-140     MapInfo.Changed = 1
+140     Seleccionando = False
+142     Call DibujarMiniMapa
+144     MapInfo.Changed = 1
         Exit Sub
 
 PegarSeleccionCapas_Err:
-142     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.PegarSeleccionCapas", Erl)
+146     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.PegarSeleccionCapas", Erl)
 
-144     Resume Next
+148     Resume Next
 
 End Sub
 Public Sub AccionSeleccion()
