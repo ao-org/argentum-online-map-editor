@@ -38,6 +38,9 @@ Private Declare Function DeleteDC Lib "gdi32" (ByVal hdc As Long) As Long
 
 Private Declare Function DeleteObject Lib "gdi32" (ByVal hObject As Long) As Long
 
+Private mSeleccionCapasCopiadas As Byte
+Private mSeleccionClipboardSoloCapas As Boolean
+
 Public BodyData()     As BodyData
 
 Public HeadData()     As HeadData
@@ -1125,6 +1128,115 @@ PegarSeleccionCasa_Err:
 
 End Sub
 
+Private Function SeleccionValida() As Boolean
+
+        SeleccionValida = (SeleccionIX > 0 And SeleccionIY > 0 And SeleccionFX > 0 And SeleccionFY > 0)
+
+End Function
+
+Private Function MascaraGrupoCapas(ByVal Grupo As Byte) As Byte
+
+        Select Case Grupo
+
+            Case 1
+                MascaraGrupoCapas = &HF
+
+            Case 2
+                MascaraGrupoCapas = &HE
+
+            Case 3
+                MascaraGrupoCapas = &HC
+
+        End Select
+
+End Function
+
+Public Function SeleccionTieneClipboard() As Boolean
+
+        SeleccionTieneClipboard = (mSeleccionCapasCopiadas <> 0 And SeleccionAncho > 0 And SeleccionAlto > 0)
+
+End Function
+
+Public Function SeleccionClipboardSoloCapas() As Boolean
+
+        SeleccionClipboardSoloCapas = mSeleccionClipboardSoloCapas
+
+End Function
+
+Public Sub CopiarSeleccionGrupoCapas(ByVal Grupo As Byte)
+
+        On Error GoTo CopiarSeleccionGrupoCapas_Err
+
+        If MascaraGrupoCapas(Grupo) = 0 Then Exit Sub
+        If Not SeleccionValida() Then Exit Sub
+
+100     Call CopiarSeleccion
+102     mSeleccionCapasCopiadas = MascaraGrupoCapas(Grupo)
+104     mSeleccionClipboardSoloCapas = True
+        Exit Sub
+
+CopiarSeleccionGrupoCapas_Err:
+106     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.CopiarSeleccionGrupoCapas", Erl)
+
+108     Resume Next
+
+End Sub
+
+Public Sub PegarSeleccionCapas(ByVal MascaraCapas As Byte)
+
+        On Error GoTo PegarSeleccionCapas_Err
+
+        If MascaraCapas = 0 Then Exit Sub
+        If Not SeleccionTieneClipboard() Then Exit Sub
+        MascaraCapas = MascaraCapas And mSeleccionCapasCopiadas
+        If MascaraCapas = 0 Then Exit Sub
+        If SobreX = 0 Or SobreY = 0 Then Exit Sub
+
+        Dim X As Integer
+        Dim Y As Integer
+        Dim Capa As Byte
+        Dim DestX As Integer
+        Dim DestY As Integer
+
+100     DeSeleccionAncho = SeleccionAncho
+102     DeSeleccionAlto = SeleccionAlto
+104     DeSeleccionOX = SobreX
+106     DeSeleccionOY = SobreY
+108     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
+
+110     For X = 0 To SeleccionAncho - 1
+112         For Y = 0 To SeleccionAlto - 1
+114             DestX = SobreX + X
+116             DestY = SobreY + Y
+
+118             If DestY > 100 Then Exit For
+120             If DestX > 100 Then Exit For
+
+122             DeSeleccionMap(X, Y) = MapData(DestX, DestY)
+
+124             For Capa = 1 To 4
+126                 If (MascaraCapas And (2 ^ (Capa - 1))) <> 0 Then
+128                     MapData(DestX, DestY).Graphic(Capa) = SeleccionMap(X, Y).Graphic(Capa)
+                    End If
+                Next Capa
+
+130             MapData(DestX, DestY).Blocked = SeleccionMap(X, Y).Blocked
+132             MapData(DestX, DestY).Trigger = SeleccionMap(X, Y).Trigger
+134             MapData(DestX, DestY).npcIndex = 0
+            Next Y
+        Next X
+
+136     Seleccionando = False
+138     Call DibujarMiniMapa
+140     MapInfo.Changed = 1
+        Exit Sub
+
+PegarSeleccionCapas_Err:
+142     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.PegarSeleccionCapas", Erl)
+
+144     Resume Next
+
+End Sub
 Public Sub AccionSeleccion()
 100     Call SetWorkingState(True, "Procesando seleccion... interfaz bloqueada temporalmente.")
         ' ClickEdit usa Working como guarda para ignorar entradas externas.
@@ -1339,12 +1451,14 @@ Public Sub CopiarSeleccion()
 
         'MapInfo.Changed = 1
         ' Aseguramos que los gráficos de la selección estén cargados
-120     Call FrmMain.CargarGrhDelSector(SeleccionIX, SeleccionIX + SeleccionAncho - 1, SeleccionIY, SeleccionIY + SeleccionAlto - 1)
+120     mSeleccionCapasCopiadas = &HF
+122     mSeleccionClipboardSoloCapas = False
+124     Call FrmMain.CargarGrhDelSector(SeleccionIX, SeleccionIX + SeleccionAncho - 1, SeleccionIY, SeleccionIY + SeleccionAlto - 1)
         Exit Sub
 CopiarSeleccion_Err:
-122     MsgBox Err.Description & vbCrLf & "in WorldEditor.modDirectDraw.CopiarSeleccion " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
+126     MsgBox Err.Description & vbCrLf & "in WorldEditor.modDirectDraw.CopiarSeleccion " & "at line " & Erl, vbExclamation + vbOKOnly, "Application Error"
 
-124     Resume Next
+128     Resume Next
 
 End Sub
 
