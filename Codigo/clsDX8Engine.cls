@@ -785,8 +785,11 @@ Public Sub Engine_Init()
 
 170     viewport.Width = FrmMain.renderer.ScaleWidth
 172     viewport.Height = FrmMain.renderer.ScaleHeight
-174     viewport.MinZ = 1
-176     viewport.MaxZ = -1
+        ' Direct3D 8 requires the viewport depth range to be between 0 and 1.
+        ' Some legacy drivers accepted the old inverted range, but current
+        ' drivers (including recent AMD hardware) can reject SetViewport.
+174     viewport.MinZ = 0
+176     viewport.MaxZ = 1
 178     D3DDevice.SetViewport viewport
 180     Call SurfaceDB.Init(D3DX, D3DDevice, General_Get_Free_Ram_Bytes)
 182     engineBaseSpeed = 0.017
@@ -4227,8 +4230,8 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 
 100     viewport.Width = 3200
 102     viewport.Height = 3200
-104     viewport.MinZ = 1
-106     viewport.MaxZ = -1
+104     viewport.MinZ = 0
+106     viewport.MaxZ = 1
 108     D3DDevice.SetViewport viewport
 110     Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 0#, 0)
 112     Call D3DDevice.BeginScene
@@ -4416,8 +4419,8 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 266     Call D3DDevice.Present(srcRect, ByVal 0, FrmRender.picMap.hWnd, ByVal 0)
 268     viewport.Width = FrmMain.renderer.ScaleWidth
 270     viewport.Height = FrmMain.renderer.ScaleHeight
-272     viewport.MinZ = 1
-274     viewport.MaxZ = -1
+272     viewport.MinZ = 0
+274     viewport.MaxZ = 1
 276     D3DDevice.SetViewport viewport
         '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
         '''''''''''''''''''''''''''''Guardo la imagen''''''''''''''''''''''''''''
