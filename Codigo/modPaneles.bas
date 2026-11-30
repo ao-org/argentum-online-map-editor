@@ -51,14 +51,14 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
                     Case 0
 
 110                     If FrmMain.cCapas.Text = 4 Then
-112                         FrmMain.mnuVerCapa4.Tag = CInt(FrmMain.mnuVerCapa4.Checked)
-114                         FrmMain.mnuVerCapa4.Checked = True
+112                         FrmMain.mnuVerCapa(4).Tag = CInt(FrmMain.mnuVerCapa(4).Checked)
+114                         FrmMain.mnuVerCapa(4).Checked = True
 116                     ElseIf FrmMain.cCapas.Text = 3 Then
-118                         FrmMain.mnuVerCapa3.Tag = CInt(FrmMain.mnuVerCapa3.Checked)
-120                         FrmMain.mnuVerCapa3.Checked = True
+118                         FrmMain.mnuVerCapa(3).Tag = CInt(FrmMain.mnuVerCapa(3).Checked)
+120                         FrmMain.mnuVerCapa(3).Checked = True
 122                     ElseIf FrmMain.cCapas.Text = 2 Then
-124                         FrmMain.mnuVerCapa2.Tag = CInt(FrmMain.mnuVerCapa2.Checked)
-126                         FrmMain.mnuVerCapa2.Checked = True
+124                         FrmMain.mnuVerCapa(2).Tag = CInt(FrmMain.mnuVerCapa(2).Checked)
+126                         FrmMain.mnuVerCapa(2).Checked = True
 
                         End If
 
@@ -87,13 +87,13 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
                     Case 0
 
 152                     If FrmMain.cCapas.Text = 4 Then
-154                         If LenB(FrmMain.mnuVerCapa3.Tag) <> 0 Then FrmMain.mnuVerCapa4.Checked = CBool(FrmMain.mnuVerCapa4.Tag)
+154                         If LenB(FrmMain.mnuVerCapa(3).Tag) <> 0 Then FrmMain.mnuVerCapa(4).Checked = CBool(FrmMain.mnuVerCapa(4).Tag)
 156                     ElseIf FrmMain.cCapas.Text = 3 Then
 
-158                         If LenB(FrmMain.mnuVerCapa3.Tag) <> 0 Then FrmMain.mnuVerCapa3.Checked = CBool(FrmMain.mnuVerCapa3.Tag)
+158                         If LenB(FrmMain.mnuVerCapa(3).Tag) <> 0 Then FrmMain.mnuVerCapa(3).Checked = CBool(FrmMain.mnuVerCapa(3).Tag)
 160                     ElseIf FrmMain.cCapas.Text = 2 Then
 
-162                         If LenB(FrmMain.mnuVerCapa2.Tag) <> 0 Then FrmMain.mnuVerCapa2.Checked = CBool(FrmMain.mnuVerCapa2.Tag)
+162                         If LenB(FrmMain.mnuVerCapa(2).Tag) <> 0 Then FrmMain.mnuVerCapa(2).Checked = CBool(FrmMain.mnuVerCapa(2).Tag)
 
                         End If
 

@@ -473,6 +473,8 @@ Public Const LEGACY_MAP_LAYER_COUNT   As Long = 4
 Public Const CSM_MAX_TILE_ENTRIES     As Long = 10000
 Public Const CSM_FIVE_LAYER_SIGNATURE As Long = &H324C3557
 
+Public Const LAYER5_TOGGLE_BUTTON     As Integer = 23
+
 '********** TYPES ***********
 'Holds a local position
 'Holds a world position

@@ -1440,6 +1440,9 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 188         If Y > 99 Then Exit For
 190     Next Y
 
+        'Layer 2: pasada completa antes de la capa 3, igual que el cliente
+        If VerCapa2 Then Call RenderLayer2Pass(minx, maxx, miny, maxy, minXOffset, minYOffset, PixelOffsetX, PixelOffsetY)
+
 192     ScreenY = minYOffset - TileBufferSize
 
 194     For Y = miny To maxy
@@ -1451,15 +1454,9 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
 204             With MapData(X, Y)
 
-                    '******************************************
-206                 If MapData(X, Y).Graphic(2).grhindex <> 0 And VerCapa2 Then
-208                     Call Draw_Grh(MapData(X, Y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, False, X, Y)
-
-                    End If
-                    
-                    'Layer 3 (nueva en formato de 5 capas) ************
-                    If .Graphic(3).grhindex <> 0 And VerCapa3 Then
-                        Call Draw_Grh(.Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, .light_value, False, X, Y)
+                    'Layer 3 (costas/puentes sobre la capa 2) ********
+206                 If .Graphic(3).grhindex <> 0 And VerCapa3 Then
+208                     Call Draw_Grh(.Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, .light_value, False, X, Y)
                     End If
                     
                     'If MapData(X, y).Graphic(6).grhindex <> 1 Then
@@ -1806,6 +1803,40 @@ RenderScreen_Err:
 424     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RenderScreen", Erl)
 
 426     Resume Next
+
+End Sub
+
+
+Private Sub RenderLayer2Pass(ByVal minTileX As Integer, ByVal maxTileX As Integer, ByVal minTileY As Integer, ByVal maxTileY As Integer, ByVal minXOffset As Integer, ByVal minYOffset As Integer, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer)
+
+        On Error GoTo RenderLayer2Pass_Err
+
+        Dim tileX   As Integer
+        Dim tileY   As Integer
+        Dim screenX As Integer
+        Dim screenY As Integer
+
+100     screenY = minYOffset - TileBufferSize
+
+102     For tileY = minTileY To maxTileY
+104         screenX = minXOffset - TileBufferSize
+
+106         For tileX = minTileX To maxTileX
+108             If MapData(tileX, tileY).Graphic(2).grhindex <> 0 Then
+110                 Call Draw_Grh(MapData(tileX, tileY).Graphic(2), screenX * 32 + PixelOffsetX, screenY * 32 + PixelOffsetY, 1, 1, MapData(tileX, tileY).light_value, False, tileX, tileY)
+                End If
+
+112             screenX = screenX + 1
+114         Next tileX
+
+116         screenY = screenY + 1
+118     Next tileY
+
+        Exit Sub
+
+RenderLayer2Pass_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RenderLayer2Pass", Erl)
+122     Resume Next
 
 End Sub
 
