@@ -4608,15 +4608,15 @@ Begin VB.Form FrmMain
       Begin VB.Menu desptranslados 
          Caption         =   "Desplazar Translados"
       End
-      Begin VB.Menu mnuCopiarCapasF1
+      Begin VB.Menu mnuCopiarCapasF1 
          Caption         =   "Copiar capas 1-4"
          Shortcut        =   {F1}
       End
-      Begin VB.Menu mnuCopiarCapasF2
+      Begin VB.Menu mnuCopiarCapasF2 
          Caption         =   "Copiar capas 2-4"
          Shortcut        =   {F2}
       End
-      Begin VB.Menu mnuCopiarCapasF3
+      Begin VB.Menu mnuCopiarCapasF3 
          Caption         =   "Copiar capas 3-4"
          Shortcut        =   {F3}
       End
@@ -8925,12 +8925,13 @@ Private Sub mnuVerCapa4_Click()
         '*************************************************
         On Error GoTo mnuVerCapa4_Click_Err
 
-100     mnuVerCapa4.Checked = (mnuVerCapa4.Checked = False)
+100     mnuVerCapa4.Checked = Not mnuVerCapa4.Checked
+102     VerCapa4 = mnuVerCapa4.Checked
         Exit Sub
 mnuVerCapa4_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa4_Click", Erl)
+104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa4_Click", Erl)
 
-104     Resume Next
+106     Resume Next
 
 End Sub
 

@@ -122,6 +122,8 @@ Public VerCapa3              As Boolean
 
 Public VerCapa4              As Boolean
 
+Public VerCapa5              As Boolean
+
 Public VerTranslados         As Boolean
 
 Public VerObjetos            As Boolean
@@ -464,6 +466,12 @@ Public Const XMinMapSize As Byte = 1
 Public Const YMaxMapSize As Byte = 100
 
 Public Const YMinMapSize As Byte = 1
+
+'Formato de mapas .csm
+Public Const MAP_LAYER_COUNT          As Long = 5
+Public Const LEGACY_MAP_LAYER_COUNT   As Long = 4
+Public Const CSM_MAX_TILE_ENTRIES     As Long = 10000
+Public Const CSM_FIVE_LAYER_SIGNATURE As Long = &H324C3557
 
 '********** TYPES ***********
 'Holds a local position
