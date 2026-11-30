@@ -1054,6 +1054,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -2650,7 +2651,7 @@ Begin VB.Form FrmMain
          Height          =   330
          ItemData        =   "frmMain.frx":14E7E
          Left            =   1080
-         List            =   "frmMain.frx":14E8E
+         List            =   "frmMain.frx":14E91
          TabIndex        =   1
          TabStop         =   0   'False
          Text            =   "1"
@@ -2673,9 +2674,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":14E9E
+         ItemData        =   "frmMain.frx":14EA4
          Left            =   840
-         List            =   "frmMain.frx":14EA0
+         List            =   "frmMain.frx":14EA6
          TabIndex        =   0
          Text            =   "1"
          Top             =   3120
@@ -2718,9 +2719,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   0
-         ItemData        =   "frmMain.frx":14EA2
+         ItemData        =   "frmMain.frx":14EA8
          Left            =   840
-         List            =   "frmMain.frx":14EA4
+         List            =   "frmMain.frx":14EAA
          TabIndex        =   51
          Text            =   "1"
          Top             =   3120
@@ -2742,9 +2743,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   1
-         ItemData        =   "frmMain.frx":14EA6
+         ItemData        =   "frmMain.frx":14EAC
          Left            =   840
-         List            =   "frmMain.frx":14EA8
+         List            =   "frmMain.frx":14EAE
          TabIndex        =   70
          Text            =   "1"
          Top             =   3120
@@ -2786,9 +2787,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":14EAA
+         ItemData        =   "frmMain.frx":14EB0
          Left            =   3360
-         List            =   "frmMain.frx":14EAC
+         List            =   "frmMain.frx":14EB2
          TabIndex        =   60
          Text            =   "1"
          Top             =   3120
@@ -2809,9 +2810,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   2
-         ItemData        =   "frmMain.frx":14EAE
+         ItemData        =   "frmMain.frx":14EB4
          Left            =   4440
-         List            =   "frmMain.frx":14EB0
+         List            =   "frmMain.frx":14EB6
          Sorted          =   -1  'True
          TabIndex        =   72
          Tag             =   "-1"
@@ -2952,9 +2953,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   0
-         ItemData        =   "frmMain.frx":14EB2
+         ItemData        =   "frmMain.frx":14EB8
          Left            =   3360
-         List            =   "frmMain.frx":14EB4
+         List            =   "frmMain.frx":14EBA
          TabIndex        =   50
          Text            =   "1"
          Top             =   3120
@@ -3191,9 +3192,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   0
-         ItemData        =   "frmMain.frx":14EB6
+         ItemData        =   "frmMain.frx":14EBC
          Left            =   120
-         List            =   "frmMain.frx":14EB8
+         List            =   "frmMain.frx":14EBE
          Sorted          =   -1  'True
          TabIndex        =   64
          Tag             =   "-1"
@@ -3215,9 +3216,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   3
-         ItemData        =   "frmMain.frx":14EBA
+         ItemData        =   "frmMain.frx":14EC0
          Left            =   120
-         List            =   "frmMain.frx":14EBC
+         List            =   "frmMain.frx":14EC2
          Sorted          =   -1  'True
          TabIndex        =   59
          Tag             =   "-1"
@@ -3239,9 +3240,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   1
-         ItemData        =   "frmMain.frx":14EBE
+         ItemData        =   "frmMain.frx":14EC4
          Left            =   120
-         List            =   "frmMain.frx":14EC0
+         List            =   "frmMain.frx":14EC6
          Sorted          =   -1  'True
          TabIndex        =   48
          Tag             =   "-1"
@@ -3263,9 +3264,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   3210
          Index           =   4
-         ItemData        =   "frmMain.frx":14EC2
+         ItemData        =   "frmMain.frx":14EC8
          Left            =   120
-         List            =   "frmMain.frx":14EC4
+         List            =   "frmMain.frx":14ECA
          TabIndex        =   47
          Tag             =   "-1"
          Top             =   120
@@ -3804,7 +3805,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":14EC6
+      Image           =   "frmMain.frx":14ECC
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3835,7 +3836,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":1527A
+      Image           =   "frmMain.frx":15280
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3866,7 +3867,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":15639
+      Image           =   "frmMain.frx":1563F
       ImgSize         =   24
       cBack           =   -2147483633
    End
