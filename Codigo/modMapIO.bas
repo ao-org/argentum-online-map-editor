@@ -220,6 +220,7 @@ Public Sub NuevoMapa()
 122             MapData(X, Y).Graphic(2).grhindex = 0
 124             MapData(X, Y).Graphic(3).grhindex = 0
 126             MapData(X, Y).Graphic(4).grhindex = 0
+127             MapData(X, y).Graphic(MAP_LAYER_ROOFS).grhindex = 0
 
                 ' NPCs
 128             If MapData(X, Y).CharIndex > 0 Then

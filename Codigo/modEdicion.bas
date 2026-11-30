@@ -1112,6 +1112,7 @@ Public Sub Borrar_Mapa()
 120             MapData(X, Y).Graphic(2).grhindex = 0
 122             MapData(X, Y).Graphic(3).grhindex = 0
 124             MapData(X, Y).Graphic(4).grhindex = 0
+125             MapData(X, y).Graphic(MAP_LAYER_ROOFS).grhindex = 0
 
                 'Erase NPCs
 126             If MapData(X, Y).npcIndex > 0 Then
@@ -1219,7 +1220,7 @@ Public Sub Quitar_Objetos()
 106         For X = XMinMapSize To XMaxMapSize
 
 108             If MapData(X, Y).OBJInfo.objindex > 0 Then
-110                 If MapData(X, Y).Graphic(3).grhindex = MapData(X, Y).ObjGrh.grhindex Then MapData(X, Y).Graphic(3).grhindex = 0
+110                 If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = MapData(X, y).objGrh.grhindex Then MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 0
 112                 MapData(X, Y).OBJInfo.objindex = 0
 114                 MapData(X, Y).OBJInfo.Amount = 0
 
@@ -1673,10 +1674,13 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 
             ' Capas
 140         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Capa1: " & MapData(tX, tY).Graphic(1).grhindex & " - Capa2: " & MapData(tX, tY).Graphic(2).grhindex & " - Capa3: " _
-                    & MapData(tX, tY).Graphic(3).grhindex & " - Capa4: " & MapData(tX, tY).Graphic(4).grhindex
+                    & MapData(tX, tY).Graphic(3).grhindex & " - Capa4: " & MapData(tX, tY).Graphic(4).grhindex & " - Capa5: " & MapData(tX, tY).Graphic(5).grhindex
 
 142         If FrmMain.mnuAutoCapturarSuperficie.Checked = True And FrmMain.cSeleccionarSuperficie.value = False Then
-144             If MapData(tX, tY).Graphic(4).grhindex <> 0 Then
+144             If MapData(tX, tY).Graphic(5).grhindex <> 0 Then
+145                 FrmMain.cCapas.Text = 5
+147                 FrmMain.cGrh.Text = MapData(tX, tY).Graphic(5).grhindex
+                ElseIf MapData(tX, tY).Graphic(4).grhindex <> 0 Then
 146                 FrmMain.cCapas.Text = 4
 148                 FrmMain.cGrh.Text = MapData(tX, tY).Graphic(4).grhindex
 150             ElseIf MapData(tX, tY).Graphic(3).grhindex <> 0 Then
@@ -2000,7 +2004,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 484                     Select Case ObjData(objindex).ObjType
 
                             Case 4, 8, 10, 22 ' Arboles, Carteles, Foros, Yacimientos
-486                             MapData(tX, tY).Graphic(3) = MapData(tX, tY).ObjGrh
+486                             MapData(tX, tY).Graphic(MAP_LAYER_OBJECTS) = MapData(tX, tY).objGrh
 488                             MapData(tX, tY).Blocked = &HF
 
                         End Select
@@ -2015,7 +2019,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 494                 If Deshacer Then modEdicion.Deshacer_Add "Quitar Objeto" ' Hago deshacer
 496                 MapInfo.Changed = 1 'Set changed flag
 
-498                 If MapData(tX, tY).Graphic(3).grhindex = MapData(tX, tY).ObjGrh.grhindex Then MapData(tX, tY).Graphic(3).grhindex = 0
+498                 If MapData(tX, tY).Graphic(MAP_LAYER_OBJECTS).grhindex = MapData(tX, tY).objGrh.grhindex Then MapData(tX, tY).Graphic(MAP_LAYER_OBJECTS).grhindex = 0
 500                 MapData(tX, tY).ObjGrh.grhindex = 0
 502                 MapData(tX, tY).OBJInfo.objindex = 0
 504                 MapData(tX, tY).OBJInfo.Amount = 0

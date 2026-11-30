@@ -229,7 +229,7 @@ Private Sub Insertar_Click()
 
                     End If
 
-152                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+152                 If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <> MapData(X, y).objGrh.grhindex Then MapData(X, y).Graphic(MAP_LAYER_OBJECTS) = MapData(X, y).objGrh
                 Else
 154                 i = i - 1
 
@@ -273,7 +273,7 @@ Private Sub Insertar_Click()
 
                     End If
 
-198                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+198                 If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <> MapData(X, y).objGrh.grhindex Then MapData(X, y).Graphic(MAP_LAYER_OBJECTS) = MapData(X, y).objGrh
                 Else
 200                 i = i - 1
 
@@ -317,7 +317,7 @@ Private Sub Insertar_Click()
 
                     End If
 
-244                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+244                 If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <> MapData(X, y).objGrh.grhindex Then MapData(X, y).Graphic(MAP_LAYER_OBJECTS) = MapData(X, y).objGrh
                 Else
 246                 i = i - 1
 
@@ -359,7 +359,7 @@ Private Sub Insertar_Click()
 
                     End If
 
-288                 If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex Then MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+288                 If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <> MapData(X, y).objGrh.grhindex Then MapData(X, y).Graphic(MAP_LAYER_OBJECTS) = MapData(X, y).objGrh
                 Else
 290                 i = i - 1
 

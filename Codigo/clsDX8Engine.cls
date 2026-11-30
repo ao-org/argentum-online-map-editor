@@ -1004,7 +1004,7 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
 
                 Dim g As Byte
 
-134             For g = 1 To 4
+134             For g = 1 To MAP_LAYER_COUNT
 
 136                 If MapData(map_x, map_y).Graphic(g).grhindex = Grh.grhindex Then
 138                     MapData(map_x, map_y).Graphic(g).grhindex = 0
@@ -1026,35 +1026,17 @@ Private Sub Draw_Grh(ByRef Grh As Grh, _
 146     If CurrentGrhIndex = 0 Then
 
             Dim IX As Byte
-
             Dim IY As Byte
+            Dim capaLimpieza As Long
 
 148         For IY = 1 To 100
 150             For IX = 1 To 100
 
-152                 If MapData(IX, IY).Graphic(1).grhindex = Grh.grhindex Then
-                        '  Debug.Print "El tile que falla es: " & ix & "-" & iy
-154                     MapData(IX, IY).Graphic(1).grhindex = 0
-
-                    End If
-
-156                 If MapData(IX, IY).Graphic(2).grhindex = Grh.grhindex Then
-                        '   Debug.Print "El tile que falla es: " & ix & "-" & iy
-158                     MapData(IX, IY).Graphic(2).grhindex = 0
-
-                    End If
-
-160                 If MapData(IX, IY).Graphic(3).grhindex = Grh.grhindex Then
-                        '    Debug.Print "El tile que falla es: " & ix & "-" & iy
-162                     MapData(IX, IY).Graphic(3).grhindex = 0
-
-                    End If
-
-164                 If MapData(IX, IY).Graphic(4).grhindex = Grh.grhindex Then
-                        '    Debug.Print "El tile que falla es: " & ix & "-" & iy
-166                     MapData(IX, IY).Graphic(4).grhindex = 0
-
-                    End If
+152                 For capaLimpieza = 1 To MAP_LAYER_COUNT
+154                     If MapData(IX, IY).Graphic(capaLimpieza).grhindex = Grh.grhindex Then
+156                         MapData(IX, IY).Graphic(capaLimpieza).grhindex = 0
+                        End If
+158                 Next capaLimpieza
 
 168             Next IX
 170         Next IY
@@ -1412,7 +1394,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
         End If
 
 146     If screenmaxX < XMaxMapSize Then screenmaxX = screenmaxX + 1
-148     If Val(FrmMain.cCapas.Text) >= 1 And (FrmMain.cCapas.Text) <= 4 Then
+148     If Val(FrmMain.cCapas.Text) >= 1 And Val(FrmMain.cCapas.Text) <= MAP_LAYER_COUNT Then
 150         bCapa = Val(FrmMain.cCapas.Text)
         Else
 152         bCapa = 1
@@ -1458,6 +1440,9 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 188         If Y > 99 Then Exit For
 190     Next Y
 
+        'Layer 2: pasada completa antes de la capa 3, igual que el cliente
+        If VerCapa2 Then Call RenderLayer2Pass(minx, maxx, miny, maxy, minXOffset, minYOffset, PixelOffsetX, PixelOffsetY)
+
 192     ScreenY = minYOffset - TileBufferSize
 
 194     For Y = miny To maxy
@@ -1469,12 +1454,11 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
 204             With MapData(X, Y)
 
-                    '******************************************
-206                 If MapData(X, Y).Graphic(2).grhindex <> 0 And VerCapa2 Then
-208                     Call Draw_Grh(MapData(X, Y).Graphic(2), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, False, X, Y)
-
+                    'Layer 3 (costas/puentes sobre la capa 2) ********
+206                 If .Graphic(3).grhindex <> 0 And VerCapa3 Then
+208                     Call Draw_Grh(.Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, .light_value, False, X, Y)
                     End If
-
+                    
                     'If MapData(X, y).Graphic(6).grhindex <> 1 Then
                     '    Call Draw_Grh(MapData(X, y).Graphic(6), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
                     'End If
@@ -1535,10 +1519,9 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 260             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 262             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-                'Layer 3 *****************************************
-264             If MapData(X, Y).Graphic(3).grhindex <> 0 And VerCapa3 Then
-266                 Call Draw_Grh(MapData(X, Y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
-
+                'Layer 4 (arboles/paredes) ***********************
+264             If MapData(X, Y).Graphic(4).grhindex <> 0 And VerCapa4 Then
+266                 Call Draw_Grh(MapData(X, Y).Graphic(4), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
                 End If
 
 268             ScreenX = ScreenX + 1
@@ -1556,11 +1539,11 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 284             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 286             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-                'Refuerzo capa 3 para diagonales (Y+1)
-288             If VerCapa3 And VerNpcs Then
-290                 If MapData(X, Y).Graphic(3).grhindex <> 0 Then
+                'Refuerzo capa 4 para diagonales (Y+1)
+288             If VerCapa4 And VerNpcs Then
+290                 If MapData(X, Y).Graphic(4).grhindex <> 0 Then
 292                     If ShouldRenderOverDiagonalChar(X, Y, 4) Then
-294                         Call Draw_Grh(MapData(X, Y).Graphic(3), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
+294                         Call Draw_Grh(MapData(X, Y).Graphic(4), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
                         End If
                     End If
                 End If
@@ -1636,10 +1619,9 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                 PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
                 PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-                'Layer 4 *****************************************
-                If MapData(X, Y).Graphic(4).grhindex <> 0 And (FrmMain.mnuVerCapa4.Checked = True) Then
-                    Call Draw_Grh(MapData(X, Y).Graphic(4), ScreenX * 32 + PixelOffsetX, ScreenY * 32 + PixelOffsetY, 1, 1, MapData(X, Y).light_value, AlphaTecho, X, Y)
-
+                'Layer 5 (techos) ********************************
+                If MapData(X, Y).Graphic(5).grhindex <> 0 And VerCapa5 Then
+                    Call Draw_Grh(MapData(X, Y).Graphic(5), ScreenX * 32 + PixelOffsetX, ScreenY * 32 + PixelOffsetY, 1, 1, MapData(X, Y).light_value, AlphaTecho, X, Y)
                 End If
 
                 '************************************************
@@ -1821,6 +1803,40 @@ RenderScreen_Err:
 424     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RenderScreen", Erl)
 
 426     Resume Next
+
+End Sub
+
+
+Private Sub RenderLayer2Pass(ByVal minTileX As Integer, ByVal maxTileX As Integer, ByVal minTileY As Integer, ByVal maxTileY As Integer, ByVal minXOffset As Integer, ByVal minYOffset As Integer, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer)
+
+        On Error GoTo RenderLayer2Pass_Err
+
+        Dim tileX   As Integer
+        Dim tileY   As Integer
+        Dim screenX As Integer
+        Dim screenY As Integer
+
+100     screenY = minYOffset - TileBufferSize
+
+102     For tileY = minTileY To maxTileY
+104         screenX = minXOffset - TileBufferSize
+
+106         For tileX = minTileX To maxTileX
+108             If MapData(tileX, tileY).Graphic(2).grhindex <> 0 Then
+110                 Call Draw_Grh(MapData(tileX, tileY).Graphic(2), screenX * 32 + PixelOffsetX, screenY * 32 + PixelOffsetY, 1, 1, MapData(tileX, tileY).light_value, False, tileX, tileY)
+                End If
+
+112             screenX = screenX + 1
+114         Next tileX
+
+116         screenY = screenY + 1
+118     Next tileY
+
+        Exit Sub
+
+RenderLayer2Pass_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RenderLayer2Pass", Erl)
+122     Resume Next
 
 End Sub
 

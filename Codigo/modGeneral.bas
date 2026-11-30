@@ -857,9 +857,10 @@ Private Sub CargarMapIni()
 
         ' Menu Mostrar
 150     FrmMain.mnuVerAutomatico.Checked = Val(Leer.GetValue("MOSTRAR", "ControlAutomatico"))
-152     FrmMain.mnuVerCapa2.Checked = Val(Leer.GetValue("MOSTRAR", "Capa2"))
-154     FrmMain.mnuVerCapa3.Checked = Val(Leer.GetValue("MOSTRAR", "Capa3"))
-156     FrmMain.mnuVerCapa4.Checked = Val(Leer.GetValue("MOSTRAR", "Capa4"))
+152     FrmMain.mnuVerCapa(2).Checked = Val(Leer.GetValue("MOSTRAR", "Capa2"))
+154     FrmMain.mnuVerCapa(3).Checked = Val(Leer.GetValue("MOSTRAR", "Capa3"))
+156     FrmMain.mnuVerCapa(4).Checked = Val(Leer.GetValue("MOSTRAR", "Capa4"))
+157     FrmMain.mnuVerCapa(5).Checked = Val(Leer.GetValue("MOSTRAR", "Capa5"))
 158     FrmMain.mnuVerTranslados.Checked = Val(Leer.GetValue("MOSTRAR", "Translados"))
 160     FrmMain.mnuVerObjetos.Checked = Val(Leer.GetValue("MOSTRAR", "Objetos"))
 162     FrmMain.mnuVerNPCs.Checked = Val(Leer.GetValue("MOSTRAR", "NPCs"))
@@ -898,35 +899,41 @@ Private Sub CargarMapIni()
 
         End If
 
-208     If FrmMain.mnuVerCapa1.Checked = False Then
+208     If FrmMain.mnuVerCapa(1).Checked = False Then
 210         FrmMain.LvBOpcion(4).BackColor = &H80000000
         Else
 212         FrmMain.LvBOpcion(4).BackColor = &H80FF80
 
         End If
 
-214     If FrmMain.mnuVerCapa2.Checked = False Then
+214     If FrmMain.mnuVerCapa(2).Checked = False Then
 216         FrmMain.LvBOpcion(5).BackColor = &H80000000
         Else
 218         FrmMain.LvBOpcion(5).BackColor = &H80FF80
 
         End If
 
-220     If FrmMain.mnuVerCapa3.Checked = False Then
+220     If FrmMain.mnuVerCapa(3).Checked = False Then
 222         FrmMain.LvBOpcion(6).BackColor = &H80000000
         Else
 224         FrmMain.LvBOpcion(6).BackColor = &H80FF80
 
         End If
 
-226     If FrmMain.mnuVerCapa4.Checked = False Then
+226     If FrmMain.mnuVerCapa(4).Checked = False Then
 228         FrmMain.LvBOpcion(7).BackColor = &H80000000
         Else
 230         FrmMain.LvBOpcion(7).BackColor = &H80FF80
 
         End If
 
-232     If FrmMain.mnuVerObjetos.Checked = False Then
+231     If FrmMain.mnuVerCapa(5).Checked = False Then
+232         FrmMain.LvBOpcion(LAYER5_TOGGLE_BUTTON).BackColor = &H80000000
+        Else
+233         FrmMain.LvBOpcion(LAYER5_TOGGLE_BUTTON).BackColor = &H80FF80
+        End If
+
+        If FrmMain.mnuVerObjetos.Checked = False Then
 234         FrmMain.LvBOpcion(2).BackColor = &H80000000
         Else
 236         FrmMain.LvBOpcion(2).BackColor = &H80FF80

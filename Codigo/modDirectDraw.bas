@@ -1478,10 +1478,11 @@ Public Sub GenerarVista()
 
 100     VerBlockeados = FrmMain.cVerBloqueos.value
 102     VerTriggers = FrmMain.cVerTriggers.value
-104     VerCapa1 = FrmMain.mnuVerCapa1.Checked
-106     VerCapa2 = FrmMain.mnuVerCapa2.Checked
-108     VerCapa3 = FrmMain.mnuVerCapa3.Checked
-110     VerCapa4 = FrmMain.mnuVerCapa4.Checked
+104     VerCapa1 = FrmMain.mnuVerCapa(1).Checked
+106     VerCapa2 = FrmMain.mnuVerCapa(2).Checked
+108     VerCapa3 = FrmMain.mnuVerCapa(3).Checked
+110     VerCapa4 = FrmMain.mnuVerCapa(4).Checked
+111     VerCapa5 = FrmMain.mnuVerCapa(5).Checked
 112     VerTranslados = FrmMain.mnuVerTranslados.Checked
 114     VerObjetos = FrmMain.mnuVerObjetos.Checked
 116     VerNpcs = FrmMain.mnuVerNPCs.Checked

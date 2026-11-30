@@ -985,6 +985,32 @@ Begin VB.Form FrmMain
          Value           =   0   'False
          cBack           =   -2147483633
       End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   23
+         Left            =   0
+         TabIndex        =   203
+         Top             =   1680
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "5"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
    End
    Begin VB.PictureBox Picture1 
       Appearance      =   0  'Flat
@@ -1028,6 +1054,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -2624,7 +2651,7 @@ Begin VB.Form FrmMain
          Height          =   330
          ItemData        =   "frmMain.frx":14E7E
          Left            =   1080
-         List            =   "frmMain.frx":14E8E
+         List            =   "frmMain.frx":14E91
          TabIndex        =   1
          TabStop         =   0   'False
          Text            =   "1"
@@ -2647,9 +2674,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":14E9E
+         ItemData        =   "frmMain.frx":14EA4
          Left            =   840
-         List            =   "frmMain.frx":14EA0
+         List            =   "frmMain.frx":14EA6
          TabIndex        =   0
          Text            =   "1"
          Top             =   3120
@@ -2692,9 +2719,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   0
-         ItemData        =   "frmMain.frx":14EA2
+         ItemData        =   "frmMain.frx":14EA8
          Left            =   840
-         List            =   "frmMain.frx":14EA4
+         List            =   "frmMain.frx":14EAA
          TabIndex        =   51
          Text            =   "1"
          Top             =   3120
@@ -2716,9 +2743,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   1
-         ItemData        =   "frmMain.frx":14EA6
+         ItemData        =   "frmMain.frx":14EAC
          Left            =   840
-         List            =   "frmMain.frx":14EA8
+         List            =   "frmMain.frx":14EAE
          TabIndex        =   70
          Text            =   "1"
          Top             =   3120
@@ -2760,9 +2787,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":14EAA
+         ItemData        =   "frmMain.frx":14EB0
          Left            =   3360
-         List            =   "frmMain.frx":14EAC
+         List            =   "frmMain.frx":14EB2
          TabIndex        =   60
          Text            =   "1"
          Top             =   3120
@@ -2783,9 +2810,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   2
-         ItemData        =   "frmMain.frx":14EAE
+         ItemData        =   "frmMain.frx":14EB4
          Left            =   4440
-         List            =   "frmMain.frx":14EB0
+         List            =   "frmMain.frx":14EB6
          Sorted          =   -1  'True
          TabIndex        =   72
          Tag             =   "-1"
@@ -2926,9 +2953,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   0
-         ItemData        =   "frmMain.frx":14EB2
+         ItemData        =   "frmMain.frx":14EB8
          Left            =   3360
-         List            =   "frmMain.frx":14EB4
+         List            =   "frmMain.frx":14EBA
          TabIndex        =   50
          Text            =   "1"
          Top             =   3120
@@ -3165,9 +3192,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   0
-         ItemData        =   "frmMain.frx":14EB6
+         ItemData        =   "frmMain.frx":14EBC
          Left            =   120
-         List            =   "frmMain.frx":14EB8
+         List            =   "frmMain.frx":14EBE
          Sorted          =   -1  'True
          TabIndex        =   64
          Tag             =   "-1"
@@ -3189,9 +3216,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   3
-         ItemData        =   "frmMain.frx":14EBA
+         ItemData        =   "frmMain.frx":14EC0
          Left            =   120
-         List            =   "frmMain.frx":14EBC
+         List            =   "frmMain.frx":14EC2
          Sorted          =   -1  'True
          TabIndex        =   59
          Tag             =   "-1"
@@ -3213,9 +3240,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   1
-         ItemData        =   "frmMain.frx":14EBE
+         ItemData        =   "frmMain.frx":14EC4
          Left            =   120
-         List            =   "frmMain.frx":14EC0
+         List            =   "frmMain.frx":14EC6
          Sorted          =   -1  'True
          TabIndex        =   48
          Tag             =   "-1"
@@ -3237,9 +3264,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   3210
          Index           =   4
-         ItemData        =   "frmMain.frx":14EC2
+         ItemData        =   "frmMain.frx":14EC8
          Left            =   120
-         List            =   "frmMain.frx":14EC4
+         List            =   "frmMain.frx":14ECA
          TabIndex        =   47
          Tag             =   "-1"
          Top             =   120
@@ -3778,7 +3805,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":14EC6
+      Image           =   "frmMain.frx":14ECC
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3809,7 +3836,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":1527A
+      Image           =   "frmMain.frx":15280
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3840,7 +3867,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":15639
+      Image           =   "frmMain.frx":1563F
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -4435,20 +4462,29 @@ Begin VB.Form FrmMain
       Caption         =   "&Ver"
       Begin VB.Menu mnuCapas 
          Caption         =   "...&Capas"
-         Begin VB.Menu mnuVerCapa1 
+         Begin VB.Menu mnuVerCapa 
             Caption         =   "Capa &1 (Piso)"
             Checked         =   -1  'True
+            Index           =   1
          End
-         Begin VB.Menu mnuVerCapa2 
+         Begin VB.Menu mnuVerCapa 
             Caption         =   "Capa &2 (costas, etc)"
             Checked         =   -1  'True
+            Index           =   2
          End
-         Begin VB.Menu mnuVerCapa3 
-            Caption         =   "Capa &3 (arboles, etc)"
+         Begin VB.Menu mnuVerCapa 
+            Caption         =   "Capa &3 (costas/puentes)"
             Checked         =   -1  'True
+            Index           =   3
          End
-         Begin VB.Menu mnuVerCapa4 
-            Caption         =   "Capa &4 (techos, etc)"
+         Begin VB.Menu mnuVerCapa 
+            Caption         =   "Capa &4 (arboles, etc)"
+            Checked         =   -1  'True
+            Index           =   4
+         End
+         Begin VB.Menu mnuVerCapa 
+            Caption         =   "Capa &5 (techos, etc)"
+            Index           =   5
          End
       End
       Begin VB.Menu mnuVerTranslados 
@@ -4608,15 +4644,15 @@ Begin VB.Form FrmMain
       Begin VB.Menu desptranslados 
          Caption         =   "Desplazar Translados"
       End
-      Begin VB.Menu mnuCopiarCapasF1
+      Begin VB.Menu mnuCopiarCapasF1 
          Caption         =   "Copiar capas 1-4"
          Shortcut        =   {F1}
       End
-      Begin VB.Menu mnuCopiarCapasF2
+      Begin VB.Menu mnuCopiarCapasF2 
          Caption         =   "Copiar capas 2-4"
          Shortcut        =   {F2}
       End
-      Begin VB.Menu mnuCopiarCapasF3
+      Begin VB.Menu mnuCopiarCapasF3 
          Caption         =   "Copiar capas 3-4"
          Shortcut        =   {F3}
       End
@@ -4787,7 +4823,7 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 132                         Select Case ObjData(objindex).objType ' GS
 
                                 Case 4, 8, 10, 22 ' Arboles, Carteles, Foros, Yacimientos
-134                                 MapData(X, Y).Graphic(3) = MapData(X, Y).objGrh
+134                                 MapData(X, y).Graphic(MAP_LAYER_OBJECTS) = MapData(X, y).objGrh
 
                             End Select
 
@@ -5157,9 +5193,8 @@ Private Sub cCapas_Change()
 
         End If
 
-104     If Val(cCapas.Text) > 4 Then
-106         cCapas.Text = 4
-
+104     If Val(cCapas.Text) > MAP_LAYER_COUNT Then
+106         cCapas.Text = MAP_LAYER_COUNT
         End If
 
 108     cCapas.Tag = vbNullString
@@ -6107,6 +6142,10 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
 116                     cCapas.Text = 4
 118                     KeyCode = 0
 
+                    Case vbKey5, vbKeyNumpad5
+9010                    cCapas.Text = 5
+9012                    KeyCode = 0
+
                 End Select
             End If
 
@@ -6272,9 +6311,9 @@ Private Sub LvBOpcion_Click(index As Integer)
                 End If
 
 144         Case 4
-146             mnuVerCapa1.Checked = (mnuVerCapa1.Checked = False)
+146             mnuVerCapa(1).Checked = (mnuVerCapa(1).Checked = False)
 
-148             If mnuVerCapa1.Checked = False Then
+148             If mnuVerCapa(1).Checked = False Then
 150                 LvBOpcion(4).BackColor = &H80000000
                 Else
 152                 LvBOpcion(4).BackColor = &H80FF80
@@ -6282,9 +6321,9 @@ Private Sub LvBOpcion_Click(index As Integer)
                 End If
 
 154         Case 5
-156             mnuVerCapa2.Checked = (mnuVerCapa2.Checked = False)
+156             mnuVerCapa(2).Checked = (mnuVerCapa(2).Checked = False)
 
-158             If mnuVerCapa2.Checked = False Then
+158             If mnuVerCapa(2).Checked = False Then
 160                 LvBOpcion(5).BackColor = &H80000000
                 Else
 162                 LvBOpcion(5).BackColor = &H80FF80
@@ -6292,9 +6331,9 @@ Private Sub LvBOpcion_Click(index As Integer)
                 End If
 
 164         Case 6
-166             mnuVerCapa3.Checked = (mnuVerCapa3.Checked = False)
+166             mnuVerCapa(3).Checked = (mnuVerCapa(3).Checked = False)
 
-168             If mnuVerCapa3.Checked = False Then
+168             If mnuVerCapa(3).Checked = False Then
 170                 LvBOpcion(6).BackColor = &H80000000
                 Else
 172                 LvBOpcion(6).BackColor = &H80FF80
@@ -6302,13 +6341,22 @@ Private Sub LvBOpcion_Click(index As Integer)
                 End If
 
 174         Case 7
-176             mnuVerCapa4.Checked = (mnuVerCapa4.Checked = False)
+176             mnuVerCapa(4).Checked = (mnuVerCapa(4).Checked = False)
 
-178             If mnuVerCapa4.Checked = False Then
+178             If mnuVerCapa(4).Checked = False Then
 180                 LvBOpcion(7).BackColor = &H80000000
                 Else
 182                 LvBOpcion(7).BackColor = &H80FF80
 
+                End If
+            
+9000        Case LAYER5_TOGGLE_BUTTON
+9002            mnuVerCapa(5).Checked = (mnuVerCapa(5).Checked = False)
+
+9004            If mnuVerCapa(5).Checked = False Then
+9006                LvBOpcion(LAYER5_TOGGLE_BUTTON).BackColor = &H80000000
+                Else
+9008                LvBOpcion(LAYER5_TOGGLE_BUTTON).BackColor = &H80FF80
                 End If
 
 184         Case 8
@@ -8870,66 +8918,15 @@ mnuVerBloqueos_Click_Err:
 
 End Sub
 
-Private Sub mnuVerCapa1_Click()
+Private Sub mnuVerCapa_Click(Index As Integer)
 
-        On Error GoTo mnuVerCapa1_Click_Err
+        On Error GoTo mnuVerCapa_Click_Err
 
-100     mnuVerCapa1.Checked = (mnuVerCapa1.Checked = False)
+100     mnuVerCapa(Index).Checked = (mnuVerCapa(Index).Checked = False)
         Exit Sub
-mnuVerCapa1_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa1_Click", Erl)
 
-104     Resume Next
-
-End Sub
-
-Private Sub mnuVerCapa2_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo mnuVerCapa2_Click_Err
-
-100     mnuVerCapa2.Checked = (mnuVerCapa2.Checked = False)
-        Exit Sub
-mnuVerCapa2_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa2_Click", Erl)
-
-104     Resume Next
-
-End Sub
-
-Private Sub mnuVerCapa3_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo mnuVerCapa3_Click_Err
-
-100     mnuVerCapa3.Checked = (mnuVerCapa3.Checked = False)
-        Exit Sub
-mnuVerCapa3_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa3_Click", Erl)
-
-104     Resume Next
-
-End Sub
-
-Private Sub mnuVerCapa4_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo mnuVerCapa4_Click_Err
-
-100     mnuVerCapa4.Checked = (mnuVerCapa4.Checked = False)
-        Exit Sub
-mnuVerCapa4_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa4_Click", Erl)
-
+mnuVerCapa_Click_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerCapa_Click", Erl)
 104     Resume Next
 
 End Sub
@@ -9100,9 +9097,10 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
         Rem WriteVar IniPath & "WorldEditor.ini", "CONFIGURACION", "GuardarConfig", IIf(FrmMain.mnuGuardarUltimaConfig.Checked = True, "1", "0")
 100     WriteVar IniPath & "WorldEditor.ini", "PATH", "UltimoMapa", Dialog.filename
 102     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "ControlAutomatico", IIf(FrmMain.mnuVerAutomatico.Checked = True, "1", "0")
-104     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa2", IIf(FrmMain.mnuVerCapa2.Checked = True, "1", "0")
-106     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa3", IIf(FrmMain.mnuVerCapa3.Checked = True, "1", "0")
-108     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa4", IIf(FrmMain.mnuVerCapa4.Checked = True, "1", "0")
+104     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa2", IIf(FrmMain.mnuVerCapa(2).Checked = True, "1", "0")
+106     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa3", IIf(FrmMain.mnuVerCapa(3).Checked = True, "1", "0")
+108     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa4", IIf(FrmMain.mnuVerCapa(4).Checked = True, "1", "0")
+109     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Capa5", IIf(FrmMain.mnuVerCapa(5).Checked = True, "1", "0")
 110     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Translados", IIf(FrmMain.mnuVerTranslados.Checked = True, "1", "0")
 112     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "Objetos", IIf(FrmMain.mnuVerObjetos.Checked = True, "1", "0")
 114     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "NPCs", IIf(FrmMain.mnuVerNPCs.Checked = True, "1", "0")

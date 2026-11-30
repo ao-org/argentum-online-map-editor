@@ -1278,23 +1278,23 @@ Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPe
                                     " X=" & X & ", Y= " & Y & ", Objeto buscado = " & valueFrom
                         Else
 If valueTo <> 0 Then
-.Graphic(3).grhindex = 0
+.Graphic(MAP_LAYER_OBJECTS).grhindex = 0
 
 If replacingWithObject Then
 Call InitGrh(.ObjGrh, ObjData(valueTo).grhindex)
 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                             " X=" & X & ", Y= " & Y & ", Se reemplaza el objeto = " & valueFrom & " por el " & valueTo
 ElseIf OptRemplazarGrafico.value = True Then
-.Graphic(3).grhindex = 0
+.Graphic(MAP_LAYER_OBJECTS).grhindex = 0
 .ObjGrh.grhindex = 0
 .OBJInfo.objindex = 0
 MapInfo.Changed = 1
-Call InitGrh(.Graphic(3), valueTo)
+Call InitGrh(.Graphic(MAP_LAYER_OBJECTS), valueTo)
 Print #reportFileNum, Format(Now, "yyyy-mm-dd hh:mm:ss") & " - " & FrmMain.MapPest(4).Caption & _
                                             " X=" & X & ", Y= " & Y & ", Se reemplaza el grfico = " & valueFrom & " por el " & valueTo
                                 End If
                             Else
-.Graphic(3).grhindex = 0
+.Graphic(MAP_LAYER_OBJECTS).grhindex = 0
 .ObjGrh.grhindex = 0
 .Blocked = 0
 MapInfo.Changed = 1
