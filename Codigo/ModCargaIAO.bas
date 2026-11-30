@@ -189,7 +189,7 @@ Private Function ReadCsmHeader(ByVal fh As Integer, ByRef header As tMapHeader) 
         On Error GoTo ReadCsmHeader_Err
 
         Dim signatureOrBlocked As Long
-        Dim capa               As Long
+        Dim Capa               As Long
 
 100     Get #fh, , signatureOrBlocked
 
@@ -199,13 +199,13 @@ Private Function ReadCsmHeader(ByVal fh As Integer, ByRef header As tMapHeader) 
 106         header.NumeroBloqueados = signatureOrBlocked
 108         header.NumeroLayers(3) = 0
 
-110         For capa = 1 To LEGACY_MAP_LAYER_COUNT
-112             If capa <= 2 Then
-114                 Get #fh, , header.NumeroLayers(capa)
+110         For Capa = 1 To LEGACY_MAP_LAYER_COUNT
+112             If Capa <= 2 Then
+114                 Get #fh, , header.NumeroLayers(Capa)
                 Else
-116                 Get #fh, , header.NumeroLayers(capa + 1)
+116                 Get #fh, , header.NumeroLayers(Capa + 1)
                 End If
-118         Next capa
+118         Next Capa
 
 120         Get #fh, , header.NumeroTriggers
 122         Get #fh, , header.NumeroLuces
@@ -217,9 +217,9 @@ Private Function ReadCsmHeader(ByVal fh As Integer, ByRef header As tMapHeader) 
 
 132     If header.NumeroBloqueados < 0 Or header.NumeroBloqueados > CSM_MAX_TILE_ENTRIES Then Exit Function
 
-134     For capa = 1 To MAP_LAYER_COUNT
-136         If header.NumeroLayers(capa) < 0 Or header.NumeroLayers(capa) > CSM_MAX_TILE_ENTRIES Then Exit Function
-138     Next capa
+134     For Capa = 1 To MAP_LAYER_COUNT
+136         If header.NumeroLayers(Capa) < 0 Or header.NumeroLayers(Capa) > CSM_MAX_TILE_ENTRIES Then Exit Function
+138     Next Capa
 
 140     ReadCsmHeader = True
         Exit Function
@@ -230,9 +230,9 @@ ReadCsmHeader_Err:
 
 End Function
 
-Private Function AbrirMapaCsm(ByVal MapRoute As String, ByRef header As tMapHeader) As Integer
+Private Function OpenCsmMap(ByVal MapRoute As String, ByRef header As tMapHeader) As Integer
 
-        On Error GoTo AbrirMapaCsm_Err
+        On Error GoTo OpenCsmMap_Err
 
         Dim fh As Integer
 
@@ -249,42 +249,42 @@ Private Function AbrirMapaCsm(ByVal MapRoute As String, ByRef header As tMapHead
 112     Get #fh, , MapDat
 114     ReDim MapData(XMinMapSize To XMaxMapSize, YMinMapSize To YMaxMapSize)
 
-116     AbrirMapaCsm = fh
+116     OpenCsmMap = fh
         Exit Function
 
-AbrirMapaCsm_Err:
-118     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.AbrirMapaCsm", Erl)
+OpenCsmMap_Err:
+118     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.OpenCsmMap", Erl)
 120     If fh <> 0 Then Close fh
-122     AbrirMapaCsm = 0
+122     OpenCsmMap = 0
 
 End Function
 
-Private Sub CargarCapasGrh(ByVal fh As Integer, ByRef header As tMapHeader, ByVal inicializarGrh As Boolean)
+Private Sub LoadGrhLayers(ByVal fh As Integer, ByRef header As tMapHeader, ByVal inicializarGrh As Boolean)
 
-        On Error GoTo CargarCapasGrh_Err
+        On Error GoTo LoadGrhLayers_Err
 
         Dim capaGrh() As tDatosGrh
-        Dim capa      As Long
+        Dim Capa      As Long
         Dim i         As Long
 
-100     For capa = 1 To MAP_LAYER_COUNT
-102         If header.NumeroLayers(capa) > 0 Then
-104             ReDim capaGrh(1 To header.NumeroLayers(capa))
+100     For Capa = 1 To MAP_LAYER_COUNT
+102         If header.NumeroLayers(Capa) > 0 Then
+104             ReDim capaGrh(1 To header.NumeroLayers(Capa))
 106             Get #fh, , capaGrh
 
-108             For i = 1 To header.NumeroLayers(capa)
-110                 MapData(capaGrh(i).X, capaGrh(i).Y).Graphic(capa).grhindex = capaGrh(i).grhindex
+108             For i = 1 To header.NumeroLayers(Capa)
+110                 MapData(capaGrh(i).X, capaGrh(i).Y).Graphic(Capa).grhindex = capaGrh(i).grhindex
 112                 If inicializarGrh Then
-114                     Call InitGrh(MapData(capaGrh(i).X, capaGrh(i).Y).Graphic(capa), capaGrh(i).grhindex)
+114                     Call InitGrh(MapData(capaGrh(i).X, capaGrh(i).Y).Graphic(Capa), capaGrh(i).grhindex)
                     End If
 116             Next i
             End If
-118     Next capa
+118     Next Capa
 
         Exit Sub
 
-CargarCapasGrh_Err:
-120     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.CargarCapasGrh", Erl)
+LoadGrhLayers_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.LoadGrhLayers", Erl)
 122     Resume Next
 
 End Sub
@@ -309,12 +309,12 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
         Dim Objetos()    As tDatosObjs
         Dim NPCs()       As tDatosNPC
         Dim TEs()        As tDatosTE
-        Dim body         As Integer
-        Dim head         As Integer
-        Dim heading      As Byte
+        Dim Body         As Integer
+        Dim Head         As Integer
+        Dim Heading      As Byte
         Dim i            As Long
 
-        fh = AbrirMapaCsm(MapRoute, MH)
+        fh = OpenCsmMap(MapRoute, MH)
         If fh = 0 Then Exit Function
 
 126     With MH
@@ -332,7 +332,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 
             'Cargamos las capas de graficos (1 a MAP_LAYER_COUNT)
             ERRORDESC = "Error al cargar capas"
-            Call CargarCapasGrh(fh, MH, True)
+            Call LoadGrhLayers(fh, MH, True)
 
 206         If .NumeroTriggers > 0 Then
 208             ERRORDESC = "Error al cargar Triggers"
@@ -475,7 +475,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
         Dim Heading      As Byte
         Dim i            As Long
 
-        fh = AbrirMapaCsm(MapRoute, MH)
+        fh = OpenCsmMap(MapRoute, MH)
         If fh = 0 Then Exit Function
 
 120     With MH
@@ -493,7 +493,7 @@ Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal 
 
             'Cargamos las capas de graficos sin inicializar animaciones (modo rapido)
             ERRORDESC = "Error al cargar capas"
-            Call CargarCapasGrh(fh, MH, False)
+            Call LoadGrhLayers(fh, MH, False)
 
 192         If .NumeroTriggers > 0 Then
 194             ERRORDESC = "Error al cargar Triggers"
@@ -597,7 +597,7 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
         Dim MH           As tMapHeader
         Dim Blqs()       As tDatosBloqueados
         Dim Capas(1 To MAP_LAYER_COUNT) As tCapaGrh
-        Dim capa         As Long
+        Dim Capa         As Long
         Dim Triggers()   As tDatosTrigger
         Dim Luces()      As tDatosLuces
         Dim Particulas() As tDatosParticulas
@@ -627,15 +627,15 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 124                     Blqs(MH.NumeroBloqueados).lados = .Blocked
                     End If
 
-126                 For capa = 1 To MAP_LAYER_COUNT
-128                     If .Graphic(capa).grhindex > 0 Then
-130                         MH.NumeroLayers(capa) = MH.NumeroLayers(capa) + 1
-132                         ReDim Preserve Capas(capa).Datos(1 To MH.NumeroLayers(capa))
-134                         Capas(capa).Datos(MH.NumeroLayers(capa)).X = i
-136                         Capas(capa).Datos(MH.NumeroLayers(capa)).Y = j
-138                         Capas(capa).Datos(MH.NumeroLayers(capa)).grhindex = .Graphic(capa).grhindex
+126                 For Capa = 1 To MAP_LAYER_COUNT
+128                     If .Graphic(Capa).grhindex > 0 Then
+130                         MH.NumeroLayers(Capa) = MH.NumeroLayers(Capa) + 1
+132                         ReDim Preserve Capas(Capa).Datos(1 To MH.NumeroLayers(Capa))
+134                         Capas(Capa).Datos(MH.NumeroLayers(Capa)).X = i
+136                         Capas(Capa).Datos(MH.NumeroLayers(Capa)).Y = j
+138                         Capas(Capa).Datos(MH.NumeroLayers(Capa)).grhindex = .Graphic(Capa).grhindex
                         End If
-140                 Next capa
+140                 Next Capa
 
 174                 If .Trigger > 0 Then
 176                     MH.NumeroTriggers = MH.NumeroTriggers + 1
@@ -715,9 +715,9 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
 268     With MH
 270         If .NumeroBloqueados > 0 Then Put #fh, , Blqs
 
-272         For capa = 1 To MAP_LAYER_COUNT
-274             If .NumeroLayers(capa) > 0 Then Put #fh, , Capas(capa).Datos
-276         Next capa
+272         For Capa = 1 To MAP_LAYER_COUNT
+274             If .NumeroLayers(Capa) > 0 Then Put #fh, , Capas(Capa).Datos
+276         Next Capa
 
 280         If .NumeroTriggers > 0 Then Put #fh, , Triggers
 282         If .NumeroParticulas > 0 Then Put #fh, , Particulas
@@ -775,7 +775,7 @@ Sub CargarVariables()
 102     Llueve = MapDat.lluvia
 104     Nieba = MapDat.nieve
 106     nieblaV = MapDat.niebla
-108     MapInfo.name = MapDat.map_name
+108     MapInfo.Name = MapDat.map_name
 110     MapInfo.invicata = MapDat.InviCata_mode
 112     MapInfo.Restringir = MapDat.restrict_mode
 114     MidiMusic = MapDat.music_numberLow
@@ -801,8 +801,8 @@ Sub CompletarForms()
 104     FrmMain.TxtMp3 = Mp3Music
 106     FrmMain.TxtWav = Ambiente
 108     FrmMain.ColorLuz = ColorAmb
-110     FrmMain.Check1.value = IIf((MapDat.lluvia = 1), 1, 0)
-112     FrmMain.Check2.value = IIf((Nieba = 1), 1, 0)
+110     FrmMain.check1.Value = IIf((MapDat.lluvia = 1), 1, 0)
+112     FrmMain.Check2.Value = IIf((Nieba = 1), 1, 0)
 114     FrmMain.niebla = IIf((nieblaV = 1), 1, 0)
 116     FrmMain.LuzMapa = ColorAmb
 118     FrmMain.txtnamemapa = MapDat.map_name
@@ -823,18 +823,18 @@ Sub CompletarForms()
         End If
 
         ' Usamos los flags
-        Dim flags As Integer
+        Dim FLAGS As Integer
 
-128     flags = Val(MapDat.restrict_mode)
+128     FLAGS = Val(MapDat.restrict_mode)
 
         Dim i As Integer
 
 130     For i = FrmMain.MapFlags.LBound To FrmMain.MapFlags.UBound
 
-132         If (flags And 2 ^ i) <> 0 Then
-134             FrmMain.MapFlags(i).value = vbChecked
+132         If (FLAGS And 2 ^ i) <> 0 Then
+134             FrmMain.MapFlags(i).Value = vbChecked
             Else
-136             FrmMain.MapFlags(i).value = vbUnchecked
+136             FrmMain.MapFlags(i).Value = vbUnchecked
 
             End If
 
@@ -844,8 +844,8 @@ Sub CompletarForms()
         'If MapDat.seguro = 1 Then
         ' MsgBox "Mapa seguro"
         ' End If
-142     FrmMain.Seguro.value = MapDat.Seguro
-144     FrmMain.invicata.value = MapDat.InviCata_mode
+142     FrmMain.Seguro.Value = MapDat.Seguro
+144     FrmMain.invicata.Value = MapDat.InviCata_mode
 
         ' Dim Rojo As Byte, Verde As Byte, Azul As Byte &HFFFFFF
         'Call Obtener_RGB(ColorAmb, Rojo, Verde, Azul)
@@ -863,13 +863,13 @@ Sub CompletarForms()
 156         FrmMain.Picture3.BackColor = BackC
 158         FrmMain.LuzMapa.Text = Hex(ColorAmb)
 160         engine.Map_Base_Light_Set ColorAmb
-162         FrmMain.Check3.value = 0
+162         FrmMain.Check3.Value = 0
         Else
             'ColorAmb = &HFFFFFF
 164         FrmMain.LuzMapa = ColorAmb
 166         FrmMain.Picture3.BackColor = ColorAmb
 168         engine.Map_Base_Light_Set ColorAmb
-170         FrmMain.Check3.value = 1
+170         FrmMain.Check3.Value = 1
 
         End If
 
@@ -914,7 +914,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
         Dim Heading      As Byte
         Dim i            As Long
 
-        fh = AbrirMapaCsm(MapRoute, MH)
+        fh = OpenCsmMap(MapRoute, MH)
         If fh = 0 Then Exit Function
 
 116     With MH
@@ -932,7 +932,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 
             'Cargamos las capas de graficos sin inicializar animaciones
             ERRORDESC = "Error al cargar capas"
-            Call CargarCapasGrh(fh, MH, False)
+            Call LoadGrhLayers(fh, MH, False)
 
 188         If .NumeroTriggers > 0 Then
 190             ERRORDESC = "Error al cargar Triggers"
@@ -966,14 +966,15 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 240             Next i
             End If
 
+242         If Not Client_Mode Then
 244         If .NumeroOBJs > 0 Then
 246             ERRORDESC = "Error al cargar Objetos"
 248             ReDim Objetos(1 To .NumeroOBJs)
 250             Get #fh, , Objetos
 
 252             For i = 1 To .NumeroOBJs
-254                 MapData(Objetos(i).X, Objetos(i).Y).objInfo.objindex = Objetos(i).objindex
-256                 MapData(Objetos(i).X, Objetos(i).Y).objInfo.amount = Objetos(i).ObjAmmount
+254                 MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.objindex = Objetos(i).objindex
+256                 MapData(Objetos(i).X, Objetos(i).Y).OBJInfo.Amount = Objetos(i).ObjAmmount
 258             Next i
             End If
 
@@ -984,10 +985,10 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 
 268             For i = 1 To .NumeroNPCs
 270                 MapData(NPCs(i).X, NPCs(i).Y).npcIndex = NPCs(i).npcIndex
-272                 body = ObtenerBodyNpcVisual(MapData(NPCs(i).X, NPCs(i).Y).npcIndex)
-274                 head = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).head
-276                 heading = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).heading
-278                 Call MakeChar(NextOpenChar(), body, head, heading, NPCs(i).X, NPCs(i).Y)
+272                 Body = ObtenerBodyNpcVisual(MapData(NPCs(i).X, NPCs(i).Y).npcIndex)
+274                 Head = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).Head
+276                 Heading = NpcData(MapData(NPCs(i).X, NPCs(i).Y).npcIndex).Heading
+278                 Call MakeChar(NextOpenChar(), Body, Head, Heading, NPCs(i).X, NPCs(i).Y)
 280             Next i
             End If
 
@@ -1002,7 +1003,7 @@ Public Function Load_Map_Data_CSM_Fast_ConBloqueosViejos(ByVal MapRoute As Strin
 296                 MapData(TEs(i).X, TEs(i).Y).TileExit.Y = TEs(i).DestY
 298             Next i
             End If
-
+            End If
         End With
 
 300     Close fh
