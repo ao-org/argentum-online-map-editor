@@ -17,17 +17,17 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 102     BordeY = 8
 
         '        Dim grhIndex As Integer
-        '        grhIndex = MapData(X, y).Graphic(3).grhIndex
-104     If (MapData(X, Y).Graphic(3).grhindex >= 12747 And MapData(X, Y).Graphic(3).grhindex <= 12750) Or (MapData(X, Y).Graphic(3).grhindex >= 5624 And MapData(X, Y).Graphic( _
-                3).grhindex <= 5627) Or (MapData(X, Y).Graphic(3).grhindex >= 50815 And MapData(X, Y).Graphic(3).grhindex <= 50876) Or (MapData(X, Y).Graphic(3).grhindex >= 47629 _
-                And MapData(X, Y).Graphic(3).grhindex <= 47692) Or MapData(X, Y).Graphic(3).grhindex = 12286 Or MapData(X, Y).Graphic(3).grhindex = 4602 Or MapData(X, Y).Graphic( _
-                3).grhindex = 4603 Or MapData(X, Y).Graphic(3).grhindex = 49546 Or MapData(X, Y).Graphic(3).grhindex = 28223 Or MapData(X, Y).Graphic(3).grhindex = 2093 Or MapData( _
-                X, Y).Graphic(3).grhindex = 2460 Or MapData(X, Y).Graphic(3).grhindex = 2407 Or MapData(X, Y).Graphic(3).grhindex = 2408 Or MapData(X, Y).Graphic(3).grhindex = 12213 _
-                Or MapData(X, Y).Graphic(3).grhindex = 12137 Or MapData(X, Y).Graphic(3).grhindex = 9217 Or MapData(X, Y).Graphic(3).grhindex = 9218 Or MapData(X, Y).Graphic( _
-                3).grhindex = 49550 Or MapData(X, Y).Graphic(3).grhindex = 28085 Or MapData(X, Y).Graphic(3).grhindex = 49549 Or MapData(X, Y).Graphic(3).grhindex = 12198 Or MapData( _
-                X, Y).Graphic(3).grhindex = 12199 Or MapData(X, Y).Graphic(3).grhindex = 12122 Or MapData(X, Y).Graphic(3).grhindex = 12123 Or MapData(X, Y).Graphic(3).grhindex = _
-                49547 Or MapData(X, Y).Graphic(3).grhindex = 9206 Or MapData(X, Y).Graphic(3).grhindex = 12120 Or MapData(X, Y).Graphic(3).grhindex = 12196 Or MapData(X, Y).Graphic( _
-                3).grhindex = 9205 Or MapData(X, Y).Graphic(3).grhindex = 12213 Or MapData(X, Y).Graphic(3).grhindex = 12137 Then
+        '        grhIndex = MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhIndex
+104     If (MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex >= 12747 And MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <= 12750) Or (MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex >= 5624 And MapData(X, y).Graphic( _
+                MAP_LAYER_OBJECTS).grhindex <= 5627) Or (MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex >= 50815 And MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <= 50876) Or (MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex >= 47629 _
+                And MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <= 47692) Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12286 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 4602 Or MapData(X, y).Graphic( _
+                MAP_LAYER_OBJECTS).grhindex = 4603 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 49546 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 28223 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 2093 Or MapData( _
+                X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 2460 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 2407 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 2408 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12213 _
+                Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12137 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 9217 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 9218 Or MapData(X, y).Graphic( _
+                MAP_LAYER_OBJECTS).grhindex = 49550 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 28085 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 49549 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12198 Or MapData( _
+                X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12199 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12122 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12123 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = _
+                49547 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 9206 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12120 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12196 Or MapData(X, y).Graphic( _
+                MAP_LAYER_OBJECTS).grhindex = 9205 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12213 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12137 Then
 
             ' agregar particulas
             Dim Costado As Integer
@@ -37,8 +37,8 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
             '***************************************************************************************
             'Bloqeos casas atras
             '***************************************************************************************
-106         If MapData(X, Y).Graphic(3).grhindex = 9205 Or MapData(X, Y).Graphic(3).grhindex = 49546 Or MapData(X, Y).Graphic(3).grhindex = 12213 Or MapData(X, Y).Graphic( _
-                    3).grhindex = 12137 And MapData(X, Y + 1).Trigger < 50 Then
+106         If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 9205 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 49546 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12213 Or MapData(X, y).Graphic( _
+                    MAP_LAYER_OBJECTS).grhindex = 12137 And MapData(X, y + 1).trigger < 50 Then
 108             If FrmRender.chkCasas.value = 1 Then
 
 110                 For i = 1 To 8
@@ -107,8 +107,8 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
             '***************************************************************************************
             'Bloqeos casas Paredes DER by ReyarB
             '***************************************************************************************
-178         If MapData(X, Y).Graphic(3).grhindex = 9218 Or MapData(X, Y).Graphic(3).grhindex = 49550 Or MapData(X, Y).Graphic(3).grhindex = 12199 Or MapData(X, Y).Graphic( _
-                    3).grhindex = 12123 Then
+178         If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 9218 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 49550 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12199 Or MapData(X, y).Graphic( _
+                    MAP_LAYER_OBJECTS).grhindex = 12123 Then
 180             If FrmRender.chkCasas.value = 1 Then
 182                 iz = 0
 
@@ -191,8 +191,8 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
             '***************************************************************************************
             'Bloqeos casas Paredes IZQ by ReyarB
             '***************************************************************************************
-266         If MapData(X, Y).Graphic(3).grhindex = 9217 Or MapData(X, Y).Graphic(3).grhindex = 49549 Or MapData(X, Y).Graphic(3).grhindex = 12198 Or MapData(X, Y).Graphic( _
-                    3).grhindex = 12122 Then
+266         If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 9217 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 49549 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12198 Or MapData(X, y).Graphic( _
+                    MAP_LAYER_OBJECTS).grhindex = 12122 Then
 268             If FrmRender.chkCasas.value = 1 Then
 270                 iz = 0
 
@@ -269,8 +269,8 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
             '********************************************************************************************
             'Bloqeos casas Frente   49547 9206 12120 12196
             '*******************************************************************************************
-346         If MapData(X, Y).Graphic(3).grhindex = 49547 Or MapData(X, Y).Graphic(3).grhindex = 9206 Or MapData(X, Y).Graphic(3).grhindex = 12120 Or MapData(X, Y).Graphic( _
-                    3).grhindex = 12196 Then
+346         If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 49547 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 9206 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12120 Or MapData(X, y).Graphic( _
+                    MAP_LAYER_OBJECTS).grhindex = 12196 Then
 
                 Dim BloqAbajo As Integer
 
@@ -456,8 +456,8 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
             '*********************************************************************
             'Hogar a leña de casas grh 49546,12213 by ReyarB
             '*********************************************************************
-502         If ((MapData(X, Y).Graphic(3).grhindex = 49546 Or MapData(X, Y).Graphic(3).grhindex = 9205 Or MapData(X, Y).Graphic(3).grhindex = 12213 Or MapData(X, Y).Graphic( _
-                    3).grhindex = 12137) And MapData(X, Y + 1).Trigger < 50) Then
+502         If ((MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 49546 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 9205 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 12213 Or MapData(X, y).Graphic( _
+                    MAP_LAYER_OBJECTS).grhindex = 12137) And MapData(X, y + 1).trigger < 50) Then
 504             If FrmRender.chkCasas.value = 1 Then
 506                 If MapData(X - 3, Y).particle_Index <> 250 Then
 508                     Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Particula: " & X - 3 & ", " & Y & " :::: Se puso la Particula = 250"
@@ -467,7 +467,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
                     End If
 
 514                 If MapData(X - 3, Y - 2).particle_Index <> 180 Then
-                Call FrmRender.HogarLena(X, Y, MapData(X, Y).Graphic(3).grhindex, MapData(X, Y).particle_Index)
+                Call FrmRender.HogarLena(X, y, MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex, MapData(X, y).particle_Index)
 518                     MapData(X - 3, Y - 2).particle_Index = 180
 520                     MapInfo.Changed = 1
 
@@ -489,16 +489,16 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 
             End If
 
-530         If ((MapData(X, Y).Graphic(3).grhindex = 2407 Or MapData(X, Y).Graphic(3).grhindex = 2408) And MapData(X, Y).Trigger < 50) Then
-                Call FrmRender.HogarLena(X, Y, MapData(X, Y).Graphic(3).grhindex, MapData(X, Y).particle_Index)
+530         If ((MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 2407 Or MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex = 2408) And MapData(X, y).trigger < 50) Then
+                Call FrmRender.HogarLena(X, y, MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex, MapData(X, y).particle_Index)
 
             End If
 
             '***************************************************************************************
             'Carteles de casas by ReyarB bloq parcial en X,Y X,Y-1
             '***************************************************************************************
-534         If (MapData(X, Y).Graphic(3).grhindex >= 50815 And MapData(X, Y).Graphic(3).grhindex <= 50876) Or (MapData(X, Y).Graphic(3).grhindex >= 47629 And MapData(X, Y).Graphic( _
-                    3).grhindex <= 47692) Then
+534         If (MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex >= 50815 And MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <= 50876) Or (MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex >= 47629 And MapData(X, y).Graphic( _
+                    MAP_LAYER_OBJECTS).grhindex <= 47692) Then
 536             If X > (XMinMapSize + BordeX) And X < (XMaxMapSize - BordeX) And Y > (YMinMapSize + BordeY) And Y < (YMaxMapSize - BordeY) Then
 538                 If FrmRender.chkCarteles.value = 1 Then
 540                     iz = 0
@@ -509,7 +509,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 548                     If (MapData(X, Y).Blocked <> 1 + iz) Then
 550                         MapData(X, Y).Blocked = 1 + iz
 552                         MapInfo.Changed = 1
-554                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & Y & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic(3).grhindex & _
+554                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & y & " :::: Faltaba Bloqueo " & MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex & _
                                     " ya fue puesto."
 
                         End If
@@ -521,7 +521,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 562                     If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
 564                     If (MapData(X, Y + 1).Blocked <> 4 + iz) Then
 566                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & Y + 1 & " :::: Faltaba Bloqueo " & MapData(X, Y).Graphic( _
-                                    3).grhindex & " ya fue puesto."
+                                    MAP_LAYER_OBJECTS).grhindex & " ya fue puesto."
 568                         MapData(X, Y + 1).Blocked = 4 + iz
 570                         MapInfo.Changed = 1
 
@@ -534,7 +534,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 576                     If FrmRender.IsEste(X + 1, Y) Then iz = iz + Este
 578                     If FrmRender.IsOeste(X - 1, Y) Then iz = iz + Oeste
 580                     If (MapData(X, Y).Blocked <> 1 + iz) Then
-582                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & Y & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
+582                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & y & " :::: Falta Bloqueo " & MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex
 
                         End If
 
@@ -544,7 +544,7 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 588                     If FrmRender.IsOeste(X - 1, Y + 1) Then iz = iz + Oeste
 590                     If FrmRender.IsEste(X + 1, Y + 1) Then iz = iz + Este
 592                     If (MapData(X, Y + 1).Blocked <> 4 + iz) Then
-594                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & Y + 1 & " :::: Falta Bloqueo " & MapData(X, Y).Graphic(3).grhindex
+594                         Print #handle, FrmMain.MapPest(4).Caption & " ::: Posicion del Cartel: " & X & ", " & y + 1 & " :::: Falta Bloqueo " & MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex
 
                         End If
 
@@ -565,9 +565,9 @@ Public Sub FixCasas(ByVal X As Integer, ByVal Y As Integer, ByVal handle As Inte
 
             '            Print #handle, FrmMain.MapPest(4).Caption & ",  Sotano de casas, " & MapData(X - 1, y).TileExit.Map
 606         If FrmRender.chkCasas = 1 Then 'ReyarB Casas Escalera
-                ''                MapData(X - 1, y - 2).Graphic(3).grhindex = 0
-                ''                MapData(X - 1, y - 3).Graphic(3).grhindex = 0
-                '                MapData(X - 2, y - 1).Graphic(3).grhindex = 29258
+                ''                MapData(X - 1, y - 2).Graphic(MAP_LAYER_OBJECTS).grhindex = 0
+                ''                MapData(X - 1, y - 3).Graphic(MAP_LAYER_OBJECTS).grhindex = 0
+                '                MapData(X - 2, y - 1).Graphic(MAP_LAYER_OBJECTS).grhindex = 29258
                 ''                MapData(X - 1, y).Blocked = 0
                 ''                MapData(X - 1, y - 1).Blocked = 0
                 ''                MapData(X - 1, y - 2).Blocked = 0
