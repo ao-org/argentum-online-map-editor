@@ -200,8 +200,8 @@ Public Sub Optimizar()
 
                         Case 4, 10, 22  ' Arboles,  Foros, Yacimientos
 
-154                         If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
-156                             MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+154                         If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <> MapData(X, y).objGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
+156                             MapData(X, y).Graphic(MAP_LAYER_OBJECTS) = MapData(X, y).objGrh
 
                             End If
 
@@ -212,8 +212,8 @@ Public Sub Optimizar()
 
 162                     Case 8 '  Carteles
 
-164                         If MapData(X, y).Graphic(3).grhindex <> MapData(X, y).ObjGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
-166                             MapData(X, y).Graphic(3) = MapData(X, y).ObjGrh
+164                         If MapData(X, y).Graphic(MAP_LAYER_OBJECTS).grhindex <> MapData(X, y).objGrh.grhindex And chkMapearArbolesEtc.Value = 1 Then
+166                             MapData(X, y).Graphic(MAP_LAYER_OBJECTS) = MapData(X, y).objGrh
 
                             End If
 

@@ -4822,7 +4822,7 @@ Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 132                         Select Case ObjData(objindex).objType ' GS
 
                                 Case 4, 8, 10, 22 ' Arboles, Carteles, Foros, Yacimientos
-134                                 MapData(X, Y).Graphic(3) = MapData(X, Y).objGrh
+134                                 MapData(X, y).Graphic(MAP_LAYER_OBJECTS) = MapData(X, y).objGrh
 
                             End Select
 
@@ -5192,9 +5192,8 @@ Private Sub cCapas_Change()
 
         End If
 
-104     If Val(cCapas.Text) > 4 Then
-106         cCapas.Text = 4
-
+104     If Val(cCapas.Text) > MAP_LAYER_COUNT Then
+106         cCapas.Text = MAP_LAYER_COUNT
         End If
 
 108     cCapas.Tag = vbNullString
@@ -6141,6 +6140,10 @@ Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
                     Case vbKey4, vbKeyNumpad4
 116                     cCapas.Text = 4
 118                     KeyCode = 0
+
+                    Case vbKey5, vbKeyNumpad5
+9010                    cCapas.Text = 5
+9012                    KeyCode = 0
 
                 End Select
             End If
