@@ -114,6 +114,19 @@ Private drawObjectGhost            As Boolean
 Private objectGhostTileX           As Integer
 Private objectGhostTileY           As Integer
 
+Private Const NPC_FUNC_INDEX       As Integer = 0
+
+Private npcGhostBody               As Grh
+Private npcGhostHead               As Grh
+Private npcGhostIndex              As Long
+Private npcGhostBodyOffsetX        As Integer
+Private npcGhostBodyOffsetY        As Integer
+Private npcGhostHeadOffsetX        As Integer
+Private npcGhostHeadOffsetY        As Integer
+Private npcGhostTileX              As Integer
+Private npcGhostTileY              As Integer
+Private drawNpcGhost               As Boolean
+
 Private Type Light
 
     active As Boolean 'Do we ignore this light?
@@ -1334,6 +1347,70 @@ UpdateObjectGhost_Err:
 132     Resume Next
 End Sub
 
+Private Sub UpdateNpcGhost()
+        On Error GoTo UpdateNpcGhost_Err
+
+        Dim npcIndex  As Long
+        Dim bodyIndex As Long
+        Dim headIndex As Long
+        Dim heading   As Long
+
+100     drawNpcGhost = False
+
+102     If Not MapaCargado Then Exit Sub
+104     If FrmMain.cInsertarFunc(NPC_FUNC_INDEX).Value = False Then Exit Sub
+
+106     npcIndex = Val(FrmMain.cNumFunc(NPC_FUNC_INDEX).Text)
+108     If npcIndex < 1 Or npcIndex > NumNPCs Then Exit Sub
+
+110     If npcIndex <> npcGhostIndex Then
+112         heading = NpcData(npcIndex).heading
+114         bodyIndex = ObtenerBodyNpcVisual(npcIndex)
+116         headIndex = NpcData(npcIndex).head
+
+118         If heading < 1 Then Exit Sub
+120         If bodyIndex < 1 Or bodyIndex > UBound(BodyData) Then Exit Sub
+122         If BodyData(bodyIndex).Walk(heading).grhindex = 0 Then Exit Sub
+
+124         Call InitGrh(npcGhostBody, BodyData(bodyIndex).Walk(heading).grhindex)
+126         npcGhostBodyOffsetX = BodyData(bodyIndex).BodyOffset.X
+128         npcGhostBodyOffsetY = BodyData(bodyIndex).BodyOffset.y
+130         npcGhostHeadOffsetX = BodyData(bodyIndex).HeadOffset.X
+132         npcGhostHeadOffsetY = BodyData(bodyIndex).HeadOffset.y
+
+134         npcGhostHead.grhindex = 0
+136         If headIndex > 0 And headIndex <= UBound(HeadData) Then
+138             If HeadData(headIndex).head(heading).grhindex <> 0 Then Call InitGrh(npcGhostHead, HeadData(headIndex).head(heading).grhindex)
+            End If
+
+140         npcGhostIndex = npcIndex
+        End If
+
+142     If objectGhostColors(0) = 0 Then Call InitGhostColors
+
+144     npcGhostTileX = FrmMain.tX
+146     npcGhostTileY = FrmMain.tY
+148     drawNpcGhost = True
+
+        Exit Sub
+UpdateNpcGhost_Err:
+150     drawNpcGhost = False
+152     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.UpdateNpcGhost", Erl)
+
+154     Resume Next
+
+End Sub
+
+Private Sub InitGhostColors()
+
+        Dim colorIndex As Long
+
+100     For colorIndex = 0 To 3
+102         objectGhostColors(colorIndex) = D3DColorARGB(OBJECT_GHOST_ALPHA, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX)
+104     Next colorIndex
+
+End Sub
+
 Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer)
         On Error GoTo RenderScreen_Err
 
@@ -1484,6 +1561,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
 192     ScreenY = minYOffset - TileBufferSize
 9300    Call UpdateObjectGhost
+9301    Call UpdateNpcGhost
 
 194     For Y = miny To maxy
 196         ScreenX = minXOffset - TileBufferSize
@@ -1514,6 +1592,15 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 9306                        Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE)
 9308                        Call Draw_Grh(objectGhostGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, objectGhostColors, False, X, y)
 9310                        Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1)
+                        End If
+                    End If
+
+9312                If drawNpcGhost Then
+9314                    If X = npcGhostTileX And y = npcGhostTileY Then
+9316                        Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE)
+9318                        Call Draw_Grh(npcGhostBody, PixelOffsetXTemp + npcGhostBodyOffsetX, PixelOffsetYTemp + npcGhostBodyOffsetY, 1, 1, objectGhostColors, False, X, y)
+9320                        If npcGhostHead.grhindex <> 0 Then Call Draw_Grh(npcGhostHead, PixelOffsetXTemp + npcGhostBodyOffsetX + npcGhostHeadOffsetX, PixelOffsetYTemp + npcGhostBodyOffsetY + npcGhostHeadOffsetY, 1, 0, objectGhostColors, False, X, y)
+9322                        Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1)
                         End If
                     End If
 
