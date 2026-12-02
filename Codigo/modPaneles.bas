@@ -198,9 +198,6 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 186             FrmMain.cNumFunc(Numero - 3).visible = Ver
 188             FrmMain.cInsertarFunc(Numero - 3).visible = Ver
 190             FrmMain.cQuitarFunc(Numero - 3).visible = Ver
-192             FrmMain.cAgregarFuncalAzar(Numero - 3).visible = Ver
-194             FrmMain.lCantFunc(Numero - 3).visible = Ver
-196             FrmMain.cCantFunc(Numero - 3).visible = Ver
 9402            FrmMain.cMoverNpc.visible = Ver
 9404            If Not Ver Then Call CancelNpcMove
 
@@ -224,7 +221,6 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 210             FrmMain.cNumFunc(Numero - 3).visible = Ver
 212             FrmMain.cInsertarFunc(Numero - 3).visible = Ver
 214             FrmMain.cQuitarFunc(Numero - 3).visible = Ver
-216             FrmMain.cAgregarFuncalAzar(Numero - 3).visible = Ver
 218             FrmMain.lCantFunc(Numero - 3).visible = Ver
 220             FrmMain.cCantFunc(Numero - 3).visible = Ver
 

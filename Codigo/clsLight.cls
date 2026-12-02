@@ -221,31 +221,16 @@ Private Sub LightRender(ByVal light_index As Integer)
 120     AmbientColor.A = 255
 122     LightColor = light_list(light_index).RGBcolor
 
-124     If light_list(light_index).range > light_list(light_index).map_x Then
-            ' Imprimir el error en la ventana de depuraci?n
-126         Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
-            ' Ajustar el valor de range
-128         light_list(light_index).range = light_list(light_index).map_x
-
-        End If
-
-130     If light_list(light_index).range > light_list(light_index).map_y Then
-            ' Imprimir el error en la ventana de depuraci?n
-132         Debug.Print "Error en coordenadas X: " & light_list(light_index).map_x & ", Y: " & light_list(light_index).map_y & " | range: " & light_list(light_index).range
-            ' Ajustar el valor de range
-134         light_list(light_index).range = light_list(light_index).map_y
-
-        End If
-
 136     min_x = light_list(light_index).map_x - light_list(light_index).range
 138     max_x = light_list(light_index).map_x + light_list(light_index).range
 140     min_y = light_list(light_index).map_y - light_list(light_index).range
 142     max_y = light_list(light_index).map_y + light_list(light_index).range
 
-144     If min_x <= 0 Then min_x = 1
-146     If max_x > 100 Then min_x = 100
-148     If min_y <= 0 Then min_y = 1
-150     If max_y > 100 Then max_y = 100
+        ' Recortar el area a los limites del mapa sin achicar el alcance de la luz
+144     If min_x < XMinMapSize Then min_x = XMinMapSize
+146     If max_x > XMaxMapSize Then max_x = XMaxMapSize
+148     If min_y < YMinMapSize Then min_y = YMinMapSize
+150     If max_y > YMaxMapSize Then max_y = YMaxMapSize
 
 152     For Ya = min_y To max_y
 154         For Xa = min_x To max_x
