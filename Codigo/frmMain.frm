@@ -5625,7 +5625,7 @@ Private Sub ShowParticlePreview(ByVal particleIndex As Long)
 
 100     If particleIndex < 1 Or particleIndex > ParticulasTotales Then Exit Sub
 102     If StreamData(particleIndex).NumGrhs < 1 Then Exit Sub
-104     Call Grh_Render_To_Hdc(picture1, StreamData(particleIndex).grh_list(1), 0, 0, False)
+104     Call GrhRenderToHdcFit(picture1, StreamData(particleIndex).grh_list(1))
 
         Exit Sub
 ShowParticlePreview_Err:

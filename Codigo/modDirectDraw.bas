@@ -662,6 +662,54 @@ Grh_Render_To_Hdc_Err:
 
 End Sub
 
+Public Sub GrhRenderToHdcFit(ByRef pic As PictureBox, ByVal grhindex As Long)
+
+        On Error GoTo GrhRenderToHdcFit_Err
+
+        Dim sourceRect  As RECT
+        Dim scaleFactor As Single
+        Dim grhWidth    As Long
+        Dim grhHeight   As Long
+        Dim viewWidth   As Long
+        Dim viewHeight  As Long
+
+100     If grhindex <= 0 Then Exit Sub
+
+102     If GrhData(grhindex).NumFrames > 1 Then
+104         grhindex = GrhData(grhindex).Frames(1)
+        End If
+
+106     grhWidth = GrhData(grhindex).pixelWidth
+108     grhHeight = GrhData(grhindex).pixelHeight
+110     viewWidth = pic.ScaleWidth
+112     viewHeight = pic.ScaleHeight
+
+114     If grhWidth <= 0 Or grhHeight <= 0 Or viewWidth <= 0 Or viewHeight <= 0 Then Exit Sub
+
+        ' Solo se achica: si el grafico entra en la caja queda a tamaño real
+116     scaleFactor = 1
+118     If grhWidth / viewWidth > scaleFactor Then scaleFactor = grhWidth / viewWidth
+120     If grhHeight / viewHeight > scaleFactor Then scaleFactor = grhHeight / viewHeight
+
+122     sourceRect.Left = 0
+124     sourceRect.top = 0
+126     sourceRect.Right = CLng(viewWidth * scaleFactor)
+128     sourceRect.Bottom = CLng(viewHeight * scaleFactor)
+
+130     Call D3DDevice.BeginScene
+132     Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, vbBlack, 1#, 0)
+134     Call engine.Device_Box_Textured_Render(grhindex, (sourceRect.Right - grhWidth) \ 2, (sourceRect.Bottom - grhHeight) \ 2, grhWidth, grhHeight, COLOR_WHITE, GrhData(grhindex).sX, GrhData(grhindex).sY, False, 0)
+136     Call D3DDevice.EndScene
+138     Call D3DDevice.Present(sourceRect, ByVal 0, pic.hWnd, ByVal 0)
+
+        Exit Sub
+GrhRenderToHdcFit_Err:
+140     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.GrhRenderToHdcFit", Erl)
+
+142     Resume Next
+
+End Sub
+
 Public Sub Grh_Render_To_HdcSinBorrar(ByRef pic As PictureBox, _
                                       ByVal grhindex As Long, _
                                       ByVal screen_x As Integer, _
