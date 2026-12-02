@@ -4781,6 +4781,12 @@ Private shlShell  As Shell32.Shell
 
 Private shlFolder As Shell32.folder
 
+Private Const OBJ_FUNC_INDEX As Integer = 2
+
+Private Const OBJ_LIST_INDEX As Integer = 3
+
+Private suppressObjectFilterChange As Boolean
+
 Private Sub PonerAlAzar(ByVal n As Integer, T As Byte)
 
         '*************************************************
@@ -5217,13 +5223,8 @@ cCapas_Change_Err:
 End Sub
 
 Private Sub cCapas_KeyPress(KeyAscii As Integer)
-
         On Error GoTo cCapas_KeyPress_Err
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
 100     If IsNumeric(Chr(KeyAscii)) = False Then KeyAscii = 0
         Exit Sub
 cCapas_KeyPress_Err:
@@ -5234,16 +5235,12 @@ cCapas_KeyPress_Err:
 End Sub
 
 Private Sub cFiltro_Change(index As Integer)
+99      If suppressObjectFilterChange Then Exit Sub
 100     Call Filtrar(index)
 
 End Sub
 
 Private Sub cFiltro_GotFocus(index As Integer)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo cFiltro_GotFocus_Err
 
 100     HotKeysAllow = False
@@ -5256,13 +5253,7 @@ cFiltro_GotFocus_Err:
 End Sub
 
 Private Sub cFiltro_KeyPress(index As Integer, KeyAscii As Integer)
-
         On Error GoTo cFiltro_KeyPress_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
 100     If KeyAscii = 13 Then
 102         Call Filtrar(index)
 
@@ -6997,11 +6988,6 @@ cverBloqueos_Click_Err:
 End Sub
 
 Private Sub cverTriggers_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo cverTriggers_Click_Err
 
 100     mnuVerTriggers.Checked = cVerTriggers.value
@@ -7014,11 +7000,6 @@ cverTriggers_Click_Err:
 End Sub
 
 Private Sub cNumFunc_KeyPress(index As Integer, KeyAscii As Integer)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo cNumFunc_KeyPress_Err
 
 100     If KeyAscii = 13 Then
@@ -7052,12 +7033,9 @@ cNumFunc_KeyPress_Err:
 End Sub
 
 Private Sub cNumFunc_KeyUp(index As Integer, KeyCode As Integer, Shift As Integer)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo cNumFunc_KeyUp_Err
+
+99      If Index = OBJ_FUNC_INDEX Then Call FilterObjectsByNumber(cNumFunc(Index).Text)
 
 100     If cNumFunc(index).Text = vbNullString Then
 102         FrmMain.cNumFunc(index).Text = IIf(index = 1, 500, 1)
@@ -7073,11 +7051,6 @@ cNumFunc_KeyUp_Err:
 End Sub
 
 Private Sub cNumFunc_LostFocus(index As Integer)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo cNumFunc_LostFocus_Err
 
 100     If index = 0 Then
@@ -7110,12 +7083,45 @@ cNumFunc_LostFocus_Err:
 
 End Sub
 
-Private Sub cInsertarBloqueo_Click()
+Private Sub ClearObjectNameFilter()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 29/05/06
-        '*************************************************
+        On Error GoTo ClearObjectNameFilter_Err
+
+100     If LenB(cFiltro(OBJ_LIST_INDEX).Text) = 0 Then Exit Sub
+102     suppressObjectFilterChange = True
+104     cFiltro(OBJ_LIST_INDEX).Text = vbNullString
+106     suppressObjectFilterChange = False
+
+        Exit Sub
+ClearObjectNameFilter_Err:
+108     suppressObjectFilterChange = False
+110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ClearObjectNameFilter", Erl)
+
+112     Resume Next
+
+End Sub
+
+Private Sub FilterObjectsByNumber(ByVal numberText As String)
+
+        On Error GoTo FilterObjectsByNumber_Err
+
+100     Call ClearObjectNameFilter
+
+102     If LenB(Trim$(numberText)) = 0 Or Not IsNumeric(numberText) Then
+104         Call FillFilteredList(OBJ_LIST_INDEX, vbNullString)
+        Else
+106         Call FillFilteredList(OBJ_LIST_INDEX, "#" & Trim$(numberText))
+        End If
+
+        Exit Sub
+FilterObjectsByNumber_Err:
+108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.FilterObjectsByNumber", Erl)
+
+110     Resume Next
+
+End Sub
+
+Private Sub cInsertarBloqueo_Click()
         On Error GoTo cInsertarBloqueo_Click_Err
 
 100     cInsertarBloqueo.Tag = vbNullString

@@ -27,11 +27,10 @@ Attribute VB_Name = "modPaneles"
 ' @date 20060530
 Option Explicit
 
-''
-' Activa/Desactiva el Estado de la Funcion en el Panel Superior
-'
-' @param Numero Especifica en numero de funcion
-' @param Activado Especifica si esta o no activado
+Private Declare Function SendMessageLong Lib "user32" Alias "SendMessageA" (ByVal hWnd As Long, ByVal wMsg As Long, ByVal wParam As Long, ByVal lParam As Long) As Long
+
+Private Const WM_SETREDRAW As Long = &HB
+
 Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
 
         On Error GoTo EstSelectPanel_Err
@@ -284,22 +283,7 @@ End Sub
 '
 ' @param Numero Indica la funcion a Filtrar
 Public Sub Filtrar(ByVal Numero As Byte)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 26/05/06
-        '*************************************************
         On Error GoTo Filtrar_Err
-
-        Dim vMaximo As Integer
-
-        Dim vDatos  As String
-
-        Dim NumI    As Integer
-
-        Dim i       As Integer
-
-        Dim j       As Integer
 
 100     If FrmMain.cFiltro(Numero).ListCount > 5 Then
 102         FrmMain.cFiltro(Numero).RemoveItem 0
@@ -307,75 +291,89 @@ Public Sub Filtrar(ByVal Numero As Byte)
         End If
 
 104     FrmMain.cFiltro(Numero).AddItem FrmMain.cFiltro(Numero).Text
-106     FrmMain.lListado(Numero).Clear
+106     Call FillFilteredList(Numero, FrmMain.cFiltro(Numero).Text)
+        Exit Sub
+Filtrar_Err:
+108     Call RegistrarError(Err.Number, Err.Description, "modPaneles.Filtrar", Erl)
 
-108     Select Case Numero
+110     Resume Next
+
+End Sub
+
+Public Sub FillFilteredList(ByVal Numero As Byte, ByVal filterText As String)
+
+        On Error GoTo FillFilteredList_Err
+
+        Dim vMaximo     As Integer
+
+        Dim vDatos      As String
+
+        Dim NumI        As Integer
+
+        Dim i           As Integer
+
+        Dim searchText  As String
+
+        Dim displayText As String
+
+100     searchText = UCase$(Trim$(filterText))
+102     Call SendMessageLong(FrmMain.lListado(Numero).hWnd, WM_SETREDRAW, 0, 0)
+104     FrmMain.lListado(Numero).Clear
+
+106     Select Case Numero
 
             Case 0 ' superficie
-110             vMaximo = MaxSup
+108             vMaximo = MaxSup
 
-112         Case 1 ' NPCs
-114             vMaximo = NumNPCs - 1
+110         Case 1 ' NPCs
+112             vMaximo = NumNPCs - 1
 
-116         Case 2 ' NPCs Hostiles
-
-                'vMaximo = NumNPCsHOST - 1
-118         Case 3 ' Objetos
-120             vMaximo = NumOBJs - 1
+114         Case 3 ' Objetos
+116             vMaximo = NumOBJs - 1
 
         End Select
 
-122     For i = 0 To vMaximo
+118     For i = 0 To vMaximo
 
-124         Select Case Numero
+120         Select Case Numero
 
                 Case 0 ' superficie
-126                 vDatos = SupData(i).Name
-128                 NumI = i
+122                 vDatos = SupData(i).Name
+124                 NumI = i
 
-130             Case 1 ' NPCs
-132                 vDatos = NpcData(i + 1).Name
-134                 NumI = i + 1
+126             Case 1 ' NPCs
+128                 vDatos = NpcData(i + 1).Name
+130                 NumI = i + 1
 
-136             Case 2 ' NPCs Hostiles
-
-                    'vDatos = NpcData(i + 500).name
-                    'NumI = i + 500
-138             Case 3 ' Objetos
-140                 vDatos = ObjData(i + 1).Name
-142                 NumI = i + 1
+132             Case 3 ' Objetos
+134                 vDatos = ObjData(i + 1).Name
+136                 NumI = i + 1
 
             End Select
 
-144         If LenB(vDatos) > 0 Then
+138         If LenB(vDatos) > 0 Then
+140             displayText = vDatos & " - #" & NumI
 
-146             For j = 1 To Len(vDatos)
-
-148                 If UCase$(mid$(vDatos & str(i), j, Len(FrmMain.cFiltro(Numero).Text))) = UCase$(FrmMain.cFiltro(Numero).Text) Or LenB(FrmMain.cFiltro(Numero).Text) = 0 Then
-150                     FrmMain.lListado(Numero).AddItem vDatos & " - #" & NumI
-                        Exit For
-
-                    End If
-
-                Next
+142             If LenB(searchText) = 0 Or InStr(1, UCase$(displayText), searchText, vbBinaryCompare) > 0 Then
+144                 Call FrmMain.lListado(Numero).AddItem(displayText)
+                End If
 
             End If
 
         Next
+
+146     Call SendMessageLong(FrmMain.lListado(Numero).hWnd, WM_SETREDRAW, 1, 0)
+148     Call FrmMain.lListado(Numero).Refresh
         Exit Sub
-Filtrar_Err:
-152     Call RegistrarError(Err.Number, Err.Description, "modPaneles.Filtrar", Erl)
+FillFilteredList_Err:
+150     Call SendMessageLong(FrmMain.lListado(Numero).hWnd, WM_SETREDRAW, 1, 0)
+152     Call RegistrarError(Err.Number, Err.Description, "modPaneles.FillFilteredList", Erl)
 
 154     Resume Next
 
 End Sub
 
 Public Function DameGrhIndex(ByVal GrhIn As Long) As Long
-
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo DameGrhIndex_Err
 
 100     DameGrhIndex = SupData(GrhIn).Grh
