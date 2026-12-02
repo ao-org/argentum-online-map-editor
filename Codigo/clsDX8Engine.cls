@@ -104,6 +104,16 @@ Private HalfWindowTileHeight   As Integer
 
 Private Const GrhFogata        As Integer = 1521
 
+Private Const OBJECT_GHOST_ALPHA   As Long = 150
+Private Const COLOR_CHANNEL_MAX    As Long = 255
+Private Const OBJECT_FUNC_INDEX    As Integer = 2
+
+Private objectGhostGrh             As Grh
+Private objectGhostColors(3)       As Long
+Private drawObjectGhost            As Boolean
+Private objectGhostTileX           As Integer
+Private objectGhostTileY           As Integer
+
 Private Type Light
 
     active As Boolean 'Do we ignore this light?
@@ -1288,14 +1298,43 @@ ShowNextFrame_Err:
 
 End Sub
 
-Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer)
+Private Sub UpdateObjectGhost()
+        On Error GoTo UpdateObjectGhost_Err
 
-        '**************************************************************
-        'Author: Aaron Perkins
-        'Last Modify Date: 8/14/2007
-        'Last modified by: Juan Martín Sotuyo Dodero (Maraxus) ver ReyarB
-        'Renders everything to the viewport
-        '**************************************************************
+        Dim objectIndex As Long
+        Dim colorIndex  As Long
+
+100     drawObjectGhost = False
+
+102     If Not MapaCargado Then Exit Sub
+104     If FrmMain.cInsertarFunc(OBJECT_FUNC_INDEX).Value = False Then Exit Sub
+
+106     objectIndex = Val(FrmMain.cNumFunc(OBJECT_FUNC_INDEX).Text)
+
+108     If objectIndex < 1 Or objectIndex > NumOBJs Then Exit Sub
+110     If ObjData(objectIndex).grhindex <= 0 Then Exit Sub
+
+112     If objectGhostGrh.grhindex <> ObjData(objectIndex).grhindex Then
+114         Call InitGrh(objectGhostGrh, ObjData(objectIndex).grhindex)
+
+116         For colorIndex = 0 To 3
+118             objectGhostColors(colorIndex) = D3DColorARGB(OBJECT_GHOST_ALPHA, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX, COLOR_CHANNEL_MAX)
+120         Next colorIndex
+        End If
+
+122     objectGhostTileX = FrmMain.tX
+124     objectGhostTileY = FrmMain.tY
+126     drawObjectGhost = True
+
+        Exit Sub
+UpdateObjectGhost_Err:
+128     drawObjectGhost = False
+130     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.UpdateObjectGhost", Erl)
+
+132     Resume Next
+End Sub
+
+Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer)
         On Error GoTo RenderScreen_Err
 
         Dim Y                As Integer     'Keeps track of where on map we are
@@ -1444,6 +1483,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
         If VerCapa2 Then Call RenderLayer2Pass(minx, maxx, miny, maxy, minXOffset, minYOffset, PixelOffsetX, PixelOffsetY)
 
 192     ScreenY = minYOffset - TileBufferSize
+9300    Call UpdateObjectGhost
 
 194     For Y = miny To maxy
 196         ScreenX = minXOffset - TileBufferSize
@@ -1462,10 +1502,19 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                     'If MapData(X, y).Graphic(6).grhindex <> 1 Then
                     '    Call Draw_Grh(MapData(X, y).Graphic(6), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
                     'End If
+                    
                     'Object Layer **********************************
 210                 If .OBJInfo.objindex <> 0 And VerObjetos Then
 212                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
 
+                    End If
+
+9302                If drawObjectGhost Then
+9304                    If X = objectGhostTileX And y = objectGhostTileY Then
+9306                        Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE)
+9308                        Call Draw_Grh(objectGhostGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, objectGhostColors, False, X, y)
+9310                        Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1)
+                        End If
                     End If
 
                     '***********************************************
