@@ -234,11 +234,12 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 230             FrmMain.lListado(4).visible = Ver
 232             FrmMain.TiggerEspecial.visible = Ver
 
-234         Case 7 ' Particulas
+            Case 7 ' Particulas
 236             FrmMain.insertarParticula.visible = Ver
 238             FrmMain.numerodeparticula.visible = Ver
 240             FrmMain.quitarparticula.visible = Ver
 242             FrmMain.ListaParticulas.visible = Ver
+9200            FrmMain.txtParticleFilter.visible = Ver
 244             FrmMain.mnuVerParticulas.Checked = True
 
 246         Case 8 ' Luces

@@ -2069,6 +2069,16 @@ Begin VB.Form FrmMain
       TabIndex        =   4
       Top             =   1800
       Width           =   4395
+      Begin VB.TextBox txtParticleFilter 
+         BackColor       =   &H80000007&
+         ForeColor       =   &H80000005&
+         Height          =   285
+         Left            =   120
+         TabIndex        =   204
+         Top             =   3480
+         Visible         =   0   'False
+         Width           =   2055
+      End
       Begin WorldEditor.lvButtons_H cSeleccionarSuperficie 
          Height          =   735
          Left            =   2400
@@ -2235,12 +2245,12 @@ Begin VB.Form FrmMain
          EndProperty
          ForeColor       =   &H00FFFFFF&
          Height          =   285
-         Left            =   1680
+         Left            =   2280
          TabIndex        =   91
          Text            =   "0"
          Top             =   3480
          Visible         =   0   'False
-         Width           =   1335
+         Width           =   1935
       End
       Begin VB.PictureBox Picture5 
          Height          =   0
@@ -5564,7 +5574,90 @@ Function FileOpen(fileNum As Integer) As Boolean
 End Function
 
 Private Sub ListaParticulas_Click()
-100     FrmMain.numerodeparticula.Text = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
+
+        On Error GoTo ListaParticulas_Click_Err
+
+        Dim particleIndex As Long
+
+100     If ListaParticulas.ListIndex < 0 Then Exit Sub
+102     particleIndex = Val(ReadField(2, ListaParticulas.List(ListaParticulas.ListIndex), Asc("#")))
+104     numerodeparticula.Text = particleIndex
+106     Call ShowParticlePreview(particleIndex)
+        Exit Sub
+ListaParticulas_Click_Err:
+108     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ListaParticulas_Click", Erl)
+
+110     Resume Next
+
+End Sub
+
+Private Sub FillParticleList(ByVal filterText As String)
+
+        On Error GoTo FillParticleList_Err
+
+        Dim particleIndex As Long
+        Dim searchText    As String
+        Dim displayText   As String
+
+100     searchText = LCase$(Trim$(filterText))
+102     Call ListaParticulas.Clear
+
+104     For particleIndex = 1 To ParticulasTotales
+106         displayText = StreamData(particleIndex).Name & " - #" & particleIndex
+
+108         If LenB(searchText) = 0 Or InStr(1, LCase$(displayText), searchText, vbBinaryCompare) > 0 Then
+110             Call ListaParticulas.AddItem(displayText)
+            End If
+
+112     Next particleIndex
+
+        Exit Sub
+FillParticleList_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.FillParticleList", Erl)
+
+116     Resume Next
+
+End Sub
+
+Private Sub ShowParticlePreview(ByVal particleIndex As Long)
+
+        On Error GoTo ShowParticlePreview_Err
+
+100     If particleIndex < 1 Or particleIndex > ParticulasTotales Then Exit Sub
+102     If StreamData(particleIndex).NumGrhs < 1 Then Exit Sub
+104     Call Grh_Render_To_Hdc(picture1, StreamData(particleIndex).grh_list(1), 0, 0, False)
+
+        Exit Sub
+ShowParticlePreview_Err:
+106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ShowParticlePreview", Erl)
+
+108     Resume Next
+
+End Sub
+
+Private Sub txtParticleFilter_Change()
+
+        On Error GoTo txtParticleFilter_Change_Err
+
+100     Call FillParticleList(txtParticleFilter.Text)
+
+        Exit Sub
+txtParticleFilter_Change_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.txtParticleFilter_Change", Erl)
+
+104     Resume Next
+
+End Sub
+
+Private Sub txtParticleFilter_GotFocus()
+
+100     HotKeysAllow = False
+
+End Sub
+
+Private Sub txtParticleFilter_LostFocus()
+
+100     HotKeysAllow = True
 
 End Sub
 
