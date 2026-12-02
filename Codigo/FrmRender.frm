@@ -38,6 +38,7 @@ Begin VB.Form FrmRender
    End
    Begin VB.CommandButton cmdGrhSinUso 
       Caption         =   "GrhSinUso"
+      Enabled         =   0   'False
       BeginProperty Font 
          Name            =   "Arial"
          Size            =   9.75
@@ -50,6 +51,7 @@ Begin VB.Form FrmRender
       Height          =   360
       Left            =   9360
       TabIndex        =   48
+      ToolTipText     =   "Deshabilitado temporalmente."
       Top             =   8520
       Width           =   3045
    End
@@ -1540,6 +1542,9 @@ Private Sub ProcesarMapa(mapaNombre As String)
 End Sub
 
 Private Sub cmdGrhSinUso_Click()
+        ' Deshabilitado: congela el editor, pisa el mapa abierto y puede borrar graficos en uso de graficos.txt
+        Call MsgBox("Esta herramienta esta deshabilitada temporalmente.", vbExclamation, "GrhSinUso")
+        Exit Sub
 
         Dim mapaNumero As Integer
 
