@@ -2060,6 +2060,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 
 534             particulaindex = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
 536             FrmMain.numerodeparticula.Text = ReadField(2, FrmMain.ListaParticulas.List(FrmMain.ListaParticulas.ListIndex), Asc("#"))
+537             Call engine.RemoveParticleGhost
 538             General_Particle_Create CLng(particulaindex), tX, tY
 540             MapData(tX, tY).particle_Index = CLng(particulaindex)
 542             MapInfo.Changed = 1

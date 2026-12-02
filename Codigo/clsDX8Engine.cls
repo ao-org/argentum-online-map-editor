@@ -127,6 +127,13 @@ Private npcGhostTileX              As Integer
 Private npcGhostTileY              As Integer
 Private drawNpcGhost               As Boolean
 
+Private Const PARTICLE_GHOST_ID    As Long = -1
+
+Private particleGhostGroup         As Long
+Private particleGhostIndex         As Long
+Private particleGhostTileX         As Integer
+Private particleGhostTileY         As Integer
+
 Private Type Light
 
     active As Boolean 'Do we ignore this light?
@@ -1411,6 +1418,95 @@ Private Sub InitGhostColors()
 
 End Sub
 
+Private Sub UpdateParticleGhost()
+
+        On Error GoTo UpdateParticleGhost_Err
+
+        Dim particleIndex As Long
+        Dim tileX         As Integer
+        Dim tileY         As Integer
+
+100     If Not MapaCargado Then
+102         Call RemoveParticleGhost
+            Exit Sub
+        End If
+
+104     If FrmMain.insertarParticula.Value = False Then
+106         Call RemoveParticleGhost
+            Exit Sub
+        End If
+
+108     particleIndex = Val(FrmMain.numerodeparticula.Text)
+
+110     If particleIndex < 1 Or particleIndex > ParticulasTotales Then
+112         Call RemoveParticleGhost
+            Exit Sub
+        End If
+
+114     tileX = FrmMain.tX
+116     tileY = FrmMain.tY
+
+118     If tileX < XMinMapSize Or tileX > XMaxMapSize Or tileY < YMinMapSize Or tileY > YMaxMapSize Then
+120         Call RemoveParticleGhost
+            Exit Sub
+        End If
+
+        ' Mismo tile y misma particula: el fantasma sigue donde esta
+122     If particleGhostGroup <> 0 And particleIndex = particleGhostIndex And tileX = particleGhostTileX And tileY = particleGhostTileY Then
+124         If IsParticleGhostAlive() Then Exit Sub
+        End If
+
+126     Call RemoveParticleGhost
+
+        ' No se muestra sobre tiles que ya tienen particula
+128     If MapData(tileX, tileY).particle_group <> 0 Then Exit Sub
+
+130     particleGhostGroup = General_Particle_Create(particleIndex, tileX, tileY)
+132     If particleGhostGroup = 0 Then Exit Sub
+
+134     particle_group_list(particleGhostGroup).id = PARTICLE_GHOST_ID
+136     particleGhostIndex = particleIndex
+138     particleGhostTileX = tileX
+140     particleGhostTileY = tileY
+
+        Exit Sub
+UpdateParticleGhost_Err:
+142     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.UpdateParticleGhost", Erl)
+
+144     Resume Next
+
+End Sub
+
+Private Function IsParticleGhostAlive() As Boolean
+        On Error GoTo IsParticleGhostAlive_Err
+
+100     If particleGhostGroup = 0 Then Exit Function
+102     If Not Particle_Group_Check(particleGhostGroup) Then Exit Function
+104     IsParticleGhostAlive = (particle_group_list(particleGhostGroup).id = PARTICLE_GHOST_ID)
+
+        Exit Function
+IsParticleGhostAlive_Err:
+106     IsParticleGhostAlive = False
+
+End Function
+
+Public Sub RemoveParticleGhost()
+        On Error GoTo RemoveParticleGhost_Err
+
+100     If IsParticleGhostAlive() Then Call Particle_Group_Remove(particleGhostGroup)
+
+102     particleGhostGroup = 0
+104     particleGhostIndex = 0
+
+        Exit Sub
+RemoveParticleGhost_Err:
+106     particleGhostGroup = 0
+108     particleGhostIndex = 0
+110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RemoveParticleGhost", Erl)
+
+112     Resume Next
+
+End Sub
 Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer)
         On Error GoTo RenderScreen_Err
 
@@ -1562,6 +1658,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 192     ScreenY = minYOffset - TileBufferSize
 9300    Call UpdateObjectGhost
 9301    Call UpdateNpcGhost
+9303    Call UpdateParticleGhost
 
 194     For Y = miny To maxy
 196         ScreenX = minXOffset - TileBufferSize
