@@ -1672,6 +1672,9 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 
             End If
 
+            ' Vista previa del NPC u objeto del tile
+139         Call ShowTilePreview(tX, tY)
+
             ' Capas
 140         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Capa1: " & MapData(tX, tY).Graphic(1).grhindex & " - Capa2: " & MapData(tX, tY).Graphic(2).grhindex & " - Capa3: " _
                     & MapData(tX, tY).Graphic(3).grhindex & " - Capa4: " & MapData(tX, tY).Graphic(4).grhindex & " - Capa5: " & MapData(tX, tY).Graphic(5).grhindex
@@ -2131,6 +2134,55 @@ ClickEdit_Err:
 600     Resume Next
 
 End Sub
+
+Private Sub ShowTilePreview(ByVal tileX As Integer, ByVal tileY As Integer)
+        On Error GoTo ShowTilePreview_Err
+
+        Dim npcIndex   As Long
+        Dim objIndex   As Long
+        Dim previewGrh As Long
+
+100     npcIndex = MapData(tileX, tileY).npcIndex
+102     objIndex = MapData(tileX, tileY).objInfo.objIndex
+
+104     If npcIndex > 0 Then previewGrh = GetNpcBodyPreviewGrh(npcIndex)
+
+106     If previewGrh = 0 And objIndex > 0 And objIndex <= NumOBJs Then
+108         previewGrh = ObjData(objIndex).grhindex
+        End If
+
+110     If previewGrh > 0 Then Call GrhRenderToHdcFit(FrmMain.picture1, previewGrh)
+
+        Exit Sub
+ShowTilePreview_Err:
+112     Call RegistrarError(Err.Number, Err.Description, "modEdicion.ShowTilePreview", Erl)
+
+114     Resume Next
+End Sub
+
+Private Function GetNpcBodyPreviewGrh(ByVal npcIndex As Long) As Long
+        On Error GoTo GetNpcBodyPreviewGrh_Err
+
+        Dim bodyIndex As Long
+        Dim heading   As Long
+
+100     If npcIndex > UBound(NpcData) Then Exit Function
+
+102     bodyIndex = ObtenerBodyNpcVisual(npcIndex)
+104     If bodyIndex < 1 Or bodyIndex > UBound(BodyData) Then Exit Function
+
+106     heading = NpcData(npcIndex).heading
+108     If heading < LBound(BodyData(bodyIndex).Walk) Or heading > UBound(BodyData(bodyIndex).Walk) Then
+110         heading = LBound(BodyData(bodyIndex).Walk)
+        End If
+
+112     GetNpcBodyPreviewGrh = BodyData(bodyIndex).Walk(heading).grhindex
+
+        Exit Function
+GetNpcBodyPreviewGrh_Err:
+114     GetNpcBodyPreviewGrh = 0
+116     Call RegistrarError(Err.Number, Err.Description, "modEdicion.GetNpcBodyPreviewGrh", Erl)
+End Function
 
 Private Function NpcTieneHeadRender(ByVal npcIdx As Integer) As Boolean
 
