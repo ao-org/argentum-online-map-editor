@@ -7300,12 +7300,13 @@ Private Sub Form_Load()
         On Error GoTo Form_Load_Err
 
 100     Call FixUtf8Captions
-102     Me.Caption = "WorldEditor DX8 Para AO20"
+102     Me.Caption = "WorldEditor DX8"
+104     Me.WindowState = vbMaximized
         Exit Sub
 Form_Load_Err:
-104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_Load", Erl)
+106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_Load", Erl)
 
-106     Resume Next
+108     Resume Next
 
 End Sub
 
