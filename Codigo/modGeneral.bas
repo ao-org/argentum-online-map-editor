@@ -26,6 +26,7 @@ Attribute VB_Name = "modGeneral"
 ' @version 0.4.11
 ' @date 20061015
 Option Explicit
+Private Const STARTUP_MAP_RELATIVE_PATH As String = "\..\Recursos\Mapas\Mapa1.csm"
 
 Public Type typDevMODE
 
@@ -1128,6 +1129,14 @@ Public Sub Main()
 216     FrmMain.Show
 218     modMapIO.NuevoMapa
 220     DoEvents
+
+9100    If FileExist(App.Path & STARTUP_MAP_RELATIVE_PATH, vbArchive) Then
+9102        FrmMain.Dialog.FileName = App.Path & STARTUP_MAP_RELATIVE_PATH
+9104        Call modMapIO.AbrirMapa(FrmMain.Dialog.FileName)
+9106        FrmMain.mnuReAbrirMapa.Enabled = True
+9108        EngineRun = True
+9110        DoEvents
+        End If
 
 222     With MainDestRect
 224         .Left = (TilePixelWidth * TileBufferSize) - TilePixelWidth
