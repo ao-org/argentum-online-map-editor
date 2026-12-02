@@ -201,6 +201,8 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 192             FrmMain.cAgregarFuncalAzar(Numero - 3).visible = Ver
 194             FrmMain.lCantFunc(Numero - 3).visible = Ver
 196             FrmMain.cCantFunc(Numero - 3).visible = Ver
+9402            FrmMain.cMoverNpc.visible = Ver
+9404            If Not Ver Then Call CancelNpcMove
 
 198         Case 4 ' NPCs Hostiles
 

@@ -1365,9 +1365,13 @@ Private Sub UpdateNpcGhost()
 100     drawNpcGhost = False
 
 102     If Not MapaCargado Then Exit Sub
-104     If FrmMain.cInsertarFunc(NPC_FUNC_INDEX).Value = False Then Exit Sub
-
-106     npcIndex = Val(FrmMain.cNumFunc(NPC_FUNC_INDEX).Text)
+104     If MovingNpcIndex > 0 Then
+105         npcIndex = MovingNpcIndex
+        ElseIf FrmMain.cInsertarFunc(NPC_FUNC_INDEX).Value = True Then
+106         npcIndex = Val(FrmMain.cNumFunc(NPC_FUNC_INDEX).Text)
+        Else
+107         Exit Sub
+        End If
 108     If npcIndex < 1 Or npcIndex > NumNPCs Then Exit Sub
 
 110     If npcIndex <> npcGhostIndex Then

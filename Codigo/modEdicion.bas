@@ -28,6 +28,10 @@ Attribute VB_Name = "modEdicion"
 ' @date 20061016
 Option Explicit
 
+Public MovingNpcIndex   As Integer
+Public MovingNpcOriginX As Byte
+Public MovingNpcOriginY As Byte
+
 Public PRect       As RECT
 
 Public CopyRect    As RECT
@@ -1937,7 +1941,9 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
             End If
 
             '************** Place NPC
-410         If FrmMain.cInsertarFunc(0).value = True Then
+409         If FrmMain.cMoverNpc.Value = True Then
+9400            Call HandleNpcMoveClick(tX, tY, Deshacer)
+410         ElseIf FrmMain.cInsertarFunc(0).Value = True Then
 412             If FrmMain.cNumFunc(0).Text > 0 Then
 414                 npcIndex = FrmMain.cNumFunc(0).Text
 
@@ -2132,6 +2138,76 @@ ClickEdit_Err:
 598     Call RegistrarError(Err.Number, Err.Description, "modEdicion.ClickEdit", Erl)
 
 600     Resume Next
+
+End Sub
+
+Private Sub HandleNpcMoveClick(ByVal tileX As Byte, ByVal tileY As Byte, ByVal saveUndo As Boolean)
+
+        On Error GoTo HandleNpcMoveClick_Err
+
+100     If MovingNpcIndex = 0 Then
+            ' Levantar: solo si hay un NPC en el tile
+102         If MapData(tileX, tileY).npcIndex <= 0 Then Exit Sub
+
+104         If saveUndo Then modEdicion.Deshacer_Add "Mover NPC" ' Hago deshacer
+106         MovingNpcIndex = MapData(tileX, tileY).npcIndex
+108         MovingNpcOriginX = tileX
+110         MovingNpcOriginY = tileY
+112         MapData(tileX, tileY).npcIndex = 0
+114         Call EraseChar(MapData(tileX, tileY).CharIndex)
+116         MapInfo.Changed = 1
+118         FrmMain.StatTxt.Text = "NPC " & MovingNpcIndex & " levantado. Hace clic en un tile libre para soltarlo."
+        Else
+            ' Soltar: solo en un tile sin NPC
+120         If MapData(tileX, tileY).npcIndex > 0 Then Exit Sub
+
+122         Call PlaceNpcAt(MovingNpcIndex, tileX, tileY)
+124         FrmMain.StatTxt.Text = "NPC " & MovingNpcIndex & " movido a " & tileX & "," & tileY
+126         MovingNpcIndex = 0
+        End If
+
+        Exit Sub
+HandleNpcMoveClick_Err:
+128     Call RegistrarError(Err.Number, Err.Description, "modEdicion.HandleNpcMoveClick", Erl)
+
+130     Resume Next
+
+End Sub
+
+Public Sub CancelNpcMove()
+        On Error GoTo CancelNpcMove_Err
+
+100     If MovingNpcIndex = 0 Then Exit Sub
+
+102     Call PlaceNpcAt(MovingNpcIndex, MovingNpcOriginX, MovingNpcOriginY)
+104     MovingNpcIndex = 0
+
+        Exit Sub
+CancelNpcMove_Err:
+106     MovingNpcIndex = 0
+108     Call RegistrarError(Err.Number, Err.Description, "modEdicion.CancelNpcMove", Erl)
+
+End Sub
+
+Private Sub PlaceNpcAt(ByVal npcIndex As Integer, ByVal tileX As Byte, ByVal tileY As Byte)
+        On Error GoTo PlaceNpcAt_Err
+
+        Dim bodyIndex  As Integer
+        Dim headIndex  As Integer
+        Dim npcHeading As Byte
+
+100     bodyIndex = ObtenerBodyNpcVisual(npcIndex)
+102     headIndex = NpcData(npcIndex).head
+104     npcHeading = NpcData(npcIndex).heading
+106     Call MakeChar(NextOpenChar(), bodyIndex, headIndex, npcHeading, tileX, tileY)
+108     MapData(tileX, tileY).npcIndex = npcIndex
+110     MapInfo.Changed = 1
+
+        Exit Sub
+PlaceNpcAt_Err:
+112     Call RegistrarError(Err.Number, Err.Description, "modEdicion.PlaceNpcAt", Erl)
+
+114     Resume Next
 
 End Sub
 

@@ -2087,7 +2087,7 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   1815
          _ExtentX        =   3201
-         _ExtentY        =   1508
+         _ExtentY        =   1296
          Caption         =   "&Insertar Grafico"
          CapAlign        =   2
          BackStyle       =   2
@@ -2361,15 +2361,15 @@ Begin VB.Form FrmMain
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H cInsertarFunc 
-         Height          =   735
+         Height          =   375
          Index           =   0
          Left            =   2400
          TabIndex        =   54
-         Top             =   3480
+         Top             =   3840
          Visible         =   0   'False
          Width           =   1815
          _ExtentX        =   3201
-         _ExtentY        =   1296
+         _ExtentY        =   661
          Caption         =   "&Insertar NPC's"
          CapAlign        =   2
          BackStyle       =   2
@@ -3433,6 +3433,32 @@ Begin VB.Form FrmMain
          Top             =   0
          Visible         =   0   'False
          Width           =   4335
+      End
+      Begin WorldEditor.lvButtons_H cMoverNpc 
+         Height          =   375
+         Left            =   2200
+         TabIndex        =   205
+         Top             =   3480
+         Visible         =   0   'False
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "&Mover NPC's"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   1
+         Value           =   0   'False
+         cBack           =   -2147483633
       End
       Begin VB.Label Label8 
          BackStyle       =   0  'Transparent
@@ -4784,6 +4810,8 @@ Private shlFolder As Shell32.folder
 Private Const OBJ_FUNC_INDEX As Integer = 2
 
 Private Const OBJ_LIST_INDEX As Integer = 3
+
+Private Const NPC_FUNC_INDEX As Integer = 0
 
 Private suppressObjectFilterChange As Boolean
 
@@ -6780,11 +6808,6 @@ End Sub
 Private Sub cInsertarFunc_Click(index As Integer)
 
         On Error GoTo cInsertarFunc_Click_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
 100     If cInsertarFunc(index).value = True Then
 102         cQuitarFunc(index).Enabled = False
 104         cAgregarFuncalAzar(index).Enabled = False
@@ -6808,14 +6831,31 @@ cInsertarFunc_Click_Err:
 
 End Sub
 
+Private Sub cMoverNpc_Click()
+
+        On Error GoTo cMoverNpc_Click_Err
+
+100     If cMoverNpc.Value = True Then
+102         cInsertarFunc(NPC_FUNC_INDEX).Enabled = False
+104         cQuitarFunc(NPC_FUNC_INDEX).Enabled = False
+106         StatTxt.Text = "Mover NPC: hace clic en un NPC del mapa para levantarlo."
+        Else
+108         Call CancelNpcMove
+110         cInsertarFunc(NPC_FUNC_INDEX).Enabled = True
+112         cQuitarFunc(NPC_FUNC_INDEX).Enabled = True
+        End If
+
+        Exit Sub
+cMoverNpc_Click_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cMoverNpc_Click", Erl)
+
+116     Resume Next
+
+End Sub
+
 Private Sub cInsertarTrans_Click()
 
         On Error GoTo cInsertarTrans_Click_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 22/05/06
-        '*************************************************
 100     If cInsertarTrans.value = True Then
 102         cQuitarTrans.Enabled = False
 104         Call modPaneles.EstSelectPanel(1, True)
