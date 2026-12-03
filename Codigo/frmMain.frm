@@ -4643,7 +4643,6 @@ Private Declare Function SendMessage Lib "user32" Alias "SendMessageA" (ByVal hW
 
 Private Const WM_CLOSE = &H10
 
-'MOTOR DX8 POR LADDER
 Private Declare Function ShellExecute _
                 Lib "shell32.dll" _
                 Alias "ShellExecuteA" (ByVal hWnd As Long, _
@@ -5875,10 +5874,15 @@ Dibujarmini_Click_Err:
 End Sub
 
 Private Sub Form_KeyDown(KeyCode As Integer, Shift As Integer)
-
         On Error GoTo Form_KeyDown_Err
         Dim NpcSeleccionadoIndex As Integer
         Dim BloquearAjusteOffset As Boolean
+
+9650    If KeyCode = vbKeyEscape And PasteModeActive Then
+9652        Call EndPasteMode
+9654        KeyCode = 0
+            Exit Sub
+        End If
 
         '    If KeyCode = vbKeySpace Then
         '        If FrmBloques.Visible = True Then
@@ -8237,11 +8241,6 @@ mnuObjetos_Click_Err:
 End Sub
 
 Private Sub mnuOptimizar_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 22/09/06
-        '*************************************************
         On Error GoTo mnuOptimizar_Click_Err
 
 100     frmOptimizar.Show
@@ -8254,22 +8253,9 @@ mnuOptimizar_Click_Err:
 End Sub
 
 Private Sub mnuPegar_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        'Modificado: 2025-06-16 por JBrayer (prevencin errores grhindex 0)
-        '*************************************************
         On Error GoTo mnuPegar_Click_Err
 
-100     Call modEdicion.Deshacer_Add("Pegar Seleccin")
-        ' Antes de pegar, nos aseguramos de que los grficos estn cargados
-102     Call CargarGrhDelSector(SeleccionIX, SeleccionFX, SeleccionIY, SeleccionFY)
-104     If SeleccionClipboardSoloCapas() Then
-106         Call PegarSeleccionCapas(&HF)
-        Else
-108         Call PegarSeleccion
-        End If
+100     Call BeginPasteMode
         Exit Sub
 mnuPegar_Click_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuPegar_Click", Erl)
@@ -8279,11 +8265,6 @@ mnuPegar_Click_Err:
 End Sub
 
 Private Sub mnuQBloquear_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuQBloquear_Click_Err
 
 100     modPaneles.VerFuncion 2, False
@@ -9307,6 +9288,15 @@ Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single,
 102     MouseX = X
 103     MouseY = Y
 104     Call ConvertCPtoTP(MouseX, MouseY, tX, tY)
+
+9640    If PasteModeActive Then
+9642        If Button = vbLeftButton Then
+9644            Call ConfirmPasteAt(tX, tY)
+9646        ElseIf Button = vbRightButton Then
+9648            Call EndPasteMode
+            End If
+            Exit Sub
+        End If
 
         'If Shift = 1 And Button = 2 Then PegarSeleccion tX, tY: Exit Sub
 106     If Shift = 1 And Button = 1 Then

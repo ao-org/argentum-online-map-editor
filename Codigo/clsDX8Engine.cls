@@ -140,6 +140,14 @@ Private infoTileScreenX            As Long
 Private infoTileScreenY            As Long
 Private drawInfoTile               As Boolean
 
+Private pasteGhostActive           As Boolean
+Private pasteGhostTileX            As Integer
+Private pasteGhostTileY            As Integer
+Private pasteGhostWidth            As Integer
+Private pasteGhostHeight           As Integer
+Private pasteGhostLayerMask        As Byte
+Private pasteGhostIncludeObjects   As Boolean
+
 Private Type Light
     active As Boolean 'Do we ignore this light?
     id As Long
@@ -1517,6 +1525,80 @@ RemoveParticleGhost_Err:
 112     Resume Next
 
 End Sub
+
+Private Sub UpdatePasteGhost()
+
+        On Error GoTo UpdatePasteGhost_Err
+
+100     pasteGhostActive = False
+102     If Not PasteModeActive Then Exit Sub
+
+104     pasteGhostWidth = SeleccionAncho
+106     pasteGhostHeight = SeleccionAlto
+108     If pasteGhostWidth < 1 Or pasteGhostHeight < 1 Then Exit Sub
+
+110     pasteGhostTileX = FrmMain.tX
+112     pasteGhostTileY = FrmMain.tY
+114     pasteGhostLayerMask = GetPasteLayerMask()
+116     pasteGhostIncludeObjects = PasteIncludesObjects()
+
+118     If objectGhostColors(0) = 0 Then Call InitGhostColors
+120     pasteGhostActive = True
+
+        Exit Sub
+UpdatePasteGhost_Err:
+122     pasteGhostActive = False
+124     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.UpdatePasteGhost", Erl)
+
+End Sub
+
+Private Sub DrawPasteGhostTile(ByVal mapX As Integer, ByVal mapY As Integer, ByVal screenX As Integer, ByVal screenY As Integer)
+
+        On Error GoTo DrawPasteGhostTile_Err
+
+        Dim offsetX    As Integer
+        Dim offsetY    As Integer
+        Dim layerIndex As Integer
+
+100     offsetX = mapX - pasteGhostTileX
+102     offsetY = mapY - pasteGhostTileY
+104     If offsetX < 0 Or offsetY < 0 Or offsetX >= pasteGhostWidth Or offsetY >= pasteGhostHeight Then Exit Sub
+
+106     Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE)
+
+108     For layerIndex = 1 To MAP_LAYER_COUNT
+110         If (pasteGhostLayerMask And (2 ^ (layerIndex - 1))) <> 0 Then
+112             If IsGrhDrawable(SeleccionMap(offsetX, offsetY).Graphic(layerIndex).grhIndex) Then
+114                 Call Draw_Grh(SeleccionMap(offsetX, offsetY).Graphic(layerIndex), screenX, screenY, 1, 1, objectGhostColors, False, mapX, mapY)
+                End If
+            End If
+116     Next layerIndex
+
+118     If pasteGhostIncludeObjects Then
+120         If SeleccionMap(offsetX, offsetY).objInfo.objindex <> 0 Then
+122             If IsGrhDrawable(SeleccionMap(offsetX, offsetY).objGrh.grhIndex) Then
+124                 Call Draw_Grh(SeleccionMap(offsetX, offsetY).objGrh, screenX, screenY, 1, 1, objectGhostColors, False, mapX, mapY)
+                End If
+            End If
+        End If
+
+126     Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1)
+
+        Exit Sub
+DrawPasteGhostTile_Err:
+128     Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1)
+130     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.DrawPasteGhostTile", Erl)
+
+End Sub
+
+Private Function IsGrhDrawable(ByVal grhIndex As Long) As Boolean
+
+100     If grhIndex <= 0 Then Exit Function
+102     If grhIndex > UBound(GrhData) Then Exit Function
+104     IsGrhDrawable = (GrhData(grhIndex).NumFrames > 0)
+
+End Function
+
 Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffsetX As Integer, ByVal PixelOffsetY As Integer)
         On Error GoTo RenderScreen_Err
 
@@ -1670,6 +1752,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 9301    Call UpdateNpcGhost
 9303    Call UpdateParticleGhost
 9305    drawInfoTile = False
+9307    Call UpdatePasteGhost
 
 194     For Y = miny To maxy
 196         ScreenX = minXOffset - TileBufferSize
@@ -1708,6 +1791,8 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 9328                    infoTileScreenY = PixelOffsetYTemp
 9330                    drawInfoTile = True
                     End If
+
+9332                If pasteGhostActive Then Call DrawPasteGhostTile(X, Y, PixelOffsetXTemp, PixelOffsetYTemp)
 
 9312                If drawNpcGhost Then
 9314                    If X = npcGhostTileX And y = npcGhostTileY Then

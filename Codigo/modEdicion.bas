@@ -1569,6 +1569,8 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 
         End If
 
+9630    If PasteModeActive Then Exit Sub
+
         'Right
 110     If Button = vbRightButton Then
 9600        InfoTileX = tX

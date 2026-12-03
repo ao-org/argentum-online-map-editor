@@ -40,6 +40,13 @@ Private Declare Function DeleteObject Lib "gdi32" (ByVal hObject As Long) As Lon
 
 Private mSeleccionCapasCopiadas As Byte
 Private mSeleccionClipboardSoloCapas As Boolean
+Private mCopyObjects            As Boolean
+Private mCopyBlocks             As Boolean
+Private mCopyTriggers           As Boolean
+
+Public PasteModeActive          As Boolean
+
+Private Const ALL_MAP_LAYERS_MASK As Byte = &H1F ' Capas 1 a 5
 
 Public BodyData()     As BodyData
 
@@ -1231,18 +1238,17 @@ CopiarSeleccionGrupoCapas_Err:
 End Sub
 
 Public Sub PegarSeleccionCapas(ByVal MascaraCapas As Byte)
-
         On Error GoTo PegarSeleccionCapas_Err
 
         If MascaraCapas = 0 Then Exit Sub
         If Not SeleccionTieneClipboard() Then Exit Sub
         MascaraCapas = MascaraCapas And mSeleccionCapasCopiadas
-        If MascaraCapas = 0 Then Exit Sub
+        If MascaraCapas = 0 And Not mCopyObjects And Not mCopyBlocks And Not mCopyTriggers Then Exit Sub
         If SobreX = 0 Or SobreY = 0 Then Exit Sub
 
-        Dim X As Integer
-        Dim Y As Integer
-        Dim Capa As Byte
+        Dim X     As Integer
+        Dim Y     As Integer
+        Dim Capa  As Byte
         Dim DestX As Integer
         Dim DestY As Integer
 
@@ -1257,23 +1263,24 @@ Public Sub PegarSeleccionCapas(ByVal MascaraCapas As Byte)
 114             DestX = SobreX + X
 116             DestY = SobreY + Y
 
-118             If DestY > 100 Then Exit For
-120             If DestX > 100 Then Exit For
+118             If DestY > YMaxMapSize Then Exit For
+120             If DestX > XMaxMapSize Then Exit For
 
 122             DeSeleccionMap(X, Y) = MapData(DestX, DestY)
 
-124             For Capa = 1 To 4
+124             For Capa = 1 To MAP_LAYER_COUNT
 126                 If (MascaraCapas And (2 ^ (Capa - 1))) <> 0 Then
 128                     MapData(DestX, DestY).Graphic(Capa) = SeleccionMap(X, Y).Graphic(Capa)
                     End If
                 Next Capa
 
-130             MapData(DestX, DestY).Blocked = SeleccionMap(X, Y).Blocked
-132             MapData(DestX, DestY).Trigger = SeleccionMap(X, Y).Trigger
-134             If MapData(DestX, DestY).CharIndex > 0 Then
-136                 Call EraseChar(MapData(DestX, DestY).CharIndex)
+130             If mCopyBlocks Then MapData(DestX, DestY).blocked = SeleccionMap(X, Y).blocked
+132             If mCopyTriggers Then MapData(DestX, DestY).trigger = SeleccionMap(X, Y).trigger
+
+134             If mCopyObjects Then
+136                 MapData(DestX, DestY).objInfo = SeleccionMap(X, Y).objInfo
+138                 MapData(DestX, DestY).objGrh = SeleccionMap(X, Y).objGrh
                 End If
-138             MapData(DestX, DestY).npcIndex = 0
             Next Y
         Next X
 
@@ -1288,18 +1295,80 @@ PegarSeleccionCapas_Err:
 148     Resume Next
 
 End Sub
+
+Private Function GetVisibleLayersMask() As Byte
+
+        Dim layerIndex As Integer
+        Dim layerMask  As Byte
+
+100     For layerIndex = 1 To MAP_LAYER_COUNT
+102         If FrmMain.mnuVerCapa(layerIndex).Checked Then layerMask = layerMask Or (2 ^ (layerIndex - 1))
+104     Next layerIndex
+
+106     GetVisibleLayersMask = layerMask
+
+End Function
+
+Public Function GetPasteLayerMask() As Byte
+
+100     GetPasteLayerMask = mSeleccionCapasCopiadas
+
+End Function
+
+Public Function PasteIncludesObjects() As Boolean
+
+100     PasteIncludesObjects = mCopyObjects
+
+End Function
+
+Public Sub BeginPasteMode()
+
+        On Error GoTo BeginPasteMode_Err
+
+100     If Not SeleccionTieneClipboard() Then Exit Sub
+102     PasteModeActive = True
+104     FrmMain.StatTxt.Text = "Modo pegado: clic izquierdo para pegar, Esc o clic derecho para salir."
+
+        Exit Sub
+BeginPasteMode_Err:
+106     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.BeginPasteMode", Erl)
+
+End Sub
+
+Public Sub EndPasteMode()
+
+100     If Not PasteModeActive Then Exit Sub
+102     PasteModeActive = False
+104     FrmMain.StatTxt.Text = "Modo pegado terminado."
+
+End Sub
+
+Public Sub ConfirmPasteAt(ByVal tileX As Integer, ByVal tileY As Integer)
+
+        On Error GoTo ConfirmPasteAt_Err
+
+100     If Not PasteModeActive Then Exit Sub
+102     If tileX < XMinMapSize Or tileX > XMaxMapSize Or tileY < YMinMapSize Or tileY > YMaxMapSize Then Exit Sub
+
+        ' El pegado usa SobreX/SobreY: se fijan al tile exacto del mouse
+104     SobreX = tileX
+106     SobreY = tileY
+
+108     Call modEdicion.Deshacer_Add("Pegar Seleccion")
+110     Call FrmMain.CargarGrhDelSector(SeleccionIX, SeleccionFX, SeleccionIY, SeleccionFY)
+112     Call PegarSeleccionCapas(ALL_MAP_LAYERS_MASK)
+
+        Exit Sub
+ConfirmPasteAt_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.ConfirmPasteAt", Erl)
+
+116     Resume Next
+
+End Sub
+
 Public Sub AccionSeleccion()
 100     Call SetWorkingState(True, "Procesando seleccion... interfaz bloqueada temporalmente.")
-        ' ClickEdit usa Working como guarda para ignorar entradas externas.
-        ' AccionSeleccion se ejecuta de forma sincrónica, sin DoEvents, por lo
-        ' que no hay reentrada de UI durante el recorrido y necesita permitir
-        ' estas ediciones programáticas sin cambiar la firma de ClickEdit.
         Working = False
-
-        '*************************************************
-        'Author: Loopzera
-        'Last modified: 21/11/07
-        '*************************************************
         On Error Resume Next
 
         Dim X As Integer
@@ -1501,9 +1570,11 @@ Public Sub CopiarSeleccion()
 118     Next X
 
         'MapInfo.Changed = 1
-        ' Aseguramos que los gráficos de la selección estén cargados
-120     mSeleccionCapasCopiadas = &HF
-122     mSeleccionClipboardSoloCapas = False
+120     mSeleccionCapasCopiadas = GetVisibleLayersMask()
+122     mSeleccionClipboardSoloCapas = True
+9700    mCopyObjects = FrmMain.mnuVerObjetos.Checked
+9702    mCopyBlocks = FrmMain.mnuVerBloqueos.Checked
+9704    mCopyTriggers = FrmMain.mnuVerTriggers.Checked
 124     Call FrmMain.CargarGrhDelSector(SeleccionIX, SeleccionIX + SeleccionAncho - 1, SeleccionIY, SeleccionIY + SeleccionAlto - 1)
         Exit Sub
 CopiarSeleccion_Err:
@@ -1514,14 +1585,6 @@ CopiarSeleccion_Err:
 End Sub
 
 Public Sub GenerarVista()
-
-        '*************************************************
-        'Author: Loopzer
-        'Last modified: 21/11/07
-        '*************************************************
-        ' hacer una llamada a un seter o geter , es mas lento q una variable
-        ' con esto hacemos q no este preguntando a el objeto cadavez
-        ' q dibuja , Render mas rapido ;)
         On Error GoTo GenerarVista_Err
 
 100     VerBlockeados = FrmMain.cVerBloqueos.value
