@@ -608,10 +608,11 @@ Public Function Save_Map_Data(ByVal MapRoute As String) As Boolean
         Dim i            As Integer
         Dim j            As Integer
 
-100     cur$ = General_Field_Read(i, MapRoute, ".")
-102     MapRoute = General_Field_Read(1, cur$, ".")
-104     MapRoute = MapRoute & ".csm"
-
+        ' Sacar la extension solo si esta al final (la ruta puede tener ".." o puntos en carpetas)
+100     If LCase$(Right$(MapRoute, Len(MAP_FILE_EXTENSION))) = MAP_FILE_EXTENSION Then
+102         MapRoute = Left$(MapRoute, Len(MapRoute) - Len(MAP_FILE_EXTENSION))
+        End If
+104     MapRoute = MapRoute & MAP_FILE_EXTENSION
 106     Call establecerVariables
 
 108     For j = 1 To 100

@@ -31,17 +31,9 @@ Option Explicit
 
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
-''
-' Obtener el tamaño de un archivo
-'
-' @param FileName Especifica el path del archivo
-' @return   Nos devuelve el tamaño
-Public Function FileSize(ByVal filename As String) As Long
+Private Const MAP_FILE_EXTENSION As String = ".csm"
 
-        '*************************************************
-        'Author: Unkwown
-        'Last modified: 20/05/06
-        '*************************************************
+Public Function FileSize(ByVal FileName As String) As Long
         On Error GoTo FalloFile
 
         Dim nFileNum  As Integer
