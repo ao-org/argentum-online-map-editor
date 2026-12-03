@@ -1453,11 +1453,6 @@ End Sub
 ' @param tX Especifica la posicion X en el mapa
 ' @param tY Espeficica la posicion Y en el mapa
 Sub DobleClick(tX As Integer, tY As Integer)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
         ' Selecciones
         On Error GoTo DobleClick_Err
 
@@ -1473,13 +1468,7 @@ Sub DobleClick(tX As Integer, tY As Integer)
 110     tTrans = MapData(tX, tY).TileExit
 
 112     If tTrans.Map > 0 Then
-114         If MapInfo.Changed = 1 Then
-116             If MsgBox("Quieres cambiar de mapa? El " & FrmMain.MapPest(4).Caption & MSGMod, vbExclamation + vbYesNo) = vbYes Then
-118                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-                End If
-
-            End If
+114         If Not ConfirmSaveCurrentMap(PATH_Save & FrmMain.MapPest(4).Caption) Then Exit Sub
 
 120         If LenB(FrmMain.Dialog.filename) <> 0 Then
 122             If FileExist(PATH_Save & NameMap_Save & tTrans.Map & ".csm", vbArchive) = True Then

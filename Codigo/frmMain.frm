@@ -4727,13 +4727,7 @@ Private Sub abrirmapn_Click()
 100     Mapa = Val(InputBox("Ingrese el numero de mapa qe desea abrir."))
 
 102     If Mapa <> 0 Then
-104         If MapInfo.Changed = 1 Then
-106             If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-108                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-                End If
-
-            End If
+104         If Not ConfirmSaveCurrentMap(PATH_Save & FrmMain.MapPest(4).Caption) Then Exit Sub
 
 110         Dialog.filename = PATH_Save & NameMap_Save & Mapa & ".csm"
 
@@ -6438,7 +6432,7 @@ Private Sub mnuAbrirMapaLong_Click()
         On Error GoTo ErrHandler
 
 102     FormatoIAO = False
-104     DeseaGuardarMapa Dialog.filename
+104     If Not DeseaGuardarMapa(Dialog.FileName) Then Exit Sub
 106     ObtenerNombreArchivo False
 
 108     If Len(Dialog.filename) < 3 Then Exit Sub
@@ -7501,19 +7495,14 @@ Private Sub MapPest_Click(index As Integer)
 
         Dim Mapa As Integer
 
+        ' Preguntar antes de tocar nada del mapa actual
+139     If Not ConfirmSaveCurrentMap(PATH_Save & FrmMain.MapPest(4).Caption) Then Exit Sub
+
 140     Mapa = index + NumMap_Save - 4
 142     MapaActual = Mapa
 144     Call cmdNombreAuto_Click
 146     Form3.Label5.Caption = MapaActual
 148     Label16.Caption = MapaActual
-
-150     If MapInfo.Changed = 1 Then
-152         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-154             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-            End If
-
-        End If
 
 156     Dialog.filename = PATH_Save & NameMap_Save & Mapa & ".csm"
 
@@ -7563,15 +7552,11 @@ minimapSave_Click_Err:
 End Sub
 
 Private Sub mnuAbrirMapa_Click()
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
 100     Dialog.CancelError = True
 
         On Error GoTo ErrHandler
 
-102     DeseaGuardarMapa Dialog.filename
+102     If Not DeseaGuardarMapa(Dialog.FileName) Then Exit Sub
 104     ObtenerNombreArchivo False
 
 106     If Len(Dialog.filename) < 3 Then Exit Sub
@@ -7591,11 +7576,6 @@ ErrHandler:
 End Sub
 
 Private Sub mnuacercade_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuacercade_Click_Err
 
 100     frmAbout.Show
@@ -7608,11 +7588,6 @@ mnuacercade_Click_Err:
 End Sub
 
 Private Sub mnuAutoCapturarTranslados_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 28/05/06
-        '*************************************************
         On Error GoTo mnuAutoCapturarTranslados_Click_Err
 
 100     mnuAutoCapturarTranslados.Checked = (mnuAutoCapturarTranslados.Checked = False)
@@ -7625,11 +7600,6 @@ mnuAutoCapturarTranslados_Click_Err:
 End Sub
 
 Private Sub mnuAutoCapturarSuperficie_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 28/05/06
-        '*************************************************
         On Error GoTo mnuAutoCapturarSuperficie_Click_Err
 
 100     mnuAutoCapturarSuperficie.Checked = (mnuAutoCapturarSuperficie.Checked = False)
@@ -8167,10 +8137,6 @@ mnuNPCs_Click_Err:
 End Sub
 
 'Private Sub mnuNPCsHostiles_Click()
-'*************************************************
-'Author: ^[GS]^
-'Last modified: 20/05/06
-'*************************************************
 'Dim i As Byte
 'For i = 0 To 6
 '    If i <> 4 Then
@@ -8180,17 +8146,13 @@ End Sub
 'Next
 'modPaneles.VerFuncion 4, True
 'End Sub
-Private Sub mnuNuevoMapa_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
+Private Sub mnuNuevoMapa_Click()
         On Error GoTo mnuNuevoMapa_Click_Err
 
         Dim loopc As Integer
 
-100     DeseaGuardarMapa Dialog.filename
+100     If Not DeseaGuardarMapa(Dialog.FileName) Then Exit Sub
 
 102     For loopc = 0 To FrmMain.MapPest.Count
 104         FrmMain.MapPest(loopc).visible = False
@@ -8471,11 +8433,6 @@ End Sub
 'Call modEdicion.Quitar_NPCs(True)
 'End Sub
 Private Sub mnuQuitarObjetos_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuQuitarObjetos_Click_Err
 
 100     Call modEdicion.Quitar_Objetos
@@ -8488,11 +8445,6 @@ mnuQuitarObjetos_Click_Err:
 End Sub
 
 Private Sub mnuQuitarSuperficieBordes_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuQuitarSuperficieBordes_Click_Err
 
 100     Call modEdicion.Quitar_Bordes
@@ -8505,11 +8457,6 @@ mnuQuitarSuperficieBordes_Click_Err:
 End Sub
 
 Private Sub mnuQuitarSuperficieDeCapa_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuQuitarSuperficieDeCapa_Click_Err
 
 100     Call modEdicion.Quitar_Capa(cCapas.Text)
@@ -8523,10 +8470,6 @@ End Sub
 
 Private Sub mnuQuitarTODO_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuQuitarTODO_Click_Err
 
 100     Call modEdicion.Borrar_Mapa
@@ -8540,10 +8483,6 @@ End Sub
 
 Private Sub mnuQuitarTranslados_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 16/10/06
-        '*************************************************
         On Error GoTo mnuQuitarTranslados_Click_Err
 
 100     Call modEdicion.Quitar_Translados
@@ -8557,10 +8496,6 @@ End Sub
 
 Private Sub mnuQuitarTriggers_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuQuitarTriggers_Click_Err
 
 100     Call modEdicion.Quitar_Triggers
@@ -8573,21 +8508,10 @@ mnuQuitarTriggers_Click_Err:
 End Sub
 
 Private Sub mnuReAbrirMapa_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo ErrHandler
 
 100     If FileExist(Dialog.filename, vbArchive) = False Then Exit Sub
-102     If MapInfo.Changed = 1 Then
-104         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-106             Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-            End If
-
-        End If
+102     If Not ConfirmSaveCurrentMap(PATH_Save & FrmMain.MapPest(4).Caption) Then Exit Sub
 
 108     Call modMapIO.NuevoMapa
 110     modMapIO.AbrirMapa Dialog.filename
@@ -8600,11 +8524,6 @@ ErrHandler:
 End Sub
 
 Private Sub mnuRealizarOperacion_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 01/11/08
-        '*************************************************
         On Error GoTo mnuRealizarOperacion_Click_Err
 
 100     Call modEdicion.Deshacer_Add("Realizar Operacin en Seleccin")
@@ -8921,11 +8840,6 @@ picRadar_MouseDown_Err:
 End Sub
 
 Private Sub picRadar_MouseMove(Button As Integer, Shift As Integer, X As Single, Y As Single)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 28/05/06
-        '*************************************************
         On Error GoTo picRadar_MouseMove_Err
 
 100     MiRadarX = X
@@ -8939,14 +8853,15 @@ picRadar_MouseMove_Err:
 End Sub
 
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 24/11/08
-        '*************************************************
         On Error GoTo Form_QueryUnload_Err
 
-        ' Guardar configuracin
+        ' Cambios sin guardar en el mapa: Cancelar no cierra el editor
+99      If Not ConfirmSaveCurrentMap(PATH_Save & FrmMain.MapPest(4).Caption) Then
+            Cancel = 1
+            Exit Sub
+        End If
+
+        ' Guardar configuracion
         Rem WriteVar IniPath & "WorldEditor.ini", "CONFIGURACION", "GuardarConfig", IIf(FrmMain.mnuGuardarUltimaConfig.Checked = True, "1", "0")
 100     WriteVar IniPath & "WorldEditor.ini", "PATH", "UltimoMapa", Dialog.filename
 102     WriteVar IniPath & "WorldEditor.ini", "MOSTRAR", "ControlAutomatico", IIf(FrmMain.mnuVerAutomatico.Checked = True, "1", "0")
@@ -9513,11 +9428,6 @@ End Sub
 Private Sub TimAutoGuardarMapa_Timer()
 
     On Error GoTo TimAutoGuardarMapa_Timer_Err
-
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
     If mnuAutoGuardarMapas.Checked = True Then
         bAutoGuardarMapaCount = bAutoGuardarMapaCount + 1
 

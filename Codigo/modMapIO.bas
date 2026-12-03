@@ -146,30 +146,39 @@ End Function
 ' Nos pregunta donde guardar el mapa en caso de modificarlo
 '
 ' @param Path Especifica si existiera un path donde guardar el mapa
-Public Sub DeseaGuardarMapa(Optional Path As String)
+Public Function DeseaGuardarMapa(Optional Path As String) As Boolean
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo DeseaGuardarMapa_Err
+100     DeseaGuardarMapa = ConfirmSaveCurrentMap(Path)
 
-100     If MapInfo.Changed = 1 Then
-102         If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-104             GuardarMapa Path
+End Function
 
-                'Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-            End If
+Public Function ConfirmSaveCurrentMap(ByVal savePath As String) As Boolean
+    On Error GoTo ConfirmSaveCurrentMap_Err
 
-        End If
+    Dim answer As VbMsgBoxResult
 
-        Exit Sub
-DeseaGuardarMapa_Err:
-106     Call RegistrarError(Err.Number, Err.Description, "modMapIO.DeseaGuardarMapa", Erl)
+100     ConfirmSaveCurrentMap = True
+102     If MapInfo.Changed <> 1 Then Exit Function
 
-108     Resume Next
+104     answer = MsgBox("El mapa " & FrmMain.MapPest(4).Caption & " fue modificado." & vbCrLf & _
+                    "¿Deseas guardar los cambios?", vbExclamation + vbYesNoCancel, "Cambios sin guardar")
 
-End Sub
+106     Select Case answer
+        Case vbYes
+108             Call GuardarMapa(savePath)
+110             MapInfo.Changed = 0
+        Case vbNo
+112             MapInfo.Changed = 0
+        Case Else
+114             ConfirmSaveCurrentMap = False
+    End Select
+
+    Exit Function
+ConfirmSaveCurrentMap_Err:
+116     Call RegistrarError(Err.Number, Err.Description, "modMapIO.ConfirmSaveCurrentMap", Erl)
+118     ConfirmSaveCurrentMap = False
+
+End Function
 
 ''
 ' Limpia todo el mapa a uno nuevo

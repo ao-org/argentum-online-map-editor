@@ -1680,14 +1680,7 @@ Public Sub cmdIraZona_Click()
 192     Mapa = Zonas(i).Mapa
 
 194     If Mapa <> 0 Then
-196         If MapInfo.Changed = 1 Then
-198             If MsgBox(MSGMod, vbExclamation + vbYesNo) = vbYes Then
-                    'modMapIO.GuardarMapa Dialog.FileName
-200                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-                End If
-
-            End If
+196         If Not ConfirmSaveCurrentMap(PATH_Save & FrmMain.MapPest(4).Caption) Then Exit Sub
 
 202         FrmMain.Dialog.FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
 

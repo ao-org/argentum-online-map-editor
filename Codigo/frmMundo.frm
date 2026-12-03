@@ -405,13 +405,7 @@ Private Sub Picture1_MouseDown(Button As Integer, Shift As Integer, X As Single,
 122     lblMapanumero.Caption = Mundo(MundoSeleccionado).MapIndice(Mapa)
 
 124     If MouseBoton = 4 Then
-126         If MapInfo.Changed = 1 Then
-128             If MsgBox("El" & (FrmMain.MapPest(4).Caption) & MSGMod, vbExclamation + vbYesNo) = vbYes Then
-130                 Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
-
-                End If
-
-            End If
+126         If Not ConfirmSaveCurrentMap(PATH_Save & FrmMain.MapPest(4).Caption) Then Exit Sub
 
 132         Mapa = lblMapanumero.Caption
 134         FileName = PATH_Save & NameMap_Save & Mapa & ".csm"
