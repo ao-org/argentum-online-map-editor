@@ -134,8 +134,13 @@ Private particleGhostIndex         As Long
 Private particleGhostTileX         As Integer
 Private particleGhostTileY         As Integer
 
-Private Type Light
+Private Const INFO_TILE_COLOR      As Long = &HFFFFFF00
 
+Private infoTileScreenX            As Long
+Private infoTileScreenY            As Long
+Private drawInfoTile               As Boolean
+
+Private Type Light
     active As Boolean 'Do we ignore this light?
     id As Long
     map_x As Integer 'Coordinates
@@ -1196,6 +1201,7 @@ Public Sub Render()
 
 114     D3DDevice.Clear 0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0
 116     ShowNextFrame
+117     If drawInfoTile Then Call DrawBox(infoTileScreenX, infoTileScreenY, infoTileScreenX + TilePixelWidth - 1, infoTileScreenY + TilePixelHeight - 1, INFO_TILE_COLOR)
 
 118     If bRefreshRadar = True Then
 120         Call RefreshAllChars
@@ -1663,6 +1669,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 9300    Call UpdateObjectGhost
 9301    Call UpdateNpcGhost
 9303    Call UpdateParticleGhost
+9305    drawInfoTile = False
 
 194     For Y = miny To maxy
 196         ScreenX = minXOffset - TileBufferSize
@@ -1694,6 +1701,12 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 9308                        Call Draw_Grh(objectGhostGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, objectGhostColors, False, X, y)
 9310                        Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1)
                         End If
+                    End If
+
+9324                If X = InfoTileX And y = InfoTileY Then
+9326                    infoTileScreenX = PixelOffsetXTemp
+9328                    infoTileScreenY = PixelOffsetYTemp
+9330                    drawInfoTile = True
                     End If
 
 9312                If drawNpcGhost Then

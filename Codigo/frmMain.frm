@@ -70,12 +70,11 @@ Begin VB.Form FrmMain
       Width           =   1095
    End
    Begin VB.TextBox StatTxt 
-      Alignment       =   2  'Center
       Appearance      =   0  'Flat
       BackColor       =   &H80000000&
       BeginProperty Font 
          Name            =   "Arial"
-         Size            =   8.25
+         Size            =   9.75
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
@@ -151,7 +150,15 @@ Begin VB.Form FrmMain
       Caption         =   "Mundo"
       CapAlign        =   2
       BackStyle       =   2
-      font            =   "frmMain.frx":930E
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       cGradient       =   0
       Mode            =   0
       Value           =   0   'False
@@ -249,7 +256,15 @@ Begin VB.Form FrmMain
          Caption         =   "Grh Normal"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":9336
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -267,7 +282,15 @@ Begin VB.Form FrmMain
          Caption         =   "Dia / Noche"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":935E
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -285,7 +308,15 @@ Begin VB.Form FrmMain
          Caption         =   "Reemplazo GRH"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":9386
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -303,7 +334,15 @@ Begin VB.Form FrmMain
          Caption         =   "Limpiar Luz,Particula,Trigger's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":93AE
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -321,7 +360,15 @@ Begin VB.Form FrmMain
          Caption         =   "Tools Haracin"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":93D6
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -377,7 +424,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   3
          Left            =   600
-         Picture         =   "frmMain.frx":93FE
+         Picture         =   "frmMain.frx":930E
          Style           =   1  'Graphical
          TabIndex        =   141
          Top             =   720
@@ -396,7 +443,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   2
          Left            =   840
-         Picture         =   "frmMain.frx":96E5
+         Picture         =   "frmMain.frx":95F5
          Style           =   1  'Graphical
          TabIndex        =   140
          Top             =   480
@@ -415,7 +462,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   1
          Left            =   360
-         Picture         =   "frmMain.frx":99D4
+         Picture         =   "frmMain.frx":98E4
          Style           =   1  'Graphical
          TabIndex        =   139
          Top             =   480
@@ -434,7 +481,7 @@ Begin VB.Form FrmMain
          Height          =   240
          Index           =   0
          Left            =   600
-         Picture         =   "frmMain.frx":9CC4
+         Picture         =   "frmMain.frx":9BD4
          Style           =   1  'Graphical
          TabIndex        =   138
          Top             =   240
@@ -451,11 +498,19 @@ Begin VB.Form FrmMain
          _ExtentY        =   661
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":9FB6
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         image           =   "frmMain.frx":9FDE
+         Image           =   "frmMain.frx":9EC6
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -469,11 +524,19 @@ Begin VB.Form FrmMain
          _ExtentY        =   661
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":AC30
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         image           =   "frmMain.frx":AC58
+         Image           =   "frmMain.frx":AB18
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -487,11 +550,19 @@ Begin VB.Form FrmMain
          _ExtentY        =   661
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":B8AA
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         image           =   "frmMain.frx":B8D2
+         Image           =   "frmMain.frx":B76A
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -505,11 +576,19 @@ Begin VB.Form FrmMain
          _ExtentY        =   661
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":C524
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
-         image           =   "frmMain.frx":C54C
+         Image           =   "frmMain.frx":C3BC
          cBack           =   -2147483633
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
@@ -524,7 +603,15 @@ Begin VB.Form FrmMain
          Caption         =   "1"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D19E
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -542,7 +629,15 @@ Begin VB.Form FrmMain
          Caption         =   "2"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D1C6
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -560,7 +655,15 @@ Begin VB.Form FrmMain
          Caption         =   "3"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D1EE
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -578,7 +681,15 @@ Begin VB.Form FrmMain
          Caption         =   "4"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D216
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -597,7 +708,15 @@ Begin VB.Form FrmMain
          Caption         =   "Magic Mapas"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D23E
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -615,7 +734,15 @@ Begin VB.Form FrmMain
          Caption         =   "Ins Traslados"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D266
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -634,7 +761,15 @@ Begin VB.Form FrmMain
          Caption         =   "Copy  manual"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D28E
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -652,7 +787,15 @@ Begin VB.Form FrmMain
          Caption         =   "Ir Map"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D2B6
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -670,7 +813,15 @@ Begin VB.Form FrmMain
          Caption         =   "Visor GRHs"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D2DE
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -688,7 +839,15 @@ Begin VB.Form FrmMain
          Caption         =   "Copy Norte"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D306
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -706,7 +865,15 @@ Begin VB.Form FrmMain
          Caption         =   "Copy Oeste"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D32E
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -724,7 +891,15 @@ Begin VB.Form FrmMain
          Caption         =   "Copy  Este"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D356
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -742,7 +917,15 @@ Begin VB.Form FrmMain
          Caption         =   "Copy  Sur"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D37E
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -760,7 +943,15 @@ Begin VB.Form FrmMain
          Caption         =   "Bloq"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D3A6
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -779,7 +970,15 @@ Begin VB.Form FrmMain
          Caption         =   "Sup x Bloques"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D3CE
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -797,7 +996,15 @@ Begin VB.Form FrmMain
          Caption         =   "5"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":D3F6
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -846,7 +1053,8 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      TextRTF         =   $"frmMain.frx":D41E
+      Enabled         =   -1  'True
+      TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
          Size            =   8.25
@@ -1162,9 +1370,9 @@ Begin VB.Form FrmMain
             Strikethrough   =   0   'False
          EndProperty
          Height          =   330
-         ItemData        =   "frmMain.frx":D495
+         ItemData        =   "frmMain.frx":D085
          Left            =   840
-         List            =   "frmMain.frx":D4A2
+         List            =   "frmMain.frx":D092
          TabIndex        =   124
          Top             =   3960
          Width           =   1095
@@ -1180,9 +1388,9 @@ Begin VB.Form FrmMain
             Strikethrough   =   0   'False
          EndProperty
          Height          =   330
-         ItemData        =   "frmMain.frx":D4BE
+         ItemData        =   "frmMain.frx":D0AE
          Left            =   840
-         List            =   "frmMain.frx":D4CB
+         List            =   "frmMain.frx":D0BB
          TabIndex        =   123
          Top             =   4320
          Width           =   1095
@@ -1643,14 +1851,22 @@ Begin VB.Form FrmMain
       Caption         =   "Tri&gger's (F12)"
       CapAlign        =   2
       BackStyle       =   3
-      font            =   "frmMain.frx":D4E8
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       LockHover       =   1
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      image           =   "frmMain.frx":D50C
+      Image           =   "frmMain.frx":D0D8
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1666,14 +1882,22 @@ Begin VB.Form FrmMain
       Caption         =   "&Objetos (F11)"
       CapAlign        =   2
       BackStyle       =   3
-      font            =   "frmMain.frx":DAD2
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       LockHover       =   1
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      image           =   "frmMain.frx":DAF6
+      Image           =   "frmMain.frx":D69E
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1689,14 +1913,22 @@ Begin VB.Form FrmMain
       Caption         =   "&NPC's (F8)"
       CapAlign        =   2
       BackStyle       =   3
-      font            =   "frmMain.frx":DFF8
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       LockHover       =   1
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      image           =   "frmMain.frx":E01C
+      Image           =   "frmMain.frx":DB9F
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1712,14 +1944,22 @@ Begin VB.Form FrmMain
       Caption         =   "&Bloqueos (F7)"
       CapAlign        =   2
       BackStyle       =   3
-      font            =   "frmMain.frx":E3D2
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       LockHover       =   1
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      image           =   "frmMain.frx":E3FE
+      Image           =   "frmMain.frx":DF53
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1735,13 +1975,21 @@ Begin VB.Form FrmMain
       Caption         =   "&Translados (F6)"
       CapAlign        =   2
       BackStyle       =   3
-      font            =   "frmMain.frx":E780
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       LockHover       =   1
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       ImgAlign        =   5
-      image           =   "frmMain.frx":E7A4
+      Image           =   "frmMain.frx":E2D4
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1757,14 +2005,22 @@ Begin VB.Form FrmMain
       Caption         =   "&Superficie (F5)"
       CapAlign        =   2
       BackStyle       =   3
-      font            =   "frmMain.frx":11E06
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       cFore           =   0
       cFHover         =   0
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       ImgAlign        =   5
-      image           =   "frmMain.frx":11E2A
+      Image           =   "frmMain.frx":11934
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -1780,7 +2036,15 @@ Begin VB.Form FrmMain
       Caption         =   "&Quitar Funciones (F4)"
       CapAlign        =   2
       BackStyle       =   2
-      font            =   "frmMain.frx":15370
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       cGradient       =   0
       Mode            =   0
       Value           =   0   'False
@@ -1826,7 +2090,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Grafico"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":1539C
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -1850,7 +2122,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Particula"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":153C0
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -1904,7 +2184,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Particula"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":153E4
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2030,7 +2318,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15408
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2049,7 +2345,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":1542C
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2068,7 +2372,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar OBJ's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15450
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2087,7 +2399,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Objetos"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15474
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2106,7 +2426,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15498
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2125,7 +2453,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":154BC
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2146,9 +2482,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   1
-         ItemData        =   "frmMain.frx":154E0
+         ItemData        =   "frmMain.frx":14E7A
          Left            =   3360
-         List            =   "frmMain.frx":154E2
+         List            =   "frmMain.frx":14E7C
          TabIndex        =   69
          Text            =   "500"
          Top             =   3120
@@ -2167,7 +2503,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Luz"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":154E4
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2185,7 +2529,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Luz"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15508
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2225,9 +2577,9 @@ Begin VB.Form FrmMain
          EndProperty
          ForeColor       =   &H80000014&
          Height          =   330
-         ItemData        =   "frmMain.frx":1552C
+         ItemData        =   "frmMain.frx":14E7E
          Left            =   1080
-         List            =   "frmMain.frx":1553F
+         List            =   "frmMain.frx":14E91
          TabIndex        =   1
          TabStop         =   0   'False
          Text            =   "1"
@@ -2250,9 +2602,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":15552
+         ItemData        =   "frmMain.frx":14EA4
          Left            =   840
-         List            =   "frmMain.frx":15554
+         List            =   "frmMain.frx":14EA6
          TabIndex        =   0
          Text            =   "1"
          Top             =   3120
@@ -2295,9 +2647,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   1
-         ItemData        =   "frmMain.frx":15556
+         ItemData        =   "frmMain.frx":14EA8
          Left            =   840
-         List            =   "frmMain.frx":15558
+         List            =   "frmMain.frx":14EAA
          TabIndex        =   66
          Text            =   "1"
          Top             =   3120
@@ -2339,9 +2691,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":1555A
+         ItemData        =   "frmMain.frx":14EAC
          Left            =   3360
-         List            =   "frmMain.frx":1555C
+         List            =   "frmMain.frx":14EAE
          TabIndex        =   57
          Text            =   "1"
          Top             =   3120
@@ -2362,9 +2714,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   2
-         ItemData        =   "frmMain.frx":1555E
+         ItemData        =   "frmMain.frx":14EB0
          Left            =   4440
-         List            =   "frmMain.frx":15560
+         List            =   "frmMain.frx":14EB2
          Sorted          =   -1  'True
          TabIndex        =   68
          Tag             =   "-1"
@@ -2404,7 +2756,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar en esta Capa"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15562
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2422,7 +2782,15 @@ Begin VB.Form FrmMain
          Caption         =   "Quitar en &Capas 2 y 3"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15586
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2440,7 +2808,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Union con Mapa Adyacente (manual)"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":155AA
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -2481,9 +2857,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   0
-         ItemData        =   "frmMain.frx":155CE
+         ItemData        =   "frmMain.frx":14EB4
          Left            =   3360
-         List            =   "frmMain.frx":155D0
+         List            =   "frmMain.frx":14EB6
          TabIndex        =   49
          Text            =   "1"
          Top             =   3120
@@ -2502,7 +2878,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Translado"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":155D2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2580,7 +2964,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Mostrar Bloqueos"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":155F6
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2598,7 +2990,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Bloqueos"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":1561A
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2616,7 +3016,15 @@ Begin VB.Form FrmMain
          Caption         =   "Colocar automaticamente &Objeto"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":1563E
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2634,7 +3042,15 @@ Begin VB.Form FrmMain
          Caption         =   "Union con Mapas &Adyacentes (auto)"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15662
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   0
          Value           =   0   'False
@@ -2652,7 +3068,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Translados"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15686
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2672,9 +3096,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   0
-         ItemData        =   "frmMain.frx":156AA
+         ItemData        =   "frmMain.frx":14EB8
          Left            =   120
-         List            =   "frmMain.frx":156AC
+         List            =   "frmMain.frx":14EBA
          Sorted          =   -1  'True
          TabIndex        =   60
          Tag             =   "-1"
@@ -2696,9 +3120,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   3
-         ItemData        =   "frmMain.frx":156AE
+         ItemData        =   "frmMain.frx":14EBC
          Left            =   120
-         List            =   "frmMain.frx":156B0
+         List            =   "frmMain.frx":14EBE
          Sorted          =   -1  'True
          TabIndex        =   56
          Tag             =   "-1"
@@ -2720,9 +3144,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   1
-         ItemData        =   "frmMain.frx":156B2
+         ItemData        =   "frmMain.frx":14EC0
          Left            =   120
-         List            =   "frmMain.frx":156B4
+         List            =   "frmMain.frx":14EC2
          Sorted          =   -1  'True
          TabIndex        =   47
          Tag             =   "-1"
@@ -2744,9 +3168,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   3210
          Index           =   4
-         ItemData        =   "frmMain.frx":156B6
+         ItemData        =   "frmMain.frx":14EC4
          Left            =   120
-         List            =   "frmMain.frx":156B8
+         List            =   "frmMain.frx":14EC6
          TabIndex        =   46
          Tag             =   "-1"
          Top             =   120
@@ -2765,7 +3189,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Bloqueos"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":156BA
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2783,7 +3215,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Insertar Trigger"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":156DE
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2801,7 +3241,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Mostrar Trigger's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15702
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2819,7 +3267,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Quitar Trigger's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":15726
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2837,7 +3293,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Trigger Especial"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":1574A
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -2876,7 +3340,15 @@ Begin VB.Form FrmMain
          Caption         =   "&Mover NPC's"
          CapAlign        =   2
          BackStyle       =   2
-         font            =   "frmMain.frx":1576E
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          cGradient       =   0
          Mode            =   1
          Value           =   0   'False
@@ -3226,14 +3698,22 @@ Begin VB.Form FrmMain
       CapAlign        =   2
       BackStyle       =   3
       Shape           =   3
-      font            =   "frmMain.frx":15792
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       LockHover       =   1
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      image           =   "frmMain.frx":157B6
+      Image           =   "frmMain.frx":14EC8
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3249,14 +3729,22 @@ Begin VB.Form FrmMain
       Caption         =   "Particulas"
       CapAlign        =   2
       BackStyle       =   3
-      font            =   "frmMain.frx":15B6C
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   -1  'True
+         Strikethrough   =   0   'False
+      EndProperty
       LockHover       =   1
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      image           =   "frmMain.frx":15B90
+      Image           =   "frmMain.frx":1527C
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3272,14 +3760,22 @@ Begin VB.Form FrmMain
       Caption         =   "Luces"
       CapAlign        =   2
       BackStyle       =   3
-      font            =   "frmMain.frx":15F52
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       LockHover       =   1
       cGradient       =   8421631
       Mode            =   1
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      image           =   "frmMain.frx":15F76
+      Image           =   "frmMain.frx":1563B
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3301,7 +3797,15 @@ Begin VB.Form FrmMain
       Caption         =   "&Informacin del Mapa"
       CapAlign        =   2
       BackStyle       =   2
-      font            =   "frmMain.frx":16260
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       cGradient       =   0
       Mode            =   0
       Value           =   0   'False

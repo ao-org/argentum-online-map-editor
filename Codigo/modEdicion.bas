@@ -32,6 +32,11 @@ Public MovingNpcIndex   As Integer
 Public MovingNpcOriginX As Byte
 Public MovingNpcOriginY As Byte
 
+Public InfoTileX As Integer
+Public InfoTileY As Integer
+
+Private Const TRIGGER_LIST_INDEX As Integer = 4
+
 Public PRect       As RECT
 
 Public CopyRect    As RECT
@@ -1534,20 +1539,10 @@ DobleClick_Err:
 
 End Sub
 
-''
-' Realiza una operacion de edicion aislada sobre el mapa
-'
-' @param Button Indica el estado del Click del mouse
-' @param tX Especifica la posicion X en el mapa
-' @param tY Especifica la posicion Y en el mapa
-Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer As Boolean = True)
 
+Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer As Boolean = True)
         If Working Then Exit Sub
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo ClickEdit_Err
 
         Dim loopc    As Integer
@@ -1576,34 +1571,18 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 
         'Right
 110     If Button = vbRightButton Then
-            ' Posicion
-112         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & ENDL & "Posicion " & tX & "," & tY
+9600        InfoTileX = tX
+9602        InfoTileY = tY
 
-            ' Bloqueos
-114         If MapData(tX, tY).Blocked > 0 Then FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (BLOQ)"
+            Dim infoText    As String
 
-            ' Translados
-116         If MapData(tX, tY).TileExit.Map <> 0 Then
-118             If FrmMain.mnuAutoCapturarTranslados.Checked = True Then
-120                 FrmMain.tTMapa.Text = MapData(tX, tY).TileExit.Map
-122                 FrmMain.tTX.Text = MapData(tX, tY).TileExit.X
-124                 FrmMain.tTY = MapData(tX, tY).TileExit.Y
-
-                End If
-
-126             FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (Trans.: " & MapData(tX, tY).TileExit.Map & "," & MapData(tX, tY).TileExit.X & "," & MapData(tX, tY).TileExit.Y & ")"
-
-            End If
+            ' Posicion y bloqueo
+112         infoText = "Posicion: " & tX & ", " & tY
+114         If MapData(tX, tY).blocked > 0 Then infoText = infoText & "  (BLOQ)"
 
             ' NPCs
 128         If MapData(tX, tY).npcIndex > 0 Then
-130             If MapData(tX, tY).npcIndex > 499 Then
-132                 FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (NPC-Hostil: " & MapData(tX, tY).npcIndex & " - " & NpcData(MapData(tX, tY).npcIndex).name & ")"
-                Else
-134                 FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (NPC: " & MapData(tX, tY).npcIndex & " - " & NpcData(MapData(tX, tY).npcIndex).name & ")"
-
-                End If
-
+134             infoText = infoText & ENDL & "NPC - " & MapData(tX, tY).npcIndex & " - " & NpcData(MapData(tX, tY).npcIndex).Name
                 If MostrarNpcDesc = True Then
                     Call GuardarOffsetsPendientesBodyNPC
                 End If
@@ -1627,29 +1606,16 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
                     Case Else
                         MostrarNpcDescCombo = 4
                 End Select
-                Select Case MostrarNpcDescCombo
-                    Case 1
-                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 1 (Desc+Head)"
-                    Case 2
-                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 2 (Desc+SinHead)"
-                    Case 3
-                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 3 (SinDesc+Head)"
-                    Case 4
-                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Combo actual: 4 (SinDesc+SinHead)"
-                End Select
-                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Ayuda render NPC:"
-                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "- Mover NPC: Ctrl + Flechas"
-                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "- Ajustar offset: Flechas"
-                FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "- Velocidad animacion: + / -"
+
                 MostrarNpcDescBaseOffsetX = 0
                 MostrarNpcDescBaseOffsetY = 0
+
                 If MostrarNpcDescCombo = 1 Or MostrarNpcDescCombo = 2 Then
                     Dim BodyOffsetSource As Integer
                     BodyOffsetSource = NpcData(MapData(tX, tY).npcIndex).Body
                     If BodyOffsetSource > 0 And BodyOffsetSource <= UBound(BodyData) Then
                         MostrarNpcDescBaseOffsetX = BodyData(BodyOffsetSource).HeadOffset.X
                         MostrarNpcDescBaseOffsetY = BodyData(BodyOffsetSource).HeadOffset.Y
-                        FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "HeadOffset aplicados: X=" & BodyData(BodyOffsetSource).HeadOffset.X & " Y=" & BodyData(BodyOffsetSource).HeadOffset.Y & " (BodySrc=" & BodyOffsetSource & ")"
                     End If
                 ElseIf MostrarNpcDescBody > 0 And MostrarNpcDescBody <= UBound(BodyData) Then
                     MostrarNpcDescBaseOffsetX = BodyData(MostrarNpcDescBody).HeadOffset.X
@@ -1666,22 +1632,40 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
                 MostrarNpcDescCombo = 0
                 MostrarNpcDescBaseOffsetX = 0
                 MostrarNpcDescBaseOffsetY = 0
-
             End If
 
             ' OBJs
 136         If MapData(tX, tY).OBJInfo.objindex > 0 Then
-138             FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & " (Obj: " & MapData(tX, tY).OBJInfo.objindex & " - " & ObjData(MapData(tX, tY).OBJInfo.objindex).name & " - Cant.:" & _
-                        MapData(tX, tY).OBJInfo.Amount & ")"
-
+138             infoText = infoText & ENDL & "Obj: #" & MapData(tX, tY).objInfo.objindex & " - " & ObjData(MapData(tX, tY).objInfo.objindex).Name & "  (Cant. " & MapData(tX, tY).objInfo.amount & ")"
             End If
+
+            ' Traslados
+116         If MapData(tX, tY).TileExit.Map <> 0 Then
+118             If FrmMain.mnuAutoCapturarTranslados.Checked = True Then
+120                 FrmMain.tTMapa.Text = MapData(tX, tY).TileExit.Map
+122                 FrmMain.tTX.Text = MapData(tX, tY).TileExit.X
+124                 FrmMain.tTY = MapData(tX, tY).TileExit.y
+                End If
+
+126             infoText = infoText & ENDL & "Traslado: mapa " & MapData(tX, tY).TileExit.Map & " -> " & MapData(tX, tY).TileExit.X & ", " & MapData(tX, tY).TileExit.y
+            End If
+
+            ' Trigger
+9620        If MapData(tX, tY).trigger > 0 Then
+9622            infoText = infoText & ENDL & "Trigger - " & MapData(tX, tY).trigger
+9624            If MapData(tX, tY).trigger < FrmMain.lListado(TRIGGER_LIST_INDEX).ListCount Then infoText = infoText & " - " & FrmMain.lListado(TRIGGER_LIST_INDEX).List(MapData(tX, tY).trigger)
+            End If
+
+            ' Capas
+            Dim layerIndex As Integer
+
+140         infoText = infoText & ENDL
+141         For layerIndex = 1 To MAP_LAYER_COUNT
+143             infoText = infoText & ENDL & "Capa " & layerIndex & ": " & MapData(tX, tY).Graphic(layerIndex).grhindex
+149         Next layerIndex
 
             ' Vista previa del NPC u objeto del tile
 139         Call ShowTilePreview(tX, tY)
-
-            ' Capas
-140         FrmMain.StatTxt.Text = FrmMain.StatTxt.Text & ENDL & "Capa1: " & MapData(tX, tY).Graphic(1).grhindex & " - Capa2: " & MapData(tX, tY).Graphic(2).grhindex & " - Capa3: " _
-                    & MapData(tX, tY).Graphic(3).grhindex & " - Capa4: " & MapData(tX, tY).Graphic(4).grhindex & " - Capa5: " & MapData(tX, tY).Graphic(5).grhindex
 
 142         If FrmMain.mnuAutoCapturarSuperficie.Checked = True And FrmMain.cSeleccionarSuperficie.value = False Then
 144             If MapData(tX, tY).Graphic(5).grhindex <> 0 Then
@@ -1699,21 +1683,15 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 162             ElseIf MapData(tX, tY).Graphic(1).grhindex <> 0 Then
 164                 FrmMain.cCapas.Text = 1
 166                 FrmMain.cGrh.Text = MapData(tX, tY).Graphic(1).grhindex
-
                 End If
 
 168             frmRemplazo.GrhReplaceFrom.Text = FrmMain.cGrh.Text
 170             frmRemplazo.txtGrh.Text = FrmMain.cGrh.Text
-
             End If
 
-            ' Limpieza
-172         If Len(FrmMain.StatTxt.Text) > 4000 Then
-174             FrmMain.StatTxt.Text = Right(FrmMain.StatTxt.Text, 3000)
-
-            End If
-
-176         FrmMain.StatTxt.SelStart = Len(FrmMain.StatTxt.Text)
+            ' Mostrar solo la info de este tile
+172         FrmMain.StatTxt.Text = infoText
+176         FrmMain.StatTxt.SelStart = 0
             Exit Sub
 
         End If
