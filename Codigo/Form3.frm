@@ -558,7 +558,6 @@ Public Sub HacerTranslados()
 
         End If
 
-        '448     Debug.Print "TERMINADO"
 448     Unload Me
         Exit Sub
 HacerTranslados_Err:

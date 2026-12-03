@@ -387,7 +387,6 @@ Public Sub VerMapaTraslado()
                 Exit For
             Else
 
-                'Debug.Print "NO hay traslados"
             End If
 
         Next
@@ -401,7 +400,6 @@ Public Sub VerMapaTraslado()
                 Exit For
             Else
 
-                'Debug.Print "NO hay traslados"
             End If
 
         Next
@@ -415,7 +413,6 @@ Public Sub VerMapaTraslado()
                 Exit For
             Else
 
-                'Debug.Print "NO hay traslados"
             End If
 
         Next
@@ -429,7 +426,6 @@ Public Sub VerMapaTraslado()
                 Exit For
             Else
 
-                'Debug.Print "NO hay traslados"
             End If
 
         Next

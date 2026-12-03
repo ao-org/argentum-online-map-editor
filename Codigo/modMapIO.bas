@@ -31,8 +31,6 @@ Option Explicit
 
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
-Private Const MAP_FILE_EXTENSION As String = ".csm"
-
 Public Function FileSize(ByVal FileName As String) As Long
         On Error GoTo FalloFile
 
@@ -276,11 +274,6 @@ Public Sub NuevoMapa()
 End Sub
 
 Public Sub MapaV2_Guardar(ByVal SaveAs As String)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo ErrorSave
 
         Dim FreeFileMap As Long
@@ -296,7 +289,7 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
         Dim X           As Long
 
         Dim ByFlags     As Byte
-
+        
 100     If FormatoIAO Then
 102         Save_Map_Data (SaveAs)
 104         MapInfo.Changed = 0
@@ -627,11 +620,6 @@ MapaV3_Cargar_Err:
 End Sub
 
 Public Sub MapaV2_Cargar(ByVal Map As String)
-
-        '****************************************************************************
-        'Author ^[GS]^
-        'Last modified 200506
-        '
         On Error GoTo MapaV2_Cargar_Err
 
 100     If FormatoIAO Then

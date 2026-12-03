@@ -167,7 +167,6 @@ Private Sub List1_Click()
 
         Dim Tem As Long
 
-        '118     Debug.Print grafico
 118     If grafico = 0 Then Exit Sub
 120     RenderX = Val(TILESX(TIPOOK(List1.ListIndex + 1)))
 122     RenderY = Val(TILESY(TIPOOK(List1.ListIndex + 1)))

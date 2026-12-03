@@ -782,7 +782,7 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 100     sectionName = "Numeros"
 102     keyName = "Valores"
 104     defaultValue = ""
-106     returnedString = Space$(4096) ' TamaÃ±o mÃ¡ximo esperado del valor
+106     returnedString = Space$(4096)
 108     GetPrivateProfileString sectionName, keyName, defaultValue, returnedString, Len(returnedString), iniFilePath
 110     returnedString = Left$(returnedString, InStr(returnedString, vbNullChar) - 1) ' Eliminar caracteres nulos
 112     numberStrings = Split(returnedString, ",")
@@ -794,7 +794,6 @@ Private Function ReadNumbersFromIni(ByVal iniFilePath As String) As Long()
 120             numbers(i) = CLng(Trim(numberStrings(i)))
             Else
 
-                '122             Debug.Print "Valor problemÃ¡tico en el Ã­ndice " & i & ": " & numberStrings(i)
             End If
 
 122     Next i
@@ -2359,14 +2358,6 @@ Private Sub SaveAllErrores_Timer()
 
     End If
 
-    '*****************************************************************************************************
-    '*****************************************************************************************************
-    'Grhs y Objetos en el mapa
-    '*****************************************************************************************************
-    '*****************************************************************************************************
-    '******************************************************************************************************
-    ' Autocompletar Faroles y hogar a leÃ±a By ReyarB
-    '******************************************************************************************************
     For Y = YMinMapSize + BordeY To YMaxMapSize - BordeY
         For X = XMinMapSize + BordeX To XMaxMapSize - BordeX
 

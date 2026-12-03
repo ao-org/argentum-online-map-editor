@@ -1,4 +1,5 @@
 Attribute VB_Name = "ModCargaIAO"
+Option Explicit
 
 Public FormatoIAO As Boolean
 
@@ -183,6 +184,10 @@ Public LoadingMap As Boolean
 Private MapSize   As tMapSize
 
 Public MapDat     As tMapDat
+
+Private Const MAP_FILE_EXTENSION As String = ".csm"
+' En el editor siempre se cargan todos los datos del mapa (el cliente usa Client_Mode = True)
+Private Const Client_Mode As Boolean = False
 
 Private Function ReadCsmHeader(ByVal fh As Integer, ByRef header As tMapHeader) As Boolean
 
