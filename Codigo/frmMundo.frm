@@ -245,30 +245,56 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 
 Private Const TILE_SIZE = 27
+Private Const MISSING_TILE_COLOR        As Long = &H404040
+Private Const MISSING_TILE_TEXT_PADDING As Integer = 2
 
 Public Sub cmdCommand1_Click()
+        On Error GoTo cmdCommand1_Click_Err
 
-        Dim precarga As Picture
-
-        Dim Pos_x    As Integer
-
-        Dim Pos_y    As Integer
-
-        'de donde saco los mapas?
-        Dim i        As Integer
+        Dim precarga     As Picture
+        Dim Pos_x        As Integer
+        Dim Pos_y        As Integer
+        Dim i            As Integer
+        Dim mapImagePath As String
 
 100     For i = 1 To Mundo(MundoSeleccionado).Alto * Mundo(MundoSeleccionado).Ancho
-102         Set precarga = LoadPicture(App.Path & "\render\mapa" & Mundo(MundoSeleccionado).MapIndice(i) & ".bmp")
-104         PICTURE1.PaintPicture precarga, Pos_x, Pos_y
-106         Pos_x = Pos_x + TILE_SIZE
+102         mapImagePath = App.Path & MAP_RENDER_FOLDER & MAP_RENDER_FILE_PREFIX & Mundo(MundoSeleccionado).MapIndice(i) & ".bmp"
 
-108         If i Mod Mundo(MundoSeleccionado).Ancho = 0 Then
-110             Pos_y = Pos_y + TILE_SIZE
-112             Pos_x = 0
-
+104         If FileExist(mapImagePath, vbArchive) Then
+106             Set precarga = LoadPicture(mapImagePath)
+108             picture1.PaintPicture precarga, Pos_x, Pos_y
+            Else
+110             Call DrawMissingMapTile(Pos_x, Pos_y, Mundo(MundoSeleccionado).MapIndice(i))
             End If
 
-114     Next i
+112         Pos_x = Pos_x + TILE_SIZE
+
+114         If i Mod Mundo(MundoSeleccionado).Ancho = 0 Then
+116             Pos_y = Pos_y + TILE_SIZE
+118             Pos_x = 0
+            End If
+
+120     Next i
+
+        Exit Sub
+cmdCommand1_Click_Err:
+122     Call RegistrarError(Err.Number, Err.Description, "FrmMundo.cmdCommand1_Click", Erl)
+124     Resume Next
+End Sub
+
+Private Sub DrawMissingMapTile(ByVal tileLeft As Integer, ByVal tileTop As Integer, ByVal mapNumber As Integer)
+
+        On Error GoTo DrawMissingMapTile_Err
+
+100     picture1.Line (tileLeft, tileTop)-(tileLeft + TILE_SIZE - 1, tileTop + TILE_SIZE - 1), MISSING_TILE_COLOR, BF
+102     picture1.ForeColor = vbWhite
+104     picture1.CurrentX = tileLeft + MISSING_TILE_TEXT_PADDING
+106     picture1.CurrentY = tileTop + MISSING_TILE_TEXT_PADDING
+108     picture1.Print CStr(mapNumber)
+
+        Exit Sub
+DrawMissingMapTile_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "FrmMundo.DrawMissingMapTile", Erl)
 
 End Sub
 

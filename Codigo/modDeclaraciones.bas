@@ -201,6 +201,9 @@ Public MiRadarY      As Integer
 
 Public bRefreshRadar As Boolean
 
+Public Const MAP_RENDER_FOLDER      As String = "\..\Recursos\Render\"
+Public Const MAP_RENDER_FILE_PREFIX As String = "mapa"
+
 Public Type GrhData
 
     sX As Integer

@@ -4681,8 +4681,8 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 278     Call FrmRender.Capturar_Imagen(FrmRender.picMap, FrmRender.picMap)
 
         'Si no existe la carpeta de MiniMapas, la hacemos.
-280     If Not FileExist(App.Path & "\Render\", vbDirectory) Then
-282         Call MkDir(App.Path & "\Render\")
+280     If Not FileExist(App.Path & MAP_RENDER_FOLDER, vbDirectory) Then
+282         Call MkDir(App.Path & MAP_RENDER_FOLDER)
 
         End If
 
@@ -4702,7 +4702,7 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
         End If
 
 296     If FrmRender.OptMinimapasWE.value = True Then
-298         SavePicture FrmRender.picMap.Picture, App.Path & "\Render\" & FrmMain.MapPest(4).Caption & ".bmp"
+298         SavePicture FrmRender.picMap.Picture, App.Path & MAP_RENDER_FOLDER & FrmMain.MapPest(4).Caption & ".bmp"
 
         End If
 
