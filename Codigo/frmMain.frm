@@ -3170,7 +3170,7 @@ Begin VB.Form FrmMain
          Index           =   4
          ItemData        =   "frmMain.frx":14EC4
          Left            =   120
-         List            =   "frmMain.frx":14ECB
+         List            =   "frmMain.frx":14EC6
          TabIndex        =   46
          Tag             =   "-1"
          Top             =   120
@@ -3713,7 +3713,6 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":14EE3
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3744,7 +3743,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":15297
+      Image           =   "frmMain.frx":1527C
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3775,7 +3774,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":15656
+      Image           =   "frmMain.frx":1563B
       ImgSize         =   24
       cBack           =   -2147483633
    End
