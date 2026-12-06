@@ -1582,7 +1582,7 @@ Begin VB.Form FrmMain
          End
          Begin VB.Label Label7 
             BackStyle       =   0  'Transparent
-            Caption         =   "Musica Midi:"
+            Caption         =   "Musica OGG:"
             BeginProperty Font 
                Name            =   "Calibri"
                Size            =   8.25
@@ -3170,7 +3170,7 @@ Begin VB.Form FrmMain
          Index           =   4
          ItemData        =   "frmMain.frx":14EC4
          Left            =   120
-         List            =   "frmMain.frx":14EC6
+         List            =   "frmMain.frx":14ECB
          TabIndex        =   46
          Tag             =   "-1"
          Top             =   120
@@ -3713,7 +3713,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":14EC8
+      Image           =   "frmMain.frx":14EE3
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3744,7 +3744,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":1527C
+      Image           =   "frmMain.frx":15297
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3775,7 +3775,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":1563B
+      Image           =   "frmMain.frx":15656
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -4653,6 +4653,13 @@ Private Declare Function ShellExecute _
                                        ByVal nShowCmd As Long) As Long
 
 Option Explicit
+
+Private Const OGG_MUSIC_FOLDER As String = "\..\Recursos\OGG\"
+Private Const OGG_MUSIC_PREFIX As String = "ost_"
+Private Const OGG_MUSIC_EXT    As String = ".ogg"
+
+Private Const SW_SHOWNORMAL           As Long = 1
+Private Const SHELL_EXECUTE_MIN_OK    As Long = 32
 
 Public tX         As Byte
 
@@ -5536,22 +5543,33 @@ Private Sub OutY_Change()
 End Sub
 
 Private Sub ProbarMidi_Click()
+    On Error GoTo ProbarMidi_Click_Err
+    Dim mciResult     As Long
+    Dim musicNumber   As Integer
+    Dim oggFilePath   As String
 
-        Dim ret As Integer
+100 If IsPlaying Then
+102     mciResult = mciSendString("close mus", 0&, 0, 0)
+104     IsPlaying = False
+    End If
 
-        Dim Num As Integer
+106 musicNumber = Val(FrmMain.TxtMidi.Text)
+108 If musicNumber <= 0 Then Exit Sub
 
-100     Num = Val(FrmMain.TxtMidi.Text)
+110 oggFilePath = App.Path & OGG_MUSIC_FOLDER & OGG_MUSIC_PREFIX & CStr(musicNumber) & OGG_MUSIC_EXT
 
-102     If IsPlaying Then
-104         ret = mciSendString("close mus", 0&, 0, 0)
-106         IsPlaying = False
-        Else
-108         ret = mciSendString("open " & """" & App.Path & "\..\Recursos\midi\" & Num & ".mid" & """" & " type sequencer alias mus", 0&, 0, 0)
-110         ret = mciSendString("play mus", 0&, 0, 0)
-112         IsPlaying = True
+112 If Dir$(oggFilePath) = vbNullString Then
+114     Call AddtoRichTextBox(FrmMain.RichTextBox1, "No existe " & oggFilePath, 255, 0, 0, False, True, False)
+        Exit Sub
+    End If
 
-        End If
+116 If ShellExecute(FrmMain.hwnd, "open", oggFilePath, vbNullString, vbNullString, SW_SHOWNORMAL) <= SHELL_EXECUTE_MIN_OK Then
+118     Call AddtoRichTextBox(FrmMain.RichTextBox1, "No hay un programa asociado para abrir archivos .ogg", 255, 0, 0, False, True, False)
+    End If
+    Exit Sub
+
+ProbarMidi_Click_Err:
+126     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ProbarMidi_Click", Erl)
 
 End Sub
 
