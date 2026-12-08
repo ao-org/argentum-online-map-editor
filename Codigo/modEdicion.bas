@@ -1571,6 +1571,26 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 112         infoText = "Posicion: " & tX & ", " & tY
 114         If MapData(tX, tY).blocked > 0 Then infoText = infoText & "  (BLOQ)"
 
+            ' Luz del tile: se muestra y, fuera del modo insertar, se copia a los controles
+            If MapData(tX, tY).luz.Rango > 0 Then
+                infoText = infoText & ENDL & "Luz: Rango " & MapData(tX, tY).luz.Rango & " - Color " & MapData(tX, tY).luz.color & " " & FormatLightColor(MapData(tX, tY).luz.color)
+                If FrmMain.insertarLuz.Value = False Then
+                    FrmMain.RangoLuz.Text = CStr(MapData(tX, tY).luz.Rango)
+                    FrmMain.ColorLuz.Text = CStr(MapData(tX, tY).luz.color)
+                End If
+            End If
+
+            ' Particula del tile: se muestra y, fuera del modo insertar, se selecciona en la lista
+            If MapData(tX, tY).particle_index > 0 Then
+                infoText = infoText & ENDL & "Particula: " & MapData(tX, tY).particle_index
+                If FrmMain.insertarParticula.Value = False Then
+                    FrmMain.numerodeparticula.Text = CStr(MapData(tX, tY).particle_index)
+                    If SelectParticleInList(MapData(tX, tY).particle_index) = False Then
+                        infoText = infoText & " (no visible en la lista: limpia el filtro)"
+                    End If
+                End If
+            End If
+
             ' NPCs
 128         If MapData(tX, tY).npcIndex > 0 Then
 134             infoText = infoText & ENDL & "NPC - " & MapData(tX, tY).npcIndex & " - " & NpcData(MapData(tX, tY).npcIndex).Name
@@ -2301,3 +2321,36 @@ Selected_Color_Err:
 124     Resume Next
 
 End Function
+
+Private Function FormatLightColor(ByVal color_value As Long) As String
+    On Error GoTo FormatLightColor_Err
+    Dim red_value   As Long
+    Dim green_value As Long
+    Dim blue_value  As Long
+    ' El editor guarda el color como RGB() de VB: rojo en el byte bajo, azul en el alto
+    red_value = color_value And &HFF&
+    green_value = (color_value \ &H100&) And &HFF&
+    blue_value = (color_value \ &H10000) And &HFF&
+    FormatLightColor = "(R " & red_value & ", G " & green_value & ", B " & blue_value & ")"
+    Exit Function
+FormatLightColor_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modEdicion.FormatLightColor", Erl)
+    Resume Next
+End Function
+
+Private Function SelectParticleInList(ByVal particle_index As Long) As Boolean
+    On Error GoTo SelectParticleInList_Err
+    Dim list_index As Long
+    For list_index = 0 To FrmMain.ListaParticulas.ListCount - 1
+        If Val(ReadField(2, FrmMain.ListaParticulas.List(list_index), Asc("#"))) = particle_index Then
+            FrmMain.ListaParticulas.ListIndex = list_index
+            SelectParticleInList = True
+            Exit Function
+        End If
+    Next list_index
+    Exit Function
+SelectParticleInList_Err:
+    Call RegistrarError(Err.Number, Err.Description, "modEdicion.SelectParticleInList", Erl)
+    Resume Next
+End Function
+
