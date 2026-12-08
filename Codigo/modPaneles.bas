@@ -225,7 +225,6 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 240             FrmMain.quitarparticula.visible = Ver
 242             FrmMain.ListaParticulas.visible = Ver
 9200            FrmMain.txtParticleFilter.visible = Ver
-244             FrmMain.mnuVerParticulas.Checked = True
 
 246         Case 8 ' Luces
 248             FrmMain.Label8.visible = Ver
@@ -233,7 +232,6 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 252             FrmMain.RangoLuz.visible = Ver
 254             FrmMain.QuitarLuz.visible = Ver
 256             FrmMain.LuzColor.visible = Ver
-258             FrmMain.mnuVerLuces.Checked = True
 
         End Select
 

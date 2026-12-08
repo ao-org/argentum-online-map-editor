@@ -13,9 +13,9 @@ Begin VB.Form FrmMain
    Icon            =   "frmMain.frx":0000
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
-   ScaleHeight     =   1021
+   ScaleHeight     =   973
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   1904
+   ScaleWidth      =   1617
    Visible         =   0   'False
    Begin VB.Frame FraCasas 
       BackColor       =   &H80000000&
@@ -6291,22 +6291,10 @@ Private Sub LvBOpcion_Click(index As Integer)
                 End If
 
 9020        Case LIGHT_MARKS_TOGGLE_BUTTON
-9022            VerMarcasLuces = Not VerMarcasLuces
-
-9024            If VerMarcasLuces Then
-9026                LvBOpcion(LIGHT_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_ON_COLOR
-                Else
-9028                LvBOpcion(LIGHT_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_OFF_COLOR
-                End If
+9022            Call SetLightsVisible(Not mnuVerLuces.Checked)
 
 9030        Case PARTICLE_MARKS_TOGGLE_BUTTON
-9032            VerMarcasParticulas = Not VerMarcasParticulas
-
-9034            If VerMarcasParticulas Then
-9036                LvBOpcion(PARTICLE_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_ON_COLOR
-                Else
-9038                LvBOpcion(PARTICLE_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_OFF_COLOR
-                End If
+9032            Call SetParticlesVisible(Not mnuVerParticulas.Checked)
 
 184         Case 8
 186             Call frmOptimizar.cOptimizar_Click
@@ -6409,7 +6397,7 @@ Private Sub LvBOpcion_Click(index As Integer)
 330             Call DiaNoche
 332             cVerBloqueos.value = False
 334             cVerTriggers.value = False
-336             mnuVerParticulas.Checked = True
+336             Call SetParticlesVisible(True)
 
 338         Case 20
 340             cSeleccionarSuperficie = False
@@ -6432,6 +6420,48 @@ LvBOpcion_Click_Err:
 360     Call RegistrarError(Err.Number, Err.Description, "FrmMain.LvBOpcion_Click", Erl)
 
 362     Resume Next
+
+End Sub
+
+Private Sub SetLightsVisible(ByVal isVisible As Boolean)
+
+        On Error GoTo SetLightsVisible_Err
+
+100     VerMarcasLuces = isVisible
+102     mnuVerLuces.Checked = isVisible
+
+104     If isVisible Then
+106         LvBOpcion(LIGHT_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_ON_COLOR
+        Else
+108         LvBOpcion(LIGHT_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_OFF_COLOR
+        End If
+
+        Exit Sub
+SetLightsVisible_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SetLightsVisible", Erl)
+
+112     Resume Next
+
+End Sub
+
+Private Sub SetParticlesVisible(ByVal isVisible As Boolean)
+
+        On Error GoTo SetParticlesVisible_Err
+
+100     VerMarcasParticulas = isVisible
+102     mnuVerParticulas.Checked = isVisible
+
+104     If isVisible Then
+106         LvBOpcion(PARTICLE_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_ON_COLOR
+        Else
+108         LvBOpcion(PARTICLE_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_OFF_COLOR
+        End If
+
+        Exit Sub
+SetParticlesVisible_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SetParticlesVisible", Erl)
+
+112     Resume Next
 
 End Sub
 
@@ -7254,11 +7284,6 @@ cUnionAuto_Click_Err:
 End Sub
 
 Private Sub Form_Click()
-
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 20/05/06
-    '*************************************************
     'Me.SetFocus
 End Sub
 
@@ -7268,6 +7293,8 @@ Private Sub Form_Load()
 
 100     Call FixUtf8Captions
 101     Call LoadLayerCombo
+        Call SetLightsVisible(mnuVerLuces.Checked)
+        Call SetParticlesVisible(mnuVerParticulas.Checked)
 102     Me.Caption = "WorldEditor DX8"
 104     Me.WindowState = vbMaximized
         Exit Sub
@@ -8845,7 +8872,7 @@ Private Sub mnuVerLuces_Click()
 
         On Error GoTo mnuVerLuces_Click_Err
 
-100     mnuVerLuces.Checked = (mnuVerLuces.Checked = False)
+100     Call SetLightsVisible(Not mnuVerLuces.Checked)
         Exit Sub
 mnuVerLuces_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerLuces_Click", Erl)
@@ -8872,11 +8899,6 @@ mnuVerNPCs_Click_Err:
 End Sub
 
 Private Sub mnuVerObjetos_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 26/05/06
-        '*************************************************
         On Error GoTo mnuVerObjetos_Click_Err
 
 100     mnuVerObjetos.Checked = (mnuVerObjetos.Checked = False)
@@ -8892,7 +8914,7 @@ Public Sub mnuVerParticulas_Click()
 
         On Error GoTo mnuVerParticulas_Click_Err
 
-100     mnuVerParticulas.Checked = (mnuVerParticulas.Checked = False)
+100     Call SetParticlesVisible(Not mnuVerParticulas.Checked)
         Exit Sub
 mnuVerParticulas_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerParticulas_Click", Erl)
@@ -8902,11 +8924,6 @@ mnuVerParticulas_Click_Err:
 End Sub
 
 Private Sub mnuVerTranslados_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 26/05/06
-        '*************************************************
         On Error GoTo mnuVerTranslados_Click_Err
 
 100     mnuVerTranslados.Checked = (mnuVerTranslados.Checked = False)
@@ -8919,11 +8936,6 @@ mnuVerTranslados_Click_Err:
 End Sub
 
 Private Sub mnuVerTriggers_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuVerTriggers_Click_Err
 
 100     cVerTriggers.value = (cVerTriggers.value = False)
