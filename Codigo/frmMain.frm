@@ -2567,7 +2567,7 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000012&
          BeginProperty Font 
-            Name            =   "Arial"
+            Name            =   "Tahoma"
             Size            =   8.25
             Charset         =   0
             Weight          =   400
@@ -2576,10 +2576,10 @@ Begin VB.Form FrmMain
             Strikethrough   =   0   'False
          EndProperty
          ForeColor       =   &H80000014&
-         Height          =   330
+         Height          =   315
          ItemData        =   "frmMain.frx":14E7E
          Left            =   1080
-         List            =   "frmMain.frx":14E91
+         List            =   "frmMain.frx":14E80
          TabIndex        =   1
          TabStop         =   0   'False
          Text            =   "1"
@@ -2602,9 +2602,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":14EA4
+         ItemData        =   "frmMain.frx":14E82
          Left            =   840
-         List            =   "frmMain.frx":14EA6
+         List            =   "frmMain.frx":14E84
          TabIndex        =   0
          Text            =   "1"
          Top             =   3120
@@ -2647,9 +2647,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   1
-         ItemData        =   "frmMain.frx":14EA8
+         ItemData        =   "frmMain.frx":14E86
          Left            =   840
-         List            =   "frmMain.frx":14EAA
+         List            =   "frmMain.frx":14E88
          TabIndex        =   66
          Text            =   "1"
          Top             =   3120
@@ -2691,9 +2691,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   2
-         ItemData        =   "frmMain.frx":14EAC
+         ItemData        =   "frmMain.frx":14E8A
          Left            =   3360
-         List            =   "frmMain.frx":14EAE
+         List            =   "frmMain.frx":14E8C
          TabIndex        =   57
          Text            =   "1"
          Top             =   3120
@@ -2714,9 +2714,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   2
-         ItemData        =   "frmMain.frx":14EB0
+         ItemData        =   "frmMain.frx":14E8E
          Left            =   4440
-         List            =   "frmMain.frx":14EB2
+         List            =   "frmMain.frx":14E90
          Sorted          =   -1  'True
          TabIndex        =   68
          Tag             =   "-1"
@@ -2857,9 +2857,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   330
          Index           =   0
-         ItemData        =   "frmMain.frx":14EB4
+         ItemData        =   "frmMain.frx":14E92
          Left            =   3360
-         List            =   "frmMain.frx":14EB6
+         List            =   "frmMain.frx":14E94
          TabIndex        =   49
          Text            =   "1"
          Top             =   3120
@@ -3096,9 +3096,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   0
-         ItemData        =   "frmMain.frx":14EB8
+         ItemData        =   "frmMain.frx":14E96
          Left            =   120
-         List            =   "frmMain.frx":14EBA
+         List            =   "frmMain.frx":14E98
          Sorted          =   -1  'True
          TabIndex        =   60
          Tag             =   "-1"
@@ -3120,9 +3120,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   3
-         ItemData        =   "frmMain.frx":14EBC
+         ItemData        =   "frmMain.frx":14E9A
          Left            =   120
-         List            =   "frmMain.frx":14EBE
+         List            =   "frmMain.frx":14E9C
          Sorted          =   -1  'True
          TabIndex        =   56
          Tag             =   "-1"
@@ -3144,9 +3144,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   2580
          Index           =   1
-         ItemData        =   "frmMain.frx":14EC0
+         ItemData        =   "frmMain.frx":14E9E
          Left            =   120
-         List            =   "frmMain.frx":14EC2
+         List            =   "frmMain.frx":14EA0
          Sorted          =   -1  'True
          TabIndex        =   47
          Tag             =   "-1"
@@ -3168,9 +3168,9 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000014&
          Height          =   3210
          Index           =   4
-         ItemData        =   "frmMain.frx":14EC4
+         ItemData        =   "frmMain.frx":14EA2
          Left            =   120
-         List            =   "frmMain.frx":14EC6
+         List            =   "frmMain.frx":14EA4
          TabIndex        =   46
          Tag             =   "-1"
          Top             =   120
@@ -3743,7 +3743,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":1527C
+      Image           =   "frmMain.frx":14EA6
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -3774,7 +3774,7 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       CustomClick     =   1
       ImgAlign        =   5
-      Image           =   "frmMain.frx":1563B
+      Image           =   "frmMain.frx":15265
       ImgSize         =   24
       cBack           =   -2147483633
    End
@@ -7186,6 +7186,7 @@ Private Sub Form_Load()
         On Error GoTo Form_Load_Err
 
 100     Call FixUtf8Captions
+101     Call LoadLayerCombo
 102     Me.Caption = "WorldEditor DX8"
 104     Me.WindowState = vbMaximized
         Exit Sub
@@ -7193,6 +7194,27 @@ Form_Load_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Form_Load", Erl)
 
 108     Resume Next
+
+End Sub
+
+Private Sub LoadLayerCombo()
+
+        On Error GoTo LoadLayerCombo_Err
+
+        Dim layerNumber As Integer
+
+100     cCapas.Clear
+
+102     For layerNumber = 1 To MAP_LAYER_COUNT
+104         Call cCapas.AddItem(CStr(layerNumber))
+106     Next layerNumber
+
+108     cCapas.ListIndex = 0
+        Exit Sub
+LoadLayerCombo_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.LoadLayerCombo", Erl)
+
+112     Resume Next
 
 End Sub
 

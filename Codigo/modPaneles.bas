@@ -31,14 +31,13 @@ Private Declare Function SendMessageLong Lib "user32" Alias "SendMessageA" (ByVa
 
 Private Const WM_SETREDRAW As Long = &HB
 
+Private Const AUTO_SHOW_MIN_LAYER As Integer = 2
+
 Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
 
         On Error GoTo EstSelectPanel_Err
+        Dim selectedLayer As Integer
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 30/05/06
-        '*************************************************
 100     If Activado = True Then
 102         FrmMain.SelectPanel(Numero).GradientMode = lv_Bottom2Top
 104         FrmMain.SelectPanel(Numero).HoverBackColor = FrmMain.SelectPanel(Numero).GradientColor
@@ -48,17 +47,11 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
 108             Select Case Numero
 
                     Case 0
+110                     selectedLayer = Val(FrmMain.cCapas.Text)
 
-110                     If FrmMain.cCapas.Text = 4 Then
-112                         FrmMain.mnuVerCapa(4).Tag = CInt(FrmMain.mnuVerCapa(4).Checked)
-114                         FrmMain.mnuVerCapa(4).Checked = True
-116                     ElseIf FrmMain.cCapas.Text = 3 Then
-118                         FrmMain.mnuVerCapa(3).Tag = CInt(FrmMain.mnuVerCapa(3).Checked)
-120                         FrmMain.mnuVerCapa(3).Checked = True
-122                     ElseIf FrmMain.cCapas.Text = 2 Then
-124                         FrmMain.mnuVerCapa(2).Tag = CInt(FrmMain.mnuVerCapa(2).Checked)
-126                         FrmMain.mnuVerCapa(2).Checked = True
-
+112                     If selectedLayer >= AUTO_SHOW_MIN_LAYER And selectedLayer <= MAP_LAYER_COUNT Then
+114                         FrmMain.mnuVerCapa(selectedLayer).Tag = CInt(FrmMain.mnuVerCapa(selectedLayer).Checked)
+116                         FrmMain.mnuVerCapa(selectedLayer).Checked = True
                         End If
 
 128                 Case 2
@@ -85,15 +78,10 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
 
                     Case 0
 
-152                     If FrmMain.cCapas.Text = 4 Then
-154                         If LenB(FrmMain.mnuVerCapa(3).Tag) <> 0 Then FrmMain.mnuVerCapa(4).Checked = CBool(FrmMain.mnuVerCapa(4).Tag)
-156                     ElseIf FrmMain.cCapas.Text = 3 Then
+152                     selectedLayer = Val(FrmMain.cCapas.Text)
 
-158                         If LenB(FrmMain.mnuVerCapa(3).Tag) <> 0 Then FrmMain.mnuVerCapa(3).Checked = CBool(FrmMain.mnuVerCapa(3).Tag)
-160                     ElseIf FrmMain.cCapas.Text = 2 Then
-
-162                         If LenB(FrmMain.mnuVerCapa(2).Tag) <> 0 Then FrmMain.mnuVerCapa(2).Checked = CBool(FrmMain.mnuVerCapa(2).Tag)
-
+154                     If selectedLayer >= AUTO_SHOW_MIN_LAYER And selectedLayer <= MAP_LAYER_COUNT Then
+156                         If LenB(FrmMain.mnuVerCapa(selectedLayer).Tag) <> 0 Then FrmMain.mnuVerCapa(selectedLayer).Checked = CBool(FrmMain.mnuVerCapa(selectedLayer).Tag)
                         End If
 
 164                 Case 2
