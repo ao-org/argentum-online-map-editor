@@ -28,8 +28,9 @@ Attribute VB_Name = "modIndices"
 ' @date 20060530
 Option Explicit
 
-Private Const TRIGGERS_FOLDER    As String = "Dat"
+Private Const DAT_FOLDER As String = "Dat"
 Private Const TRIGGERS_FILE_NAME As String = "triggers.ini"
+Private Const HOUSES_FILE_NAME As String = "casas.ini"
 
 Private Type tMoldeCuerpo
 
@@ -578,7 +579,7 @@ Public Sub CargarIndicesTriggers()
 
 106         FileDir = Windows_Temp_Dir & "triggers.ini"
         #Else
-108         FileDir = App.Path & "\" & TRIGGERS_FOLDER & "\" & TRIGGERS_FILE_NAME
+108         FileDir = App.Path & "\" & DAT_FOLDER & "\" & TRIGGERS_FILE_NAME
         #End If
 
         Dim NumT As Integer
@@ -601,6 +602,51 @@ Public Sub CargarIndicesTriggers()
         Exit Sub
 Fallo:
 124     MsgBox "Error al intentar cargar el Trigger " & T & " de " & FileDir & vbCrLf & "Err: " & Err.Number & " - " & Err.Description, vbCritical + vbOKOnly
+
+End Sub
+
+Public Sub LoadHouseTemplates()
+
+        On Error GoTo LoadHouseTemplates_Err
+
+        Dim filePath   As String
+        Dim houseIndex As Integer
+        Dim reader     As clsIniReader
+        Dim section    As String
+
+100     FrmMain.lstHouses.Clear
+102     HouseTemplateCount = 0
+104     filePath = App.Path & "\" & DAT_FOLDER & "\" & HOUSES_FILE_NAME
+
+106     If LenB(Dir$(filePath)) = 0 Then Exit Sub
+
+108     Set reader = New clsIniReader
+110     Call reader.Initialize(filePath)
+112     HouseTemplateCount = Val(reader.GetValue("INIT", "NumHouses"))
+
+114     If HouseTemplateCount <= 0 Then
+116         HouseTemplateCount = 0
+            Exit Sub
+        End If
+
+118     ReDim HouseTemplates(1 To HouseTemplateCount) As tHouseTemplate
+
+120     For houseIndex = 1 To HouseTemplateCount
+122         section = "House" & houseIndex
+124         HouseTemplates(houseIndex).Name = reader.GetValue(section, "Name")
+126         HouseTemplates(houseIndex).MapNumber = Val(reader.GetValue(section, "Map"))
+128         HouseTemplates(houseIndex).X1 = Val(reader.GetValue(section, "X1"))
+130         HouseTemplates(houseIndex).Y1 = Val(reader.GetValue(section, "Y1"))
+132         HouseTemplates(houseIndex).X2 = Val(reader.GetValue(section, "X2"))
+134         HouseTemplates(houseIndex).Y2 = Val(reader.GetValue(section, "Y2"))
+136         FrmMain.lstHouses.AddItem HouseTemplates(houseIndex).Name
+138     Next houseIndex
+
+        Exit Sub
+LoadHouseTemplates_Err:
+140     Call RegistrarError(Err.Number, Err.Description, "modIndices.LoadHouseTemplates", Erl)
+
+142     Resume Next
 
 End Sub
 

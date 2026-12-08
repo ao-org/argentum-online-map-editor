@@ -233,12 +233,16 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 254             FrmMain.QuitarLuz.visible = Ver
 256             FrmMain.LuzColor.visible = Ver
 
+257         Case HOUSES_PANEL_INDEX ' Casas
+258             FrmMain.lstHouses.visible = Ver
+259             FrmMain.cmdInsertHouse.visible = Ver
+
         End Select
 
 260     If Ver = True Then
 262         vMostrando = Numero
 
-264         If Numero < 0 Or Numero > 8 Then Exit Sub
+264         If Numero < 0 Or Numero > LAST_PANEL_INDEX Then Exit Sub
 266         If FrmMain.SelectPanel(Numero).Value = False Then
 268             FrmMain.SelectPanel(Numero).Value = True
 
@@ -246,7 +250,7 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 
         Else
 
-270         If Numero < 0 Or Numero > 8 Then Exit Sub
+270         If Numero < 0 Or Numero > LAST_PANEL_INDEX Then Exit Sub
 272         If FrmMain.SelectPanel(Numero).Value = True Then
 274             FrmMain.SelectPanel(Numero).Value = False
 

@@ -17,46 +17,6 @@ Begin VB.Form FrmMain
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   1617
    Visible         =   0   'False
-   Begin VB.Frame FraCasas 
-      BackColor       =   &H80000000&
-      Caption         =   "Casas"
-      Height          =   375
-      Left            =   18720
-      TabIndex        =   190
-      Top             =   1080
-      Width           =   3255
-      Begin VB.OptionButton OptArghal 
-         BackColor       =   &H80000000&
-         Caption         =   "Arghal"
-         Height          =   190
-         Index           =   2
-         Left            =   2400
-         TabIndex        =   193
-         Top             =   120
-         Width           =   975
-      End
-      Begin VB.OptionButton OptArghal 
-         BackColor       =   &H80000000&
-         Caption         =   "Elfos"
-         Height          =   190
-         Index           =   1
-         Left            =   720
-         TabIndex        =   192
-         Top             =   120
-         Value           =   -1  'True
-         Width           =   735
-      End
-      Begin VB.OptionButton OptArghal 
-         BackColor       =   &H80000000&
-         Caption         =   "Nix"
-         Height          =   190
-         Index           =   0
-         Left            =   1680
-         TabIndex        =   191
-         Top             =   120
-         Width           =   615
-      End
-   End
    Begin VB.PictureBox Picture4 
       BackColor       =   &H8000000B&
       Height          =   1095
@@ -996,7 +956,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   23
          Left            =   2160
-         TabIndex        =   198
+         TabIndex        =   194
          ToolTipText     =   "Ver/Ocultar capa 5"
          Top             =   1080
          Width           =   375
@@ -1023,7 +983,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   24
          Left            =   2160
-         TabIndex        =   201
+         TabIndex        =   197
          ToolTipText     =   "Ver/Ocultar marca de luces"
          Top             =   1500
          Width           =   375
@@ -1050,8 +1010,8 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   25
          Left            =   2640
-         TabIndex        =   202
-         ToolTipText     =   "Ver/Ocultar marca de partículas"
+         TabIndex        =   198
+         ToolTipText     =   "Ver/Ocultar marca de partï¿½culas"
          Top             =   1500
          Width           =   375
          _ExtentX        =   661
@@ -1149,7 +1109,7 @@ Begin VB.Form FrmMain
          Caption         =   "AutoName"
          Height          =   300
          Left            =   1150
-         TabIndex        =   196
+         TabIndex        =   192
          Top             =   6720
          Width           =   900
       End
@@ -1168,7 +1128,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   8
          Left            =   1200
-         TabIndex        =   195
+         TabIndex        =   191
          Top             =   5400
          Width           =   1215
       End
@@ -1187,7 +1147,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   7
          Left            =   120
-         TabIndex        =   194
+         TabIndex        =   190
          Top             =   6120
          Width           =   1935
       End
@@ -2136,7 +2096,7 @@ Begin VB.Form FrmMain
          ForeColor       =   &H80000005&
          Height          =   285
          Left            =   120
-         TabIndex        =   199
+         TabIndex        =   195
          Top             =   3480
          Visible         =   0   'False
          Width           =   2055
@@ -3193,6 +3153,43 @@ Begin VB.Form FrmMain
          Visible         =   0   'False
          Width           =   4095
       End
+      Begin VB.ListBox lstHouses 
+         BackColor       =   &H80000012&
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H80000014&
+         Height          =   2580
+         Left            =   120
+         TabIndex        =   200
+         Top             =   120
+         Visible         =   0   'False
+         Width           =   4095
+      End
+      Begin VB.CommandButton cmdInsertHouse 
+         Caption         =   "Insertar Casa"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   495
+         Left            =   120
+         TabIndex        =   201
+         Top             =   2760
+         Visible         =   0   'False
+         Width           =   4095
+      End
       Begin VB.ListBox lListado 
          BackColor       =   &H80000012&
          BeginProperty Font 
@@ -3394,7 +3391,7 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H cMoverNpc 
          Height          =   375
          Left            =   2200
-         TabIndex        =   200
+         TabIndex        =   196
          Top             =   3480
          Visible         =   0   'False
          Width           =   1815
@@ -3856,7 +3853,7 @@ Begin VB.Form FrmMain
       Width           =   2295
       _ExtentX        =   4048
       _ExtentY        =   661
-      Caption         =   "&Información del Mapa"
+      Caption         =   "&Informaciï¿½n del Mapa"
       CapAlign        =   2
       BackStyle       =   2
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -3873,13 +3870,44 @@ Begin VB.Form FrmMain
       Value           =   0   'False
       cBack           =   -2147483633
    End
+   Begin WorldEditor.lvButtons_H SelectPanel 
+      Height          =   1035
+      Index           =   9
+      Left            =   15960
+      TabIndex        =   199
+      Top             =   480
+      Width           =   900
+      _ExtentX        =   1588
+      _ExtentY        =   1826
+      Caption         =   "Casas"
+      CapAlign        =   2
+      BackStyle       =   3
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      LockHover       =   1
+      cGradient       =   8421631
+      Mode            =   1
+      Value           =   0   'False
+      CustomClick     =   1
+      ImgAlign        =   5
+      Image           =   "frmMain.frx":1554C
+      ImgSize         =   24
+      cBack           =   -2147483633
+   End
    Begin VB.Label lblHUD 
       AutoSize        =   -1  'True
       BackStyle       =   0  'Transparent
       Caption         =   "memoria"
       Height          =   435
       Left            =   16440
-      TabIndex        =   197
+      TabIndex        =   193
       Top             =   1080
       Width           =   2145
    End
@@ -6614,41 +6642,7 @@ Resume Next
 
 End Sub
 
-Private Sub mnuPegarCasa_Click()
 
-        Dim Mapa    As Integer
-
-        Dim MapaOld As String
-
-100     MapaOld = Label16.Caption
-
-102     If OptArghal(0).value = True Then
-104         Mapa = 7
-106     ElseIf OptArghal(1).value = True Then
-108         Mapa = 592
-110     ElseIf OptArghal(2).value = True Then
-112         Mapa = 151
-
-        End If
-
-114     If Mapa <> 0 Then
-116         Dialog.filename = PATH_Save & NameMap_Save & Mapa & ".csm"
-
-118         If FileExist(Dialog.filename, vbArchive) = False Then Exit Sub
-120         Call modMapIO.NuevoMapa
-122         DoEvents
-124         modMapIO.AbrirMapa Dialog.filename
-126         EngineRun = True
-
-        End If
-
-128     Call CopiarSeleccionCasa
-130     Dialog.filename = PATH_Save & NameMap_Save & MapaOld & ".csm"
-132     modMapIO.AbrirMapa Dialog.filename
-134     Call modEdicion.Deshacer_Add("Pegar Seleccin")
-136     Call PegarSeleccionCasa
-
-End Sub
 
 Private Sub niebla_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
 
@@ -7288,13 +7282,13 @@ Private Sub Form_Click()
 End Sub
 
 Private Sub Form_Load()
-
         On Error GoTo Form_Load_Err
 
 100     Call FixUtf8Captions
 101     Call LoadLayerCombo
         Call SetLightsVisible(mnuVerLuces.Checked)
         Call SetParticlesVisible(mnuVerParticulas.Checked)
+        Call LoadHouseTemplates
 102     Me.Caption = "WorldEditor DX8"
 104     Me.WindowState = vbMaximized
         Exit Sub
@@ -7801,11 +7795,6 @@ mnuAutoGuardarMapas_Click_Err:
 End Sub
 
 Private Sub mnuAutoQuitarFunciones_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuAutoQuitarFunciones_Click_Err
 
 100     mnuAutoQuitarFunciones.Checked = (mnuAutoQuitarFunciones.Checked = False)
@@ -7818,16 +7807,11 @@ mnuAutoQuitarFunciones_Click_Err:
 End Sub
 
 Private Sub mnuBloquear_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuBloquear_Click_Err
 
         Dim i As Byte
 
-100     For i = 0 To 6
+100     For i = 0 To LAST_PANEL_INDEX
 
 102         If i <> 2 Then
 104             FrmMain.SelectPanel(i).value = False
@@ -7846,11 +7830,6 @@ mnuBloquear_Click_Err:
 End Sub
 
 Private Sub mnuBloquearBordes_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuBloquearBordes_Click_Err
 
 100     Call modEdicion.Bloquear_Bordes
@@ -8240,10 +8219,6 @@ End Sub
 
 Private Sub mnuModoCaminata_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 28/05/06
-        '*************************************************
         On Error GoTo mnuModoCaminata_Click_Err
 
 100     ToggleWalkMode
@@ -8256,16 +8231,11 @@ mnuModoCaminata_Click_Err:
 End Sub
 
 Private Sub mnuNPCs_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuNPCs_Click_Err
 
         Dim i As Byte
 
-100     For i = 0 To 6
+100     For i = 0 To LAST_PANEL_INDEX
 
 102         If i <> 3 Then
 104             FrmMain.SelectPanel(i).value = False
@@ -8323,15 +8293,11 @@ End Sub
 
 Private Sub mnuObjetos_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuObjetos_Click_Err
 
         Dim i As Byte
 
-100     For i = 0 To 6
+100     For i = 0 To LAST_PANEL_INDEX
 
 102         If i <> 5 Then
 104             FrmMain.SelectPanel(i).value = False
@@ -8685,11 +8651,6 @@ mnuRealizarOperacion_Click_Err:
 End Sub
 
 Private Sub mnuSalir_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuSalir_Click_Err
 
 100     Unload Me
@@ -8702,16 +8663,11 @@ mnuSalir_Click_Err:
 End Sub
 
 Private Sub mnuSuperficie_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuSuperficie_Click_Err
 
         Dim i As Byte
 
-100     For i = 0 To 6
+100     For i = 0 To LAST_PANEL_INDEX
 
 102         If i <> 0 Then
 104             FrmMain.SelectPanel(i).value = False
@@ -8731,15 +8687,11 @@ End Sub
 
 Private Sub mnuTranslados_Click()
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuTranslados_Click_Err
 
         Dim i As Byte
 
-100     For i = 0 To 6
+100     For i = 0 To LAST_PANEL_INDEX
 
 102         If i <> 1 Then
 104             FrmMain.SelectPanel(i).value = False
@@ -8758,16 +8710,11 @@ mnuTranslados_Click_Err:
 End Sub
 
 Private Sub mnuTriggers_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuTriggers_Click_Err
 
         Dim i As Byte
 
-100     For i = 0 To 6
+100     For i = 0 To LAST_PANEL_INDEX
 
 102         If i <> 6 Then
 104             FrmMain.SelectPanel(i).value = False
@@ -8786,11 +8733,6 @@ mnuTriggers_Click_Err:
 End Sub
 
 Private Sub mnuUtilizarDeshacer_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 16/10/06
-        '*************************************************
         On Error GoTo mnuUtilizarDeshacer_Click_Err
 
 100     mnuUtilizarDeshacer.Checked = (mnuUtilizarDeshacer.Checked = False)
@@ -9469,14 +9411,9 @@ End Sub
 Public Sub SelectPanel_Click(index As Integer)
 
         On Error GoTo SelectPanel_Click_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         Dim i As Byte
 
-100     For i = 0 To 8
+100     For i = 0 To LAST_PANEL_INDEX
 
 102         If i <> index Then
 104             SelectPanel(i).value = False
@@ -9879,6 +9816,39 @@ Public Sub CargarGrhDelSector(ByVal X1 As Integer, ByVal X2 As Integer, ByVal Y1
 124             Next i
 126         Next X
 128     Next Y
+
+End Sub
+
+Private Sub cmdInsertHouse_Click()
+
+        On Error GoTo cmdInsertHouse_Click_Err
+
+        Dim houseIndex As Integer
+        Dim mapRoute   As String
+
+100     If lstHouses.ListIndex < 0 Then
+102         Call MsgBox("Elegí una casa de la lista.", vbInformation)
+            Exit Sub
+        End If
+
+104     houseIndex = lstHouses.ListIndex + 1
+106     If houseIndex > HouseTemplateCount Then Exit Sub
+
+108     With HouseTemplates(houseIndex)
+110         mapRoute = PATH_Save & NameMap_Save & .MapNumber & ".csm"
+
+112         If Not LoadHouseTemplateArea(mapRoute, .X1, .Y1, .X2, .Y2) Then
+114             Call MsgBox("No se pudo leer la casa desde " & mapRoute, vbExclamation)
+                Exit Sub
+            End If
+        End With
+
+116     Call mnuQuitarFunciones_Click
+118     Call BeginHousePasteMode
+
+        Exit Sub
+cmdInsertHouse_Click_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cmdInsertHouse_Click", Erl)
 
 End Sub
 

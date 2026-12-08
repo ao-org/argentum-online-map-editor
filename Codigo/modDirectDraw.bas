@@ -1116,73 +1116,6 @@ PegarSeleccionCapa4_Err:
 
 End Sub
 
-Public Sub PegarSeleccionCasa() '(mx As Integer, my As Integer)
-
-        '*************************************************
-        'Author: Loopzer
-        'Last modified: 21/11/07
-        '*************************************************
-        'podria usar copy mem , pero por las dudas no XD
-        On Error GoTo PegarSeleccionCasa_Err
-
-        Static UltimoX As Integer
-
-        Static UltimoY As Integer
-
-        'If UltimoX = SobreX And UltimoY = SobreY Then Exit Sub
-100     UltimoX = SobreX
-102     UltimoY = SobreY
-
-        Dim X As Integer
-
-        Dim Y As Integer
-
-104     DeSeleccionAncho = SeleccionAncho
-106     DeSeleccionAlto = SeleccionAlto
-108     DeSeleccionOX = SobreX
-110     DeSeleccionOY = SobreY
-        'Debug.Print SobreX
-        'Debug.Print SobreY
-112     ReDim DeSeleccionMap(DeSeleccionAncho, DeSeleccionAlto) As MapBlock
-
-114     For X = 0 To DeSeleccionAncho - 1
-116         For Y = 0 To DeSeleccionAlto - 1
-
-118             If Y + SobreY > 100 Then Exit For
-120             If X + SobreX > 100 Then Exit For
-                'NO copia tile exit - LADDER
-122             DeSeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
-124             DeSeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
-126             DeSeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
-128             DeSeleccionMap(X, Y) = MapData(X + SobreX, Y + SobreY)
-130             MapData(X + SobreX, Y + SobreY).npcIndex = 0 'NO copia NPC
-            Next
-        Next
-
-132     For X = 0 To SeleccionAncho - 1
-134         For Y = 0 To SeleccionAlto - 1
-
-136             If Y + SobreY > 100 Then Exit For
-138             If X + SobreX > 100 Then Exit For
-                'NO copia tile exit - LADDER
-140             SeleccionMap(X, Y).TileExit.Map = MapData(X + SobreX, Y + SobreY).TileExit.Map
-142             SeleccionMap(X, Y).TileExit.X = MapData(X + SobreX, Y + SobreY).TileExit.X
-144             SeleccionMap(X, Y).TileExit.Y = MapData(X + SobreX, Y + SobreY).TileExit.Y
-146             MapData(X + SobreX, Y + SobreY) = SeleccionMap(X, Y)
-148             MapData(X + SobreX, Y + SobreY).npcIndex = 0 'NO copia NPC
-            Next
-        Next
-150     Seleccionando = False
-152     Call DibujarMiniMapa
-154     MapInfo.Changed = 1
-        Exit Sub
-PegarSeleccionCasa_Err:
-156     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.PegarSeleccionCasa", Erl)
-
-158     Resume Next
-
-End Sub
-
 Private Function SeleccionValida() As Boolean
 
         SeleccionValida = (SeleccionIX > 0 And SeleccionIY > 0 And SeleccionFX > 0 And SeleccionFY > 0)
@@ -1343,6 +1276,22 @@ Public Sub EndPasteMode()
 
 End Sub
 
+Public Sub BeginHousePasteMode()
+
+        On Error GoTo BeginHousePasteMode_Err
+
+100     mSeleccionCapasCopiadas = ALL_MAP_LAYERS_MASK
+102     mCopyObjects = True
+104     mCopyBlocks = True
+106     mCopyTriggers = True
+108     Call BeginPasteMode
+
+        Exit Sub
+BeginHousePasteMode_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.BeginHousePasteMode", Erl)
+
+End Sub
+
 Public Sub ConfirmPasteAt(ByVal tileX As Integer, ByVal tileY As Integer)
 
         On Error GoTo ConfirmPasteAt_Err
@@ -1357,6 +1306,7 @@ Public Sub ConfirmPasteAt(ByVal tileX As Integer, ByVal tileY As Integer)
 108     Call modEdicion.Deshacer_Add("Pegar Seleccion")
 110     Call FrmMain.CargarGrhDelSector(SeleccionIX, SeleccionFX, SeleccionIY, SeleccionFY)
 112     Call PegarSeleccionCapas(ALL_MAP_LAYERS_MASK)
+113     Call RebuildFloorLights
 
         Exit Sub
 ConfirmPasteAt_Err:
@@ -1489,56 +1439,6 @@ CortarSeleccion_Err:
 128     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.CortarSeleccion", Erl)
 
 130     Resume Next
-
-End Sub
-
-Public Sub CopiarSeleccionCasa()
-
-        '*************************************************
-        'Author: Loopzer
-        'Last modified: 21/11/07
-        '*************************************************
-        'podria usar copy mem , pero por las dudas no XD
-        On Error GoTo CopiarSeleccionCasa_Err
-
-100     If FrmMain.OptArghal(0).value = True Then
-102         SeleccionIX = 36
-104         SeleccionIY = 66
-106         SeleccionFX = 45
-108         SeleccionFY = 73
-110     ElseIf FrmMain.OptArghal(1).value = True Then
-112         SeleccionIX = 17
-114         SeleccionIY = 56
-116         SeleccionFX = 30
-118         SeleccionFY = 66
-120     ElseIf FrmMain.OptArghal(2).value = True Then
-122         SeleccionIX = 72
-124         SeleccionIY = 66
-126         SeleccionFX = 83
-128         SeleccionFY = 74
-
-        End If
-
-        Dim X As Integer
-
-        Dim Y As Integer
-
-130     Seleccionando = False
-132     SeleccionAncho = Abs(SeleccionIX - SeleccionFX) + 1
-134     SeleccionAlto = Abs(SeleccionIY - SeleccionFY) + 1
-136     ReDim SeleccionMap(SeleccionAncho, SeleccionAlto) As MapBlock
-
-138     For X = 0 To SeleccionAncho - 1
-140         For Y = 0 To SeleccionAlto - 1
-142             SeleccionMap(X, Y) = MapData(X + SeleccionIX, Y + SeleccionIY)
-            Next
-        Next
-144     MapInfo.Changed = 1
-        Exit Sub
-CopiarSeleccionCasa_Err:
-146     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.CopiarSeleccionCasa", Erl)
-
-148     Resume Next
 
 End Sub
 

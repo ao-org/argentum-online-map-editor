@@ -446,6 +446,139 @@ Load_Map_Data_CSM_Err:
 
 End Function
 
+Public Function LoadHouseTemplateArea(ByVal mapRoute As String, ByVal areaX1 As Integer, ByVal areaY1 As Integer, ByVal areaX2 As Integer, ByVal areaY2 As Integer) As Boolean
+
+        On Error GoTo LoadHouseTemplateArea_Err
+
+        Dim fh           As Integer
+        Dim header       As tMapHeader
+        Dim mapSizeData  As tMapSize
+        Dim mapDatData   As tMapDat
+        Dim blocks()     As tDatosBloqueados
+        Dim layerGrh()   As tDatosGrh
+        Dim triggers()   As tDatosTrigger
+        Dim particles()  As tDatosParticulas
+        Dim lights()     As tDatosLuces
+        Dim objects()    As tDatosObjs
+        Dim layerIndex   As Long
+        Dim itemIndex    As Long
+        Dim areaWidth    As Integer
+        Dim areaHeight   As Integer
+
+100     If LenB(Dir$(mapRoute)) = 0 Then Exit Function
+102     If areaX1 < XMinMapSize Or areaY1 < YMinMapSize Or areaX2 > XMaxMapSize Or areaY2 > YMaxMapSize Then Exit Function
+104     If areaX2 < areaX1 Or areaY2 < areaY1 Then Exit Function
+
+106     areaWidth = areaX2 - areaX1 + 1
+108     areaHeight = areaY2 - areaY1 + 1
+
+110     fh = FreeFile
+112     Open mapRoute For Binary As fh
+
+114     If Not ReadCsmHeader(fh, header) Then
+116         Close fh
+            Exit Function
+        End If
+
+        ' Se leen en variables locales para no pisar MapSize/MapDat del mapa abierto
+118     Get #fh, , mapSizeData
+120     Get #fh, , mapDatData
+
+122     SeleccionAncho = areaWidth
+124     SeleccionAlto = areaHeight
+126     ReDim SeleccionMap(areaWidth, areaHeight) As MapBlock
+
+128     If header.NumeroBloqueados > 0 Then
+130         ReDim blocks(1 To header.NumeroBloqueados)
+132         Get #fh, , blocks
+134         For itemIndex = 1 To header.NumeroBloqueados
+136             If IsInsideArea(blocks(itemIndex).X, blocks(itemIndex).y, areaX1, areaY1, areaX2, areaY2) Then
+138                 SeleccionMap(blocks(itemIndex).X - areaX1, blocks(itemIndex).y - areaY1).blocked = blocks(itemIndex).lados
+                End If
+140         Next itemIndex
+        End If
+
+142     For layerIndex = 1 To MAP_LAYER_COUNT
+144         If header.NumeroLayers(layerIndex) > 0 Then
+146             ReDim layerGrh(1 To header.NumeroLayers(layerIndex))
+148             Get #fh, , layerGrh
+150             For itemIndex = 1 To header.NumeroLayers(layerIndex)
+152                 If IsInsideArea(layerGrh(itemIndex).X, layerGrh(itemIndex).y, areaX1, areaY1, areaX2, areaY2) Then
+154                     Call EnsureGrhLoaded(layerGrh(itemIndex).grhIndex)
+156                     Call InitGrh(SeleccionMap(layerGrh(itemIndex).X - areaX1, layerGrh(itemIndex).y - areaY1).Graphic(layerIndex), layerGrh(itemIndex).grhIndex)
+                    End If
+158             Next itemIndex
+            End If
+160     Next layerIndex
+
+162     If header.NumeroTriggers > 0 Then
+164         ReDim triggers(1 To header.NumeroTriggers)
+166         Get #fh, , triggers
+168         For itemIndex = 1 To header.NumeroTriggers
+170             If IsInsideArea(triggers(itemIndex).X, triggers(itemIndex).y, areaX1, areaY1, areaX2, areaY2) Then
+172                 SeleccionMap(triggers(itemIndex).X - areaX1, triggers(itemIndex).y - areaY1).trigger = triggers(itemIndex).trigger
+                End If
+174         Next itemIndex
+        End If
+
+        ' Particulas y luces se leen solo para avanzar en el archivo (el modo pegado no las copia)
+176     If header.NumeroParticulas > 0 Then
+178         ReDim particles(1 To header.NumeroParticulas)
+180         Get #fh, , particles
+        End If
+
+182     If header.NumeroLuces > 0 Then
+184         ReDim lights(1 To header.NumeroLuces)
+186         Get #fh, , lights
+        End If
+
+188     If header.NumeroOBJs > 0 Then
+190         ReDim objects(1 To header.NumeroOBJs)
+192         Get #fh, , objects
+194         For itemIndex = 1 To header.NumeroOBJs
+196             If IsInsideArea(objects(itemIndex).X, objects(itemIndex).y, areaX1, areaY1, areaX2, areaY2) Then
+198                 If objects(itemIndex).objIndex > 0 Then
+200                     With SeleccionMap(objects(itemIndex).X - areaX1, objects(itemIndex).y - areaY1)
+202                         .objInfo.objIndex = objects(itemIndex).objIndex
+204                         .objInfo.amount = objects(itemIndex).ObjAmmount
+206                         Call EnsureGrhLoaded(ObjData(objects(itemIndex).objIndex).grhIndex)
+208                         Call InitGrh(.objGrh, ObjData(objects(itemIndex).objIndex).grhIndex)
+                        End With
+                    End If
+                End If
+210         Next itemIndex
+        End If
+
+212     Close fh
+214     LoadHouseTemplateArea = True
+        Exit Function
+
+LoadHouseTemplateArea_Err:
+216     If fh <> 0 Then Close fh
+218     LoadHouseTemplateArea = False
+220     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.LoadHouseTemplateArea", Erl)
+
+End Function
+
+Private Function IsInsideArea(ByVal tileX As Integer, ByVal tileY As Integer, ByVal areaX1 As Integer, ByVal areaY1 As Integer, ByVal areaX2 As Integer, ByVal areaY2 As Integer) As Boolean
+
+100     IsInsideArea = (tileX >= areaX1 And tileX <= areaX2 And tileY >= areaY1 And tileY <= areaY2)
+
+End Function
+
+Private Sub EnsureGrhLoaded(ByVal grhIndex As Long)
+
+        On Error GoTo EnsureGrhLoaded_Err
+
+100     If grhIndex < LBound(GrhData) Or grhIndex > UBound(GrhData) Then Exit Sub
+102     If GrhData(grhIndex).NumFrames = 0 And GrhData(grhIndex).fileNum > 0 Then Call FrmMain.LoadGrhData(grhIndex)
+
+        Exit Sub
+EnsureGrhLoaded_Err:
+104     Call RegistrarError(Err.Number, Err.Description, "ModCargaIAO.EnsureGrhLoaded", Erl)
+
+End Sub
+
 Public Function Load_Map_Data_CSM_Fast(ByVal MapRoute As String, Optional ByVal Client_Mode As Boolean = False) As Boolean
 
         On Error GoTo Load_Map_Data_CSM_Fast_Err

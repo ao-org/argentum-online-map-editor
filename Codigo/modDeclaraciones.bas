@@ -140,6 +140,20 @@ Public Const LIGHT_MARKS_TOGGLE_BUTTON    As Integer = 24
 Public Const PARTICLE_MARKS_TOGGLE_BUTTON As Integer = 25
 Public Const TOGGLE_BUTTON_ON_COLOR       As Long = &H80FF80
 Public Const TOGGLE_BUTTON_OFF_COLOR      As Long = &H80000000
+Public Const HOUSES_PANEL_INDEX As Integer = 9
+Public Const LAST_PANEL_INDEX   As Integer = 9
+
+Public Type tHouseTemplate
+    Name      As String
+    MapNumber As Integer
+    X1        As Integer
+    Y1        As Integer
+    X2        As Integer
+    Y2        As Integer
+End Type
+
+Public HouseTemplates()   As tHouseTemplate
+Public HouseTemplateCount As Integer
 
 ' Objeto de Translado
 Public Cfg_TrOBJ             As Integer
