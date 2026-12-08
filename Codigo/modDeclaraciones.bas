@@ -353,6 +353,7 @@ Public Type ObjData
     Cerrada As Byte
     Subtipo As Byte
     clave As Integer
+    CreaLuz As String 'Luz que emite el objeto, formato "rango:color"
 
 End Type
 

@@ -9593,6 +9593,7 @@ Public Sub Todas_las_luces_Click()
 108     Next X
 
 110     engine.Light_Remove_All
+        Call RemoveAllFloorLights
 112     MapInfo.Changed = 1
         Exit Sub
 Todas_las_luces_Click_Err:

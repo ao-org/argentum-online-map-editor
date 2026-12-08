@@ -1869,6 +1869,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 338                     InitGrh MapData(tX, tY).ObjGrh, ObjData(Cfg_TrOBJ).grhindex
 340                     MapData(tX, tY).OBJInfo.objindex = Cfg_TrOBJ
 342                     MapData(tX, tY).OBJInfo.Amount = 1
+                        Call RebuildFloorLights
 
                     End If
 
@@ -1998,6 +1999,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 478                     InitGrh MapData(tX, tY).ObjGrh, ObjData(objindex).grhindex
 480                     MapData(tX, tY).OBJInfo.objindex = objindex
 482                     MapData(tX, tY).OBJInfo.Amount = Val(FrmMain.cCantFunc(2).Text)
+                        Call RebuildFloorLights
 
 484                     Select Case ObjData(objindex).ObjType
 
@@ -2022,6 +2024,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 502                 MapData(tX, tY).OBJInfo.objindex = 0
 504                 MapData(tX, tY).OBJInfo.Amount = 0
 506                 MapData(tX, tY).Blocked = 0
+                    Call RebuildFloorLights
 
                 End If
 
@@ -2073,52 +2076,18 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
             End If
 
 552         If FrmMain.insertarLuz.value = True Then
-554             MapData(tX, tY).luz.Rango = FrmMain.RangoLuz
-556             MapData(tX, tY).luz.color = CLng(FrmMain.ColorLuz)
-
-558             If MapData(tX, tY).luz.Rango < 100 Then
-560                 engine.Light_Create tX, tY, CLng(FrmMain.ColorLuz), FrmMain.RangoLuz, tX & tY
-562                 engine.Light_Render_All
-                Else
-
-                    Dim r, g, b As Byte
-
-564                 b = (CLng(FrmMain.ColorLuz) And 16711680) / 65536
-566                 g = (CLng(FrmMain.ColorLuz) And 65280) / 256
-568                 r = CLng(FrmMain.ColorLuz) And 255
-570                 LightA.Create_Light_To_Map tX, tY, FrmMain.RangoLuz - 99, b, g, r
-572                 LightA.LightRenderAll
-
-                End If
-
+554             MapData(tX, tY).luz.Rango = Val(FrmMain.RangoLuz.Text)
+556             MapData(tX, tY).luz.color = CLng(Val(FrmMain.ColorLuz.Text))
+558             Call RebuildFloorLights
 574             MapInfo.Changed = 1
-
             End If
 
 576         If FrmMain.QuitarLuz.value = True Then
-
-                Dim rangoS As Byte
-
-578             rangoS = MapData(tX, tY).luz.Rango = 0
 580             MapData(tX, tY).luz.Rango = 0
 582             MapData(tX, tY).luz.color = 0
-584             MapInfo.Changed = 1
-
-                Dim id As Integer
-
-586             If rangoS < 100 Then
-588                 id = engine.Light_Find(tX & tY)
-590                 engine.Light_Remove id
-592                 engine.Light_Render_All
-                Else
-594                 LightA.Delete_Light_To_Map tX, tY
-
-                End If
-
+584             Call RebuildFloorLights
 596             MapInfo.Changed = 1
-
             End If
-
         End If
 
         Rem 'Call DibujarMiniMapa

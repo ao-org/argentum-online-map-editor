@@ -688,6 +688,7 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 156     Get FreeFileInf, , TempInt
 158     Get FreeFileInf, , TempInt
 160     engine.Light_Remove_All
+        Call RemoveAllFloorLights
 162     engine.Particle_Group_Remove_All
 
         'Load arrays
@@ -752,8 +753,7 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 222                     Get FreeFileMap, , MapData(X, Y).luz.color
 
 224                     If MapData(X, Y).luz.Rango > 0 Then
-226                         engine.Light_Create X, Y, MapData(X, Y).luz.color, MapData(X, Y).luz.Rango, X & Y
-
+226                         Call AddFloorLight(X, y, MapData(X, y).luz.color, MapData(X, y).luz.Rango)
                         End If
 
                     Else
@@ -810,7 +810,7 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 274     Close FreeFileInf
 276     Call Pestania(Map)
 278     Call DibujarMiniMapa
-280     engine.Light_Render_All
+280     Call RebuildFloorLights
 282     bRefreshRadar = True ' Radar
 284     Map = Left$(Map, Len(Map) - 4) & ".dat"
 286     MapInfo_Cargar Map

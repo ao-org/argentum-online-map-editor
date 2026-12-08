@@ -1084,6 +1084,7 @@ Public Sub Main()
 136     DoEvents
 138     Call CargarParticulasBinary
 140     Set LightA = New clsLight
+        Call InitGlowTables
 142     Call engine.Engine_Init
 144     Call engine.setup_ambient
 146     frmCargando.P1.visible = True

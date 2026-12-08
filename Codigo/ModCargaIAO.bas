@@ -301,7 +301,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 100     ColorAmb = 0 'Luz Base por defecto
 102     engine.Map_Base_Light_Set ColorAmb
 104     engine.Light_Remove_All
-106     LightA.Delete_All_LigthRound
+106     Call RemoveAllFloorLights
 108     engine.Particle_Group_Remove_All
 
         Dim ERRORDESC    As String
@@ -371,19 +371,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 248                 MapData(Luces(i).X, Luces(i).Y).luz.Rango = Luces(i).Rango
 
 250                 If MapData(Luces(i).X, Luces(i).Y).luz.Rango <> 0 Then
-252                     If MapData(Luces(i).X, Luces(i).Y).luz.Rango < 100 Then
-254                         engine.Light_Create Luces(i).X, Luces(i).Y, MapData(Luces(i).X, Luces(i).Y).luz.color, MapData(Luces(i).X, Luces(i).Y).luz.Rango, Luces(i).X & Luces(i).Y
-                        Else
-
-                            Dim r, g, b As Byte
-
-256                         b = (MapData(Luces(i).X, Luces(i).Y).luz.color And 16711680) / 65536
-258                         g = (MapData(Luces(i).X, Luces(i).Y).luz.color And 65280) / 256
-260                         r = MapData(Luces(i).X, Luces(i).Y).luz.color And 255
-262                         LightA.Create_Light_To_Map Luces(i).X, Luces(i).Y, MapData(Luces(i).X, Luces(i).Y).luz.Rango - 99, b, g, r
-
-                        End If
-
+252                     Call AddFloorLight(Luces(i).X, Luces(i).y, MapData(Luces(i).X, Luces(i).y).luz.color, MapData(Luces(i).X, Luces(i).y).luz.Rango)
                     End If
 
 264             Next i
@@ -444,7 +432,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 336     Load_Map_Data_CSM = True
 338     Call Pestania(MapRoute)
 340     Call DibujarMiniMapa
-342     engine.Light_Render_All
+342     Call RebuildFloorLights
 344     bRefreshRadar = True ' Radar
 346     MapInfo.Changed = 0
 348     modEdicion.Deshacer_Clear

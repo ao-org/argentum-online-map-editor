@@ -1910,6 +1910,8 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 324         ScreenY = ScreenY + 1
 326     Next Y
 
+327     If FrmMain.mnuVerLuces.Checked Then Call RenderFloorLightGlows(minX, maxX, minY, maxY, (minXOffset - TileBufferSize) * 32 + PixelOffsetX, (minYOffset - TileBufferSize) * 32 + PixelOffsetY)
+
 328     ScreenY = minYOffset - TileBufferSize
 
 330     For Y = miny To maxy

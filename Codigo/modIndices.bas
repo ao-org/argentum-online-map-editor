@@ -544,6 +544,7 @@ Public Sub CargarIndicesOBJ()
 138             ObjData(Obj).Cerrada = Val(Leer.GetValue("OBJ" & Obj, "Cerrada"))
 140             ObjData(Obj).Subtipo = Val(Leer.GetValue("OBJ" & Obj, "Subtipo"))
 142             ObjData(Obj).clave = Val(Leer.GetValue("OBJ" & Obj, "Clave"))
+143             ObjData(Obj).CreaLuz = Leer.GetValue("OBJ" & Obj, "CreaLuz")
 144             FrmMain.lListado(3).AddItem ObjData(Obj).name & " - #" & Obj
 
             End If
