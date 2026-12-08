@@ -1598,7 +1598,7 @@ Public Sub GenerarVista()
 114     VerObjetos = FrmMain.mnuVerObjetos.Checked
 116     VerNpcs = FrmMain.mnuVerNPCs.Checked
 118     VerParticulas = FrmMain.mnuVerParticulas.Checked
-120     VerLuces = FrmMain.mnuVerParticulas.Checked
+120     VerLuces = FrmMain.mnuVerLuces.Checked
         Exit Sub
 GenerarVista_Err:
 122     Call RegistrarError(Err.Number, Err.Description, "modDirectDraw.GenerarVista", Erl)

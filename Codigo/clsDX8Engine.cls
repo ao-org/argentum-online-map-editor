@@ -18,6 +18,15 @@ Public bRunning As Boolean
 
 Private Const FVF = D3DFVF_XYZRHW Or D3DFVF_TEX1 Or D3DFVF_DIFFUSE Or D3DFVF_SPECULAR
 
+Private Const TILE_MARK_OFFSET_Y          As Long = 8
+Private Const SINGLE_MARK_OFFSET_X        As Long = 9
+Private Const LIGHT_MARK_OFFSET_X         As Long = 3
+Private Const PARTICLE_MARK_OFFSET_X      As Long = 15
+Private Const TILE_MARK_WIDTH             As Long = 14
+Private Const TILE_MARK_HEIGHT            As Long = 16
+Private Const LIGHT_MARK_COLOR            As Long = &HFFFFFF00
+Private Const PARTICLE_MARK_COLOR         As Long = &HFF00FFFF
+
 Dim font_count      As Long
 
 Dim font_last       As Long
@@ -1910,7 +1919,7 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 324         ScreenY = ScreenY + 1
 326     Next Y
 
-327     If FrmMain.mnuVerLuces.Checked Then Call RenderFloorLightGlows(minX, maxX, minY, maxY, (minXOffset - TileBufferSize) * 32 + PixelOffsetX, (minYOffset - TileBufferSize) * 32 + PixelOffsetY)
+327     If VerLuces Then Call RenderFloorLightGlows(minX, maxX, minY, maxY, (minXOffset - TileBufferSize) * 32 + PixelOffsetX, (minYOffset - TileBufferSize) * 32 + PixelOffsetY)
 
 328     ScreenY = minYOffset - TileBufferSize
 
@@ -1946,6 +1955,9 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
         TmpRGB(3) = TmpRGB(0)
 
         Dim HeadingIt As Byte
+
+        Dim showLightMark    As Boolean
+        Dim showParticleMark As Boolean
 
         ScreenY = minYOffset - TileBufferSize
 
@@ -1997,9 +2009,24 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                             End If
 
                         Next jj
-
                     End If
+                End If
 
+                If VerMarcasLuces Or VerMarcasParticulas Then
+                    showLightMark = False
+                    showParticleMark = False
+
+                    If VerMarcasLuces Then showLightMark = TileHasLight(X, y)
+                    If VerMarcasParticulas Then showParticleMark = (MapData(X, y).particle_Index > 0 Or MapData(X, y).particle_group > 0)
+
+                    If showLightMark And showParticleMark Then
+                        Call Text_Render(font_list(1), "L", PixelOffsetYTemp + TILE_MARK_OFFSET_Y, PixelOffsetXTemp + LIGHT_MARK_OFFSET_X, TILE_MARK_WIDTH, TILE_MARK_HEIGHT, LIGHT_MARK_COLOR, DT_TOP Or DT_LEFT, True)
+                        Call Text_Render(font_list(1), "P", PixelOffsetYTemp + TILE_MARK_OFFSET_Y, PixelOffsetXTemp + PARTICLE_MARK_OFFSET_X, TILE_MARK_WIDTH, TILE_MARK_HEIGHT, PARTICLE_MARK_COLOR, DT_TOP Or DT_LEFT, True)
+                    ElseIf showLightMark Then
+                        Call Text_Render(font_list(1), "L", PixelOffsetYTemp + TILE_MARK_OFFSET_Y, PixelOffsetXTemp + SINGLE_MARK_OFFSET_X, TILE_MARK_WIDTH, TILE_MARK_HEIGHT, LIGHT_MARK_COLOR, DT_TOP Or DT_LEFT, True)
+                    ElseIf showParticleMark Then
+                        Call Text_Render(font_list(1), "P", PixelOffsetYTemp + TILE_MARK_OFFSET_Y, PixelOffsetXTemp + SINGLE_MARK_OFFSET_X, TILE_MARK_WIDTH, TILE_MARK_HEIGHT, PARTICLE_MARK_COLOR, DT_TOP Or DT_LEFT, True)
+                    End If
                 End If
 
                 If Seleccionando Then

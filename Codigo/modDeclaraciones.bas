@@ -133,8 +133,14 @@ Public VerNpcs               As Boolean
 Public VerParticulas         As Boolean
 
 Public VerLuces              As Boolean
+Public VerMarcasLuces        As Boolean
+Public VerMarcasParticulas   As Boolean
 
-'[/Loopzer]
+Public Const LIGHT_MARKS_TOGGLE_BUTTON    As Integer = 24
+Public Const PARTICLE_MARKS_TOGGLE_BUTTON As Integer = 25
+Public Const TOGGLE_BUTTON_ON_COLOR       As Long = &H80FF80
+Public Const TOGGLE_BUTTON_OFF_COLOR      As Long = &H80000000
+
 ' Objeto de Translado
 Public Cfg_TrOBJ             As Integer
 

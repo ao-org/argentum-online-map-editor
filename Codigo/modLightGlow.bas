@@ -328,3 +328,26 @@ RebuildFloorLights_Err:
 
 End Sub
 
+Public Function TileHasLight(ByVal mapX As Integer, ByVal mapY As Integer) As Boolean
+
+        On Error GoTo TileHasLight_Err
+
+        Dim objIndex As Integer
+
+100     If MapData(mapX, mapY).luz.Rango > 0 Then
+102         TileHasLight = True
+            Exit Function
+        End If
+
+104     objIndex = MapData(mapX, mapY).objInfo.objIndex
+
+106     If objIndex > 0 And objIndex <= NumOBJs Then
+108         TileHasLight = (LenB(ObjData(objIndex).CreaLuz) <> 0)
+        End If
+        Exit Function
+TileHasLight_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "modLightGlow.TileHasLight", Erl)
+
+112     Resume Next
+
+End Function

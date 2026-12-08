@@ -13,9 +13,9 @@ Begin VB.Form FrmMain
    Icon            =   "frmMain.frx":0000
    KeyPreview      =   -1  'True
    LinkTopic       =   "Form1"
-   ScaleHeight     =   973
+   ScaleHeight     =   1021
    ScaleMode       =   3  'Pixel
-   ScaleWidth      =   1617
+   ScaleWidth      =   1904
    Visible         =   0   'False
    Begin VB.Frame FraCasas 
       BackColor       =   &H80000000&
@@ -391,7 +391,7 @@ Begin VB.Form FrmMain
       Left            =   22080
       TabIndex        =   137
       Top             =   120
-      Width           =   2175
+      Width           =   2775
       Begin VB.CommandButton cmdDM 
          Caption         =   "O"
          BeginProperty Font 
@@ -594,9 +594,9 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   4
-         Left            =   1200
+         Left            =   2160
          TabIndex        =   147
-         Top             =   1080
+         Top             =   240
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -620,9 +620,9 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   5
-         Left            =   1680
+         Left            =   2160
          TabIndex        =   148
-         Top             =   1080
+         Top             =   720
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -646,9 +646,9 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   6
-         Left            =   1200
+         Left            =   2160
          TabIndex        =   149
-         Top             =   1440
+         Top             =   1200
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -672,9 +672,9 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   7
-         Left            =   1680
+         Left            =   2160
          TabIndex        =   150
-         Top             =   1440
+         Top             =   1680
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -987,13 +987,67 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   23
-         Left            =   0
+         Left            =   2160
          TabIndex        =   198
-         Top             =   1680
+         Top             =   2160
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
          Caption         =   "5"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   24
+         Left            =   1200
+         TabIndex        =   201
+         ToolTipText     =   "Ver/Ocultar marca de luces"
+         Top             =   1080
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "L"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   25
+         Left            =   1200
+         TabIndex        =   202
+         ToolTipText     =   "Ver/Ocultar marca de partículas"
+         Top             =   1440
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "P"
          CapAlign        =   2
          BackStyle       =   2
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -6225,6 +6279,24 @@ Private Sub LvBOpcion_Click(index As Integer)
 9006                LvBOpcion(LAYER5_TOGGLE_BUTTON).BackColor = &H80000000
                 Else
 9008                LvBOpcion(LAYER5_TOGGLE_BUTTON).BackColor = &H80FF80
+                End If
+
+9020        Case LIGHT_MARKS_TOGGLE_BUTTON
+9022            VerMarcasLuces = Not VerMarcasLuces
+
+9024            If VerMarcasLuces Then
+9026                LvBOpcion(LIGHT_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_ON_COLOR
+                Else
+9028                LvBOpcion(LIGHT_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_OFF_COLOR
+                End If
+
+9030        Case PARTICLE_MARKS_TOGGLE_BUTTON
+9032            VerMarcasParticulas = Not VerMarcasParticulas
+
+9034            If VerMarcasParticulas Then
+9036                LvBOpcion(PARTICLE_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_ON_COLOR
+                Else
+9038                LvBOpcion(PARTICLE_MARKS_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_OFF_COLOR
                 End If
 
 184         Case 8
