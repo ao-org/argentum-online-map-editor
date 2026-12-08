@@ -136,14 +136,6 @@ End Sub
 Public Sub RenderFloorLightGlows(ByVal minX As Long, ByVal maxX As Long, ByVal minY As Long, ByVal maxY As Long, ByVal startPixelX As Long, ByVal startPixelY As Long)
 
         On Error GoTo RenderFloorLightGlows_Err
-
-        Dim savedColorOp   As Long
-        Dim savedAlphaOp   As Long
-        Dim savedColorArg  As Long
-        Dim savedAlphaArg  As Long
-        Dim savedSrcBlend  As Long
-        Dim savedDestBlend As Long
-        Dim savedAlphaTest As Long
         Dim lightIndex     As Integer
         Dim rangeTiles     As Long
         Dim centerX        As Single
@@ -151,14 +143,6 @@ Public Sub RenderFloorLightGlows(ByVal minX As Long, ByVal maxX As Long, ByVal m
         Dim radius         As Single
 
 100     If glowLightCount = 0 Then Exit Sub
-
-102     savedColorOp = D3DDevice.GetTextureStageState(0, D3DTSS_COLOROP)
-104     savedAlphaOp = D3DDevice.GetTextureStageState(0, D3DTSS_ALPHAOP)
-106     savedColorArg = D3DDevice.GetTextureStageState(0, D3DTSS_COLORARG1)
-108     savedAlphaArg = D3DDevice.GetTextureStageState(0, D3DTSS_ALPHAARG1)
-110     savedSrcBlend = D3DDevice.GetRenderState(D3DRS_SRCBLEND)
-112     savedDestBlend = D3DDevice.GetRenderState(D3DRS_DESTBLEND)
-114     savedAlphaTest = D3DDevice.GetRenderState(D3DRS_ALPHATESTENABLE)
 
 116     Call D3DDevice.SetTexture(0, Nothing)
 118     Call D3DDevice.SetRenderState(D3DRS_ALPHATESTENABLE, False)
@@ -187,13 +171,13 @@ Public Sub RenderFloorLightGlows(ByVal minX As Long, ByVal maxX As Long, ByVal m
             End With
 154     Next lightIndex
 
-156     Call D3DDevice.SetRenderState(D3DRS_SRCBLEND, savedSrcBlend)
-158     Call D3DDevice.SetRenderState(D3DRS_DESTBLEND, savedDestBlend)
-160     Call D3DDevice.SetTextureStageState(0, D3DTSS_COLOROP, savedColorOp)
-162     Call D3DDevice.SetTextureStageState(0, D3DTSS_COLORARG1, savedColorArg)
-164     Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, savedAlphaOp)
-166     Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAARG1, savedAlphaArg)
-168     Call D3DDevice.SetRenderState(D3DRS_ALPHATESTENABLE, savedAlphaTest)
+156     Call D3DDevice.SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA)
+158     Call D3DDevice.SetRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA)
+160     Call D3DDevice.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE)
+162     Call D3DDevice.SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE)
+164     Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1)
+166     Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE)
+168     Call D3DDevice.SetRenderState(D3DRS_ALPHATESTENABLE, False)
         Exit Sub
 RenderFloorLightGlows_Err:
 170     Call RegistrarError(Err.Number, Err.Description, "modLightGlow.RenderFloorLightGlows", Erl)
