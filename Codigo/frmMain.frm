@@ -391,7 +391,7 @@ Begin VB.Form FrmMain
       Left            =   22080
       TabIndex        =   137
       Top             =   120
-      Width           =   2775
+      Width           =   3135
       Begin VB.CommandButton cmdDM 
          Caption         =   "O"
          BeginProperty Font 
@@ -492,7 +492,8 @@ Begin VB.Form FrmMain
          Index           =   0
          Left            =   240
          TabIndex        =   143
-         Top             =   1080
+         ToolTipText     =   "Ver/Ocultar bloqueos"
+         Top             =   1500
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -516,9 +517,10 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   1
-         Left            =   720
+         Left            =   1200
          TabIndex        =   144
-         Top             =   1080
+         ToolTipText     =   "Ver/Ocultar traslados"
+         Top             =   1500
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -542,9 +544,10 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   2
-         Left            =   240
+         Left            =   1680
          TabIndex        =   145
-         Top             =   1440
+         ToolTipText     =   "Ver/Ocultar objetos"
+         Top             =   1500
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -570,7 +573,8 @@ Begin VB.Form FrmMain
          Index           =   3
          Left            =   720
          TabIndex        =   146
-         Top             =   1440
+         ToolTipText     =   "Ver/Ocultar triggers"
+         Top             =   1500
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -594,9 +598,10 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   4
-         Left            =   2160
+         Left            =   240
          TabIndex        =   147
-         Top             =   240
+         ToolTipText     =   "Ver/Ocultar capa 1"
+         Top             =   1080
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -620,9 +625,10 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   5
-         Left            =   2160
+         Left            =   720
          TabIndex        =   148
-         Top             =   720
+         ToolTipText     =   "Ver/Ocultar capa 2"
+         Top             =   1080
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -646,9 +652,10 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   6
-         Left            =   2160
+         Left            =   1200
          TabIndex        =   149
-         Top             =   1200
+         ToolTipText     =   "Ver/Ocultar capa 3"
+         Top             =   1080
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -672,9 +679,10 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   7
-         Left            =   2160
+         Left            =   1680
          TabIndex        =   150
-         Top             =   1680
+         ToolTipText     =   "Ver/Ocultar capa 4"
+         Top             =   1080
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -989,7 +997,8 @@ Begin VB.Form FrmMain
          Index           =   23
          Left            =   2160
          TabIndex        =   198
-         Top             =   2160
+         ToolTipText     =   "Ver/Ocultar capa 5"
+         Top             =   1080
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -1013,10 +1022,10 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   24
-         Left            =   1200
+         Left            =   2160
          TabIndex        =   201
          ToolTipText     =   "Ver/Ocultar marca de luces"
-         Top             =   1080
+         Top             =   1500
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -1040,10 +1049,10 @@ Begin VB.Form FrmMain
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   25
-         Left            =   1200
+         Left            =   2640
          TabIndex        =   202
          ToolTipText     =   "Ver/Ocultar marca de partículas"
-         Top             =   1440
+         Top             =   1500
          Width           =   375
          _ExtentX        =   661
          _ExtentY        =   661
@@ -1135,7 +1144,7 @@ Begin VB.Form FrmMain
       Left            =   22080
       TabIndex        =   102
       Top             =   6480
-      Width           =   2175
+      Width           =   3135
       Begin VB.CommandButton cmdNombreAuto 
          Caption         =   "AutoName"
          Height          =   300
@@ -3847,7 +3856,7 @@ Begin VB.Form FrmMain
       Width           =   2295
       _ExtentX        =   4048
       _ExtentY        =   661
-      Caption         =   "&Informacin del Mapa"
+      Caption         =   "&Información del Mapa"
       CapAlign        =   2
       BackStyle       =   2
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
