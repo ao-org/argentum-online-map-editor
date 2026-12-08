@@ -2477,17 +2477,8 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
                                                Optional ByVal dest_height As Integer, _
                                                Optional ByVal alpha_blend As Boolean, _
                                                Optional ByVal angle As Single)
-
-        '**************************************************************
-        'Author: Aaron Perkins
-        'Last Modify Date: 5/15/2003
-        'Copies the Textures allowing resizing
-        'Modified by Juan Martín Sotuyo Dodero
-        '**************************************************************
         On Error GoTo Device_Box_Textured_Render_Advance_Err
-
         Static src_rect            As RECT
-
         Static dest_rect           As RECT
 
         Static temp_verts(3)       As TLVERTEX
@@ -2539,7 +2530,7 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, _
 
 136     If alpha_blend Then
             'Set Rendering for alphablending
-138         D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_ONE
+138         D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
 140         D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_ONE
 
         End If
@@ -2619,7 +2610,7 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
 138         .top = dest_y
 
         End With
-
+        
         'Set up the TempVerts(3) vertices
 140     Geometry_Create_Box temp_verts(), dest_rect, src_rect, light_value(), d3dTextures.texwidth, d3dTextures.texheight, angle
         'Set Textures
@@ -2627,7 +2618,7 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, _
 
 144     If alpha_blend Then
             'Set Rendering for alphablending
-146         D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_ONE
+146         D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
 148         D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_ONE
 
         End If
