@@ -28,6 +28,9 @@ Attribute VB_Name = "modIndices"
 ' @date 20060530
 Option Explicit
 
+Private Const TRIGGERS_FOLDER    As String = "Dat"
+Private Const TRIGGERS_FILE_NAME As String = "triggers.ini"
+
 Private Type tMoldeCuerpo
 
     X As Long
@@ -561,11 +564,6 @@ End Sub
 ' Carga los indices de Triggers
 '
 Public Sub CargarIndicesTriggers()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 28/05/06
-        '*************************************************
         On Error GoTo Fallo
 
         Dim FileDir As String
@@ -580,7 +578,7 @@ Public Sub CargarIndicesTriggers()
 
 106         FileDir = Windows_Temp_Dir & "triggers.ini"
         #Else
-108         FileDir = App.Path & "\..\Recursos\init\triggers.ini"
+108         FileDir = App.Path & "\" & TRIGGERS_FOLDER & "\" & TRIGGERS_FILE_NAME
         #End If
 
         Dim NumT As Integer
@@ -602,7 +600,7 @@ Public Sub CargarIndicesTriggers()
         #End If
         Exit Sub
 Fallo:
-124     MsgBox "Error al intentar cargar el Trigger " & T & " de Triggers.ini en " & DirIndex & vbCrLf & "Err: " & Err.Number & " - " & Err.Description, vbCritical + vbOKOnly
+124     MsgBox "Error al intentar cargar el Trigger " & T & " de " & FileDir & vbCrLf & "Err: " & Err.Number & " - " & Err.Description, vbCritical + vbOKOnly
 
 End Sub
 
