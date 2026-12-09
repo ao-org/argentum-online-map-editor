@@ -6,7 +6,8 @@ Private Declare Function WideCharToMultiByte Lib "kernel32" (ByVal CodePage As L
 Private Const CP_UTF8                As Long = 65001
 Private Const CHANGE_LOG_FOLDER      As String = "RegistroCambiosGit"
 Private Const CHANGE_LOG_EXTENSION   As String = ".md"
-Private Const GENERAL_SEPARATOR      As String = "|"
+Private Const GENERAL_FIELD_COUNT    As Long = 17
+Private Const ARROW_CHAR_CODE        As Long = &H2192
 
 Private Const CATEGORY_BLOCKS        As Long = MAP_LAYER_COUNT + 1
 Private Const CATEGORY_TRIGGERS      As Long = MAP_LAYER_COUNT + 2
@@ -37,7 +38,7 @@ Private Type tTileSnapshot
 End Type
 
 Private snapshotTiles()  As tTileSnapshot
-Private snapshotGeneral  As String
+Private snapshotGeneral() As String
 Private snapshotRoute    As String
 Private hasSnapshot      As Boolean
 
@@ -56,7 +57,7 @@ Public Sub TakeMapSnapshot(ByVal mapRoute As String)
 108         Next tileX
 110     Next tileY
 
-112     snapshotGeneral = BuildGeneralSignature()
+112     snapshotGeneral = BuildGeneralValues()
 114     snapshotRoute = NormalizeRoute(mapRoute)
 116     hasSnapshot = True
 
@@ -82,6 +83,7 @@ Public Sub WriteMapChangeLog(ByVal mapRoute As String)
         Dim entryText        As String
         Dim categoryIndex    As Long
         Dim categoryLine     As String
+        Dim generalLines     As String
 
 100     compareWithEmpty = (Not hasSnapshot) Or (NormalizeRoute(mapRoute) <> snapshotRoute)
 
@@ -97,7 +99,8 @@ Public Sub WriteMapChangeLog(ByVal mapRoute As String)
 114         Next tileX
 116     Next tileY
 
-118     generalChanged = compareWithEmpty Or (BuildGeneralSignature() <> snapshotGeneral)
+118     generalLines = BuildGeneralChangeLines(compareWithEmpty)
+119     generalChanged = compareWithEmpty Or (LenB(generalLines) > 0)
 
         ' Sin cambios: no se escribe nada
 120     If changedTiles = 0 And Not generalChanged Then
@@ -108,7 +111,7 @@ Public Sub WriteMapChangeLog(ByVal mapRoute As String)
 124     entryText = vbCrLf & "## " & Format$(Now, "yyyy-mm-dd hh:nn:ss") & vbCrLf & vbCrLf
 126     entryText = entryText & "**Mapa:** `" & GetFileName(mapRoute) & "`  " & vbCrLf
 128     entryText = entryText & "**Nombre:** " & MapDat.map_name & "  " & vbCrLf
-130     entryText = entryText & "**Tiles modificados:** " & changedTiles & vbCrLf
+130     If changedTiles > 0 Then entryText = entryText & "**Tiles modificados:** " & changedTiles & vbCrLf
 
 132     If compareWithEmpty Then
 134         entryText = entryText & vbCrLf & "_Comparado contra un mapa vacío (mapa nuevo o guardado con otro nombre)._" & vbCrLf
@@ -121,7 +124,7 @@ Public Sub WriteMapChangeLog(ByVal mapRoute As String)
 142         If LenB(categoryLine) > 0 Then entryText = entryText & categoryLine & vbCrLf
 144     Next categoryIndex
 
-146     If generalChanged And Not compareWithEmpty Then entryText = entryText & "- Datos generales: modificados" & vbCrLf
+146     entryText = entryText & generalLines
 
 148     Call AppendEntry(mapRoute, entryText)
 150     Call TakeMapSnapshot(mapRoute)
@@ -240,15 +243,109 @@ Private Function GetCategoryLabel(ByVal categoryIndex As Long) As String
 
 End Function
 
-Private Function BuildGeneralSignature() As String
+Private Function BuildGeneralValues() As String()
 
-100     With MapDat
-102         BuildGeneralSignature = .map_name & GENERAL_SEPARATOR & .InviCata_mode & GENERAL_SEPARATOR & .restrict_mode & GENERAL_SEPARATOR & _
-                                    .music_numberHi & GENERAL_SEPARATOR & .music_numberLow & GENERAL_SEPARATOR & .Seguro & GENERAL_SEPARATOR & _
-                                    .zone & GENERAL_SEPARATOR & .terrain & GENERAL_SEPARATOR & .ambient & GENERAL_SEPARATOR & .base_light & GENERAL_SEPARATOR & _
-                                    .letter_grh & GENERAL_SEPARATOR & .level & GENERAL_SEPARATOR & .extra2 & GENERAL_SEPARATOR & .salida & GENERAL_SEPARATOR & _
-                                    .lluvia & GENERAL_SEPARATOR & .nieve & GENERAL_SEPARATOR & .niebla
+        Dim generalValues() As String
+
+100     ReDim generalValues(1 To GENERAL_FIELD_COUNT) As String
+
+102     With MapDat
+104         generalValues(1) = .map_name
+106         generalValues(2) = .InviCata_mode
+108         generalValues(3) = .restrict_mode
+110         generalValues(4) = .music_numberHi
+112         generalValues(5) = .music_numberLow
+114         generalValues(6) = .Seguro
+116         generalValues(7) = .zone
+118         generalValues(8) = .terrain
+120         generalValues(9) = .ambient
+122         generalValues(10) = .base_light
+124         generalValues(11) = .letter_grh
+126         generalValues(12) = .level
+128         generalValues(13) = .extra2
+130         generalValues(14) = .salida
+132         generalValues(15) = .lluvia
+134         generalValues(16) = .nieve
+136         generalValues(17) = .niebla
         End With
+
+138     BuildGeneralValues = generalValues
+
+End Function
+
+Private Function BuildGeneralChangeLines(ByVal compareWithEmpty As Boolean) As String
+
+        On Error GoTo BuildGeneralChangeLines_Err
+
+        Dim currentValues() As String
+        Dim fieldIndex      As Long
+
+100     If compareWithEmpty Then Exit Function
+
+102     currentValues = BuildGeneralValues()
+
+104     For fieldIndex = 1 To GENERAL_FIELD_COUNT
+106         If currentValues(fieldIndex) <> snapshotGeneral(fieldIndex) Then
+108             BuildGeneralChangeLines = BuildGeneralChangeLines & "- " & GetGeneralFieldLabel(fieldIndex) & ": " & _
+                                          FormatGeneralValue(snapshotGeneral(fieldIndex)) & " " & ChrW$(ARROW_CHAR_CODE) & " " & _
+                                          FormatGeneralValue(currentValues(fieldIndex)) & vbCrLf
+            End If
+110     Next fieldIndex
+
+        Exit Function
+BuildGeneralChangeLines_Err:
+112     Call RegistrarError(Err.Number, Err.Description, "modMapChangeLog.BuildGeneralChangeLines", Erl)
+
+End Function
+
+Private Function GetGeneralFieldLabel(ByVal fieldIndex As Long) As String
+
+100     Select Case fieldIndex
+            Case 1
+102             GetGeneralFieldLabel = "Nombre"
+            Case 2
+104             GetGeneralFieldLabel = "InviCata"
+            Case 3
+106             GetGeneralFieldLabel = "Restricción"
+            Case 4
+108             GetGeneralFieldLabel = "Música MP3"
+            Case 5
+110             GetGeneralFieldLabel = "Música OGG"
+            Case 6
+112             GetGeneralFieldLabel = "Seguro"
+            Case 7
+114             GetGeneralFieldLabel = "Zona"
+            Case 8
+116             GetGeneralFieldLabel = "Terreno"
+            Case 9
+118             GetGeneralFieldLabel = "Sonido ambiente"
+            Case 10
+120             GetGeneralFieldLabel = "Luz base"
+            Case 11
+122             GetGeneralFieldLabel = "Gráfico de cartel"
+            Case 12
+124             GetGeneralFieldLabel = "Nivel"
+            Case 13
+126             GetGeneralFieldLabel = "Extra2"
+            Case 14
+128             GetGeneralFieldLabel = "Salida"
+            Case 15
+130             GetGeneralFieldLabel = "Lluvia"
+            Case 16
+132             GetGeneralFieldLabel = "Nieve"
+            Case 17
+134             GetGeneralFieldLabel = "Niebla"
+        End Select
+
+End Function
+
+Private Function FormatGeneralValue(ByVal fieldValue As String) As String
+
+100     If LenB(fieldValue) = 0 Then
+102         FormatGeneralValue = "(vacío)"
+        Else
+104         FormatGeneralValue = fieldValue
+        End If
 
 End Function
 
