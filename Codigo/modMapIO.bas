@@ -291,7 +291,9 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
         Dim ByFlags     As Byte
         
 100     If FormatoIAO Then
-102         Save_Map_Data (SaveAs)
+102         If Save_Map_Data(SaveAs) Then
+103             Call WriteMapChangeLog(SaveAs)
+            End If
 104         MapInfo.Changed = 0
             Exit Sub
 

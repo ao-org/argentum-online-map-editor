@@ -315,11 +315,6 @@ End Function
 ' Bloquea los Bordes del Mapa
 '
 Public Sub Bloquear_Bordes()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo Bloquear_Bordes_Err
 
         Dim Y As Integer
@@ -338,7 +333,6 @@ Public Sub Bloquear_Bordes()
 
 108             If X < 13 Or X > 88 Or Y < 10 Or Y > 91 Then
 110                 MapData(X, Y).Blocked = &HF
-112                 MapData(X, Y).Trigger = 0
 114                 MapInfo.Changed = 1
 
                 End If

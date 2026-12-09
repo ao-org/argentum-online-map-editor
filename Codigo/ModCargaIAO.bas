@@ -438,6 +438,7 @@ Public Function Load_Map_Data_CSM(ByVal MapRoute As String, Optional ByVal Clien
 348     modEdicion.Deshacer_Clear
 350     FrmMain.MousePointer = 0
 352     MapaCargado = True
+353     Call TakeMapSnapshot(mapRoute)
         Exit Function
 
 Load_Map_Data_CSM_Err:
