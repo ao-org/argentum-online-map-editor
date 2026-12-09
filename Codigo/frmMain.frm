@@ -5330,23 +5330,11 @@ chkInviCata_Click_Err:
 End Sub
 
 Private Sub cmdNombreAuto_Click()
-
         Dim numeroMapa As String
 
         Dim NombreMapa As String
 
-        ' Obtener el nmero de mapa desde el control de texto
-100     numeroMapa = Label16.Caption
-        ' Llamar a la funcin para obtener el nombre del mapa
-102     NombreMapa = ObtenerNombreMapa(numeroMapa)
-
-        ' Mostrar el nombre del mapa en el control de texto FrmMain.txtnamemapa
-104     If txtnamemapa.Text <> NombreMapa Then
-106         txtnamemapa.Text = NombreMapa
-108         MapInfo.Changed = 1
-
-        End If
-
+100     Call ApplyMapNameFromNameMapa
 End Sub
 
 Private Sub txtMapa_Change()
@@ -5355,55 +5343,65 @@ End Sub
 
 Function ObtenerNombreMapa(numeroMapa As String) As String
 
-        Dim rutaArchivo As String
+        On Error GoTo ObtenerNombreMapa_Err
 
-        Dim Linea       As String
-
-        Dim partes()    As String
-
-        Dim NombreMapa  As String
-
-        Dim ff          As Integer
+        Dim rutaArchivo  As String
+        Dim Linea        As String
+        Dim separatorPos As Long
+        Dim lineKey      As String
+        Dim searchedKey  As String
+        Dim ff           As Integer
 
 100     rutaArchivo = App.Path & "\..\Recursos\init\NameMapa.dat"
+102     If LenB(Dir$(rutaArchivo)) = 0 Then Exit Function
 
-        ' Verificar que el archivo exista
-102     If Dir(rutaArchivo) = "" Then
-104         ObtenerNombreMapa = "Desconocido"
-            Exit Function
+104     searchedKey = LCase$("mapa" & Trim$(numeroMapa))
 
-        End If
-
-        ' Obtener nmero de archivo libre
 106     ff = FreeFile
-        ' Abrir el archivo para lectura
 108     Open rutaArchivo For Input As #ff
 
-        ' Leer el archivo lnea por lnea
 110     Do Until EOF(ff)
 112         Line Input #ff, Linea
+114         separatorPos = InStr(Linea, "=")
 
-114         If Left(Linea, Len("mapa" & numeroMapa & "=")) = "mapa" & numeroMapa & "=" Then
-116             partes = Split(Linea, "=")
+116         If separatorPos > 1 Then
+118             lineKey = LCase$(Trim$(Left$(Linea, separatorPos - 1)))
 
-118             If UBound(partes) >= 1 Then
-120                 NombreMapa = partes(1)
-                Else
-122                 NombreMapa = "Sin nombre"
-
+120             If lineKey = searchedKey Then
+122                 ObtenerNombreMapa = Trim$(mid$(Linea, separatorPos + 1))
+                    Exit Do
                 End If
-
-                Exit Do
-
             End If
+124     Loop
 
-        Loop
-        ' Cerrar el archivo
-124     Close #ff
-        ' Devolver el resultado
-126     ObtenerNombreMapa = NombreMapa
+126     Close #ff
+        Exit Function
+
+ObtenerNombreMapa_Err:
+128     If ff <> 0 Then Close #ff
+130     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ObtenerNombreMapa", Erl)
 
 End Function
+
+Public Sub ApplyMapNameFromNameMapa()
+
+        On Error GoTo ApplyMapNameFromNameMapa_Err
+
+        Dim nameFromFile As String
+
+100     nameFromFile = ObtenerNombreMapa(Label16.Caption)
+102     If LenB(nameFromFile) = 0 Then Exit Sub
+104     If txtnamemapa.Text = nameFromFile Then Exit Sub
+
+106     txtnamemapa.Text = nameFromFile
+108     MapInfo.Changed = 1
+110     StatTxt.Text = "Nombre del mapa tomado de NameMapa.dat: " & nameFromFile
+
+        Exit Sub
+ApplyMapNameFromNameMapa_Err:
+112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ApplyMapNameFromNameMapa", Erl)
+
+End Sub
 
 Function FileOpen(fileNum As Integer) As Boolean
 

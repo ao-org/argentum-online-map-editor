@@ -631,6 +631,7 @@ Public Sub MapaV2_Cargar(ByVal Map As String)
 
 104         ObtenerMapa = FrmMain.MapPest(4).Caption
 106         FrmMain.Label16.Caption = ReadField(3, ObtenerMapa, Asc("a"))
+107         Call FrmMain.ApplyMapNameFromNameMapa
             Exit Sub
 
         End If
