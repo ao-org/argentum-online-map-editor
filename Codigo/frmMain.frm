@@ -1066,17 +1066,16 @@ Begin VB.Form FrmMain
       Width           =   1155
    End
    Begin RichTextLib.RichTextBox RichTextBox1 
-      Height          =   1215
-      Left            =   1680
+      Height          =   3735
+      Left            =   25320
       TabIndex        =   120
-      Top             =   120
+      Top             =   9000
       Width           =   3075
       _ExtentX        =   5424
-      _ExtentY        =   2143
+      _ExtentY        =   6588
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
-      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -1090,7 +1089,7 @@ Begin VB.Form FrmMain
    End
    Begin VB.Frame Frame2 
       BackColor       =   &H80000000&
-      Caption         =   "Informacin del Mapa"
+      Caption         =   "Informacion del Mapa"
       BeginProperty Font 
          Name            =   "Verdana"
          Size            =   8.25
@@ -1843,12 +1842,12 @@ Begin VB.Form FrmMain
       FillStyle       =   0  'Solid
       ForeColor       =   &H8000000B&
       Height          =   1500
-      Left            =   120
+      Left            =   26100
       ScaleHeight     =   100
       ScaleMode       =   0  'User
       ScaleWidth      =   101.01
       TabIndex        =   96
-      Top             =   120
+      Top             =   6840
       Width           =   1500
       Begin VB.Shape ApuntadorRadar 
          BackColor       =   &H00FFFFFF&
@@ -2048,14 +2047,14 @@ Begin VB.Form FrmMain
       cBack           =   -2147483633
    End
    Begin WorldEditor.lvButtons_H cmdQuitarFunciones 
-      Height          =   435
-      Left            =   13920
+      Height          =   375
+      Left            =   16500
       TabIndex        =   33
       ToolTipText     =   "Quitar Todas las Funciones Activadas"
-      Top             =   600
+      Top             =   1125
       Width           =   2295
       _ExtentX        =   4048
-      _ExtentY        =   767
+      _ExtentY        =   661
       Caption         =   "&Quitar Funciones (F4)"
       CapAlign        =   2
       BackStyle       =   2
@@ -3847,13 +3846,13 @@ Begin VB.Form FrmMain
    End
    Begin WorldEditor.lvButtons_H cmdInformacionDelMapa 
       Height          =   375
-      Left            =   13920
+      Left            =   18900
       TabIndex        =   122
-      Top             =   120
+      Top             =   1125
       Width           =   2295
       _ExtentX        =   4048
       _ExtentY        =   661
-      Caption         =   "&Informaci�n del Mapa"
+      Caption         =   "&Informacion del Mapa"
       CapAlign        =   2
       BackStyle       =   2
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
@@ -3873,9 +3872,9 @@ Begin VB.Form FrmMain
    Begin WorldEditor.lvButtons_H SelectPanel 
       Height          =   1035
       Index           =   9
-      Left            =   15960
+      Left            =   13920
       TabIndex        =   199
-      Top             =   480
+      Top             =   30
       Width           =   900
       _ExtentX        =   1588
       _ExtentY        =   1826
@@ -3906,9 +3905,9 @@ Begin VB.Form FrmMain
       BackStyle       =   0  'Transparent
       Caption         =   "memoria"
       Height          =   435
-      Left            =   16440
+      Left            =   25680
       TabIndex        =   193
-      Top             =   1080
+      Top             =   13560
       Width           =   2145
    End
    Begin VB.Label Label16 
@@ -3916,8 +3915,8 @@ Begin VB.Form FrmMain
       BackColor       =   &H80000000&
       Caption         =   "Mapa"
       BeginProperty Font 
-         Name            =   "MS Sans Serif"
-         Size            =   18
+         Name            =   "Verdana"
+         Size            =   14.25
          Charset         =   0
          Weight          =   700
          Underline       =   0   'False
@@ -3925,10 +3924,10 @@ Begin VB.Form FrmMain
          Strikethrough   =   0   'False
       EndProperty
       Height          =   495
-      Left            =   4920
+      Left            =   25350
       TabIndex        =   133
-      Top             =   120
-      Width           =   1215
+      Top             =   8550
+      Width           =   855
    End
    Begin VB.Label Label15 
       Alignment       =   2  'Center
@@ -3974,7 +3973,6 @@ Begin VB.Form FrmMain
       Width           =   1335
    End
    Begin VB.Label POSX 
-      Alignment       =   2  'Center
       BackStyle       =   0  'Transparent
       Caption         =   "Label1"
       BeginProperty Font 
@@ -3988,10 +3986,10 @@ Begin VB.Form FrmMain
       EndProperty
       ForeColor       =   &H00FFFFFF&
       Height          =   495
-      Left            =   1680
+      Left            =   26280
       TabIndex        =   94
-      Top             =   1320
-      Width           =   2895
+      Top             =   8550
+      Width           =   2175
    End
    Begin VB.Shape MainViewShp 
       BackColor       =   &H000000FF&
@@ -4783,6 +4781,15 @@ Private Const NPC_FUNC_INDEX As Integer = 0
 
 Private suppressObjectFilterChange As Boolean
 
+Private Const MAP_FLAG_ENABLED_SUFFIX As String = " activado."
+Private Const MAP_FLAG_DISABLED_SUFFIX As String = " desactivado."
+Private Const MAP_FLAG_MESSAGE_COLOR As Integer = 255
+Private Const MAP_LEVEL_MIN_VALUE As Integer = 0
+Private Const MAP_LEVEL_MAX_VALUE As Integer = 255
+Private Const MAP_LEVEL_MESSAGE_COLOR As Integer = 255
+Private Const MAP_LEVEL_MIN_MESSAGE As String = "Nivel minimo de mapa cambiado a: "
+Private Const MAP_LEVEL_MAX_MESSAGE As String = "Nivel maximo de mapa cambiado a: "
+
 Private Sub bloqqq_Click()
 
         On Error GoTo bloqqq_Click_Err
@@ -5525,31 +5532,63 @@ End Sub
 
 Private Sub lvlMax_Change()
 
-100     If LoadingMap Then Exit Sub
+        On Error GoTo lvlMax_Change_Err
 
         Dim value As Double
 
+100     If LoadingMap Then Exit Sub
+
 102     value = Val(lvlMax.Text)
 
-104     If value < 0 Then lvlMax.Text = "0"
-106     If value > 255 Then lvlMax.Text = "255"
-108     MapDat.level = (MapDat.level And &HFFFF00FF) Or (Val(lvlMax.Text) * &H100)
-110     MapInfo.Changed = 1
+104     If value < MAP_LEVEL_MIN_VALUE Then
+106         lvlMax.Text = CStr(MAP_LEVEL_MIN_VALUE)
+108         Exit Sub
+        End If
+
+110     If value > MAP_LEVEL_MAX_VALUE Then
+112         lvlMax.Text = CStr(MAP_LEVEL_MAX_VALUE)
+114         Exit Sub
+        End If
+
+116     MapDat.level = (MapDat.level And &HFFFF00FF) Or (value * &H100)
+118     MapInfo.Changed = 1
+120     Call AddtoRichTextBox(FrmMain.RichTextBox1, MAP_LEVEL_MAX_MESSAGE & value, MAP_LEVEL_MESSAGE_COLOR, MAP_LEVEL_MESSAGE_COLOR, MAP_LEVEL_MESSAGE_COLOR, False, True, False)
+        Exit Sub
+lvlMax_Change_Err:
+122     Call RegistrarError(Err.Number, Err.Description, "FrmMain.lvlMax_Change", Erl)
+
+124     Resume Next
 
 End Sub
 
 Private Sub lvlMin_Change()
 
-100     If LoadingMap Then Exit Sub
+        On Error GoTo lvlMin_Change_Err
 
         Dim value As Double
 
+100     If LoadingMap Then Exit Sub
+
 102     value = Val(lvlMin.Text)
 
-104     If value < 0 Then lvlMin.Text = "0"
-106     If value > 255 Then lvlMin.Text = "255"
-108     MapDat.level = (MapDat.level And &HFFFFFF00) Or Val(lvlMin.Text)
-110     MapInfo.Changed = 1
+104     If value < MAP_LEVEL_MIN_VALUE Then
+106         lvlMin.Text = CStr(MAP_LEVEL_MIN_VALUE)
+108         Exit Sub
+        End If
+
+110     If value > MAP_LEVEL_MAX_VALUE Then
+112         lvlMin.Text = CStr(MAP_LEVEL_MAX_VALUE)
+114         Exit Sub
+        End If
+
+116     MapDat.level = (MapDat.level And &HFFFFFF00) Or value
+118     MapInfo.Changed = 1
+120     Call AddtoRichTextBox(FrmMain.RichTextBox1, MAP_LEVEL_MIN_MESSAGE & value, MAP_LEVEL_MESSAGE_COLOR, MAP_LEVEL_MESSAGE_COLOR, MAP_LEVEL_MESSAGE_COLOR, False, True, False)
+        Exit Sub
+lvlMin_Change_Err:
+122     Call RegistrarError(Err.Number, Err.Description, "FrmMain.lvlMin_Change", Erl)
+
+124     Resume Next
 
 End Sub
 
@@ -5668,10 +5707,10 @@ Private Sub Seguro_Click()
 100     If LoadingMap Then Exit Sub
 102     If MapDat.Seguro = 1 Then
 104         MapDat.Seguro = 0
-106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Mapa inseguro", 255, 255, 255, False, True, False)
+106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Mapa cambiado a inseguro", 255, 255, 255, False, True, False)
         Else
 108         MapDat.Seguro = 1
-110         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Mapa seguro.", 255, 255, 255, False, True, False)
+110         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Mapa cambiado a seguro.", 255, 255, 255, False, True, False)
 
         End If
 
@@ -6493,15 +6532,32 @@ End Sub
 
 Private Sub MapFlags_Click(index As Integer)
 
-100     If Not LoadingMap Then
+        On Error GoTo MapFlags_Click_Err
 
-            Dim Flag As Integer
+        Dim Flag As Integer
+        Dim flagSuffix As String
+
+100     If Not LoadingMap Then
 
 102         Flag = 2 ^ index
 104         MapDat.restrict_mode = Val(MapDat.restrict_mode) Xor Flag
 106         MapInfo.Changed = 1
 
+108         If MapFlags(index).value = vbChecked Then
+110             flagSuffix = MAP_FLAG_ENABLED_SUFFIX
+            Else
+112             flagSuffix = MAP_FLAG_DISABLED_SUFFIX
+            End If
+
+114         Call AddtoRichTextBox(FrmMain.RichTextBox1, MapFlags(index).Caption & flagSuffix, MAP_FLAG_MESSAGE_COLOR, MAP_FLAG_MESSAGE_COLOR, MAP_FLAG_MESSAGE_COLOR, False, True, False)
+
         End If
+
+        Exit Sub
+MapFlags_Click_Err:
+116     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MapFlags_Click", Erl)
+
+118     Resume Next
 
 End Sub
 
@@ -9299,7 +9355,7 @@ Private Sub renderer_MouseDown(Button As Integer, Shift As Integer, X As Single,
             End If
 116         ClickEdit Button, tX, tY
             AjustandoNpcDescOffset = (Button = vbRightButton And MostrarNpcDesc = True)
-118         cmdInformacionDelMapa.Caption = "Informacin de Zonas"
+118         cmdInformacionDelMapa.Caption = "Informacion de Zonas"
 
         End If
 
