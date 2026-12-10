@@ -7767,7 +7767,8 @@ Private Sub LuzColor_Click()
 
         On Error GoTo LuzColor_Click_Err
 
-100     ColorLuz.Text = Selected_Color()
+100     ColorLuz.Text = Selected_Color(CLng(Val(ColorLuz.Text)))
+101     Call UpdateLightColorPreview(CLng(Val(ColorLuz.Text)))
         Exit Sub
 LuzColor_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.LuzColor_Click", Erl)
@@ -9328,7 +9329,7 @@ Private Sub Picture3_Click()
         On Error GoTo Picture3_Click_Err
 
 100     If ColorAmb = 0 Then Exit Sub
-102     ColorAmb = Selected_Color()
+102     ColorAmb = Selected_Color(ColorAmb)
 104     LuzMapa = ColorAmb
 
         Dim BackC As Long
@@ -10267,4 +10268,15 @@ Sub CerrarProceso(ByVal nombreVentana As String)
 
         End If
 
+End Sub
+
+Private Sub ColorLuz_Change()
+        On Error GoTo ColorLuz_Change_Err
+
+100     Call UpdateLightColorPreview(CLng(Val(ColorLuz.Text)))
+        Exit Sub
+ColorLuz_Change_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ColorLuz_Change", Erl)
+
+104     Resume Next
 End Sub
