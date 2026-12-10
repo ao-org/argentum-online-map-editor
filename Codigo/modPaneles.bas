@@ -239,6 +239,8 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 
         End Select
 
+9500    If Numero <= LAST_PANEL_INDEX Then FrmMain.picPanel(Numero).visible = Ver
+
 260     If Ver = True Then
 262         vMostrando = Numero
 

@@ -24,7 +24,7 @@ Begin VB.Form FrmMain
       Picture         =   "frmMain.frx":628A
       ScaleHeight     =   1035
       ScaleWidth      =   1035
-      TabIndex        =   189
+      TabIndex        =   188
       TabStop         =   0   'False
       Top             =   3360
       Width           =   1095
@@ -102,7 +102,7 @@ Begin VB.Form FrmMain
       Height          =   375
       Index           =   23
       Left            =   22320
-      TabIndex        =   187
+      TabIndex        =   186
       Top             =   2520
       Width           =   1815
       _ExtentX        =   3201
@@ -134,81 +134,23 @@ Begin VB.Form FrmMain
       ScaleHeight     =   865
       ScaleMode       =   3  'Pixel
       ScaleWidth      =   1145
-      TabIndex        =   184
+      TabIndex        =   183
       Top             =   1560
       Width           =   17175
-   End
-   Begin VB.CommandButton BloqAll 
-      Caption         =   "X"
-      Height          =   255
-      Left            =   2040
-      TabIndex        =   170
-      Top             =   5040
-      Visible         =   0   'False
-      Width           =   255
-   End
-   Begin VB.CheckBox chkBloqueo 
-      BackColor       =   &H80000000&
-      Caption         =   "N"
-      Height          =   255
-      Index           =   2
-      Left            =   2040
-      TabIndex        =   169
-      Top             =   4680
-      Value           =   1  'Checked
-      Visible         =   0   'False
-      Width           =   495
-   End
-   Begin VB.CheckBox chkBloqueo 
-      Alignment       =   1  'Right Justify
-      BackColor       =   &H80000000&
-      Caption         =   "O"
-      Height          =   255
-      Index           =   1
-      Left            =   1440
-      TabIndex        =   168
-      Top             =   5040
-      Value           =   1  'Checked
-      Visible         =   0   'False
-      Width           =   495
-   End
-   Begin VB.CheckBox chkBloqueo 
-      BackColor       =   &H80000000&
-      Caption         =   "S"
-      Height          =   255
-      Index           =   0
-      Left            =   2040
-      TabIndex        =   167
-      Top             =   5400
-      Value           =   1  'Checked
-      Visible         =   0   'False
-      Width           =   495
-   End
-   Begin VB.CheckBox chkBloqueo 
-      BackColor       =   &H80000000&
-      Caption         =   "E"
-      Height          =   255
-      Index           =   3
-      Left            =   2400
-      TabIndex        =   166
-      Top             =   5040
-      Value           =   1  'Checked
-      Visible         =   0   'False
-      Width           =   495
    End
    Begin VB.Frame Frame1 
       BackColor       =   &H80000000&
       Caption         =   "Opcin Grh"
       Height          =   1095
       Left            =   16320
-      TabIndex        =   161
+      TabIndex        =   160
       Top             =   0
       Width           =   5655
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   18
          Left            =   120
-         TabIndex        =   162
+         TabIndex        =   161
          Top             =   240
          Width           =   1815
          _ExtentX        =   3201
@@ -234,7 +176,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   19
          Left            =   120
-         TabIndex        =   163
+         TabIndex        =   162
          Top             =   600
          Width           =   1815
          _ExtentX        =   3201
@@ -260,7 +202,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   21
          Left            =   2040
-         TabIndex        =   165
+         TabIndex        =   164
          Top             =   600
          Width           =   1695
          _ExtentX        =   2990
@@ -286,7 +228,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   22
          Left            =   2040
-         TabIndex        =   185
+         TabIndex        =   184
          Top             =   240
          Width           =   3495
          _ExtentX        =   6165
@@ -312,7 +254,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   23
          Left            =   3720
-         TabIndex        =   188
+         TabIndex        =   187
          Top             =   600
          Width           =   1815
          _ExtentX        =   3201
@@ -349,7 +291,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   6375
       Left            =   22080
-      TabIndex        =   137
+      TabIndex        =   136
       Top             =   120
       Width           =   3135
       Begin VB.CommandButton cmdDM 
@@ -367,7 +309,7 @@ Begin VB.Form FrmMain
          Index           =   4
          Left            =   600
          Style           =   1  'Graphical
-         TabIndex        =   142
+         TabIndex        =   141
          Top             =   480
          Width           =   240
       End
@@ -386,7 +328,7 @@ Begin VB.Form FrmMain
          Left            =   600
          Picture         =   "frmMain.frx":930E
          Style           =   1  'Graphical
-         TabIndex        =   141
+         TabIndex        =   140
          Top             =   720
          Width           =   240
       End
@@ -405,7 +347,7 @@ Begin VB.Form FrmMain
          Left            =   840
          Picture         =   "frmMain.frx":95F5
          Style           =   1  'Graphical
-         TabIndex        =   140
+         TabIndex        =   139
          Top             =   480
          Width           =   240
       End
@@ -424,7 +366,7 @@ Begin VB.Form FrmMain
          Left            =   360
          Picture         =   "frmMain.frx":98E4
          Style           =   1  'Graphical
-         TabIndex        =   139
+         TabIndex        =   138
          Top             =   480
          Width           =   240
       End
@@ -443,7 +385,7 @@ Begin VB.Form FrmMain
          Left            =   600
          Picture         =   "frmMain.frx":9BD4
          Style           =   1  'Graphical
-         TabIndex        =   138
+         TabIndex        =   137
          Top             =   240
          Width           =   240
       End
@@ -451,7 +393,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   0
          Left            =   240
-         TabIndex        =   143
+         TabIndex        =   142
          ToolTipText     =   "Ver/Ocultar bloqueos"
          Top             =   1500
          Width           =   375
@@ -478,7 +420,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   1
          Left            =   1200
-         TabIndex        =   144
+         TabIndex        =   143
          ToolTipText     =   "Ver/Ocultar traslados"
          Top             =   1500
          Width           =   375
@@ -505,7 +447,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   2
          Left            =   1680
-         TabIndex        =   145
+         TabIndex        =   144
          ToolTipText     =   "Ver/Ocultar objetos"
          Top             =   1500
          Width           =   375
@@ -532,7 +474,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   3
          Left            =   720
-         TabIndex        =   146
+         TabIndex        =   145
          ToolTipText     =   "Ver/Ocultar triggers"
          Top             =   1500
          Width           =   375
@@ -559,7 +501,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   4
          Left            =   240
-         TabIndex        =   147
+         TabIndex        =   146
          ToolTipText     =   "Ver/Ocultar capa 1"
          Top             =   1080
          Width           =   375
@@ -586,7 +528,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   5
          Left            =   720
-         TabIndex        =   148
+         TabIndex        =   147
          ToolTipText     =   "Ver/Ocultar capa 2"
          Top             =   1080
          Width           =   375
@@ -613,7 +555,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   6
          Left            =   1200
-         TabIndex        =   149
+         TabIndex        =   148
          ToolTipText     =   "Ver/Ocultar capa 3"
          Top             =   1080
          Width           =   375
@@ -640,7 +582,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   7
          Left            =   1680
-         TabIndex        =   150
+         TabIndex        =   149
          ToolTipText     =   "Ver/Ocultar capa 4"
          Top             =   1080
          Width           =   375
@@ -667,7 +609,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   8
          Left            =   240
-         TabIndex        =   151
+         TabIndex        =   150
          Top             =   3840
          Visible         =   0   'False
          Width           =   1815
@@ -694,7 +636,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   9
          Left            =   240
-         TabIndex        =   152
+         TabIndex        =   151
          Top             =   2760
          Width           =   1815
          _ExtentX        =   3201
@@ -720,7 +662,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   10
          Left            =   240
-         TabIndex        =   153
+         TabIndex        =   152
          Top             =   3480
          Visible         =   0   'False
          Width           =   1815
@@ -747,7 +689,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   11
          Left            =   1200
-         TabIndex        =   154
+         TabIndex        =   153
          Top             =   240
          Width           =   855
          _ExtentX        =   1508
@@ -773,7 +715,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   12
          Left            =   240
-         TabIndex        =   155
+         TabIndex        =   154
          Top             =   1920
          Width           =   1815
          _ExtentX        =   3201
@@ -799,7 +741,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   13
          Left            =   240
-         TabIndex        =   156
+         TabIndex        =   155
          Top             =   4440
          Width           =   1815
          _ExtentX        =   3201
@@ -825,7 +767,7 @@ Begin VB.Form FrmMain
          Height          =   855
          Index           =   14
          Left            =   240
-         TabIndex        =   157
+         TabIndex        =   156
          Top             =   4920
          Width           =   855
          _ExtentX        =   1508
@@ -851,7 +793,7 @@ Begin VB.Form FrmMain
          Height          =   855
          Index           =   15
          Left            =   1200
-         TabIndex        =   158
+         TabIndex        =   157
          Top             =   4920
          Width           =   855
          _ExtentX        =   1508
@@ -877,7 +819,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   16
          Left            =   240
-         TabIndex        =   159
+         TabIndex        =   158
          Top             =   5880
          Width           =   1815
          _ExtentX        =   3201
@@ -903,7 +845,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   17
          Left            =   1200
-         TabIndex        =   160
+         TabIndex        =   159
          Top             =   600
          Width           =   855
          _ExtentX        =   1508
@@ -929,7 +871,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   20
          Left            =   240
-         TabIndex        =   164
+         TabIndex        =   163
          Top             =   3120
          Visible         =   0   'False
          Width           =   1815
@@ -956,7 +898,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   23
          Left            =   2160
-         TabIndex        =   194
+         TabIndex        =   193
          ToolTipText     =   "Ver/Ocultar capa 5"
          Top             =   1080
          Width           =   375
@@ -983,7 +925,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   24
          Left            =   2160
-         TabIndex        =   197
+         TabIndex        =   196
          ToolTipText     =   "Ver/Ocultar marca de luces"
          Top             =   1500
          Width           =   375
@@ -1010,7 +952,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   25
          Left            =   2640
-         TabIndex        =   198
+         TabIndex        =   197
          ToolTipText     =   "Ver/Ocultar marca de part�culas"
          Top             =   1500
          Width           =   375
@@ -1044,7 +986,7 @@ Begin VB.Form FrmMain
       ScaleHeight     =   273
       ScaleMode       =   3  'Pixel
       ScaleWidth      =   289
-      TabIndex        =   135
+      TabIndex        =   134
       Top             =   10440
       Width           =   4335
    End
@@ -1076,6 +1018,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D00E
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -1108,7 +1051,7 @@ Begin VB.Form FrmMain
          Caption         =   "AutoName"
          Height          =   300
          Left            =   1150
-         TabIndex        =   192
+         TabIndex        =   191
          Top             =   6720
          Width           =   900
       End
@@ -1127,7 +1070,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   8
          Left            =   1200
-         TabIndex        =   191
+         TabIndex        =   190
          Top             =   5400
          Width           =   1215
       End
@@ -1146,7 +1089,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   7
          Left            =   120
-         TabIndex        =   190
+         TabIndex        =   189
          Top             =   6120
          Width           =   1935
       End
@@ -1165,7 +1108,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   6
          Left            =   120
-         TabIndex        =   186
+         TabIndex        =   185
          Top             =   5880
          Width           =   1935
       End
@@ -1173,7 +1116,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   1080
-         TabIndex        =   183
+         TabIndex        =   182
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -1182,7 +1125,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   600
-         TabIndex        =   182
+         TabIndex        =   181
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -1191,7 +1134,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   120
-         TabIndex        =   181
+         TabIndex        =   180
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -1200,7 +1143,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   600
-         TabIndex        =   178
+         TabIndex        =   177
          Text            =   "0"
          Top             =   6700
          Width           =   495
@@ -1209,7 +1152,7 @@ Begin VB.Form FrmMain
          Alignment       =   2  'Center
          Height          =   285
          Left            =   120
-         TabIndex        =   177
+         TabIndex        =   176
          Text            =   "0"
          Top             =   6700
          Width           =   495
@@ -1229,7 +1172,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   5
          Left            =   120
-         TabIndex        =   176
+         TabIndex        =   175
          Top             =   5400
          Width           =   1215
       End
@@ -1248,7 +1191,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   4
          Left            =   120
-         TabIndex        =   175
+         TabIndex        =   174
          Top             =   5640
          Width           =   1815
       End
@@ -1267,7 +1210,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   3
          Left            =   1200
-         TabIndex        =   174
+         TabIndex        =   173
          Top             =   5160
          Width           =   855
       End
@@ -1286,7 +1229,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   2
          Left            =   1200
-         TabIndex        =   173
+         TabIndex        =   172
          Top             =   4920
          Width           =   825
       End
@@ -1305,7 +1248,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   0
          Left            =   120
-         TabIndex        =   172
+         TabIndex        =   171
          Top             =   4920
          Width           =   1095
       End
@@ -1324,7 +1267,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   1
          Left            =   120
-         TabIndex        =   171
+         TabIndex        =   170
          Top             =   5160
          Width           =   1095
       End
@@ -1749,7 +1692,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   255
          Left            =   120
-         TabIndex        =   180
+         TabIndex        =   179
          Top             =   7000
          Width           =   1215
       End
@@ -1767,7 +1710,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   375
          Left            =   120
-         TabIndex        =   179
+         TabIndex        =   178
          Top             =   6500
          Width           =   1815
       End
@@ -2090,41 +2033,1790 @@ Begin VB.Form FrmMain
       TabIndex        =   4
       Top             =   1800
       Width           =   4395
-      Begin VB.TextBox txtParticleFilter 
-         BackColor       =   &H80000007&
-         ForeColor       =   &H80000005&
-         Height          =   285
-         Left            =   120
-         TabIndex        =   195
-         Top             =   3480
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   0
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   0
+         Tag             =   "Superficie"
+         Top             =   0
          Visible         =   0   'False
-         Width           =   2055
+         Width           =   4365
+         Begin WorldEditor.lvButtons_H cSeleccionarSuperficie 
+            Height          =   735
+            Left            =   2400
+            TabIndex        =   65
+            Top             =   3480
+            Visible         =   0   'False
+            Width           =   1815
+            _ExtentX        =   3201
+            _ExtentY        =   1296
+            Caption         =   "&Insertar Grafico"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.ComboBox cFiltro 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   0
+            Left            =   600
+            TabIndex        =   61
+            Top             =   2760
+            Visible         =   0   'False
+            Width           =   3615
+         End
+         Begin VB.ComboBox cCapas 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Tahoma"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   315
+            ItemData        =   "frmMain.frx":14E7A
+            Left            =   1080
+            List            =   "frmMain.frx":14E7C
+            TabIndex        =   1
+            TabStop         =   0   'False
+            Text            =   "1"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   855
+         End
+         Begin VB.ComboBox cGrh 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Left            =   2880
+            TabIndex        =   62
+            Text            =   "1"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   1335
+         End
+         Begin WorldEditor.lvButtons_H cQuitarEnEstaCapa 
+            Height          =   375
+            Left            =   120
+            TabIndex        =   64
+            Top             =   3480
+            Visible         =   0   'False
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "&Quitar en esta Capa"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cQuitarEnTodasLasCapas 
+            Height          =   375
+            Left            =   120
+            TabIndex        =   63
+            Top             =   3840
+            Visible         =   0   'False
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "Quitar en &Capas 2 y 3"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.ListBox lListado 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   2580
+            Index           =   0
+            ItemData        =   "frmMain.frx":14E7E
+            Left            =   120
+            List            =   "frmMain.frx":14E80
+            Sorted          =   -1  'True
+            TabIndex        =   60
+            Tag             =   "-1"
+            Top             =   120
+            Visible         =   0   'False
+            Width           =   4095
+         End
+         Begin VB.Label lbFiltrar 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Filtrar:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   0
+            Left            =   120
+            TabIndex        =   21
+            Top             =   2820
+            Visible         =   0   'False
+            Width           =   450
+         End
+         Begin VB.Label lbCapas 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Capa Actual:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Left            =   120
+            TabIndex        =   20
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   930
+         End
+         Begin VB.Label lbGrh 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Sup Actual:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Left            =   2040
+            TabIndex        =   19
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   840
+         End
       End
-      Begin WorldEditor.lvButtons_H cSeleccionarSuperficie 
-         Height          =   735
-         Left            =   2400
-         TabIndex        =   65
-         Top             =   3480
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   7
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   208
+         Tag             =   "Particulas"
+         Top             =   0
          Visible         =   0   'False
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   1296
-         Caption         =   "&Insertar Grafico"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
+         Width           =   4365
+         Begin VB.TextBox txtParticleFilter 
+            BackColor       =   &H80000007&
+            ForeColor       =   &H80000005&
+            Height          =   285
+            Left            =   120
+            TabIndex        =   194
+            Top             =   3480
+            Visible         =   0   'False
+            Width           =   2055
+         End
+         Begin WorldEditor.lvButtons_H insertarParticula 
+            Height          =   375
+            Left            =   2280
+            TabIndex        =   91
+            Top             =   3840
+            Visible         =   0   'False
+            Width           =   2055
+            _ExtentX        =   3625
+            _ExtentY        =   661
+            Caption         =   "&Insertar Particula"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H quitarparticula 
+            Height          =   375
+            Left            =   120
+            TabIndex        =   90
+            Top             =   3840
+            Visible         =   0   'False
+            Width           =   1935
+            _ExtentX        =   3413
+            _ExtentY        =   661
+            Caption         =   "&Quitar Particula"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.TextBox numerodeparticula 
+            BackColor       =   &H00000000&
+            BeginProperty Font 
+               Name            =   "Tahoma"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H00FFFFFF&
+            Height          =   285
+            Left            =   2280
+            TabIndex        =   86
+            Text            =   "0"
+            Top             =   3480
+            Visible         =   0   'False
+            Width           =   1935
+         End
+         Begin VB.ListBox ListaParticulas 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000001&
+            BeginProperty Font 
+               Name            =   "Tahoma"
+               Size            =   9.75
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H00FFFFFF&
+            Height          =   3390
+            Left            =   0
+            Sorted          =   -1  'True
+            TabIndex        =   95
+            Top             =   0
+            Visible         =   0   'False
+            Width           =   4335
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   6
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   207
+         Tag             =   "Triggers"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin VB.ListBox lListado 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   3210
+            Index           =   4
+            ItemData        =   "frmMain.frx":14E82
+            Left            =   120
+            List            =   "frmMain.frx":14E84
+            TabIndex        =   46
+            Tag             =   "-1"
+            Top             =   120
+            Visible         =   0   'False
+            Width           =   4095
+         End
+         Begin WorldEditor.lvButtons_H cInsertarTrigger 
+            Height          =   375
+            Left            =   2400
+            TabIndex        =   45
+            Top             =   3860
+            Visible         =   0   'False
+            Width           =   1845
+            _ExtentX        =   3254
+            _ExtentY        =   661
+            Caption         =   "&Insertar Trigger"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cVerTriggers 
+            Height          =   375
+            Left            =   120
+            TabIndex        =   44
+            Top             =   3470
+            Visible         =   0   'False
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "&Mostrar Trigger's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cQuitarTrigger 
+            Height          =   375
+            Left            =   120
+            TabIndex        =   43
+            Top             =   3860
+            Visible         =   0   'False
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "&Quitar Trigger's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H TiggerEspecial 
+            Height          =   375
+            Left            =   2400
+            TabIndex        =   132
+            Top             =   3470
+            Visible         =   0   'False
+            Width           =   1845
+            _ExtentX        =   3254
+            _ExtentY        =   661
+            Caption         =   "&Trigger Especial"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   3
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   203
+         Tag             =   "NPCs"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin WorldEditor.lvButtons_H cQuitarFunc 
+            Height          =   375
+            Index           =   0
+            Left            =   120
+            TabIndex        =   50
+            Top             =   3840
+            Visible         =   0   'False
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "&Quitar NPC's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cInsertarFunc 
+            Height          =   375
+            Index           =   0
+            Left            =   2400
+            TabIndex        =   51
+            Top             =   3840
+            Visible         =   0   'False
+            Width           =   1815
+            _ExtentX        =   3201
+            _ExtentY        =   661
+            Caption         =   "&Insertar NPC's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.ComboBox cFiltro 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   1
+            Left            =   600
+            TabIndex        =   48
+            Top             =   2760
+            Visible         =   0   'False
+            Width           =   3615
+         End
+         Begin VB.ComboBox cNumFunc 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   0
+            ItemData        =   "frmMain.frx":14E86
+            Left            =   1400
+            List            =   "frmMain.frx":14E88
+            TabIndex        =   49
+            Text            =   "1"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   855
+         End
+         Begin VB.ListBox lListado 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   2580
+            Index           =   1
+            ItemData        =   "frmMain.frx":14E8A
+            Left            =   120
+            List            =   "frmMain.frx":14E8C
+            Sorted          =   -1  'True
+            TabIndex        =   47
+            Tag             =   "-1"
+            Top             =   120
+            Visible         =   0   'False
+            Width           =   4095
+         End
+         Begin WorldEditor.lvButtons_H cMoverNpc 
+            Height          =   375
+            Left            =   2400
+            TabIndex        =   195
+            Top             =   3440
+            Visible         =   0   'False
+            Width           =   1815
+            _ExtentX        =   3201
+            _ExtentY        =   661
+            Caption         =   "&Mover NPC's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.Label lNumFunc 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Numero de NPC:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   0
+            Left            =   120
+            TabIndex        =   12
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   1170
+         End
+         Begin VB.Label lbFiltrar 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Filtrar:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   1
+            Left            =   120
+            TabIndex        =   11
+            Top             =   2820
+            Visible         =   0   'False
+            Width           =   450
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   1
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   201
+         Tag             =   "Traslados"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin WorldEditor.lvButtons_H cUnionManual 
+            Height          =   375
+            Left            =   240
+            TabIndex        =   77
+            Top             =   2160
+            Visible         =   0   'False
+            Width           =   3855
+            _ExtentX        =   6800
+            _ExtentY        =   661
+            Caption         =   "&Union con Mapa Adyacente (manual)"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   0
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cInsertarTrans 
+            Height          =   375
+            Left            =   240
+            TabIndex        =   75
+            Top             =   1440
+            Visible         =   0   'False
+            Width           =   3855
+            _ExtentX        =   6800
+            _ExtentY        =   661
+            Caption         =   "&Insertar Translado"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.TextBox tTMapa 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   72
+            Text            =   "1"
+            Top             =   240
+            Visible         =   0   'False
+            Width           =   2900
+         End
+         Begin VB.TextBox tTX 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   73
+            Text            =   "1"
+            Top             =   600
+            Visible         =   0   'False
+            Width           =   2900
+         End
+         Begin VB.TextBox tTY 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   74
+            Text            =   "1"
+            Top             =   960
+            Visible         =   0   'False
+            Width           =   2900
+         End
+         Begin WorldEditor.lvButtons_H cInsertarTransOBJ 
+            Height          =   375
+            Left            =   240
+            TabIndex        =   76
+            Top             =   1800
+            Visible         =   0   'False
+            Width           =   3855
+            _ExtentX        =   6800
+            _ExtentY        =   661
+            Caption         =   "Colocar automaticamente &Objeto"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cUnionAuto 
+            Height          =   375
+            Left            =   240
+            TabIndex        =   78
+            Top             =   2520
+            Visible         =   0   'False
+            Width           =   3855
+            _ExtentX        =   6800
+            _ExtentY        =   661
+            Caption         =   "Union con Mapas &Adyacentes (auto)"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   0
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cQuitarTrans 
+            Height          =   375
+            Left            =   240
+            TabIndex        =   79
+            Top             =   2880
+            Visible         =   0   'False
+            Width           =   3855
+            _ExtentX        =   6800
+            _ExtentY        =   661
+            Caption         =   "&Quitar Translados"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.Label lYver 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Y vertical:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Left            =   240
+            TabIndex        =   82
+            Top             =   1005
+            Visible         =   0   'False
+            Width           =   735
+         End
+         Begin VB.Label lXhor 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "X horizontal:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Left            =   240
+            TabIndex        =   81
+            Top             =   645
+            Visible         =   0   'False
+            Width           =   900
+         End
+         Begin VB.Label lMapN 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Mapa:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Left            =   240
+            TabIndex        =   80
+            Top             =   285
+            Visible         =   0   'False
+            Width           =   435
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   2
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   202
+         Tag             =   "Bloqueos"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin WorldEditor.lvButtons_H cVerBloqueos 
+            Height          =   495
+            Left            =   120
+            TabIndex        =   52
+            Top             =   240
+            Visible         =   0   'False
+            Width           =   4095
+            _ExtentX        =   7223
+            _ExtentY        =   873
+            Caption         =   "&Mostrar Bloqueos"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cQuitarBloqueo 
+            Height          =   975
+            Left            =   120
+            TabIndex        =   54
+            Top             =   840
+            Visible         =   0   'False
+            Width           =   4095
+            _ExtentX        =   7223
+            _ExtentY        =   1720
+            Caption         =   "&Quitar Bloqueos"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cInsertarBloqueo 
+            Height          =   615
+            Left            =   120
+            TabIndex        =   53
+            Top             =   2040
+            Visible         =   0   'False
+            Width           =   4095
+            _ExtentX        =   7223
+            _ExtentY        =   1085
+            Caption         =   "&Insertar Bloqueos"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.CommandButton BloqAll 
+            Caption         =   "X"
+            Height          =   255
+            Left            =   1905
+            TabIndex        =   169
+            Top             =   3225
+            Visible         =   0   'False
+            Width           =   255
+         End
+         Begin VB.CheckBox chkBloqueo 
+            BackColor       =   &H80000000&
+            Caption         =   "N"
+            Height          =   255
+            Index           =   2
+            Left            =   1905
+            TabIndex        =   168
+            Top             =   2865
+            Value           =   1  'Checked
+            Visible         =   0   'False
+            Width           =   495
+         End
+         Begin VB.CheckBox chkBloqueo 
+            Alignment       =   1  'Right Justify
+            BackColor       =   &H80000000&
+            Caption         =   "O"
+            Height          =   255
+            Index           =   1
+            Left            =   1305
+            TabIndex        =   167
+            Top             =   3225
+            Value           =   1  'Checked
+            Visible         =   0   'False
+            Width           =   495
+         End
+         Begin VB.CheckBox chkBloqueo 
+            BackColor       =   &H80000000&
+            Caption         =   "S"
+            Height          =   255
+            Index           =   0
+            Left            =   1905
+            TabIndex        =   166
+            Top             =   3585
+            Value           =   1  'Checked
+            Visible         =   0   'False
+            Width           =   495
+         End
+         Begin VB.CheckBox chkBloqueo 
+            BackColor       =   &H80000000&
+            Caption         =   "E"
+            Height          =   255
+            Index           =   3
+            Left            =   2265
+            TabIndex        =   165
+            Top             =   3225
+            Value           =   1  'Checked
+            Visible         =   0   'False
+            Width           =   495
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   4
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   204
+         Tag             =   "NPCs Hostiles"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin WorldEditor.lvButtons_H cInsertarFunc 
+            Height          =   735
+            Index           =   1
+            Left            =   240
+            TabIndex        =   71
+            Top             =   3360
+            Visible         =   0   'False
+            Width           =   1815
+            _ExtentX        =   3201
+            _ExtentY        =   1296
+            Caption         =   "&Insertar NPC's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cQuitarFunc 
+            Height          =   375
+            Index           =   1
+            Left            =   120
+            TabIndex        =   70
+            Top             =   3840
+            Visible         =   0   'False
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "&Quitar NPC's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.ComboBox cNumFunc 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   1
+            ItemData        =   "frmMain.frx":14E8E
+            Left            =   3360
+            List            =   "frmMain.frx":14E90
+            TabIndex        =   69
+            Text            =   "500"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   855
+         End
+         Begin VB.ComboBox cCantFunc 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   1
+            ItemData        =   "frmMain.frx":14E92
+            Left            =   840
+            List            =   "frmMain.frx":14E94
+            TabIndex        =   66
+            Text            =   "1"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   1215
+         End
+         Begin VB.ListBox lListado 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   2580
+            Index           =   2
+            ItemData        =   "frmMain.frx":14E96
+            Left            =   4440
+            List            =   "frmMain.frx":14E98
+            Sorted          =   -1  'True
+            TabIndex        =   68
+            Tag             =   "-1"
+            Top             =   120
+            Visible         =   0   'False
+            Width           =   4095
+         End
+         Begin VB.ComboBox cFiltro 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   2
+            Left            =   600
+            TabIndex        =   67
+            Top             =   2760
+            Visible         =   0   'False
+            Width           =   3615
+         End
+         Begin VB.Label lNumFunc 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Numero de NPC:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   1
+            Left            =   2160
+            TabIndex        =   18
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   1170
+         End
+         Begin VB.Label lCantFunc 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Cantidad:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   1
+            Left            =   120
+            TabIndex        =   17
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   675
+         End
+         Begin VB.Label lbFiltrar 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Filtrar:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   2
+            Left            =   120
+            TabIndex        =   16
+            Top             =   2820
+            Visible         =   0   'False
+            Width           =   450
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   5
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   205
+         Tag             =   "Objetos"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin WorldEditor.lvButtons_H cQuitarFunc 
+            Height          =   375
+            Index           =   2
+            Left            =   120
+            TabIndex        =   58
+            Top             =   3840
+            Visible         =   0   'False
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "&Quitar OBJ's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cInsertarFunc 
+            Height          =   735
+            Index           =   2
+            Left            =   2400
+            TabIndex        =   59
+            Top             =   3480
+            Visible         =   0   'False
+            Width           =   1815
+            _ExtentX        =   3201
+            _ExtentY        =   1296
+            Caption         =   "&Insertar Objetos"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.ComboBox cCantFunc 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   2
+            ItemData        =   "frmMain.frx":14E9A
+            Left            =   840
+            List            =   "frmMain.frx":14E9C
+            TabIndex        =   206
+            Text            =   "1"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   1215
+         End
+         Begin VB.ComboBox cFiltro 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   3
+            Left            =   600
+            TabIndex        =   55
+            Top             =   2760
+            Visible         =   0   'False
+            Width           =   3615
+         End
+         Begin VB.ComboBox cNumFunc 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   2
+            ItemData        =   "frmMain.frx":14E9E
+            Left            =   3360
+            List            =   "frmMain.frx":14EA0
+            TabIndex        =   57
+            Text            =   "1"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   855
+         End
+         Begin VB.ListBox lListado 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   2580
+            Index           =   3
+            ItemData        =   "frmMain.frx":14EA2
+            Left            =   120
+            List            =   "frmMain.frx":14EA4
+            Sorted          =   -1  'True
+            TabIndex        =   56
+            Tag             =   "-1"
+            Top             =   120
+            Visible         =   0   'False
+            Width           =   4095
+         End
+         Begin VB.Label lNumFunc 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Numero de OBJ:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   2
+            Left            =   2160
+            TabIndex        =   15
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   1170
+         End
+         Begin VB.Label lCantFunc 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Cantidad:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   2
+            Left            =   120
+            TabIndex        =   14
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   675
+         End
+         Begin VB.Label lbFiltrar 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Filtrar:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   3
+            Left            =   120
+            TabIndex        =   13
+            Top             =   2820
+            Visible         =   0   'False
+            Width           =   450
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   8
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   209
+         Tag             =   "Luces"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin VB.TextBox ColorLuz 
+            BackColor       =   &H00000000&
+            BeginProperty Font 
+               Name            =   "Tahoma"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H00FFFFFF&
+            Height          =   285
+            Left            =   240
+            TabIndex        =   93
+            Text            =   "0"
+            Top             =   2640
+            Visible         =   0   'False
+            Width           =   615
+         End
+         Begin VB.PictureBox LuzColor 
+            BackColor       =   &H00FFFFFF&
+            Height          =   375
+            Left            =   600
+            ScaleHeight     =   315
+            ScaleWidth      =   315
+            TabIndex        =   92
+            Top             =   960
+            Visible         =   0   'False
+            Width           =   375
+         End
+         Begin VB.TextBox RangoLuz 
+            BackColor       =   &H00000000&
+            BeginProperty Font 
+               Name            =   "Tahoma"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H00FFFFFF&
+            Height          =   285
+            Left            =   1200
+            TabIndex        =   87
+            Text            =   "0"
+            Top             =   960
+            Visible         =   0   'False
+            Width           =   2055
+         End
+         Begin WorldEditor.lvButtons_H insertarLuz 
+            Height          =   375
+            Left            =   240
+            TabIndex        =   88
+            Top             =   1800
+            Visible         =   0   'False
+            Width           =   3855
+            _ExtentX        =   6800
+            _ExtentY        =   661
+            Caption         =   "&Insertar Luz"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H QuitarLuz 
+            Height          =   375
+            Left            =   240
+            TabIndex        =   89
+            Top             =   2160
+            Visible         =   0   'False
+            Width           =   3855
+            _ExtentX        =   6800
+            _ExtentY        =   661
+            Caption         =   "&Quitar Luz"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.Label Label8 
+            BackStyle       =   0  'Transparent
+            Caption         =   "Si el rango es mayor a 100 la luz se convierte en redonda."
+            BeginProperty Font 
+               Name            =   "Tahoma"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   495
+            Left            =   360
+            TabIndex        =   135
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   3135
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   9
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   210
+         Tag             =   "Casas"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin VB.ListBox lstHouses 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   2580
+            Left            =   120
+            TabIndex        =   199
+            Top             =   120
+            Visible         =   0   'False
+            Width           =   4095
+         End
+         Begin VB.CommandButton cmdInsertHouse 
+            Caption         =   "Insertar Casa"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   495
+            Left            =   120
+            TabIndex        =   200
+            Top             =   2760
+            Visible         =   0   'False
+            Width           =   4095
+         End
       End
       Begin VB.Timer Timer4 
          Enabled         =   0   'False
@@ -2132,93 +3824,10 @@ Begin VB.Form FrmMain
          Left            =   1320
          Top             =   120
       End
-      Begin WorldEditor.lvButtons_H insertarParticula 
-         Height          =   375
-         Left            =   120
-         TabIndex        =   91
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   2055
-         _ExtentX        =   3625
-         _ExtentY        =   661
-         Caption         =   "&Insertar Particula"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
       Begin VB.Timer Timer2 
          Interval        =   1000
          Left            =   240
          Top             =   3120
-      End
-      Begin VB.TextBox ColorLuz 
-         BackColor       =   &H00000000&
-         BeginProperty Font 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H00FFFFFF&
-         Height          =   285
-         Left            =   240
-         TabIndex        =   93
-         Text            =   "0"
-         Top             =   2640
-         Visible         =   0   'False
-         Width           =   615
-      End
-      Begin VB.PictureBox LuzColor 
-         BackColor       =   &H00FFFFFF&
-         Height          =   375
-         Left            =   600
-         ScaleHeight     =   315
-         ScaleWidth      =   315
-         TabIndex        =   92
-         Top             =   960
-         Visible         =   0   'False
-         Width           =   375
-      End
-      Begin WorldEditor.lvButtons_H quitarparticula 
-         Height          =   375
-         Left            =   2280
-         TabIndex        =   90
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   1935
-         _ExtentX        =   3413
-         _ExtentY        =   661
-         Caption         =   "&Quitar Particula"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
       End
       Begin MSComDlg.CommonDialog CommonDialog1 
          Left            =   120
@@ -2232,46 +3841,6 @@ Begin VB.Form FrmMain
          Interval        =   1000
          Left            =   240
          Top             =   120
-      End
-      Begin VB.TextBox RangoLuz 
-         BackColor       =   &H00000000&
-         BeginProperty Font 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H00FFFFFF&
-         Height          =   285
-         Left            =   1200
-         TabIndex        =   87
-         Text            =   "0"
-         Top             =   960
-         Visible         =   0   'False
-         Width           =   2055
-      End
-      Begin VB.TextBox numerodeparticula 
-         BackColor       =   &H00000000&
-         BeginProperty Font 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H00FFFFFF&
-         Height          =   285
-         Left            =   2280
-         TabIndex        =   86
-         Text            =   "0"
-         Top             =   3480
-         Visible         =   0   'False
-         Width           =   1935
       End
       Begin VB.PictureBox Picture5 
          Height          =   0
@@ -2326,1414 +3895,6 @@ Begin VB.Form FrmMain
          TabIndex        =   42
          Top             =   0
          Width           =   0
-      End
-      Begin WorldEditor.lvButtons_H cQuitarFunc 
-         Height          =   375
-         Index           =   0
-         Left            =   120
-         TabIndex        =   50
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   2175
-         _ExtentX        =   3836
-         _ExtentY        =   661
-         Caption         =   "&Quitar NPC's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cInsertarFunc 
-         Height          =   375
-         Index           =   0
-         Left            =   2400
-         TabIndex        =   51
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "&Insertar NPC's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cQuitarFunc 
-         Height          =   375
-         Index           =   2
-         Left            =   120
-         TabIndex        =   58
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   2175
-         _ExtentX        =   3836
-         _ExtentY        =   661
-         Caption         =   "&Quitar OBJ's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cInsertarFunc 
-         Height          =   735
-         Index           =   2
-         Left            =   2400
-         TabIndex        =   59
-         Top             =   3480
-         Visible         =   0   'False
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   1296
-         Caption         =   "&Insertar Objetos"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cInsertarFunc 
-         Height          =   735
-         Index           =   1
-         Left            =   240
-         TabIndex        =   71
-         Top             =   3360
-         Visible         =   0   'False
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   1296
-         Caption         =   "&Insertar NPC's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cQuitarFunc 
-         Height          =   375
-         Index           =   1
-         Left            =   120
-         TabIndex        =   70
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   2175
-         _ExtentX        =   3836
-         _ExtentY        =   661
-         Caption         =   "&Quitar NPC's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin VB.ComboBox cNumFunc 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   1
-         ItemData        =   "frmMain.frx":14E7A
-         Left            =   3360
-         List            =   "frmMain.frx":14E7C
-         TabIndex        =   69
-         Text            =   "500"
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   855
-      End
-      Begin WorldEditor.lvButtons_H insertarLuz 
-         Height          =   375
-         Left            =   240
-         TabIndex        =   88
-         Top             =   1800
-         Visible         =   0   'False
-         Width           =   3855
-         _ExtentX        =   6800
-         _ExtentY        =   661
-         Caption         =   "&Insertar Luz"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H QuitarLuz 
-         Height          =   375
-         Left            =   240
-         TabIndex        =   89
-         Top             =   2160
-         Visible         =   0   'False
-         Width           =   3855
-         _ExtentX        =   6800
-         _ExtentY        =   661
-         Caption         =   "&Quitar Luz"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin VB.ComboBox cFiltro 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   0
-         Left            =   600
-         TabIndex        =   61
-         Top             =   2760
-         Visible         =   0   'False
-         Width           =   3615
-      End
-      Begin VB.ComboBox cCapas 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   315
-         ItemData        =   "frmMain.frx":14E7E
-         Left            =   1080
-         List            =   "frmMain.frx":14E80
-         TabIndex        =   1
-         TabStop         =   0   'False
-         Text            =   "1"
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   855
-      End
-      Begin VB.ComboBox cCantFunc 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   2
-         ItemData        =   "frmMain.frx":14E82
-         Left            =   840
-         List            =   "frmMain.frx":14E84
-         TabIndex        =   0
-         Text            =   "1"
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   1215
-      End
-      Begin VB.ComboBox cGrh 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Left            =   2880
-         TabIndex        =   62
-         Text            =   "1"
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   1335
-      End
-      Begin VB.ComboBox cCantFunc 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   1
-         ItemData        =   "frmMain.frx":14E86
-         Left            =   840
-         List            =   "frmMain.frx":14E88
-         TabIndex        =   66
-         Text            =   "1"
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   1215
-      End
-      Begin VB.ComboBox cFiltro 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   3
-         Left            =   600
-         TabIndex        =   55
-         Top             =   2760
-         Visible         =   0   'False
-         Width           =   3615
-      End
-      Begin VB.ComboBox cNumFunc 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   2
-         ItemData        =   "frmMain.frx":14E8A
-         Left            =   3360
-         List            =   "frmMain.frx":14E8C
-         TabIndex        =   57
-         Text            =   "1"
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   855
-      End
-      Begin VB.ListBox lListado 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   2580
-         Index           =   2
-         ItemData        =   "frmMain.frx":14E8E
-         Left            =   4440
-         List            =   "frmMain.frx":14E90
-         Sorted          =   -1  'True
-         TabIndex        =   68
-         Tag             =   "-1"
-         Top             =   120
-         Visible         =   0   'False
-         Width           =   4095
-      End
-      Begin VB.ComboBox cFiltro 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   1
-         Left            =   600
-         TabIndex        =   48
-         Top             =   2760
-         Visible         =   0   'False
-         Width           =   3615
-      End
-      Begin WorldEditor.lvButtons_H cQuitarEnEstaCapa 
-         Height          =   375
-         Left            =   120
-         TabIndex        =   64
-         Top             =   3480
-         Visible         =   0   'False
-         Width           =   2175
-         _ExtentX        =   3836
-         _ExtentY        =   661
-         Caption         =   "&Quitar en esta Capa"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cQuitarEnTodasLasCapas 
-         Height          =   375
-         Left            =   120
-         TabIndex        =   63
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   2175
-         _ExtentX        =   3836
-         _ExtentY        =   661
-         Caption         =   "Quitar en &Capas 2 y 3"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cUnionManual 
-         Height          =   375
-         Left            =   240
-         TabIndex        =   77
-         Top             =   2160
-         Visible         =   0   'False
-         Width           =   3855
-         _ExtentX        =   6800
-         _ExtentY        =   661
-         Caption         =   "&Union con Mapa Adyacente (manual)"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin VB.ComboBox cFiltro 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   2
-         Left            =   600
-         TabIndex        =   67
-         Top             =   2760
-         Visible         =   0   'False
-         Width           =   3615
-      End
-      Begin VB.ComboBox cNumFunc 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   330
-         Index           =   0
-         ItemData        =   "frmMain.frx":14E92
-         Left            =   3360
-         List            =   "frmMain.frx":14E94
-         TabIndex        =   49
-         Text            =   "1"
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   855
-      End
-      Begin WorldEditor.lvButtons_H cInsertarTrans 
-         Height          =   375
-         Left            =   240
-         TabIndex        =   75
-         Top             =   1440
-         Visible         =   0   'False
-         Width           =   3855
-         _ExtentX        =   6800
-         _ExtentY        =   661
-         Caption         =   "&Insertar Translado"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin VB.TextBox tTMapa 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   315
-         Left            =   1200
-         TabIndex        =   72
-         Text            =   "1"
-         Top             =   240
-         Visible         =   0   'False
-         Width           =   2900
-      End
-      Begin VB.TextBox tTX 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   315
-         Left            =   1200
-         TabIndex        =   73
-         Text            =   "1"
-         Top             =   600
-         Visible         =   0   'False
-         Width           =   2900
-      End
-      Begin VB.TextBox tTY 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   315
-         Left            =   1200
-         TabIndex        =   74
-         Text            =   "1"
-         Top             =   960
-         Visible         =   0   'False
-         Width           =   2900
-      End
-      Begin WorldEditor.lvButtons_H cVerBloqueos 
-         Height          =   495
-         Left            =   120
-         TabIndex        =   52
-         Top             =   240
-         Visible         =   0   'False
-         Width           =   4095
-         _ExtentX        =   7223
-         _ExtentY        =   873
-         Caption         =   "&Mostrar Bloqueos"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cQuitarBloqueo 
-         Height          =   975
-         Left            =   120
-         TabIndex        =   54
-         Top             =   840
-         Visible         =   0   'False
-         Width           =   4095
-         _ExtentX        =   7223
-         _ExtentY        =   1720
-         Caption         =   "&Quitar Bloqueos"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cInsertarTransOBJ 
-         Height          =   375
-         Left            =   240
-         TabIndex        =   76
-         Top             =   1800
-         Visible         =   0   'False
-         Width           =   3855
-         _ExtentX        =   6800
-         _ExtentY        =   661
-         Caption         =   "Colocar automaticamente &Objeto"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cUnionAuto 
-         Height          =   375
-         Left            =   240
-         TabIndex        =   78
-         Top             =   2520
-         Visible         =   0   'False
-         Width           =   3855
-         _ExtentX        =   6800
-         _ExtentY        =   661
-         Caption         =   "Union con Mapas &Adyacentes (auto)"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cQuitarTrans 
-         Height          =   375
-         Left            =   240
-         TabIndex        =   79
-         Top             =   2880
-         Visible         =   0   'False
-         Width           =   3855
-         _ExtentX        =   6800
-         _ExtentY        =   661
-         Caption         =   "&Quitar Translados"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin VB.ListBox lListado 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   2580
-         Index           =   0
-         ItemData        =   "frmMain.frx":14E96
-         Left            =   120
-         List            =   "frmMain.frx":14E98
-         Sorted          =   -1  'True
-         TabIndex        =   60
-         Tag             =   "-1"
-         Top             =   120
-         Visible         =   0   'False
-         Width           =   4095
-      End
-      Begin VB.ListBox lListado 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   2580
-         Index           =   3
-         ItemData        =   "frmMain.frx":14E9A
-         Left            =   120
-         List            =   "frmMain.frx":14E9C
-         Sorted          =   -1  'True
-         TabIndex        =   56
-         Tag             =   "-1"
-         Top             =   120
-         Visible         =   0   'False
-         Width           =   4095
-      End
-      Begin VB.ListBox lstHouses 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   2580
-         Left            =   120
-         TabIndex        =   200
-         Top             =   120
-         Visible         =   0   'False
-         Width           =   4095
-      End
-      Begin VB.CommandButton cmdInsertHouse 
-         Caption         =   "Insertar Casa"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   495
-         Left            =   120
-         TabIndex        =   201
-         Top             =   2760
-         Visible         =   0   'False
-         Width           =   4095
-      End
-      Begin VB.ListBox lListado 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   2580
-         Index           =   1
-         ItemData        =   "frmMain.frx":14E9E
-         Left            =   120
-         List            =   "frmMain.frx":14EA0
-         Sorted          =   -1  'True
-         TabIndex        =   47
-         Tag             =   "-1"
-         Top             =   120
-         Visible         =   0   'False
-         Width           =   4095
-      End
-      Begin VB.ListBox lListado 
-         BackColor       =   &H80000012&
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   3210
-         Index           =   4
-         ItemData        =   "frmMain.frx":14EA2
-         Left            =   120
-         List            =   "frmMain.frx":14EA4
-         TabIndex        =   46
-         Tag             =   "-1"
-         Top             =   120
-         Visible         =   0   'False
-         Width           =   4095
-      End
-      Begin WorldEditor.lvButtons_H cInsertarBloqueo 
-         Height          =   615
-         Left            =   120
-         TabIndex        =   53
-         Top             =   2040
-         Visible         =   0   'False
-         Width           =   4095
-         _ExtentX        =   7223
-         _ExtentY        =   1085
-         Caption         =   "&Insertar Bloqueos"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cInsertarTrigger 
-         Height          =   375
-         Left            =   2400
-         TabIndex        =   45
-         Top             =   3480
-         Visible         =   0   'False
-         Width           =   1845
-         _ExtentX        =   3254
-         _ExtentY        =   661
-         Caption         =   "&Insertar Trigger"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cVerTriggers 
-         Height          =   375
-         Left            =   120
-         TabIndex        =   44
-         Top             =   3480
-         Visible         =   0   'False
-         Width           =   2175
-         _ExtentX        =   3836
-         _ExtentY        =   661
-         Caption         =   "&Mostrar Trigger's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H cQuitarTrigger 
-         Height          =   375
-         Left            =   120
-         TabIndex        =   43
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   2175
-         _ExtentX        =   3836
-         _ExtentY        =   661
-         Caption         =   "&Quitar Trigger's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H TiggerEspecial 
-         Height          =   375
-         Left            =   2400
-         TabIndex        =   132
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   1845
-         _ExtentX        =   3254
-         _ExtentY        =   661
-         Caption         =   "&Trigger Especial"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin VB.ListBox ListaParticulas 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000001&
-         BeginProperty Font 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H00FFFFFF&
-         Height          =   3390
-         Left            =   0
-         Sorted          =   -1  'True
-         TabIndex        =   95
-         Top             =   0
-         Visible         =   0   'False
-         Width           =   4335
-      End
-      Begin WorldEditor.lvButtons_H cMoverNpc 
-         Height          =   375
-         Left            =   2200
-         TabIndex        =   196
-         Top             =   3480
-         Visible         =   0   'False
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "&Mover NPC's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   1
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin VB.Label Label8 
-         BackStyle       =   0  'Transparent
-         Caption         =   "Si el rango es mayor a 100 la luz se convierte en redonda."
-         BeginProperty Font 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   495
-         Left            =   360
-         TabIndex        =   136
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   3135
-      End
-      Begin VB.Label lYver 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Y vertical:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Left            =   240
-         TabIndex        =   82
-         Top             =   1005
-         Visible         =   0   'False
-         Width           =   735
-      End
-      Begin VB.Label lXhor 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "X horizontal:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Left            =   240
-         TabIndex        =   81
-         Top             =   645
-         Visible         =   0   'False
-         Width           =   900
-      End
-      Begin VB.Label lMapN 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Mapa:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Left            =   240
-         TabIndex        =   80
-         Top             =   285
-         Visible         =   0   'False
-         Width           =   435
-      End
-      Begin VB.Label lbFiltrar 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Filtrar:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   0
-         Left            =   120
-         TabIndex        =   21
-         Top             =   2820
-         Visible         =   0   'False
-         Width           =   450
-      End
-      Begin VB.Label lbCapas 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Capa Actual:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Left            =   120
-         TabIndex        =   20
-         Top             =   3195
-         Visible         =   0   'False
-         Width           =   930
-      End
-      Begin VB.Label lbGrh 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Sup Actual:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Left            =   2040
-         TabIndex        =   19
-         Top             =   3195
-         Visible         =   0   'False
-         Width           =   840
-      End
-      Begin VB.Label lNumFunc 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Numero de NPC:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   1
-         Left            =   2160
-         TabIndex        =   18
-         Top             =   3195
-         Visible         =   0   'False
-         Width           =   1170
-      End
-      Begin VB.Label lCantFunc 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Cantidad:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   1
-         Left            =   120
-         TabIndex        =   17
-         Top             =   3195
-         Visible         =   0   'False
-         Width           =   675
-      End
-      Begin VB.Label lbFiltrar 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Filtrar:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   2
-         Left            =   120
-         TabIndex        =   16
-         Top             =   2820
-         Visible         =   0   'False
-         Width           =   450
-      End
-      Begin VB.Label lNumFunc 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Numero de OBJ:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   2
-         Left            =   2160
-         TabIndex        =   15
-         Top             =   3195
-         Visible         =   0   'False
-         Width           =   1170
-      End
-      Begin VB.Label lCantFunc 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Cantidad:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   2
-         Left            =   120
-         TabIndex        =   14
-         Top             =   3195
-         Visible         =   0   'False
-         Width           =   675
-      End
-      Begin VB.Label lbFiltrar 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Filtrar:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   3
-         Left            =   120
-         TabIndex        =   13
-         Top             =   2820
-         Visible         =   0   'False
-         Width           =   450
-      End
-      Begin VB.Label lNumFunc 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Numero de NPC:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   0
-         Left            =   2160
-         TabIndex        =   12
-         Top             =   3195
-         Visible         =   0   'False
-         Width           =   1170
-      End
-      Begin VB.Label lbFiltrar 
-         AutoSize        =   -1  'True
-         BackColor       =   &H80000012&
-         Caption         =   "Filtrar:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000014&
-         Height          =   210
-         Index           =   1
-         Left            =   120
-         TabIndex        =   11
-         Top             =   2820
-         Visible         =   0   'False
-         Width           =   450
       End
    End
    Begin MSComDlg.CommonDialog Dialog 
@@ -3873,7 +4034,7 @@ Begin VB.Form FrmMain
       Height          =   1035
       Index           =   9
       Left            =   13920
-      TabIndex        =   199
+      TabIndex        =   198
       Top             =   30
       Width           =   900
       _ExtentX        =   1588
@@ -3906,7 +4067,7 @@ Begin VB.Form FrmMain
       Caption         =   "memoria"
       Height          =   435
       Left            =   25680
-      TabIndex        =   193
+      TabIndex        =   192
       Top             =   13560
       Width           =   2145
    End
@@ -3927,17 +4088,6 @@ Begin VB.Form FrmMain
       Left            =   25350
       TabIndex        =   133
       Top             =   8550
-      Width           =   855
-   End
-   Begin VB.Label Label15 
-      Alignment       =   2  'Center
-      BackColor       =   &H80000000&
-      Caption         =   "Label15"
-      Height          =   255
-      Left            =   5040
-      TabIndex        =   134
-      Top             =   720
-      Visible         =   0   'False
       Width           =   855
    End
    Begin VB.Label Label4 
