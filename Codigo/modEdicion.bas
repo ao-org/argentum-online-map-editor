@@ -72,6 +72,8 @@ Public LastY       As Integer
 Public MapCopy()   As MapBlock
 
 Public maskBloqueo As Byte
+' Largo de "Obj: #" y el espacio siguiente, para alinear el guion de CreaLuz con el de la linea del objeto
+Private Const OBJ_INFO_PREFIX_LENGTH As Long = 7
 
 Public Sub General_Var_Write(ByVal file As String, ByVal Main As String, ByVal var As String, ByVal value As String)
 
@@ -1642,6 +1644,9 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
             ' OBJs
 136         If MapData(tX, tY).OBJInfo.objindex > 0 Then
 138             infoText = infoText & ENDL & "Obj: #" & MapData(tX, tY).objInfo.objindex & " - " & ObjData(MapData(tX, tY).objInfo.objindex).Name & "  (Cant. " & MapData(tX, tY).objInfo.amount & ")"
+                If LenB(ObjData(MapData(tX, tY).objInfo.ObjIndex).CreaLuz) > 0 Then
+                    infoText = infoText & ENDL & Space$(OBJ_INFO_PREFIX_LENGTH + 4 + Len(CStr(MapData(tX, tY).objInfo.ObjIndex))) & "- CreaLuz: " & ObjData(MapData(tX, tY).objInfo.ObjIndex).CreaLuz
+                End If
             End If
 
             ' Traslados
@@ -1652,7 +1657,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 124                 FrmMain.tTY = MapData(tX, tY).TileExit.y
                 End If
 
-126             infoText = infoText & ENDL & "Traslado: mapa " & MapData(tX, tY).TileExit.Map & " -> " & MapData(tX, tY).TileExit.X & ", " & MapData(tX, tY).TileExit.y
+126             infoText = infoText & ENDL & "Traslado hacia: Mapa " & MapData(tX, tY).TileExit.Map & " - X " & MapData(tX, tY).TileExit.X & " - Y " & MapData(tX, tY).TileExit.Y
             End If
 
             ' Trigger
