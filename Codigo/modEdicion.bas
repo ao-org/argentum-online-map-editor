@@ -74,6 +74,11 @@ Public MapCopy()   As MapBlock
 Public maskBloqueo As Byte
 ' Largo de "Obj: #" y el espacio siguiente, para alinear el guion de CreaLuz con el de la linea del objeto
 Private Const OBJ_INFO_PREFIX_LENGTH As Long = 7
+Private Const LIGHT_COLOR_RED_MASK As Long = &HFF0000
+Private Const LIGHT_COLOR_GREEN_MASK As Long = &HFF00&
+Private Const LIGHT_COLOR_BLUE_MASK As Long = &HFF&
+Private Const LIGHT_COLOR_RED_DIVISOR As Long = &H10000
+Private Const LIGHT_COLOR_GREEN_DIVISOR As Long = &H100&
 
 Public Sub General_Var_Write(ByVal file As String, ByVal Main As String, ByVal var As String, ByVal value As String)
 
@@ -1573,6 +1578,7 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
                 If FrmMain.insertarLuz.Value = False Then
                     FrmMain.RangoLuz.Text = CStr(MapData(tX, tY).luz.Rango)
                     FrmMain.ColorLuz.Text = CStr(MapData(tX, tY).luz.color)
+                    Call UpdateLightColorPreview(MapData(tX, tY).luz.color)
                 End If
             End If
 
@@ -2249,44 +2255,49 @@ NpcTieneHeadRender_Err:
 
 End Function
 
-Public Function Selected_Color()
+Public Function Selected_Color(ByVal initialColor As Long)
 
         On Error GoTo Selected_Color_Err
 
-        Dim c   As Long
+        Dim c              As Long
+        Dim r              As Integer
+        Dim g              As Integer
+        Dim b              As Integer
+        Dim Out            As String
+        Dim dialogAccepted As Boolean
 
-        Dim r   As Integer ' Red component value   (0 to 255)
+        ' El diálogo arranca en el color actual (&HRRGGBB) y no en blanco
+100     r = (initialColor And LIGHT_COLOR_RED_MASK) \ LIGHT_COLOR_RED_DIVISOR
+102     g = (initialColor And LIGHT_COLOR_GREEN_MASK) \ LIGHT_COLOR_GREEN_DIVISOR
+104     b = initialColor And LIGHT_COLOR_BLUE_MASK
 
-        Dim g   As Integer ' Green component value (0 to 255)
+106     With FrmMain.CommonDialog1
+108         .CancelError = True
+110         .flags = cdlCCFullOpen + cdlCCRGBInit
+112         .color = RGB(r, g, b)
+            On Error Resume Next
+114         .ShowColor
+116         dialogAccepted = (Err.Number = 0)
+            On Error GoTo Selected_Color_Err
 
-        Dim b   As Integer ' Blue component value  (0 to 255)
-
-        Dim Out As String  ' Function output string
-
-        ' Setup the color selection palette dialog.
-100     With FrmMain.CommonDialog1
-            ' Set initial flags to open the full palette and allow an
-            ' initial default color selection.
-102         .flags = cdlCCFullOpen + cdlCCRGBInit
-104         .color = RGB(255, 255, 255)
-            ' Display the full color palette
-106         .ShowColor
-108         c = .color
+118         If dialogAccepted Then c = .color
 
         End With
 
-110     r = c And 255              ' Get lowest 8 bits  - Red
-112     g = Int(c / 256) And 255   ' Get middle 8 bits  - Green
-114     b = Int(c / 65536) And 255 ' Get highest 8 bits - Blue
-        ' If H mode is selected, replace default with hex RGB values.
-116     Out = "&H" & Format(Hex(r), "0#") & Format(Hex(g), "0#") & Format(Hex(b), "0#")
-118     FrmMain.LuzColor.BackColor = RGB(r, g, b)
-120     Selected_Color = Out
+        ' Si se cancela, r, g y b conservan el color inicial
+120     If dialogAccepted Then
+122         r = c And LIGHT_COLOR_BLUE_MASK
+124         g = (c \ LIGHT_COLOR_GREEN_DIVISOR) And LIGHT_COLOR_BLUE_MASK
+126         b = (c \ LIGHT_COLOR_RED_DIVISOR) And LIGHT_COLOR_BLUE_MASK
+        End If
+
+128     Out = "&H" & Right$("0" & Hex$(r), 2) & Right$("0" & Hex$(g), 2) & Right$("0" & Hex$(b), 2)
+130     Selected_Color = Out
         Exit Function
 Selected_Color_Err:
-122     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Selected_Color", Erl)
+132     Call RegistrarError(Err.Number, Err.Description, "modEdicion.Selected_Color", Erl)
 
-124     Resume Next
+134     Resume Next
 
 End Function
 
@@ -2322,3 +2333,14 @@ SelectParticleInList_Err:
     Resume Next
 End Function
 
+Public Sub UpdateLightColorPreview(ByVal lightColor As Long)
+        On Error GoTo UpdateLightColorPreview_Err
+
+100     FrmMain.LuzColor.BackColor = RGB((lightColor And LIGHT_COLOR_RED_MASK) \ LIGHT_COLOR_RED_DIVISOR, (lightColor And LIGHT_COLOR_GREEN_MASK) \ LIGHT_COLOR_GREEN_DIVISOR, lightColor And LIGHT_COLOR_BLUE_MASK)
+101     FrmMain.LuzColor.Refresh
+        Exit Sub
+UpdateLightColorPreview_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "modEdicion.UpdateLightColorPreview", Erl)
+
+104     Resume Next
+End Sub
