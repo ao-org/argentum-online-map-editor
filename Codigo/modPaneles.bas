@@ -117,13 +117,8 @@ End Sub
 ' @param Ver Especifica si se va a ver o no
 ' @param Normal Inidica que ahi que volver todo No visible
 Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Normal As Boolean)
-
         On Error GoTo VerFuncion_Err
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 24/11/08
-        '*************************************************
+        
 100     If Normal = True Then
 102         Call VerFuncion(vMostrando, False, False)
 
@@ -143,15 +138,6 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 122             FrmMain.lbCapas.visible = Ver
 124             FrmMain.lbGrh.visible = Ver
 126             FrmMain.PreviewGrh.visible = Ver
-
-128             If Ver = True Then
-130                 FrmMain.StatTxt.Top = 655
-132                 FrmMain.StatTxt.Height = 37
-                Else
-134                 FrmMain.StatTxt.Top = 416
-136                 FrmMain.StatTxt.Height = 270
-
-                End If
 
 138         Case 1 ' Translados
 140             FrmMain.lMapN.visible = Ver

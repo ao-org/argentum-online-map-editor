@@ -17,2010 +17,6 @@ Begin VB.Form FrmMain
    ScaleMode       =   3  'Pixel
    ScaleWidth      =   1617
    Visible         =   0   'False
-   Begin VB.PictureBox Picture4 
-      BackColor       =   &H8000000B&
-      Height          =   1095
-      Left            =   22680
-      Picture         =   "frmMain.frx":628A
-      ScaleHeight     =   1035
-      ScaleWidth      =   1035
-      TabIndex        =   188
-      TabStop         =   0   'False
-      Top             =   3360
-      Width           =   1095
-   End
-   Begin VB.TextBox StatTxt 
-      Appearance      =   0  'Flat
-      BackColor       =   &H80000000&
-      BeginProperty Font 
-         Name            =   "Arial"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      ForeColor       =   &H00000000&
-      Height          =   3435
-      Left            =   120
-      Locked          =   -1  'True
-      MultiLine       =   -1  'True
-      ScrollBars      =   2  'Vertical
-      TabIndex        =   5
-      TabStop         =   0   'False
-      Text            =   "frmMain.frx":92CE
-      Top             =   6360
-      Width           =   4395
-   End
-   Begin VB.PictureBox Picture2 
-      Appearance      =   0  'Flat
-      AutoRedraw      =   -1  'True
-      AutoSize        =   -1  'True
-      BackColor       =   &H80000000&
-      BorderStyle     =   0  'None
-      FillColor       =   &H80000000&
-      ForeColor       =   &H00000000&
-      Height          =   3660
-      Left            =   120
-      ScaleHeight     =   244
-      ScaleMode       =   3  'Pixel
-      ScaleWidth      =   293
-      TabIndex        =   2
-      TabStop         =   0   'False
-      Top             =   6240
-      Width           =   4395
-      Begin VB.PictureBox PreviewGrh 
-         Appearance      =   0  'Flat
-         BackColor       =   &H00000000&
-         BorderStyle     =   0  'None
-         FillColor       =   &H00C0C0C0&
-         ForeColor       =   &H80000008&
-         Height          =   3300
-         Left            =   0
-         ScaleHeight     =   220
-         ScaleMode       =   3  'Pixel
-         ScaleWidth      =   293
-         TabIndex        =   3
-         Top             =   240
-         Visible         =   0   'False
-         Width           =   4395
-         Begin VB.Shape Cual 
-            BorderColor     =   &H0000FF00&
-            BorderStyle     =   3  'Dot
-            DrawMode        =   7  'Invert
-            FillColor       =   &H0080FF80&
-            Height          =   495
-            Left            =   0
-            Top             =   0
-            Visible         =   0   'False
-            Width           =   495
-         End
-      End
-   End
-   Begin WorldEditor.lvButtons_H LvBMundo 
-      Height          =   375
-      Index           =   23
-      Left            =   22320
-      TabIndex        =   186
-      Top             =   2520
-      Width           =   1815
-      _ExtentX        =   3201
-      _ExtentY        =   661
-      Caption         =   "Mundo"
-      CapAlign        =   2
-      BackStyle       =   2
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Tahoma"
-         Size            =   9.75
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      cGradient       =   0
-      Mode            =   0
-      Value           =   0   'False
-      cBack           =   -2147483633
-   End
-   Begin VB.PictureBox renderer 
-      Appearance      =   0  'Flat
-      BackColor       =   &H00000000&
-      BorderStyle     =   0  'None
-      ForeColor       =   &H80000008&
-      Height          =   12975
-      Left            =   4800
-      ScaleHeight     =   865
-      ScaleMode       =   3  'Pixel
-      ScaleWidth      =   1145
-      TabIndex        =   183
-      Top             =   1560
-      Width           =   17175
-   End
-   Begin VB.Frame Frame1 
-      BackColor       =   &H80000000&
-      Caption         =   "Opcin Grh"
-      Height          =   1095
-      Left            =   16320
-      TabIndex        =   160
-      Top             =   0
-      Width           =   5655
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   18
-         Left            =   120
-         TabIndex        =   161
-         Top             =   240
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Grh Normal"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   19
-         Left            =   120
-         TabIndex        =   162
-         Top             =   600
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Dia / Noche"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   21
-         Left            =   2040
-         TabIndex        =   164
-         Top             =   600
-         Width           =   1695
-         _ExtentX        =   2990
-         _ExtentY        =   661
-         Caption         =   "Reemplazo GRH"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   22
-         Left            =   2040
-         TabIndex        =   184
-         Top             =   240
-         Width           =   3495
-         _ExtentX        =   6165
-         _ExtentY        =   661
-         Caption         =   "Limpiar Luz,Particula,Trigger's"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBToolsHaracin 
-         Height          =   375
-         Index           =   23
-         Left            =   3720
-         TabIndex        =   187
-         Top             =   600
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Tools Haracin"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-   End
-   Begin VB.Frame FraOpciones 
-      BackColor       =   &H80000000&
-      Caption         =   "Opciones"
-      BeginProperty Font 
-         Name            =   "Tahoma"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   6375
-      Left            =   22080
-      TabIndex        =   136
-      Top             =   120
-      Width           =   3135
-      Begin VB.CommandButton cmdDM 
-         Caption         =   "O"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   240
-         Index           =   4
-         Left            =   600
-         Style           =   1  'Graphical
-         TabIndex        =   141
-         Top             =   480
-         Width           =   240
-      End
-      Begin VB.CommandButton cmdDM 
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   240
-         Index           =   3
-         Left            =   600
-         Picture         =   "frmMain.frx":930E
-         Style           =   1  'Graphical
-         TabIndex        =   140
-         Top             =   720
-         Width           =   240
-      End
-      Begin VB.CommandButton cmdDM 
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   240
-         Index           =   2
-         Left            =   840
-         Picture         =   "frmMain.frx":95F5
-         Style           =   1  'Graphical
-         TabIndex        =   139
-         Top             =   480
-         Width           =   240
-      End
-      Begin VB.CommandButton cmdDM 
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   240
-         Index           =   1
-         Left            =   360
-         Picture         =   "frmMain.frx":98E4
-         Style           =   1  'Graphical
-         TabIndex        =   138
-         Top             =   480
-         Width           =   240
-      End
-      Begin VB.CommandButton cmdDM 
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   240
-         Index           =   0
-         Left            =   600
-         Picture         =   "frmMain.frx":9BD4
-         Style           =   1  'Graphical
-         TabIndex        =   137
-         Top             =   240
-         Width           =   240
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   0
-         Left            =   240
-         TabIndex        =   142
-         ToolTipText     =   "Ver/Ocultar bloqueos"
-         Top             =   1500
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         Image           =   "frmMain.frx":9EC6
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   1
-         Left            =   1200
-         TabIndex        =   143
-         ToolTipText     =   "Ver/Ocultar traslados"
-         Top             =   1500
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         Image           =   "frmMain.frx":AB18
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   2
-         Left            =   1680
-         TabIndex        =   144
-         ToolTipText     =   "Ver/Ocultar objetos"
-         Top             =   1500
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         Image           =   "frmMain.frx":B76A
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   3
-         Left            =   720
-         TabIndex        =   145
-         ToolTipText     =   "Ver/Ocultar triggers"
-         Top             =   1500
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         Image           =   "frmMain.frx":C3BC
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   4
-         Left            =   240
-         TabIndex        =   146
-         ToolTipText     =   "Ver/Ocultar capa 1"
-         Top             =   1080
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         Caption         =   "1"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   5
-         Left            =   720
-         TabIndex        =   147
-         ToolTipText     =   "Ver/Ocultar capa 2"
-         Top             =   1080
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         Caption         =   "2"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   6
-         Left            =   1200
-         TabIndex        =   148
-         ToolTipText     =   "Ver/Ocultar capa 3"
-         Top             =   1080
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         Caption         =   "3"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   7
-         Left            =   1680
-         TabIndex        =   149
-         ToolTipText     =   "Ver/Ocultar capa 4"
-         Top             =   1080
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         Caption         =   "4"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   8
-         Left            =   240
-         TabIndex        =   150
-         Top             =   3840
-         Visible         =   0   'False
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Magic Mapas"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   9
-         Left            =   240
-         TabIndex        =   151
-         Top             =   2760
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Ins Traslados"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   10
-         Left            =   240
-         TabIndex        =   152
-         Top             =   3480
-         Visible         =   0   'False
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Copy  manual"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   11
-         Left            =   1200
-         TabIndex        =   153
-         Top             =   240
-         Width           =   855
-         _ExtentX        =   1508
-         _ExtentY        =   661
-         Caption         =   "Ir Map"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   12
-         Left            =   240
-         TabIndex        =   154
-         Top             =   1920
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Visor GRHs"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   13
-         Left            =   240
-         TabIndex        =   155
-         Top             =   4440
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Copy Norte"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   855
-         Index           =   14
-         Left            =   240
-         TabIndex        =   156
-         Top             =   4920
-         Width           =   855
-         _ExtentX        =   1508
-         _ExtentY        =   1508
-         Caption         =   "Copy Oeste"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   855
-         Index           =   15
-         Left            =   1200
-         TabIndex        =   157
-         Top             =   4920
-         Width           =   855
-         _ExtentX        =   1508
-         _ExtentY        =   1508
-         Caption         =   "Copy  Este"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   16
-         Left            =   240
-         TabIndex        =   158
-         Top             =   5880
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Copy  Sur"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   17
-         Left            =   1200
-         TabIndex        =   159
-         Top             =   600
-         Width           =   855
-         _ExtentX        =   1508
-         _ExtentY        =   661
-         Caption         =   "Bloq"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   20
-         Left            =   240
-         TabIndex        =   163
-         Top             =   3120
-         Visible         =   0   'False
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Sup x Bloques"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   23
-         Left            =   2160
-         TabIndex        =   193
-         ToolTipText     =   "Ver/Ocultar capa 5"
-         Top             =   1080
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         Caption         =   "5"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   24
-         Left            =   2160
-         TabIndex        =   196
-         ToolTipText     =   "Ver/Ocultar marca de luces"
-         Top             =   1500
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         Caption         =   "L"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
-         Index           =   25
-         Left            =   2640
-         TabIndex        =   197
-         ToolTipText     =   "Ver/Ocultar marca de part�culas"
-         Top             =   1500
-         Width           =   375
-         _ExtentX        =   661
-         _ExtentY        =   661
-         Caption         =   "P"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-   End
-   Begin VB.PictureBox Picture1 
-      Appearance      =   0  'Flat
-      BackColor       =   &H00000000&
-      BorderStyle     =   0  'None
-      ForeColor       =   &H80000008&
-      Height          =   4095
-      Left            =   120
-      ScaleHeight     =   273
-      ScaleMode       =   3  'Pixel
-      ScaleWidth      =   289
-      TabIndex        =   134
-      Top             =   10440
-      Width           =   4335
-   End
-   Begin VB.PictureBox MiniMapas2 
-      AutoRedraw      =   -1  'True
-      AutoSize        =   -1  'True
-      BackColor       =   &H00000000&
-      BorderStyle     =   0  'None
-      FillStyle       =   0  'Solid
-      ForeColor       =   &H8000000B&
-      Height          =   1200
-      Left            =   2760
-      ScaleHeight     =   91.954
-      ScaleMode       =   0  'User
-      ScaleWidth      =   85.556
-      TabIndex        =   131
-      Top             =   120
-      Visible         =   0   'False
-      Width           =   1155
-   End
-   Begin RichTextLib.RichTextBox RichTextBox1 
-      Height          =   3735
-      Left            =   25320
-      TabIndex        =   120
-      Top             =   9000
-      Width           =   3075
-      _ExtentX        =   5424
-      _ExtentY        =   6588
-      _Version        =   393217
-      BackColor       =   0
-      BorderStyle     =   0
-      Enabled         =   -1  'True
-      TextRTF         =   $"frmMain.frx":D00E
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Arial"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-   End
-   Begin VB.Frame Frame2 
-      BackColor       =   &H80000000&
-      Caption         =   "Informacion del Mapa"
-      BeginProperty Font 
-         Name            =   "Verdana"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      Height          =   8055
-      Left            =   22080
-      TabIndex        =   102
-      Top             =   6480
-      Width           =   3135
-      Begin VB.CommandButton cmdNombreAuto 
-         Caption         =   "AutoName"
-         Height          =   300
-         Left            =   1150
-         TabIndex        =   191
-         Top             =   6720
-         Width           =   900
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "Patreon"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   8
-         Left            =   1200
-         TabIndex        =   190
-         Top             =   5400
-         Width           =   1215
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "Solo grupos"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   7
-         Left            =   120
-         TabIndex        =   189
-         Top             =   6120
-         Width           =   1935
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "Sin mascotas/invocar"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   6
-         Left            =   120
-         TabIndex        =   185
-         Top             =   5880
-         Width           =   1935
-      End
-      Begin VB.TextBox OutY 
-         Alignment       =   2  'Center
-         Height          =   285
-         Left            =   1080
-         TabIndex        =   182
-         Text            =   "0"
-         Top             =   7200
-         Width           =   495
-      End
-      Begin VB.TextBox OutX 
-         Alignment       =   2  'Center
-         Height          =   285
-         Left            =   600
-         TabIndex        =   181
-         Text            =   "0"
-         Top             =   7200
-         Width           =   495
-      End
-      Begin VB.TextBox OutMap 
-         Alignment       =   2  'Center
-         Height          =   285
-         Left            =   120
-         TabIndex        =   180
-         Text            =   "0"
-         Top             =   7200
-         Width           =   495
-      End
-      Begin VB.TextBox lvlMax 
-         Alignment       =   2  'Center
-         Height          =   285
-         Left            =   600
-         TabIndex        =   177
-         Text            =   "0"
-         Top             =   6700
-         Width           =   495
-      End
-      Begin VB.TextBox lvlMin 
-         Alignment       =   2  'Center
-         Height          =   285
-         Left            =   120
-         TabIndex        =   176
-         Text            =   "0"
-         Top             =   6700
-         Width           =   495
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "Solo clan"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   5
-         Left            =   120
-         TabIndex        =   175
-         Top             =   5400
-         Width           =   1215
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "Sin Invi / ocultarse"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   4
-         Left            =   120
-         TabIndex        =   174
-         Top             =   5640
-         Width           =   1815
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "NoCiud"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   3
-         Left            =   1200
-         TabIndex        =   173
-         Top             =   5160
-         Width           =   855
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "NoPKs"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   2
-         Left            =   1200
-         TabIndex        =   172
-         Top             =   4920
-         Width           =   825
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "Newbie"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   0
-         Left            =   120
-         TabIndex        =   171
-         Top             =   4920
-         Width           =   1095
-      End
-      Begin VB.CheckBox MapFlags 
-         BackColor       =   &H80000000&
-         Caption         =   "Sin Magia"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Index           =   1
-         Left            =   120
-         TabIndex        =   170
-         Top             =   5160
-         Width           =   1095
-      End
-      Begin VB.CheckBox Seguro 
-         BackColor       =   &H80000000&
-         Caption         =   "Seguro"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   120
-         TabIndex        =   130
-         Top             =   4680
-         Width           =   975
-      End
-      Begin VB.CheckBox invicata 
-         BackColor       =   &H80000000&
-         Caption         =   "InviCata"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   1200
-         TabIndex        =   129
-         Top             =   4680
-         Width           =   890
-      End
-      Begin VB.TextBox txtnamemapa 
-         Alignment       =   2  'Center
-         BeginProperty Font 
-            Name            =   "Tahoma"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   285
-         Left            =   120
-         TabIndex        =   128
-         Top             =   7680
-         Width           =   1935
-      End
-      Begin VB.ComboBox txtMapZona 
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   330
-         ItemData        =   "frmMain.frx":D085
-         Left            =   840
-         List            =   "frmMain.frx":D092
-         TabIndex        =   124
-         Top             =   3960
-         Width           =   1095
-      End
-      Begin VB.ComboBox txtMapTerreno 
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   330
-         ItemData        =   "frmMain.frx":D0AE
-         Left            =   840
-         List            =   "frmMain.frx":D0BB
-         TabIndex        =   123
-         Top             =   4320
-         Width           =   1095
-      End
-      Begin VB.Frame Frame5 
-         BackColor       =   &H80000000&
-         Caption         =   "Luz base"
-         BeginProperty Font 
-            Name            =   "Verdana"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   975
-         Left            =   120
-         TabIndex        =   116
-         Top             =   240
-         Width           =   1935
-         Begin VB.TextBox LuzMapa 
-            Enabled         =   0   'False
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   285
-            Left            =   600
-            TabIndex        =   119
-            Top             =   580
-            Width           =   1095
-         End
-         Begin VB.PictureBox Picture3 
-            BackColor       =   &H00FFFFFF&
-            Height          =   375
-            Left            =   120
-            ScaleHeight     =   315
-            ScaleWidth      =   315
-            TabIndex        =   118
-            Top             =   480
-            Width           =   375
-         End
-         Begin VB.CheckBox Check3 
-            BackColor       =   &H80000000&
-            Caption         =   "Luz climatica"
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H00000000&
-            Height          =   195
-            Left            =   120
-            MaskColor       =   &H00404040&
-            TabIndex        =   117
-            Top             =   240
-            Width           =   1575
-         End
-      End
-      Begin VB.Frame Frame4 
-         BackColor       =   &H80000000&
-         Caption         =   "Audio"
-         BeginProperty Font 
-            Name            =   "Verdana"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   1815
-         Left            =   120
-         TabIndex        =   106
-         Top             =   2040
-         Width           =   1935
-         Begin VB.CommandButton ProbarMidi 
-            Caption         =   "Probar"
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Left            =   600
-            TabIndex        =   115
-            Top             =   370
-            Width           =   855
-         End
-         Begin VB.TextBox TxtMidi 
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   285
-            Left            =   120
-            TabIndex        =   114
-            Text            =   "0"
-            Top             =   360
-            Width           =   375
-         End
-         Begin VB.CommandButton ProbarMp3 
-            Caption         =   "Probar"
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Left            =   600
-            TabIndex        =   112
-            Top             =   960
-            Width           =   855
-         End
-         Begin VB.TextBox TxtMp3 
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   285
-            Left            =   120
-            TabIndex        =   111
-            Text            =   "0"
-            Top             =   940
-            Width           =   375
-         End
-         Begin VB.CommandButton ProbarAmbiental 
-            Caption         =   "Elegir"
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   285
-            Left            =   960
-            TabIndex        =   109
-            Top             =   1440
-            Width           =   855
-         End
-         Begin VB.TextBox TxtWav 
-            Alignment       =   2  'Center
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   285
-            Left            =   120
-            TabIndex        =   108
-            Text            =   "0"
-            Top             =   1440
-            Width           =   735
-         End
-         Begin VB.Label Label7 
-            BackStyle       =   0  'Transparent
-            Caption         =   "Musica OGG:"
-            BeginProperty Font 
-               Name            =   "Calibri"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Left            =   120
-            TabIndex        =   113
-            Top             =   190
-            Width           =   1575
-         End
-         Begin VB.Label Label6 
-            BackStyle       =   0  'Transparent
-            Caption         =   "Musica MP3:"
-            BeginProperty Font 
-               Name            =   "Calibri"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Left            =   120
-            TabIndex        =   110
-            Top             =   720
-            Width           =   1575
-         End
-         Begin VB.Label Label5 
-            BackStyle       =   0  'Transparent
-            Caption         =   "Wav Ambiental:"
-            BeginProperty Font 
-               Name            =   "Calibri"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   180
-            Left            =   120
-            TabIndex        =   107
-            Top             =   1250
-            Width           =   1575
-         End
-      End
-      Begin VB.Frame Frame3 
-         BackColor       =   &H80000000&
-         Caption         =   "Estado Climatico"
-         BeginProperty Font 
-            Name            =   "Verdana"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   735
-         Left            =   120
-         TabIndex        =   103
-         Top             =   1320
-         Width           =   1935
-         Begin VB.CheckBox niebla 
-            BackColor       =   &H80000000&
-            Caption         =   "Niebla"
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H00000000&
-            Height          =   195
-            Left            =   120
-            MaskColor       =   &H00404040&
-            TabIndex        =   121
-            Top             =   480
-            Width           =   855
-         End
-         Begin VB.CheckBox Check1 
-            BackColor       =   &H80000000&
-            Caption         =   "Lluvia"
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H00000000&
-            Height          =   195
-            Left            =   120
-            MaskColor       =   &H00404040&
-            TabIndex        =   105
-            Top             =   240
-            Width           =   855
-         End
-         Begin VB.CheckBox Check2 
-            BackColor       =   &H80000000&
-            Caption         =   "Nieve"
-            BeginProperty Font 
-               Name            =   "Verdana"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H00000000&
-            Height          =   195
-            Left            =   1080
-            MaskColor       =   &H00404040&
-            TabIndex        =   104
-            Top             =   360
-            Width           =   855
-         End
-      End
-      Begin VB.Label Lbl_fuera_del_mapa 
-         BackStyle       =   0  'Transparent
-         Caption         =   "Afuera del mapa"
-         BeginProperty Font 
-            Name            =   "Calibri"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   120
-         TabIndex        =   179
-         Top             =   7000
-         Width           =   1215
-      End
-      Begin VB.Label Lbl_maplvl 
-         BackStyle       =   0  'Transparent
-         Caption         =   "Nivel mapa (min/max)     (0 ignorar)"
-         BeginProperty Font 
-            Name            =   "Calibri"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   375
-         Left            =   120
-         TabIndex        =   178
-         Top             =   6500
-         Width           =   1815
-      End
-      Begin VB.Label Label12 
-         BackStyle       =   0  'Transparent
-         Caption         =   "Nombre del mapa"
-         BeginProperty Font 
-            Name            =   "Calibri"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   360
-         TabIndex        =   127
-         Top             =   7500
-         Width           =   1575
-      End
-      Begin VB.Label Label11 
-         BackColor       =   &H80000000&
-         Caption         =   "Zona:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   240
-         TabIndex        =   126
-         Top             =   3960
-         Width           =   495
-      End
-      Begin VB.Label Label10 
-         BackColor       =   &H80000000&
-         Caption         =   "Terreno:"
-         BeginProperty Font 
-            Name            =   "Arial"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   -1  'True
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         Height          =   255
-         Left            =   120
-         TabIndex        =   125
-         Top             =   4320
-         Width           =   735
-      End
-   End
-   Begin VB.CommandButton Command3 
-      Caption         =   "Complear"
-      Height          =   375
-      Left            =   22200
-      TabIndex        =   101
-      Top             =   6480
-      Width           =   1695
-   End
-   Begin VB.PictureBox MiniMap 
-      AutoRedraw      =   -1  'True
-      AutoSize        =   -1  'True
-      BackColor       =   &H00000000&
-      BorderStyle     =   0  'None
-      FillStyle       =   0  'Solid
-      ForeColor       =   &H8000000B&
-      Height          =   1500
-      Left            =   26100
-      ScaleHeight     =   100
-      ScaleMode       =   0  'User
-      ScaleWidth      =   101.01
-      TabIndex        =   96
-      Top             =   6840
-      Width           =   1500
-      Begin VB.Shape ApuntadorRadar 
-         BackColor       =   &H00FFFFFF&
-         BorderColor     =   &H00FFFFFF&
-         BorderStyle     =   6  'Inside Solid
-         DrawMode        =   6  'Mask Pen Not
-         FillColor       =   &H00FFFFFF&
-         Height          =   330
-         Left            =   600
-         Top             =   480
-         Width           =   375
-      End
-   End
-   Begin WorldEditor.lvButtons_H SelectPanel 
-      Height          =   1035
-      Index           =   6
-      Left            =   11040
-      TabIndex        =   39
-      Top             =   30
-      Width           =   900
-      _ExtentX        =   1588
-      _ExtentY        =   1826
-      Caption         =   "Tri&gger's (F12)"
-      CapAlign        =   2
-      BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Arial"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      LockHover       =   1
-      cGradient       =   8421631
-      Mode            =   1
-      Value           =   0   'False
-      CustomClick     =   1
-      ImgAlign        =   5
-      Image           =   "frmMain.frx":D0D8
-      ImgSize         =   24
-      cBack           =   -2147483633
-   End
-   Begin WorldEditor.lvButtons_H SelectPanel 
-      Height          =   1035
-      Index           =   5
-      Left            =   10080
-      TabIndex        =   38
-      Top             =   30
-      Width           =   900
-      _ExtentX        =   1588
-      _ExtentY        =   1826
-      Caption         =   "&Objetos (F11)"
-      CapAlign        =   2
-      BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Arial"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      LockHover       =   1
-      cGradient       =   8421631
-      Mode            =   1
-      Value           =   0   'False
-      CustomClick     =   1
-      ImgAlign        =   5
-      Image           =   "frmMain.frx":D69E
-      ImgSize         =   24
-      cBack           =   -2147483633
-   End
-   Begin WorldEditor.lvButtons_H SelectPanel 
-      Height          =   1035
-      Index           =   3
-      Left            =   9120
-      TabIndex        =   37
-      Top             =   30
-      Width           =   900
-      _ExtentX        =   1588
-      _ExtentY        =   1826
-      Caption         =   "&NPC's (F8)"
-      CapAlign        =   2
-      BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Arial"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      LockHover       =   1
-      cGradient       =   8421631
-      Mode            =   1
-      Value           =   0   'False
-      CustomClick     =   1
-      ImgAlign        =   5
-      Image           =   "frmMain.frx":DB9F
-      ImgSize         =   24
-      cBack           =   -2147483633
-   End
-   Begin WorldEditor.lvButtons_H SelectPanel 
-      Height          =   1035
-      Index           =   2
-      Left            =   8160
-      TabIndex        =   36
-      Top             =   30
-      Width           =   900
-      _ExtentX        =   1588
-      _ExtentY        =   1826
-      Caption         =   "&Bloqueos (F7)"
-      CapAlign        =   2
-      BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      LockHover       =   1
-      cGradient       =   8421631
-      Mode            =   1
-      Value           =   0   'False
-      CustomClick     =   1
-      ImgAlign        =   5
-      Image           =   "frmMain.frx":DF53
-      ImgSize         =   24
-      cBack           =   -2147483633
-   End
-   Begin WorldEditor.lvButtons_H SelectPanel 
-      Height          =   1035
-      Index           =   1
-      Left            =   7200
-      TabIndex        =   35
-      Top             =   30
-      Width           =   900
-      _ExtentX        =   1588
-      _ExtentY        =   1826
-      Caption         =   "&Translados (F6)"
-      CapAlign        =   2
-      BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Arial"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      LockHover       =   1
-      cGradient       =   8421631
-      Mode            =   1
-      Value           =   0   'False
-      ImgAlign        =   5
-      Image           =   "frmMain.frx":E2D4
-      ImgSize         =   24
-      cBack           =   -2147483633
-   End
-   Begin WorldEditor.lvButtons_H SelectPanel 
-      Height          =   1035
-      Index           =   0
-      Left            =   6240
-      TabIndex        =   34
-      Top             =   30
-      Width           =   900
-      _ExtentX        =   1588
-      _ExtentY        =   1826
-      Caption         =   "&Superficie (F5)"
-      CapAlign        =   2
-      BackStyle       =   3
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "Arial"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   400
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      cFore           =   0
-      cFHover         =   0
-      cGradient       =   8421631
-      Mode            =   1
-      Value           =   0   'False
-      ImgAlign        =   5
-      Image           =   "frmMain.frx":11934
-      ImgSize         =   24
-      cBack           =   -2147483633
-   End
-   Begin WorldEditor.lvButtons_H cmdQuitarFunciones 
-      Height          =   375
-      Left            =   16500
-      TabIndex        =   33
-      ToolTipText     =   "Quitar Todas las Funciones Activadas"
-      Top             =   1125
-      Width           =   2295
-      _ExtentX        =   4048
-      _ExtentY        =   661
-      Caption         =   "&Quitar Funciones (F4)"
-      CapAlign        =   2
-      BackStyle       =   2
-      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-         Name            =   "MS Sans Serif"
-         Size            =   8.25
-         Charset         =   0
-         Weight          =   700
-         Underline       =   0   'False
-         Italic          =   0   'False
-         Strikethrough   =   0   'False
-      EndProperty
-      cGradient       =   0
-      Mode            =   0
-      Value           =   0   'False
-      cBack           =   12632319
-   End
-   Begin VB.Timer TimAutoGuardarMapa 
-      Enabled         =   0   'False
-      Interval        =   40000
-      Left            =   1440
-      Top             =   2400
-   End
    Begin VB.PictureBox pPaneles 
       Appearance      =   0  'Flat
       AutoSize        =   -1  'True
@@ -2031,7 +27,7 @@ Begin VB.Form FrmMain
       ScaleHeight     =   4365
       ScaleWidth      =   4365
       TabIndex        =   4
-      Top             =   1800
+      Top             =   3675
       Width           =   4395
       Begin VB.PictureBox picPanel 
          Appearance      =   0  'Flat
@@ -2108,9 +104,9 @@ Begin VB.Form FrmMain
             EndProperty
             ForeColor       =   &H80000014&
             Height          =   315
-            ItemData        =   "frmMain.frx":14E7A
+            ItemData        =   "frmMain.frx":628A
             Left            =   1080
-            List            =   "frmMain.frx":14E7C
+            List            =   "frmMain.frx":628C
             TabIndex        =   1
             TabStop         =   0   'False
             Text            =   "1"
@@ -2205,9 +201,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   2580
             Index           =   0
-            ItemData        =   "frmMain.frx":14E7E
+            ItemData        =   "frmMain.frx":628E
             Left            =   120
-            List            =   "frmMain.frx":14E80
+            List            =   "frmMain.frx":6290
             Sorted          =   -1  'True
             TabIndex        =   60
             Tag             =   "-1"
@@ -2428,9 +424,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   3210
             Index           =   4
-            ItemData        =   "frmMain.frx":14E82
+            ItemData        =   "frmMain.frx":6292
             Left            =   120
-            List            =   "frmMain.frx":14E84
+            List            =   "frmMain.frx":6294
             TabIndex        =   46
             Tag             =   "-1"
             Top             =   120
@@ -2646,9 +642,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Index           =   0
-            ItemData        =   "frmMain.frx":14E86
+            ItemData        =   "frmMain.frx":6296
             Left            =   1400
-            List            =   "frmMain.frx":14E88
+            List            =   "frmMain.frx":6298
             TabIndex        =   49
             Text            =   "1"
             Top             =   3120
@@ -2669,9 +665,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   2580
             Index           =   1
-            ItemData        =   "frmMain.frx":14E8A
+            ItemData        =   "frmMain.frx":629A
             Left            =   120
-            List            =   "frmMain.frx":14E8C
+            List            =   "frmMain.frx":629C
             Sorted          =   -1  'True
             TabIndex        =   47
             Tag             =   "-1"
@@ -3255,9 +1251,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Index           =   1
-            ItemData        =   "frmMain.frx":14E8E
+            ItemData        =   "frmMain.frx":629E
             Left            =   3360
-            List            =   "frmMain.frx":14E90
+            List            =   "frmMain.frx":62A0
             TabIndex        =   69
             Text            =   "500"
             Top             =   3120
@@ -3279,9 +1275,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Index           =   1
-            ItemData        =   "frmMain.frx":14E92
+            ItemData        =   "frmMain.frx":62A2
             Left            =   840
-            List            =   "frmMain.frx":14E94
+            List            =   "frmMain.frx":62A4
             TabIndex        =   66
             Text            =   "1"
             Top             =   3120
@@ -3302,9 +1298,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   2580
             Index           =   2
-            ItemData        =   "frmMain.frx":14E96
+            ItemData        =   "frmMain.frx":62A6
             Left            =   4440
-            List            =   "frmMain.frx":14E98
+            List            =   "frmMain.frx":62A8
             Sorted          =   -1  'True
             TabIndex        =   68
             Tag             =   "-1"
@@ -3483,9 +1479,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Index           =   2
-            ItemData        =   "frmMain.frx":14E9A
+            ItemData        =   "frmMain.frx":62AA
             Left            =   840
-            List            =   "frmMain.frx":14E9C
+            List            =   "frmMain.frx":62AC
             TabIndex        =   206
             Text            =   "1"
             Top             =   3120
@@ -3527,9 +1523,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Index           =   2
-            ItemData        =   "frmMain.frx":14E9E
+            ItemData        =   "frmMain.frx":62AE
             Left            =   3360
-            List            =   "frmMain.frx":14EA0
+            List            =   "frmMain.frx":62B0
             TabIndex        =   57
             Text            =   "1"
             Top             =   3120
@@ -3550,9 +1546,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   2580
             Index           =   3
-            ItemData        =   "frmMain.frx":14EA2
+            ItemData        =   "frmMain.frx":62B2
             Left            =   120
-            List            =   "frmMain.frx":14EA4
+            List            =   "frmMain.frx":62B4
             Sorted          =   -1  'True
             TabIndex        =   56
             Tag             =   "-1"
@@ -3896,6 +1892,2009 @@ Begin VB.Form FrmMain
          Top             =   0
          Width           =   0
       End
+   End
+   Begin VB.PictureBox Picture4 
+      BackColor       =   &H8000000B&
+      Height          =   1095
+      Left            =   22680
+      Picture         =   "frmMain.frx":62B6
+      ScaleHeight     =   1035
+      ScaleWidth      =   1035
+      TabIndex        =   188
+      TabStop         =   0   'False
+      Top             =   3360
+      Width           =   1095
+   End
+   Begin VB.TextBox StatTxt 
+      Appearance      =   0  'Flat
+      BackColor       =   &H80000000&
+      BeginProperty Font 
+         Name            =   "Arial"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      ForeColor       =   &H00000000&
+      Height          =   2220
+      Left            =   120
+      Locked          =   -1  'True
+      MultiLine       =   -1  'True
+      ScrollBars      =   2  'Vertical
+      TabIndex        =   5
+      TabStop         =   0   'False
+      Text            =   "frmMain.frx":92FA
+      Top             =   8100
+      Width           =   4395
+   End
+   Begin VB.PictureBox Picture2 
+      Appearance      =   0  'Flat
+      AutoRedraw      =   -1  'True
+      AutoSize        =   -1  'True
+      BackColor       =   &H80000000&
+      BorderStyle     =   0  'None
+      FillColor       =   &H80000000&
+      ForeColor       =   &H00000000&
+      Height          =   3660
+      Left            =   120
+      ScaleHeight     =   244
+      ScaleMode       =   3  'Pixel
+      ScaleWidth      =   293
+      TabIndex        =   2
+      TabStop         =   0   'False
+      Top             =   75
+      Width           =   4395
+      Begin VB.PictureBox PreviewGrh 
+         Appearance      =   0  'Flat
+         BackColor       =   &H00000000&
+         BorderStyle     =   0  'None
+         FillColor       =   &H00C0C0C0&
+         ForeColor       =   &H80000008&
+         Height          =   3540
+         Left            =   0
+         ScaleHeight     =   236
+         ScaleMode       =   3  'Pixel
+         ScaleWidth      =   293
+         TabIndex        =   3
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4395
+         Begin VB.Shape Cual 
+            BorderColor     =   &H0000FF00&
+            BorderStyle     =   3  'Dot
+            DrawMode        =   7  'Invert
+            FillColor       =   &H0080FF80&
+            Height          =   495
+            Left            =   0
+            Top             =   0
+            Visible         =   0   'False
+            Width           =   495
+         End
+      End
+   End
+   Begin WorldEditor.lvButtons_H LvBMundo 
+      Height          =   375
+      Index           =   23
+      Left            =   22320
+      TabIndex        =   186
+      Top             =   2520
+      Width           =   1815
+      _ExtentX        =   3201
+      _ExtentY        =   661
+      Caption         =   "Mundo"
+      CapAlign        =   2
+      BackStyle       =   2
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Tahoma"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      cGradient       =   0
+      Mode            =   0
+      Value           =   0   'False
+      cBack           =   -2147483633
+   End
+   Begin VB.PictureBox renderer 
+      Appearance      =   0  'Flat
+      BackColor       =   &H00000000&
+      BorderStyle     =   0  'None
+      ForeColor       =   &H80000008&
+      Height          =   12975
+      Left            =   4800
+      ScaleHeight     =   865
+      ScaleMode       =   3  'Pixel
+      ScaleWidth      =   1145
+      TabIndex        =   183
+      Top             =   1560
+      Width           =   17175
+   End
+   Begin VB.Frame Frame1 
+      BackColor       =   &H80000000&
+      Caption         =   "Opcin Grh"
+      Height          =   1095
+      Left            =   16320
+      TabIndex        =   160
+      Top             =   0
+      Width           =   5655
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   18
+         Left            =   120
+         TabIndex        =   161
+         Top             =   240
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Grh Normal"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   19
+         Left            =   120
+         TabIndex        =   162
+         Top             =   600
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Dia / Noche"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   21
+         Left            =   2040
+         TabIndex        =   164
+         Top             =   600
+         Width           =   1695
+         _ExtentX        =   2990
+         _ExtentY        =   661
+         Caption         =   "Reemplazo GRH"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   22
+         Left            =   2040
+         TabIndex        =   184
+         Top             =   240
+         Width           =   3495
+         _ExtentX        =   6165
+         _ExtentY        =   661
+         Caption         =   "Limpiar Luz,Particula,Trigger's"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBToolsHaracin 
+         Height          =   375
+         Index           =   23
+         Left            =   3720
+         TabIndex        =   187
+         Top             =   600
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Tools Haracin"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+   End
+   Begin VB.Frame FraOpciones 
+      BackColor       =   &H80000000&
+      Caption         =   "Opciones"
+      BeginProperty Font 
+         Name            =   "Tahoma"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   6375
+      Left            =   22080
+      TabIndex        =   136
+      Top             =   120
+      Width           =   3135
+      Begin VB.CommandButton cmdDM 
+         Caption         =   "O"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   240
+         Index           =   4
+         Left            =   600
+         Style           =   1  'Graphical
+         TabIndex        =   141
+         Top             =   480
+         Width           =   240
+      End
+      Begin VB.CommandButton cmdDM 
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   240
+         Index           =   3
+         Left            =   600
+         Picture         =   "frmMain.frx":933A
+         Style           =   1  'Graphical
+         TabIndex        =   140
+         Top             =   720
+         Width           =   240
+      End
+      Begin VB.CommandButton cmdDM 
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   240
+         Index           =   2
+         Left            =   840
+         Picture         =   "frmMain.frx":9621
+         Style           =   1  'Graphical
+         TabIndex        =   139
+         Top             =   480
+         Width           =   240
+      End
+      Begin VB.CommandButton cmdDM 
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   240
+         Index           =   1
+         Left            =   360
+         Picture         =   "frmMain.frx":9910
+         Style           =   1  'Graphical
+         TabIndex        =   138
+         Top             =   480
+         Width           =   240
+      End
+      Begin VB.CommandButton cmdDM 
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   240
+         Index           =   0
+         Left            =   600
+         Picture         =   "frmMain.frx":9C00
+         Style           =   1  'Graphical
+         TabIndex        =   137
+         Top             =   240
+         Width           =   240
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   0
+         Left            =   240
+         TabIndex        =   142
+         ToolTipText     =   "Ver/Ocultar bloqueos"
+         Top             =   1500
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         Image           =   "frmMain.frx":9EF2
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   1
+         Left            =   1200
+         TabIndex        =   143
+         ToolTipText     =   "Ver/Ocultar traslados"
+         Top             =   1500
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         Image           =   "frmMain.frx":AB44
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   2
+         Left            =   1680
+         TabIndex        =   144
+         ToolTipText     =   "Ver/Ocultar objetos"
+         Top             =   1500
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         Image           =   "frmMain.frx":B796
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   3
+         Left            =   720
+         TabIndex        =   145
+         ToolTipText     =   "Ver/Ocultar triggers"
+         Top             =   1500
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         Image           =   "frmMain.frx":C3E8
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   4
+         Left            =   240
+         TabIndex        =   146
+         ToolTipText     =   "Ver/Ocultar capa 1"
+         Top             =   1080
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "1"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   5
+         Left            =   720
+         TabIndex        =   147
+         ToolTipText     =   "Ver/Ocultar capa 2"
+         Top             =   1080
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "2"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   6
+         Left            =   1200
+         TabIndex        =   148
+         ToolTipText     =   "Ver/Ocultar capa 3"
+         Top             =   1080
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "3"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   7
+         Left            =   1680
+         TabIndex        =   149
+         ToolTipText     =   "Ver/Ocultar capa 4"
+         Top             =   1080
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "4"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   8
+         Left            =   240
+         TabIndex        =   150
+         Top             =   3840
+         Visible         =   0   'False
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Magic Mapas"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   9
+         Left            =   240
+         TabIndex        =   151
+         Top             =   2760
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Ins Traslados"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   10
+         Left            =   240
+         TabIndex        =   152
+         Top             =   3480
+         Visible         =   0   'False
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Copy  manual"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   11
+         Left            =   1200
+         TabIndex        =   153
+         Top             =   240
+         Width           =   855
+         _ExtentX        =   1508
+         _ExtentY        =   661
+         Caption         =   "Ir Map"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   12
+         Left            =   240
+         TabIndex        =   154
+         Top             =   1920
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Visor GRHs"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   13
+         Left            =   240
+         TabIndex        =   155
+         Top             =   4440
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Copy Norte"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   855
+         Index           =   14
+         Left            =   240
+         TabIndex        =   156
+         Top             =   4920
+         Width           =   855
+         _ExtentX        =   1508
+         _ExtentY        =   1508
+         Caption         =   "Copy Oeste"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   855
+         Index           =   15
+         Left            =   1200
+         TabIndex        =   157
+         Top             =   4920
+         Width           =   855
+         _ExtentX        =   1508
+         _ExtentY        =   1508
+         Caption         =   "Copy  Este"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   16
+         Left            =   240
+         TabIndex        =   158
+         Top             =   5880
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Copy  Sur"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   17
+         Left            =   1200
+         TabIndex        =   159
+         Top             =   600
+         Width           =   855
+         _ExtentX        =   1508
+         _ExtentY        =   661
+         Caption         =   "Bloq"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   20
+         Left            =   240
+         TabIndex        =   163
+         Top             =   3120
+         Visible         =   0   'False
+         Width           =   1815
+         _ExtentX        =   3201
+         _ExtentY        =   661
+         Caption         =   "Sup x Bloques"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   23
+         Left            =   2160
+         TabIndex        =   193
+         ToolTipText     =   "Ver/Ocultar capa 5"
+         Top             =   1080
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "5"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   24
+         Left            =   2160
+         TabIndex        =   196
+         ToolTipText     =   "Ver/Ocultar marca de luces"
+         Top             =   1500
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "L"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+      Begin WorldEditor.lvButtons_H LvBOpcion 
+         Height          =   375
+         Index           =   25
+         Left            =   2640
+         TabIndex        =   197
+         ToolTipText     =   "Ver/Ocultar marca de part�culas"
+         Top             =   1500
+         Width           =   375
+         _ExtentX        =   661
+         _ExtentY        =   661
+         Caption         =   "P"
+         CapAlign        =   2
+         BackStyle       =   2
+         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "Tahoma"
+            Size            =   9.75
+            Charset         =   0
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         cGradient       =   0
+         Mode            =   0
+         Value           =   0   'False
+         cBack           =   -2147483633
+      End
+   End
+   Begin VB.PictureBox Picture1 
+      Appearance      =   0  'Flat
+      BackColor       =   &H00000000&
+      BorderStyle     =   0  'None
+      ForeColor       =   &H80000008&
+      Height          =   4095
+      Left            =   120
+      ScaleHeight     =   273
+      ScaleMode       =   3  'Pixel
+      ScaleWidth      =   289
+      TabIndex        =   134
+      Top             =   10440
+      Width           =   4335
+   End
+   Begin VB.PictureBox MiniMapas2 
+      AutoRedraw      =   -1  'True
+      AutoSize        =   -1  'True
+      BackColor       =   &H00000000&
+      BorderStyle     =   0  'None
+      FillStyle       =   0  'Solid
+      ForeColor       =   &H8000000B&
+      Height          =   1200
+      Left            =   4920
+      ScaleHeight     =   91.954
+      ScaleMode       =   0  'User
+      ScaleWidth      =   85.556
+      TabIndex        =   131
+      Top             =   120
+      Visible         =   0   'False
+      Width           =   1155
+   End
+   Begin RichTextLib.RichTextBox RichTextBox1 
+      Height          =   3735
+      Left            =   25320
+      TabIndex        =   120
+      Top             =   9000
+      Width           =   3075
+      _ExtentX        =   5424
+      _ExtentY        =   6588
+      _Version        =   393217
+      BackColor       =   0
+      BorderStyle     =   0
+      TextRTF         =   $"frmMain.frx":D03A
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+   End
+   Begin VB.Frame Frame2 
+      BackColor       =   &H80000000&
+      Caption         =   "Informacion del Mapa"
+      BeginProperty Font 
+         Name            =   "Verdana"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   8055
+      Left            =   22080
+      TabIndex        =   102
+      Top             =   6480
+      Width           =   3135
+      Begin VB.CommandButton cmdNombreAuto 
+         Caption         =   "AutoName"
+         Height          =   300
+         Left            =   1150
+         TabIndex        =   191
+         Top             =   6720
+         Width           =   900
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Patreon"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   8
+         Left            =   1200
+         TabIndex        =   190
+         Top             =   5400
+         Width           =   1215
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Solo grupos"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   7
+         Left            =   120
+         TabIndex        =   189
+         Top             =   6120
+         Width           =   1935
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Sin mascotas/invocar"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   6
+         Left            =   120
+         TabIndex        =   185
+         Top             =   5880
+         Width           =   1935
+      End
+      Begin VB.TextBox OutY 
+         Alignment       =   2  'Center
+         Height          =   285
+         Left            =   1080
+         TabIndex        =   182
+         Text            =   "0"
+         Top             =   7200
+         Width           =   495
+      End
+      Begin VB.TextBox OutX 
+         Alignment       =   2  'Center
+         Height          =   285
+         Left            =   600
+         TabIndex        =   181
+         Text            =   "0"
+         Top             =   7200
+         Width           =   495
+      End
+      Begin VB.TextBox OutMap 
+         Alignment       =   2  'Center
+         Height          =   285
+         Left            =   120
+         TabIndex        =   180
+         Text            =   "0"
+         Top             =   7200
+         Width           =   495
+      End
+      Begin VB.TextBox lvlMax 
+         Alignment       =   2  'Center
+         Height          =   285
+         Left            =   600
+         TabIndex        =   177
+         Text            =   "0"
+         Top             =   6700
+         Width           =   495
+      End
+      Begin VB.TextBox lvlMin 
+         Alignment       =   2  'Center
+         Height          =   285
+         Left            =   120
+         TabIndex        =   176
+         Text            =   "0"
+         Top             =   6700
+         Width           =   495
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Solo clan"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   5
+         Left            =   120
+         TabIndex        =   175
+         Top             =   5400
+         Width           =   1215
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Sin Invi / ocultarse"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   4
+         Left            =   120
+         TabIndex        =   174
+         Top             =   5640
+         Width           =   1815
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "NoCiud"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   3
+         Left            =   1200
+         TabIndex        =   173
+         Top             =   5160
+         Width           =   855
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "NoPKs"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   2
+         Left            =   1200
+         TabIndex        =   172
+         Top             =   4920
+         Width           =   825
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Newbie"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   0
+         Left            =   120
+         TabIndex        =   171
+         Top             =   4920
+         Width           =   1095
+      End
+      Begin VB.CheckBox MapFlags 
+         BackColor       =   &H80000000&
+         Caption         =   "Sin Magia"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Index           =   1
+         Left            =   120
+         TabIndex        =   170
+         Top             =   5160
+         Width           =   1095
+      End
+      Begin VB.CheckBox Seguro 
+         BackColor       =   &H80000000&
+         Caption         =   "Seguro"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   120
+         TabIndex        =   130
+         Top             =   4680
+         Width           =   975
+      End
+      Begin VB.CheckBox invicata 
+         BackColor       =   &H80000000&
+         Caption         =   "InviCata"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   1200
+         TabIndex        =   129
+         Top             =   4680
+         Width           =   890
+      End
+      Begin VB.TextBox txtnamemapa 
+         Alignment       =   2  'Center
+         BeginProperty Font 
+            Name            =   "Tahoma"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   285
+         Left            =   120
+         TabIndex        =   128
+         Top             =   7680
+         Width           =   1935
+      End
+      Begin VB.ComboBox txtMapZona 
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   330
+         ItemData        =   "frmMain.frx":D0B1
+         Left            =   840
+         List            =   "frmMain.frx":D0BE
+         TabIndex        =   124
+         Top             =   3960
+         Width           =   1095
+      End
+      Begin VB.ComboBox txtMapTerreno 
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   330
+         ItemData        =   "frmMain.frx":D0DA
+         Left            =   840
+         List            =   "frmMain.frx":D0E7
+         TabIndex        =   123
+         Top             =   4320
+         Width           =   1095
+      End
+      Begin VB.Frame Frame5 
+         BackColor       =   &H80000000&
+         Caption         =   "Luz base"
+         BeginProperty Font 
+            Name            =   "Verdana"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   975
+         Left            =   120
+         TabIndex        =   116
+         Top             =   240
+         Width           =   1935
+         Begin VB.TextBox LuzMapa 
+            Enabled         =   0   'False
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   285
+            Left            =   600
+            TabIndex        =   119
+            Top             =   580
+            Width           =   1095
+         End
+         Begin VB.PictureBox Picture3 
+            BackColor       =   &H00FFFFFF&
+            Height          =   375
+            Left            =   120
+            ScaleHeight     =   315
+            ScaleWidth      =   315
+            TabIndex        =   118
+            Top             =   480
+            Width           =   375
+         End
+         Begin VB.CheckBox Check3 
+            BackColor       =   &H80000000&
+            Caption         =   "Luz climatica"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H00000000&
+            Height          =   195
+            Left            =   120
+            MaskColor       =   &H00404040&
+            TabIndex        =   117
+            Top             =   240
+            Width           =   1575
+         End
+      End
+      Begin VB.Frame Frame4 
+         BackColor       =   &H80000000&
+         Caption         =   "Audio"
+         BeginProperty Font 
+            Name            =   "Verdana"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   1815
+         Left            =   120
+         TabIndex        =   106
+         Top             =   2040
+         Width           =   1935
+         Begin VB.CommandButton ProbarMidi 
+            Caption         =   "Probar"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Left            =   600
+            TabIndex        =   115
+            Top             =   370
+            Width           =   855
+         End
+         Begin VB.TextBox TxtMidi 
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   285
+            Left            =   120
+            TabIndex        =   114
+            Text            =   "0"
+            Top             =   360
+            Width           =   375
+         End
+         Begin VB.CommandButton ProbarMp3 
+            Caption         =   "Probar"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Left            =   600
+            TabIndex        =   112
+            Top             =   960
+            Width           =   855
+         End
+         Begin VB.TextBox TxtMp3 
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   285
+            Left            =   120
+            TabIndex        =   111
+            Text            =   "0"
+            Top             =   940
+            Width           =   375
+         End
+         Begin VB.CommandButton ProbarAmbiental 
+            Caption         =   "Elegir"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   285
+            Left            =   960
+            TabIndex        =   109
+            Top             =   1440
+            Width           =   855
+         End
+         Begin VB.TextBox TxtWav 
+            Alignment       =   2  'Center
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   285
+            Left            =   120
+            TabIndex        =   108
+            Text            =   "0"
+            Top             =   1440
+            Width           =   735
+         End
+         Begin VB.Label Label7 
+            BackStyle       =   0  'Transparent
+            Caption         =   "Musica OGG:"
+            BeginProperty Font 
+               Name            =   "Calibri"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Left            =   120
+            TabIndex        =   113
+            Top             =   190
+            Width           =   1575
+         End
+         Begin VB.Label Label6 
+            BackStyle       =   0  'Transparent
+            Caption         =   "Musica MP3:"
+            BeginProperty Font 
+               Name            =   "Calibri"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Left            =   120
+            TabIndex        =   110
+            Top             =   720
+            Width           =   1575
+         End
+         Begin VB.Label Label5 
+            BackStyle       =   0  'Transparent
+            Caption         =   "Wav Ambiental:"
+            BeginProperty Font 
+               Name            =   "Calibri"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   180
+            Left            =   120
+            TabIndex        =   107
+            Top             =   1250
+            Width           =   1575
+         End
+      End
+      Begin VB.Frame Frame3 
+         BackColor       =   &H80000000&
+         Caption         =   "Estado Climatico"
+         BeginProperty Font 
+            Name            =   "Verdana"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   735
+         Left            =   120
+         TabIndex        =   103
+         Top             =   1320
+         Width           =   1935
+         Begin VB.CheckBox niebla 
+            BackColor       =   &H80000000&
+            Caption         =   "Niebla"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H00000000&
+            Height          =   195
+            Left            =   120
+            MaskColor       =   &H00404040&
+            TabIndex        =   121
+            Top             =   480
+            Width           =   855
+         End
+         Begin VB.CheckBox Check1 
+            BackColor       =   &H80000000&
+            Caption         =   "Lluvia"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H00000000&
+            Height          =   195
+            Left            =   120
+            MaskColor       =   &H00404040&
+            TabIndex        =   105
+            Top             =   240
+            Width           =   855
+         End
+         Begin VB.CheckBox Check2 
+            BackColor       =   &H80000000&
+            Caption         =   "Nieve"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H00000000&
+            Height          =   195
+            Left            =   1080
+            MaskColor       =   &H00404040&
+            TabIndex        =   104
+            Top             =   360
+            Width           =   855
+         End
+      End
+      Begin VB.Label Lbl_fuera_del_mapa 
+         BackStyle       =   0  'Transparent
+         Caption         =   "Afuera del mapa"
+         BeginProperty Font 
+            Name            =   "Calibri"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   120
+         TabIndex        =   179
+         Top             =   7000
+         Width           =   1215
+      End
+      Begin VB.Label Lbl_maplvl 
+         BackStyle       =   0  'Transparent
+         Caption         =   "Nivel mapa (min/max)     (0 ignorar)"
+         BeginProperty Font 
+            Name            =   "Calibri"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   375
+         Left            =   120
+         TabIndex        =   178
+         Top             =   6500
+         Width           =   1815
+      End
+      Begin VB.Label Label12 
+         BackStyle       =   0  'Transparent
+         Caption         =   "Nombre del mapa"
+         BeginProperty Font 
+            Name            =   "Calibri"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   360
+         TabIndex        =   127
+         Top             =   7500
+         Width           =   1575
+      End
+      Begin VB.Label Label11 
+         BackColor       =   &H80000000&
+         Caption         =   "Zona:"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   240
+         TabIndex        =   126
+         Top             =   3960
+         Width           =   495
+      End
+      Begin VB.Label Label10 
+         BackColor       =   &H80000000&
+         Caption         =   "Terreno:"
+         BeginProperty Font 
+            Name            =   "Arial"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   -1  'True
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         Height          =   255
+         Left            =   120
+         TabIndex        =   125
+         Top             =   4320
+         Width           =   735
+      End
+   End
+   Begin VB.CommandButton Command3 
+      Caption         =   "Complear"
+      Height          =   375
+      Left            =   22200
+      TabIndex        =   101
+      Top             =   6480
+      Width           =   1695
+   End
+   Begin VB.PictureBox MiniMap 
+      AutoRedraw      =   -1  'True
+      AutoSize        =   -1  'True
+      BackColor       =   &H00000000&
+      BorderStyle     =   0  'None
+      FillStyle       =   0  'Solid
+      ForeColor       =   &H8000000B&
+      Height          =   1500
+      Left            =   26100
+      ScaleHeight     =   100
+      ScaleMode       =   0  'User
+      ScaleWidth      =   101.01
+      TabIndex        =   96
+      Top             =   6840
+      Width           =   1500
+      Begin VB.Shape ApuntadorRadar 
+         BackColor       =   &H00FFFFFF&
+         BorderColor     =   &H00FFFFFF&
+         BorderStyle     =   6  'Inside Solid
+         DrawMode        =   6  'Mask Pen Not
+         FillColor       =   &H00FFFFFF&
+         Height          =   330
+         Left            =   600
+         Top             =   480
+         Width           =   375
+      End
+   End
+   Begin WorldEditor.lvButtons_H SelectPanel 
+      Height          =   1035
+      Index           =   6
+      Left            =   11040
+      TabIndex        =   39
+      Top             =   30
+      Width           =   900
+      _ExtentX        =   1588
+      _ExtentY        =   1826
+      Caption         =   "Tri&gger's (F12)"
+      CapAlign        =   2
+      BackStyle       =   3
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      LockHover       =   1
+      cGradient       =   8421631
+      Mode            =   1
+      Value           =   0   'False
+      CustomClick     =   1
+      ImgAlign        =   5
+      Image           =   "frmMain.frx":D104
+      ImgSize         =   24
+      cBack           =   -2147483633
+   End
+   Begin WorldEditor.lvButtons_H SelectPanel 
+      Height          =   1035
+      Index           =   5
+      Left            =   10080
+      TabIndex        =   38
+      Top             =   30
+      Width           =   900
+      _ExtentX        =   1588
+      _ExtentY        =   1826
+      Caption         =   "&Objetos (F11)"
+      CapAlign        =   2
+      BackStyle       =   3
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      LockHover       =   1
+      cGradient       =   8421631
+      Mode            =   1
+      Value           =   0   'False
+      CustomClick     =   1
+      ImgAlign        =   5
+      Image           =   "frmMain.frx":D6CA
+      ImgSize         =   24
+      cBack           =   -2147483633
+   End
+   Begin WorldEditor.lvButtons_H SelectPanel 
+      Height          =   1035
+      Index           =   3
+      Left            =   9120
+      TabIndex        =   37
+      Top             =   30
+      Width           =   900
+      _ExtentX        =   1588
+      _ExtentY        =   1826
+      Caption         =   "&NPC's (F8)"
+      CapAlign        =   2
+      BackStyle       =   3
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      LockHover       =   1
+      cGradient       =   8421631
+      Mode            =   1
+      Value           =   0   'False
+      CustomClick     =   1
+      ImgAlign        =   5
+      Image           =   "frmMain.frx":DBCB
+      ImgSize         =   24
+      cBack           =   -2147483633
+   End
+   Begin WorldEditor.lvButtons_H SelectPanel 
+      Height          =   1035
+      Index           =   2
+      Left            =   8160
+      TabIndex        =   36
+      Top             =   30
+      Width           =   900
+      _ExtentX        =   1588
+      _ExtentY        =   1826
+      Caption         =   "&Bloqueos (F7)"
+      CapAlign        =   2
+      BackStyle       =   3
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      LockHover       =   1
+      cGradient       =   8421631
+      Mode            =   1
+      Value           =   0   'False
+      CustomClick     =   1
+      ImgAlign        =   5
+      Image           =   "frmMain.frx":DF7F
+      ImgSize         =   24
+      cBack           =   -2147483633
+   End
+   Begin WorldEditor.lvButtons_H SelectPanel 
+      Height          =   1035
+      Index           =   1
+      Left            =   7200
+      TabIndex        =   35
+      Top             =   30
+      Width           =   900
+      _ExtentX        =   1588
+      _ExtentY        =   1826
+      Caption         =   "&Translados (F6)"
+      CapAlign        =   2
+      BackStyle       =   3
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      LockHover       =   1
+      cGradient       =   8421631
+      Mode            =   1
+      Value           =   0   'False
+      ImgAlign        =   5
+      Image           =   "frmMain.frx":E300
+      ImgSize         =   24
+      cBack           =   -2147483633
+   End
+   Begin WorldEditor.lvButtons_H SelectPanel 
+      Height          =   1035
+      Index           =   0
+      Left            =   6240
+      TabIndex        =   34
+      Top             =   30
+      Width           =   900
+      _ExtentX        =   1588
+      _ExtentY        =   1826
+      Caption         =   "&Superficie (F5)"
+      CapAlign        =   2
+      BackStyle       =   3
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      cFore           =   0
+      cFHover         =   0
+      cGradient       =   8421631
+      Mode            =   1
+      Value           =   0   'False
+      ImgAlign        =   5
+      Image           =   "frmMain.frx":11960
+      ImgSize         =   24
+      cBack           =   -2147483633
+   End
+   Begin WorldEditor.lvButtons_H cmdQuitarFunciones 
+      Height          =   375
+      Left            =   16500
+      TabIndex        =   33
+      ToolTipText     =   "Quitar Todas las Funciones Activadas"
+      Top             =   1125
+      Width           =   2295
+      _ExtentX        =   4048
+      _ExtentY        =   661
+      Caption         =   "&Quitar Funciones (F4)"
+      CapAlign        =   2
+      BackStyle       =   2
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   700
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      cGradient       =   0
+      Mode            =   0
+      Value           =   0   'False
+      cBack           =   12632319
+   End
+   Begin VB.Timer TimAutoGuardarMapa 
+      Enabled         =   0   'False
+      Interval        =   40000
+      Left            =   1440
+      Top             =   2400
    End
    Begin MSComDlg.CommonDialog Dialog 
       Left            =   2565
