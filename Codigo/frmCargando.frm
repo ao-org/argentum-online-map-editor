@@ -25,8 +25,9 @@ Begin VB.Form frmCargando
       Top             =   0
       Width           =   6120
       Begin VB.Label Label1 
+         Alignment       =   2  'Center
          BackStyle       =   0  'Transparent
-         Caption         =   "Map editor Para AO20"
+         Caption         =   "Argentum Online - Editor de Mapas"
          BeginProperty Font 
             Name            =   "Tahoma"
             Size            =   15.75
@@ -38,10 +39,10 @@ Begin VB.Form frmCargando
          EndProperty
          ForeColor       =   &H00FFFFFF&
          Height          =   375
-         Left            =   1560
+         Left            =   0
          TabIndex        =   9
          Top             =   360
-         Width           =   3255
+         Width           =   6015
       End
       Begin VB.Label verX 
          Alignment       =   2  'Center
