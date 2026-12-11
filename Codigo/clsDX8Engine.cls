@@ -19,9 +19,14 @@ Public bRunning As Boolean
 Private Const FVF = D3DFVF_XYZRHW Or D3DFVF_TEX1 Or D3DFVF_DIFFUSE Or D3DFVF_SPECULAR
 
 Private Const TILE_MARK_OFFSET_Y          As Long = 8
-Private Const SINGLE_MARK_OFFSET_X        As Long = 9
-Private Const LIGHT_MARK_OFFSET_X         As Long = 3
-Private Const PARTICLE_MARK_OFFSET_X      As Long = 15
+Private Const MARK_COLUMNS                As Long = 2
+Private Const MARK_SLOT_WIDTH             As Long = 16
+Private Const MARK_ROW_HEIGHT             As Long = 10
+Private Const MARK_BASE_OFFSET_Y          As Long = 20
+Private Const MARK_CHAR_WIDTH             As Long = 8
+Private Const MARK_CLIP_PADDING           As Long = 4
+Private Const OBJECT_MARK_COLOR           As Long = &HFFFF8000
+Private Const TRIGGER_MARK_COLOR          As Long = &HFF80FF80
 Private Const TILE_MARK_WIDTH             As Long = 14
 Private Const TILE_MARK_HEIGHT            As Long = 16
 Private Const LIGHT_MARK_COLOR            As Long = &HFFFFFF00
@@ -1950,50 +1955,29 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 
                 End If
 
-                If VerTriggers Then
-                    If MapData(X, Y).Trigger <> 0 Then
+                Dim showObjectMark  As Boolean
+                Dim showTriggerMark As Boolean
+                Dim triggerText     As String
+                Dim markSlot        As Long
 
-                        Dim cadena   As String
+                showObjectMark = (VerObjetos And (MapData(X, Y).objInfo.ObjIndex <> 0))
+                showTriggerMark = (VerTriggers And (MapData(X, Y).Trigger <> 0))
+                showLightMark = False
+                showParticleMark = False
 
-                        Dim caracter As String
+                If VerMarcasLuces Then showLightMark = TileHasLight(X, Y)
+                If VerMarcasParticulas Then showParticleMark = (MapData(X, Y).particle_Index > 0 Or MapData(X, Y).particle_group > 0)
 
-                        Dim POSX     As Byte
+                If showObjectMark Or showTriggerMark Or showLightMark Or showParticleMark Then
+                    markSlot = 0
 
-                        Dim jj       As Byte
+                    If showObjectMark Then Call RenderTileMark("O", OBJECT_MARK_COLOR, PixelOffsetXTemp, PixelOffsetYTemp, markSlot)
+                    If showLightMark Then Call RenderTileMark("L", LIGHT_MARK_COLOR, PixelOffsetXTemp, PixelOffsetYTemp, markSlot)
+                    If showParticleMark Then Call RenderTileMark("P", PARTICLE_MARK_COLOR, PixelOffsetXTemp, PixelOffsetYTemp, markSlot)
 
-                        POSX = 0
-                        cadena = str(MapData(X, Y).Trigger)
-
-                        For jj = 1 To Len(cadena)
-                            caracter = mid(cadena, jj, 1)
-
-                            If IsNumeric(caracter) Then
-                                Grh.grhindex = caracter + 21452
-                                Grh.FrameCounter = 1
-                                Grh.Started = 0
-                                Call Draw_Grh(Grh, PixelOffsetXTemp - 6 + POSX, PixelOffsetYTemp - 12, 1, 1, TmpRGB(), False, X, Y)
-                                POSX = POSX + 8
-
-                            End If
-
-                        Next jj
-                    End If
-                End If
-
-                If VerMarcasLuces Or VerMarcasParticulas Then
-                    showLightMark = False
-                    showParticleMark = False
-
-                    If VerMarcasLuces Then showLightMark = TileHasLight(X, y)
-                    If VerMarcasParticulas Then showParticleMark = (MapData(X, y).particle_Index > 0 Or MapData(X, y).particle_group > 0)
-
-                    If showLightMark And showParticleMark Then
-                        Call Text_Render(font_list(1), "L", PixelOffsetYTemp + TILE_MARK_OFFSET_Y, PixelOffsetXTemp + LIGHT_MARK_OFFSET_X, TILE_MARK_WIDTH, TILE_MARK_HEIGHT, LIGHT_MARK_COLOR, DT_TOP Or DT_LEFT, True)
-                        Call Text_Render(font_list(1), "P", PixelOffsetYTemp + TILE_MARK_OFFSET_Y, PixelOffsetXTemp + PARTICLE_MARK_OFFSET_X, TILE_MARK_WIDTH, TILE_MARK_HEIGHT, PARTICLE_MARK_COLOR, DT_TOP Or DT_LEFT, True)
-                    ElseIf showLightMark Then
-                        Call Text_Render(font_list(1), "L", PixelOffsetYTemp + TILE_MARK_OFFSET_Y, PixelOffsetXTemp + SINGLE_MARK_OFFSET_X, TILE_MARK_WIDTH, TILE_MARK_HEIGHT, LIGHT_MARK_COLOR, DT_TOP Or DT_LEFT, True)
-                    ElseIf showParticleMark Then
-                        Call Text_Render(font_list(1), "P", PixelOffsetYTemp + TILE_MARK_OFFSET_Y, PixelOffsetXTemp + SINGLE_MARK_OFFSET_X, TILE_MARK_WIDTH, TILE_MARK_HEIGHT, PARTICLE_MARK_COLOR, DT_TOP Or DT_LEFT, True)
+                    If showTriggerMark Then
+                        triggerText = CStr(MapData(X, Y).Trigger)
+                        Call RenderTileMark(triggerText, TRIGGER_MARK_COLOR, PixelOffsetXTemp, PixelOffsetYTemp, markSlot)
                     End If
                 End If
 
@@ -4804,5 +4788,32 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
 
         '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
         Exit Sub
+
+End Sub
+
+Private Sub RenderTileMark(ByVal markText As String, ByVal markColor As Long, ByVal tilePixelX As Long, ByVal tilePixelY As Long, ByRef slotIndex As Long)
+
+    On Error GoTo RenderTileMark_Err
+
+    Dim textWidth   As Long
+    Dim slotColumn  As Long
+    Dim slotRow     As Long
+    Dim centerShift As Long
+
+100     textWidth = Len(markText) * MARK_CHAR_WIDTH
+102     slotColumn = slotIndex Mod MARK_COLUMNS
+104     slotRow = slotIndex \ MARK_COLUMNS
+106     centerShift = (MARK_SLOT_WIDTH - textWidth) \ 2
+
+108     If centerShift < 0 Then centerShift = 0
+
+110     Call Text_Render(font_list(1), markText, tilePixelY + MARK_BASE_OFFSET_Y - slotRow * MARK_ROW_HEIGHT, tilePixelX + slotColumn * MARK_SLOT_WIDTH + centerShift, textWidth + MARK_CLIP_PADDING, TILE_MARK_HEIGHT, markColor, DT_TOP Or DT_LEFT, True)
+112     slotIndex = slotIndex + 1
+
+        Exit Sub
+
+RenderTileMark_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RenderTileMark", Erl)
+        Resume Next
 
 End Sub
