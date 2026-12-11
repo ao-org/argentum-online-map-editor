@@ -1781,12 +1781,6 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
                     '    Call Draw_Grh(MapData(X, y).Graphic(6), (ScreenX - 1) * 32 + PixelOffsetX, (ScreenY - 1) * 32 + PixelOffsetY, 0, 1, MapData(X, y).light_value, False, X, y)
                     'End If
                     
-                    'Object Layer **********************************
-210                 If .OBJInfo.objindex <> 0 And VerObjetos Then
-212                     Call Draw_Grh(.ObjGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
-
-                    End If
-
 9302                If drawObjectGhost Then
 9304                    If X = objectGhostTileX And y = objectGhostTileY Then
 9306                        Call D3DDevice.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE)
@@ -1863,6 +1857,11 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 260             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 262             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
+                'Object Layer (por fila, para respetar la profundidad con los personajes) ****
+210             If MapData(X, Y).objInfo.ObjIndex <> 0 And VerObjetos Then
+212                 Call Draw_Grh(MapData(X, Y).objGrh, PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
+                End If
+
                 'Layer 4 (arboles/paredes) ***********************
 264             If MapData(X, Y).Graphic(4).grhindex <> 0 And VerCapa4 Then
 266                 Call Draw_Grh(MapData(X, Y).Graphic(4), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
@@ -1871,53 +1870,22 @@ Sub RenderScreen(ByVal TileX As Integer, ByVal TileY As Integer, ByVal PixelOffs
 268             ScreenX = ScreenX + 1
 270         Next X
 
-272         ScreenY = ScreenY + 1
-274     Next Y
-
-276     ScreenY = minYOffset - TileBufferSize
-
-278     For Y = miny To maxy
-280         ScreenX = minXOffset - TileBufferSize
-
-282         For X = minx To maxx
-284             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
-286             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
-
-                'Refuerzo capa 4 para diagonales (Y+1)
-288             If VerCapa4 And VerNpcs Then
-290                 If MapData(X, Y).Graphic(4).grhindex <> 0 Then
-292                     If ShouldRenderOverDiagonalChar(X, Y, 4) Then
-294                         Call Draw_Grh(MapData(X, Y).Graphic(4), PixelOffsetXTemp, PixelOffsetYTemp, 1, 1, MapData(X, Y).light_value, , X, Y)
-                        End If
-                    End If
-                End If
-
-296             ScreenX = ScreenX + 1
-298         Next X
-
-300         ScreenY = ScreenY + 1
-302     Next Y
-
-304     ScreenY = minYOffset - TileBufferSize
-
-306     For Y = miny To maxy
 308         ScreenX = minXOffset - TileBufferSize
 
 310         For X = minx To maxx
 312             PixelOffsetXTemp = ScreenX * 32 + PixelOffsetX
 314             PixelOffsetYTemp = ScreenY * 32 + PixelOffsetY
 
-                'Char layer **********************************
+                'Char layer (misma fila, delante de la capa 4 de esa fila) ****
 316             If MapData(X, Y).CharIndex <> 0 And VerNpcs Then
 318                 Call Char_Render(MapData(X, Y).CharIndex, PixelOffsetXTemp, PixelOffsetYTemp, X, Y)
-
                 End If
 
 320             ScreenX = ScreenX + 1
 322         Next X
 
-324         ScreenY = ScreenY + 1
-326     Next Y
+272         screenY = screenY + 1
+274     Next Y
 
 327     If VerLuces Then Call RenderFloorLightGlows(minX, maxX, minY, maxY, (minXOffset - TileBufferSize) * 32 + PixelOffsetX, (minYOffset - TileBufferSize) * 32 + PixelOffsetY)
 
