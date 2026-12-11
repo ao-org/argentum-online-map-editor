@@ -195,6 +195,8 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 210             FrmMain.cNumFunc(Numero - 3).visible = Ver
 212             FrmMain.cInsertarFunc(Numero - 3).visible = Ver
 214             FrmMain.cQuitarFunc(Numero - 3).visible = Ver
+216             FrmMain.cMoverObj.visible = Ver
+217             If Not Ver Then Call CancelObjMove
 218             FrmMain.lCantFunc(Numero - 3).visible = Ver
 220             FrmMain.cCantFunc(Numero - 3).visible = Ver
 

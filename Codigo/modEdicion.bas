@@ -32,6 +32,19 @@ Public MovingNpcIndex   As Integer
 Public MovingNpcOriginX As Byte
 Public MovingNpcOriginY As Byte
 
+Public MovingObjIndex   As Integer
+Public MovingObjAmount  As Long
+Public MovingObjOriginX As Byte
+Public MovingObjOriginY As Byte
+
+Private Const MOVE_OBJ_TYPE_TREE        As Long = 4
+Private Const MOVE_OBJ_TYPE_SIGN        As Long = 8
+Private Const MOVE_OBJ_TYPE_FORUM       As Long = 10
+Private Const MOVE_OBJ_TYPE_DEPOSIT     As Long = 22
+Private Const MOVE_OBJ_TREE_MIN_Y       As Byte = 21
+Private Const MOVE_OBJ_TREE_MAX_Y       As Byte = 26
+Private Const MOVE_OBJ_FULL_BLOCK       As Byte = &HF
+
 Public InfoTileX As Integer
 Public InfoTileY As Integer
 
@@ -1989,7 +2002,9 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
             End If
 
             ' ***************** Control de Funcion de Objetos *****************
-466         If FrmMain.cInsertarFunc(2).value = True Then ' Insertar Objeto
+465         If FrmMain.cMoverObj.value = True Then
+9410            Call HandleObjMoveClick(tX, tY, Deshacer)
+466         ElseIf FrmMain.cInsertarFunc(2).value = True Then ' Insertar Objeto
 468             If FrmMain.cNumFunc(2).Text > 0 Then
 470                 objindex = FrmMain.cNumFunc(2).Text
                     If ObjData(objindex).ObjType = 4 And tY >= 21 And tY <= 26 Then
@@ -2171,6 +2186,110 @@ PlaceNpcAt_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "modEdicion.PlaceNpcAt", Erl)
 
 114     Resume Next
+
+End Sub
+
+Private Sub HandleObjMoveClick(ByVal tileX As Byte, ByVal tileY As Byte, ByVal saveUndo As Boolean)
+
+        On Error GoTo HandleObjMoveClick_Err
+
+100     If MovingObjIndex = 0 Then
+            ' Levantar: solo si hay un objeto en el tile
+102         If MapData(tileX, tileY).objInfo.ObjIndex <= 0 Then Exit Sub
+
+104         If saveUndo Then modEdicion.Deshacer_Add "Mover Objeto" ' Hago deshacer
+106         MovingObjIndex = MapData(tileX, tileY).objInfo.ObjIndex
+108         MovingObjAmount = MapData(tileX, tileY).objInfo.Amount
+110         MovingObjOriginX = tileX
+112         MovingObjOriginY = tileY
+114         Call RemoveObjectAt(tileX, tileY)
+116         MapInfo.Changed = 1
+118         FrmMain.StatTxt.Text = "Objeto " & MovingObjIndex & " levantado. Hace clic en un tile libre para soltarlo."
+        Else
+            ' Soltar: solo en un tile sin objeto
+120         If MapData(tileX, tileY).objInfo.ObjIndex > 0 Then Exit Sub
+
+122         If ObjData(MovingObjIndex).objType = MOVE_OBJ_TYPE_TREE And tileY >= MOVE_OBJ_TREE_MIN_Y And tileY <= MOVE_OBJ_TREE_MAX_Y Then
+124             FrmMain.StatTxt.Text = "No se coloca arbol en Y=" & MOVE_OBJ_TREE_MIN_Y & ".." & MOVE_OBJ_TREE_MAX_Y & " para evitar moverlo o borrarlo al reparar."
+                Exit Sub
+            End If
+
+126         Call PlaceObjectAt(MovingObjIndex, MovingObjAmount, tileX, tileY)
+128         FrmMain.StatTxt.Text = "Objeto " & MovingObjIndex & " movido a " & tileX & "," & tileY
+130         MovingObjIndex = 0
+        End If
+
+        Exit Sub
+HandleObjMoveClick_Err:
+132     Call RegistrarError(Err.Number, Err.Description, "modEdicion.HandleObjMoveClick", Erl)
+
+134     Resume Next
+
+End Sub
+
+Public Sub CancelObjMove()
+        On Error GoTo CancelObjMove_Err
+
+100     If MovingObjIndex = 0 Then Exit Sub
+
+102     Call PlaceObjectAt(MovingObjIndex, MovingObjAmount, MovingObjOriginX, MovingObjOriginY)
+104     MovingObjIndex = 0
+
+        Exit Sub
+CancelObjMove_Err:
+106     MovingObjIndex = 0
+108     Call RegistrarError(Err.Number, Err.Description, "modEdicion.CancelObjMove", Erl)
+
+End Sub
+
+Private Sub RemoveObjectAt(ByVal tileX As Byte, ByVal tileY As Byte)
+        On Error GoTo RemoveObjectAt_Err
+
+        Dim objectType As Long
+
+100     objectType = ObjData(MapData(tileX, tileY).objInfo.ObjIndex).objType
+
+102     If MapData(tileX, tileY).Graphic(MAP_LAYER_OBJECTS).grhIndex = MapData(tileX, tileY).objGrh.grhIndex Then MapData(tileX, tileY).Graphic(MAP_LAYER_OBJECTS).grhIndex = 0
+104     MapData(tileX, tileY).objGrh.grhIndex = 0
+106     MapData(tileX, tileY).objInfo.ObjIndex = 0
+108     MapData(tileX, tileY).objInfo.Amount = 0
+
+110     Select Case objectType
+            Case MOVE_OBJ_TYPE_TREE, MOVE_OBJ_TYPE_SIGN, MOVE_OBJ_TYPE_FORUM, MOVE_OBJ_TYPE_DEPOSIT
+112             MapData(tileX, tileY).Blocked = 0
+        End Select
+
+114     Call RebuildFloorLights
+
+        Exit Sub
+RemoveObjectAt_Err:
+116     Call RegistrarError(Err.Number, Err.Description, "modEdicion.RemoveObjectAt", Erl)
+
+118     Resume Next
+
+End Sub
+
+Private Sub PlaceObjectAt(ByVal objectIndex As Integer, ByVal objectAmount As Long, ByVal tileX As Byte, ByVal tileY As Byte)
+        On Error GoTo PlaceObjectAt_Err
+
+100     Call InitGrh(MapData(tileX, tileY).objGrh, ObjData(objectIndex).grhIndex)
+102     MapData(tileX, tileY).objInfo.ObjIndex = objectIndex
+104     MapData(tileX, tileY).objInfo.Amount = objectAmount
+
+106     Select Case ObjData(objectIndex).objType
+            Case MOVE_OBJ_TYPE_TREE, MOVE_OBJ_TYPE_SIGN, MOVE_OBJ_TYPE_FORUM, MOVE_OBJ_TYPE_DEPOSIT
+108             MapData(tileX, tileY).Graphic(MAP_LAYER_OBJECTS) = MapData(tileX, tileY).objGrh
+110             MapData(tileX, tileY).Blocked = MOVE_OBJ_FULL_BLOCK
+        End Select
+
+112     Call RebuildFloorLights
+114     MapInfo.Changed = 1
+
+        Exit Sub
+PlaceObjectAt_Err:
+116     Call RegistrarError(Err.Number, Err.Description, "modEdicion.PlaceObjectAt", Erl)
+
+118     Resume Next
 
 End Sub
 
