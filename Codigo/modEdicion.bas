@@ -85,6 +85,9 @@ Public LastY       As Integer
 Public MapCopy()   As MapBlock
 
 Public maskBloqueo As Byte
+
+Private Const BLOCK_SIDE_COUNT As Integer = 4
+Private Const BLOCK_ALL_MASK As Long = &HF
 ' Largo de "Obj: #" y el espacio siguiente, para alinear el guion de CreaLuz con el de la linea del objeto
 Private Const OBJ_INFO_PREFIX_LENGTH As Long = 7
 Private Const LIGHT_COLOR_RED_MASK As Long = &HFF0000
@@ -1545,22 +1548,16 @@ End Sub
 
 Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer As Boolean = True)
         If Working Then Exit Sub
-
         On Error GoTo ClickEdit_Err
-
         Dim loopc    As Integer
-
         Dim npcIndex As Integer
-
         Dim objindex As Integer
-
         Dim Head     As Integer
-
         Dim Body     As Integer
-
         Dim Heading  As Byte
-
         Dim GHRVisor As Long
+        Dim blockMask      As Long
+        Dim blockSideIndex As Integer
 
 100     If tY < 1 Or tY > 100 Then Exit Sub
 102     If tX < 1 Or tX > 100 Then Exit Sub
@@ -1583,7 +1580,25 @@ Sub ClickEdit(Button As Integer, tX As Byte, tY As Byte, Optional ByVal Deshacer
 
             ' Posicion y bloqueo
 112         infoText = "Posicion: " & tX & ", " & tY
-114         If MapData(tX, tY).blocked > 0 Then infoText = infoText & "  (BLOQ)"
+114         If MapData(tX, tY).Blocked > 0 Then
+                infoText = infoText & "  (BLOQ)"
+
+                ' Bloqueo del tile: fuera del modo insertar, se copia a los checks y a la mascara
+                If FrmMain.cInsertarBloqueo.value = False Then
+                    blockMask = MapData(tX, tY).Blocked And BLOCK_ALL_MASK
+
+                    For blockSideIndex = 0 To BLOCK_SIDE_COUNT - 1
+                        If (blockMask And CLng(2 ^ blockSideIndex)) <> 0 Then
+                            FrmMain.chkBloqueo(blockSideIndex).value = vbChecked
+                        Else
+                            FrmMain.chkBloqueo(blockSideIndex).value = vbUnchecked
+                        End If
+                    Next blockSideIndex
+
+                    ' Se asigna al final: chkBloqueo_Click ya hizo Xor sobre la mascara
+                    maskBloqueo = CByte(blockMask)
+                End If
+            End If
 
             ' Luz del tile: se muestra y, fuera del modo insertar, se copia a los controles
             If MapData(tX, tY).luz.Rango > 0 Then
