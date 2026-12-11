@@ -9,6 +9,15 @@ Begin VB.Form FrmMain
    ClientLeft      =   1950
    ClientTop       =   1005
    ClientWidth     =   24255
+   BeginProperty Font 
+      Name            =   "MS Sans Serif"
+      Size            =   8.25
+      Charset         =   0
+      Weight          =   700
+      Underline       =   0   'False
+      Italic          =   0   'False
+      Strikethrough   =   0   'False
+   EndProperty
    ForeColor       =   &H00000000&
    Icon            =   "frmMain.frx":0000
    KeyPreview      =   -1  'True
@@ -21,6 +30,15 @@ Begin VB.Form FrmMain
       Appearance      =   0  'Flat
       AutoSize        =   -1  'True
       BackColor       =   &H80000000&
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       ForeColor       =   &H80000008&
       Height          =   4395
       Left            =   120
@@ -33,6 +51,15 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   0
@@ -280,6 +307,277 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H80000008&
+         Height          =   4365
+         Index           =   5
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   205
+         Tag             =   "Objetos"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin WorldEditor.lvButtons_H cMoverObj 
+            Height          =   375
+            Left            =   120
+            TabIndex        =   211
+            Top             =   3500
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "Mover OBJ's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cQuitarFunc 
+            Height          =   375
+            Index           =   2
+            Left            =   120
+            TabIndex        =   58
+            Top             =   3880
+            Visible         =   0   'False
+            Width           =   2175
+            _ExtentX        =   3836
+            _ExtentY        =   661
+            Caption         =   "&Quitar OBJ's"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cInsertarFunc 
+            Height          =   735
+            Index           =   2
+            Left            =   2400
+            TabIndex        =   59
+            Top             =   3480
+            Visible         =   0   'False
+            Width           =   1815
+            _ExtentX        =   3201
+            _ExtentY        =   1296
+            Caption         =   "&Insertar Objetos"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.ComboBox cCantFunc 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   2
+            ItemData        =   "frmMain.frx":6292
+            Left            =   840
+            List            =   "frmMain.frx":6294
+            TabIndex        =   206
+            Text            =   "1"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   1215
+         End
+         Begin VB.ComboBox cFiltro 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   3
+            Left            =   600
+            TabIndex        =   55
+            Top             =   2760
+            Visible         =   0   'False
+            Width           =   3615
+         End
+         Begin VB.ComboBox cNumFunc 
+            Appearance      =   0  'Flat
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   330
+            Index           =   2
+            ItemData        =   "frmMain.frx":6296
+            Left            =   3360
+            List            =   "frmMain.frx":6298
+            TabIndex        =   57
+            Text            =   "1"
+            Top             =   3120
+            Visible         =   0   'False
+            Width           =   855
+         End
+         Begin VB.ListBox lListado 
+            BackColor       =   &H80000012&
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   2580
+            Index           =   3
+            ItemData        =   "frmMain.frx":629A
+            Left            =   120
+            List            =   "frmMain.frx":629C
+            Sorted          =   -1  'True
+            TabIndex        =   56
+            Tag             =   "-1"
+            Top             =   120
+            Visible         =   0   'False
+            Width           =   4095
+         End
+         Begin VB.Label lNumFunc 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Numero de OBJ:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   2
+            Left            =   2160
+            TabIndex        =   15
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   1170
+         End
+         Begin VB.Label lCantFunc 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Cantidad:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   2
+            Left            =   120
+            TabIndex        =   14
+            Top             =   3195
+            Visible         =   0   'False
+            Width           =   675
+         End
+         Begin VB.Label lbFiltrar 
+            AutoSize        =   -1  'True
+            BackColor       =   &H80000012&
+            Caption         =   "Filtrar:"
+            BeginProperty Font 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000014&
+            Height          =   210
+            Index           =   3
+            Left            =   120
+            TabIndex        =   13
+            Top             =   2820
+            Visible         =   0   'False
+            Width           =   450
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   7
@@ -293,6 +591,15 @@ Begin VB.Form FrmMain
          Width           =   4365
          Begin VB.TextBox txtParticleFilter 
             BackColor       =   &H80000007&
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
             ForeColor       =   &H80000005&
             Height          =   285
             Left            =   120
@@ -399,6 +706,15 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   6
@@ -424,9 +740,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   3210
             Index           =   4
-            ItemData        =   "frmMain.frx":6292
+            ItemData        =   "frmMain.frx":629E
             Left            =   120
-            List            =   "frmMain.frx":6294
+            List            =   "frmMain.frx":62A0
             TabIndex        =   46
             Tag             =   "-1"
             Top             =   120
@@ -542,6 +858,15 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   3
@@ -642,9 +967,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Index           =   0
-            ItemData        =   "frmMain.frx":6296
+            ItemData        =   "frmMain.frx":62A2
             Left            =   1400
-            List            =   "frmMain.frx":6298
+            List            =   "frmMain.frx":62A4
             TabIndex        =   49
             Text            =   "1"
             Top             =   3120
@@ -665,9 +990,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   2580
             Index           =   1
-            ItemData        =   "frmMain.frx":629A
+            ItemData        =   "frmMain.frx":62A6
             Left            =   120
-            List            =   "frmMain.frx":629C
+            List            =   "frmMain.frx":62A8
             Sorted          =   -1  'True
             TabIndex        =   47
             Tag             =   "-1"
@@ -750,6 +1075,15 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   1
@@ -1019,6 +1353,15 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   2
@@ -1110,6 +1453,15 @@ Begin VB.Form FrmMain
          End
          Begin VB.CommandButton BloqAll 
             Caption         =   "X"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
             Height          =   255
             Left            =   1905
             TabIndex        =   169
@@ -1120,6 +1472,15 @@ Begin VB.Form FrmMain
          Begin VB.CheckBox chkBloqueo 
             BackColor       =   &H80000000&
             Caption         =   "N"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
             Height          =   255
             Index           =   2
             Left            =   1905
@@ -1133,6 +1494,15 @@ Begin VB.Form FrmMain
             Alignment       =   1  'Right Justify
             BackColor       =   &H80000000&
             Caption         =   "O"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
             Height          =   255
             Index           =   1
             Left            =   1305
@@ -1145,6 +1515,15 @@ Begin VB.Form FrmMain
          Begin VB.CheckBox chkBloqueo 
             BackColor       =   &H80000000&
             Caption         =   "S"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
             Height          =   255
             Index           =   0
             Left            =   1905
@@ -1157,6 +1536,15 @@ Begin VB.Form FrmMain
          Begin VB.CheckBox chkBloqueo 
             BackColor       =   &H80000000&
             Caption         =   "E"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
             Height          =   255
             Index           =   3
             Left            =   2265
@@ -1171,6 +1559,15 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   4
@@ -1251,9 +1648,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Index           =   1
-            ItemData        =   "frmMain.frx":629E
+            ItemData        =   "frmMain.frx":62AA
             Left            =   3360
-            List            =   "frmMain.frx":62A0
+            List            =   "frmMain.frx":62AC
             TabIndex        =   69
             Text            =   "500"
             Top             =   3120
@@ -1275,9 +1672,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Index           =   1
-            ItemData        =   "frmMain.frx":62A2
+            ItemData        =   "frmMain.frx":62AE
             Left            =   840
-            List            =   "frmMain.frx":62A4
+            List            =   "frmMain.frx":62B0
             TabIndex        =   66
             Text            =   "1"
             Top             =   3120
@@ -1298,9 +1695,9 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   2580
             Index           =   2
-            ItemData        =   "frmMain.frx":62A6
+            ItemData        =   "frmMain.frx":62B2
             Left            =   4440
-            List            =   "frmMain.frx":62A8
+            List            =   "frmMain.frx":62B4
             Sorted          =   -1  'True
             TabIndex        =   68
             Tag             =   "-1"
@@ -1399,234 +1796,15 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
-         ForeColor       =   &H80000008&
-         Height          =   4365
-         Index           =   5
-         Left            =   0
-         ScaleHeight     =   4365
-         ScaleWidth      =   4365
-         TabIndex        =   205
-         Tag             =   "Objetos"
-         Top             =   0
-         Visible         =   0   'False
-         Width           =   4365
-         Begin WorldEditor.lvButtons_H cQuitarFunc 
-            Height          =   375
-            Index           =   2
-            Left            =   120
-            TabIndex        =   58
-            Top             =   3840
-            Visible         =   0   'False
-            Width           =   2175
-            _ExtentX        =   3836
-            _ExtentY        =   661
-            Caption         =   "&Quitar OBJ's"
-            CapAlign        =   2
-            BackStyle       =   2
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   700
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            cGradient       =   0
-            Mode            =   1
-            Value           =   0   'False
-            cBack           =   -2147483633
-         End
-         Begin WorldEditor.lvButtons_H cInsertarFunc 
-            Height          =   735
-            Index           =   2
-            Left            =   2400
-            TabIndex        =   59
-            Top             =   3480
-            Visible         =   0   'False
-            Width           =   1815
-            _ExtentX        =   3201
-            _ExtentY        =   1296
-            Caption         =   "&Insertar Objetos"
-            CapAlign        =   2
-            BackStyle       =   2
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   700
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            cGradient       =   0
-            Mode            =   1
-            Value           =   0   'False
-            cBack           =   -2147483633
-         End
-         Begin VB.ComboBox cCantFunc 
-            Appearance      =   0  'Flat
-            BackColor       =   &H80000012&
-            BeginProperty Font 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H80000014&
-            Height          =   330
-            Index           =   2
-            ItemData        =   "frmMain.frx":62AA
-            Left            =   840
-            List            =   "frmMain.frx":62AC
-            TabIndex        =   206
-            Text            =   "1"
-            Top             =   3120
-            Visible         =   0   'False
-            Width           =   1215
-         End
-         Begin VB.ComboBox cFiltro 
-            BackColor       =   &H80000012&
-            BeginProperty Font 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H80000014&
-            Height          =   330
-            Index           =   3
-            Left            =   600
-            TabIndex        =   55
-            Top             =   2760
-            Visible         =   0   'False
-            Width           =   3615
-         End
-         Begin VB.ComboBox cNumFunc 
-            Appearance      =   0  'Flat
-            BackColor       =   &H80000012&
-            BeginProperty Font 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H80000014&
-            Height          =   330
-            Index           =   2
-            ItemData        =   "frmMain.frx":62AE
-            Left            =   3360
-            List            =   "frmMain.frx":62B0
-            TabIndex        =   57
-            Text            =   "1"
-            Top             =   3120
-            Visible         =   0   'False
-            Width           =   855
-         End
-         Begin VB.ListBox lListado 
-            BackColor       =   &H80000012&
-            BeginProperty Font 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H80000014&
-            Height          =   2580
-            Index           =   3
-            ItemData        =   "frmMain.frx":62B2
-            Left            =   120
-            List            =   "frmMain.frx":62B4
-            Sorted          =   -1  'True
-            TabIndex        =   56
-            Tag             =   "-1"
-            Top             =   120
-            Visible         =   0   'False
-            Width           =   4095
-         End
-         Begin VB.Label lNumFunc 
-            AutoSize        =   -1  'True
-            BackColor       =   &H80000012&
-            Caption         =   "Numero de OBJ:"
-            BeginProperty Font 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H80000014&
-            Height          =   210
-            Index           =   2
-            Left            =   2160
-            TabIndex        =   15
-            Top             =   3195
-            Visible         =   0   'False
-            Width           =   1170
-         End
-         Begin VB.Label lCantFunc 
-            AutoSize        =   -1  'True
-            BackColor       =   &H80000012&
-            Caption         =   "Cantidad:"
-            BeginProperty Font 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H80000014&
-            Height          =   210
-            Index           =   2
-            Left            =   120
-            TabIndex        =   14
-            Top             =   3195
-            Visible         =   0   'False
-            Width           =   675
-         End
-         Begin VB.Label lbFiltrar 
-            AutoSize        =   -1  'True
-            BackColor       =   &H80000012&
-            Caption         =   "Filtrar:"
-            BeginProperty Font 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            ForeColor       =   &H80000014&
-            Height          =   210
-            Index           =   3
-            Left            =   120
-            TabIndex        =   13
-            Top             =   2820
-            Visible         =   0   'False
-            Width           =   450
-         End
-      End
-      Begin VB.PictureBox picPanel 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000000&
-         BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   8
@@ -1660,6 +1838,15 @@ Begin VB.Form FrmMain
          End
          Begin VB.PictureBox LuzColor 
             BackColor       =   &H00FFFFFF&
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
             Height          =   375
             Left            =   600
             ScaleHeight     =   315
@@ -1765,6 +1952,15 @@ Begin VB.Form FrmMain
          Appearance      =   0  'Flat
          BackColor       =   &H80000000&
          BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
          Index           =   9
@@ -1839,6 +2035,15 @@ Begin VB.Form FrmMain
          Top             =   120
       End
       Begin VB.PictureBox Picture5 
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -1848,6 +2053,15 @@ Begin VB.Form FrmMain
          Width           =   0
       End
       Begin VB.PictureBox Picture6 
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -1857,6 +2071,15 @@ Begin VB.Form FrmMain
          Width           =   0
       End
       Begin VB.PictureBox Picture7 
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -1866,6 +2089,15 @@ Begin VB.Form FrmMain
          Width           =   0
       End
       Begin VB.PictureBox Picture8 
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -1875,6 +2107,15 @@ Begin VB.Form FrmMain
          Width           =   0
       End
       Begin VB.PictureBox Picture9 
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -1884,6 +2125,15 @@ Begin VB.Form FrmMain
          Width           =   0
       End
       Begin VB.PictureBox Picture11 
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   0
          Left            =   0
          ScaleHeight     =   0
@@ -1895,6 +2145,15 @@ Begin VB.Form FrmMain
    End
    Begin VB.PictureBox Picture4 
       BackColor       =   &H8000000B&
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   1095
       Left            =   22680
       Picture         =   "frmMain.frx":62B6
@@ -1936,6 +2195,15 @@ Begin VB.Form FrmMain
       BackColor       =   &H80000000&
       BorderStyle     =   0  'None
       FillColor       =   &H80000000&
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       ForeColor       =   &H00000000&
       Height          =   3660
       Left            =   120
@@ -1951,6 +2219,15 @@ Begin VB.Form FrmMain
          BackColor       =   &H00000000&
          BorderStyle     =   0  'None
          FillColor       =   &H00C0C0C0&
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          ForeColor       =   &H80000008&
          Height          =   3540
          Left            =   0
@@ -2004,6 +2281,15 @@ Begin VB.Form FrmMain
       Appearance      =   0  'Flat
       BackColor       =   &H00000000&
       BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       ForeColor       =   &H80000008&
       Height          =   12975
       Left            =   4800
@@ -2017,6 +2303,15 @@ Begin VB.Form FrmMain
    Begin VB.Frame Frame1 
       BackColor       =   &H80000000&
       Caption         =   "Opcin Grh"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   1095
       Left            =   16320
       TabIndex        =   160
@@ -2856,6 +3151,15 @@ Begin VB.Form FrmMain
       Appearance      =   0  'Flat
       BackColor       =   &H00000000&
       BorderStyle     =   0  'None
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       ForeColor       =   &H80000008&
       Height          =   4095
       Left            =   120
@@ -2872,6 +3176,15 @@ Begin VB.Form FrmMain
       BackColor       =   &H00000000&
       BorderStyle     =   0  'None
       FillStyle       =   0  'Solid
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       ForeColor       =   &H8000000B&
       Height          =   1200
       Left            =   4920
@@ -2894,6 +3207,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D03A
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -2924,6 +3238,15 @@ Begin VB.Form FrmMain
       Width           =   3135
       Begin VB.CommandButton cmdNombreAuto 
          Caption         =   "AutoName"
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   300
          Left            =   1150
          TabIndex        =   191
@@ -2989,6 +3312,15 @@ Begin VB.Form FrmMain
       End
       Begin VB.TextBox OutY 
          Alignment       =   2  'Center
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   285
          Left            =   1080
          TabIndex        =   182
@@ -2998,6 +3330,15 @@ Begin VB.Form FrmMain
       End
       Begin VB.TextBox OutX 
          Alignment       =   2  'Center
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   285
          Left            =   600
          TabIndex        =   181
@@ -3007,6 +3348,15 @@ Begin VB.Form FrmMain
       End
       Begin VB.TextBox OutMap 
          Alignment       =   2  'Center
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   285
          Left            =   120
          TabIndex        =   180
@@ -3016,6 +3366,15 @@ Begin VB.Form FrmMain
       End
       Begin VB.TextBox lvlMax 
          Alignment       =   2  'Center
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   285
          Left            =   600
          TabIndex        =   177
@@ -3025,6 +3384,15 @@ Begin VB.Form FrmMain
       End
       Begin VB.TextBox lvlMin 
          Alignment       =   2  'Center
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
          Height          =   285
          Left            =   120
          TabIndex        =   176
@@ -3271,6 +3639,15 @@ Begin VB.Form FrmMain
          End
          Begin VB.PictureBox Picture3 
             BackColor       =   &H00FFFFFF&
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
             Height          =   375
             Left            =   120
             ScaleHeight     =   315
@@ -3646,6 +4023,15 @@ Begin VB.Form FrmMain
    End
    Begin VB.CommandButton Command3 
       Caption         =   "Complear"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   375
       Left            =   22200
       TabIndex        =   101
@@ -3658,6 +4044,15 @@ Begin VB.Form FrmMain
       BackColor       =   &H00000000&
       BorderStyle     =   0  'None
       FillStyle       =   0  'Solid
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       ForeColor       =   &H8000000B&
       Height          =   1500
       Left            =   26100
@@ -4064,6 +4459,15 @@ Begin VB.Form FrmMain
       AutoSize        =   -1  'True
       BackStyle       =   0  'Transparent
       Caption         =   "memoria"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   435
       Left            =   25680
       TabIndex        =   192
@@ -4091,6 +4495,15 @@ Begin VB.Form FrmMain
    End
    Begin VB.Label Label4 
       Caption         =   "Label1"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   255
       Left            =   22320
       TabIndex        =   100
@@ -4099,6 +4512,15 @@ Begin VB.Form FrmMain
    End
    Begin VB.Label Label3 
       Caption         =   "Label1"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   255
       Left            =   22320
       TabIndex        =   99
@@ -4107,6 +4529,15 @@ Begin VB.Form FrmMain
    End
    Begin VB.Label Label2 
       Caption         =   "Label1"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   255
       Left            =   22320
       TabIndex        =   98
@@ -4115,6 +4546,15 @@ Begin VB.Form FrmMain
    End
    Begin VB.Label Label1 
       Caption         =   "Label1"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   255
       Left            =   22320
       TabIndex        =   97
@@ -10278,4 +10718,26 @@ ColorLuz_Change_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ColorLuz_Change", Erl)
 
 104     Resume Next
+End Sub
+
+Private Sub cMoverObj_Click()
+
+        On Error GoTo cMoverObj_Click_Err
+
+100     If cMoverObj.value = True Then
+102         cInsertarFunc(OBJ_FUNC_INDEX).Enabled = False
+104         cQuitarFunc(OBJ_FUNC_INDEX).Enabled = False
+106         StatTxt.Text = "Mover Objeto: hace clic en un objeto del mapa para levantarlo."
+        Else
+108         Call CancelObjMove
+110         cInsertarFunc(OBJ_FUNC_INDEX).Enabled = True
+112         cQuitarFunc(OBJ_FUNC_INDEX).Enabled = True
+        End If
+
+        Exit Sub
+cMoverObj_Click_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cMoverObj_Click", Erl)
+
+116     Resume Next
+
 End Sub

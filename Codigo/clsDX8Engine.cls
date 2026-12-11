@@ -1355,9 +1355,13 @@ Private Sub UpdateObjectGhost()
 100     drawObjectGhost = False
 
 102     If Not MapaCargado Then Exit Sub
-104     If FrmMain.cInsertarFunc(OBJECT_FUNC_INDEX).Value = False Then Exit Sub
-
-106     objectIndex = Val(FrmMain.cNumFunc(OBJECT_FUNC_INDEX).Text)
+104     If MovingObjIndex > 0 Then
+105         objectIndex = MovingObjIndex
+        ElseIf FrmMain.cInsertarFunc(OBJECT_FUNC_INDEX).value = True Then
+106         objectIndex = Val(FrmMain.cNumFunc(OBJECT_FUNC_INDEX).Text)
+        Else
+107         Exit Sub
+        End If
 
 108     If objectIndex < 1 Or objectIndex > NumOBJs Then Exit Sub
 110     If ObjData(objectIndex).grhindex <= 0 Then Exit Sub
