@@ -74,7 +74,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cSeleccionarSuperficie 
             Height          =   735
             Left            =   2400
-            TabIndex        =   65
+            TabIndex        =   64
             Top             =   3480
             Visible         =   0   'False
             Width           =   1815
@@ -112,7 +112,7 @@ Begin VB.Form FrmMain
             Height          =   330
             Index           =   0
             Left            =   600
-            TabIndex        =   61
+            TabIndex        =   60
             Top             =   2760
             Visible         =   0   'False
             Width           =   3615
@@ -156,7 +156,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   330
             Left            =   2880
-            TabIndex        =   62
+            TabIndex        =   61
             Text            =   "1"
             Top             =   3120
             Visible         =   0   'False
@@ -165,7 +165,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cQuitarEnEstaCapa 
             Height          =   375
             Left            =   120
-            TabIndex        =   64
+            TabIndex        =   63
             Top             =   3480
             Visible         =   0   'False
             Width           =   2175
@@ -191,7 +191,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cQuitarEnTodasLasCapas 
             Height          =   375
             Left            =   120
-            TabIndex        =   63
+            TabIndex        =   62
             Top             =   3840
             Visible         =   0   'False
             Width           =   2175
@@ -232,7 +232,7 @@ Begin VB.Form FrmMain
             Left            =   120
             List            =   "frmMain.frx":6290
             Sorted          =   -1  'True
-            TabIndex        =   60
+            TabIndex        =   59
             Tag             =   "-1"
             Top             =   120
             Visible         =   0   'False
@@ -318,11 +318,191 @@ Begin VB.Form FrmMain
          EndProperty
          ForeColor       =   &H80000008&
          Height          =   4365
+         Index           =   2
+         Left            =   0
+         ScaleHeight     =   4365
+         ScaleWidth      =   4365
+         TabIndex        =   200
+         Tag             =   "Bloqueos"
+         Top             =   0
+         Visible         =   0   'False
+         Width           =   4365
+         Begin WorldEditor.lvButtons_H cQuitarBloqueo 
+            Height          =   975
+            Left            =   120
+            TabIndex        =   53
+            Top             =   840
+            Visible         =   0   'False
+            Width           =   4095
+            _ExtentX        =   7223
+            _ExtentY        =   1720
+            Caption         =   "&Quitar Bloqueos"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin WorldEditor.lvButtons_H cInsertarBloqueo 
+            Height          =   615
+            Left            =   120
+            TabIndex        =   52
+            Top             =   2040
+            Visible         =   0   'False
+            Width           =   4095
+            _ExtentX        =   7223
+            _ExtentY        =   1085
+            Caption         =   "&Insertar Bloqueos"
+            CapAlign        =   2
+            BackStyle       =   2
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "Arial"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            cGradient       =   0
+            Mode            =   1
+            Value           =   0   'False
+            cBack           =   -2147483633
+         End
+         Begin VB.CommandButton BloqAll 
+            Caption         =   "X"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Left            =   1905
+            TabIndex        =   167
+            Top             =   3225
+            Visible         =   0   'False
+            Width           =   255
+         End
+         Begin VB.CheckBox chkBloqueo 
+            BackColor       =   &H80000000&
+            Caption         =   "N"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Index           =   2
+            Left            =   1905
+            TabIndex        =   166
+            Top             =   2865
+            Value           =   1  'Checked
+            Visible         =   0   'False
+            Width           =   495
+         End
+         Begin VB.CheckBox chkBloqueo 
+            Alignment       =   1  'Right Justify
+            BackColor       =   &H80000000&
+            Caption         =   "O"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Index           =   1
+            Left            =   1305
+            TabIndex        =   165
+            Top             =   3225
+            Value           =   1  'Checked
+            Visible         =   0   'False
+            Width           =   495
+         End
+         Begin VB.CheckBox chkBloqueo 
+            BackColor       =   &H80000000&
+            Caption         =   "S"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Index           =   0
+            Left            =   1905
+            TabIndex        =   164
+            Top             =   3585
+            Value           =   1  'Checked
+            Visible         =   0   'False
+            Width           =   495
+         End
+         Begin VB.CheckBox chkBloqueo 
+            BackColor       =   &H80000000&
+            Caption         =   "E"
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   255
+            Index           =   3
+            Left            =   2265
+            TabIndex        =   163
+            Top             =   3225
+            Value           =   1  'Checked
+            Visible         =   0   'False
+            Width           =   495
+         End
+      End
+      Begin VB.PictureBox picPanel 
+         Appearance      =   0  'Flat
+         BackColor       =   &H80000000&
+         BorderStyle     =   0  'None
+         BeginProperty Font 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   0
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         ForeColor       =   &H80000008&
+         Height          =   4365
          Index           =   5
          Left            =   0
          ScaleHeight     =   4365
          ScaleWidth      =   4365
-         TabIndex        =   205
+         TabIndex        =   203
          Tag             =   "Objetos"
          Top             =   0
          Visible         =   0   'False
@@ -330,7 +510,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cMoverObj 
             Height          =   375
             Left            =   120
-            TabIndex        =   211
+            TabIndex        =   209
             Top             =   3500
             Width           =   2175
             _ExtentX        =   3836
@@ -356,7 +536,7 @@ Begin VB.Form FrmMain
             Height          =   375
             Index           =   2
             Left            =   120
-            TabIndex        =   58
+            TabIndex        =   57
             Top             =   3880
             Visible         =   0   'False
             Width           =   2175
@@ -383,7 +563,7 @@ Begin VB.Form FrmMain
             Height          =   735
             Index           =   2
             Left            =   2400
-            TabIndex        =   59
+            TabIndex        =   58
             Top             =   3480
             Visible         =   0   'False
             Width           =   1815
@@ -424,7 +604,7 @@ Begin VB.Form FrmMain
             ItemData        =   "frmMain.frx":6292
             Left            =   840
             List            =   "frmMain.frx":6294
-            TabIndex        =   206
+            TabIndex        =   204
             Text            =   "1"
             Top             =   3120
             Visible         =   0   'False
@@ -445,7 +625,7 @@ Begin VB.Form FrmMain
             Height          =   330
             Index           =   3
             Left            =   600
-            TabIndex        =   55
+            TabIndex        =   54
             Top             =   2760
             Visible         =   0   'False
             Width           =   3615
@@ -468,7 +648,7 @@ Begin VB.Form FrmMain
             ItemData        =   "frmMain.frx":6296
             Left            =   3360
             List            =   "frmMain.frx":6298
-            TabIndex        =   57
+            TabIndex        =   56
             Text            =   "1"
             Top             =   3120
             Visible         =   0   'False
@@ -492,7 +672,7 @@ Begin VB.Form FrmMain
             Left            =   120
             List            =   "frmMain.frx":629C
             Sorted          =   -1  'True
-            TabIndex        =   56
+            TabIndex        =   55
             Tag             =   "-1"
             Top             =   120
             Visible         =   0   'False
@@ -584,7 +764,7 @@ Begin VB.Form FrmMain
          Left            =   0
          ScaleHeight     =   4365
          ScaleWidth      =   4365
-         TabIndex        =   208
+         TabIndex        =   206
          Tag             =   "Particulas"
          Top             =   0
          Visible         =   0   'False
@@ -603,7 +783,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000005&
             Height          =   285
             Left            =   120
-            TabIndex        =   194
+            TabIndex        =   192
             Top             =   3480
             Visible         =   0   'False
             Width           =   2055
@@ -611,7 +791,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H insertarParticula 
             Height          =   375
             Left            =   2280
-            TabIndex        =   91
+            TabIndex        =   90
             Top             =   3840
             Visible         =   0   'False
             Width           =   2055
@@ -637,7 +817,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H quitarparticula 
             Height          =   375
             Left            =   120
-            TabIndex        =   90
+            TabIndex        =   89
             Top             =   3840
             Visible         =   0   'False
             Width           =   1935
@@ -674,7 +854,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H00FFFFFF&
             Height          =   285
             Left            =   2280
-            TabIndex        =   86
+            TabIndex        =   85
             Text            =   "0"
             Top             =   3480
             Visible         =   0   'False
@@ -696,7 +876,7 @@ Begin VB.Form FrmMain
             Height          =   3390
             Left            =   0
             Sorted          =   -1  'True
-            TabIndex        =   95
+            TabIndex        =   94
             Top             =   0
             Visible         =   0   'False
             Width           =   4335
@@ -721,7 +901,7 @@ Begin VB.Form FrmMain
          Left            =   0
          ScaleHeight     =   4365
          ScaleWidth      =   4365
-         TabIndex        =   207
+         TabIndex        =   205
          Tag             =   "Triggers"
          Top             =   0
          Visible         =   0   'False
@@ -830,7 +1010,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H TiggerEspecial 
             Height          =   375
             Left            =   2400
-            TabIndex        =   132
+            TabIndex        =   131
             Top             =   3470
             Visible         =   0   'False
             Width           =   1845
@@ -873,7 +1053,7 @@ Begin VB.Form FrmMain
          Left            =   0
          ScaleHeight     =   4365
          ScaleWidth      =   4365
-         TabIndex        =   203
+         TabIndex        =   201
          Tag             =   "NPCs"
          Top             =   0
          Visible         =   0   'False
@@ -1003,7 +1183,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cMoverNpc 
             Height          =   375
             Left            =   2400
-            TabIndex        =   195
+            TabIndex        =   193
             Top             =   3440
             Visible         =   0   'False
             Width           =   1815
@@ -1090,7 +1270,7 @@ Begin VB.Form FrmMain
          Left            =   0
          ScaleHeight     =   4365
          ScaleWidth      =   4365
-         TabIndex        =   201
+         TabIndex        =   199
          Tag             =   "Traslados"
          Top             =   0
          Visible         =   0   'False
@@ -1098,7 +1278,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cUnionManual 
             Height          =   375
             Left            =   240
-            TabIndex        =   77
+            TabIndex        =   76
             Top             =   2160
             Visible         =   0   'False
             Width           =   3855
@@ -1124,7 +1304,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cInsertarTrans 
             Height          =   375
             Left            =   240
-            TabIndex        =   75
+            TabIndex        =   74
             Top             =   1440
             Visible         =   0   'False
             Width           =   3855
@@ -1161,7 +1341,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   315
             Left            =   1200
-            TabIndex        =   72
+            TabIndex        =   71
             Text            =   "1"
             Top             =   240
             Visible         =   0   'False
@@ -1181,7 +1361,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   315
             Left            =   1200
-            TabIndex        =   73
+            TabIndex        =   72
             Text            =   "1"
             Top             =   600
             Visible         =   0   'False
@@ -1201,7 +1381,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   315
             Left            =   1200
-            TabIndex        =   74
+            TabIndex        =   73
             Text            =   "1"
             Top             =   960
             Visible         =   0   'False
@@ -1210,7 +1390,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cInsertarTransOBJ 
             Height          =   375
             Left            =   240
-            TabIndex        =   76
+            TabIndex        =   75
             Top             =   1800
             Visible         =   0   'False
             Width           =   3855
@@ -1236,7 +1416,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cUnionAuto 
             Height          =   375
             Left            =   240
-            TabIndex        =   78
+            TabIndex        =   77
             Top             =   2520
             Visible         =   0   'False
             Width           =   3855
@@ -1262,7 +1442,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H cQuitarTrans 
             Height          =   375
             Left            =   240
-            TabIndex        =   79
+            TabIndex        =   78
             Top             =   2880
             Visible         =   0   'False
             Width           =   3855
@@ -1301,7 +1481,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   210
             Left            =   240
-            TabIndex        =   82
+            TabIndex        =   81
             Top             =   1005
             Visible         =   0   'False
             Width           =   735
@@ -1322,7 +1502,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   210
             Left            =   240
-            TabIndex        =   81
+            TabIndex        =   80
             Top             =   645
             Visible         =   0   'False
             Width           =   900
@@ -1343,216 +1523,10 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   210
             Left            =   240
-            TabIndex        =   80
+            TabIndex        =   79
             Top             =   285
             Visible         =   0   'False
             Width           =   435
-         End
-      End
-      Begin VB.PictureBox picPanel 
-         Appearance      =   0  'Flat
-         BackColor       =   &H80000000&
-         BorderStyle     =   0  'None
-         BeginProperty Font 
-            Name            =   "MS Sans Serif"
-            Size            =   8.25
-            Charset         =   0
-            Weight          =   400
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         ForeColor       =   &H80000008&
-         Height          =   4365
-         Index           =   2
-         Left            =   0
-         ScaleHeight     =   4365
-         ScaleWidth      =   4365
-         TabIndex        =   202
-         Tag             =   "Bloqueos"
-         Top             =   0
-         Visible         =   0   'False
-         Width           =   4365
-         Begin WorldEditor.lvButtons_H cVerBloqueos 
-            Height          =   495
-            Left            =   120
-            TabIndex        =   52
-            Top             =   240
-            Visible         =   0   'False
-            Width           =   4095
-            _ExtentX        =   7223
-            _ExtentY        =   873
-            Caption         =   "&Mostrar Bloqueos"
-            CapAlign        =   2
-            BackStyle       =   2
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   700
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            cGradient       =   0
-            Mode            =   1
-            Value           =   0   'False
-            cBack           =   -2147483633
-         End
-         Begin WorldEditor.lvButtons_H cQuitarBloqueo 
-            Height          =   975
-            Left            =   120
-            TabIndex        =   54
-            Top             =   840
-            Visible         =   0   'False
-            Width           =   4095
-            _ExtentX        =   7223
-            _ExtentY        =   1720
-            Caption         =   "&Quitar Bloqueos"
-            CapAlign        =   2
-            BackStyle       =   2
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   700
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            cGradient       =   0
-            Mode            =   1
-            Value           =   0   'False
-            cBack           =   -2147483633
-         End
-         Begin WorldEditor.lvButtons_H cInsertarBloqueo 
-            Height          =   615
-            Left            =   120
-            TabIndex        =   53
-            Top             =   2040
-            Visible         =   0   'False
-            Width           =   4095
-            _ExtentX        =   7223
-            _ExtentY        =   1085
-            Caption         =   "&Insertar Bloqueos"
-            CapAlign        =   2
-            BackStyle       =   2
-            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-               Name            =   "Arial"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   700
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            cGradient       =   0
-            Mode            =   1
-            Value           =   0   'False
-            cBack           =   -2147483633
-         End
-         Begin VB.CommandButton BloqAll 
-            Caption         =   "X"
-            BeginProperty Font 
-               Name            =   "MS Sans Serif"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Left            =   1905
-            TabIndex        =   169
-            Top             =   3225
-            Visible         =   0   'False
-            Width           =   255
-         End
-         Begin VB.CheckBox chkBloqueo 
-            BackColor       =   &H80000000&
-            Caption         =   "N"
-            BeginProperty Font 
-               Name            =   "MS Sans Serif"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Index           =   2
-            Left            =   1905
-            TabIndex        =   168
-            Top             =   2865
-            Value           =   1  'Checked
-            Visible         =   0   'False
-            Width           =   495
-         End
-         Begin VB.CheckBox chkBloqueo 
-            Alignment       =   1  'Right Justify
-            BackColor       =   &H80000000&
-            Caption         =   "O"
-            BeginProperty Font 
-               Name            =   "MS Sans Serif"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Index           =   1
-            Left            =   1305
-            TabIndex        =   167
-            Top             =   3225
-            Value           =   1  'Checked
-            Visible         =   0   'False
-            Width           =   495
-         End
-         Begin VB.CheckBox chkBloqueo 
-            BackColor       =   &H80000000&
-            Caption         =   "S"
-            BeginProperty Font 
-               Name            =   "MS Sans Serif"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Index           =   0
-            Left            =   1905
-            TabIndex        =   166
-            Top             =   3585
-            Value           =   1  'Checked
-            Visible         =   0   'False
-            Width           =   495
-         End
-         Begin VB.CheckBox chkBloqueo 
-            BackColor       =   &H80000000&
-            Caption         =   "E"
-            BeginProperty Font 
-               Name            =   "MS Sans Serif"
-               Size            =   8.25
-               Charset         =   0
-               Weight          =   400
-               Underline       =   0   'False
-               Italic          =   0   'False
-               Strikethrough   =   0   'False
-            EndProperty
-            Height          =   255
-            Index           =   3
-            Left            =   2265
-            TabIndex        =   165
-            Top             =   3225
-            Value           =   1  'Checked
-            Visible         =   0   'False
-            Width           =   495
          End
       End
       Begin VB.PictureBox picPanel 
@@ -1574,7 +1548,7 @@ Begin VB.Form FrmMain
          Left            =   0
          ScaleHeight     =   4365
          ScaleWidth      =   4365
-         TabIndex        =   204
+         TabIndex        =   202
          Tag             =   "NPCs Hostiles"
          Top             =   0
          Visible         =   0   'False
@@ -1583,7 +1557,7 @@ Begin VB.Form FrmMain
             Height          =   735
             Index           =   1
             Left            =   240
-            TabIndex        =   71
+            TabIndex        =   70
             Top             =   3360
             Visible         =   0   'False
             Width           =   1815
@@ -1610,7 +1584,7 @@ Begin VB.Form FrmMain
             Height          =   375
             Index           =   1
             Left            =   120
-            TabIndex        =   70
+            TabIndex        =   69
             Top             =   3840
             Visible         =   0   'False
             Width           =   2175
@@ -1651,7 +1625,7 @@ Begin VB.Form FrmMain
             ItemData        =   "frmMain.frx":62AA
             Left            =   3360
             List            =   "frmMain.frx":62AC
-            TabIndex        =   69
+            TabIndex        =   68
             Text            =   "500"
             Top             =   3120
             Visible         =   0   'False
@@ -1675,7 +1649,7 @@ Begin VB.Form FrmMain
             ItemData        =   "frmMain.frx":62AE
             Left            =   840
             List            =   "frmMain.frx":62B0
-            TabIndex        =   66
+            TabIndex        =   65
             Text            =   "1"
             Top             =   3120
             Visible         =   0   'False
@@ -1699,7 +1673,7 @@ Begin VB.Form FrmMain
             Left            =   4440
             List            =   "frmMain.frx":62B4
             Sorted          =   -1  'True
-            TabIndex        =   68
+            TabIndex        =   67
             Tag             =   "-1"
             Top             =   120
             Visible         =   0   'False
@@ -1720,7 +1694,7 @@ Begin VB.Form FrmMain
             Height          =   330
             Index           =   2
             Left            =   600
-            TabIndex        =   67
+            TabIndex        =   66
             Top             =   2760
             Visible         =   0   'False
             Width           =   3615
@@ -1811,7 +1785,7 @@ Begin VB.Form FrmMain
          Left            =   0
          ScaleHeight     =   4365
          ScaleWidth      =   4365
-         TabIndex        =   209
+         TabIndex        =   207
          Tag             =   "Luces"
          Top             =   0
          Visible         =   0   'False
@@ -1830,7 +1804,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H00FFFFFF&
             Height          =   285
             Left            =   240
-            TabIndex        =   93
+            TabIndex        =   92
             Text            =   "0"
             Top             =   2640
             Visible         =   0   'False
@@ -1851,7 +1825,7 @@ Begin VB.Form FrmMain
             Left            =   600
             ScaleHeight     =   315
             ScaleWidth      =   315
-            TabIndex        =   92
+            TabIndex        =   91
             Top             =   960
             Visible         =   0   'False
             Width           =   375
@@ -1870,7 +1844,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H00FFFFFF&
             Height          =   285
             Left            =   1200
-            TabIndex        =   87
+            TabIndex        =   86
             Text            =   "0"
             Top             =   960
             Visible         =   0   'False
@@ -1879,7 +1853,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H insertarLuz 
             Height          =   375
             Left            =   240
-            TabIndex        =   88
+            TabIndex        =   87
             Top             =   1800
             Visible         =   0   'False
             Width           =   3855
@@ -1905,7 +1879,7 @@ Begin VB.Form FrmMain
          Begin WorldEditor.lvButtons_H QuitarLuz 
             Height          =   375
             Left            =   240
-            TabIndex        =   89
+            TabIndex        =   88
             Top             =   2160
             Visible         =   0   'False
             Width           =   3855
@@ -1942,7 +1916,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   495
             Left            =   360
-            TabIndex        =   135
+            TabIndex        =   134
             Top             =   3120
             Visible         =   0   'False
             Width           =   3135
@@ -1967,7 +1941,7 @@ Begin VB.Form FrmMain
          Left            =   0
          ScaleHeight     =   4365
          ScaleWidth      =   4365
-         TabIndex        =   210
+         TabIndex        =   208
          Tag             =   "Casas"
          Top             =   0
          Visible         =   0   'False
@@ -1986,7 +1960,7 @@ Begin VB.Form FrmMain
             ForeColor       =   &H80000014&
             Height          =   2580
             Left            =   120
-            TabIndex        =   199
+            TabIndex        =   197
             Top             =   120
             Visible         =   0   'False
             Width           =   4095
@@ -2004,7 +1978,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   495
             Left            =   120
-            TabIndex        =   200
+            TabIndex        =   198
             Top             =   2760
             Visible         =   0   'False
             Width           =   4095
@@ -2159,7 +2133,7 @@ Begin VB.Form FrmMain
       Picture         =   "frmMain.frx":62B6
       ScaleHeight     =   1035
       ScaleWidth      =   1035
-      TabIndex        =   188
+      TabIndex        =   186
       TabStop         =   0   'False
       Top             =   3360
       Width           =   1095
@@ -2255,7 +2229,7 @@ Begin VB.Form FrmMain
       Height          =   375
       Index           =   23
       Left            =   22320
-      TabIndex        =   186
+      TabIndex        =   184
       Top             =   2520
       Width           =   1815
       _ExtentX        =   3201
@@ -2296,7 +2270,7 @@ Begin VB.Form FrmMain
       ScaleHeight     =   865
       ScaleMode       =   3  'Pixel
       ScaleWidth      =   1145
-      TabIndex        =   183
+      TabIndex        =   181
       Top             =   1560
       Width           =   17175
    End
@@ -2314,14 +2288,14 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   1095
       Left            =   16320
-      TabIndex        =   160
+      TabIndex        =   159
       Top             =   0
       Width           =   5655
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
          Index           =   18
          Left            =   120
-         TabIndex        =   161
+         TabIndex        =   160
          Top             =   240
          Width           =   1815
          _ExtentX        =   3201
@@ -2345,35 +2319,9 @@ Begin VB.Form FrmMain
       End
       Begin WorldEditor.lvButtons_H LvBOpcion 
          Height          =   375
-         Index           =   19
-         Left            =   120
-         TabIndex        =   162
-         Top             =   600
-         Width           =   1815
-         _ExtentX        =   3201
-         _ExtentY        =   661
-         Caption         =   "Dia / Noche"
-         CapAlign        =   2
-         BackStyle       =   2
-         BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-            Name            =   "Tahoma"
-            Size            =   9.75
-            Charset         =   0
-            Weight          =   700
-            Underline       =   0   'False
-            Italic          =   0   'False
-            Strikethrough   =   0   'False
-         EndProperty
-         cGradient       =   0
-         Mode            =   0
-         Value           =   0   'False
-         cBack           =   -2147483633
-      End
-      Begin WorldEditor.lvButtons_H LvBOpcion 
-         Height          =   375
          Index           =   21
          Left            =   2040
-         TabIndex        =   164
+         TabIndex        =   162
          Top             =   600
          Width           =   1695
          _ExtentX        =   2990
@@ -2399,7 +2347,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   22
          Left            =   2040
-         TabIndex        =   184
+         TabIndex        =   182
          Top             =   240
          Width           =   3495
          _ExtentX        =   6165
@@ -2425,7 +2373,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   23
          Left            =   3720
-         TabIndex        =   187
+         TabIndex        =   185
          Top             =   600
          Width           =   1815
          _ExtentX        =   3201
@@ -2462,7 +2410,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   6375
       Left            =   22080
-      TabIndex        =   136
+      TabIndex        =   135
       Top             =   120
       Width           =   3135
       Begin VB.CommandButton cmdDM 
@@ -2480,7 +2428,7 @@ Begin VB.Form FrmMain
          Index           =   4
          Left            =   600
          Style           =   1  'Graphical
-         TabIndex        =   141
+         TabIndex        =   140
          Top             =   480
          Width           =   240
       End
@@ -2499,7 +2447,7 @@ Begin VB.Form FrmMain
          Left            =   600
          Picture         =   "frmMain.frx":933A
          Style           =   1  'Graphical
-         TabIndex        =   140
+         TabIndex        =   139
          Top             =   720
          Width           =   240
       End
@@ -2518,7 +2466,7 @@ Begin VB.Form FrmMain
          Left            =   840
          Picture         =   "frmMain.frx":9621
          Style           =   1  'Graphical
-         TabIndex        =   139
+         TabIndex        =   138
          Top             =   480
          Width           =   240
       End
@@ -2537,7 +2485,7 @@ Begin VB.Form FrmMain
          Left            =   360
          Picture         =   "frmMain.frx":9910
          Style           =   1  'Graphical
-         TabIndex        =   138
+         TabIndex        =   137
          Top             =   480
          Width           =   240
       End
@@ -2556,7 +2504,7 @@ Begin VB.Form FrmMain
          Left            =   600
          Picture         =   "frmMain.frx":9C00
          Style           =   1  'Graphical
-         TabIndex        =   137
+         TabIndex        =   136
          Top             =   240
          Width           =   240
       End
@@ -2564,7 +2512,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   0
          Left            =   240
-         TabIndex        =   142
+         TabIndex        =   141
          ToolTipText     =   "Ver/Ocultar bloqueos"
          Top             =   1500
          Width           =   375
@@ -2591,7 +2539,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   1
          Left            =   1200
-         TabIndex        =   143
+         TabIndex        =   142
          ToolTipText     =   "Ver/Ocultar traslados"
          Top             =   1500
          Width           =   375
@@ -2618,7 +2566,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   2
          Left            =   1680
-         TabIndex        =   144
+         TabIndex        =   143
          ToolTipText     =   "Ver/Ocultar objetos"
          Top             =   1500
          Width           =   375
@@ -2645,7 +2593,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   3
          Left            =   720
-         TabIndex        =   145
+         TabIndex        =   144
          ToolTipText     =   "Ver/Ocultar triggers"
          Top             =   1500
          Width           =   375
@@ -2672,7 +2620,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   4
          Left            =   240
-         TabIndex        =   146
+         TabIndex        =   145
          ToolTipText     =   "Ver/Ocultar capa 1"
          Top             =   1080
          Width           =   375
@@ -2699,7 +2647,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   5
          Left            =   720
-         TabIndex        =   147
+         TabIndex        =   146
          ToolTipText     =   "Ver/Ocultar capa 2"
          Top             =   1080
          Width           =   375
@@ -2726,7 +2674,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   6
          Left            =   1200
-         TabIndex        =   148
+         TabIndex        =   147
          ToolTipText     =   "Ver/Ocultar capa 3"
          Top             =   1080
          Width           =   375
@@ -2753,7 +2701,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   7
          Left            =   1680
-         TabIndex        =   149
+         TabIndex        =   148
          ToolTipText     =   "Ver/Ocultar capa 4"
          Top             =   1080
          Width           =   375
@@ -2780,7 +2728,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   8
          Left            =   240
-         TabIndex        =   150
+         TabIndex        =   149
          Top             =   3840
          Visible         =   0   'False
          Width           =   1815
@@ -2807,7 +2755,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   9
          Left            =   240
-         TabIndex        =   151
+         TabIndex        =   150
          Top             =   2760
          Width           =   1815
          _ExtentX        =   3201
@@ -2833,7 +2781,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   10
          Left            =   240
-         TabIndex        =   152
+         TabIndex        =   151
          Top             =   3480
          Visible         =   0   'False
          Width           =   1815
@@ -2860,7 +2808,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   11
          Left            =   1200
-         TabIndex        =   153
+         TabIndex        =   152
          Top             =   240
          Width           =   855
          _ExtentX        =   1508
@@ -2886,7 +2834,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   12
          Left            =   240
-         TabIndex        =   154
+         TabIndex        =   153
          Top             =   1920
          Width           =   1815
          _ExtentX        =   3201
@@ -2912,7 +2860,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   13
          Left            =   240
-         TabIndex        =   155
+         TabIndex        =   154
          Top             =   4440
          Width           =   1815
          _ExtentX        =   3201
@@ -2938,7 +2886,7 @@ Begin VB.Form FrmMain
          Height          =   855
          Index           =   14
          Left            =   240
-         TabIndex        =   156
+         TabIndex        =   155
          Top             =   4920
          Width           =   855
          _ExtentX        =   1508
@@ -2964,7 +2912,7 @@ Begin VB.Form FrmMain
          Height          =   855
          Index           =   15
          Left            =   1200
-         TabIndex        =   157
+         TabIndex        =   156
          Top             =   4920
          Width           =   855
          _ExtentX        =   1508
@@ -2990,7 +2938,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   16
          Left            =   240
-         TabIndex        =   158
+         TabIndex        =   157
          Top             =   5880
          Width           =   1815
          _ExtentX        =   3201
@@ -3016,7 +2964,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   17
          Left            =   1200
-         TabIndex        =   159
+         TabIndex        =   158
          Top             =   600
          Width           =   855
          _ExtentX        =   1508
@@ -3042,7 +2990,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   20
          Left            =   240
-         TabIndex        =   163
+         TabIndex        =   161
          Top             =   3120
          Visible         =   0   'False
          Width           =   1815
@@ -3069,7 +3017,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   23
          Left            =   2160
-         TabIndex        =   193
+         TabIndex        =   191
          ToolTipText     =   "Ver/Ocultar capa 5"
          Top             =   1080
          Width           =   375
@@ -3096,7 +3044,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   24
          Left            =   2160
-         TabIndex        =   196
+         TabIndex        =   194
          ToolTipText     =   "Ver/Ocultar marca de luces"
          Top             =   1500
          Width           =   375
@@ -3123,7 +3071,7 @@ Begin VB.Form FrmMain
          Height          =   375
          Index           =   25
          Left            =   2640
-         TabIndex        =   197
+         TabIndex        =   195
          ToolTipText     =   "Ver/Ocultar marca de part�culas"
          Top             =   1500
          Width           =   375
@@ -3166,7 +3114,7 @@ Begin VB.Form FrmMain
       ScaleHeight     =   273
       ScaleMode       =   3  'Pixel
       ScaleWidth      =   289
-      TabIndex        =   134
+      TabIndex        =   133
       Top             =   10440
       Width           =   4335
    End
@@ -3191,7 +3139,7 @@ Begin VB.Form FrmMain
       ScaleHeight     =   91.954
       ScaleMode       =   0  'User
       ScaleWidth      =   85.556
-      TabIndex        =   131
+      TabIndex        =   130
       Top             =   120
       Visible         =   0   'False
       Width           =   1155
@@ -3199,7 +3147,7 @@ Begin VB.Form FrmMain
    Begin RichTextLib.RichTextBox RichTextBox1 
       Height          =   3735
       Left            =   25320
-      TabIndex        =   120
+      TabIndex        =   119
       Top             =   9000
       Width           =   3075
       _ExtentX        =   5424
@@ -3233,7 +3181,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   8055
       Left            =   22080
-      TabIndex        =   102
+      TabIndex        =   101
       Top             =   6480
       Width           =   3135
       Begin VB.CommandButton cmdNombreAuto 
@@ -3249,7 +3197,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   300
          Left            =   1150
-         TabIndex        =   191
+         TabIndex        =   189
          Top             =   6720
          Width           =   900
       End
@@ -3268,7 +3216,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   8
          Left            =   1200
-         TabIndex        =   190
+         TabIndex        =   188
          Top             =   5400
          Width           =   1215
       End
@@ -3287,7 +3235,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   7
          Left            =   120
-         TabIndex        =   189
+         TabIndex        =   187
          Top             =   6120
          Width           =   1935
       End
@@ -3306,7 +3254,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   6
          Left            =   120
-         TabIndex        =   185
+         TabIndex        =   183
          Top             =   5880
          Width           =   1935
       End
@@ -3323,7 +3271,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   285
          Left            =   1080
-         TabIndex        =   182
+         TabIndex        =   180
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -3341,7 +3289,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   285
          Left            =   600
-         TabIndex        =   181
+         TabIndex        =   179
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -3359,7 +3307,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   285
          Left            =   120
-         TabIndex        =   180
+         TabIndex        =   178
          Text            =   "0"
          Top             =   7200
          Width           =   495
@@ -3377,7 +3325,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   285
          Left            =   600
-         TabIndex        =   177
+         TabIndex        =   175
          Text            =   "0"
          Top             =   6700
          Width           =   495
@@ -3395,7 +3343,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   285
          Left            =   120
-         TabIndex        =   176
+         TabIndex        =   174
          Text            =   "0"
          Top             =   6700
          Width           =   495
@@ -3415,7 +3363,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   5
          Left            =   120
-         TabIndex        =   175
+         TabIndex        =   173
          Top             =   5400
          Width           =   1215
       End
@@ -3434,7 +3382,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   4
          Left            =   120
-         TabIndex        =   174
+         TabIndex        =   172
          Top             =   5640
          Width           =   1815
       End
@@ -3453,7 +3401,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   3
          Left            =   1200
-         TabIndex        =   173
+         TabIndex        =   171
          Top             =   5160
          Width           =   855
       End
@@ -3472,7 +3420,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   2
          Left            =   1200
-         TabIndex        =   172
+         TabIndex        =   170
          Top             =   4920
          Width           =   825
       End
@@ -3491,7 +3439,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   0
          Left            =   120
-         TabIndex        =   171
+         TabIndex        =   169
          Top             =   4920
          Width           =   1095
       End
@@ -3510,7 +3458,7 @@ Begin VB.Form FrmMain
          Height          =   255
          Index           =   1
          Left            =   120
-         TabIndex        =   170
+         TabIndex        =   168
          Top             =   5160
          Width           =   1095
       End
@@ -3528,7 +3476,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   255
          Left            =   120
-         TabIndex        =   130
+         TabIndex        =   129
          Top             =   4680
          Width           =   975
       End
@@ -3546,7 +3494,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   255
          Left            =   1200
-         TabIndex        =   129
+         TabIndex        =   128
          Top             =   4680
          Width           =   890
       End
@@ -3563,7 +3511,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   285
          Left            =   120
-         TabIndex        =   128
+         TabIndex        =   127
          Top             =   7680
          Width           =   1935
       End
@@ -3581,7 +3529,7 @@ Begin VB.Form FrmMain
          ItemData        =   "frmMain.frx":D0B1
          Left            =   840
          List            =   "frmMain.frx":D0BE
-         TabIndex        =   124
+         TabIndex        =   123
          Top             =   3960
          Width           =   1095
       End
@@ -3599,7 +3547,7 @@ Begin VB.Form FrmMain
          ItemData        =   "frmMain.frx":D0DA
          Left            =   840
          List            =   "frmMain.frx":D0E7
-         TabIndex        =   123
+         TabIndex        =   122
          Top             =   4320
          Width           =   1095
       End
@@ -3616,10 +3564,49 @@ Begin VB.Form FrmMain
             Strikethrough   =   0   'False
          EndProperty
          Height          =   975
+         Index           =   0
          Left            =   120
-         TabIndex        =   116
+         TabIndex        =   115
          Top             =   240
-         Width           =   1935
+         Width           =   2655
+         Begin VB.OptionButton optLight 
+            BackColor       =   &H80000000&
+            Caption         =   "Noche"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   195
+            Index           =   1
+            Left            =   1770
+            TabIndex        =   211
+            Top             =   500
+            Width           =   855
+         End
+         Begin VB.OptionButton optLight 
+            BackColor       =   &H80000000&
+            Caption         =   "Dia"
+            BeginProperty Font 
+               Name            =   "Verdana"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   195
+            Index           =   0
+            Left            =   1770
+            TabIndex        =   210
+            Top             =   240
+            Width           =   735
+         End
          Begin VB.TextBox LuzMapa 
             Enabled         =   0   'False
             BeginProperty Font 
@@ -3633,7 +3620,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   285
             Left            =   600
-            TabIndex        =   119
+            TabIndex        =   118
             Top             =   580
             Width           =   1095
          End
@@ -3652,7 +3639,7 @@ Begin VB.Form FrmMain
             Left            =   120
             ScaleHeight     =   315
             ScaleWidth      =   315
-            TabIndex        =   118
+            TabIndex        =   117
             Top             =   480
             Width           =   375
          End
@@ -3672,7 +3659,7 @@ Begin VB.Form FrmMain
             Height          =   195
             Left            =   120
             MaskColor       =   &H00404040&
-            TabIndex        =   117
+            TabIndex        =   116
             Top             =   240
             Width           =   1575
          End
@@ -3691,7 +3678,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   1815
          Left            =   120
-         TabIndex        =   106
+         TabIndex        =   105
          Top             =   2040
          Width           =   1935
          Begin VB.CommandButton ProbarMidi 
@@ -3707,7 +3694,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   255
             Left            =   600
-            TabIndex        =   115
+            TabIndex        =   114
             Top             =   370
             Width           =   855
          End
@@ -3723,7 +3710,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   285
             Left            =   120
-            TabIndex        =   114
+            TabIndex        =   113
             Text            =   "0"
             Top             =   360
             Width           =   375
@@ -3741,7 +3728,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   255
             Left            =   600
-            TabIndex        =   112
+            TabIndex        =   111
             Top             =   960
             Width           =   855
          End
@@ -3757,7 +3744,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   285
             Left            =   120
-            TabIndex        =   111
+            TabIndex        =   110
             Text            =   "0"
             Top             =   940
             Width           =   375
@@ -3775,7 +3762,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   285
             Left            =   960
-            TabIndex        =   109
+            TabIndex        =   108
             Top             =   1440
             Width           =   855
          End
@@ -3792,7 +3779,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   285
             Left            =   120
-            TabIndex        =   108
+            TabIndex        =   107
             Text            =   "0"
             Top             =   1440
             Width           =   735
@@ -3811,7 +3798,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   255
             Left            =   120
-            TabIndex        =   113
+            TabIndex        =   112
             Top             =   190
             Width           =   1575
          End
@@ -3829,7 +3816,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   255
             Left            =   120
-            TabIndex        =   110
+            TabIndex        =   109
             Top             =   720
             Width           =   1575
          End
@@ -3847,7 +3834,7 @@ Begin VB.Form FrmMain
             EndProperty
             Height          =   180
             Left            =   120
-            TabIndex        =   107
+            TabIndex        =   106
             Top             =   1250
             Width           =   1575
          End
@@ -3866,7 +3853,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   735
          Left            =   120
-         TabIndex        =   103
+         TabIndex        =   102
          Top             =   1320
          Width           =   1935
          Begin VB.CheckBox niebla 
@@ -3885,7 +3872,7 @@ Begin VB.Form FrmMain
             Height          =   195
             Left            =   120
             MaskColor       =   &H00404040&
-            TabIndex        =   121
+            TabIndex        =   120
             Top             =   480
             Width           =   855
          End
@@ -3905,7 +3892,7 @@ Begin VB.Form FrmMain
             Height          =   195
             Left            =   120
             MaskColor       =   &H00404040&
-            TabIndex        =   105
+            TabIndex        =   104
             Top             =   240
             Width           =   855
          End
@@ -3925,7 +3912,7 @@ Begin VB.Form FrmMain
             Height          =   195
             Left            =   1080
             MaskColor       =   &H00404040&
-            TabIndex        =   104
+            TabIndex        =   103
             Top             =   360
             Width           =   855
          End
@@ -3944,7 +3931,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   255
          Left            =   120
-         TabIndex        =   179
+         TabIndex        =   177
          Top             =   7000
          Width           =   1215
       End
@@ -3962,7 +3949,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   375
          Left            =   120
-         TabIndex        =   178
+         TabIndex        =   176
          Top             =   6500
          Width           =   1815
       End
@@ -3980,7 +3967,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   255
          Left            =   360
-         TabIndex        =   127
+         TabIndex        =   126
          Top             =   7500
          Width           =   1575
       End
@@ -3998,7 +3985,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   255
          Left            =   240
-         TabIndex        =   126
+         TabIndex        =   125
          Top             =   3960
          Width           =   495
       End
@@ -4016,7 +4003,7 @@ Begin VB.Form FrmMain
          EndProperty
          Height          =   255
          Left            =   120
-         TabIndex        =   125
+         TabIndex        =   124
          Top             =   4320
          Width           =   735
       End
@@ -4034,7 +4021,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   375
       Left            =   22200
-      TabIndex        =   101
+      TabIndex        =   100
       Top             =   6480
       Width           =   1695
    End
@@ -4059,7 +4046,7 @@ Begin VB.Form FrmMain
       ScaleHeight     =   100
       ScaleMode       =   0  'User
       ScaleWidth      =   101.01
-      TabIndex        =   96
+      TabIndex        =   95
       Top             =   6840
       Width           =   1500
       Begin VB.Shape ApuntadorRadar 
@@ -4302,7 +4289,7 @@ Begin VB.Form FrmMain
       Height          =   675
       Index           =   4
       Left            =   10080
-      TabIndex        =   83
+      TabIndex        =   82
       Top             =   360
       Visible         =   0   'False
       Width           =   900
@@ -4334,7 +4321,7 @@ Begin VB.Form FrmMain
       Height          =   1035
       Index           =   7
       Left            =   12000
-      TabIndex        =   84
+      TabIndex        =   83
       Top             =   30
       Width           =   900
       _ExtentX        =   1588
@@ -4365,7 +4352,7 @@ Begin VB.Form FrmMain
       Height          =   1035
       Index           =   8
       Left            =   12960
-      TabIndex        =   85
+      TabIndex        =   84
       Top             =   30
       Width           =   900
       _ExtentX        =   1588
@@ -4402,7 +4389,7 @@ Begin VB.Form FrmMain
    Begin WorldEditor.lvButtons_H cmdInformacionDelMapa 
       Height          =   375
       Left            =   18900
-      TabIndex        =   122
+      TabIndex        =   121
       Top             =   1125
       Width           =   2295
       _ExtentX        =   4048
@@ -4428,7 +4415,7 @@ Begin VB.Form FrmMain
       Height          =   1035
       Index           =   9
       Left            =   13920
-      TabIndex        =   198
+      TabIndex        =   196
       Top             =   30
       Width           =   900
       _ExtentX        =   1588
@@ -4455,6 +4442,32 @@ Begin VB.Form FrmMain
       ImgSize         =   24
       cBack           =   -2147483633
    End
+   Begin WorldEditor.lvButtons_H LvBOpcion 
+      Height          =   1035
+      Index           =   19
+      Left            =   14880
+      TabIndex        =   212
+      Top             =   30
+      Width           =   900
+      _ExtentX        =   1588
+      _ExtentY        =   1826
+      Caption         =   "Modo Noche"
+      CapAlign        =   2
+      BackStyle       =   2
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Arial"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      cGradient       =   0
+      Mode            =   0
+      Value           =   0   'False
+      cBack           =   -2147483633
+   End
    Begin VB.Label lblHUD 
       AutoSize        =   -1  'True
       BackStyle       =   0  'Transparent
@@ -4470,7 +4483,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   435
       Left            =   25680
-      TabIndex        =   192
+      TabIndex        =   190
       Top             =   13560
       Width           =   2145
    End
@@ -4489,7 +4502,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   495
       Left            =   25350
-      TabIndex        =   133
+      TabIndex        =   132
       Top             =   8550
       Width           =   855
    End
@@ -4506,7 +4519,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Left            =   22320
-      TabIndex        =   100
+      TabIndex        =   99
       Top             =   6120
       Width           =   1335
    End
@@ -4523,7 +4536,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Left            =   22320
-      TabIndex        =   99
+      TabIndex        =   98
       Top             =   5880
       Width           =   1335
    End
@@ -4540,7 +4553,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Left            =   22320
-      TabIndex        =   98
+      TabIndex        =   97
       Top             =   5640
       Width           =   1335
    End
@@ -4557,7 +4570,7 @@ Begin VB.Form FrmMain
       EndProperty
       Height          =   255
       Left            =   22320
-      TabIndex        =   97
+      TabIndex        =   96
       Top             =   5400
       Width           =   1335
    End
@@ -4576,7 +4589,7 @@ Begin VB.Form FrmMain
       ForeColor       =   &H00FFFFFF&
       Height          =   495
       Left            =   26280
-      TabIndex        =   94
+      TabIndex        =   93
       Top             =   8550
       Width           =   2175
    End
@@ -5840,26 +5853,27 @@ Private Sub Check3_Click()
 
         On Error GoTo Check3_MouseUp_Err
 
-100     If LoadingMap Then Exit Sub
+100     If LoadingMap Or isSyncingLightOptions Then Exit Sub
 102     If ColorAmb <> 0 Then
 104         Picture3.Enabled = False
 106         Picture3.BackColor = vbBlack
 108         Call AddtoRichTextBox(FrmMain.RichTextBox1, "La luz del mapa sera segun la climatologia.", 255, 255, 255, False, True, False)
 110         ColorAmb = 0 'Luz Base por defecto5
-112         engine.Map_Base_Light_Set &HFFFFFFFF
+112         Call ApplyViewBaseLight
 114         LuzMapa.Text = 0
 116         LightA.LightRenderAll
         Else
 118         Picture3.Enabled = True
 120         Picture3.BackColor = &HFFFFFF
-122         engine.Map_Base_Light_Set &HFFFFFFFF 'Luz de trabajo.
-124         ColorAmb = &HFFFFFFFF
+122         ColorAmb = MAP_DAY_BASE_LIGHT
+124         Call ApplyViewBaseLight
 126         LuzMapa.Text = Hex(&HFFFFFF)
 128         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Luz del mapa segun climatologia desactivada.", 255, 255, 255, False, True, False)
 130         LightA.LightRenderAll
 
         End If
 
+        Call SyncLightOptions
 132     MapInfo.Changed = 1
         Exit Sub
 Check3_MouseUp_Err:
@@ -5873,32 +5887,121 @@ Private Sub DiaNoche()
 
         On Error GoTo DiaNoche_Err
 
-100     mnuVerParticulas_Click
+100     isNightView = Not isNightView
+102     Call ApplyViewBaseLight
 
-102     If ColorAmb <> 0 Then
-104         Picture3.Enabled = False
-106         Picture3.BackColor = vbBlack
-108         Call AddtoRichTextBox(FrmMain.RichTextBox1, "La luz del mapa sera segun la climatologia.", 255, 255, 255, False, True, False)
-110         ColorAmb = 0 'Luz Base por defecto5
-112         engine.Map_Base_Light_Set &HFFFFFFFF
-114         LuzMapa.Text = 0
-116         LightA.LightRenderAll
+104     If isNightView Then
+106         LvBOpcion(DAY_NIGHT_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_ON_COLOR
+108         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Vista de trabajo: noche (no modifica el mapa).", 255, 255, 255, False, True, False)
         Else
-118         Picture3.Enabled = True
-120         Picture3.BackColor = &HFFFFFF
-122         engine.Map_Base_Light_Set &HFF8080AA 'Luz de trabajo.
-124         ColorAmb = &HFFFFFFFF
-126         LuzMapa.Text = Hex(&HFFFFFF)
-128         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Luz del mapa segun climatologia desactivada.", 255, 255, 255, False, True, False)
-130         LightA.LightRenderAll
+110         LvBOpcion(DAY_NIGHT_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_OFF_COLOR
+112         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Vista de trabajo: dia (no modifica el mapa).", 255, 255, 255, False, True, False)
 
         End If
 
         Exit Sub
 DiaNoche_Err:
-132     Call RegistrarError(Err.Number, Err.Description, "FrmMain.DiaNoche", Erl)
+114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.DiaNoche", Erl)
 
-134     Resume Next
+116     Resume Next
+
+End Sub
+
+Private Sub ApplyViewBaseLight()
+
+        On Error GoTo ApplyViewBaseLight_Err
+
+100     If isNightView Then
+102         Call engine.Map_Base_Light_Set(NIGHT_VIEW_BASE_LIGHT)
+104     ElseIf ColorAmb <> 0 Then
+106         Call engine.Map_Base_Light_Set(ColorAmb)
+        Else
+108         Call engine.Map_Base_Light_Set(MAP_DAY_BASE_LIGHT)
+
+        End If
+
+        Exit Sub
+ApplyViewBaseLight_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ApplyViewBaseLight", Erl)
+
+112     Resume Next
+
+End Sub
+
+Public Sub ResetNightView()
+
+        On Error GoTo ResetNightView_Err
+
+100     isNightView = False
+102     LvBOpcion(DAY_NIGHT_TOGGLE_BUTTON).BackColor = TOGGLE_BUTTON_OFF_COLOR
+
+        Exit Sub
+ResetNightView_Err:
+104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.ResetNightView", Erl)
+
+106     Resume Next
+
+End Sub
+
+Private Sub SetMapBaseLight(ByVal baseLight As Long)
+
+        On Error GoTo SetMapBaseLight_Err
+
+100     ColorAmb = baseLight
+102     Picture3.Enabled = True
+104     Picture3.BackColor = RGB((baseLight And COLOR_RED_MASK) \ COLOR_RED_DIVISOR, (baseLight And COLOR_GREEN_MASK) \ COLOR_GREEN_DIVISOR, baseLight And COLOR_BLUE_MASK)
+106     LuzMapa.Text = Hex(baseLight And COLOR_RGB_MASK)
+108     Call ApplyViewBaseLight
+110     Call SyncLightOptions
+112     MapInfo.Changed = 1
+
+        Exit Sub
+SetMapBaseLight_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SetMapBaseLight", Erl)
+
+116     Resume Next
+
+End Sub
+
+Public Sub SyncLightOptions()
+
+        On Error GoTo SyncLightOptions_Err
+
+100     isSyncingLightOptions = True
+102     Check3.value = IIf(ColorAmb = 0, vbChecked, vbUnchecked)
+104     optLight(LIGHT_OPTION_DAY).value = (ColorAmb = MAP_DAY_BASE_LIGHT)
+106     optLight(LIGHT_OPTION_NIGHT).value = (ColorAmb = MAP_NIGHT_BASE_LIGHT)
+108     isSyncingLightOptions = False
+
+        Exit Sub
+SyncLightOptions_Err:
+110     isSyncingLightOptions = False
+112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SyncLightOptions", Erl)
+
+114     Resume Next
+
+End Sub
+
+Private Sub optLight_Click(index As Integer)
+
+        On Error GoTo optLight_Click_Err
+
+100     If LoadingMap Or isSyncingLightOptions Then Exit Sub
+
+102     If index = LIGHT_OPTION_NIGHT Then
+104         Call SetMapBaseLight(MAP_NIGHT_BASE_LIGHT)
+106         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Luz base del mapa: noche.", 255, 255, 255, False, True, False)
+        Else
+108         Call SetMapBaseLight(MAP_DAY_BASE_LIGHT)
+110         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Luz base del mapa: dia.", 255, 255, 255, False, True, False)
+
+        End If
+
+        Exit Sub
+optLight_Click_Err:
+112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.optLight_Click", Erl)
+
+114     Resume Next
 
 End Sub
 
@@ -6854,15 +6957,7 @@ Private Sub LvBOpcion_Click(index As Integer)
 100     Select Case index
 
             Case 0
-102             cVerBloqueos.value = (cVerBloqueos.value = False)
-104             mnuVerBloqueos.Checked = cVerBloqueos.value
-
-106             If mnuVerBloqueos.Checked = False Then
-108                 LvBOpcion(0).BackColor = &H80000000
-                Else
-110                 LvBOpcion(0).BackColor = &H80FF80
-
-                End If
+102             Call SetBlocksVisible(Not VerBlockeados)
 
 112         Case 1
 114             mnuVerTranslados.Checked = (mnuVerTranslados.Checked = False)
@@ -7049,9 +7144,6 @@ Private Sub LvBOpcion_Click(index As Integer)
 
 328         Case 19
 330             Call DiaNoche
-332             cVerBloqueos.value = False
-334             cVerTriggers.value = False
-336             Call SetParticlesVisible(True)
 
 338         Case 20
 340             cSeleccionarSuperficie = False
@@ -7062,10 +7154,7 @@ Private Sub LvBOpcion_Click(index As Integer)
 348             Call frmRemplazo.Show
 
 350         Case 22
-352             Call Todas_las_Particulas_Click
-354             Call Todas_las_luces_Click
 356             Call mnuQuitarTriggers_Click
-358             Call DiaNoche
 
         End Select
 
@@ -7114,6 +7203,27 @@ Private Sub SetParticlesVisible(ByVal isVisible As Boolean)
         Exit Sub
 SetParticlesVisible_Err:
 110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SetParticlesVisible", Erl)
+
+112     Resume Next
+
+End Sub
+
+Public Sub SetBlocksVisible(ByVal isVisible As Boolean)
+
+        On Error GoTo SetBlocksVisible_Err
+
+100     VerBlockeados = isVisible
+102     mnuVerBloqueos.Checked = isVisible
+
+104     If isVisible Then
+106         LvBOpcion(0).BackColor = TOGGLE_BUTTON_ON_COLOR
+        Else
+108         LvBOpcion(0).BackColor = TOGGLE_BUTTON_OFF_COLOR
+        End If
+
+        Exit Sub
+SetBlocksVisible_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SetBlocksVisible", Erl)
 
 112     Resume Next
 
@@ -7509,23 +7619,6 @@ cUnionManual_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cUnionManual_Click", Erl)
 
 106     Resume Next
-
-End Sub
-
-Private Sub cverBloqueos_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
-        On Error GoTo cverBloqueos_Click_Err
-
-100     mnuVerBloqueos.Checked = cVerBloqueos.value
-        Exit Sub
-cverBloqueos_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cverBloqueos_Click", Erl)
-
-104     Resume Next
 
 End Sub
 
@@ -9406,15 +9499,9 @@ mnuVerAutomatico_Click_Err:
 End Sub
 
 Private Sub mnuVerBloqueos_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuVerBloqueos_Click_Err
-
-100     cVerBloqueos.value = (cVerBloqueos.value = False)
-102     mnuVerBloqueos.Checked = cVerBloqueos.value
+        
+100     Call SetBlocksVisible(Not VerBlockeados)
         Exit Sub
 mnuVerBloqueos_Click_Err:
 104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuVerBloqueos_Click", Erl)
@@ -9781,8 +9868,9 @@ Private Sub Picture3_Click()
 112     BackC = RGB(r, g, b)
 114     Picture3.BackColor = BackC
 116     LuzMapa.Text = Hex(LuzMapa)
-118     engine.Map_Base_Light_Set ColorAmb
+118     Call ApplyViewBaseLight
 120     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Luz de mapa aceptada. Luz: " & ColorAmb & ".", 255, 255, 255, False, True, False)
+        Call SyncLightOptions
 122     MapInfo.Changed = 1
         Exit Sub
 Picture3_Click_Err:

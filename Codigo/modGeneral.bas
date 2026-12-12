@@ -870,28 +870,7 @@ Private Sub CargarMapIni()
 168     FrmMain.mnuVerGrilla.Checked = Val(Leer.GetValue("MOSTRAR", "Grilla")) ' Grilla
 170     VerMarco = FrmMain.mnuVerMarco.Checked
 172     VerGrilla = FrmMain.mnuVerGrilla.Checked
-174     FrmMain.mnuVerBloqueos.Checked = Val(Leer.GetValue("MOSTRAR", "Bloqueos"))
-176     FrmMain.cVerTriggers.value = FrmMain.mnuVerTriggers.Checked
-178     FrmMain.cVerBloqueos.value = FrmMain.mnuVerBloqueos.Checked
-        ' Tamaño de visualizacion
-180     PantallaX = Val(Leer.GetValue("MOSTRAR", "PantallaX"))
-182     PantallaY = Val(Leer.GetValue("MOSTRAR", "PantallaY"))
-
-184     If PantallaX > 23 Or PantallaX <= 2 Then PantallaX = 23
-186     If PantallaY > 32 Or PantallaY <= 2 Then PantallaY = 32
-        ' [GS] 02/10/06
-        ' Tamaño de visualizacion en el cliente
-188     ClienteHeight = Val(Leer.GetValue("MOSTRAR", "ClienteHeight"))
-190     ClienteWidth = Val(Leer.GetValue("MOSTRAR", "ClienteWidth"))
-
-192     If ClienteHeight <= 0 Then ClienteHeight = 13
-194     If ClienteWidth <= 0 Then ClienteWidth = 17
-196     If FrmMain.cVerBloqueos.value = False Then
-198         FrmMain.LvBOpcion(0).BackColor = &H80000000
-        Else
-200         FrmMain.LvBOpcion(0).BackColor = &H80FF80
-
-        End If
+174     Call FrmMain.SetBlocksVisible(Val(Leer.GetValue("MOSTRAR", "Bloqueos")) <> 0)
 
 202     If FrmMain.cVerTriggers.value = False Then
 204         FrmMain.LvBOpcion(1).BackColor = &H80000000
