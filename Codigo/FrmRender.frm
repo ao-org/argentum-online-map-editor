@@ -1653,8 +1653,7 @@ Public Sub Command3_Click()
 
         Dim filename As String
 
-100     FrmMain.cVerBloqueos.value = (FrmMain.cVerBloqueos.value = False)
-        'FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
+100     Call FrmMain.SetBlocksVisible(Not VerBlockeados)
 102     FrmMain.mnuVerTranslados.Checked = (FrmMain.mnuVerTranslados.Checked = False)
 104     FrmMain.cVerTriggers.value = (FrmMain.cVerTriggers.value = False)
 

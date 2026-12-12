@@ -1487,7 +1487,6 @@ End Sub
 Public Sub GenerarVista()
         On Error GoTo GenerarVista_Err
 
-100     VerBlockeados = FrmMain.cVerBloqueos.value
 102     VerTriggers = FrmMain.cVerTriggers.value
 104     VerCapa1 = FrmMain.mnuVerCapa(1).Checked
 106     VerCapa2 = FrmMain.mnuVerCapa(2).Checked

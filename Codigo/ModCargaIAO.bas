@@ -1001,6 +1001,9 @@ Sub CompletarForms()
 
         End If
 
+        Call FrmMain.ResetNightView
+        Call FrmMain.SyncLightOptions
+
 172     FrmMain.lvlMin.Text = MapDat.level And &HFF
 174     FrmMain.lvlMax.Text = (MapDat.level And &HFF00) / &H100
 

@@ -27,6 +27,8 @@ Attribute VB_Name = "modPaneles"
 ' @date 20060530
 Option Explicit
 
+Private blocksViewBeforePanel As Boolean
+
 Private Declare Function SendMessageLong Lib "user32" Alias "SendMessageA" (ByVal hWnd As Long, ByVal wMsg As Long, ByVal wParam As Long, ByVal lParam As Long) As Long
 
 Private Const WM_SETREDRAW As Long = &HB
@@ -55,9 +57,8 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
                         End If
 
 128                 Case 2
-130                     FrmMain.cVerBloqueos.Tag = CInt(FrmMain.cVerBloqueos.Value)
-132                     FrmMain.cVerBloqueos.Value = True
-134                     FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
+130                     blocksViewBeforePanel = VerBlockeados
+132                     Call FrmMain.SetBlocksVisible(True)
 
 136                 Case 6
 138                     FrmMain.cVerTriggers.Tag = CInt(FrmMain.cVerTriggers.Value)
@@ -85,10 +86,7 @@ Public Sub EstSelectPanel(ByVal Numero As Byte, ByVal Activado As Boolean)
                         End If
 
 164                 Case 2
-
-166                     If LenB(FrmMain.cVerBloqueos.Tag) = 0 Then FrmMain.cVerBloqueos.Tag = 0
-168                     FrmMain.cVerBloqueos.Value = CBool(FrmMain.cVerBloqueos.Tag)
-170                     FrmMain.mnuVerBloqueos.Checked = FrmMain.cVerBloqueos.Value
+168                     Call FrmMain.SetBlocksVisible(blocksViewBeforePanel)
 
 172                 Case 6
 
@@ -155,7 +153,6 @@ Public Sub VerFuncion(ByVal Numero As Byte, ByVal Ver As Boolean, Optional Norma
 162         Case 2 ' Bloqueos
 164             FrmMain.cQuitarBloqueo.visible = Ver
 166             FrmMain.cInsertarBloqueo.visible = Ver
-168             FrmMain.cVerBloqueos.visible = Ver
 
                 Dim i As Integer
 

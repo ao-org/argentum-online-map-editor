@@ -28,6 +28,22 @@ Attribute VB_Name = "modDeclaraciones"
 ' @date 20081218
 Option Explicit
 
+Public Const DAY_NIGHT_TOGGLE_BUTTON As Long = 19
+Public Const MAP_DAY_BASE_LIGHT As Long = &HFFFFFFFF
+Public Const LIGHT_OPTION_DAY As Long = 0
+Public Const LIGHT_OPTION_NIGHT As Long = 1
+Public Const MAP_NIGHT_BASE_LIGHT As Long = &HFF787878
+Public Const NIGHT_VIEW_BASE_LIGHT As Long = &HFF787878
+Public Const COLOR_RGB_MASK As Long = &HFFFFFF
+Public Const COLOR_RED_MASK As Long = &HFF0000
+Public Const COLOR_GREEN_MASK As Long = &HFF00&
+Public Const COLOR_BLUE_MASK As Long = &HFF&
+Public Const COLOR_RED_DIVISOR As Long = &H10000
+Public Const COLOR_GREEN_DIVISOR As Long = &H100&
+
+Public isNightView As Boolean
+Public isSyncingLightOptions As Boolean
+
 'Compresion
 Public LightA           As New clsLight
 
