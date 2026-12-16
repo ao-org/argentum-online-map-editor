@@ -404,15 +404,7 @@ fPreviewGrh_Err:
 
 End Sub
 
-''
-' Indica la accion de mostrar Vista Previa de la Superficie seleccionada
-'
 Public Sub VistaPreviaDeSup()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 26/05/06
-        '*************************************************
         On Error Resume Next
 
         Dim SR  As RECT, DR As RECT
@@ -474,5 +466,30 @@ Public Sub VistaPreviaDeSup()
 166         CurrentGrh.grhindex = CurrentGrh.grhindex - Cont
 
         End If
+End Sub
 
+Public Sub PreviewTypedGrh()
+        On Error GoTo PreviewTypedGrh_Err
+
+        Dim typedGrh As Double
+
+100     typedGrh = Val(FrmMain.cGrh.Text)
+
+        'No se usa fPreviewGrh con valores invalidos porque cambia el texto mientras se escribe
+102     If typedGrh < 1 Or typedGrh > MaxGrhs Then
+104         Call FrmMain.PreviewGrh.Cls
+            Exit Sub
+        End If
+
+106     If GrhData(CLng(typedGrh)).NumFrames < 1 Then
+108         Call FrmMain.PreviewGrh.Cls
+            Exit Sub
+        End If
+
+110     Call fPreviewGrh(CLng(typedGrh))
+112     Call VistaPreviaDeSup
+
+        Exit Sub
+PreviewTypedGrh_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "modPaneles.PreviewTypedGrh", Erl)
 End Sub

@@ -5737,10 +5737,6 @@ End Sub
 
 Private Sub cFiltro_LostFocus(index As Integer)
 
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo cFiltro_LostFocus_Err
 
 100     HotKeysAllow = True
@@ -5753,11 +5749,6 @@ cFiltro_LostFocus_Err:
 End Sub
 
 Private Sub cGrh_KeyPress(KeyAscii As Integer)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo Fallo
 
 100     If KeyAscii = 13 Then
@@ -5776,6 +5767,26 @@ Private Sub cGrh_KeyPress(KeyAscii As Integer)
 Fallo:
 110     cGrh.Text = 1
 
+End Sub
+
+Private Sub cGrh_KeyUp(KeyCode As Integer, Shift As Integer)
+        On Error GoTo cGrh_KeyUp_Err
+
+100     Call modPaneles.PreviewTypedGrh
+
+        Exit Sub
+cGrh_KeyUp_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cGrh_KeyUp", Erl)
+End Sub
+
+Private Sub cGrh_Click()
+        On Error GoTo cGrh_Click_Err
+
+100     Call modPaneles.PreviewTypedGrh
+
+        Exit Sub
+cGrh_Click_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.cGrh_Click", Erl)
 End Sub
 
 Private Sub Check1_Click()
