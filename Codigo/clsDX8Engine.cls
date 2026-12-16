@@ -4950,27 +4950,46 @@ End Sub
 Private Sub DrawMinimapTeleports()
         On Error GoTo DrawMinimapTeleports_Err
 
-        Dim tileX      As Long
-        Dim tileY      As Long
-        Dim markOffset As Long
+        Dim tileX As Long
+        Dim tileY As Long
 
-100     markOffset = TELEPORT_MARK_TILES \ 2
-
-102     For tileY = YMinMapSize To YMaxMapSize
-104         For tileX = XMinMapSize To XMaxMapSize
-106             If MapData(tileX, tileY).particle_Index = TELEPORT_PARTICLE_INDEX Then
-108                 Call Engine_Draw_Box(CInt((tileX - 1 - markOffset) * TilePixelWidth), CInt((tileY - 1 - markOffset) * TilePixelHeight), CInt(TELEPORT_MARK_TILES * TilePixelWidth), CInt(TELEPORT_MARK_TILES * TilePixelHeight), TELEPORT_MARK_COLOR)
-                End If
-110         Next tileX
-112     Next tileY
+100     For tileY = YMinMapSize To YMaxMapSize
+102         For tileX = XMinMapSize To XMaxMapSize
+104             If MapData(tileX, tileY).particle_Index = TELEPORT_PARTICLE_INDEX Then Call DrawMinimapCircle(tileX, tileY)
+106         Next tileX
+108     Next tileY
 
         Exit Sub
 DrawMinimapTeleports_Err:
-114     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.DrawMinimapTeleports", Erl)
+110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.DrawMinimapTeleports", Erl)
+End Sub
+
+Private Sub DrawMinimapCircle(ByVal tileX As Long, ByVal tileY As Long)
+        On Error GoTo DrawMinimapCircle_Err
+
+        Dim centerX     As Long
+        Dim centerY     As Long
+        Dim radius      As Long
+        Dim stripOffset As Long
+        Dim stripMiddle As Long
+        Dim halfWidth   As Long
+
+100     radius = (TELEPORT_MARK_TILES * TilePixelWidth) \ 2
+102     centerX = (tileX - 1) * TilePixelWidth + TilePixelWidth \ 2
+104     centerY = (tileY - 1) * TilePixelHeight + TilePixelHeight \ 2
+
+106     For stripOffset = -radius To radius - TELEPORT_MARK_STRIP Step TELEPORT_MARK_STRIP
+108         stripMiddle = stripOffset + TELEPORT_MARK_STRIP \ 2
+110         halfWidth = CLng(Sqr(radius * radius - stripMiddle * stripMiddle))
+112         Call Engine_Draw_Box(CInt(centerX - halfWidth), CInt(centerY + stripOffset), CInt(halfWidth * 2), CInt(TELEPORT_MARK_STRIP), TELEPORT_MARK_COLOR)
+114     Next stripOffset
+
+        Exit Sub
+DrawMinimapCircle_Err:
+116     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.DrawMinimapCircle", Erl)
 End Sub
 
 Private Sub RenderTileMark(ByVal markText As String, ByVal markColor As Long, ByVal tilePixelX As Long, ByVal tilePixelY As Long, ByRef slotIndex As Long)
-
     On Error GoTo RenderTileMark_Err
 
     Dim textWidth   As Long
