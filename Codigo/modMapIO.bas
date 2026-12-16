@@ -425,7 +425,7 @@ ErrorSave:
 
 End Sub
 
-Private Sub UpdateMapMinimap(ByVal mapRoute As String)
+Public Sub UpdateMapMinimap(ByVal mapRoute As String)
         On Error GoTo UpdateMapMinimap_Err
 
         Dim mapName     As String
@@ -441,8 +441,9 @@ Private Sub UpdateMapMinimap(ByVal mapRoute As String)
 
 110     If engine.SaveMapMinimap(minimapPath) Then
 112         Call DibujarMiniMapa
+113         Call AddtoRichTextBox(FrmMain.RichTextBox1, "Minimapa generado: " & mapName & ".bmp", 255, 255, 255, False, True, False)
         Else
-114         Call AddtoRichTextBox(FrmMain.RichTextBox1, "El mapa se guardo, pero no se pudo actualizar el minimapa de " & mapName & ".", 255, 100, 100, False, True, False)
+114         Call AddtoRichTextBox(FrmMain.RichTextBox1, "No se pudo generar el minimapa de " & mapName & ".", 255, 100, 100, False, True, False)
         End If
 
         Exit Sub

@@ -5221,7 +5221,7 @@ Begin VB.Form FrmMain
          Caption         =   "Nro de mapa"
       End
       Begin VB.Menu Dibujarmini 
-         Caption         =   "Dibujar"
+         Caption         =   "Generar Minimapa"
       End
    End
    Begin VB.Menu mapppear 
@@ -6651,10 +6651,8 @@ desptranslados_Click_Err:
 End Sub
 
 Private Sub Dibujarmini_Click()
-
         On Error GoTo Dibujarmini_Click_Err
-
-100     Call DibujarMiniMapa
+100     If MapaCargado Then Call modMapIO.UpdateMapMinimap(PATH_Save & FrmMain.MapPest(4).Caption)
         Exit Sub
 Dibujarmini_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Dibujarmini_Click", Erl)
