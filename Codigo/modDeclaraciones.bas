@@ -361,6 +361,14 @@ Public NumNPCs   As Long
 
 'Public NumNPCsHOST As Integer
 Public NpcData() As NpcData
+
+'Nombre del NPC bajo el mouse
+Public Const NPC_HOVER_NAME_WIDTH  As Long = 320
+Public Const NPC_HOVER_NAME_HEIGHT As Long = 16
+Public Const NPC_HOVER_NAME_COLOR  As Long = &HFFFFFF00
+Public hoverViewX                  As Integer
+Public hoverViewY                  As Integer
+
 Public MostrarNpcDesc As Boolean
 Public MostrarNpcDescTexto As String
 Public MostrarNpcDescTitulo As String

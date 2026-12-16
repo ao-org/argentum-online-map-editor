@@ -1324,6 +1324,7 @@ Public Sub Render()
                 Text_Render font_list(1), TextoDesc, PosYDesc, PosXDesc, AnchoDesc, AltoDesc + 2, ColorTextoDesc, DT_TOP Or DT_LEFT, True
             End If
         End If
+        Call DrawNpcHoverName
 134     D3DDevice.EndScene
 135     D3DDevice.Present RE, ByVal 0, FrmMain.renderer.hWnd, ByVal 0
 136     lFrameLimiter = GetTickCount
@@ -1331,6 +1332,38 @@ Public Sub Render()
 140     timerElapsedTime = GetElapsedTime()
 142     timerTicksPerFrame = timerElapsedTime * engineBaseSpeed
 
+End Sub
+
+Private Sub DrawNpcHoverName()
+        On Error GoTo DrawNpcHoverName_Err
+
+        Dim hoverTileX    As Byte
+        Dim hoverTileY    As Byte
+        Dim hoverNpcIndex As Integer
+        Dim nameLeft      As Long
+        Dim nameTop       As Long
+
+100     If Not VerNpcs Then Exit Sub
+
+        'Se recalcula en cada frame: el mapa puede moverse con el mouse quieto
+102     Call ConvertCPtoTP(hoverViewX, hoverViewY, hoverTileX, hoverTileY)
+
+104     If hoverTileX < XMinMapSize Or hoverTileX > XMaxMapSize Then Exit Sub
+106     If hoverTileY < YMinMapSize Or hoverTileY > YMaxMapSize Then Exit Sub
+
+108     hoverNpcIndex = MapData(hoverTileX, hoverTileY).NpcIndex
+110     If hoverNpcIndex <= 0 Then Exit Sub
+112     If hoverNpcIndex > UBound(NpcData) Then Exit Sub
+
+        'Centrado en el tile, justo debajo de los pies
+114     nameLeft = (hoverViewX \ TilePixelWidth) * TilePixelWidth + (TilePixelWidth - NPC_HOVER_NAME_WIDTH) \ 2
+116     nameTop = (hoverViewY \ TilePixelHeight + 1) * TilePixelHeight
+
+118     Call Text_Render_ext(NpcData(hoverNpcIndex).Name & " (" & hoverNpcIndex & ")", nameTop, nameLeft, NPC_HOVER_NAME_WIDTH, NPC_HOVER_NAME_HEIGHT, NPC_HOVER_NAME_COLOR, True, True)
+
+        Exit Sub
+DrawNpcHoverName_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.DrawNpcHoverName", Erl)
 End Sub
 
 Sub ShowNextFrame()

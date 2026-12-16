@@ -10080,6 +10080,8 @@ Private Sub renderer_MouseMove(Button As Integer, Shift As Integer, X As Single,
 
 124     MouseX = X
 126     MouseY = Y
+        hoverViewX = X
+        hoverViewY = y
 
         'Make sure map is loaded
 128     If Not MapaCargado Then Exit Sub
