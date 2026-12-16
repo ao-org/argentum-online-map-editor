@@ -41,6 +41,7 @@ Private snapshotTiles()  As tTileSnapshot
 Private snapshotGeneral() As String
 Private snapshotRoute    As String
 Private hasSnapshot      As Boolean
+Private minimapOutdated  As Boolean
 
 Public Sub TakeMapSnapshot(ByVal mapRoute As String)
 
@@ -85,6 +86,7 @@ Public Sub WriteMapChangeLog(ByVal mapRoute As String)
         Dim categoryLine     As String
         Dim generalLines     As String
 
+        minimapOutdated = False
 100     compareWithEmpty = (Not hasSnapshot) Or (NormalizeRoute(mapRoute) <> snapshotRoute)
 
 102     For tileY = YMinMapSize To YMaxMapSize
@@ -99,6 +101,7 @@ Public Sub WriteMapChangeLog(ByVal mapRoute As String)
 114         Next tileX
 116     Next tileY
 
+117     minimapOutdated = HasVisualChanges(changeCounts)
 118     generalLines = BuildGeneralChangeLines(compareWithEmpty)
 119     generalChanged = compareWithEmpty Or (LenB(generalLines) > 0)
 
@@ -134,6 +137,33 @@ WriteMapChangeLog_Err:
 152     Call RegistrarError(Err.Number, Err.Description, "modMapChangeLog.WriteMapChangeLog", Erl)
 
 End Sub
+
+Public Function IsMinimapOutdated() As Boolean
+
+100     IsMinimapOutdated = minimapOutdated
+
+End Function
+
+Private Function HasVisualChanges(ByRef changeCounts() As Long) As Boolean
+
+        Dim layerIndex As Long
+        Dim changeType As Long
+
+100     For changeType = CHANGE_ADDED To CHANGE_MODIFIED
+102         If changeCounts(CATEGORY_OBJECTS, changeType) > 0 Or changeCounts(CATEGORY_PARTICLES, changeType) > 0 Then
+104             HasVisualChanges = True
+                Exit Function
+            End If
+
+106         For layerIndex = 1 To MAP_LAYER_COUNT
+108             If changeCounts(layerIndex, changeType) > 0 Then
+110                 HasVisualChanges = True
+                    Exit Function
+                End If
+112         Next layerIndex
+114     Next changeType
+
+End Function
 
 Private Function CaptureTile(ByVal tileX As Long, ByVal tileY As Long) As tTileSnapshot
 

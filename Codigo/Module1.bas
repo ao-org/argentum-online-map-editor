@@ -65,7 +65,7 @@ Public Sub DibujarMiniMapa()
         '106     Debug.Print FrmMain.MiniMap.image
         '108     Debug.Print FrmMain.MiniMap.Picture
         '110     Debug.Print mimapa
-104     FrmMain.MiniMap.Picture = LoadPicture(App.Path & "\Recursos\minimapas\" & mimapa)
+104     FrmMain.MiniMap.Picture = LoadPicture(App.Path & MINIMAP_FOLDER & mimapa)
 
 106     For map_y = 1 To 100
 108         For map_x = 1 To 100

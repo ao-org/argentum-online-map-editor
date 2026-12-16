@@ -4541,12 +4541,6 @@ End Function
 Public Function Map_Particle_Group_Get(ByVal map_x As Integer, ByVal map_y As Integer) As Long
 
         On Error GoTo Map_Particle_Group_Get_Err
-
-        '*****************************************************************
-        'Author: Aaron Perkins
-        'Last Modify Date: 2/20/2003
-        'Checks to see if a tile position has a particle_group_index and return it
-        '*****************************************************************
 100     If InMapBounds(map_x, map_y) Then
 102         Map_Particle_Group_Get = MapData(map_x, map_y).particle_group
         Else
@@ -4563,11 +4557,6 @@ Map_Particle_Group_Get_Err:
 End Function
 
 Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
-
-        '*************************************************
-        'Author: Torres Patricio(Pato)
-        'Last modified:12/03/11
-        '*************************************************
         Dim D3DWindow        As D3DPRESENT_PARAMETERS
 
         Dim Y                As Long     'Keeps track of where on map we are
@@ -4826,6 +4815,158 @@ Public Sub MapCapture(ByRef Format As Boolean, ByVal ConBordes As Boolean)
         '''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
         Exit Sub
 
+End Sub
+
+Public Function SaveMapMinimap(ByVal filePath As String) As Boolean
+        On Error GoTo SaveMapMinimap_Err
+
+        Dim mapViewport    As D3DVIEWPORT8
+        Dim surfaceInfo    As D3DSURFACE_DESC
+        Dim backSurface    As Direct3DSurface8
+        Dim mapSurface     As Direct3DSurface8
+        Dim minimapSurface As Direct3DSurface8
+        Dim sourceRect     As RECT
+        Dim minimapRect    As RECT
+        Dim emptyPalette   As PALETTEENTRY
+        Dim tileX          As Long
+        Dim tileY          As Long
+        Dim sceneStarted   As Boolean
+
+100     mapViewport.Width = MAP_SURFACE_SIZE
+102     mapViewport.Height = MAP_SURFACE_SIZE
+104     mapViewport.MinZ = 0
+106     mapViewport.MaxZ = 1
+108     Call D3DDevice.SetViewport(mapViewport)
+110     Call D3DDevice.Clear(0, ByVal 0, D3DCLEAR_TARGET, 0, 1#, 0)
+112     Call D3DDevice.BeginScene
+114     sceneStarted = True
+
+116     Call DrawMinimapLayer(1, 0)
+118     Call DrawMinimapLayer(2, 1)
+120     Call DrawMinimapLayer(3, 1)
+
+        'Objetos y capa 4 por fila, para respetar la profundidad
+122     For tileY = YMinMapSize To YMaxMapSize
+124         For tileX = XMinMapSize To XMaxMapSize
+126             If MapData(tileX, tileY).objInfo.ObjIndex <> 0 Then Call DrawMinimapGrh(MapData(tileX, tileY).objGrh.grhIndex, tileX, tileY, 1)
+128             Call DrawMinimapGrh(MapData(tileX, tileY).Graphic(4).grhIndex, tileX, tileY, 1)
+130         Next tileX
+132     Next tileY
+
+134     Call DrawMinimapLayer(5, 1)
+135     Call DrawMinimapTeleports
+
+136     sceneStarted = False
+138     Call D3DDevice.EndScene
+
+        'Se copia a memoria y se reduce, sin depender de ninguna ventana
+140     Set backSurface = D3DDevice.GetBackBuffer(0, D3DBACKBUFFER_TYPE_MONO)
+142     Call backSurface.GetDesc(surfaceInfo)
+144     Set mapSurface = D3DDevice.CreateImageSurface(MAP_SURFACE_SIZE, MAP_SURFACE_SIZE, surfaceInfo.Format)
+146     Call D3DDevice.CopyRects(backSurface, ByVal 0&, 0, mapSurface, ByVal 0&)
+148     Set minimapSurface = D3DDevice.CreateImageSurface(MINIMAP_SIZE, MINIMAP_SIZE, D3DFMT_X8R8G8B8)
+
+150     sourceRect.Left = MINIMAP_BORDER_X * TilePixelWidth
+152     sourceRect.top = MINIMAP_BORDER_Y * TilePixelHeight
+154     sourceRect.Right = (XMaxMapSize - MINIMAP_BORDER_X) * TilePixelWidth
+156     sourceRect.Bottom = (YMaxMapSize - MINIMAP_BORDER_Y) * TilePixelHeight
+157     minimapRect.Right = MINIMAP_SIZE
+        minimapRect.Bottom = MINIMAP_SIZE
+158     Call D3DX.LoadSurfaceFromSurface(minimapSurface, ByVal 0&, minimapRect, mapSurface, ByVal 0&, sourceRect, D3DX_FILTER_TRIANGLE, 0)
+160     Call D3DX.SaveSurfaceToFile(filePath, D3DXIFF_BMP, minimapSurface, emptyPalette, minimapRect)
+
+162     Call RestoreRendererViewport
+164     SaveMapMinimap = True
+
+        Exit Function
+SaveMapMinimap_Err:
+166     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.SaveMapMinimap", Erl)
+168     If sceneStarted Then Call D3DDevice.EndScene
+170     Call RestoreRendererViewport
+End Function
+
+Private Sub RestoreRendererViewport()
+        On Error GoTo RestoreRendererViewport_Err
+
+        Dim rendererViewport As D3DVIEWPORT8
+
+100     rendererViewport.Width = FrmMain.renderer.ScaleWidth
+102     rendererViewport.Height = FrmMain.renderer.ScaleHeight
+104     rendererViewport.MinZ = 0
+106     rendererViewport.MaxZ = 1
+108     Call D3DDevice.SetViewport(rendererViewport)
+
+        Exit Sub
+RestoreRendererViewport_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.RestoreRendererViewport", Erl)
+End Sub
+
+Private Sub DrawMinimapLayer(ByVal layerIndex As Long, ByVal center As Byte)
+        On Error GoTo DrawMinimapLayer_Err
+
+        Dim tileX As Long
+        Dim tileY As Long
+
+100     For tileY = YMinMapSize To YMaxMapSize
+102         For tileX = XMinMapSize To XMaxMapSize
+104             Call DrawMinimapGrh(MapData(tileX, tileY).Graphic(layerIndex).grhIndex, tileX, tileY, center)
+106         Next tileX
+108     Next tileY
+
+        Exit Sub
+DrawMinimapLayer_Err:
+110     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.DrawMinimapLayer", Erl)
+End Sub
+
+'No usa Draw_Grh porque esa rutina puede borrar graficos rotos del mapa
+Private Sub DrawMinimapGrh(ByVal grhIndex As Long, ByVal tileX As Long, ByVal tileY As Long, ByVal center As Byte)
+        On Error GoTo DrawMinimapGrh_Err
+
+        Dim frameGrh As Long
+        Dim pixelX   As Long
+        Dim pixelY   As Long
+
+100     If grhIndex < 1 Or grhIndex > MaxGrhs Then Exit Sub
+102     If GrhData(grhIndex).NumFrames < 1 Then Exit Sub
+
+104     frameGrh = GrhData(grhIndex).Frames(1)
+106     If frameGrh < 1 Or frameGrh > MaxGrhs Then Exit Sub
+
+108     pixelX = (tileX - 1) * TilePixelWidth
+110     pixelY = (tileY - 1) * TilePixelHeight
+
+112     If center <> 0 Then
+114         pixelX = pixelX - Int(GrhData(frameGrh).TileWidth * (TilePixelWidth \ 2)) + TilePixelWidth \ 2
+116         pixelY = pixelY - Int(GrhData(frameGrh).TileHeight * TilePixelHeight) + TilePixelHeight
+        End If
+
+118     Call Device_Box_Textured_Render(frameGrh, pixelX, pixelY, GrhData(frameGrh).pixelWidth, GrhData(frameGrh).pixelHeight, COLOR_WHITE, GrhData(frameGrh).sX, GrhData(frameGrh).sY, False, 0)
+
+        Exit Sub
+DrawMinimapGrh_Err:
+120     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.DrawMinimapGrh", Erl)
+End Sub
+
+Private Sub DrawMinimapTeleports()
+        On Error GoTo DrawMinimapTeleports_Err
+
+        Dim tileX      As Long
+        Dim tileY      As Long
+        Dim markOffset As Long
+
+100     markOffset = TELEPORT_MARK_TILES \ 2
+
+102     For tileY = YMinMapSize To YMaxMapSize
+104         For tileX = XMinMapSize To XMaxMapSize
+106             If MapData(tileX, tileY).particle_Index = TELEPORT_PARTICLE_INDEX Then
+108                 Call Engine_Draw_Box(CInt((tileX - 1 - markOffset) * TilePixelWidth), CInt((tileY - 1 - markOffset) * TilePixelHeight), CInt(TELEPORT_MARK_TILES * TilePixelWidth), CInt(TELEPORT_MARK_TILES * TilePixelHeight), TELEPORT_MARK_COLOR)
+                End If
+110         Next tileX
+112     Next tileY
+
+        Exit Sub
+DrawMinimapTeleports_Err:
+114     Call RegistrarError(Err.Number, Err.Description, "clsDX8Engine.DrawMinimapTeleports", Erl)
 End Sub
 
 Private Sub RenderTileMark(ByVal markText As String, ByVal markColor As Long, ByVal tilePixelX As Long, ByVal tilePixelY As Long, ByRef slotIndex As Long)

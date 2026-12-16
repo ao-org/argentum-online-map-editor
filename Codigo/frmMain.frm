@@ -3103,6 +3103,7 @@ Begin VB.Form FrmMain
       _Version        =   393217
       BackColor       =   0
       BorderStyle     =   0
+      Enabled         =   -1  'True
       TextRTF         =   $"frmMain.frx":D03A
       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
          Name            =   "Arial"
@@ -8719,15 +8720,9 @@ mnuGuardarcomoJPG_Click_Err:
 End Sub
 
 Public Sub mnuGuardarMapa_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuGuardarMapa_Click_Err
 
 100     Call modEdicion.Bloquear_Bordes
-102     SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
 104     Call modMapIO.GuardarMapa(PATH_Save & FrmMain.MapPest(4).Caption)
         Exit Sub
 mnuGuardarMapa_Click_Err:
@@ -8738,11 +8733,6 @@ mnuGuardarMapa_Click_Err:
 End Sub
 
 Private Sub mnuGuardarMapaComo_Click()
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo mnuGuardarMapaComo_Click_Err
 
 100     modMapIO.GuardarMapa
@@ -8755,11 +8745,6 @@ mnuGuardarMapaComo_Click_Err:
 End Sub
 
 Private Sub mnuGuardarUltimaConfig_Click()
-
-    '*************************************************
-    'Author: ^[GS]^
-    'Last modified: 23/05/06
-    '*************************************************
     Rem mnuGuardarUltimaConfig.Checked = (mnuGuardarUltimaConfig.Checked = False)
 End Sub
 

@@ -293,6 +293,7 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 100     If FormatoIAO Then
 102         If Save_Map_Data(SaveAs) Then
 103             Call WriteMapChangeLog(SaveAs)
+                If IsMinimapOutdated() Then Call UpdateMapMinimap(SaveAs)
             End If
 104         MapInfo.Changed = 0
             Exit Sub
@@ -422,6 +423,31 @@ Public Sub MapaV2_Guardar(ByVal SaveAs As String)
 ErrorSave:
 258     MsgBox "Error en GuardarV2, nro. " & Err.Number & " - " & Err.Description
 
+End Sub
+
+Private Sub UpdateMapMinimap(ByVal mapRoute As String)
+        On Error GoTo UpdateMapMinimap_Err
+
+        Dim mapName     As String
+        Dim minimapPath As String
+
+100     mapName = LCase$(mid$(mapRoute, InStrRev(mapRoute, "\") + 1))
+102     If InStrRev(mapName, ".") > 0 Then mapName = Left$(mapName, InStrRev(mapName, ".") - 1)
+
+104     If Left$(mapName, Len(MAP_RENDER_FILE_PREFIX)) <> MAP_RENDER_FILE_PREFIX Then Exit Sub
+106     If Not IsNumeric(mid$(mapName, Len(MAP_RENDER_FILE_PREFIX) + 1)) Then Exit Sub
+
+108     minimapPath = App.Path & MINIMAP_FOLDER & mapName & ".bmp"
+
+110     If engine.SaveMapMinimap(minimapPath) Then
+112         Call DibujarMiniMapa
+        Else
+114         Call AddtoRichTextBox(FrmMain.RichTextBox1, "El mapa se guardo, pero no se pudo actualizar el minimapa de " & mapName & ".", 255, 100, 100, False, True, False)
+        End If
+
+        Exit Sub
+UpdateMapMinimap_Err:
+116     Call RegistrarError(Err.Number, Err.Description, "modMapIO.UpdateMapMinimap", Erl)
 End Sub
 
 ''

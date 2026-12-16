@@ -238,7 +238,15 @@ Public MiRadarY      As Integer
 Public bRefreshRadar As Boolean
 
 Public Const MAP_RENDER_FOLDER      As String = "\..\Recursos\Render\"
-Public Const MAP_RENDER_FILE_PREFIX As String = "mapa"
+Public Const MAP_RENDER_FILE_PREFIX  As String = "mapa"
+Public Const MINIMAP_FOLDER          As String = "\..\Recursos\Minimapas\"
+Public Const MINIMAP_SIZE            As Long = 100
+Public Const MINIMAP_BORDER_X        As Long = 13
+Public Const MINIMAP_BORDER_Y        As Long = 10
+Public Const MAP_SURFACE_SIZE        As Long = 3200
+Public Const TELEPORT_PARTICLE_INDEX As Long = 357
+Public Const TELEPORT_MARK_TILES     As Long = 3
+Public Const TELEPORT_MARK_COLOR     As Long = &HFFFF50FF
 
 Public Type GrhData
 
