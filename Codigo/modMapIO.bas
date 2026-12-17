@@ -31,6 +31,9 @@ Option Explicit
 
 Private MapTitulo As String     ' GS > Almacena el titulo del mapa para el .dat
 
+Private Const MAP_FILE_EXTENSION As String = ".csm"
+Private Const MAP_CHANGED_FLAG   As Long = 1
+
 Public Function FileSize(ByVal FileName As String) As Long
         On Error GoTo FalloFile
 
@@ -451,13 +454,86 @@ UpdateMapMinimap_Err:
 116     Call RegistrarError(Err.Number, Err.Description, "modMapIO.UpdateMapMinimap", Erl)
 End Sub
 
-''
-' Guardar Mapa con el formato V1
-'
-' @param SaveAs Especifica donde guardar el mapa
-''
-' Abrir Mapa con el formato V2
-'
+Public Sub GenerateWorldMinimaps()
+
+        On Error GoTo GenerateWorldMinimaps_Err
+
+        Dim mapsFolder      As String
+        Dim originalMapPath As String
+        Dim mapFileName     As String
+        Dim mapFiles        As Collection
+        Dim mapFile         As Variant
+        Dim generatedCount  As Long
+        Dim failedCount     As Long
+
+100     If Not FormatoIAO Then
+102         Call MsgBox("Esta opción solo está disponible con el formato " & MAP_FILE_EXTENSION & ".", vbExclamation, "Minimapas")
+            Exit Sub
+        End If
+
+104     If Not MapaCargado Or LenB(PATH_Save) = 0 Then
+106         Call MsgBox("Abrí un mapa primero: se usa su carpeta para buscar el resto.", vbExclamation, "Minimapas")
+            Exit Sub
+        End If
+
+108     If MapInfo.Changed = MAP_CHANGED_FLAG Then
+110         Call MsgBox("El mapa " & FrmMain.MapPest(4).Caption & " tiene cambios sin guardar." & vbCrLf & _
+                        "Guardalo antes de generar los minimapas.", vbExclamation, "Minimapas")
+            Exit Sub
+        End If
+
+112     If MsgBox("¿Estás seguro de que deseas generar los minimapas de todo el mundo?", vbQuestion + vbYesNo, "Minimapas") <> vbYes Then Exit Sub
+
+114     mapsFolder = PATH_Save
+116     originalMapPath = mapsFolder & FrmMain.MapPest(4).Caption & MAP_FILE_EXTENSION
+
+        ' Primero se juntan los archivos: la carga de mapas puede usar Dir() y cortar el recorrido.
+118     Set mapFiles = New Collection
+120     mapFileName = Dir$(mapsFolder & "*" & MAP_FILE_EXTENSION)
+122     Do While LenB(mapFileName) > 0
+124         Call mapFiles.Add(mapsFolder & mapFileName)
+126         mapFileName = Dir$()
+        Loop
+
+128     FrmMain.Enabled = False
+
+130     For Each mapFile In mapFiles
+132         FrmMain.MousePointer = vbHourglass
+
+            ' Igual que MapPest_Click: se limpia el mapa antes de cargar, porque la carga no borra lo anterior.
+134         Call NuevoMapa
+            ' NuevoMapa deja MapaCargado en True: se resetea para detectar si la carga falla.
+136         MapaCargado = False
+138         Call AbrirMapa(CStr(mapFile))
+
+140         If MapaCargado Then
+142             Call UpdateMapMinimap(CStr(mapFile))
+144             generatedCount = generatedCount + 1
+            Else
+146             failedCount = failedCount + 1
+148             Call AddtoRichTextBox(FrmMain.RichTextBox1, "No se pudo cargar " & CStr(mapFile) & ".", 255, 100, 100, False, True, False)
+            End If
+
+150         DoEvents
+        Next mapFile
+
+        ' Se vuelve a abrir el mapa original, con el mismo flujo que MapPest_Click.
+152     Call NuevoMapa
+154     Call AbrirMapa(originalMapPath)
+156     EngineRun = True
+
+158     FrmMain.MousePointer = vbDefault
+160     FrmMain.Enabled = True
+
+162     Call AddtoRichTextBox(FrmMain.RichTextBox1, "Minimapas del mundo: " & generatedCount & " generados, " & failedCount & " con error.", 255, 255, 255, False, True, False)
+
+        Exit Sub
+GenerateWorldMinimaps_Err:
+164     Call RegistrarError(Err.Number, Err.Description, "modMapIO.GenerateWorldMinimaps", Erl)
+
+166     Resume Next
+
+End Sub
 ' @param Map Especifica el Path del mapa
 Public Sub MapaV3_Cargar(ByVal Map As String)
 
