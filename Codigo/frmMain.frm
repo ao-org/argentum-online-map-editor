@@ -1984,12 +1984,6 @@ Begin VB.Form FrmMain
             Width           =   4095
          End
       End
-      Begin VB.Timer Timer4 
-         Enabled         =   0   'False
-         Interval        =   600
-         Left            =   1320
-         Top             =   120
-      End
       Begin VB.Timer Timer2 
          Interval        =   1000
          Left            =   240
@@ -5157,15 +5151,6 @@ Begin VB.Form FrmMain
    End
    Begin VB.Menu ladder 
       Caption         =   "AO 20"
-      Begin VB.Menu minimapSave 
-         Caption         =   "Guardar MiniMap"
-      End
-      Begin VB.Menu SaveAllMiniMap 
-         Caption         =   "Save All MiniMap"
-      End
-      Begin VB.Menu Stopminimap 
-         Caption         =   "Stop Save All MiniMap"
-      End
       Begin VB.Menu openminimap 
          Caption         =   "Abrir Mapa del mundo"
       End
@@ -5222,6 +5207,9 @@ Begin VB.Form FrmMain
       End
       Begin VB.Menu Dibujarmini 
          Caption         =   "Generar Minimapa"
+      End
+      Begin VB.Menu mnuGenerateWorldMinimaps 
+         Caption         =   "Generar minimapa de todo el mundo"
       End
    End
    Begin VB.Menu mapppear 
@@ -6656,6 +6644,20 @@ Private Sub Dibujarmini_Click()
         Exit Sub
 Dibujarmini_Click_Err:
 102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Dibujarmini_Click", Erl)
+
+104     Resume Next
+
+End Sub
+
+Private Sub mnuGenerateWorldMinimaps_Click()
+
+        On Error GoTo mnuGenerateWorldMinimaps_Click_Err
+
+100     Call modMapIO.GenerateWorldMinimaps
+
+        Exit Sub
+mnuGenerateWorldMinimaps_Click_Err:
+102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.mnuGenerateWorldMinimaps_Click", Erl)
 
 104     Resume Next
 
@@ -8265,61 +8267,7 @@ Public Sub NextMap()
 End Sub
 
 Private Sub MapPest_Click(index As Integer)
-
-        '*************************************************
-        'Author: ^[GS]^
-        'Last modified: 20/05/06
-        '*************************************************
         On Error GoTo MapPest_Click_Err
-
-100     If index = 5 And Timer4.Enabled = True Then
-
-            Dim e    As Byte
-
-            Dim arch As String
-
-102         e = 2
-104         arch = App.Path & "\..\Recursos\MiniMap\translados.ini"
-
-106         If MapData(50, 91).TileExit.Map = 0 Then
-108             e = 2
-110             Call WriteVar(arch, MapPest(4).Caption, "Abajo", CLng(MapData(50 + e, 91).TileExit.Map))
-            Else
-112             Call WriteVar(arch, MapPest(4).Caption, "Abajo", CLng(MapData(50, 91).TileExit.Map))
-
-            End If
-
-114         If MapData(50, 10).TileExit.Map = 0 Then
-116             Call WriteVar(arch, MapPest(4).Caption, "Arriba", CLng(MapData(50 + e, 10).TileExit.Map))
-            Else
-118             Call WriteVar(arch, MapPest(4).Caption, "Arriba", CLng(MapData(50, 10).TileExit.Map))
-
-            End If
-
-120         If CLng(MapData(13, 50).TileExit.Map) = 0 Then
-122             Call WriteVar(arch, MapPest(4).Caption, "Izquierda", CLng(MapData(13, 50 + e).TileExit.Map))
-            Else
-124             Call WriteVar(arch, MapPest(4).Caption, "Izquierda", CLng(MapData(13, 50).TileExit.Map))
-
-            End If
-
-126         If CLng(MapData(88, 50).TileExit.Map) = 0 Then
-128             Call WriteVar(arch, MapPest(4).Caption, "Derecha", CLng(MapData(88, 50 + e).TileExit.Map))
-            Else
-130             Call WriteVar(arch, MapPest(4).Caption, "Derecha", CLng(MapData(88, 50).TileExit.Map))
-
-            End If
-
-132         SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
-
-134         If MapPest(5).visible = False Then
-136             Timer4.Enabled = False
-138             Call AddtoRichTextBox(FrmMain.RichTextBox1, "Generacion de minimapas finalizada.", 255, 255, 255, False, True, False)
-                Exit Sub
-
-            End If
-
-        End If
 
         Dim Mapa As Integer
 
@@ -8363,19 +8311,6 @@ MiniMap_MouseDown_Err:
 106     Call RegistrarError(Err.Number, Err.Description, "FrmMain.MiniMap_MouseDown", Erl)
 
 108     Resume Next
-
-End Sub
-
-Private Sub minimapSave_Click()
-
-        On Error GoTo minimapSave_Click_Err
-
-100     SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
-        Exit Sub
-minimapSave_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.minimapSave_Click", Erl)
-
-104     Resume Next
 
 End Sub
 
@@ -10042,23 +9977,6 @@ Private Sub renderer_MouseUp(Button As Integer, Shift As Integer, X As Single, Y
 
 End Sub
 
-Private Sub SaveAllMiniMap_Click()
-
-        On Error GoTo SaveAllMiniMap_Click_Err
-
-100     If MsgBox("Esta funcion generara todos los minimap de nuevo. Esta seguro que desea continuar?", vbExclamation + vbYesNo) = vbYes Then
-102         Timer4.Enabled = True
-
-        End If
-
-        Exit Sub
-SaveAllMiniMap_Click_Err:
-104     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SaveAllMiniMap_Click", Erl)
-
-106     Resume Next
-
-End Sub
-
 Public Sub SelectPanel_Click(index As Integer)
 
         On Error GoTo SelectPanel_Click_Err
@@ -10081,23 +9999,6 @@ SelectPanel_Click_Err:
 112     Call RegistrarError(Err.Number, Err.Description, "FrmMain.SelectPanel_Click", Erl)
 
 114     Resume Next
-
-End Sub
-
-Private Sub Stopminimap_Click()
-
-        On Error GoTo Stopminimap_Click_Err
-
-100     Timer4.Enabled = False
-        Exit Sub
-Stopminimap_Click_Err:
-102     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Stopminimap_Click", Erl)
-
-104     Resume Next
-
-End Sub
-
-Private Sub Text3_Change()
 
 End Sub
 
@@ -10228,30 +10129,6 @@ Private Sub Timer2_Timer()
     Exit Sub
 Timer2_Timer_Err:
     Call RegistrarError(Err.Number, Err.Description, "FrmMain.Timer2_Timer", Erl)
-
-    Resume Next
-
-End Sub
-
-Private Sub Timer4_Timer()
-
-    On Error GoTo Timer4_Timer_Err
-
-    'Call Command2_Click
-    'Call modEdicion.Quitar_NPCs(False)
-    'Call Form3.Command1_Click
-    'Call DesplazarTranslados.Command1_Click
-    'Call frmOptimizar.cOptimizar_Click
-    'Call borrarnegros_Click
-    'Call Form3.HacerTranslados
-    ' SavePicture MiniMapas2.image, App.Path & "\recursos\minimapas\" & MapPest(4).Caption & ".png"
-    'Call mnuGuardarMapa_Click
-    'Call Command2_Click
-    Timer4.Interval = 1
-    Call MapPest_Click(5)
-    Exit Sub
-Timer4_Timer_Err:
-    Call RegistrarError(Err.Number, Err.Description, "FrmMain.Timer4_Timer", Erl)
 
     Resume Next
 
@@ -10478,7 +10355,7 @@ Private Sub cmdInsertHouse_Click()
         Dim mapRoute   As String
 
 100     If lstHouses.ListIndex < 0 Then
-102         Call MsgBox("Elegí una casa de la lista.", vbInformation)
+102         Call MsgBox("Elegï¿½ una casa de la lista.", vbInformation)
             Exit Sub
         End If
 
